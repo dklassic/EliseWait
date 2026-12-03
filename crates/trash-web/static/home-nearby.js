@@ -4,7 +4,7 @@ import { dayPlan, districtCalendar } from "./collection-days.js";
 import { distance, eligible, loadPlaceSnapshot, stopAnnotation } from "./stop-schedules.js";
 import { sourceDates, sourceTitle } from "./provenance.js";
 
-import { bindReminders, reminderControl, visitReminder } from "./pickup-reminders.js";
+import { bindReminders, rememberReminderFocus, reminderControl, visitReminder } from "./pickup-reminders.js";
 
 const INITIAL_RADIUS = 50;
 const materialKeys = ["garbage", "food", "recycling"];
@@ -237,6 +237,7 @@ export async function renderHomeNearby(container, guide, homeArea, date, point, 
   const walkButton = container.querySelector("#nearby-walk");
   let geoError = "";
   function draw() {
+    const restoreFocus = rememberReminderFocus(output);
     const now = taiwanMinutes(date);
     const fix = currentFix && Date.now() - currentFix.time < 300000 ? currentFix : null;
     container.querySelector("[data-origin]").textContent = geoError + (fix ? t("從目前位置", "From current position") : t("從住家", "From home")) +
@@ -267,6 +268,7 @@ export async function renderHomeNearby(container, guide, homeArea, date, point, 
           <summary>${t(`其他站點 · ${radius} 公尺內`, `Other stops within ${radius} m`)}</summary>${list(alternatives)}</details>` : "");
     }
     bindReminders(output, reminders);
+    restoreFocus?.();
     if (!shown.length && (full || covered)) {
       const empty = full ? t("查無符合的收運班次。", "No matching pickups.")
         : t("今日查無後續的已知收運班次。", "No further pickups found on today’s timetables.");
