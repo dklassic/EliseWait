@@ -16,6 +16,22 @@ window.setTimeout = (callback, delay, ...args) => {
     return id;
 };
 
+const nativeFetch = window.fetch.bind(window);
+window.fetch = async (resource, options) => {
+    const url = new URL(resource instanceof Request ? resource.url : resource, location.href);
+    if (url.hostname !== "photon.komoot.io") return nativeFetch(resource, options);
+    if (!url.searchParams.get("q")?.includes("圖書館")) return new Response(null, {status: 503});
+    const library = (name, lat, lon) => ({
+        type: "Feature",
+        geometry: {type: "Point", coordinates: [lon, lat]},
+        properties: {name, city: "桃園市", district: "桃園區", countrycode: "TW"},
+    });
+    return Response.json({type: "FeatureCollection", features: [
+        library("桃園市立圖書館總館", 25.0167, 121.2999),
+        library("桃園市立圖書館桃園分館", 24.9958, 121.3107),
+    ]});
+};
+
 let gpsRequests = 0;
 Object.defineProperty(navigator, "geolocation", {configurable: true, value: {
     getCurrentPosition(success, failure) { gpsRequests++; if (gpsRequests === 1) failure({code: 1}); else success({coords: {latitude:25.034964, longitude:121.564472}}); }
@@ -43,6 +59,16 @@ function input(value) {
     el.value = value;
     el.dispatchEvent(new Event("input", {bubbles: true}));
     el.dispatchEvent(new Event("change", {bubbles: true}));
+}
+function searchAddress(query) {
+    const address = get("home-point-address");
+    check(visible(address) && address.labels.length, "expected a visible, labeled location search field");
+    const search = get("home-point-search");
+    check(address.form && search.type === "submit" && search.form === address.form && address.form !== get("home-point-save").form,
+        "submitting a location search should use a separate form from saving the home");
+    address.value = query;
+    address.dispatchEvent(new Event("input", {bubbles: true}));
+    address.form.requestSubmit(search);
 }
 async function save() {
     await until(() => !get("home-point-save").disabled, "an enabled save button");
@@ -113,15 +139,10 @@ async function audit() {
     check(gpsRequests === 0, "merely opening the editor requested a device fix");
     get("home-point-gps").click();
     await until(() => gpsRequests === 1 && /denied/i.test(get("home-point-status").textContent), "GPS denial with manual input available");
-    const address = get("home-point-address");
-    address.closest("details").open = true;
-    address.value = "測試街 latest";
-    address.dispatchEvent(new Event("input", {bubbles: true}));
-    address.dispatchEvent(new KeyboardEvent("keydown", {key: "Enter", bubbles: true, cancelable: true}));
-    await until(() => get("home-point-results")?.querySelector("button"), "pressing Enter to search mapped addresses");
+    searchAddress("測試街 lat");
+    await until(() => get("home-point-results")?.querySelector("button"), "a local stop matching a partial address while offline");
     get("home-point-results").querySelector("button").click();
     check(get("home-point-input").value.includes("25.033964") && !stored(), "address search did not prefill a point for confirmation");
-    input("25.033964, 121.564472");
     await save();
     await until(() => result("ready"), "today's nearby stops");
     const board = get("nearby-next")?.closest(".home-board");
@@ -220,6 +241,18 @@ async function audit() {
     const expandedVisits = readVisits(Infinity);
     check(expandedVisits.filter(id => id === expandedNext.dataset.stopId).length === 1,
         "the featured fallback stop should appear only once");
+    await openEditor();
+    searchAddress("圖書館");
+    const matches = () => [...get("home-point-results").querySelectorAll("button")];
+    await until(() => matches().length === 2, "library choices in a city without mapped collection stops");
+    const branch = matches().find(button => button.textContent.includes("桃園分館"));
+    check(branch && matches().some(button => button.textContent.includes("總館")), "the search choices need distinct place labels");
+    branch.click();
+    check(get("home-point-input").value.includes("24.9958") && stored().lat === 24.9937,
+        "choosing a location should move the draft pin and wait for confirmation");
+    await save();
+    check(stored()?.lat === 24.9958 && stored().lon === 121.3107 && stored().area === "taoyuan",
+        "saving the selected library should use its coordinates and municipality");
     await openEditor();
     get("home-point-remove").click();
     await until(() => !stored() && !visible(get("home-point-form")), "forget the precise home point");

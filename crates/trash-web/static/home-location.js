@@ -1,4 +1,5 @@
 import { loadPlaceSnapshot } from "./stop-schedules.js";
+import { searchTaiwanPlaces } from "./location-search.js";
 
 const storageKey = "tw-guide-home-point";
 let sessionPoint;
@@ -28,8 +29,9 @@ export function storeHomePoint(point) {
   }
 }
 
-// These suggestions use only addresses already published in the local stop and drop-off datasets.
-export async function findMappedAddresses(area, district, query) {
+async function findMappedAddresses(area, district, query) {
+  const sources = [area?.schedule_source, area?.facilities_source].filter(Boolean);
+  if (!sources.length) return [];
   const normalize = value => value.normalize("NFKC").toLowerCase().replaceAll("臺", "台")
     .replace(/([一二三四五六七八九十])段/g, (_, digit) => "一二三四五六七八九十".indexOf(digit) + 1 + "段")
     .replace(/\s+/g, "");
@@ -37,10 +39,7 @@ export async function findMappedAddresses(area, district, query) {
   const city = normalize(area.name_zh);
   const wanted = text.startsWith(city) ? text.slice(city.length) : text;
   if (!wanted) return [];
-  const sources = [area.schedule_source, area.facilities_source].filter(Boolean);
   const snapshots = await Promise.allSettled(sources.map(loadPlaceSnapshot));
-  if (snapshots.every(result => result.status === "rejected"))
-    throw new Error("Address data unavailable");
   const matches = new Map();
   for (const source of snapshots) {
     if (source.status !== "fulfilled") continue;
@@ -59,4 +58,18 @@ export async function findMappedAddresses(area, district, query) {
     }
   }
   return [...matches.values()].sort((a, b) => a.score - b.score || a.label.localeCompare(b.label, "zh-TW")).slice(0, 8);
+}
+
+export async function findHomeLocations(area, district, query, bounds, signal) {
+  const [online, stops] = await Promise.allSettled([
+    searchTaiwanPlaces(query, bounds, signal),
+    findMappedAddresses(area, district, query),
+  ]);
+  const matches = online.status === "fulfilled" ? online.value : [];
+  for (const stop of stops.status === "fulfilled" ? stops.value : []) {
+    if (!matches.some(place => place.label === stop.label && place.lat === stop.lat && place.lon === stop.lon))
+      matches.push({...stop, collectionStop: true});
+  }
+  if (!matches.length && online.status === "rejected") throw online.reason;
+  return {matches, onlineUnavailable: online.status === "rejected"};
 }

@@ -9,43 +9,50 @@ function readPoint(value) {
 }
 
 export function showHomePointPicker(container, {
-  area, district = "", initialPoint, initialText,
-  locate, getBounds, searchAddress, onSave, onCancel, onRemove,
+  initialPoint, initialText, initialQuery = "", initialBounds,
+  locate, searchAddress, onSave, onCancel, onRemove,
 }) {
-  container.innerHTML = `<form class="home-point-picker" id="home-point-form" aria-labelledby="home-point-title" novalidate>
+  container.innerHTML = `<section class="home-point-picker" aria-labelledby="home-point-title">
     <h2 id="home-point-title" tabindex="-1">${t("住家位置", "Home location")}</h2>
+    <form id="home-point-search-form" role="search">
+      <div class="home-point-controls"><label for="home-point-address">${t("地址、地標或收運站點", "Address, landmark, or collection stop")}
+        <input type="search" id="home-point-address" enterkeyhint="search" autocomplete="off" required></label>
+        <button type="submit" id="home-point-search">${icon("search")} ${t("搜尋", "Search")}</button></div>
+      <p class="home-point-hint">${t("搜尋時會將關鍵字傳送至 Photon。", "Search sends your text to Photon.")} <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></p>
+      <ul id="home-point-results"></ul>
+    </form>
+    <p id="home-point-status" role="status" aria-atomic="true" tabindex="-1"></p>
+    <form id="home-point-form" aria-labelledby="home-point-title" novalidate>
     <div class="home-point-controls">
       <label for="home-point-input">${t("座標（緯度，經度）", "Coordinates (latitude, longitude)")}
         <input id="home-point-input" type="text" placeholder="25.03396, 121.56447" autocomplete="off" spellcheck="false" required></label>
       <button id="home-point-gps" type="button">${icon("locate")} ${t("使用目前位置", "Use my location")}</button>
     </div>
-    ${searchAddress ? `<details class="home-point-address"><summary>${t("搜尋已收錄的地址或站點", "Find a mapped address or stop")}</summary>
-      <div class="home-point-controls"><label for="home-point-address">${t("地址或站名", "Address or stop name")}
-        <input type="search" id="home-point-address" autocomplete="off"></label>
-      <button type="button" id="home-point-search">${t("搜尋", "Search")}</button></div>
-      <ul id="home-point-results"></ul></details>` : ""}
     <p class="home-point-hint">${t("點選住家位置，或拖曳地圖或圖釘微調。", "Tap your home or drag the map or pin to adjust.")}</p>
     <div id="home-point-map" aria-label="${t("住家位置地圖", "Home location map")}"></div>
-    <p id="home-point-status" role="status" aria-atomic="true"></p>
     <p class="home-point-storage">${t("住家座標儲存在此裝置。", "Home coordinates are saved on this device.")}</p>
     <div class="home-point-actions">
       <button type="submit" id="home-point-save" class="primary">${t("儲存住家位置", "Save home location")}</button>
       ${onCancel ? `<button type="button" id="home-point-cancel">${t("取消", "Cancel")}</button>` : ""}
       ${onRemove ? `<button type="button" id="home-point-remove">${t("移除住家位置", "Remove home location")}</button>` : ""}
-    </div></form>`;
+    </div></form></section>`;
 
   const find = id => container.querySelector("#home-point-" + id);
   const form = find("form"), input = find("input"), gps = find("gps"), save = find("save");
   const status = find("status"), search = find("search"), address = find("address"), results = find("results");
+  address.value = initialQuery;
   const listeners = new AbortController();
   const options = {signal: listeners.signal};
-  let version = 0, map, marker, radius;
+  let version = 0, map, marker, radius, searchRequest;
   function edit() {
     version++;
+    searchRequest?.abort();
+    searchRequest = undefined;
+    results.replaceChildren();
     input.removeAttribute("aria-invalid");
     gps.disabled = false;
     save.disabled = false;
-    if (search) search.disabled = false;
+    search.disabled = false;
     status.textContent = "";
   }
   function pin(point) {
@@ -91,18 +98,19 @@ export function showHomePointPicker(container, {
       const {lat, lng} = map.getCenter();
       selectPoint({lat, lon: lng});
     });
-    if (!draftPoint && getBounds) {
-      const started = version;
-      Promise.resolve().then(() => getBounds(area.id, district)).then(bounds => {
-        if (bounds && started === version) map.fitBounds(bounds, {padding: [12, 12], maxZoom: 15, animate: false});
-      }).catch(() => {}); // Coordinates and map selection still work at the initial extent.
-    }
   } else {
     find("map").hidden = true;
     form.querySelector(".home-point-hint").hidden = true;
   }
   if (draftPoint) selectPoint(draftPoint, 17, draftPoint.lat + ", " + draftPoint.lon);
   if (typeof initialText === "string") input.value = initialText;
+  let areaBounds;
+  const initialVersion = version;
+  initialBounds.then(bounds => {
+    areaBounds = bounds;
+    if (map && bounds && !draftPoint && version === initialVersion)
+      map.fitBounds(bounds, {padding: [12, 12], maxZoom: 15, animate: false});
+  });
 
   input.addEventListener("input", () => {
     edit();
@@ -136,44 +144,48 @@ export function showHomePointPicker(container, {
     }
   }, options);
 
-  if (searchAddress) {
-    let matches = [];
-    address.addEventListener("input", () => { edit(); matches = []; results.replaceChildren(); }, options);
-    address.addEventListener("keydown", event => {
-      if (event.key === "Enter" && !event.isComposing) { event.preventDefault(); search.click(); }
-    }, options);
-    search.addEventListener("click", async () => {
-      edit();
-      matches = [];
-      results.replaceChildren();
-      const query = address.value.trim();
-      if (!query) { address.focus(); return; }
-      const started = version;
-      search.disabled = true;
-      status.textContent = t("搜尋中…", "Searching…");
-      try {
-        const rows = await searchAddress(query);
-        if (version !== started) return;
-        matches = rows;
-        results.innerHTML = matches.map((row, i) => `<li><button type="button" data-match="${i}">${esc(row.label)}</button></li>`).join("");
-        status.textContent = matches.length ? t(`找到 ${matches.length} 個位置。`, `${matches.length} locations found.`)
-          : t("查無已收錄的地址或站點。", "No mapped address or stop found.");
-      } catch {
-        if (version === started) status.textContent = t("無法載入地址資料。", "Address data unavailable.");
-      } finally {
-        if (version === started) search.disabled = false;
+  let matches = [];
+  address.addEventListener("input", edit, options);
+  find("search-form").addEventListener("submit", async event => {
+    event.preventDefault();
+    edit();
+    const query = address.value.trim();
+    if (!query) { address.focus(); return; }
+    const started = version;
+    searchRequest = new AbortController();
+    search.disabled = true;
+    status.textContent = t("搜尋中…", "Searching…");
+    try {
+      const found = await searchAddress(query, areaBounds, searchRequest.signal);
+      if (version !== started) return;
+      matches = found.matches;
+      results.innerHTML = matches.map((row, i) => `<li><button type="button" data-match="${i}">${esc(row.label)}${row.collectionStop
+        ? ` <small>· ${t("收運站點", "Collection stop")}</small>` : ""}</button></li>`).join("");
+      if (found.onlineUnavailable) {
+        status.textContent = t("暫時無法連線搜尋。請從收運站點中選擇。", "Online search is unavailable. Choose a matching collection stop.");
+      } else {
+        status.textContent = matches.length ? t("請選擇符合的位置。", "Choose a matching location.")
+          : t("查無相符地點。請試試街道名稱或附近地標。", "No locations found. Try a street name or nearby landmark.");
       }
-    }, options);
-    results.addEventListener("click", event => {
-      const button = event.target.closest("button[data-match]");
-      if (!button) return;
-      const match = matches[Number(button.dataset.match)];
-      selectPoint(match, 18);
-      results.replaceChildren();
-      status.textContent = t("請確認圖釘是否在住家位置。", "Check that the pin is on your home.");
-      address.value = match.label;
-    }, options);
-  }
+    } catch {
+      if (version === started)
+        status.textContent = t("暫時無法連線搜尋。請重試，或手動輸入座標。", "Online search is unavailable. Try again or enter coordinates.");
+    } finally {
+      if (version === started) {
+        searchRequest = undefined;
+        search.disabled = false;
+      }
+    }
+  }, options);
+  results.addEventListener("click", event => {
+    const button = event.target.closest("button[data-match]");
+    if (!button) return;
+    const match = matches[Number(button.dataset.match)];
+    selectPoint(match, 18);
+    address.value = match.label;
+    status.textContent = t("請確認位置，再儲存住家位置。", "Check the location, then save it as your home.");
+    status.focus();
+  }, options);
 
   form.addEventListener("submit", async event => {
     event.preventDefault();
@@ -206,6 +218,7 @@ export function showHomePointPicker(container, {
   if (onRemove) find("remove").addEventListener("click", () => { edit(); onRemove(); }, options);
   return () => {
     version++;
+    searchRequest?.abort();
     listeners.abort();
     map?.remove();
   };

@@ -20,7 +20,7 @@ import {
   json,
 } from "./common.js";
 import { showHomePointPicker } from "./home-point-picker.js";
-import { findMappedAddresses, savedHomePoint, storeHomePoint } from "./home-location.js";
+import { findHomeLocations, savedHomePoint, storeHomePoint } from "./home-location.js";
 import { showLocationPicker } from "./location-picker.js";
 import { districtsForArea, locationBounds, lookupHomePosition, lookupPosition } from "./location-boundaries.js";
 import { districtNames } from "./collection-days.js";
@@ -160,10 +160,10 @@ function showPicker(params) {
     };
     $("location-page").innerHTML = '<section id="home-point-editor"></section>';
     disposePicker = showHomePointPicker($("home-point-editor"), {
-      area: target || {id: ""}, district, initialPoint: pinContext?.point || saved,
-      initialText: draft?.coordinateText, locate: lookupHomePosition, getBounds: locationBounds,
-      searchAddress: target?.schedule_source || target?.facilities_source
-        ? query => findMappedAddresses(target, district, query) : undefined,
+      initialPoint: pinContext?.point || saved,
+      initialText: draft?.coordinateText, initialQuery: draft?.addressQuery,
+      locate: lookupHomePosition, initialBounds: locationBounds(target?.id, district).catch(() => null),
+      searchAddress: (query, bounds, signal) => findHomeLocations(target, district, query, bounds, signal),
       onSave: point => {
         storeHomePoint(point);
         finish(point);
@@ -638,7 +638,7 @@ async function boot() {
   $("language").onclick = () => {
     state.lang = t("en", zh);
     if (disposePicker) {
-      pickerDraft = $("home-point-input") ? {coordinateText: $("home-point-input").value}
+      pickerDraft = $("home-point-input") ? {coordinateText: $("home-point-input").value, addressQuery: $("home-point-address").value}
         : { area: $("location-area").value, district: $("location-district").value };
       const {params} = readRoute();
       params.set("lang", state.lang);

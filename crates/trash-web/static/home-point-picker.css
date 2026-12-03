@@ -22,11 +22,10 @@
 .home-point-controls button, .home-point-actions button { min-height: 44px; }
 .home-point-actions { margin-top: 1rem; }
 #home-point-remove { margin-inline-start: auto; }
-.home-point-address { margin-top: .8rem; }
-.home-point-address summary { cursor: pointer; color: var(--green); font-weight: 650; }
-.home-point-address[open] summary { margin-bottom: .6rem; }
+#home-point-search-form { margin-bottom: .8rem; }
 #home-point-results { list-style: none; padding: 0; margin: .5rem 0; max-height: 12rem; overflow: auto; }
 #home-point-results button { width: 100%; text-align: start; }
+#home-point-results small { color: var(--muted); }
 .home-point-hint, .home-point-storage, #home-point-status { color: var(--muted); font-size: .9rem; margin: .8rem 0 .4rem; }
 #home-point-status:empty { margin: 0; }
 #home-point-map { height: clamp(14rem, 36vh, 22rem); border: 1px solid var(--line); border-radius: 9px; background: #e2e9df; isolation: isolate; }

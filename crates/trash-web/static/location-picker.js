@@ -6,7 +6,7 @@ export function showLocationPicker(container, {
   container.innerHTML = `<form class="location-picker" id="location-form" aria-labelledby="location-title">
     <h1 id="location-title" tabindex="-1">${t("選擇所在地", "Choose your location")}</h1>
     <button id="location-locate" type="button">${icon("locate")} ${t("使用目前位置", "Use my location")}</button>
-    ${onChoosePoint ? `<button id="location-home-point" type="button">${icon("pin")} ${t("用地圖或座標設定住家", "Set home by map or coordinates")}</button>` : ""}
+    ${onChoosePoint ? `<button id="location-home-point" type="button">${icon("pin")} ${t("搜尋或在地圖上設定住家位置", "Search or pin your home location")}</button>` : ""}
     <p id="location-status" role="status" aria-atomic="true"></p>
     <div class="location-fields">
       <label for="location-area">${t("縣市", "City or county")}
