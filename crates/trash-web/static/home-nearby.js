@@ -128,20 +128,17 @@ export function selectUpcoming(visits, nowMinutes) {
     seen.add(key);
     return true;
   });
-  const next = upcoming.find(v => v.meters <= INITIAL_RADIUS + 1e-8);
-  const rest = upcoming.filter(v => v !== next);
+  // Visits arrive in timetable order. Keep the next local pickup featured,
+  // then rank distinct alternatives by their distance from home.
+  const byDistance = [...upcoming].sort((a, b) => a.meters - b.meters);
+  const next = upcoming.find(v => v.meters <= INITIAL_RADIUS + 1e-8) || byDistance[0];
+  const rest = byDistance.filter(v => v !== next);
+  const localCount = rest.filter(v => v.meters <= INITIAL_RADIUS + 1e-8).length;
+  const others = rest.slice(0, Math.max(3, localCount));
+  const farthest = others.at(-1)?.meters ?? 0;
   let radius = INITIAL_RADIUS;
-  const needed = Math.min(3, rest.length);
-  const others = [];
-  let inner = -1;
-  while (others.length < needed) {
-    for (const v of rest) {
-      if (v.meters > inner && v.meters <= radius + 1e-8) others.push(v);
-      if (others.length === needed) break;
-    }
-    if (others.length < needed) { inner = radius + 1e-8; radius *= 2; }
-  }
-  return {next, radius, others: rest.filter(v => others.includes(v))};
+  while (farthest > radius + 1e-8) radius *= 2;
+  return {next, radius, others};
 }
 
 function countdown(delay) {
@@ -200,7 +197,7 @@ export async function renderHomeNearby(container, guide, homeArea, date, point, 
     }));
     if (!active()) return;
     result = nearbyVisits(guide, feeds, date, point, searchRadius);
-    if (full || selectUpcoming(result.visits, taiwanMinutes(date)).others.length === 3 || searchRadius === Infinity) break;
+    if (full || selectUpcoming(result.visits, taiwanMinutes(date)).others.length >= 3 || searchRadius === Infinity) break;
     if (nearbySources(guide, homeArea, point, Infinity).every(s => requested.has(s.id))) searchRadius = Infinity;
     else searchRadius *= 2;
   }
@@ -262,7 +259,7 @@ export async function renderHomeNearby(container, guide, homeArea, date, point, 
     } else {
       const {next, others, radius} = selectUpcoming(result.visits, now);
       shown = next ? [next, ...others] : others;
-      const [featured, ...alternatives] = shown;
+      const featured = next, alternatives = others;
       const expanded = output.querySelector(".nearby-alternatives")?.open;
       output.innerHTML = (featured ? `<ol class="nearby-visits" id="nearby-next">
         ${row(featured, minutes(featured.time) - now)}</ol>` : "") +

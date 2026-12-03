@@ -31,15 +31,30 @@ test("the initial 50 m and custom radii include the exact edge and use unrounded
 
 test("the countdown rolls over and outer rings fill only vacant spots", () => {
   const rows = [row("ended", 10, "07:00"), row("active", 20, "07:59", {end_time:"08:02"}),
-    row("early-far", 130, "08:01"), row("mid", 80, "08:02"), row("close", 35, "08:05"),
+    row("early-far", 130, "08:01"), row("mid", 80, "08:02"), row("further-in-ring", 175, "08:00"), row("close", 35, "08:05"),
     row("repeat", 35, "08:06"), row("too-far", 300, "08:00")];
   const {visits} = nearbyVisits({}, [feed(rows)], date, home, Infinity);
   const preview = selectUpcoming(visits, 480);
   assert.equal(preview.next.row.id, "active");
-  assert.deepEqual(preview.others.map(v => v.row.id), ["early-far", "mid", "close"]);
+  assert.deepEqual(preview.others.map(v => v.row.id), ["close", "mid", "early-far"]);
   assert.equal(preview.radius, 200);
   assert.equal(selectUpcoming(visits, 483).next.row.id, "close");
   assert.deepEqual(selectUpcoming(visits, 500).others, []);
+});
+
+test("the overview keeps all distinct alternatives within 50 m and fills three beyond a remote featured stop", () => {
+  const preview = distances => {
+    const rows = distances.map((m, i) => row(String(i), m, "09:00"));
+    return selectUpcoming(nearbyVisits({}, [feed(rows)], date, home, Infinity).visits, 480);
+  };
+  const local = preview([0, 10, 20, 30, 50, 50, 51]);
+  assert.deepEqual(local.others.map(v => v.row.id), ["1", "2", "3", "4"]);
+  assert.equal(local.radius, 50);
+  const remote = preview([60, 75, 100, 201, 205]);
+  assert.equal(remote.next.row.id, "0");
+  assert.deepEqual(remote.others.map(v => v.row.id), ["1", "2", "3"]);
+  assert.equal(remote.radius, 400);
+  assert.equal(preview([60, 75]).others.length, 1);
 });
 
 test("carry-over periods are clipped to the civil day and follow the previous service day's flags and notices", () => {
