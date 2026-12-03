@@ -87,7 +87,29 @@
 .nearby-origin small, .nearby-origin button { margin-top: .5rem; }
 .nearby-origin small { display: block; color: var(--muted); }
 .nearby-sources p { margin-block: .4rem; }
-#nearby-distance { width: 8em; }
+.nearby-filters { align-items: flex-end; gap: .5rem 1rem; padding: 0; }
+.nearby-filters select {
+  min-height: 2.75rem;
+  color: var(--ink);
+  font-size: 1rem;
+}
+.nearby-filters .nearby-past {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  min-height: 2.75rem;
+  color: var(--ink);
+  font-size: .95rem;
+  cursor: pointer;
+}
+.nearby-past input[type="checkbox"] {
+  width: 1.1rem;
+  height: 1.1rem;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--green);
+}
 @media (max-width: 420px) {
   .nearby-visits li { grid-template-columns: minmax(0, 1fr); gap: .25rem; }
 }

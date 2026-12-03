@@ -7,7 +7,13 @@ const latitude = 25.033964;
 const longitude = 121.564472;
 const degreesPerMetre = 180 / (Math.PI * 6371000);
 
-test("next pickup countdown, expanded alternatives and distance-filtered full timetable", {timeout: 60000}, async () => {
+test("next pickup countdown, expanded alternatives and full timetable filters and sorting", {timeout: 60000}, async t => {
+    const zone = process.env.TZ;
+    process.env.TZ = "UTC";
+    t.after(() => {
+        if (zone === undefined) delete process.env.TZ;
+        else process.env.TZ = zone;
+    });
     const path = "/data/snapshots/taipei-stop-schedule.json";
     const snapshot = JSON.parse(await readFile("dist" + path, "utf8"));
     const visit = (id, time, metres, overrides = {}) => ({
@@ -27,6 +33,9 @@ test("next pickup countdown, expanded alternatives and distance-filtered full ti
         visit("missing-location", "08:00", 0, {lat: null}),
         visit("z-nearer-at-nine", "09:00", 100.41),
         visit("latest", "20:30", 0),
+        visit("overnight-window", "23:55", 250, {end_time: "24:15", days: {garbage: [1]}}),
+        visit("current-minute", "00:15", 255),
+        ...Array.from({length: 50}, (_, i) => visit("remote-past-" + i, "00:03", 1000 + i)),
     ];
     const report = await runBrowserAudit("home-point-acceptance.mjs", "#home?area=taipei&lang=en", (req, res, pathname) => {
         if (pathname !== path) {

@@ -1,8 +1,19 @@
 const NativeDate = Date;
-const instant = NativeDate.parse("2026-12-08T00:15:00+08:00");
+let instant = NativeDate.parse("2026-12-08T00:15:00+08:00");
 window.Date = class extends NativeDate {
     constructor(...args) { super(...(args.length ? args : [instant])); }
     static now() { return instant; }
+};
+
+const nativeTimeout = window.setTimeout.bind(window);
+const minuteTicks = [];
+window.setTimeout = (callback, delay, ...args) => {
+    const id = nativeTimeout(callback, delay, ...args);
+    if (delay === 60000) minuteTicks.push(() => {
+        clearTimeout(id);
+        callback(...args);
+    });
+    return id;
 };
 
 let gpsRequests = 0;
@@ -39,11 +50,48 @@ async function save() {
     await until(() => !visible(get("home-point-form")), "the saved home point");
 }
 const result = status => get("home-nearby-results")?.dataset.nearbyStatus === status;
-function setRadius(id, metres) {
+function select(id, value) {
     const control = get(id);
-    control.value = String(metres);
+    control.value = String(value);
     control.dispatchEvent(new Event("input", {bubbles: true}));
     control.dispatchEvent(new Event("change", {bubbles: true}));
+}
+async function checkFullList() {
+    const distance = get("nearby-distance"), sort = get("nearby-sort"), showPast = get("nearby-show-past");
+    check(distance instanceof HTMLSelectElement && distance.value === "100", "expected 100 m by default");
+    check([...distance.options].map(option => option.text).join(",") === "50,100,200,400,800,Unlimited", "unexpected distance options");
+    check(sort?.value === "time" && showPast?.checked && sort.labels.length && showPast.labels.length,
+        "expected labeled controls with all pickups shown in timetable order");
+    check(readVisits(100).join(",") === "still-open,previous-night,inside-default,latest", "wrong default timetable");
+
+    select("nearby-distance", Infinity);
+    const more = () => get("home-nearby-results").querySelector("[data-more]");
+    check(readVisits(Infinity).length === 50 && more(), "expected a first page of 50 pickups");
+    more().click();
+    const all = readVisits(Infinity);
+    check(all.includes("remote-past-49") && all.includes("latest"), "paging missed matching pickups");
+
+    select("nearby-sort", "distance");
+    const nearest = readVisits(Infinity);
+    check(nearest.length === 50 && nearest.slice(0, 6).join(",") === "latest,still-open,previous-night,inside-default,z-nearer-at-nine,a-farther-at-nine",
+        "distance sort should use the full list and the unrounded distances from home");
+    showPast.click();
+    check(readVisits(Infinity).join(",") === "latest,inside-default,z-nearer-at-nine,a-farther-at-nine,past-radius,overnight-window,current-minute" && !more(),
+        "hiding past pickups should include the current pickup minute and any open window in distance order");
+    select("nearby-distance", 50);
+    check(readVisits(50).join(",") === "latest", "the radius and time filter should apply together");
+    select("nearby-distance", Infinity);
+    select("nearby-sort", "time");
+    check(readVisits(Infinity).join(",") === "overnight-window,current-minute,past-radius,inside-default,z-nearer-at-nine,a-farther-at-nine,latest",
+        "switching back to time order should keep the time filter");
+
+    instant += 60000;
+    for (const tick of minuteTicks.splice(0)) tick();
+    await until(() => !readVisits(Infinity).includes("current-minute"), "expired pickups to clear at the minute boundary");
+    check(!readVisits(Infinity).includes("overnight-window"), "expired collection window stayed visible");
+    showPast.click();
+    select("nearby-distance", 50);
+    return {all, filtered: readVisits(50)};
 }
 function readVisits(metres) {
     return [...get("home-nearby-results").querySelectorAll("li[data-stop-id]")].map(row => {
@@ -104,14 +152,7 @@ async function audit() {
     check(get("location-district").value === "信義區", "location settings lost the saved home district");
     get("location-cancel").click();
     await until(() => visible(get("nearby-distance")) && result("ready"), "full timetable after canceling location settings");
-    const distance = get("nearby-distance");
-    check(distance instanceof HTMLSelectElement && distance.value === "100", "expected 100 m by default");
-    check([...distance.options].map(option => option.text).join(",") === "50,100,200,400,800,Unlimited", "unexpected distance options");
-    check(readVisits(100).includes("inside-default"), "expected the pickup just inside 100 m");
-    setRadius("nearby-distance", Infinity);
-    const all = readVisits(Infinity);
-    setRadius("nearby-distance", 50);
-    const filtered = readVisits(50);
+    const {all, filtered} = await checkFullList();
     get("nearby-back").click();
     await until(() => get("nearby-next"), "return from full timetable");
     const home = stored();
@@ -157,6 +198,13 @@ async function audit() {
     get("language").click();
     await until(() => document.documentElement.lang === "zh-Hant-TW" && result("ready"), "Chinese nearby results");
     check(/[\u3400-\u9fff]/.test(get("home-point-open").textContent), "Chinese location action missing");
+    get("nearby-full").click();
+    await until(() => get("nearby-sort") && result("ready"), "Chinese full timetable");
+    for (const id of ["nearby-sort", "nearby-show-past"]) {
+        check(/[\u3400-\u9fff]/.test(get(id).labels[0]?.textContent), "Chinese full timetable control is missing its label");
+    }
+    get("nearby-back").click();
+    await until(() => get("nearby-next"), "return from the Chinese full timetable");
     await openEditor();
     input("25.0700，121.5600");
     await save();

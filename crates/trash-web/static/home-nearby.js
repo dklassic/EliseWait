@@ -117,6 +117,7 @@ export function nearbyVisits(guide, feeds, date, point, radius = INITIAL_RADIUS)
 }
 
 const minutes = time => Number(time.slice(0, 2)) * 60 + Number(time.slice(3));
+const lastPickupMinute = visit => minutes(visit.end || visit.time);
 const taiwanMinutes = date => Math.floor((Date.now() - Date.parse(date + "T00:00:00+08:00")) / 60000);
 const siteKey = v => [v.row.lat, v.row.lon].join(",");
 
@@ -124,7 +125,7 @@ export function selectUpcoming(visits, nowMinutes) {
   const seen = new Set();
   const upcoming = visits.filter(v => {
     const key = siteKey(v);
-    if (minutes(v.end || v.time) < nowMinutes || seen.has(key)) return false;
+    if (lastPickupMinute(v) < nowMinutes || seen.has(key)) return false;
     seen.add(key);
     return true;
   });
@@ -217,23 +218,31 @@ export async function renderHomeNearby(container, guide, homeArea, date, point, 
     return weeks.get(key);
   }
   let limit = 50;
+  let nextExpiry = Infinity;
   const allStops = route("home", {district: state.district, pickups: "all"});
   const official = '<a href="' + url(homeArea.tracker_url) + '">' + t("官方清運查詢", "Official collection lookup") + '</a>';
   const walking = `<details class="nearby-origin"><summary>${t("步行時間估算", "Walking time estimates")}</summary>
     <small data-origin></small> <button id="nearby-walk" type="button">${t("使用目前位置估算步行時間", "Use current location for walking times")}</button></details>`;
-  container.innerHTML = (full ? '<label>' + t("距住家（公尺）", "Distance from home (m)") +
-    ' <select id="nearby-distance">' +
-    [50, 100, 200, 400, 800].map(meters => `<option value="${meters}"${meters === 100 ? " selected" : ""}>${meters}</option>`).join("") +
-    '<option value="Infinity">' + t("不限", "Unlimited") + '</option></select></label>' : "") +
-    (full ? walking : "") + '<div data-visits></div>' +
-    (full ? "" : `<a id="nearby-full" href="${esc(allStops)}">${t("全部站點與距離篩選", "All pickups · filter by distance")} ${icon("arrow")}</a>`) +
+  const controls = full ? `<div class="filters nearby-filters">
+    <label>${t("距住家（公尺）", "Distance from home (m)")}<select id="nearby-distance">
+      ${[50, 100, 200, 400, 800].map(meters => `<option value="${meters}"${meters === 100 ? " selected" : ""}>${meters}</option>`).join("")}
+      <option value="Infinity">${t("不限", "Unlimited")}</option></select></label>
+    <label>${t("排序方式", "Sort by")}<select id="nearby-sort">
+      <option value="time">${t("收運時間", "Pickup time")}</option>
+      <option value="distance">${t("離家距離", "Distance from home")}</option></select></label>
+    <label class="nearby-past"><input type="checkbox" id="nearby-show-past" checked>${t("顯示已結束的班次", "Show past pickups")}</label>
+    </div>` : "";
+  container.innerHTML = controls + (full ? walking : "") + '<div data-visits></div>' +
+    (full ? "" : `<a id="nearby-full" href="${esc(allStops)}">${t("今日全部收運站點", "All pickup stops today")} ${icon("arrow")}</a>`) +
     (!covered ? '<p>' + t("本站尚無此縣市的站點班表。", "A timetable for this municipality is unavailable here.") + ' ' + official + '</p>' : "") +
     (failed ? '<p>' + t("部分班表載入失敗。", "Some timetables could not be loaded.") + ' <button data-retry>' + t("重試", "Retry") + '</button></p>' : "") +
     (result.uncertain ? '<p>' + t("部分站點的當日時間待確認。", "Times are unconfirmed at some sites.") + ' ' + official + '</p>' : "") +
     [...result.notices].map(([href,note]) => '<p><a href="' + url(href) + '">' + wasteText(local(note)) + '</a></p>').join("") +
     `<div class="nearby-tools">${full ? "" : walking}${sourceLinks(new Set([...feeds.map(f => f.snapshot.catalog), ...result.evidence]))}</div>`;
   const output = container.querySelector("[data-visits]");
-  const filter = container.querySelector("#nearby-distance");
+  const radiusFilter = container.querySelector("#nearby-distance");
+  const sortBy = container.querySelector("#nearby-sort");
+  const showPast = container.querySelector("#nearby-show-past");
   const walkButton = container.querySelector("#nearby-walk");
   let geoError = "";
   function draw() {
@@ -252,8 +261,10 @@ export async function renderHomeNearby(container, guide, homeArea, date, point, 
     const list = vs => '<ol class="nearby-visits">' + vs.map(v => row(v)).join("") + '</ol>';
     let shown;
     if (full) {
-      const max = Number(filter.value);
-      const rows = result.visits.filter(v => v.meters <= max + 1e-8);
+      const max = Number(radiusFilter.value);
+      const rows = result.visits.filter(v => v.meters <= max + 1e-8 && (showPast.checked || lastPickupMinute(v) >= now));
+      if (sortBy.value === "distance") rows.sort((a, b) => a.meters - b.meters);
+      nextExpiry = showPast.checked ? Infinity : rows.reduce((first, v) => Math.min(first, lastPickupMinute(v) + 1), Infinity);
       shown = rows.slice(0, limit);
       output.innerHTML = list(shown) + (rows.length > limit ? '<button data-more>' + t("顯示更多", "Show more") + '</button>' : "");
       output.querySelector("[data-more]")?.addEventListener("click", () => { limit += 50; draw(); });
@@ -270,8 +281,9 @@ export async function renderHomeNearby(container, guide, homeArea, date, point, 
     bindReminders(output, reminders);
     restoreFocus?.();
     if (!shown.length && (full || covered)) {
-      const empty = full ? t("查無符合的收運班次。", "No matching pickups.")
-        : t("今日查無後續的已知收運班次。", "No further pickups found on today’s timetables.");
+      let empty = t("今日查無後續的已知收運班次。", "No further pickups found on today’s timetables.");
+      if (full) empty = showPast.checked ? t("查無符合的收運班次。", "No matching pickups.")
+        : t("此範圍內找不到尚未結束的班次。", "No remaining pickups found within this distance.");
       output.insertAdjacentHTML("beforeend", `<p>${empty}</p>`);
     }
     container.querySelector(".nearby-origin").hidden = !shown.length;
@@ -282,7 +294,7 @@ export async function renderHomeNearby(container, guide, homeArea, date, point, 
     if (shown.some(v => v.area.id !== homeArea.id)) output.insertAdjacentHTML("beforeend", "<p>" + t("跨縣市交付前，請確認當地收受規定。", "Check local acceptance rules for stops outside your municipality.") + "</p>");
     container.dataset.nearbyStatus = failed ? "partial" : shown.length ? "ready" : covered ? "empty" : "unavailable";
   }
-  filter?.addEventListener("change", () => { limit = 50; draw(); });
+  container.querySelector(".nearby-filters")?.addEventListener("change", () => { limit = 50; draw(); });
   walkButton.onclick = () => {
     const unavailable = () => {
       if (!active()) return;
@@ -307,17 +319,15 @@ export async function renderHomeNearby(container, guide, homeArea, date, point, 
   }
   container.querySelector("[data-retry]")?.addEventListener("click", () => renderHomeNearby(container, guide, homeArea, date, point, full));
   draw();
-  if (!full) {
-    function tick() {
-      if (!active()) return;
-      const remaining = selectUpcoming(result.visits, taiwanMinutes(date));
-      if (remaining.others.length < 3 && Number.isFinite(searchRadius) && !failed) {
-        renderHomeNearby(container, guide, homeArea, date, point);
-        return;
-      }
-      draw();
-      setTimeout(tick, 60000 - Date.now() % 60000);
+  function tick() {
+    if (!active()) return;
+    const now = taiwanMinutes(date);
+    if (!full && Number.isFinite(searchRadius) && !failed && selectUpcoming(result.visits, now).others.length < 3) {
+      renderHomeNearby(container, guide, homeArea, date, point);
+      return;
     }
+    if (!full || now >= nextExpiry) draw();
     setTimeout(tick, 60000 - Date.now() % 60000);
   }
+  setTimeout(tick, 60000 - Date.now() % 60000);
 }
