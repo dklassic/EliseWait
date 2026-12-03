@@ -1,0 +1,18 @@
+schema_version = 1
+id = "sugarcane-pulp"
+tags = ["food", "food-scrap", "plant-fiber"]
+
+[names]
+en = "Sugarcane pulp"
+zh-Hant-TW = "甘蔗渣"
+
+[aliases]
+en = ["bagasse", "sugar cane pulp"]
+zh-Hant-TW = ["蔗渣", "甘蔗纖維渣"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []
+
+[taiwanese]
+"甘蔗粕" = ["kam-tsià-phoh"]

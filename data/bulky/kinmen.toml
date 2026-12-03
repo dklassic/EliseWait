@@ -1,0 +1,83 @@
+area = "kinmen"
+reviewed = "2026-12-03"
+sources = [
+  "https://kepb.kinmen.gov.tw/News_Content.aspx?n=7B1AF66A63B98AB4&s=6A169E4AFBCC7A80&sms=B675900615BB79BF",
+  "https://kepb.kinmen.gov.tw/cp.aspx?n=C219D4DEF1A9AB4F",
+  "https://wuqiu.kinmen.gov.tw/",
+]
+prepare = { zh-Hant-TW = "家中有廢家具、床墊或沙發，先聯絡物品所在地的鄉鎮清潔隊。大型家電也可向清潔隊詢問回收。", en = "For unwanted household furniture, mattresses or sofas, contact the local township cleaning team. The team can also advise on recycling large appliances." }
+pickup = { zh-Hant-TW = "請按預約時間把物品放在與清潔隊約定的位置。烏坵鄉的清運安排請洽鄉公所。", en = "Place items at the agreed spot at the time your team specifies. For Wuqiu, check arrangements with its township office." }
+eligibility = { zh-Hant-TW = "縣環保局列出金城、金湖、金沙、金寧及烈嶼五鄉鎮清潔隊，提供家戶廢家具免費清運。", en = "The county bureau lists free household furniture collection through five township teams in Jincheng, Jinhu, Jinsha, Jinning and Lieyu." }
+
+[[channel]]
+kind = "directory"
+exclude_districts = ["烏坵鄉"]
+label = { zh-Hant-TW = "鄉鎮廢家具清運電話表", en = "Township furniture collection numbers" }
+detail = { zh-Hant-TW = "查看環保局列出的五個鄉鎮清潔隊清運電話。", en = "See the county bureau’s five contacts for household furniture collection." }
+target = "https://kepb.kinmen.gov.tw/cp.aspx?n=C219D4DEF1A9AB4F"
+source_url = "https://kepb.kinmen.gov.tw/News_Content.aspx?n=7B1AF66A63B98AB4&s=6A169E4AFBCC7A80&sms=B675900615BB79BF"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "金城鎮清潔隊", en = "Jincheng cleaning team" }
+detail = { zh-Hant-TW = "詢問家戶廢家具清運，與清潔隊約定時間與放置位置。", en = "Call about household furniture and agree where and when to put it out." }
+target = "tel:+88682325057"
+source_url = "https://kepb.kinmen.gov.tw/cp.aspx?n=C219D4DEF1A9AB4F"
+district = "金城鎮"
+district_en = "Jincheng Township"
+phone_display = "082-325057"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "金湖鎮清潔隊", en = "Jinhu cleaning team" }
+detail = { zh-Hant-TW = "詢問家戶廢家具清運，與清潔隊約定時間與放置位置。", en = "Call about household furniture and agree where and when to put it out." }
+target = "tel:+88682332528"
+source_url = "https://kepb.kinmen.gov.tw/cp.aspx?n=C219D4DEF1A9AB4F"
+district = "金湖鎮"
+district_en = "Jinhu Township"
+phone_display = "082-332528"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "金沙鎮清潔隊", en = "Jinsha cleaning team" }
+detail = { zh-Hant-TW = "詢問家戶廢家具清運，與清潔隊約定時間與放置位置。", en = "Call about household furniture and agree where and when to put it out." }
+target = "tel:+88682354203"
+source_url = "https://kepb.kinmen.gov.tw/cp.aspx?n=C219D4DEF1A9AB4F"
+district = "金沙鎮"
+district_en = "Jinsha Township"
+phone_display = "082-354203"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "金寧鄉清潔隊", en = "Jinning cleaning team" }
+detail = { zh-Hant-TW = "詢問家戶廢家具清運，與清潔隊約定時間與放置位置。", en = "Call about household furniture and agree where and when to put it out." }
+target = "tel:+88682325610"
+source_url = "https://kepb.kinmen.gov.tw/cp.aspx?n=C219D4DEF1A9AB4F"
+district = "金寧鄉"
+district_en = "Jinning Township"
+phone_display = "082-325610"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "烈嶼鄉清潔隊", en = "Lieyu cleaning team" }
+detail = { zh-Hant-TW = "詢問家戶廢家具清運，與清潔隊約定時間與放置位置。", en = "Call about household furniture and agree where and when to put it out." }
+target = "tel:+88682362500"
+source_url = "https://kepb.kinmen.gov.tw/cp.aspx?n=C219D4DEF1A9AB4F"
+district = "烈嶼鄉"
+district_en = "Lieyu Township"
+phone_display = "082-362500"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "烏坵鄉公所洽詢", en = "Ask the Wuqiu Township Office" }
+detail = { zh-Hant-TW = "向公所詢問當地可用的處理方式及承辦窗口。", en = "Ask the township office about local disposal options and who handles your item." }
+target = "tel:+88682666039"
+source_url = "https://wuqiu.kinmen.gov.tw/"
+district = "烏坵鄉"
+district_en = "Wuqiu Township"
+phone_display = "0826-66039"
+
+[[item_rule]]
+type = "appliances"
+guidance = { zh-Hant-TW = "大型家電可先洽所在地清潔隊，確認回收方式及放置位置。烏坵請向鄉公所確認在地安排。", en = "For large appliances, ask the township team to confirm the recycling and handover arrangements. In Wuqiu, contact the township office." }
+source_url = "https://kepb.kinmen.gov.tw/cp.aspx?n=C219D4DEF1A9AB4F"

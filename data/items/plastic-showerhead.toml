@@ -1,0 +1,15 @@
+schema_version = 1
+id = "plastic-showerhead"
+tags = ["components", "household-equipment", "household-goods", "plastic"]
+
+[names]
+en = "Plastic showerhead"
+zh-Hant-TW = "塑膠蓮蓬頭"
+
+[aliases]
+en = ["all-plastic shower head", "plastic shower head"]
+zh-Hant-TW = ["全塑膠花灑", "塑膠淋浴噴頭"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

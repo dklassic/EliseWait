@@ -1,0 +1,149 @@
+area = "taoyuan"
+weekdays = [1, 2, 3, 4, 5, 6]
+streams = ["garbage", "food", "recycling"]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6111452911&ddsPageID=LINEINFO"
+sources = ["https://tyoem.tycg.gov.tw/News_Content.aspx?n=21952&s=1443549", "https://recycle.tyoem.gov.tw/J_Resource_Recovery.aspx", "https://tyoem.tycg.gov.tw/News_Content.aspx?n=21967&s=1594431"]
+route_dependent = true
+scope = { zh-Hant-TW = "多數路線週一、二、四、五、六收運；復興區另有週三班。資收日依站點。", en = "Most routes run Mon, Tue, Thu, Fri and Sat. Fuxing also has Wednesday pickup. Recycling days vary by stop." }
+
+[[weekday_service]]
+days = [3]
+streams = ["garbage", "food", "recycling"]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6091453523&ddsPageID=LINEINFO"
+scope = { zh-Hant-TW = "週三多數地區停收；復興區巴陵線有垃圾、廚餘及資源回收。部分區隊另開放定點交付。", en = "Most curbside routes pause on Wednesday. Fuxing’s Baling route collects all three streams. Some district depots also accept drop-offs." }
+
+[[district]]
+name = "桃園區"
+name_en = "Taoyuan"
+weekdays = [1, 2, 4, 5, 6]
+streams = ["garbage", "food", "recycling"]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6111452911&ddsPageID=LINEINFO"
+route_dependent = true
+sources = ["https://tyoem.tycg.gov.tw/News_Content.aspx?n=21952&s=1443549"]
+scope = { zh-Hant-TW = "「市中心區第二區」部分站點週一、二、四、五、六收資源回收。", en = "Downtown Route 2 lists recycling at participating stops on Mon, Tue, Thu, Fri and Sat." }
+
+[[district]]
+name = "中壢區"
+name_en = "Zhongli"
+weekdays = [1, 2, 4, 5, 6]
+streams = ["garbage", "food", "recycling"]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6231451204&ddsPageID=LINEINFO"
+route_dependent = true
+sources = ["https://tyoem.tycg.gov.tw/News_Content.aspx?n=21952&s=1443549"]
+scope = { zh-Hant-TW = "「路一班 第1區」部分站點週一、二、四、五、六收資源回收。", en = "Crew 1, Area 1 lists recycling at participating stops on Mon, Tue, Thu, Fri and Sat." }
+
+[[district]]
+name = "大溪區"
+name_en = "Daxi"
+weekdays = [1, 2, 4, 5, 6]
+streams = ["garbage", "food", "recycling"]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6111453416&ddsPageID=LINEINFO"
+route_dependent = true
+sources = ["https://tyoem.tycg.gov.tw/News_Content.aspx?n=21952&s=1443549"]
+scope = { zh-Hant-TW = "「西一區」部分站點週一、二、四、五、六收資源回收。", en = "West Area 1 lists recycling at participating stops on Mon, Tue, Thu, Fri and Sat." }
+
+[[district]]
+name = "楊梅區"
+name_en = "Yangmei"
+weekdays = [1, 2, 4, 5, 6]
+streams = ["garbage", "food", "recycling"]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6731452159&ddsPageID=LINEINFO"
+route_dependent = true
+sources = ["https://tyoem.tycg.gov.tw/News_Content.aspx?n=21952&s=1443549"]
+scope = { zh-Hant-TW = "「垃圾清運路一線」部分站點週一、二、四、五、六收資源回收。", en = "Collection Route 1 lists recycling at participating stops on Mon, Tue, Thu, Fri and Sat." }
+
+[[district]]
+name = "蘆竹區"
+name_en = "Luzhu"
+weekdays = [1, 2, 4, 5, 6]
+streams = ["garbage", "food", "recycling"]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6971453735&ddsPageID=LINEINFO"
+route_dependent = true
+sources = ["https://tyoem.tycg.gov.tw/News_Content.aspx?n=21952&s=1443549"]
+scope = { zh-Hant-TW = "「山腳區1線」部分站點週一、二、四、五、六收資源回收。", en = "Shanjiao Route 1 lists recycling at participating stops on Mon, Tue, Thu, Fri and Sat." }
+
+[[district]]
+name = "大園區"
+name_en = "Dayuan"
+weekdays = [1, 2, 4, 5, 6]
+streams = ["garbage", "food", "recycling"]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6111453616&ddsPageID=LINEINFO"
+route_dependent = true
+sources = ["https://tyoem.tycg.gov.tw/News_Content.aspx?n=21952&s=1443549"]
+scope = { zh-Hant-TW = "「路線一」部分站點週一、二、四、五、六收資源回收。", en = "Route 1 lists recycling at participating stops on Mon, Tue, Thu, Fri and Sat." }
+
+[[district]]
+name = "龜山區"
+name_en = "Guishan"
+weekdays = [1, 2, 4, 5, 6]
+streams = ["garbage", "food", "recycling"]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6471452985&ddsPageID=LINEINFO"
+route_dependent = true
+sources = ["https://tyoem.tycg.gov.tw/News_Content.aspx?n=21952&s=1443549"]
+scope = { zh-Hant-TW = "「第1條＜中興、山德區＞」部分站點週一、二、四、五、六收資源回收。", en = "Route 1 (Zhongxing and Shande) lists recycling at participating stops on Mon, Tue, Thu, Fri and Sat." }
+
+[[district]]
+name = "八德區"
+name_en = "Bade"
+weekdays = [1, 2, 4, 5, 6]
+streams = ["garbage", "food", "recycling"]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6611453161&ddsPageID=LINEINFO"
+route_dependent = true
+sources = ["https://tyoem.tycg.gov.tw/News_Content.aspx?n=21952&s=1443549"]
+scope = { zh-Hant-TW = "「第1條路線」部分站點週一、二、四、五、六收資源回收。", en = "Route 1 lists recycling at participating stops on Mon, Tue, Thu, Fri and Sat." }
+
+[[district]]
+name = "龍潭區"
+name_en = "Longtan"
+weekdays = [1, 2, 4, 5, 6]
+streams = ["garbage", "food", "recycling"]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6091452028&ddsPageID=LINEINFO"
+route_dependent = true
+sources = ["https://tyoem.tycg.gov.tw/News_Content.aspx?n=21952&s=1443549"]
+scope = { zh-Hant-TW = "「九龍線」部分站點週一、二、四、五、六收資源回收。", en = "Jiulong route lists recycling at participating stops on Mon, Tue, Thu, Fri and Sat." }
+
+[[district]]
+name = "平鎮區"
+name_en = "Pingzhen"
+weekdays = [1, 2, 4, 5, 6]
+streams = ["garbage", "food", "recycling"]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6591451678&ddsPageID=LINEINFO"
+route_dependent = true
+sources = ["https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6611451666&ddsPageID=LINEINFO", "https://tyoem.tycg.gov.tw/News_Content.aspx?n=21952&s=1443549"]
+scope = { zh-Hant-TW = "重劃區路線週一、二、四、五、六有收運；廣興一四路線在週一、四收運。", en = "The redevelopment area route runs Mon, Tue, Thu, Fri and Sat. Guangxing 1/4 runs Mon and Thu." }
+
+[[district]]
+name = "新屋區"
+name_en = "Xinwu"
+weekdays = [1, 2, 4, 5, 6]
+streams = ["garbage", "food", "recycling"]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6971452335&ddsPageID=LINEINFO"
+route_dependent = true
+sources = ["https://tyoem.tycg.gov.tw/News_Content.aspx?n=21952&s=1443549"]
+scope = { zh-Hant-TW = "「夜一線」部分站點週一、二、四、五、六收資源回收。", en = "Evening Route 1 lists recycling at participating stops on Mon, Tue, Thu, Fri and Sat." }
+
+[[district]]
+name = "觀音區"
+name_en = "Guanyin"
+weekdays = [1, 2, 4, 5, 6]
+streams = ["garbage", "food", "recycling"]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6971452430&ddsPageID=LINEINFO"
+route_dependent = true
+sources = ["https://tyoem.tycg.gov.tw/News_Content.aspx?n=21952&s=1443549"]
+scope = { zh-Hant-TW = "「草漯線」部分站點週一、二、四、五、六收資源回收。", en = "Caota route lists recycling at participating stops on Mon, Tue, Thu, Fri and Sat." }
+
+[[district]]
+name = "復興區"
+name_en = "Fuxing"
+weekdays = [1, 2, 3, 4, 5]
+streams = ["garbage", "food", "recycling"]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6091453523&ddsPageID=LINEINFO"
+route_dependent = true
+sources = ["https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6851453547&ddsPageID=LINEINFO", "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6111453511&ddsPageID=LINEINFO", "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6971453535&ddsPageID=LINEINFO", "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6731453559&ddsPageID=LINEINFO", "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6611453561&ddsPageID=LINEINFO", "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6591453573&ddsPageID=LINEINFO", "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6471453585&ddsPageID=LINEINFO", "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6351453597&ddsPageID=LINEINFO", "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6231453604&ddsPageID=LINEINFO"]
+scope = { zh-Hant-TW = "依各部落站點班表。巴陵線週一、三、五回收，新興線部分站點週二、四回收。", en = "Check the village stop. Baling recycles Mon, Wed and Fri. Xinxing lists Tue and Thu recycling at participating stops." }
+
+[[district.weekday_service]]
+days = [2, 4]
+streams = ["garbage", "food", "recycling"]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6851453547&ddsPageID=LINEINFO"
+scope = { zh-Hant-TW = "新興線上光華、光華國小等站點收資源回收，復華站未排資收。", en = "The Xinxing route collects recycling at Shangguang and Guanghua Elementary School. Fuhua has no recycling service listed." }

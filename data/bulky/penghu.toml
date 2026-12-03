@@ -1,0 +1,102 @@
+area = "penghu"
+reviewed = "2026-12-03"
+sources = [
+  "https://www.penghu.gov.tw/ch/#v-pills-organ04",
+  "https://eservice.penghu.gov.tw/Service_Content.aspx?n=A7ECB1F9E8CAF76E&p=97081B9A59BC2357&s=224F2426BFCBC81C",
+  "https://www.gov.tw/News_Content_2_316373",
+  "https://www.penghu.gov.tw/Cmakun/index.jsp",
+  "https://data.moenv.gov.tw/dataset/detail/WR_S_04",
+]
+prepare = { zh-Hant-TW = "馬公市線上申辦須附一張能辨識清運地點的照片。也可電話登記或臨櫃辦理。其他鄉請先洽當地公所。", en = "For a Magong City online request, attach a photo that clearly shows the pickup location. You can also register by phone or in person. Elsewhere, contact your township office." }
+pickup = { zh-Hant-TW = "申請時確認放置地點與實際清運日期。馬公市公告的申辦處理時間為三至五天。", en = "Confirm where and when to put items out. Magong City lists three to five days to process an application." }
+
+[[channel]]
+kind = "directory"
+label = { zh-Hant-TW = "澎湖縣各鄉市公所", en = "Find a Penghu township or city office" }
+detail = { zh-Hant-TW = "在縣府網站的「鄉市公所」選擇所在地，詢問當地大型家具處理方式。", en = "Open the township and city offices section and ask the office for your address about bulky furniture." }
+target = "https://www.penghu.gov.tw/ch/#v-pills-organ04"
+source_url = "https://www.penghu.gov.tw/ch/#v-pills-organ04"
+
+[[channel]]
+kind = "online"
+label = { zh-Hant-TW = "馬公市大型家具線上申辦", en = "Request bulky collection online in Magong" }
+detail = { zh-Hant-TW = "選擇「線上申辦」，登入或註冊縣府會員後填寫申請，並附上清運地點的照片。", en = "Choose the online application and sign in to your county account or register. Complete the form and attach a photo of the pickup location." }
+target = "https://eservice.penghu.gov.tw/Service_Content.aspx?n=A7ECB1F9E8CAF76E&p=97081B9A59BC2357&s=224F2426BFCBC81C"
+source_url = "https://www.gov.tw/News_Content_2_316373"
+district = "馬公市"
+district_en = "Magong City"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "馬公市清潔隊電話登記", en = "Register by phone in Magong" }
+detail = { zh-Hant-TW = "撥分機 11 辦理市區大型家具或廢棄物清運。", en = "Ask for extension 11 to register bulky furniture or waste for collection in Magong City." }
+target = "tel:+88669212173;ext=11"
+source_url = "https://www.gov.tw/News_Content_2_316373"
+district = "馬公市"
+district_en = "Magong City"
+phone_display = "06-921-2173 #11"
+
+[[channel]]
+kind = "in_person"
+label = { zh-Hant-TW = "馬公市清潔隊櫃檯", en = "Apply at the Magong cleaning team office" }
+detail = { zh-Hant-TW = "到馬公市東衛里 600 號清潔隊櫃檯登記。", en = "Register at the city cleaning team office, 600 Dongwei Village, Magong City." }
+target = "https://www.penghu.gov.tw/Cmakun/index.jsp"
+source_url = "https://www.gov.tw/News_Content_2_316373"
+district = "馬公市"
+district_en = "Magong City"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "湖西鄉清潔隊洽詢", en = "Huxi cleaning team enquiries" }
+detail = { zh-Hant-TW = "向所在地清潔隊詢問該物品的收運方式、費用及可安排的時間。可洽分機 190–193。", en = "Ask your local cleaning team whether it accepts the item, what it costs and when it can collect it. Ask for an extension from 190 to 193." }
+target = "tel:+88669921731;ext=190"
+source_url = "https://data.moenv.gov.tw/dataset/detail/WR_S_04"
+district = "湖西鄉"
+district_en = "Huxi Township"
+phone_display = "06-9921731 #190"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "白沙鄉清潔隊洽詢", en = "Baisha cleaning team enquiries" }
+detail = { zh-Hant-TW = "向所在地清潔隊詢問該物品的收運方式、費用及可安排的時間。", en = "Ask your local cleaning team whether it accepts the item, what it costs and when it can collect it." }
+target = "tel:+88669931516"
+source_url = "https://data.moenv.gov.tw/dataset/detail/WR_S_04"
+district = "白沙鄉"
+district_en = "Baisha Township"
+phone_display = "06-9931516"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "望安鄉清潔隊洽詢", en = "Wang'an cleaning team enquiries" }
+detail = { zh-Hant-TW = "向所在地清潔隊詢問該物品的收運方式、費用及可安排的時間。", en = "Ask your local cleaning team whether it accepts the item, what it costs and when it can collect it." }
+target = "tel:+88669991313"
+source_url = "https://data.moenv.gov.tw/dataset/detail/WR_S_04"
+district = "望安鄉"
+district_en = "Wang'an Township"
+phone_display = "06-9991313"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "西嶼鄉清潔隊洽詢", en = "Xiyu cleaning team enquiries" }
+detail = { zh-Hant-TW = "向所在地清潔隊詢問該物品的收運方式、費用及可安排的時間。", en = "Ask your local cleaning team whether it accepts the item, what it costs and when it can collect it." }
+target = "tel:+88669982611;ext=53"
+source_url = "https://data.moenv.gov.tw/dataset/detail/WR_S_04"
+district = "西嶼鄉"
+district_en = "Xiyu Township"
+phone_display = "06-9982611 #53"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "七美鄉清潔隊洽詢", en = "Qimei cleaning team enquiries" }
+detail = { zh-Hant-TW = "向所在地清潔隊詢問該物品的收運方式、費用及可安排的時間。", en = "Ask your local cleaning team whether it accepts the item, what it costs and when it can collect it." }
+target = "tel:+88669971007;ext=34"
+source_url = "https://data.moenv.gov.tw/dataset/detail/WR_S_04"
+district = "七美鄉"
+district_en = "Qimei Township"
+phone_display = "06-9971007 #34"
+
+[[item_rule]]
+type = "furniture"
+district = "馬公市"
+guidance = { zh-Hant-TW = "線上申辦大型家具需附清運位置的照片。拍攝能辨識放置地點的畫面，登入或註冊後送件。", en = "Photograph the pickup location clearly for the Magong furniture application. Sign in or register before submitting." }
+source_url = "https://eservice.penghu.gov.tw/Service_Content.aspx?n=A7ECB1F9E8CAF76E&p=97081B9A59BC2357&s=224F2426BFCBC81C"

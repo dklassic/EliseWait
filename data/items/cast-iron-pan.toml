@@ -1,0 +1,15 @@
+schema_version = 1
+id = "cast-iron-pan"
+tags = ["cookware", "food-preparation", "household-goods", "metal", "metal-wares"]
+
+[names]
+en = "Cast-iron pan"
+zh-Hant-TW = "鑄鐵鍋"
+
+[aliases]
+en = ["cast iron skillet", "cast iron pot"]
+zh-Hant-TW = ["生鐵鍋", "鑄鐵平底鍋"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

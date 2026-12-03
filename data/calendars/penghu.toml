@@ -1,0 +1,106 @@
+area = "penghu"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=ROUTE"
+scope = { zh-Hant-TW = "請選擇鄉鎮市查看已核對的班表，依標示的路線與站點為準。", en = "Choose a township or city. Each timetable identifies the routes or stops it covers." }
+
+[[district]]
+name = "馬公市"
+name_en = "Magong City"
+weekdays = [1, 2, 3, 4, 5, 6, 7]
+streams = ["garbage", "food", "recycling"]
+partial_week = true
+route_dependent = true
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6351475096"
+scope = { zh-Hant-TW = "週一至六隨車收運，資收依路線，1 車週一三五、2 車週二四六。週日限試辦定點。", en = "Mon–Sat curbside pickups. Route 1 recycles Mon/Wed/Fri and route 2 Tue/Thu/Sat. Sunday has fixed trial stops." }
+
+[[district.weekday_service]]
+days = [2, 4, 6]
+streams = ["garbage", "food", "recycling"]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6851339042&ddsPageID=LINEINFO"
+scope = { zh-Hant-TW = "2 車沿線可交三類，例如馬公教會前 20:40。", en = "Route 2 takes all three streams, including 馬公教會前 at 20:40." }
+
+[[district.weekday_service]]
+days = [7]
+streams = ["garbage"]
+source_url = "https://www.penghu.gov.tw/ch/home.jsp?act=view&dataserno=202609040031&id=10089"
+scope = { zh-Hant-TW = "四處試辦站為城隍廟旁 13:30、西衛宸威殿 14:00、青雲大樓對面 14:30、龍行新城 15:00。公告僅確認垃圾。", en = "Trial stops include City God Temple 13:30, Chenwei Temple 14:00, opposite Qingyun Building 14:30, Longxing Xincheng 15:00. The city confirms garbage only." }
+effective_from = "2026-09-06"
+
+[[district]]
+name = "湖西鄉"
+name_en = "Huxi Township"
+weekdays = [1, 2, 3, 4, 5, 6]
+streams = ["garbage", "food", "recycling"]
+partial_week = true
+route_dependent = true
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6351475296"
+scope = { zh-Hant-TW = "X88510001 班表「北寮公廟東側旁」18:00。其他站點請另查。", en = "Route X88510001 · 北寮公廟東側旁, 18:00. Check other stops separately." }
+
+[[district.weekday_service]]
+days = [1, 3, 5]
+streams = ["garbage", "food"]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6351475296"
+scope = { zh-Hant-TW = "X88510001 班表「北寮公廟東側旁」18:00。其他站點請另查。", en = "Route X88510001 · 北寮公廟東側旁, 18:00. Check other stops separately." }
+
+[[district]]
+name = "白沙鄉"
+name_en = "Baisha Township"
+weekdays = [1, 2, 3, 4, 5, 6, 7]
+streams = ["garbage", "food", "recycling"]
+partial_week = true
+route_dependent = true
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6971475234"
+scope = { zh-Hant-TW = "X88410001 班表「小赤崁蜩鳴宮前」18:06。其他站點請另查。", en = "Route X88410001 · 小赤崁蜩鳴宮前, 18:06. Check other stops separately." }
+
+[[district.weekday_service]]
+days = [1, 2, 4, 5, 7]
+streams = ["garbage", "food"]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6971475234"
+scope = { zh-Hant-TW = "X88410001 班表「小赤崁蜩鳴宮前」18:06。其他站點請另查。", en = "Route X88410001 · 小赤崁蜩鳴宮前, 18:06. Check other stops separately." }
+
+[[district]]
+name = "西嶼鄉"
+name_en = "Xiyu Township"
+weekdays = [1, 2, 3, 4, 5, 6]
+streams = ["garbage", "food", "recycling"]
+partial_week = true
+route_dependent = true
+source_url = "https://www.penghu.gov.tw/Thsiyu/ch/home.jsp?id=100"
+scope = { zh-Hant-TW = "北區資收週一四、中區週二五、南區週三六。垃圾及廚餘已核對北區池西村陰陽宮 17:07，請查各站。", en = "North recycles Mon/Thu, central Tue/Fri and south Wed/Sat. The northern route confirms garbage and food scraps at 池西村陰陽宮, 17:07." }
+
+[[district.weekday_service]]
+days = [1, 4]
+streams = ["garbage", "food", "recycling"]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6611475165"
+scope = { zh-Hant-TW = "北區例如池西村陰陽宮 17:07 可交三類。", en = "Northern route · all three streams at 池西村陰陽宮, 17:07." }
+
+[[district]]
+name = "望安鄉"
+name_en = "Wang'an Township"
+weekdays = [1, 2, 3, 4, 5, 6]
+streams = ["garbage", "food", "recycling"]
+partial_week = true
+route_dependent = true
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6351475191"
+scope = { zh-Hant-TW = "X88210002 班表「西廟前碼頭旁」18:08。其他站點請另查。", en = "Route X88210002 · 西廟前碼頭旁, 18:08. Check other stops separately." }
+
+[[district.weekday_service]]
+days = [2, 4, 6]
+streams = ["garbage", "food"]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6351475191"
+scope = { zh-Hant-TW = "X88210002 班表「西廟前碼頭旁」18:08。其他站點請另查。", en = "Route X88210002 · 西廟前碼頭旁, 18:08. Check other stops separately." }
+
+[[district]]
+name = "七美鄉"
+name_en = "Qimei Township"
+weekdays = [1, 2, 3, 4, 5, 6]
+streams = ["garbage", "food", "recycling"]
+partial_week = true
+route_dependent = true
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6111475210"
+scope = { zh-Hant-TW = "X88320002 班表「東湖線」16:00。其他站點請另查。", en = "Route X88320002 · 東湖線, 16:00. Check other stops separately." }
+
+[[district.weekday_service]]
+days = [1, 3, 4, 6]
+streams = ["garbage", "food"]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6111475210"
+scope = { zh-Hant-TW = "X88320002 班表「東湖線」16:00。其他站點請另查。", en = "Route X88320002 · 東湖線, 16:00. Check other stops separately." }

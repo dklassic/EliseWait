@@ -1,0 +1,15 @@
+schema_version = 1
+id = "aluminum-pot"
+tags = ["cookware", "food-preparation", "household-goods", "metal", "metal-wares"]
+
+[names]
+en = "Aluminum pot"
+zh-Hant-TW = "鋁鍋"
+
+[aliases]
+en = ["aluminium pot", "aluminum saucepan"]
+zh-Hant-TW = ["鋁製鍋", "鋁製湯鍋"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

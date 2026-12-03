@@ -1,0 +1,15 @@
+schema_version = 1
+id = "cooking-oil"
+tags = ["food", "oil"]
+
+[names]
+en = "Used cooking oil"
+zh-Hant-TW = "廢食用油"
+
+[aliases]
+en = ["used frying oil", "waste cooking oil"]
+zh-Hant-TW = ["廢油炸油", "回鍋油"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

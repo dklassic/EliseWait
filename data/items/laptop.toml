@@ -1,0 +1,15 @@
+schema_version = 1
+id = "laptop"
+tags = ["computers", "electronics"]
+
+[names]
+en = "Laptop"
+zh-Hant-TW = "筆記型電腦"
+
+[aliases]
+en = ["notebook computer", "laptop computer"]
+zh-Hant-TW = ["筆電", "手提電腦"]
+
+[common_typos]
+en = ["laptpo"]
+zh-Hant-TW = []

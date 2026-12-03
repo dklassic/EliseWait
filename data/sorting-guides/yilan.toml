@@ -1,0 +1,405 @@
+area = "yilan"
+reviewed = 2026-12-03
+verdicts_from = 2026-12-03
+
+[[choice]]
+id = "paper"
+tags = ["paper"]
+label = { zh-Hant-TW = "廢紙、紙箱或紙容器", en = "Paper, cardboard or a food container" }
+source_url = "https://www.ilepb.gov.tw/FAQ/FAQContent.aspx?id=44"
+
+[[choice]]
+id = "plain-paper"
+tags = ["paper", "plain-paper"]
+parent = "paper"
+label = { zh-Hant-TW = "普通紙張或紙箱", en = "Ordinary paper and cardboard" }
+guidance = { zh-Hant-TW = "一般紙張、紙箱歸廢紙回收。縣內廢紙與餐飲紙容器分屬不同回收組別，排出前請查所在地路線。", en = "Separate ordinary paper for the local waste-paper collection. Yilan lists plain paper and paper food containers in different collection groups. Check your township route." }
+source_url = "https://opendata.e-land.gov.tw/dataset/117011-2016-12-20-1482211887"
+action = "trucks"
+stream = "recycling"
+listed_items = ["notebook", "paper-tea-canister", "business-card", "tissue-roll-core", "paper-bag", "office-paper", "cardboard-box", "phone-book", "book", "newspaper", "magazine", "paper-calendar", "paper-flyer", "paper-envelope"]
+match_tags = ["plain-paper"]
+
+[[choice]]
+id = "paper-container"
+tags = ["paper", "paper-tableware", "food-packaging"]
+parent = "paper"
+label = { zh-Hant-TW = "紙杯、紙碗或紙餐盒", en = "Paper cup, bowl or meal box" }
+guidance = { zh-Hant-TW = "先去除廚餘與雜物，清理紙餐具後依類別堆疊，交紙容器回收。", en = "Remove food and other materials, clean the paper tableware and stack it for paper-container recycling." }
+source_url = "https://www.ilepb.gov.tw/Jobs/01011/01/"
+action = "trucks"
+stream = "recycling"
+match_tags = ["paper-tableware", "drink-cartons"]
+
+[[choice]]
+id = "food"
+tags = ["food"]
+label = { zh-Hant-TW = "廚房剩食或食材殘渣", en = "Kitchen scraps" }
+source_url = "https://www.ilepb.gov.tw/Jobs/01011/%E5%AE%9C%E8%98%AD%E7%B8%A3%E4%B8%80%E8%88%AC%E6%B0%91%E7%9C%BE%E6%88%96%E5%AE%B6%E6%88%B6%E6%8E%92%E5%87%BA%E7%86%9F%E5%BB%9A%E9%A4%98%E5%8F%8A%E7%94%9F%E5%BB%9A%E9%A4%98%E5%88%86%E9%A1%9E%E6%8C%87%E5%BC%95.pdf"
+
+[[choice]]
+id = "food-cooked"
+tags = ["food"]
+parent = "food"
+label = { zh-Hant-TW = "熟飯麵或去骨熟肉", en = "Cooked rice, noodles or boneless meat" }
+guidance = { zh-Hant-TW = "去包裝、去骨、瀝乾，將煮熟的飯麵或肉交熟廚餘回收。", en = "Drain the food, remove packaging and bones, and give it to the cooked food-waste collection." }
+source_url = "https://www.ilepb.gov.tw/Jobs/01011/%E5%AE%9C%E8%98%AD%E7%B8%A3%E4%B8%80%E8%88%AC%E6%B0%91%E7%9C%BE%E6%88%96%E5%AE%B6%E6%88%B6%E6%8E%92%E5%87%BA%E7%86%9F%E5%BB%9A%E9%A4%98%E5%8F%8A%E7%94%9F%E5%BB%9A%E9%A4%98%E5%88%86%E9%A1%9E%E6%8C%87%E5%BC%95.pdf"
+action = "trucks"
+stream = "food"
+listed_items = ["cooked-rice", "noodles"]
+items = ["tofu"]
+
+[[choice]]
+id = "food-raw"
+tags = ["food", "food-scrap", "vegetable", "brewing-grounds"]
+parent = "food"
+label = { zh-Hant-TW = "蔬菜下腳料、咖啡渣或茶葉渣", en = "Vegetable trimmings, coffee grounds or loose tea leaves" }
+guidance = { zh-Hant-TW = "去掉茶包袋及其他外包裝。菜葉、一般水果皮、散茶渣與咖啡渣歸生廚餘。", en = "Remove tea bags and other packaging. Give vegetable scraps, ordinary fruit peel, loose tea leaves or coffee grounds to the raw food-waste collection." }
+source_url = "https://www.ilepb.gov.tw/Jobs/01011/%E5%AE%9C%E8%98%AD%E7%B8%A3%E4%B8%80%E8%88%AC%E6%B0%91%E7%9C%BE%E6%88%96%E5%AE%B6%E6%88%B6%E6%8E%92%E5%87%BA%E7%86%9F%E5%BB%9A%E9%A4%98%E5%8F%8A%E7%94%9F%E5%BB%9A%E9%A4%98%E5%88%86%E9%A1%9E%E6%8C%87%E5%BC%95.pdf"
+action = "trucks"
+stream = "food"
+listed_items = ["guava", "apple", "pear", "orange-peel", "vegetable-leaves", "tea-leaves", "coffee-grounds"]
+items = ["banana-peel", "watermelon-rind"]
+match_tags = ["soft-fruit", "raw-leaves", "raw-vegetables"]
+
+[[choice]]
+id = "food-excluded"
+tags = ["food", "food-scrap", "shells", "bones", "plant-fiber"]
+parent = "food"
+label = { zh-Hant-TW = "生肉、骨頭、蛋殼或筍殼", en = "Raw meat, bones, eggshells or bamboo shoot husks" }
+guidance = { zh-Hant-TW = "骨頭、海鮮殼、蛋殼、硬殼及硬果核、柔韌的柚子皮與葉殼，連同會結塊的食品粉末，依縣府表列交垃圾車。取出牙籤等食物夾雜物。", en = "The county lists bones, shells, fibrous peels and leaves, hard pits and powdered foods as general garbage. Remove cutlery and other foreign matter before handing over food scraps." }
+source_url = "https://www.ilepb.gov.tw/Jobs/01011/%E5%AE%9C%E8%98%AD%E7%B8%A3%E4%B8%80%E8%88%AC%E6%B0%91%E7%9C%BE%E6%88%96%E5%AE%B6%E6%88%B6%E6%8E%92%E5%87%BA%E7%86%9F%E5%BB%9A%E9%A4%98%E5%8F%8A%E7%94%9F%E5%BB%9A%E9%A4%98%E5%88%86%E9%A1%9E%E6%8C%87%E5%BC%95.pdf"
+action = "trucks"
+stream = "general"
+listed_items = ["animal-bones", "crab-shell", "fish-bones", "oyster-shell", "clam-shell", "shrimp-shell", "eggshell", "durian-rind", "coconut-shell", "peanut-shell", "corn-husk", "corn-cob", "dumpling-leaf", "bamboo-shoot-husk", "sugarcane-pulp", "pomelo-peel", "mango-stone", "milk-powder", "toothpick", "disposable-chopsticks"]
+match_tags = ["plant-fiber"]
+
+[[choice]]
+id = "oil"
+tags = ["oil"]
+label = { zh-Hant-TW = "廢食用油", en = "Used cooking oil" }
+guidance = { zh-Hant-TW = "廢食用油另裝入密封容器，交資源回收車。", en = "Seal spent cooking oil in a separate container and give it to the recycling truck." }
+source_url = "https://www.ilepb.gov.tw/Jobs/01011/%E5%AE%9C%E8%98%AD%E7%B8%A3%E4%B8%80%E8%88%AC%E6%B0%91%E7%9C%BE%E6%88%96%E5%AE%B6%E6%88%B6%E6%8E%92%E5%87%BA%E7%86%9F%E5%BB%9A%E9%A4%98%E5%8F%8A%E7%94%9F%E5%BB%9A%E9%A4%98%E5%88%86%E9%A1%9E%E6%8C%87%E5%BC%95.pdf"
+action = "trucks"
+stream = "recycling"
+listed_items = ["cooking-oil"]
+
+[[choice]]
+id = "glass"
+tags = ["glass"]
+label = { zh-Hant-TW = "玻璃瓶罐", en = "Glass bottles or jars" }
+guidance = { zh-Hant-TW = "玻璃瓶罐交所在地路線的玻璃回收班次。縣府將玻璃瓶與廢紙、舊衣列為同一收運組別。", en = "Take glass bottles and jars to the crew on the glass collection for your township route. The county groups glass bottles with plain paper and used clothing." }
+source_url = "https://www.ilepb.gov.tw/FAQ/FAQContent.aspx?id=44"
+action = "trucks"
+stream = "recycling"
+match_tags = ["food-glass-bottles"]
+
+[[choice]]
+id = "plastic"
+tags = ["plastic"]
+label = { zh-Hant-TW = "塑膠飲料杯、杯蓋或蛋盒", en = "Plastic beverage cup, lid or egg carton" }
+guidance = { zh-Hant-TW = "飲料塑膠杯、塑膠杯蓋與蛋盒請分出，清掉內容物後交回收車。", en = "Set these rigid plastic containers aside for the local recycling collection. Remove leftover food or drink before handing them over." }
+source_url = "https://www.ilepb.gov.tw/PubNews/PubNewsContent.aspx?id=3468"
+action = "trucks"
+stream = "recycling"
+match_tags = ["plastic-bottles", "plastic-trays"]
+
+[[choice]]
+id = "bulky"
+tags = ["furniture", "home-furnishing"]
+label = { zh-Hant-TW = "大型家戶家具或床墊", en = "Large household furniture or a mattress" }
+guidance = { zh-Hant-TW = "家戶家具搬出前請先聯絡所在地鄉鎮市清潔隊，確認申請方式、收運時間及費用。", en = "Check the procedure with your township cleaning team before moving household furniture outside. The township sets the collection time and any fee." }
+source_url = "https://www.ilepb.gov.tw/FAQ/FAQContent.aspx?id=12&p=1"
+action = "bulky"
+stream = "bulky"
+match_tags = ["furniture"]
+action_kind = "booking"
+
+[[choice]]
+id = "meat-raw"
+tags = ["food", "meat"]
+parent = "food"
+label = { zh-Hant-TW = "生肉或內臟", en = "Raw meat or organs" }
+guidance = { zh-Hant-TW = "生肉與內臟列為一般垃圾，包好交垃圾車。", en = "The guide excludes raw meat and organs from food waste. Bag them for the garbage truck." }
+source_url = "https://www.ilepb.gov.tw/Jobs/01011/%E5%AE%9C%E8%98%AD%E7%B8%A3%E4%B8%80%E8%88%AC%E6%B0%91%E7%9C%BE%E6%88%96%E5%AE%B6%E6%88%B6%E6%8E%92%E5%87%BA%E7%86%9F%E5%BB%9A%E9%A4%98%E5%8F%8A%E7%94%9F%E5%BB%9A%E9%A4%98%E5%88%86%E9%A1%9E%E6%8C%87%E5%BC%95.pdf"
+stream = "general"
+listed_items = ["meat-scraps"]
+condition = "raw"
+condition_names = { zh-Hant-TW = "生肉", en = "Uncooked" }
+
+[[choice]]
+id = "meat-cooked"
+tags = ["food", "food-scrap", "meat"]
+parent = "food"
+label = { zh-Hant-TW = "煮熟的剩肉", en = "Cooked leftover meat" }
+guidance = { zh-Hant-TW = "取出骨頭，將熟肉瀝乾交熟廚餘收集。", en = "Remove bones and drain the cooked meat for cooked-food collection." }
+source_url = "https://www.ilepb.gov.tw/Jobs/01011/%E5%AE%9C%E8%98%AD%E7%B8%A3%E4%B8%80%E8%88%AC%E6%B0%91%E7%9C%BE%E6%88%96%E5%AE%B6%E6%88%B6%E6%8E%92%E5%87%BA%E7%86%9F%E5%BB%9A%E9%A4%98%E5%8F%8A%E7%94%9F%E5%BB%9A%E9%A4%98%E5%88%86%E9%A1%9E%E6%8C%87%E5%BC%95.pdf"
+stream = "food"
+listed_items = ["meat-scraps"]
+condition = "cooked"
+condition_names = { zh-Hant-TW = "已煮熟", en = "Cooked" }
+
+[[choice]]
+id = "treated-paper"
+tags = ["paper", "treated-paper", "personal-care", "hygiene-products"]
+parent = "paper"
+label = { zh-Hant-TW = "處理過的紙張及衛生用品", en = "Treated paper and sanitary products" }
+guidance = { zh-Hant-TW = "複寫紙、蠟紙、貼紙底紙、感熱紙、使用後衛生紙與尿布列於不可回收項目。包好交垃圾車。", en = "The county excludes carbon paper, waxed sheets, release liners, thermal paper and sanitary paper products. Put them with household garbage." }
+source_url = "https://opendata.e-land.gov.tw/dataset/117011-2016-12-20-1482211887"
+stream = "general"
+listed_items = ["tissue", "diaper", "waxed-paper", "carbon-paper", "paper-lined-sticker-backing", "thermal-fax-paper", "gum-wrapper"]
+match_tags = ["treated-paper"]
+
+[[choice]]
+id = "metal-articles"
+tags = ["metal", "metal-wares"]
+label = { zh-Hant-TW = "金屬容器及金屬用品", en = "Metal containers and utensils" }
+guidance = { zh-Hant-TW = "清空容器並去除異材質附件，將金屬罐及可回收金屬用品交回收。", en = "Empty containers, separate non-metal fittings and hand the cans and accepted metal articles to recycling." }
+source_url = "https://opendata.e-land.gov.tw/dataset/117011-2016-12-20-1482211887"
+stream = "recycling"
+listed_items = ["cast-iron-pan", "steel-food-can", "aluminum-can", "aluminum-pot", "aluminum-basin", "metal-key", "umbrella-frame", "steel-biscuit-tin", "metal-fork", "metal-spoon", "metal-hanger", "metal-scissors"]
+match_tags = ["metal-cans", "metal-wares"]
+
+[[choice]]
+id = "other-plastic"
+tags = ["plastic", "packaging"]
+label = { zh-Hant-TW = "其他塑膠製品與包材", en = "Other plastics and packaging" }
+source_url = "https://opendata.e-land.gov.tw/dataset/117011-2016-12-20-1482211887"
+
+[[choice]]
+id = "excluded-plastics"
+tags = ["plastic", "packaging", "stationery", "hygiene-products"]
+parent = "other-plastic"
+label = { zh-Hant-TW = "不可回收的複合及小型塑膠品", en = "Excluded mixed and small plastic items" }
+guidance = { zh-Hant-TW = "指引排除這些材質或物品。將其放入一般垃圾，交垃圾車。", en = "The guide excludes these materials or articles from plastics recycling. Bag them for the garbage truck." }
+source_url = "https://opendata.e-land.gov.tw/dataset/117011-2016-12-20-1482211887"
+stream = "general"
+listed_items = ["packing-tape", "plastic-cling-film", "raincoat", "plastic-straw", "melamine-tableware", "dental-floss"]
+items = ["floss-pick", "ballpoint-pen-barrel", "ballpoint-pen-refill"]
+
+[[choice]]
+id = "plastic-products"
+tags = ["plastic", "rigid-plastic-goods"]
+parent = "other-plastic"
+label = { zh-Hant-TW = "可回收硬質塑膠用品", en = "Accepted rigid plastic articles" }
+guidance = { zh-Hant-TW = "將圖表列出的硬塑膠用品清空，拆除其他材質附件，再交回收。", en = "Empty the accepted rigid plastic item, remove other materials and give it to the recycling crew." }
+source_url = "https://opendata.e-land.gov.tw/dataset/117011-2016-12-20-1482211887"
+stream = "recycling"
+listed_items = ["plastic-flowerpot", "toothpaste-tube", "plastic-film-canister", "acrylic-sheet", "washbasin", "plastic-clothes-hanger", "plastic-laundry-basket", "plastic-drink-cup", "plastic-hose", "plastic-food-box", "plastic-bucket"]
+items = ["plastic-storage-box"]
+
+[[choice]]
+id = "foam-packaging"
+tags = ["plastic", "foam", "packaging"]
+parent = "other-plastic"
+label = { zh-Hant-TW = "乾淨保麗龍包材或餐盤", en = "Clean foam packaging or trays" }
+guidance = { zh-Hant-TW = "去除膠帶、食物和其他黏附物，將乾淨保麗龍交回收。", en = "Remove tape, food and attachments and hand the clean foam to recycling." }
+source_url = "https://opendata.e-land.gov.tw/dataset/117011-2016-12-20-1482211887"
+stream = "recycling"
+listed_items = ["packing-foam", "foam-food-tray"]
+
+[[choice]]
+id = "clean-bag"
+tags = ["plastic", "bags", "flexible-packaging"]
+parent = "other-plastic"
+label = { zh-Hant-TW = "乾淨塑膠袋", en = "Clean plastic bag" }
+guidance = { zh-Hant-TW = "清空單一材質且無油污的袋子，集中交回收車。", en = "Empty clean single-material bags and gather them for the recycling truck." }
+source_url = "https://opendata.e-land.gov.tw/dataset/117011-2016-12-20-1482211887"
+stream = "recycling"
+listed_items = ["plastic-bag"]
+condition = "clean"
+condition_names = { zh-Hant-TW = "乾淨單一材質", en = "Clean, single material" }
+
+[[choice]]
+id = "dirty-bag"
+tags = ["plastic", "bags", "flexible-packaging"]
+parent = "other-plastic"
+label = { zh-Hant-TW = "沾油或髒污的塑膠袋", en = "Soiled plastic bag" }
+guidance = { zh-Hant-TW = "曾盛裝油脂、湯汁而仍髒污的袋子放入一般垃圾。", en = "Use general garbage for bags still contaminated with grease, liquid or food." }
+source_url = "https://opendata.e-land.gov.tw/dataset/117011-2016-12-20-1482211887"
+stream = "general"
+listed_items = ["plastic-bag"]
+condition = "dirty"
+condition_names = { zh-Hant-TW = "髒污或殘留油漬", en = "Dirty or greasy" }
+
+[[choice]]
+id = "fabrics-luggage"
+tags = ["textile", "clothing", "footwear", "luggage"]
+label = { zh-Hant-TW = "衣物、鞋子與軟質行李袋", en = "Clothing, shoes and soft luggage" }
+source_url = "https://opendata.e-land.gov.tw/dataset/117011-2016-12-20-1482211887"
+
+[[choice]]
+id = "wearable"
+tags = ["textile", "clothing"]
+parent = "fabrics-luggage"
+label = { zh-Hant-TW = "可穿用的舊衣", en = "Wearable clothes" }
+guidance = { zh-Hant-TW = "洗淨晾乾後，將仍可穿用的衣服交舊衣回收。", en = "Wash and dry wearable clothes and give them to used-clothing collection." }
+source_url = "https://opendata.e-land.gov.tw/dataset/117011-2016-12-20-1482211887"
+stream = "recycling"
+match_tags = ["wearable-clothes"]
+condition = "wearable"
+condition_names = { zh-Hant-TW = "乾淨且可繼續穿", en = "Clean and wearable" }
+
+[[choice]]
+id = "excluded-clothing"
+tags = ["textile", "clothing", "footwear"]
+parent = "fabrics-luggage"
+label = { zh-Hant-TW = "鞋襪或填充玩具", en = "Shoes, socks or stuffed toys" }
+guidance = { zh-Hant-TW = "宜蘭舊衣類回收表排除鞋襪及填充玩具，廢棄時歸一般垃圾。", en = "The county excludes shoes, socks and stuffed toys from clothing collection. Discard them with general garbage." }
+source_url = "https://opendata.e-land.gov.tw/dataset/117011-2016-12-20-1482211887"
+stream = "general"
+listed_items = ["shoes", "socks", "stuffed-toy", "pillow", "curtain", "clothing-gloves"]
+match_tags = ["footwear"]
+
+[[choice]]
+id = "other-glass"
+tags = ["glass", "ceramic"]
+label = { zh-Hant-TW = "其他玻璃與陶瓷製品", en = "Other glass articles and ceramics" }
+source_url = "https://opendata.e-land.gov.tw/dataset/117011-2016-12-20-1482211887"
+
+[[choice]]
+id = "excluded-glass"
+tags = ["glass"]
+parent = "other-glass"
+label = { zh-Hant-TW = "耐熱玻璃與魚缸", en = "Heat-resistant glass and aquariums" }
+guidance = { zh-Hant-TW = "縣府明列魚缸與隔熱或強化玻璃不可當玻璃容器回收。分開包妥，較大件先向清潔隊確認清運。", en = "The county excludes aquariums and heat-resistant or tempered glass from glass recycling. Wrap separately and ask the crew about large pieces." }
+source_url = "https://opendata.e-land.gov.tw/dataset/117011-2016-12-20-1482211887"
+stream = "general"
+listed_items = ["glass-aquarium"]
+items = ["glass-cooking-pot"]
+action_kind = "consult"
+
+[[choice]]
+id = "electrical-equipment"
+tags = ["electronics", "appliance", "lighting"]
+label = { zh-Hant-TW = "電子用品、燈具與家電", en = "Electronics, lamps and appliances" }
+source_url = "https://opendata.e-land.gov.tw/dataset/117011-2016-12-20-1482211887"
+
+[[choice]]
+id = "information-equipment"
+tags = ["electronics", "communication-equipment"]
+parent = "electrical-equipment"
+label = { zh-Hant-TW = "電腦設備、手機及配件", en = "Computers, phones and accessories" }
+guidance = { zh-Hant-TW = "清除個人資料後，將指引收受的設備與配件分開交回收。", en = "Erase personal data and hand the accepted equipment and accessories to recycling separately." }
+source_url = "https://opendata.e-land.gov.tw/dataset/117011-2016-12-20-1482211887"
+stream = "recycling"
+listed_items = ["laptop", "computer-motherboard", "hard-drive", "computer-monitor", "printer", "keyboard", "mobile-phone", "phone-charger", "compact-disc", "computer-case", "computer-power-supply"]
+items = ["charging-cable"]
+
+[[choice]]
+id = "home-appliances"
+tags = ["appliance", "large-appliances"]
+parent = "electrical-equipment"
+label = { zh-Hant-TW = "大型家電", en = "Large household appliances" }
+guidance = { zh-Hant-TW = "更換家電時可請販售業者回收，或先聯絡清潔隊安排交付方式，再搬出。", en = "Arrange take-back with the appliance retailer or ask the cleaning team for collection arrangements before moving it outside." }
+source_url = "https://www.ilepb.gov.tw/FAQ/FAQContent.aspx?id=44"
+stream = "recycling"
+listed_items = ["refrigerator", "washing-machine", "air-conditioner", "television"]
+action_kind = "booking"
+
+[[choice]]
+id = "small-electrics"
+tags = ["electronics", "appliance", "small-appliances"]
+parent = "electrical-equipment"
+label = { zh-Hant-TW = "小型家電", en = "Small electrical appliances" }
+guidance = { zh-Hant-TW = "這些家用電器按小家電回收，交資源回收車或指定回收點。", en = "Hand the appliances to the recycling crew or a designated appliance collection point." }
+source_url = "https://opendata.e-land.gov.tw/dataset/117011-2016-12-20-1482211887"
+stream = "recycling"
+listed_items = ["hot-water-dispenser", "induction-cooker", "microwave-oven", "electric-fan", "rice-cooker", "hair-dryer", "dish-dryer", "coffee-maker", "electric-heater", "fax-machine"]
+items = ["toaster"]
+
+[[choice]]
+id = "excluded-small-electric"
+tags = ["electronics", "appliance"]
+parent = "electrical-equipment"
+label = { zh-Hant-TW = "影音光碟機", en = "DVD player" }
+guidance = { zh-Hant-TW = "縣府小家電分類表將影音光碟機排除於小家電回收。請先洽鄉鎮清潔隊確認交付方式。", en = "The county table excludes optical-disc players from its small-appliance collection. Contact the local crew about disposal." }
+source_url = "https://opendata.e-land.gov.tw/dataset/117011-2016-12-20-1482211887"
+stream = "general"
+listed_items = ["dvd-player"]
+action_kind = "consult"
+
+[[choice]]
+id = "cells-lamps"
+tags = ["lighting", "energy-storage"]
+parent = "electrical-equipment"
+label = { zh-Hant-TW = "電池及照明光源", en = "Batteries and lighting" }
+guidance = { zh-Hant-TW = "將電池與燈具分開，保護燈管避免破裂，單獨交資源回收。", en = "Separate batteries from lamps. Protect lamps against breakage and hand them to the recycling crew separately." }
+source_url = "https://opendata.e-land.gov.tw/dataset/117011-2016-12-20-1482211887"
+stream = "recycling"
+listed_items = ["fluorescent-tube", "compact-fluorescent"]
+
+[[choice]]
+id = "soft-luggage"
+tags = ["luggage"]
+parent = "fabrics-luggage"
+label = { zh-Hant-TW = "布面旅行袋或軟箱", en = "Soft travel bags and cases" }
+guidance = { zh-Hant-TW = "宜蘭塑膠回收表排除旅行袋。軟布面旅行箱無法分離不同材質時交一般垃圾。", en = "Yilan excludes travel bags from plastics recycling. A soft case with inseparable layers follows that general-garbage route." }
+source_url = "https://opendata.e-land.gov.tw/dataset/117011-2016-12-20-1482211887"
+stream = "general"
+items = ["suitcase"]
+condition = "fabric"
+condition_names = { zh-Hant-TW = "軟殼布面", en = "Soft fabric shell" }
+
+[[choice]]
+id = "ordinary-container-glass"
+tags = ["glass", "container"]
+parent = "other-glass"
+label = { zh-Hant-TW = "一般玻璃瓶罐與盛裝容器", en = "Ordinary container glass" }
+guidance = { zh-Hant-TW = "倒空瓶罐、清除殘蠟或食物，拆除塑膠與金屬配件。普通玻璃容器包妥交資源回收車。", en = "Empty the container, remove wax or food and take off non-glass fittings. Wrap ordinary container glass for recycling." }
+source_url = "https://opendata.e-land.gov.tw/dataset/117011-2016-12-20-1482211887"
+stream = "recycling"
+items = ["glass-baby-bottle", "glass-candle-jar"]
+
+[[choice]]
+id = "shards"
+tags = ["ceramic"]
+parent = "other-glass"
+label = { zh-Hant-TW = "廢陶瓷碎片", en = "Broken household ceramics" }
+guidance = { zh-Hant-TW = "分類表排除陶瓷餐具。個別包好碎片，標示內容並交清潔隊。", en = "The county excludes ceramic bowls and tableware. Wrap and label the fragments for handoff to the cleaning team." }
+source_url = "https://opendata.e-land.gov.tw/dataset/117011-2016-12-20-1482211887"
+stream = "general"
+items = ["ceramic-shards"]
+
+[[choice]]
+id = "copper-wire"
+tags = ["electrical-accessory", "cable"]
+parent = "electrical-equipment"
+label = { zh-Hant-TW = "包覆銅線的電源線", en = "Insulated copper electrical cords" }
+guidance = { zh-Hant-TW = "宜蘭將包覆銅線列為金屬回收。可分離的電源線依此交回收；無法拆分的整組插座先向清潔隊確認。", en = "Yilan lists insulated copper wire as recyclable metal. Recycle detachable power cords and ask the crew about inseparable sockets." }
+source_url = "https://opendata.e-land.gov.tw/dataset/117011-2016-12-20-1482211887"
+stream = "recycling"
+items = ["power-strip"]
+condition = "separated"
+condition_names = { zh-Hant-TW = "可分離的電線", en = "Separable cord" }
+
+[[choice]]
+id = "computer-other"
+tags = ["electronics", "computer-accessory"]
+parent = "electrical-equipment"
+label = { zh-Hant-TW = "未列入回收表的電腦周邊", en = "Unlisted computer peripherals" }
+guidance = { zh-Hant-TW = "資訊回收表僅收列舉的電腦設備，另將其他電腦零件排除。非表列的滑鼠作一般垃圾交付。", en = "The county separately lists accepted computer equipment and excludes other computer parts. A mouse falls outside the accepted list and goes with general garbage." }
+source_url = "https://opendata.e-land.gov.tw/dataset/117011-2016-12-20-1482211887"
+stream = "general"
+items = ["mouse"]
+
+[[choice]]
+id = "fruit-net"
+tags = ["foam", "flexible-packaging"]
+parent = "other-plastic"
+label = { zh-Hant-TW = "水果發泡包裝網", en = "Expanded-foam protective fruit net" }
+guidance = { zh-Hant-TW = "縣府收受廢包裝用發泡塑膠。若保護網為發泡塑膠，清除泥沙等異物後交回收。", en = "The county collects expanded plastic used as packaging. Remove dirt from a protective net made of expanded foam and give it to recycling." }
+source_url = "https://www.ilepb.gov.tw/Jobs/01011/"
+stream = "recycling"
+items = ["fruit-foam-net"]
+
+[[choice]]
+id = "excluded-telephone"
+tags = ["electronics", "communication-equipment"]
+parent = "electrical-equipment"
+label = { zh-Hant-TW = "市內電話機", en = "Landline telephone" }
+guidance = { zh-Hant-TW = "宜蘭小家電表將家用電話機排除。先向當地清潔隊確認一般廢棄物的交付方式。", en = "Yilan excludes landline telephones from its small-appliance table. Confirm disposal of the household unit with the local crew." }
+source_url = "https://opendata.e-land.gov.tw/dataset/117011-2016-12-20-1482211887"
+stream = "general"
+listed_items = ["landline-telephone"]
+action_kind = "consult"

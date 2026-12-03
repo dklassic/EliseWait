@@ -1,0 +1,15 @@
+schema_version = 1
+id = "plastic-cup-sealing-film"
+tags = ["film", "flexible-packaging", "food-packaging", "packaging", "plastic"]
+
+[names]
+en = "Drink cup sealing film"
+zh-Hant-TW = "手搖杯封膜"
+
+[aliases]
+en = ["bubble tea sealing film", "plastic cup seal"]
+zh-Hant-TW = ["飲料杯封膜", "杯口封膜"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

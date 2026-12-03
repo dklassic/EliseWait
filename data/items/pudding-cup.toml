@@ -1,0 +1,15 @@
+schema_version = 1
+id = "pudding-cup"
+tags = ["container", "food-packaging", "packaging", "plastic", "rigid-packaging"]
+
+[names]
+en = "Plastic pudding cup"
+zh-Hant-TW = "塑膠布丁杯"
+
+[aliases]
+en = ["pudding pot", "plastic pudding tub"]
+zh-Hant-TW = ["布丁盒", "布丁塑膠盒"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

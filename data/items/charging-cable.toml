@@ -1,0 +1,15 @@
+schema_version = 1
+id = "charging-cable"
+tags = ["cable", "components", "electrical-accessory", "electronics"]
+
+[names]
+en = "Charging cable"
+zh-Hant-TW = "充電線"
+
+[aliases]
+en = ["USB cable", "phone charging cable"]
+zh-Hant-TW = ["手機充電線", "USB線"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

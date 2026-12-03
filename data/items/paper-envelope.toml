@@ -1,0 +1,23 @@
+schema_version = 1
+id = "paper-envelope"
+tags = ["packaging", "paper", "plain-paper", "stationery"]
+
+[names]
+en = "Paper envelope"
+zh-Hant-TW = "紙信封"
+
+[aliases]
+en = ["envelope", "mailing envelope"]
+zh-Hant-TW = ["信封", "信封袋"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []
+
+[taiwanese]
+"批囊" = ["phue-lông"]
+"批殼" = ["phue-khak"]
+
+[hakka]
+"信封" = ["xin55 fung24", "sin11 fung53", "sin53 fung33", "sin53 fung11"]
+"信袋仔" = ["xin55 toi55 e31", "sin11 toi33 er55", "sin53 toi24 er53"]

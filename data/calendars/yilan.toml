@@ -1,0 +1,492 @@
+area = "yilan"
+source_url = "https://www.ilepb.gov.tw/FAQ/FAQContent.aspx?id=44"
+scope = { zh-Hant-TW = "一般沿街收運日期。每週三、六無例行沿街班；部分鄉鎮有另行公告的定點服務。", en = "Regular household street collection runs five days a week. Wednesday and Saturday have no regular street round. Some townships publish separate fixed-point hours." }
+weekdays = [1, 2, 4, 5, 7]
+streams = ["garbage", "food", "recycling"]
+
+[[recycling_group]]
+days = [1, 5]
+name = { zh-Hant-TW = "紙類、舊衣與玻璃瓶", en = "Paper, used clothing and glass bottles" }
+examples = { zh-Hant-TW = "普通紙張、舊衣服及玻璃瓶請分類交付。", en = "Separate plain paper, used clothing and glass bottles." }
+source_url = "https://www.ilepb.gov.tw/FAQ/FAQContent.aspx?id=44"
+
+[[recycling_group]]
+days = [2, 4, 7]
+name = { zh-Hant-TW = "紙容器及其他回收物", en = "Paper containers and other recyclables" }
+examples = { zh-Hant-TW = "紙杯、紙餐盒及其他應回收物。", en = "Paper cups, paper meal boxes and other accepted recyclables." }
+source_url = "https://www.ilepb.gov.tw/FAQ/FAQContent.aspx?id=44"
+
+[[exception]]
+dates = ["2026-02-17", "2026-02-18"]
+status = "suspended"
+source_url = "https://www.ilepb.gov.tw/News/NewsContent.aspx?cp=10&id=3949&p=1"
+note = { zh-Hant-TW = "年初一、初二全縣暫停收運垃圾。", en = "The county suspends garbage collection on the first two days of Lunar New Year." }
+
+[[district]]
+name = "宜蘭市"
+name_en = "Yilan City"
+source_url = "https://www.ilepb.gov.tw/FAQ/FAQContent.aspx?id=44"
+scope = { zh-Hant-TW = "一般沿街收運日期。每週三、六無例行沿街班；部分鄉鎮有另行公告的定點服務。", en = "Regular household street collection runs five days a week. Wednesday and Saturday have no regular street round. Some townships publish separate fixed-point hours." }
+weekdays = [1, 2, 4, 5, 7]
+streams = ["garbage", "food", "recycling"]
+
+[[district.recycling_group]]
+days = [1, 5]
+name = { zh-Hant-TW = "紙類、舊衣與玻璃瓶", en = "Paper, used clothing and glass bottles" }
+examples = { zh-Hant-TW = "普通紙張、舊衣服及玻璃瓶請分類交付。", en = "Separate plain paper, used clothing and glass bottles." }
+source_url = "https://www.ilepb.gov.tw/FAQ/FAQContent.aspx?id=44"
+
+[[district.recycling_group]]
+days = [2, 4, 7]
+name = { zh-Hant-TW = "紙容器及其他回收物", en = "Paper containers and other recyclables" }
+examples = { zh-Hant-TW = "紙杯、紙餐盒及其他應回收物。", en = "Paper cups, paper meal boxes and other accepted recyclables." }
+source_url = "https://www.ilepb.gov.tw/FAQ/FAQContent.aspx?id=44"
+
+[[district.exception]]
+dates = ["2026-02-14"]
+status = "special"
+source_url = "https://www.ilepb.gov.tw/News/NewsContent.aspx?cp=10&id=3949&p=1"
+note = { zh-Hant-TW = "依平常時間加開垃圾收運。", en = "An extra garbage round follows the usual local times." }
+
+[[district.exception]]
+dates = ["2026-02-16"]
+status = "special"
+source_url = "https://www.ilepb.gov.tw/News/NewsContent.aspx?cp=10&id=3949&p=1"
+note = { zh-Hant-TW = "09:00起收運，15:00起再收一般垃圾。夜間班停開。", en = "Collection begins at 09:00. The additional 15:00 round takes general waste only. Evening service is suspended." }
+
+[[district.exception]]
+dates = ["2026-02-19"]
+status = "special"
+source_url = "https://www.ilepb.gov.tw/News/NewsContent.aspx?cp=10&id=3949&p=1"
+note = { zh-Hant-TW = "依平常時間加班收運垃圾。", en = "An extra garbage round follows the usual timetable." }
+
+[[district.exception]]
+dates = ["2026-02-20"]
+status = "special"
+source_url = "https://www.ilepb.gov.tw/News/NewsContent.aspx?cp=10&id=3949&p=1"
+note = { zh-Hant-TW = "沿街班停開。和睦路定點於6:30至9:00收運。", en = "Street collection is suspended. The Hemu Road fixed point opens from 06:30 to 09:00." }
+
+[[district]]
+name = "羅東鎮"
+name_en = "Luodong"
+source_url = "https://www.ilepb.gov.tw/FAQ/FAQContent.aspx?id=44"
+scope = { zh-Hant-TW = "一般沿街收運日期。每週三、六無例行沿街班；部分鄉鎮有另行公告的定點服務。", en = "Regular household street collection runs five days a week. Wednesday and Saturday have no regular street round. Some townships publish separate fixed-point hours." }
+weekdays = [1, 2, 4, 5, 7]
+streams = ["garbage", "food", "recycling"]
+
+[[district.recycling_group]]
+days = [1, 5]
+name = { zh-Hant-TW = "紙類、舊衣與玻璃瓶", en = "Paper, used clothing and glass bottles" }
+examples = { zh-Hant-TW = "普通紙張、舊衣服及玻璃瓶請分類交付。", en = "Separate plain paper, used clothing and glass bottles." }
+source_url = "https://www.ilepb.gov.tw/FAQ/FAQContent.aspx?id=44"
+
+[[district.recycling_group]]
+days = [2, 4, 7]
+name = { zh-Hant-TW = "紙容器及其他回收物", en = "Paper containers and other recyclables" }
+examples = { zh-Hant-TW = "紙杯、紙餐盒及其他應回收物。", en = "Paper cups, paper meal boxes and other accepted recyclables." }
+source_url = "https://www.ilepb.gov.tw/FAQ/FAQContent.aspx?id=44"
+
+[[district.exception]]
+dates = ["2026-02-15", "2026-02-16", "2026-02-22"]
+status = "special"
+source_url = "https://www.ilepb.gov.tw/News/NewsContent.aspx?cp=10&id=3949&p=1"
+note = { zh-Hant-TW = "10:00起加班收運，夜間班停開。", en = "An extra garbage round starts at 10:00. Evening service is suspended." }
+
+[[district.exception]]
+dates = ["2026-02-19", "2026-02-20"]
+status = "special"
+source_url = "https://www.ilepb.gov.tw/News/NewsContent.aspx?cp=10&id=3949&p=1"
+note = { zh-Hant-TW = "指定定點收垃圾，夜間班停開。請查公告站點時間。", en = "Timed fixed points accept garbage. Evening routes are suspended. Check the notice for times." }
+
+[[district]]
+name = "頭城鎮"
+name_en = "Toucheng"
+source_url = "https://www.ilepb.gov.tw/FAQ/FAQContent.aspx?id=44"
+scope = { zh-Hant-TW = "一般沿街收運日期。每週三、六無例行沿街班；部分鄉鎮有另行公告的定點服務。", en = "Regular household street collection runs five days a week. Wednesday and Saturday have no regular street round. Some townships publish separate fixed-point hours." }
+weekdays = [1, 2, 4, 5, 7]
+streams = ["garbage", "food", "recycling"]
+
+[[district.recycling_group]]
+days = [1, 5]
+name = { zh-Hant-TW = "紙類、舊衣與玻璃瓶", en = "Paper, used clothing and glass bottles" }
+examples = { zh-Hant-TW = "普通紙張、舊衣服及玻璃瓶請分類交付。", en = "Separate plain paper, used clothing and glass bottles." }
+source_url = "https://www.ilepb.gov.tw/FAQ/FAQContent.aspx?id=44"
+
+[[district.recycling_group]]
+days = [2, 4, 7]
+name = { zh-Hant-TW = "紙容器及其他回收物", en = "Paper containers and other recyclables" }
+examples = { zh-Hant-TW = "紙杯、紙餐盒及其他應回收物。", en = "Paper cups, paper meal boxes and other accepted recyclables." }
+source_url = "https://www.ilepb.gov.tw/FAQ/FAQContent.aspx?id=44"
+
+[[district.exception]]
+dates = ["2026-02-14"]
+status = "special"
+source_url = "https://www.ilepb.gov.tw/News/NewsContent.aspx?cp=10&id=3949&p=1"
+note = { zh-Hant-TW = "依平常時間加開垃圾收運。", en = "An extra garbage round follows the usual local times." }
+
+[[district.exception]]
+dates = ["2026-02-16", "2026-02-21"]
+status = "special"
+source_url = "https://www.ilepb.gov.tw/News/NewsContent.aspx?cp=10&id=3949&p=1"
+note = { zh-Hant-TW = "08:00起加班收運，夜間班停開。", en = "An extra garbage round starts at 08:00. Evening service is suspended." }
+
+[[district.exception]]
+dates = ["2026-02-19", "2026-02-20"]
+status = "suspended"
+source_url = "https://www.ilepb.gov.tw/News/NewsContent.aspx?cp=10&id=3949&p=1"
+note = { zh-Hant-TW = "本日沿街班停收。定點服務依鄉鎮公告。", en = "Street collection is suspended. Check the township notice for fixed-point hours." }
+
+[[district]]
+name = "員山鄉"
+name_en = "Yuanshan"
+source_url = "https://www.ilepb.gov.tw/FAQ/FAQContent.aspx?id=44"
+scope = { zh-Hant-TW = "一般沿街收運日期。每週三、六無例行沿街班；部分鄉鎮有另行公告的定點服務。", en = "Regular household street collection runs five days a week. Wednesday and Saturday have no regular street round. Some townships publish separate fixed-point hours." }
+weekdays = [1, 2, 4, 5, 7]
+streams = ["garbage", "food", "recycling"]
+
+[[district.recycling_group]]
+days = [1, 5]
+name = { zh-Hant-TW = "紙類、舊衣與玻璃瓶", en = "Paper, used clothing and glass bottles" }
+examples = { zh-Hant-TW = "普通紙張、舊衣服及玻璃瓶請分類交付。", en = "Separate plain paper, used clothing and glass bottles." }
+source_url = "https://www.ilepb.gov.tw/FAQ/FAQContent.aspx?id=44"
+
+[[district.recycling_group]]
+days = [2, 4, 7]
+name = { zh-Hant-TW = "紙容器及其他回收物", en = "Paper containers and other recyclables" }
+examples = { zh-Hant-TW = "紙杯、紙餐盒及其他應回收物。", en = "Paper cups, paper meal boxes and other accepted recyclables." }
+source_url = "https://www.ilepb.gov.tw/FAQ/FAQContent.aspx?id=44"
+
+[[district.exception]]
+dates = ["2026-02-15", "2026-02-16"]
+status = "special"
+source_url = "https://www.ilepb.gov.tw/News/NewsContent.aspx?cp=10&id=3949&p=1"
+note = { zh-Hant-TW = "10:00起加班收運，夜間班停開。", en = "An extra garbage round starts at 10:00. Evening service is suspended." }
+
+[[district.exception]]
+dates = ["2026-02-19", "2026-02-21"]
+status = "special"
+source_url = "https://www.ilepb.gov.tw/News/NewsContent.aspx?cp=10&id=3949&p=1"
+note = { zh-Hant-TW = "09:00起加班收運，夜間班停開。", en = "An extra garbage round starts at 09:00. Evening service is suspended." }
+
+[[district.exception]]
+dates = ["2026-02-20"]
+status = "suspended"
+source_url = "https://www.ilepb.gov.tw/News/NewsContent.aspx?cp=10&id=3949&p=1"
+note = { zh-Hant-TW = "本日沿街班停收。定點服務依鄉鎮公告。", en = "Street collection is suspended. Check the township notice for fixed-point hours." }
+
+[[district]]
+name = "三星鄉"
+name_en = "Sanxing"
+source_url = "https://www.ilepb.gov.tw/FAQ/FAQContent.aspx?id=44"
+scope = { zh-Hant-TW = "一般沿街收運日期。每週三、六無例行沿街班；部分鄉鎮有另行公告的定點服務。", en = "Regular household street collection runs five days a week. Wednesday and Saturday have no regular street round. Some townships publish separate fixed-point hours." }
+weekdays = [1, 2, 4, 5, 7]
+streams = ["garbage", "food", "recycling"]
+
+[[district.recycling_group]]
+days = [1, 5]
+name = { zh-Hant-TW = "紙類、舊衣與玻璃瓶", en = "Paper, used clothing and glass bottles" }
+examples = { zh-Hant-TW = "普通紙張、舊衣服及玻璃瓶請分類交付。", en = "Separate plain paper, used clothing and glass bottles." }
+source_url = "https://www.ilepb.gov.tw/FAQ/FAQContent.aspx?id=44"
+
+[[district.recycling_group]]
+days = [2, 4, 7]
+name = { zh-Hant-TW = "紙容器及其他回收物", en = "Paper containers and other recyclables" }
+examples = { zh-Hant-TW = "紙杯、紙餐盒及其他應回收物。", en = "Paper cups, paper meal boxes and other accepted recyclables." }
+source_url = "https://www.ilepb.gov.tw/FAQ/FAQContent.aspx?id=44"
+
+[[district.exception]]
+dates = ["2026-02-16", "2026-02-21", "2026-02-22"]
+status = "special"
+source_url = "https://www.ilepb.gov.tw/News/NewsContent.aspx?cp=10&id=3949&p=1"
+note = { zh-Hant-TW = "08:00起加班收運，夜間班停開。", en = "An extra garbage round starts at 08:00. Evening service is suspended." }
+
+[[district.exception]]
+dates = ["2026-02-19", "2026-02-20"]
+status = "suspended"
+source_url = "https://www.ilepb.gov.tw/News/NewsContent.aspx?cp=10&id=3949&p=1"
+note = { zh-Hant-TW = "本日沿街班停收。定點服務依鄉鎮公告。", en = "Street collection is suspended. Check the township notice for fixed-point hours." }
+
+[[district]]
+name = "冬山鄉"
+name_en = "Dongshan"
+source_url = "https://www.ilepb.gov.tw/FAQ/FAQContent.aspx?id=44"
+scope = { zh-Hant-TW = "一般沿街收運日期。每週三、六無例行沿街班；部分鄉鎮有另行公告的定點服務。", en = "Regular household street collection runs five days a week. Wednesday and Saturday have no regular street round. Some townships publish separate fixed-point hours." }
+weekdays = [1, 2, 4, 5, 7]
+streams = ["garbage", "food", "recycling"]
+
+[[district.recycling_group]]
+days = [1, 5]
+name = { zh-Hant-TW = "紙類、舊衣與玻璃瓶", en = "Paper, used clothing and glass bottles" }
+examples = { zh-Hant-TW = "普通紙張、舊衣服及玻璃瓶請分類交付。", en = "Separate plain paper, used clothing and glass bottles." }
+source_url = "https://www.ilepb.gov.tw/FAQ/FAQContent.aspx?id=44"
+
+[[district.recycling_group]]
+days = [2, 4, 7]
+name = { zh-Hant-TW = "紙容器及其他回收物", en = "Paper containers and other recyclables" }
+examples = { zh-Hant-TW = "紙杯、紙餐盒及其他應回收物。", en = "Paper cups, paper meal boxes and other accepted recyclables." }
+source_url = "https://www.ilepb.gov.tw/FAQ/FAQContent.aspx?id=44"
+
+[[district.exception]]
+dates = ["2026-02-11", "2026-02-14"]
+status = "special"
+source_url = "https://www.ilepb.gov.tw/News/NewsContent.aspx?cp=10&id=3949&p=1"
+note = { zh-Hant-TW = "16:30起加班收運，夜間班停開。", en = "An extra garbage round starts at 16:30. Evening service is suspended." }
+
+[[district.exception]]
+dates = ["2026-02-15"]
+status = "special"
+source_url = "https://www.ilepb.gov.tw/News/NewsContent.aspx?cp=10&id=3949&p=1"
+note = { zh-Hant-TW = "14:00起加班收運，夜間班停開。", en = "An extra garbage round starts at 14:00. Evening service is suspended." }
+
+[[district.exception]]
+dates = ["2026-02-16", "2026-02-21"]
+status = "special"
+source_url = "https://www.ilepb.gov.tw/News/NewsContent.aspx?cp=10&id=3949&p=1"
+note = { zh-Hant-TW = "09:00起加班收運，夜間班停開。", en = "An extra garbage round starts at 09:00. Evening service is suspended." }
+
+[[district.exception]]
+dates = ["2026-02-19", "2026-02-20"]
+status = "suspended"
+source_url = "https://www.ilepb.gov.tw/News/NewsContent.aspx?cp=10&id=3949&p=1"
+note = { zh-Hant-TW = "本日沿街班停收。定點服務依鄉鎮公告。", en = "Street collection is suspended. Check the township notice for fixed-point hours." }
+
+[[district]]
+name = "蘇澳鎮"
+name_en = "Su’ao"
+source_url = "https://www.ilepb.gov.tw/FAQ/FAQContent.aspx?id=44"
+scope = { zh-Hant-TW = "一般沿街收運日期。每週三、六無例行沿街班；部分鄉鎮有另行公告的定點服務。", en = "Regular household street collection runs five days a week. Wednesday and Saturday have no regular street round. Some townships publish separate fixed-point hours." }
+weekdays = [1, 2, 4, 5, 7]
+streams = ["garbage", "food", "recycling"]
+
+[[district.recycling_group]]
+days = [1, 5]
+name = { zh-Hant-TW = "紙類、舊衣與玻璃瓶", en = "Paper, used clothing and glass bottles" }
+examples = { zh-Hant-TW = "普通紙張、舊衣服及玻璃瓶請分類交付。", en = "Separate plain paper, used clothing and glass bottles." }
+source_url = "https://www.ilepb.gov.tw/FAQ/FAQContent.aspx?id=44"
+
+[[district.recycling_group]]
+days = [2, 4, 7]
+name = { zh-Hant-TW = "紙容器及其他回收物", en = "Paper containers and other recyclables" }
+examples = { zh-Hant-TW = "紙杯、紙餐盒及其他應回收物。", en = "Paper cups, paper meal boxes and other accepted recyclables." }
+source_url = "https://www.ilepb.gov.tw/FAQ/FAQContent.aspx?id=44"
+
+[[district.exception]]
+dates = ["2026-02-14"]
+status = "special"
+source_url = "https://www.ilepb.gov.tw/News/NewsContent.aspx?cp=10&id=3949&p=1"
+note = { zh-Hant-TW = "依平常時間加開垃圾收運。", en = "An extra garbage round follows the usual local times." }
+
+[[district.exception]]
+dates = ["2026-02-16", "2026-02-21"]
+status = "special"
+source_url = "https://www.ilepb.gov.tw/News/NewsContent.aspx?cp=10&id=3949&p=1"
+note = { zh-Hant-TW = "08:00起加班收運，夜間班停開。", en = "An extra garbage round starts at 08:00. Evening service is suspended." }
+
+[[district.exception]]
+dates = ["2026-02-19"]
+status = "special"
+source_url = "https://www.ilepb.gov.tw/News/NewsContent.aspx?cp=10&id=3949&p=1"
+note = { zh-Hant-TW = "指定定點收垃圾，夜間班停開。請查公告站點時間。", en = "Timed fixed points accept garbage. Evening routes are suspended. Check the notice for times." }
+
+[[district.exception]]
+dates = ["2026-02-20"]
+status = "suspended"
+source_url = "https://www.ilepb.gov.tw/News/NewsContent.aspx?cp=10&id=3949&p=1"
+note = { zh-Hant-TW = "本日沿街班停收。定點服務依鄉鎮公告。", en = "Street collection is suspended. Check the township notice for fixed-point hours." }
+
+[[district]]
+name = "礁溪鄉"
+name_en = "Jiaoxi"
+source_url = "https://www.ilepb.gov.tw/FAQ/FAQContent.aspx?id=44"
+scope = { zh-Hant-TW = "一般沿街收運日期。每週三、六無例行沿街班；部分鄉鎮有另行公告的定點服務。", en = "Regular household street collection runs five days a week. Wednesday and Saturday have no regular street round. Some townships publish separate fixed-point hours." }
+weekdays = [1, 2, 4, 5, 7]
+streams = ["garbage", "food", "recycling"]
+
+[[district.recycling_group]]
+days = [1, 5]
+name = { zh-Hant-TW = "紙類、舊衣與玻璃瓶", en = "Paper, used clothing and glass bottles" }
+examples = { zh-Hant-TW = "普通紙張、舊衣服及玻璃瓶請分類交付。", en = "Separate plain paper, used clothing and glass bottles." }
+source_url = "https://www.ilepb.gov.tw/FAQ/FAQContent.aspx?id=44"
+
+[[district.recycling_group]]
+days = [2, 4, 7]
+name = { zh-Hant-TW = "紙容器及其他回收物", en = "Paper containers and other recyclables" }
+examples = { zh-Hant-TW = "紙杯、紙餐盒及其他應回收物。", en = "Paper cups, paper meal boxes and other accepted recyclables." }
+source_url = "https://www.ilepb.gov.tw/FAQ/FAQContent.aspx?id=44"
+
+[[district.exception]]
+dates = ["2026-02-16"]
+status = "special"
+source_url = "https://www.ilepb.gov.tw/News/NewsContent.aspx?cp=10&id=3949&p=1"
+note = { zh-Hant-TW = "08:00起收運，下午另加一趟，晚上停收。", en = "Collection begins at 08:00, with an extra afternoon round and no evening service." }
+
+[[district.exception]]
+dates = ["2026-02-19"]
+status = "special"
+source_url = "https://www.ilepb.gov.tw/News/NewsContent.aspx?cp=10&id=3949&p=1"
+note = { zh-Hant-TW = "08:00起加班收運，夜間班停開。", en = "An extra garbage round starts at 08:00. Evening service is suspended." }
+
+[[district.exception]]
+dates = ["2026-02-20"]
+status = "special"
+source_url = "https://www.ilepb.gov.tw/News/NewsContent.aspx?cp=10&id=3949&p=1"
+note = { zh-Hant-TW = "依平常時間加班收運垃圾。", en = "An extra garbage round follows the usual timetable." }
+
+[[district]]
+name = "壯圍鄉"
+name_en = "Zhuangwei"
+source_url = "https://www.ilepb.gov.tw/FAQ/FAQContent.aspx?id=44"
+scope = { zh-Hant-TW = "一般沿街收運日期。每週三、六無例行沿街班；部分鄉鎮有另行公告的定點服務。", en = "Regular household street collection runs five days a week. Wednesday and Saturday have no regular street round. Some townships publish separate fixed-point hours." }
+weekdays = [1, 2, 4, 5, 7]
+streams = ["garbage", "food", "recycling"]
+
+[[district.recycling_group]]
+days = [1, 5]
+name = { zh-Hant-TW = "紙類、舊衣與玻璃瓶", en = "Paper, used clothing and glass bottles" }
+examples = { zh-Hant-TW = "普通紙張、舊衣服及玻璃瓶請分類交付。", en = "Separate plain paper, used clothing and glass bottles." }
+source_url = "https://www.ilepb.gov.tw/FAQ/FAQContent.aspx?id=44"
+
+[[district.recycling_group]]
+days = [2, 4, 7]
+name = { zh-Hant-TW = "紙容器及其他回收物", en = "Paper containers and other recyclables" }
+examples = { zh-Hant-TW = "紙杯、紙餐盒及其他應回收物。", en = "Paper cups, paper meal boxes and other accepted recyclables." }
+source_url = "https://www.ilepb.gov.tw/FAQ/FAQContent.aspx?id=44"
+
+[[district.exception]]
+dates = ["2026-02-14"]
+status = "special"
+source_url = "https://www.ilepb.gov.tw/News/NewsContent.aspx?cp=10&id=3949&p=1"
+note = { zh-Hant-TW = "依平常時間加開垃圾收運。", en = "An extra garbage round follows the usual local times." }
+
+[[district.exception]]
+dates = ["2026-02-16", "2026-02-21"]
+status = "special"
+source_url = "https://www.ilepb.gov.tw/News/NewsContent.aspx?cp=10&id=3949&p=1"
+note = { zh-Hant-TW = "08:00起加班收運，夜間班停開。", en = "An extra garbage round starts at 08:00. Evening service is suspended." }
+
+[[district.exception]]
+dates = ["2026-02-19", "2026-02-20"]
+status = "suspended"
+source_url = "https://www.ilepb.gov.tw/News/NewsContent.aspx?cp=10&id=3949&p=1"
+note = { zh-Hant-TW = "本日沿街班停收。定點服務依鄉鎮公告。", en = "Street collection is suspended. Check the township notice for fixed-point hours." }
+
+[[district]]
+name = "五結鄉"
+name_en = "Wujie"
+source_url = "https://www.ilepb.gov.tw/FAQ/FAQContent.aspx?id=44"
+scope = { zh-Hant-TW = "一般沿街收運日期。每週三、六無例行沿街班；部分鄉鎮有另行公告的定點服務。", en = "Regular household street collection runs five days a week. Wednesday and Saturday have no regular street round. Some townships publish separate fixed-point hours." }
+weekdays = [1, 2, 4, 5, 7]
+streams = ["garbage", "food", "recycling"]
+
+[[district.recycling_group]]
+days = [1, 5]
+name = { zh-Hant-TW = "紙類、舊衣與玻璃瓶", en = "Paper, used clothing and glass bottles" }
+examples = { zh-Hant-TW = "普通紙張、舊衣服及玻璃瓶請分類交付。", en = "Separate plain paper, used clothing and glass bottles." }
+source_url = "https://www.ilepb.gov.tw/FAQ/FAQContent.aspx?id=44"
+
+[[district.recycling_group]]
+days = [2, 4, 7]
+name = { zh-Hant-TW = "紙容器及其他回收物", en = "Paper containers and other recyclables" }
+examples = { zh-Hant-TW = "紙杯、紙餐盒及其他應回收物。", en = "Paper cups, paper meal boxes and other accepted recyclables." }
+source_url = "https://www.ilepb.gov.tw/FAQ/FAQContent.aspx?id=44"
+
+[[district.exception]]
+dates = ["2026-02-14", "2026-02-22"]
+status = "special"
+source_url = "https://www.ilepb.gov.tw/News/NewsContent.aspx?cp=10&id=3949&p=1"
+note = { zh-Hant-TW = "12:00起加班收運，夜間班停開。", en = "An extra garbage round starts at 12:00. Evening service is suspended." }
+
+[[district.exception]]
+dates = ["2026-02-15"]
+status = "special"
+source_url = "https://www.ilepb.gov.tw/News/NewsContent.aspx?cp=10&id=3949&p=1"
+note = { zh-Hant-TW = "10:00起加班收運，夜間班停開。", en = "An extra garbage round starts at 10:00. Evening service is suspended." }
+
+[[district.exception]]
+dates = ["2026-02-16", "2026-02-21"]
+status = "special"
+source_url = "https://www.ilepb.gov.tw/News/NewsContent.aspx?cp=10&id=3949&p=1"
+note = { zh-Hant-TW = "08:00起收運；指定定點08:00至15:00開放，夜間停收。", en = "Collection begins at 08:00. Designated fixed points open 08:00–15:00. Evening service is suspended." }
+
+[[district.exception]]
+dates = ["2026-02-19", "2026-02-20"]
+status = "suspended"
+source_url = "https://www.ilepb.gov.tw/News/NewsContent.aspx?cp=10&id=3949&p=1"
+note = { zh-Hant-TW = "本日沿街班停收。定點服務依鄉鎮公告。", en = "Street collection is suspended. Check the township notice for fixed-point hours." }
+
+[[district]]
+name = "大同鄉"
+name_en = "Datong"
+source_url = "https://www.ilepb.gov.tw/FAQ/FAQContent.aspx?id=44"
+scope = { zh-Hant-TW = "一般沿街收運日期。每週三、六無例行沿街班；部分鄉鎮有另行公告的定點服務。", en = "Regular household street collection runs five days a week. Wednesday and Saturday have no regular street round. Some townships publish separate fixed-point hours." }
+weekdays = [1, 2, 4, 5, 7]
+streams = ["garbage", "food", "recycling"]
+
+[[district.recycling_group]]
+days = [1, 5]
+name = { zh-Hant-TW = "紙類、舊衣與玻璃瓶", en = "Paper, used clothing and glass bottles" }
+examples = { zh-Hant-TW = "普通紙張、舊衣服及玻璃瓶請分類交付。", en = "Separate plain paper, used clothing and glass bottles." }
+source_url = "https://www.ilepb.gov.tw/FAQ/FAQContent.aspx?id=44"
+
+[[district.recycling_group]]
+days = [2, 4, 7]
+name = { zh-Hant-TW = "紙容器及其他回收物", en = "Paper containers and other recyclables" }
+examples = { zh-Hant-TW = "紙杯、紙餐盒及其他應回收物。", en = "Paper cups, paper meal boxes and other accepted recyclables." }
+source_url = "https://www.ilepb.gov.tw/FAQ/FAQContent.aspx?id=44"
+
+[[district.exception]]
+dates = ["2026-02-16", "2026-02-21"]
+status = "special"
+source_url = "https://www.ilepb.gov.tw/News/NewsContent.aspx?cp=10&id=3949&p=1"
+note = { zh-Hant-TW = "08:00起加班收運，夜間班停開。", en = "An extra garbage round starts at 08:00. Evening service is suspended." }
+
+[[district.exception]]
+dates = ["2026-02-19", "2026-02-20"]
+status = "suspended"
+source_url = "https://www.ilepb.gov.tw/News/NewsContent.aspx?cp=10&id=3949&p=1"
+note = { zh-Hant-TW = "本日沿街班停收。定點服務依鄉鎮公告。", en = "Street collection is suspended. Check the township notice for fixed-point hours." }
+
+[[district]]
+name = "南澳鄉"
+name_en = "Nan’ao"
+source_url = "https://www.ilepb.gov.tw/FAQ/FAQContent.aspx?id=44"
+scope = { zh-Hant-TW = "一般沿街收運日期。每週三、六無例行沿街班；部分鄉鎮有另行公告的定點服務。", en = "Regular household street collection runs five days a week. Wednesday and Saturday have no regular street round. Some townships publish separate fixed-point hours." }
+weekdays = [1, 2, 4, 5, 7]
+streams = ["garbage", "food", "recycling"]
+
+[[district.recycling_group]]
+days = [1, 5]
+name = { zh-Hant-TW = "紙類、舊衣與玻璃瓶", en = "Paper, used clothing and glass bottles" }
+examples = { zh-Hant-TW = "普通紙張、舊衣服及玻璃瓶請分類交付。", en = "Separate plain paper, used clothing and glass bottles." }
+source_url = "https://www.ilepb.gov.tw/FAQ/FAQContent.aspx?id=44"
+
+[[district.recycling_group]]
+days = [2, 4, 7]
+name = { zh-Hant-TW = "紙容器及其他回收物", en = "Paper containers and other recyclables" }
+examples = { zh-Hant-TW = "紙杯、紙餐盒及其他應回收物。", en = "Paper cups, paper meal boxes and other accepted recyclables." }
+source_url = "https://www.ilepb.gov.tw/FAQ/FAQContent.aspx?id=44"
+
+[[district.exception]]
+dates = ["2026-02-16", "2026-02-22"]
+status = "special"
+source_url = "https://www.ilepb.gov.tw/News/NewsContent.aspx?cp=10&id=3949&p=1"
+note = { zh-Hant-TW = "08:00起加班收運，夜間班停開。", en = "An extra garbage round starts at 08:00. Evening service is suspended." }
+
+[[district.exception]]
+dates = ["2026-02-19", "2026-02-20"]
+status = "suspended"
+source_url = "https://www.ilepb.gov.tw/News/NewsContent.aspx?cp=10&id=3949&p=1"
+note = { zh-Hant-TW = "本日沿街班停收。定點服務依鄉鎮公告。", en = "Street collection is suspended. Check the township notice for fixed-point hours." }
+
+[stop_notes]
+# Exact municipal address annotations qualify the timetable at this stop.
+source_url = "https://data.gov.tw/dataset/128901"
+rules = [
+  { text = ["星期三、六停收"], except_days = [3, 6] },
+  { text = ["星期日停駛"], except_days = [7] },
+  { text = ["一、五行駛", "星期一、星期五行駛"], days = [1, 5] },
+  { text = ["二、五行駛", "二、五"], days = [2, 5] },
+  { text = ["一、四"], days = [1, 4] },
+  { text = ["星期一、四、五行駛"], days = [1, 4, 5] },
+  { text = ["寒、暑假停駛"], unconfirmed = true },
+]

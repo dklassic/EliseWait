@@ -1,0 +1,15 @@
+schema_version = 1
+id = "acrylic-sheet"
+tags = ["household-goods", "plastic", "rigid-plastic-goods"]
+
+[names]
+en = "Acrylic sheet"
+zh-Hant-TW = "壓克力板"
+
+[aliases]
+en = ["acrylic plastic sheet", "plexiglass sheet"]
+zh-Hant-TW = ["壓克力片", "有機玻璃板"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

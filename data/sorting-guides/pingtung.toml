@@ -1,0 +1,313 @@
+area = "pingtung"
+reviewed = 2026-12-03
+verdicts_from = 2026-12-03
+
+[[choice]]
+id = "packaging"
+tags = ["packaging"]
+label = { zh-Hant-TW = "紙製包裝與泡棉包材", en = "Paper packaging and foam" }
+source_url = "https://recycledpt.com/index.php/about-recycle"
+
+[[choice]]
+id = "lunchbox"
+tags = ["paper", "paper-tableware", "drink-cartons", "packaging", "container", "drink-container"]
+parent = "packaging"
+label = { zh-Hant-TW = "紙便當盒或飲料紙盒", en = "Paper lunch box or drink carton" }
+guidance = { zh-Hant-TW = "把食物倒入廚餘桶，擦拭或沖洗餐盒。飲料紙盒抽出吸管後壓扁，和報紙分開交回收車。", en = "Empty food into the food-waste bin and wipe or rinse the box. Remove the straw from a drink carton and flatten it. Give paper containers to the recycling truck separately from newspapers." }
+source_url = "https://recycledpt.com/index.php/about-recycle"
+stream = "recycling"
+listed_items = ["paper-lunch-box", "paper-cup", "paper-bowl", "milk-carton", "drink-carton"]
+
+[[choice]]
+id = "foam"
+tags = ["foam", "packaging"]
+parent = "packaging"
+label = { zh-Hant-TW = "保麗龍生鮮托盤或電器緩衝材", en = "Foam food tray or appliance packaging" }
+guidance = { zh-Hant-TW = "生鮮托盤清乾淨；電器用保麗龍把膠帶、鐵釘、木片等去除，容器與包裝緩衝材分開回收。", en = "Clean the food tray. Remove tape, nails and wood from appliance packing foam. Recycle foam containers separately from protective packaging." }
+source_url = "https://recycledpt.com/index.php/about-recycle"
+stream = "recycling"
+listed_items = ["foam-food-tray", "packing-foam"]
+
+[[choice]]
+id = "receipts"
+tags = ["paper", "treated-paper", "adhesive"]
+parent = "packaging"
+label = { zh-Hant-TW = "熱感紙發票或貼紙底紙", en = "Thermal receipt or sticker backing" }
+guidance = { zh-Hant-TW = "熱感紙和貼紙底紙列為一般垃圾。把它們從可回收的報紙、紙箱中取出。", en = "Remove thermal receipts and sticker backing from newspapers and boxes and put them in general garbage." }
+source_url = "https://recycledpt.com/index.php/about-recycle"
+stream = "general"
+listed_items = ["paper-lined-sticker-backing", "thermal-receipt", "thermal-fax-paper", "waxed-paper", "carbon-paper", "adhesive-sticker", "diaper", "tissue"]
+items = ["laminated-paper"]
+
+[[choice]]
+id = "food"
+tags = ["food"]
+label = { zh-Hant-TW = "剩飯菜", en = "Leftover food" }
+guidance = { zh-Hant-TW = "先瀝乾，再將廚餘倒入垃圾車的廚餘桶。取出塑膠袋、衛生紙、免洗筷等雜物。", en = "Drain food scraps before emptying them into the food-waste bin on the garbage truck. Remove bags, tissue and disposable chopsticks." }
+source_url = "https://recycledpt.com/index.php/about-recycle"
+stream = "food"
+items = ["tofu"]
+match_tags = ["soft-fruit", "cooked-food", "raw-leaves"]
+
+[[choice]]
+id = "household"
+tags = ["household-goods", "energy-storage"]
+label = { zh-Hant-TW = "家庭瓶罐與電池", en = "Household cans and batteries" }
+source_url = "https://recycledpt.com/index.php/about-recycle"
+
+[[choice]]
+id = "cans"
+tags = ["metal", "metal-cans"]
+parent = "household"
+label = { zh-Hant-TW = "空罐頭或鋁罐", en = "Empty food tin or aluminium can" }
+guidance = { zh-Hant-TW = "清空容器、沖洗並壓扁，於資源回收日交回收車。", en = "Empty, rinse and flatten food tins and drink cans for the recycling truck on collection day." }
+source_url = "https://recycledpt.com/index.php/about-recycle"
+stream = "recycling"
+listed_items = ["steel-food-can", "aluminum-can", "steel-biscuit-tin"]
+match_tags = ["metal-cans"]
+
+[[choice]]
+id = "battery"
+tags = ["batteries", "energy-storage"]
+parent = "household"
+label = { zh-Hant-TW = "用過的乾電池", en = "Spent household battery" }
+guidance = { zh-Hant-TW = "廢乾電池另外收集，交給回收車或設有電池回收點的商店。", en = "Keep spent batteries separate and give them to the recycling truck or a shop with a battery collection point." }
+source_url = "https://recycledpt.com/index.php/about-recycle"
+stream = "recycling"
+listed_items = ["alkaline-battery", "rechargeable-battery", "button-battery"]
+
+[[choice]]
+id = "bulky"
+tags = ["furniture", "home-furnishing"]
+label = { zh-Hant-TW = "廢家具", en = "Unwanted furniture" }
+guidance = { zh-Hant-TW = "先向所在地清潔隊詢問登記方式和當地清運日，再按約定地點交付。", en = "Contact the crew serving your address to arrange collection and confirm the local pickup day and placement point." }
+source_url = "https://recycledpt.com/index.php/about-recycle"
+action = "bulky"
+stream = "bulky"
+items = ["table", "sofa", "cabinet"]
+action_kind = "booking"
+
+[[choice]]
+id = "paper-fibre"
+tags = ["paper", "plain-paper"]
+parent = "packaging"
+label = { zh-Hant-TW = "純紙漿製品與紙板", en = "Paper fibre and cardboard" }
+guidance = { zh-Hant-TW = "拆掉封面、膠帶及裝訂物。縣表所列文化用紙與紙板綑好交回收，和紙餐具分開。", en = "Remove plastic covers, tape and bindings. Bundle plain paper and cardboard for recycling separately from used foodware." }
+source_url = "https://recycledpt.com/index.php/about-recycle"
+stream = "recycling"
+listed_items = ["magazine", "book", "notebook", "newspaper", "cardboard-box", "office-paper", "phone-book", "paper-envelope", "paper-bag", "business-card", "tissue-roll-core", "paper-calendar", "paper-flyer", "paper-tea-canister"]
+match_tags = ["plain-paper"]
+
+[[choice]]
+id = "plastic-articles"
+tags = ["plastic", "rigid-plastic-goods", "packaging"]
+parent = "packaging"
+label = { zh-Hant-TW = "硬塑膠與平板容器", en = "Rigid plastics and thermoformed packaging" }
+guidance = { zh-Hant-TW = "平板容器、商品泡殼先去除標籤與殘渣。洗淨、倒空標有材質的塑膠容器，與單一材質塑膠盆、籃等交回收。", en = "Remove labels and residue from trays and blister shells. Empty marked plastic containers and sort rigid single-plastic basins and baskets for recycling." }
+source_url = "https://recycledpt.com/index.php/about-recycle"
+stream = "recycling"
+listed_items = ["plastic-blister-shell", "rigid-plastic-food-tray", "plastic-clothes-hanger", "washbasin", "plastic-laundry-basket"]
+items = ["pudding-cup"]
+match_tags = ["plastic-trays", "plastic-bottles"]
+
+[[choice]]
+id = "plastic-rejects"
+tags = ["flexible-packaging", "packaging"]
+parent = "packaging"
+label = { zh-Hant-TW = "薄膜、吸管與複合零食袋", en = "Film, straws and multilayer wrappers" }
+guidance = { zh-Hant-TW = "保鮮膜、膠帶、吸管、PU 巧拼與鋁箔複合零食袋屬縣表排除項目，交一般垃圾。", en = "Pingtung excludes cling film, adhesive tape, straws, PU foam mats and foil-lined snack wrappers from recycling. Use general garbage." }
+source_url = "https://recycledpt.com/index.php/about-recycle"
+stream = "general"
+listed_items = ["plastic-cling-film", "packing-tape", "plastic-straw", "snack-wrapper"]
+items = ["plastic-cup-sealing-film"]
+
+[[choice]]
+id = "clean-bags"
+tags = ["plastic", "bags", "flexible-packaging"]
+parent = "packaging"
+label = { zh-Hant-TW = "乾淨單一材質塑膠袋", en = "Clean single-material bags" }
+guidance = { zh-Hant-TW = "清空並集中成一袋，單一材質且無油污才可回收。", en = "Empty bags and collect them in one bag. Pingtung accepts clean single-plastic bags." }
+source_url = "https://recycledpt.com/index.php/about-recycle"
+stream = "recycling"
+listed_items = ["plastic-bag"]
+condition = "clean"
+condition_names = { zh-Hant-TW = "乾淨單一材質", en = "Clean and single-material" }
+
+[[choice]]
+id = "dirty-bags"
+tags = ["plastic", "bags", "flexible-packaging"]
+parent = "packaging"
+label = { zh-Hant-TW = "髒污或複合塑膠袋", en = "Soiled or multilayer bags" }
+guidance = { zh-Hant-TW = "沾油、湯汁或血水的袋子，以及複合材質包裝袋，皆不符回收條件，裝一般垃圾袋。", en = "Put oil-, soup- or blood-stained bags and composite packaging bags in general garbage." }
+source_url = "https://recycledpt.com/index.php/about-recycle"
+stream = "general"
+listed_items = ["plastic-bag"]
+condition = "dirty"
+condition_names = { zh-Hant-TW = "髒污或複合材質", en = "Soiled or mixed-material" }
+
+[[choice]]
+id = "glass"
+tags = ["glass"]
+parent = "household"
+label = { zh-Hant-TW = "玻璃瓶罐、杯碗與盤子", en = "Glass bottles, jars and tableware" }
+guidance = { zh-Hant-TW = "容器先去蓋、倒空再略沖洗，玻璃杯盤和玻璃碗也列入回收。", en = "Remove caps and empty and rinse glass containers. The county also lists drinking glasses, glass dishes and bowls for recycling." }
+source_url = "https://recycledpt.com/index.php/about-recycle"
+stream = "recycling"
+listed_items = ["glass-sauce-bottle", "glass-bottle", "glass-tableware"]
+match_tags = ["food-glass-bottles"]
+
+[[choice]]
+id = "ceramics"
+tags = ["ceramic"]
+parent = "household"
+label = { zh-Hant-TW = "陶瓷與鏡子", en = "Ceramics and mirrors" }
+guidance = { zh-Hant-TW = "縣表排除陶瓷、鏡子及磁磚。碎片包妥交一般垃圾。", en = "The county excludes ceramics, mirrors and tiles from glass recycling. Wrap sharp fragments for general garbage." }
+source_url = "https://recycledpt.com/index.php/about-recycle"
+stream = "general"
+listed_items = ["ceramic-shards"]
+
+[[choice]]
+id = "metal-pots"
+tags = ["metal", "metal-wares", "cookware", "food-preparation"]
+parent = "household"
+label = { zh-Hant-TW = "金屬鍋具與鋁盆", en = "Metal cookware and aluminium basins" }
+guidance = { zh-Hant-TW = "鐵鍋、鋁鍋和鋁盆去掉可拆除的非金屬部件後，依材質回收。", en = "Remove detachable nonmetal parts from iron and aluminium cookware and basins. Hand the metal parts to the recycling truck." }
+source_url = "https://recycledpt.com/index.php/about-recycle"
+stream = "recycling"
+listed_items = ["aluminum-pot", "aluminum-basin"]
+items = ["cast-iron-pan", "umbrella-frame"]
+
+[[choice]]
+id = "appliances"
+tags = ["appliance", "large-appliances"]
+parent = "household"
+label = { zh-Hant-TW = "大型家電", en = "Large home appliances" }
+guidance = { zh-Hant-TW = "冰箱、冷暖氣、電視與洗衣機等家用大型電器可由經銷商回收，或先聯絡清潔隊預約。", en = "For household refrigerators, air conditioners, TVs and washing machines, arrange pickup with the local crew or a dealer." }
+source_url = "https://recycledpt.com/index.php/about-recycle"
+stream = "recycling"
+listed_items = ["washing-machine", "refrigerator", "television", "air-conditioner"]
+action_kind = "booking"
+
+[[choice]]
+id = "electronics"
+tags = ["electronics", "communication-equipment"]
+parent = "household"
+label = { zh-Hant-TW = "電腦、手機及光碟", en = "Computer equipment, phones and discs" }
+guidance = { zh-Hant-TW = "保持設備完整、清除個人資料，光碟拆掉外盒後裝袋。手機、充電器及電腦交回收。", en = "Erase personal data and keep equipment intact. Remove optical disc cases. Hand over the equipment, discs, phones and chargers for recycling." }
+source_url = "https://recycledpt.com/index.php/about-recycle"
+stream = "recycling"
+listed_items = ["laptop", "tablet", "desktop-computer", "computer-motherboard", "hard-drive", "computer-monitor", "printer", "keyboard", "compact-disc", "mobile-phone", "phone-charger", "charging-cable", "electric-fan"]
+
+[[choice]]
+id = "small-lamps"
+tags = ["lighting"]
+parent = "household"
+label = { zh-Hant-TW = "燈管與燈泡", en = "Tubes and bulbs" }
+guidance = { zh-Hant-TW = "以紙套保護照明光源再交回收。破損燈管用堅固容器裝妥並標示內容物。", en = "Protect lamps in a sleeve before recycling. Put broken tubes in a rigid labelled container." }
+source_url = "https://recycledpt.com/index.php/about-recycle"
+stream = "recycling"
+listed_items = ["led-tube", "fluorescent-tube", "compact-fluorescent"]
+
+[[choice]]
+id = "mattresses"
+tags = ["bedding", "home-furnishing"]
+label = { zh-Hant-TW = "床墊有無彈簧？", en = "Does the mattress contain springs?" }
+source_url = "https://recycledpt.com/index.php/about-recycle"
+
+[[choice]]
+id = "spring-mattress"
+tags = ["bedding", "home-furnishing"]
+parent = "mattresses"
+label = { zh-Hant-TW = "彈簧床墊回收", en = "Spring mattresses" }
+guidance = { zh-Hant-TW = "縣表將彈簧床墊列為回收物。先與鄉鎮市清潔隊約定日期。", en = "The county lists spring mattresses for recycling by appointment with the local cleaning crew." }
+source_url = "https://recycledpt.com/index.php/about-recycle"
+stream = "recycling"
+listed_items = ["mattress"]
+action_kind = "booking"
+condition = "spring"
+condition_names = { zh-Hant-TW = "內含彈簧", en = "With metal springs" }
+
+[[choice]]
+id = "springless-mattress"
+tags = ["bedding", "home-furnishing"]
+parent = "mattresses"
+label = { zh-Hant-TW = "無彈簧的大型床墊", en = "Large springless mattresses" }
+guidance = { zh-Hant-TW = "無彈簧的床墊依大型家用品預約。先請當地清潔隊確認可收材質及日期。", en = "For a large mattress without springs, arrange bulky collection. Confirm its material and date with the local crew." }
+source_url = "https://recycledpt.com/index.php/about-recycle"
+stream = "bulky"
+items = ["mattress"]
+action_kind = "booking"
+condition = "springless"
+condition_names = { zh-Hant-TW = "無彈簧", en = "Without springs" }
+
+[[choice]]
+id = "kitchen-scraps"
+tags = ["food", "food-scrap"]
+label = { zh-Hant-TW = "蔬菜、肉類與廚餘硬殼", en = "Vegetables, meat and hard kitchen scraps" }
+source_url = "https://uc.udn.com.tw/photo/2024/09/12/0/30495014.png"
+
+[[choice]]
+id = "kitchen-shells"
+tags = ["food", "food-scrap", "fruit-parts", "shells"]
+parent = "kitchen-scraps"
+label = { zh-Hant-TW = "暫不收的硬殼與鳳梨頭", en = "Hard shells and pineapple crowns" }
+guidance = { zh-Hant-TW = "縣府圖卡暫不收椰子殼、榴槤殼、鳳梨頭及蛋殼。硬貝殼及蟹殼也符合硬殼原則。依所在地公所最後處理方式，未收者交一般垃圾。", en = "The county poster excludes coconut and durian husks, pineapple crowns and eggshells. Hard clam, oyster and crab shells meet the same exclusion. Follow the township’s current intake and put excluded material in general garbage." }
+source_url = "https://uc.udn.com.tw/photo/2024/09/12/0/30495014.png"
+stream = "general"
+listed_items = ["coconut-shell", "durian-rind", "pineapple-crown", "eggshell"]
+items = ["clam-shell", "oyster-shell", "crab-shell"]
+action_kind = "consult"
+
+[[choice]]
+id = "household-meat"
+tags = ["food", "food-scrap", "meat"]
+parent = "kitchen-scraps"
+label = { zh-Hant-TW = "家戶肉類廚餘", en = "Household meat scraps" }
+guidance = { zh-Hant-TW = "縣府圖卡列肉類為廚餘，去除包裝並瀝水。是否另分生熟依各鄉鎮市處理方式。", en = "The county chart includes meat in food recycling. Remove packaging, drain and follow the township’s practice for separating raw and cooked scraps." }
+source_url = "https://uc.udn.com.tw/photo/2024/09/12/0/30495014.png"
+stream = "food"
+listed_items = ["meat-scraps"]
+
+[[choice]]
+id = "local-bones-peels"
+tags = ["food", "fruit-parts", "fruit-peel", "shells", "bones", "seafood-shell"]
+parent = "kitchen-scraps"
+label = { zh-Hant-TW = "骨頭、魚刺、薄蝦殼或柚子皮", en = "Bones, fish bones, thin shrimp shells or pomelo peel" }
+guidance = { zh-Hant-TW = "縣環保局說明骨頭、部分外殼及柚子皮的收運取決於後端處理方式。向所在地清潔隊說明骨頭大小、蝦殼厚薄或果皮種類，再確認要交廚餘桶或垃圾車。", en = "The county FAQ says processing arrangements affect the collection of bones, shells and coarse peels such as pomelo. Tell the township crew the size of the bones, the thickness of the shrimp shell or the type of peel and confirm which bin to use." }
+source_url = "https://recycledpt.com/index.php/faq.html"
+stream = "check"
+match_tags = ["bones"]
+items = ["shrimp-shell", "pomelo-peel"]
+action_kind = "consult"
+
+[[choice]]
+id = "local-fibrous-scraps"
+tags = ["food", "food-scrap", "fruit-parts", "plant-fiber"]
+parent = "kitchen-scraps"
+label = { zh-Hant-TW = "玉米芯、菜果纖維及果核", en = "Corncobs, fibrous trimmings and fruit stones" }
+guidance = { zh-Hant-TW = "縣府圖卡指定蔬果可回收，另列部分硬殼暫不收，收運項目則由各公所依處理方式決定。未明列的玉米芯、玉米葉、筍殼、粽葉、甘蔗渣及芒果核，請先向清潔隊確認。", en = "The county chart accepts vegetables and fruit, lists certain hard husks as exclusions, and directs each township to decide what its facility takes. Check with the crew for corncobs, corn or dumpling leaves, bamboo husks, cane pulp and mango stones." }
+source_url = "https://uc.udn.com.tw/photo/2024/09/12/0/30495014.png"
+stream = "check"
+items = ["bamboo-shoot-husk", "corn-cob", "corn-husk", "dumpling-leaf", "sugarcane-pulp", "mango-stone"]
+action_kind = "consult"
+
+[[choice]]
+id = "peanut-shells"
+tags = ["food", "shells"]
+parent = "kitchen-scraps"
+label = { zh-Hant-TW = "硬質花生殼", en = "Hard peanut shells" }
+guidance = { zh-Hant-TW = "縣府圖卡暫不收硬殼類。剝下的硬質花生外殼符合此類，與可食花生仁分開，依所在地公所收運規定交一般垃圾。", en = "The county’s hard-shell exclusion applies to woody peanut shells. Separate the shells from edible nuts and use general waste under the local township’s collection arrangements." }
+source_url = "https://uc.udn.com.tw/photo/2024/09/12/0/30495014.png"
+stream = "general"
+items = ["peanut-shell"]
+action_kind = "consult"
+
+[[choice]]
+id = "fresh-vegetables"
+tags = ["food", "vegetable"]
+parent = "kitchen-scraps"
+label = { zh-Hant-TW = "未煮的蔬菜", en = "Uncooked vegetables" }
+guidance = { zh-Hant-TW = "縣府的應回收廚餘圖卡列入蔬菜。青椒、花椰菜或青花菜可食用的部分，拆掉包材、瀝水後交廚餘桶。", en = "The county’s mandatory food-recycling list includes vegetables. Remove wrapping and drain the edible portions of peppers, cauliflower or broccoli for the food bin." }
+source_url = "https://uc.udn.com.tw/photo/2024/09/12/0/30495014.png"
+stream = "food"
+match_tags = ["raw-vegetables"]

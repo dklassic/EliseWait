@@ -1,0 +1,15 @@
+schema_version = 1
+id = "hot-water-dispenser"
+tags = ["appliance", "food-preparation", "household-equipment", "household-goods", "small-appliances"]
+
+[names]
+en = "Electric hot water pot"
+zh-Hant-TW = "電熱水瓶"
+
+[aliases]
+en = ["electric water boiler", "hot water urn"]
+zh-Hant-TW = ["電熱保溫瓶", "電氣熱水瓶"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

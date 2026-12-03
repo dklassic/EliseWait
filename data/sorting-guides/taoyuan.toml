@@ -1,0 +1,420 @@
+area = "taoyuan"
+reviewed = 2026-12-03
+verdicts_from = 2026-12-03
+
+[[choice]]
+id = "paper"
+tags = ["paper"]
+label = { zh-Hant-TW = "紙張、紙板或淋膜紙容器", en = "Paper, cardboard or a lined container" }
+source_url = "https://recycle.tyoem.gov.tw/A_news_Page.aspx?id=345"
+
+[[choice]]
+id = "plain-paper"
+tags = ["paper", "plain-paper", "printed-material"]
+parent = "paper"
+label = { zh-Hant-TW = "紙箱、報紙或一般紙張", en = "A box, newspaper or ordinary paper" }
+guidance = { zh-Hant-TW = "紙箱先去除膠帶、泡棉及塑膠膜，再將乾淨紙板與廢紙壓平、捆好交回收車。", en = "Remove tape, foam and plastic wrapping from boxes. Flatten and bundle clean paper and cardboard for the recycling truck." }
+source_url = "https://recycle.tyoem.gov.tw/E_Resource_method.aspx"
+action = "trucks"
+stream = "recycling"
+listed_items = ["notebook", "paper-tea-canister"]
+match_tags = ["plain-paper"]
+
+[[choice]]
+id = "paper-container"
+tags = ["paper", "paper-tableware", "food-packaging"]
+parent = "paper"
+label = { zh-Hant-TW = "淋膜紙杯或紙餐盒", en = "A lined takeaway cup or food carton" }
+guidance = { zh-Hant-TW = "清掉剩食、沖洗、晾乾，再按紙容器交回收車，與普通廢紙分開。", en = "Empty, rinse and dry it. Give it to the recycling truck separately from plain paper." }
+source_url = "https://recycle.tyoem.gov.tw/A_news_Page.aspx?id=345"
+action = "trucks"
+stream = "recycling"
+match_tags = ["paper-tableware", "drink-cartons"]
+
+[[choice]]
+id = "treated-paper"
+tags = ["paper", "treated-paper"]
+parent = "paper"
+label = { zh-Hant-TW = "感熱紙、貼紙底紙或沾油紙", en = "Thermal paper, release liner or dirty paper" }
+guidance = { zh-Hant-TW = "感熱紙收據、貼紙底紙、蠟紙及油污紙張歸一般垃圾，交垃圾車。", en = "Keep thermal receipts, sticker liners, wax paper and oily sheets out of the paper bundle. Put them with household garbage." }
+source_url = "https://recycle.tyoem.gov.tw/E_Recycling_Dictionary.aspx"
+action = "trucks"
+stream = "general"
+listed_items = ["carbon-paper", "paper-lined-sticker-backing", "waxed-paper", "thermal-fax-paper", "thermal-receipt", "diaper", "tissue", "adhesive-sticker", "gum-wrapper", "photographic-print", "oil-blotting-paper", "laminated-paper"]
+
+[[choice]]
+id = "plastic"
+tags = ["plastic"]
+label = { zh-Hant-TW = "塑膠袋或包裝用保麗龍", en = "A plastic bag or packing foam" }
+guidance = { zh-Hant-TW = "清空乾淨塑膠袋和包裝用保麗龍後交回收車。內層有鋁箔或紙的複合材質袋不可混入塑膠回收。", en = "Empty clean plastic bags and packing foam before giving them to the recycling truck. Keep foil- or paper-lined composite bags out of plastic recycling." }
+source_url = "https://recycle.tyoem.gov.tw/J_Resource_Recovery.aspx"
+action = "trucks"
+
+[[choice]]
+id = "glass"
+tags = ["glass"]
+label = { zh-Hant-TW = "食品或飲料玻璃瓶", en = "A glass food or drink bottle" }
+guidance = { zh-Hant-TW = "取下瓶蓋、吸管，倒空後簡單沖洗，再交回收車。", en = "Remove the cap and straw, empty the bottle and rinse it before giving it to the recycling crew." }
+source_url = "https://recycle.tyoem.gov.tw/E_Resource_method.aspx"
+action = "trucks"
+stream = "recycling"
+match_tags = ["food-glass-bottles"]
+
+[[choice]]
+id = "food"
+tags = ["food"]
+label = { zh-Hant-TW = "食物、硬殼或纖維外皮", en = "Food or tough shells and peel" }
+source_url = "https://recycle.tyoem.gov.tw/F_Food_classification_method.aspx"
+
+[[choice]]
+id = "food-scraps"
+tags = ["food", "vegetable", "fruit-parts", "fruit-peel", "brewing-grounds"]
+parent = "food"
+label = { zh-Hant-TW = "食物、蔬菜、一般果皮或茶葉渣", en = "Food, vegetables, fruit peel or tea leaves" }
+guidance = { zh-Hant-TW = "生熟食物及可回收蔬果殘渣先瀝乾，再倒入沿線或定點廚餘桶。", en = "Drain raw or cooked scraps and empty them into a truck or fixed-site food-waste bucket." }
+source_url = "https://recycle.tyoem.gov.tw/F_Food_classification_method.aspx"
+action = "trucks"
+stream = "food"
+listed_items = ["guava", "eggshell", "crab-shell", "shrimp-shell", "meat-scraps", "tofu", "milk-powder", "coffee-grounds", "tea-leaves", "sugarcane-pulp", "cooked-rice", "corn-husk", "noodles", "pomelo-peel", "vegetable-leaves", "apple", "banana", "grape", "strawberry", "watermelon", "pineapple", "papaya", "pear", "wax-apple", "dragon-fruit", "cabbage", "spinach", "cauliflower"]
+items = ["orange-peel", "watermelon-rind", "banana-peel", "mango-stone"]
+match_tags = ["soft-fruit", "raw-leaves", "raw-vegetables"]
+
+[[choice]]
+id = "food-excluded"
+tags = ["food", "food-scrap", "shells", "plant-fiber"]
+parent = "food"
+label = { zh-Hant-TW = "硬殼、粗纖維外皮或大骨", en = "Hard shells, fibrous husks or large bones" }
+guidance = { zh-Hant-TW = "蛤蜊殼、筍殼、玉米芯、鳳梨芽冠、牛豬大骨皆歸一般垃圾。", en = "Put clam shells, bamboo shoot husks, corn cobs, pineapple crowns and large beef or pork bones in general garbage." }
+source_url = "https://recycle.tyoem.gov.tw/F_Food_classification_method.aspx"
+action = "trucks"
+stream = "general"
+listed_items = ["oyster-shell", "clam-shell", "durian-rind", "coconut-shell", "pineapple-crown", "corn-cob", "bamboo-shoot-husk", "dumpling-leaf"]
+items = ["peanut-shell"]
+
+[[choice]]
+id = "bulky"
+tags = ["furniture", "home-furnishing"]
+label = { zh-Hant-TW = "大型家戶家具或床墊", en = "Large household furniture or a mattress" }
+guidance = { zh-Hant-TW = "向區中隊登記家具種類、數量及收運地址，等候排班通知再搬出。", en = "Register the furniture type, quantity and pickup address with the district team. Wait for the assigned time before moving the furniture outside." }
+source_url = "https://recycle.tyoem.gov.tw/E_Recycling_Dictionary.aspx"
+action = "bulky"
+stream = "bulky"
+match_tags = ["furniture"]
+action_kind = "booking"
+listed_items = ["office-chair"]
+
+[[choice]]
+id = "soft-bones"
+tags = ["food", "bones"]
+parent = "food"
+label = { zh-Hant-TW = "動物軟骨", en = "Soft animal cartilage" }
+guidance = { zh-Hant-TW = "動物軟骨屬可回收剩食，瀝乾後投入廚餘桶。", en = "The city lists soft cartilage as recoverable food waste. Drain it and use the food-waste bucket." }
+source_url = "https://recycle.tyoem.gov.tw/F_Food_classification_method.aspx"
+stream = "food"
+listed_items = ["animal-bones"]
+condition = "soft"
+condition_names = { zh-Hant-TW = "軟骨", en = "Cartilage or soft bone" }
+
+[[choice]]
+id = "hard-bones"
+tags = ["food", "food-scrap", "bones"]
+parent = "food"
+label = { zh-Hant-TW = "大塊硬骨", en = "Large hard bones" }
+guidance = { zh-Hant-TW = "將大塊硬骨，尤其牛、羊、豬大骨，併一般垃圾。", en = "Large hard bones, including beef, mutton and pork bones, go with general garbage." }
+source_url = "https://recycle.tyoem.gov.tw/F_Food_classification_method.aspx"
+stream = "general"
+listed_items = ["animal-bones"]
+condition = "large-hard"
+condition_names = { zh-Hant-TW = "又大又硬", en = "Large and hard" }
+
+[[choice]]
+id = "plastic-goods"
+tags = ["plastic", "rigid-plastic-goods"]
+label = { zh-Hant-TW = "硬塑膠、矽膠與複合材質用品", en = "Rigid plastic, silicone and mixed-material goods" }
+source_url = "https://recycle.tyoem.gov.tw/E_Recycling_Dictionary.aspx"
+
+[[choice]]
+id = "rigid-containers"
+tags = ["plastic", "rigid-packaging", "container"]
+parent = "plastic-goods"
+label = { zh-Hant-TW = "有回收材質碼的塑膠瓶與托盤", en = "Marked plastic bottles and trays" }
+guidance = { zh-Hant-TW = "清空、沖淨標有回收材質碼的容器。塑膠托盤與泡殼去除異材質後交回收。", en = "Empty and rinse marked plastic containers. Separate labels and other materials from trays and blister packaging." }
+source_url = "https://recycle.tyoem.gov.tw/E_Recycling_Dictionary.aspx"
+stream = "recycling"
+listed_items = ["plastic-blister-shell", "detergent-bottle", "dish-soap-bottle", "bleach-bottle", "soy-milk-bottle"]
+match_tags = ["plastic-bottles", "plastic-trays"]
+
+[[choice]]
+id = "plastic-products"
+tags = ["plastic", "rigid-plastic-goods"]
+parent = "plastic-goods"
+label = { zh-Hant-TW = "可回收硬質塑膠用品", en = "Accepted rigid plastic articles" }
+guidance = { zh-Hant-TW = "將圖表列出的硬塑膠用品清空，拆除其他材質附件，再交回收。", en = "Empty the accepted rigid plastic item, remove other materials and give it to the recycling crew." }
+source_url = "https://recycle.tyoem.gov.tw/E_Recycling_Dictionary.aspx"
+stream = "recycling"
+listed_items = ["plastic-clothes-hanger", "washbasin", "plastic-bucket", "plastic-toolbox", "plastic-food-box"]
+items = ["plastic-laundry-basket", "plastic-storage-box"]
+
+[[choice]]
+id = "excluded-plastics"
+tags = ["plastic", "packaging", "stationery"]
+parent = "plastic-goods"
+label = { zh-Hant-TW = "不可回收的複合及小型塑膠品", en = "Excluded mixed and small plastic items" }
+guidance = { zh-Hant-TW = "指引排除這些材質或物品。將其放入一般垃圾，交垃圾車。", en = "The guide excludes these materials or articles from plastics recycling. Bag them for the garbage truck." }
+source_url = "https://recycle.tyoem.gov.tw/E_Resource_method.aspx"
+stream = "general"
+listed_items = ["plastic-cling-film", "foam-puzzle-mat", "packing-tape", "plastic-straw", "snack-wrapper"]
+items = ["ballpoint-pen-refill", "ballpoint-pen-barrel", "plastic-cup-sealing-film"]
+
+[[choice]]
+id = "metal-and-glass"
+tags = ["glass", "metal"]
+label = { zh-Hant-TW = "金屬用品、玻璃器具與魚缸", en = "Metal goods, glassware and aquariums" }
+source_url = "https://recycle.tyoem.gov.tw/E_Recycling_Dictionary.aspx"
+
+[[choice]]
+id = "metal-articles"
+tags = ["metal", "metal-wares"]
+parent = "metal-and-glass"
+label = { zh-Hant-TW = "金屬容器及金屬用品", en = "Metal containers and utensils" }
+guidance = { zh-Hant-TW = "清空容器並去除異材質附件，將金屬罐及可回收金屬用品交回收。", en = "Empty containers, separate non-metal fittings and hand the cans and accepted metal articles to recycling." }
+source_url = "https://recycle.tyoem.gov.tw/E_Resource_method.aspx"
+stream = "recycling"
+listed_items = ["aluminum-can", "aluminum-pot", "aluminum-basin", "steel-food-can", "cast-iron-pan", "steel-biscuit-tin", "milk-powder-tin"]
+match_tags = ["metal-cans", "metal-wares"]
+
+[[choice]]
+id = "electrical-equipment"
+tags = ["electronics", "appliance", "lighting"]
+label = { zh-Hant-TW = "電子用品、燈具與家電", en = "Electronics, lamps and appliances" }
+source_url = "https://recycle.tyoem.gov.tw/E_Recycling_Dictionary.aspx"
+
+[[choice]]
+id = "cells-lamps"
+tags = ["lighting", "batteries", "energy-storage"]
+parent = "electrical-equipment"
+label = { zh-Hant-TW = "電池及照明光源", en = "Batteries and lighting" }
+guidance = { zh-Hant-TW = "將電池與燈具分開，保護燈管避免破裂，單獨交資源回收。", en = "Separate batteries from lamps. Protect lamps against breakage and hand them to the recycling crew separately." }
+source_url = "https://recycle.tyoem.gov.tw/E_Resource_method.aspx"
+stream = "recycling"
+listed_items = ["compact-fluorescent", "fluorescent-tube", "alkaline-battery", "rechargeable-battery", "button-battery"]
+
+[[choice]]
+id = "information-equipment"
+tags = ["electronics", "communication-equipment"]
+parent = "electrical-equipment"
+label = { zh-Hant-TW = "電腦設備、手機及配件", en = "Computers, phones and accessories" }
+guidance = { zh-Hant-TW = "清除個人資料後，將指引收受的設備與配件分開交回收。", en = "Erase personal data and hand the accepted equipment and accessories to recycling separately." }
+source_url = "https://recycle.tyoem.gov.tw/E_Recycling_Dictionary.aspx"
+stream = "recycling"
+listed_items = ["computer-motherboard", "laptop", "tablet", "desktop-computer", "computer-monitor", "keyboard", "printer", "mobile-phone", "compact-disc", "charging-cable", "computer-case", "computer-power-supply", "fax-machine", "landline-telephone", "hard-drive"]
+
+[[choice]]
+id = "home-appliances"
+tags = ["appliance", "large-appliances"]
+parent = "electrical-equipment"
+label = { zh-Hant-TW = "大型家電", en = "Large household appliances" }
+guidance = { zh-Hant-TW = "更換家電時可請販售業者回收，或先聯絡清潔隊安排交付方式，再搬出。", en = "Arrange take-back with the appliance retailer or ask the cleaning team for collection arrangements before moving it outside." }
+source_url = "https://recycle.tyoem.gov.tw/E_Resource_method.aspx"
+stream = "recycling"
+listed_items = ["refrigerator", "washing-machine", "air-conditioner", "television"]
+action_kind = "booking"
+
+[[choice]]
+id = "small-electrics"
+tags = ["electronics", "appliance", "small-appliances"]
+parent = "electrical-equipment"
+label = { zh-Hant-TW = "小型家電", en = "Small electrical appliances" }
+guidance = { zh-Hant-TW = "這些家用電器按小家電回收，交資源回收車或指定回收點。", en = "Hand the appliances to the recycling crew or a designated appliance collection point." }
+source_url = "https://recycle.tyoem.gov.tw/E_Recycling_Dictionary.aspx"
+stream = "recycling"
+listed_items = ["electric-fan", "electric-iron", "electric-shaver", "hair-clipper", "sandwich-maker", "waffle-maker", "electric-heater", "juicer", "hair-dryer", "toaster", "blender", "coffee-maker", "air-purifier", "vacuum-cleaner", "dehumidifier", "dish-dryer", "induction-cooker", "hot-water-dispenser", "rice-cooker", "dvd-player"]
+
+[[choice]]
+id = "fabric-and-luggage"
+tags = ["textile", "clothing", "luggage", "household-textiles"]
+label = { zh-Hant-TW = "衣物、家用織品與行李箱", en = "Clothes, household textiles and luggage" }
+source_url = "https://recycle.tyoem.gov.tw/E_Recycling_Dictionary.aspx"
+
+[[choice]]
+id = "wearable"
+tags = ["textile", "clothing"]
+parent = "fabric-and-luggage"
+label = { zh-Hant-TW = "可穿用的舊衣", en = "Wearable clothes" }
+guidance = { zh-Hant-TW = "洗淨晾乾後，將仍可穿用的衣服交舊衣回收。", en = "Wash and dry wearable clothes and give them to used-clothing collection." }
+source_url = "https://recycle.tyoem.gov.tw/E_Resource_method.aspx"
+stream = "recycling"
+match_tags = ["wearable-clothes"]
+condition = "wearable"
+condition_names = { zh-Hant-TW = "乾淨且可繼續穿", en = "Clean and wearable" }
+
+[[choice]]
+id = "waste-oil"
+tags = ["oil"]
+label = { zh-Hant-TW = "廢食用油", en = "Used cooking oil" }
+guidance = { zh-Hant-TW = "將油裝入容器並鎖緊瓶蓋，單獨交資源回收。", en = "Seal the oil in a container and hand it over separately for recycling." }
+source_url = "https://recycle.tyoem.gov.tw/E_Resource_method.aspx"
+stream = "recycling"
+listed_items = ["cooking-oil"]
+
+[[choice]]
+id = "plastic-packing"
+tags = ["plastic", "bags", "flexible-packaging", "packaging"]
+label = { zh-Hant-TW = "塑膠袋、塑膠膜與緩衝包材", en = "Plastic bags, film and protective packaging" }
+source_url = "https://recycle.tyoem.gov.tw/E_Recycling_Dictionary.aspx"
+
+[[choice]]
+id = "foam-packaging"
+tags = ["plastic", "foam", "packaging"]
+parent = "plastic-packing"
+label = { zh-Hant-TW = "乾淨保麗龍包材或餐盤", en = "Clean foam packaging or trays" }
+guidance = { zh-Hant-TW = "去除膠帶、食物和其他黏附物，將乾淨保麗龍交回收。", en = "Remove tape, food and attachments and hand the clean foam to recycling." }
+source_url = "https://recycle.tyoem.gov.tw/E_Resource_method.aspx"
+stream = "recycling"
+listed_items = ["packing-foam", "foam-food-tray"]
+items = ["fruit-foam-net"]
+
+[[choice]]
+id = "clean-bag"
+tags = ["plastic", "bags", "flexible-packaging"]
+parent = "plastic-packing"
+label = { zh-Hant-TW = "乾淨塑膠袋", en = "Clean plastic bag" }
+guidance = { zh-Hant-TW = "清空單一材質且無油污的袋子，集中交回收車。", en = "Empty clean single-material bags and gather them for the recycling truck." }
+source_url = "https://recycle.tyoem.gov.tw/E_Resource_method.aspx"
+stream = "recycling"
+listed_items = ["plastic-bag"]
+condition = "clean"
+condition_names = { zh-Hant-TW = "乾淨單一材質", en = "Clean, single material" }
+
+[[choice]]
+id = "dirty-bag"
+tags = ["plastic", "bags", "flexible-packaging"]
+parent = "plastic-packing"
+label = { zh-Hant-TW = "沾油或髒污的塑膠袋", en = "Soiled plastic bag" }
+guidance = { zh-Hant-TW = "曾盛裝油脂、湯汁而仍髒污的袋子放入一般垃圾。", en = "Use general garbage for bags still contaminated with grease, liquid or food." }
+source_url = "https://recycle.tyoem.gov.tw/E_Resource_method.aspx"
+stream = "general"
+listed_items = ["plastic-bag"]
+condition = "dirty"
+condition_names = { zh-Hant-TW = "髒污或殘留油漬", en = "Dirty or greasy" }
+
+[[choice]]
+id = "dictionary-glass"
+tags = ["glass", "container"]
+parent = "metal-and-glass"
+label = { zh-Hant-TW = "玻璃奶瓶、蠟燭罐及保鮮盒", en = "Glass baby bottles, candle jars and food containers" }
+guidance = { zh-Hant-TW = "將剩蠟、食物及可拆附件去除，洗淨包妥後交沿線回收車。", en = "The dictionary accepts these glass containers. Remove wax, food and detachable fittings, rinse and wrap for the recycling truck." }
+source_url = "https://recycle.tyoem.gov.tw/E_Recycling_Dictionary.aspx"
+stream = "recycling"
+listed_items = ["glass-baby-bottle", "glass-candle-jar", "glass-food-container", "perfume-glass-bottle", "glass-tableware", "glass-jar", "glass-sauce-bottle", "glass-oil-bottle"]
+
+[[choice]]
+id = "aquarium"
+tags = ["glass"]
+parent = "metal-and-glass"
+label = { zh-Hant-TW = "魚缸玻璃", en = "Aquarium glass" }
+guidance = { zh-Hant-TW = "魚缸玻璃請妥善包裝防穿刺，單獨交垃圾車。大件先和清潔隊預約。", en = "The dictionary excludes aquarium glass from the recycling route. Wrap it securely for separate handoff to the garbage crew and book large pieces first." }
+source_url = "https://recycle.tyoem.gov.tw/E_Recycling_Dictionary.aspx"
+stream = "general"
+listed_items = ["glass-aquarium"]
+
+[[choice]]
+id = "clean-packing-film"
+tags = ["plastic", "film", "flexible-packaging"]
+parent = "plastic-packing"
+label = { zh-Hant-TW = "透明包裝氣泡紙與水管", en = "Clear bubble wrap and plastic hose" }
+guidance = { zh-Hant-TW = "透明包裝氣泡紙集中成袋，水管整理後交資源回收車。", en = "Bag clear plastic bubble wrap and bundle the hose. The city dictionary accepts both on the recycling route." }
+source_url = "https://recycle.tyoem.gov.tw/E_Recycling_Dictionary.aspx"
+stream = "recycling"
+listed_items = ["bubble-wrap", "plastic-hose"]
+
+[[choice]]
+id = "wire-products"
+tags = ["electrical-accessory", "metal-part"]
+parent = "metal-and-glass"
+label = { zh-Hant-TW = "延長線與金屬傘骨", en = "Extension leads and umbrella frames" }
+guidance = { zh-Hant-TW = "延長線和拆除傘布的傘架交資源回收車。", en = "The city lists extension leads and stripped umbrella frames for the recycling truck." }
+source_url = "https://recycle.tyoem.gov.tw/E_Recycling_Dictionary.aspx"
+stream = "recycling"
+listed_items = ["power-strip", "umbrella-frame"]
+
+[[choice]]
+id = "nonclothing"
+tags = ["textile", "clothing", "bedding", "footwear", "home-furnishing", "household-textiles"]
+parent = "fabric-and-luggage"
+label = { zh-Hant-TW = "排除的鞋襪、寢具與雨衣", en = "Excluded shoes, bedding and rainwear" }
+guidance = { zh-Hant-TW = "市府舊衣項目排除鞋、襪、雨衣、布偶、貼身衣物及寢具。無再使用價值的交垃圾車。", en = "The city’s used-clothing category excludes shoes, socks, rainwear, soft toys, underwear and bedding. Unusable items go with general garbage." }
+source_url = "https://recycle.tyoem.gov.tw/E_Recycling_Dictionary.aspx"
+stream = "general"
+listed_items = ["shoes", "socks", "raincoat", "stuffed-toy", "bra", "bedsheet", "towel", "curtain", "pillow"]
+match_tags = ["footwear"]
+
+[[choice]]
+id = "case-hard"
+tags = ["luggage"]
+parent = "fabric-and-luggage"
+label = { zh-Hant-TW = "塑膠硬殼", en = "Hard plastic shell" }
+guidance = { zh-Hant-TW = "ABS、PC 等塑膠硬殼行李箱屬巨大廢棄物。拆除內襯，再電話或上網預約，依指定時間地點搬出。", en = "ABS and polycarbonate hard-shell cases are bulky waste. Remove the lining, book online or by phone and set the case out at the agreed time and place." }
+source_url = "https://recycle.tyoem.gov.tw/A_news_Page.aspx?id=314"
+stream = "bulky"
+listed_items = ["suitcase"]
+action_kind = "booking"
+condition = "hard"
+condition_names = { zh-Hant-TW = "塑膠硬殼", en = "Hard plastic shell" }
+action = "bulky"
+
+[[choice]]
+id = "case-soft"
+tags = ["luggage"]
+parent = "fabric-and-luggage"
+label = { zh-Hant-TW = "布面軟殼", en = "Fabric case" }
+guidance = { zh-Hant-TW = "拆下金屬拉桿和可分離的塑膠輪子，依材質分開。其餘布面裝袋交垃圾車。", en = "Remove and sort detachable metal handles and plastic wheels. Bag the remaining fabric for the garbage truck." }
+source_url = "https://recycle.tyoem.gov.tw/A_news_Page.aspx?id=314"
+stream = "general"
+listed_items = ["suitcase"]
+condition = "fabric"
+condition_names = { zh-Hant-TW = "布面軟殼", en = "Fabric case" }
+
+[[choice]]
+id = "laminated-pouches"
+tags = ["flexible-packaging"]
+parent = "plastic-packing"
+label = { zh-Hant-TW = "含鋁或多層複合塑膠袋", en = "Foil-lined or laminated pouches" }
+guidance = { zh-Hant-TW = "這類軟袋由不可分離的鋁箔或多層材料製成，屬一般垃圾。", en = "The guide excludes bags laminated with inseparable foil or other materials. Discard them with household garbage." }
+source_url = "https://recycle.tyoem.gov.tw/E_Recycling_Dictionary.aspx"
+stream = "general"
+items = ["detergent-refill-pouch"]
+
+[[choice]]
+id = "computer-mouse"
+tags = ["electronics", "computer-accessory"]
+parent = "electrical-equipment"
+label = { zh-Hant-TW = "滑鼠", en = "Computer mouse" }
+guidance = { zh-Hant-TW = "桃園市宣導表明列滑鼠可與電腦配件回收。請勿拆卸，交回收車。", en = "Taoyuan’s sorting leaflet lists mice with computer equipment. Keep the mouse intact for the recycling crew." }
+source_url = "https://ws.tycg.gov.tw/Download.ashx?n=5Z6D5Zy%2B5YiG6aGe5a6j5bCOLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNjAvcmVsZmlsZS8xOTMyNS8xNTgzNDM0LzU1ODcxNDU2LWIwYzQtNDE2OC1hNDJmLWE4OTNmOGU5YjM2OS5wZGY%3D#page=2"
+stream = "recycling"
+listed_items = ["mouse"]
+
+[[choice]]
+id = "nursery-pots"
+tags = ["plastic", "rigid-plastic-goods"]
+parent = "plastic-goods"
+label = { zh-Hant-TW = "綠色苗圃花盆或育苗盤", en = "Green nursery pots and seedling trays" }
+guidance = { zh-Hant-TW = "桃園市辭典將苗圃綠色花盆及秧盤列為一般垃圾，交垃圾車。", en = "Taoyuan’s dictionary places green nursery pots and seedling trays in general garbage." }
+source_url = "https://recycle.tyoem.gov.tw/E_Recycling_Dictionary.aspx"
+stream = "general"
+listed_items = ["plastic-flowerpot"]
+condition = "nursery"
+condition_names = { zh-Hant-TW = "綠色育苗花盆", en = "Green nursery pot" }
+
+[[choice]]
+id = "packing-silicone"
+tags = ["components"]
+parent = "plastic-goods"
+label = { zh-Hant-TW = "矽膠、橡膠或複合材質手機套", en = "Silicone, rubber or composite phone cases" }
+guidance = { zh-Hant-TW = "市府辭典將矽膠保護套、橡膠用品與無法分離材質的塑膠繩列為一般垃圾。這幾種材質的手機套依相同原則交垃圾車。", en = "The city puts silicone covers, rubber articles and inseparable composite plastic cord in general garbage. A phone case made of those materials follows the same sorting rule." }
+source_url = "https://recycle.tyoem.gov.tw/E_Recycling_Dictionary.aspx"
+stream = "general"
+items = ["phone-case"]
+condition = "mixed"
+condition_names = { zh-Hant-TW = "矽膠、橡膠或無法分離的複合材質", en = "Silicone, rubber or an inseparable composite" }

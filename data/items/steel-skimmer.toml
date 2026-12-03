@@ -1,0 +1,15 @@
+schema_version = 1
+id = "steel-skimmer"
+tags = ["food-preparation", "food-utensil", "household-goods", "metal", "metal-wares"]
+
+[names]
+en = "Stainless-steel skimmer"
+zh-Hant-TW = "不鏽鋼漏勺"
+
+[aliases]
+en = ["wire skimmer", "steel strainer spoon"]
+zh-Hant-TW = ["不鏽鋼密漏勺", "不銹鋼漏勺", "白鐵漏勺", "白鐵漏杓"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

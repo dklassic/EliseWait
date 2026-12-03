@@ -1,0 +1,190 @@
+area = "taipei"
+reviewed = 2026-12-03
+verdicts_from = 2026-12-03
+
+[[choice]]
+id = "paper"
+tags = ["paper"]
+label = { zh-Hant-TW = "紙張、紙板或紙容器", en = "Paper, cardboard or a paper container" }
+source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
+
+[[choice]]
+id = "plain-paper"
+tags = ["paper", "plain-paper"]
+parent = "paper"
+label = { zh-Hant-TW = "普通紙張、紙板", en = "Plain sheets or cardboard" }
+guidance = { zh-Hant-TW = "拆除膠帶及塑膠零件，將乾淨紙張、報紙與紙箱攤平，於廢紙回收日交回收車。", en = "Remove tape and plastic parts. Flatten clean sheets, newspapers and boxes and give them to the recycling truck on a paper day." }
+source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
+action = "trucks"
+stream = "recycling"
+listed_items = ["office-paper", "newspaper", "magazine", "paper-bag"]
+match_tags = ["plain-paper"]
+
+[[choice]]
+id = "paper-container"
+tags = ["paper", "paper-tableware", "food-packaging"]
+parent = "paper"
+label = { zh-Hant-TW = "紙杯、紙餐盒或飲料紙盒", en = "A paper cup, food box or drink carton" }
+guidance = { zh-Hant-TW = "倒空並洗淨，與其他紙容器一併在容器回收日交回收車，廢報紙與紙箱另分一類。", en = "Empty and rinse the container. Keep it with paper containers for the container collection, separate from newspapers and cardboard." }
+source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
+action = "trucks"
+stream = "recycling"
+match_tags = ["paper-tableware", "drink-cartons"]
+
+[[choice]]
+id = "treated-paper"
+tags = ["paper", "treated-paper"]
+parent = "paper"
+label = { zh-Hant-TW = "貼紙底襯或塑膠覆膜紙", en = "Sticker backing or laminated paper" }
+guidance = { zh-Hant-TW = "覆膜紙、貼紙底紙、複寫紙、相紙及衛生用紙屬不可回收紙品，裝專用垃圾袋。", en = "Taipei excludes lined sheets, sticker liners, carbon and photo paper, and sanitary paper. Put them in a designated garbage bag." }
+source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
+action = "trucks"
+stream = "general"
+listed_items = ["paper-lined-sticker-backing", "laminated-paper", "photographic-print", "carbon-paper", "tissue", "diaper"]
+
+[[choice]]
+id = "food"
+tags = ["food"]
+label = { zh-Hant-TW = "食物殘渣或果殼", en = "Food scraps or shells" }
+source_url = "https://www.dep.gov.taipei/News_Content.aspx?n=D2AB82D610F8791F&s=7639C0E0E67DAFFE"
+
+[[choice]]
+id = "food-scraps"
+tags = ["food", "food-scrap", "shells", "seafood-shell"]
+parent = "food"
+label = { zh-Hant-TW = "剩菜、生食材或貝殼", en = "Leftovers, raw ingredients or shellfish shells" }
+guidance = { zh-Hant-TW = "先瀝水、拆包裝。生熟食物含肉類，以及貝殼、筍殼，都可放入同一個廚餘桶。", en = "Drain the scraps and remove packaging. Raw and cooked food, including meat, shellfish shells and bamboo shoot husks, go in the same food-waste bucket." }
+source_url = "https://www.dep.gov.taipei/News_Content.aspx?n=D2AB82D610F8791F&s=7639C0E0E67DAFFE"
+action = "trucks"
+stream = "food"
+listed_items = ["corn-cob", "corn-husk", "bamboo-shoot-husk", "crab-shell", "clam-shell", "orange-peel", "pomelo-peel", "watermelon-rind", "tea-leaves", "coffee-grounds", "meat-scraps", "cooked-rice", "noodles", "vegetable-leaves"]
+items = ["banana-peel", "oyster-shell", "mango-stone", "tofu"]
+match_tags = ["soft-fruit", "raw-leaves", "raw-vegetables"]
+
+[[choice]]
+id = "food-excluded"
+tags = ["food", "plant-fiber"]
+parent = "food"
+label = { zh-Hant-TW = "粽葉或剩食包裝", en = "Rice-dumpling leaves or food wrappers" }
+guidance = { zh-Hant-TW = "將粽葉及其他包裝和食物分開。包粽子的粽葉按一般垃圾處理，不倒入廚餘桶。", en = "Remove leaves and other wrappers from food. Keep the rice-dumpling leaves out of the food-waste bucket and put them with household garbage." }
+source_url = "https://www.dep.gov.taipei/News_Content.aspx?n=D2AB82D610F8791F&s=7639C0E0E67DAFFE"
+action = "trucks"
+stream = "general"
+listed_items = ["dumpling-leaf"]
+
+[[choice]]
+id = "glass"
+tags = ["glass"]
+label = { zh-Hant-TW = "玻璃瓶罐", en = "A glass bottle or jar" }
+guidance = { zh-Hant-TW = "食品或飲料玻璃瓶罐請倒空洗淨，單獨交回收人員。破碎的瓶罐玻璃須包妥並註明後交付。", en = "Empty and rinse food or drink bottles and jars. Hand them to the recycling crew separately. Wrap broken container glass securely and label it before handoff." }
+source_url = "https://www.dep.gov.taipei/News_Content.aspx?n=ACEFA960B5A4ACD7&s=37625B7E10B981DC"
+action = "trucks"
+stream = "recycling"
+match_tags = ["food-glass-bottles"]
+
+[[choice]]
+id = "batteries"
+tags = ["batteries", "energy-storage"]
+label = { zh-Hant-TW = "家用電池", en = "A household battery" }
+guidance = { zh-Hant-TW = "將廢家用乾電池另行收集後交回收人員，避免混入垃圾袋。", en = "Collect used household dry batteries separately and hand them to the recycling crew. Keep batteries out of the garbage bag." }
+source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
+action = "trucks"
+stream = "recycling"
+match_tags = ["batteries"]
+
+[[choice]]
+id = "large-fruit-shell"
+tags = ["fruit-parts", "shells"]
+parent = "food"
+label = { zh-Hant-TW = "椰子殼或榴槤殼", en = "Coconut shell or durian husk" }
+guidance = { zh-Hant-TW = "椰子殼、榴槤殼另行裝袋交回收車免費清運。請與一般垃圾、廚餘分開。", en = "Bag these shells separately and hand them to the recycling truck for free collection. Keep them apart from ordinary garbage and food scraps." }
+source_url = "https://www.dep.gov.taipei/News_Content.aspx?n=D2AB82D610F8791F&s=7639C0E0E67DAFFE"
+action = "trucks"
+stream = "recycling"
+listed_items = ["coconut-shell", "durian-rind"]
+
+[[choice]]
+id = "plastic"
+tags = ["plastic"]
+label = { zh-Hant-TW = "塑膠、保麗龍或軟包裝", en = "Plastic, foam or a flexible wrapper" }
+source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
+
+[[choice]]
+id = "plastic-container"
+tags = ["plastic", "rigid-packaging", "container"]
+parent = "plastic"
+label = { zh-Hant-TW = "塑膠瓶、硬質托盤或乾淨保麗龍", en = "A plastic bottle, rigid tray or clean packing foam" }
+guidance = { zh-Hant-TW = "空塑膠瓶、餐盒、乾淨保麗龍餐盤與緩衝包材，於立體類資源回收日交回收車，例行為週二、四、六。", en = "Give empty plastic bottles and food containers, clean foam trays and protective packing foam to the recycling truck on a three-dimensional recyclables day, ordinarily Tuesday, Thursday or Saturday." }
+source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
+action = "trucks"
+stream = "recycling"
+listed_items = ["packing-foam", "fruit-foam-net", "foam-food-tray"]
+items = ["plastic-flowerpot"]
+match_tags = ["plastic-bottles", "plastic-trays"]
+
+[[choice]]
+id = "plastic-bag"
+tags = ["plastic", "bags", "flexible-packaging"]
+parent = "plastic"
+label = { zh-Hant-TW = "乾淨購物袋、沾油袋或複合包裝", en = "A clean shopping bag, dirty bag or laminated wrapper" }
+guidance = { zh-Hant-TW = "乾淨塑膠袋按平面類交回收車，例行為週一、五。沾油、湯汁、血水的袋子及複合材質零食包裝放專用垃圾袋。", en = "Give clean plastic bags to the recycling crew with flat recyclables, ordinarily Monday or Friday. Bags with grease, soup or blood and laminated snack wrappers go in the designated garbage bag." }
+source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
+action = "trucks"
+
+[[choice]]
+id = "bulky"
+tags = ["furniture", "home-furnishing"]
+label = { zh-Hant-TW = "大型家戶家具或床墊", en = "Large household furniture or a mattress" }
+guidance = { zh-Hant-TW = "大型家戶家具先與區清潔隊約定清運時間、地點，再依約定搬出。", en = "Arrange pickup for large household furniture with the district cleaning team before taking it outside. Confirm the time and place with the crew." }
+source_url = "https://www.gov.taipei/News_Content.aspx?n=EEC70A4186D4C828&s=402ACF2A9AD6B8EB&sms=87415A8B9CE81B16"
+action = "bulky"
+stream = "bulky"
+match_tags = ["furniture"]
+action_kind = "booking"
+
+[[choice]]
+id = "metal-articles"
+tags = ["metal", "metal-wares"]
+label = { zh-Hant-TW = "金屬容器及金屬用品", en = "Metal containers and utensils" }
+guidance = { zh-Hant-TW = "清空容器並去除異材質附件，將金屬罐及可回收金屬用品交回收。", en = "Empty containers, separate non-metal fittings and hand the cans and accepted metal articles to recycling." }
+source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
+stream = "recycling"
+items = ["metal-key", "umbrella-frame"]
+match_tags = ["metal-cans", "metal-wares"]
+
+[[choice]]
+id = "electrical-equipment"
+tags = ["electronics", "appliance", "communication-equipment"]
+label = { zh-Hant-TW = "電腦、手機與小家電", en = "Computers, phones and small appliances" }
+source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx"
+
+[[choice]]
+id = "small-electrics"
+tags = ["electronics", "appliance", "small-appliances"]
+parent = "electrical-equipment"
+label = { zh-Hant-TW = "小型家電", en = "Small electrical appliances" }
+guidance = { zh-Hant-TW = "這些家用電器按小家電回收，交資源回收車或指定回收點。", en = "Hand the appliances to the recycling crew or a designated appliance collection point." }
+source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=102"
+stream = "recycling"
+listed_items = ["microwave-oven", "rice-cooker", "induction-cooker", "hot-water-dispenser", "mobile-phone"]
+items = ["toaster", "blender", "dehumidifier", "air-purifier"]
+
+[[choice]]
+id = "information-equipment"
+tags = ["electronics", "communication-equipment"]
+parent = "electrical-equipment"
+label = { zh-Hant-TW = "電腦設備、手機及配件", en = "Computers, phones and accessories" }
+guidance = { zh-Hant-TW = "清除個人資料後，將指引收受的設備與配件分開交回收。", en = "Erase personal data and hand the accepted equipment and accessories to recycling separately." }
+source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=102"
+stream = "recycling"
+listed_items = ["laptop", "computer-monitor", "hard-drive", "computer-motherboard", "printer"]
+items = ["desktop-computer"]
+
+[[choice]]
+id = "suitcase"
+tags = ["luggage"]
+label = { zh-Hant-TW = "行李箱", en = "Suitcase" }
+guidance = { zh-Hant-TW = "一、兩只家戶行李箱可交清潔隊資源回收車，三只以上請先向清潔隊預約。", en = "Give one or two household suitcases to the recycling crew. For three or more, arrange pickup with the district team first." }
+source_url = "https://www.gov.taipei/News_Content.aspx?n=EEC70A4186D4C828&s=E58586B9A3DF8B7A&sms=87415A8B9CE81B16"
+stream = "recycling"
+listed_items = ["suitcase"]

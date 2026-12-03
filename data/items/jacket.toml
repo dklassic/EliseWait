@@ -1,0 +1,21 @@
+schema_version = 1
+id = "jacket"
+tags = ["clothing", "textile", "wearable-clothes"]
+
+[names]
+en = "Jacket"
+zh-Hant-TW = "外套"
+
+[aliases]
+en = ["coat", "jackets"]
+zh-Hant-TW = ["夾克", "大衣"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []
+
+[taiwanese]
+"外套" = ["guā-thò"]
+
+[hakka]
+"外套" = ["ngoi55 to55", "ngoi33 to11", "nguai53 to53", "nguai24 to53", "nguai55 too31"]

@@ -1,0 +1,49 @@
+area = "new-taipei"
+source_url = "https://data.gov.tw/dataset/125664"
+scope = { zh-Hant-TW = "一般垃圾、廚餘及回收物依站點班表；春節與颱風日期依市府公告。", en = "Each stop has its own stream schedule. City notices override it on the listed holiday and typhoon dates." }
+
+[[exception]]
+dates = ["2026-02-15"]
+status = "special"
+source_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpCp.aspx?dbid=5470179184&ddsPageID=NTPEPD"
+note = { zh-Hant-TW = "小年夜加班清運，時間依各區公告。", en = "Extra Sunday collection runs before Lunar New Year. Check the district timetable." }
+
+[[exception]]
+dates = ["2026-02-16"]
+status = "special"
+source_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpCp.aspx?dbid=5470179184&ddsPageID=NTPEPD"
+note = { zh-Hant-TW = "除夕由上午提早收運，最晚至18:00。之後請依公告至限時定點交付。", en = "Lunar New Year’s Eve routes start early and finish by 18:00. Timed fixed points then take over." }
+
+[[exception]]
+dates = ["2026-02-17", "2026-02-18", "2026-02-19"]
+status = "special"
+source_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpCp.aspx?dbid=5470179184&ddsPageID=NTPEPD"
+note = { zh-Hant-TW = "停止沿線清運，全市70處限時定點提供服務。請查地址與開放時間。", en = "Street collection is suspended. The city lists 70 fixed points with specific opening hours." }
+
+[[exception]]
+dates = ["2026-10-23"]
+status = "suspended"
+source_url = "https://www.epd.ntpc.gov.tw/Announcement/fn?PageType=1&id=edd06ae6-c99c-4848-a6a3-99751f8d18e9"
+note = { zh-Hant-TW = "颱風來襲，全市全天停收垃圾。", en = "The city suspends garbage collection all day during the typhoon." }
+
+[[exception]]
+dates = ["2026-10-24"]
+status = "special"
+source_url = "https://www.epd.ntpc.gov.tw/Announcement/fn?PageType=1&id=288b6eda-8334-456e-ac30-0c995778275f"
+note = { zh-Hant-TW = "中午後依週六時段加班收運，部分山區或社區視天候調整。", en = "Saturday collection resumes after noon. Mountain and community routes may change with conditions." }
+
+[stop_notes]
+# Exact municipal address annotations qualify the timetable at this stop.
+source_url = "https://data.gov.tw/dataset/125664"
+rules = [
+  { text = ["週一.四.六"], days = [1, 4, 6] },
+  { text = ["二、五", "週2、5收"], days = [2, 5] },
+  { text = ["週1、5收"], days = [1, 5] },
+  { text = ["週5收"], days = [5] },
+  { text = ["只收周四"], days = [4] },
+  { text = ["每周2.6", "每週二、六下午收"], days = [2, 6] },
+  { text = ["星期六不進"], except_days = [6] },
+  { text = ["每週二、四、六收運", "周2.4.6收", "週2、4、6收"], days = [2, 4, 6] },
+  { text = ["每週一、四", "週1、4收"], days = [1, 4] },
+  { text = ["每週一、二、四、五、六收運"], days = [1, 2, 4, 5, 6] },
+]

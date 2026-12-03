@@ -1,0 +1,18 @@
+schema_version = 1
+id = "vacuum-cleaner"
+tags = ["appliance", "household-cleaning", "household-equipment", "household-goods", "small-appliances"]
+
+[names]
+en = "Vacuum cleaner"
+zh-Hant-TW = "吸塵器"
+
+[aliases]
+en = ["vacuum", "vacuum cleaners"]
+zh-Hant-TW = ["家用吸塵器"]
+
+[common_typos]
+en = ["vaccum cleaner"]
+zh-Hant-TW = []
+
+[taiwanese]
+"吸塵器" = ["khip-tîn-khì"]

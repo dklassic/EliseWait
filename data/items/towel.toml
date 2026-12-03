@@ -1,0 +1,23 @@
+schema_version = 1
+id = "towel"
+tags = ["household-goods", "household-textiles", "personal-care", "textile"]
+
+[names]
+en = "Towel"
+zh-Hant-TW = "毛巾"
+
+[aliases]
+en = ["bath towel", "hand towel"]
+zh-Hant-TW = ["浴巾", "擦手巾"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []
+
+[taiwanese]
+"面巾" = ["bīn-kin", "bīn-kun"]
+"面布" = ["bīn-pòo"]
+
+[hakka]
+"面帕" = ["mien55 pa55", "mien11 pa11", "mien53 pa53", "mien31 pa31"]
+"毛巾" = ["mo24 gin24", "mo53 gin53", "mo33 gin33", "mo11 gin11"]

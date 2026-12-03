@@ -1,0 +1,399 @@
+area = "chiayi-city"
+reviewed = 2026-12-03
+verdicts_from = 2026-12-03
+complete_conditions = ["raincoat"]
+
+[[choice]]
+id = "glass"
+tags = ["glass"]
+label = { zh-Hant-TW = "玻璃的大小與用途", en = "Glass by size and use" }
+source_url = "https://www.gpes.cy.edu.tw/uploads/1569829153385ZTyBmXKM.pdf"
+
+[[choice]]
+id = "glass-jars"
+tags = ["glass", "glass-packaging", "container"]
+parent = "glass"
+label = { zh-Hant-TW = "玻璃瓶罐或破瓶", en = "Glass bottle, jar or broken bottle" }
+guidance = { zh-Hant-TW = "將果醬、調味料等玻璃瓶倒空後交回收車。破瓶須先妥善包好，保護清潔隊員。", en = "Empty jam jars, sauce bottles and similar glass containers for the recycling truck. Wrap broken glass securely before handing it over." }
+source_url = "https://www.gpes.cy.edu.tw/uploads/1569829153385ZTyBmXKM.pdf"
+stream = "recycling"
+listed_items = ["glass-jar", "glass-bottle"]
+match_tags = ["food-glass-bottles"]
+
+[[choice]]
+id = "large-glass"
+tags = ["glass"]
+parent = "glass"
+label = { zh-Hant-TW = "門窗玻璃、玻璃桌板或魚缸", en = "Window glass, glass panels or aquarium" }
+guidance = { zh-Hant-TW = "大型或強化玻璃請先聯絡市清潔隊，由專車收運。", en = "Contact the city cleaning team to arrange a special vehicle for large glass items and tempered glass." }
+source_url = "https://www.gpes.cy.edu.tw/uploads/1569829153385ZTyBmXKM.pdf"
+stream = "bulky"
+listed_items = ["glass-aquarium"]
+action_kind = "booking"
+
+[[choice]]
+id = "everyday"
+tags = ["household-goods"]
+label = { zh-Hant-TW = "用餐與清潔後的垃圾", en = "Meal and cleaning waste" }
+source_url = "https://www.gpes.cy.edu.tw/uploads/1569829153385ZTyBmXKM.pdf"
+
+[[choice]]
+id = "paperware"
+tags = ["paper", "paper-tableware", "packaging"]
+parent = "everyday"
+label = { zh-Hant-TW = "紙餐盒、紙杯或乾淨紙箱", en = "Paper foodware or clean cardboard" }
+guidance = { zh-Hant-TW = "紙餐盒、紙杯洗淨後交回收車。乾淨的瓦楞紙箱及報紙也可交回收。", en = "Wash paper lunch boxes and cups for the recycling truck. Clean corrugated boxes and newspapers can also go to recycling." }
+source_url = "https://www.gpes.cy.edu.tw/uploads/1569829153385ZTyBmXKM.pdf"
+stream = "recycling"
+listed_items = ["paper-lunch-box", "paper-cup", "cardboard-box", "newspaper", "book", "cigarette-pack"]
+items = ["paper-bowl"]
+match_tags = ["plain-paper"]
+
+[[choice]]
+id = "hygiene"
+tags = ["hygiene-products"]
+parent = "everyday"
+label = { zh-Hant-TW = "用過的衛生紙、紙尿布或竹筷", en = "Used tissues, diapers or bamboo chopsticks" }
+guidance = { zh-Hant-TW = "將這些物品放進一般垃圾袋，交垃圾車。", en = "Put these items in the general garbage bag for the garbage truck." }
+source_url = "https://www.gpes.cy.edu.tw/uploads/1569829153385ZTyBmXKM.pdf"
+stream = "general"
+listed_items = ["tissue", "diaper", "disposable-chopsticks"]
+
+[[choice]]
+id = "food"
+tags = ["food"]
+parent = "everyday"
+label = { zh-Hant-TW = "廚餘", en = "Food scraps" }
+guidance = { zh-Hant-TW = "用可重複使用的容器裝廚餘，再倒入廚餘回收桶，塑膠袋留在桶外。", en = "Carry food waste in a reusable container and empty it into the food-waste bin. Keep plastic bags out." }
+source_url = "https://www.gpes.cy.edu.tw/uploads/1569829153385ZTyBmXKM.pdf"
+stream = "food"
+items = ["tofu"]
+match_tags = ["soft-fruit", "cooked-food", "raw-leaves"]
+
+[[choice]]
+id = "household"
+tags = ["household-goods"]
+label = { zh-Hant-TW = "廚房與家用物品", en = "Kitchen and household items" }
+source_url = "https://www.gpes.cy.edu.tw/uploads/1569829153385ZTyBmXKM.pdf"
+
+[[choice]]
+id = "cooking-oil"
+tags = ["oil"]
+parent = "household"
+label = { zh-Hant-TW = "家庭煎炸後的油", en = "Used household frying oil" }
+guidance = { zh-Hant-TW = "將廢食用油裝入有蓋容器，蓋好後交資源回收車。", en = "Pour the used cooking oil into a container with a lid, close it and hand it to the recycling truck." }
+source_url = "https://www.gpes.cy.edu.tw/uploads/1569829153385ZTyBmXKM.pdf"
+stream = "recycling"
+listed_items = ["cooking-oil"]
+
+[[choice]]
+id = "battery"
+tags = ["electronics", "batteries", "electrical-accessory", "energy-storage"]
+parent = "household"
+label = { zh-Hant-TW = "電池或行動電源", en = "Battery or power bank" }
+guidance = { zh-Hant-TW = "乾電池、鋰電池和行動電源分開包裝，不混其他回收物，交回收車。", en = "Pack batteries and power banks separately from other recyclables and hand them to the recycling crew." }
+source_url = "https://www.gpes.cy.edu.tw/uploads/1569829153385ZTyBmXKM.pdf"
+stream = "recycling"
+listed_items = ["alkaline-battery", "rechargeable-battery", "power-bank"]
+match_tags = ["batteries"]
+
+[[choice]]
+id = "lamp"
+tags = ["lighting"]
+parent = "household"
+label = { zh-Hant-TW = "燈泡或日光燈管", en = "Bulb or fluorescent tube" }
+guidance = { zh-Hant-TW = "放進包裝紙盒防撞後交回收車，也可交給販售業者回收。", en = "Place the lamp in a protective cardboard box for the recycling truck, or return it to a retailer that collects lamps." }
+source_url = "https://www.gpes.cy.edu.tw/uploads/1569829153385ZTyBmXKM.pdf"
+stream = "recycling"
+listed_items = ["compact-fluorescent", "fluorescent-tube"]
+
+[[choice]]
+id = "bulky"
+tags = ["furniture", "home-furnishing"]
+label = { zh-Hant-TW = "床墊或家具", en = "Mattress or furniture" }
+guidance = { zh-Hant-TW = "預約前確認床墊有無彈簧。市府將彈簧床墊列為回收物、無彈簧或乳膠床墊列為巨大垃圾。", en = "Check the construction before booking. The city lists spring mattresses as recyclables and springless or latex mattresses as bulky garbage." }
+source_url = "https://cleaner.web.cycepb.gov.tw/application.html"
+action = "bulky"
+stream = "bulky"
+items = ["table", "cabinet", "sofa"]
+action_kind = "booking"
+
+[[choice]]
+id = "caps-and-plastic"
+tags = ["plastic", "rigid-plastic-goods", "container", "bottle"]
+parent = "household"
+label = { zh-Hant-TW = "硬塑膠盒、塑膠瓶與容器", en = "Rigid plastic articles and bottles" }
+guidance = { zh-Hant-TW = "將塑膠瓶及容器洗淨交回收車。市指引也列出臉盆、整理箱、蛋盒及飲料杯。", en = "Wash bottles and containers for the recycling truck. The city also lists basins, storage boxes, egg cartons and drink cups." }
+source_url = "https://www.gpes.cy.edu.tw/uploads/1569829153385ZTyBmXKM.pdf"
+stream = "recycling"
+listed_items = ["pet-bottle", "washbasin", "plastic-storage-box", "plastic-egg-carton", "plastic-drink-cup", "plastic-milk-bottle"]
+items = ["pudding-cup"]
+match_tags = ["plastic-bottles", "plastic-trays"]
+
+[[choice]]
+id = "straws-clean"
+tags = ["plastic", "food-utensil"]
+parent = "plastic-accessories"
+label = { zh-Hant-TW = "乾淨單一材質吸管", en = "Clean single-material straws" }
+guidance = { zh-Hant-TW = "市清單收單一塑膠材質且無油污的吸管。符合兩條件才交回收車。", en = "The city accepts a straw for recycling when it is made from one plastic and is free of grease." }
+source_url = "https://www.gpes.cy.edu.tw/uploads/1569829153385ZTyBmXKM.pdf"
+stream = "recycling"
+listed_items = ["plastic-straw"]
+condition = "clean"
+condition_names = { zh-Hant-TW = "乾淨單一材質", en = "Clean and single-material" }
+
+[[choice]]
+id = "straws-dirty"
+tags = ["plastic", "food-utensil"]
+parent = "plastic-accessories"
+label = { zh-Hant-TW = "髒污或複合吸管", en = "Soiled or mixed-material straws" }
+guidance = { zh-Hant-TW = "髒污或複合吸管不符合單一材質無油污的回收條件，請裝入一般垃圾袋。", en = "Bag a soiled or mixed-material straw with general garbage. It fails the city’s clean single-plastic requirement." }
+source_url = "https://www.gpes.cy.edu.tw/uploads/1569829153385ZTyBmXKM.pdf"
+stream = "general"
+items = ["plastic-straw"]
+condition = "dirty"
+condition_names = { zh-Hant-TW = "髒污或複合材質", en = "Soiled or mixed-material" }
+
+[[choice]]
+id = "packing"
+tags = ["plastic", "foam", "film", "flexible-packaging"]
+parent = "plastic-accessories"
+label = { zh-Hant-TW = "氣泡紙、保麗龍包裝與乾淨塑膠袋", en = "Bubble wrap, packing foam and clean bags" }
+guidance = { zh-Hant-TW = "市指引收氣泡紙、乾淨的保麗龍與無髒污的單一材質塑膠袋，分類交回收。", en = "Sort bubble wrap, clean foam and clean single-material plastic bags for the recycling truck." }
+source_url = "https://www.gpes.cy.edu.tw/uploads/1569829153385ZTyBmXKM.pdf"
+stream = "recycling"
+listed_items = ["bubble-wrap", "packing-foam"]
+
+[[choice]]
+id = "excluded-mixed"
+tags = ["foam", "flexible-packaging", "footwear"]
+parent = "plastic-accessories"
+label = { zh-Hant-TW = "水果防撞網、鞋子與複合包裝", en = "Fruit nets, footwear and multilayer packaging" }
+guidance = { zh-Hant-TW = "市指引將水果防撞網套、鞋類、布偶及鋁箔複合餅乾袋列一般垃圾。", en = "The city lists foam fruit nets, shoes, stuffed toys and foil-lined snack bags with residual garbage." }
+source_url = "https://www.gpes.cy.edu.tw/uploads/1569829153385ZTyBmXKM.pdf"
+stream = "general"
+listed_items = ["fruit-foam-net", "shoes", "stuffed-toy", "snack-wrapper"]
+
+[[choice]]
+id = "metal"
+tags = ["metal"]
+parent = "household"
+label = { zh-Hant-TW = "鐵鋁罐與純金屬用品", en = "Cans and metal articles" }
+guidance = { zh-Hant-TW = "將金屬罐倒空。鐵製用品、金屬傘骨與不鏽鋼鍋具也可分開交回收。", en = "Empty metal cans and sort household metal articles for recycling. The city includes metal umbrella frames and stainless-steel cookware." }
+source_url = "https://www.gpes.cy.edu.tw/uploads/1569829153385ZTyBmXKM.pdf"
+stream = "recycling"
+listed_items = ["milk-powder-tin", "steel-food-can", "aluminum-can", "stainless-steel-pot", "metal-key", "umbrella-frame"]
+items = ["steel-skimmer", "steel-food-container"]
+match_tags = ["metal-cans"]
+
+[[choice]]
+id = "electronic-items"
+tags = ["appliance", "electronics"]
+parent = "household"
+label = { zh-Hant-TW = "家用小電器與電腦用品", en = "Small appliances and computer equipment" }
+guidance = { zh-Hant-TW = "市清單的電器與資訊物品需保持機體完整，交回收車或清潔隊。", en = "Keep equipment intact. The city’s guide lists household appliances, computer equipment, phones and discs for recycling." }
+source_url = "https://www.gpes.cy.edu.tw/uploads/1569829153385ZTyBmXKM.pdf"
+stream = "recycling"
+listed_items = ["blender", "bug-zapper", "rice-cooker", "microwave-oven", "electric-fan", "hot-water-dispenser", "mobile-phone", "desktop-computer", "keyboard", "compact-disc", "printer", "computer-monitor", "computer-motherboard"]
+match_tags = ["computers", "small-appliances"]
+
+[[choice]]
+id = "clothing-textiles"
+tags = ["textile", "clothing", "household-textiles"]
+label = { zh-Hant-TW = "衣物、家用布品與雨衣", en = "Clothing, household textiles and rainwear" }
+source_url = "https://www.gpes.cy.edu.tw/uploads/1569829153385ZTyBmXKM.pdf"
+
+[[choice]]
+id = "clothes"
+tags = ["clothing", "textile"]
+parent = "clothing-textiles"
+label = { zh-Hant-TW = "乾淨可穿的衣褲", en = "Clean, wearable garments" }
+guidance = { zh-Hant-TW = "清洗後交舊衣回收；髒污破損、泡水的衣服或床單不符合市府的舊衣條件。", en = "Hand clean and wearable clothing to textile recycling. The city excludes damaged, soiled or soaked garments and bedsheets." }
+source_url = "https://www.gpes.cy.edu.tw/uploads/1569829153385ZTyBmXKM.pdf"
+stream = "recycling"
+match_tags = ["wearable-clothes"]
+condition = "wearable"
+condition_names = { zh-Hant-TW = "乾淨可穿", en = "Clean and wearable" }
+
+[[choice]]
+id = "used-linen"
+tags = ["textile", "bedding", "home-furnishing", "household-textiles"]
+parent = "clothing-textiles"
+label = { zh-Hant-TW = "床單等家飾布料", en = "Bedsheets and household fabric" }
+guidance = { zh-Hant-TW = "市指引排除床單、床罩及窗簾，請當一般垃圾處理。", en = "The city excludes bedsheets, bed covers and curtains from used-clothing recycling. Put them in general garbage." }
+source_url = "https://www.gpes.cy.edu.tw/uploads/1569829153385ZTyBmXKM.pdf"
+stream = "general"
+listed_items = ["bedsheet"]
+
+[[choice]]
+id = "paper-exclusions"
+tags = ["treated-paper", "paper"]
+parent = "everyday"
+label = { zh-Hant-TW = "特殊處理廢紙", en = "Treated wastepaper" }
+guidance = { zh-Hant-TW = "有塑膠覆膜、護貝、離型塗層或複寫塗層的紙無法進入廢紙回收，交一般垃圾。", en = "Put plastic-laminated, release-coated or carbon paper in general garbage. These coatings prevent ordinary paper recycling." }
+source_url = "https://www.gpes.cy.edu.tw/uploads/1569829153385ZTyBmXKM.pdf"
+stream = "general"
+listed_items = ["laminated-paper", "paper-lined-sticker-backing", "carbon-paper"]
+
+[[choice]]
+id = "bedding-luggage"
+tags = ["bedding", "luggage", "home-furnishing"]
+label = { zh-Hant-TW = "床墊與行李箱", en = "Mattresses and suitcases" }
+source_url = "https://cleaner.web.cycepb.gov.tw/application.html"
+
+[[choice]]
+id = "wearable-furniture"
+tags = ["bedding", "home-furnishing"]
+parent = "bedding-luggage"
+label = { zh-Hant-TW = "無彈簧或乳膠床墊", en = "Springless or latex mattress" }
+guidance = { zh-Hant-TW = "市府預約清運表將無彈簧或乳膠床墊列為巨大垃圾，請先預約。", en = "Book collection as bulky garbage for a springless or latex mattress." }
+source_url = "https://cleaner.web.cycepb.gov.tw/application.html"
+stream = "bulky"
+listed_items = ["mattress"]
+action_kind = "booking"
+condition = "springless"
+condition_names = { zh-Hant-TW = "無彈簧或乳膠", en = "Springless or latex" }
+
+[[choice]]
+id = "mattress-spring"
+tags = ["bedding", "home-furnishing"]
+parent = "bedding-luggage"
+label = { zh-Hant-TW = "彈簧床墊", en = "Spring mattress" }
+guidance = { zh-Hant-TW = "市府將彈簧床墊列回收物，仍需先預約大型物件清運。", en = "Book large-item collection. The city classifies a spring mattress as recyclable." }
+source_url = "https://cleaner.web.cycepb.gov.tw/application.html"
+stream = "recycling"
+listed_items = ["mattress"]
+action_kind = "booking"
+condition = "spring"
+condition_names = { zh-Hant-TW = "含彈簧", en = "With metal springs" }
+
+[[choice]]
+id = "plastic-accessories"
+tags = ["plastic", "bags", "flexible-packaging"]
+parent = "everyday"
+label = { zh-Hant-TW = "塑膠袋、吸管與包裝材料", en = "Plastic bags, straws and packing material" }
+source_url = "https://www.gpes.cy.edu.tw/uploads/1569829153385ZTyBmXKM.pdf"
+
+[[choice]]
+id = "clean-plastic-bags"
+tags = ["plastic", "bags", "flexible-packaging"]
+parent = "plastic-accessories"
+label = { zh-Hant-TW = "乾淨的單一材質塑膠袋", en = "Clean single-material plastic bags" }
+guidance = { zh-Hant-TW = "清空後集中乾淨單一材質塑膠袋，交回收車。", en = "Empty clean single-material plastic bags and gather them for the recycling truck." }
+source_url = "https://www.gpes.cy.edu.tw/uploads/1569829153385ZTyBmXKM.pdf"
+stream = "recycling"
+listed_items = ["plastic-bag"]
+condition = "clean"
+condition_names = { zh-Hant-TW = "乾淨單一材質", en = "Clean and single-material" }
+
+[[choice]]
+id = "meal-scraps"
+tags = ["food", "food-scrap", "bones", "meat", "plant-fiber"]
+parent = "everyday"
+label = { zh-Hant-TW = "吃剩的肉、骨頭與果殼", en = "Meat scraps, bones and husks" }
+source_url = "https://www.youtube.com/watch?v=JlHPiOWXQuM"
+
+[[choice]]
+id = "nonfood-shells"
+tags = ["shells", "bones", "food-utensil", "fruit-parts"]
+parent = "meal-scraps"
+label = { zh-Hant-TW = "骨頭、硬殼與牙籤", en = "Bones, hard shells and toothpicks" }
+guidance = { zh-Hant-TW = "動物骨頭、螃蟹殼、蛤蜊殼、花生殼及牙籤依市府宣導交垃圾車。蚵殼也是硬貝殼。", en = "The city excludes animal bones, hard shells such as crab, clam and peanut shells, and toothpicks from food recycling. Oyster shells meet the same hard-shell rule." }
+source_url = "https://www.youtube.com/watch?v=JlHPiOWXQuM"
+stream = "general"
+listed_items = ["animal-bones", "clam-shell", "peanut-shell", "crab-shell", "toothpick"]
+match_tags = ["bones"]
+items = ["oyster-shell", "coconut-shell", "durian-rind"]
+
+[[choice]]
+id = "cables"
+tags = ["cable", "electrical-accessory"]
+parent = "household"
+label = { zh-Hant-TW = "網路線與電話線", en = "Ethernet and telephone cords" }
+guidance = { zh-Hant-TW = "市府分類問答第 30 頁將網路線、電話線圈列為可回收，與開關及保險絲分開。", en = "Page 30 of the city guide marks network and telephone cables for recycling. Separate these cords from switches and fuses." }
+source_url = "https://www.gpes.cy.edu.tw/uploads/1569829153385ZTyBmXKM.pdf"
+stream = "recycling"
+listed_items = ["ethernet-cable"]
+
+[[choice]]
+id = "mixed-suitcase"
+tags = ["luggage"]
+parent = "bedding-luggage"
+label = { zh-Hant-TW = "複合材質行李箱", en = "Mixed-material suitcase" }
+guidance = { zh-Hant-TW = "市府分類圖表排除複合材質行李箱。小件交一般垃圾，過大無法入車時先詢問清潔隊交付方式。", en = "The city excludes mixed-material luggage from recycling. Use general garbage and contact the crew if the case is too large for the truck." }
+source_url = "https://www.gpes.cy.edu.tw/uploads/1569829153385ZTyBmXKM.pdf"
+stream = "general"
+listed_items = ["suitcase"]
+action_kind = "consult"
+
+[[choice]]
+id = "tableware-rejects"
+tags = ["tableware", "ceramic", "plastic"]
+parent = "everyday"
+label = { zh-Hant-TW = "陶瓷與美耐皿", en = "Ceramics and melamine" }
+guidance = { zh-Hant-TW = "市府分類問答將瓷器、美耐皿列為一般垃圾。破碎瓷片包好並標明再交付。", en = "The city guide excludes ceramics and melamine from recycling. Wrap and label sharp ceramic pieces for general-waste handover." }
+source_url = "https://www.gpes.cy.edu.tw/uploads/1569829153385ZTyBmXKM.pdf"
+stream = "general"
+listed_items = ["melamine-tableware"]
+match_tags = ["ceramic"]
+
+[[choice]]
+id = "light-rainwear"
+tags = ["clothing"]
+parent = "clothing-textiles"
+label = { zh-Hant-TW = "輕便型塑膠雨衣", en = "Lightweight plastic poncho" }
+guidance = { zh-Hant-TW = "市府將輕便雨衣列入可回收塑膠。僅限乾淨輕便型塑膠雨衣。", en = "The city’s plastics list includes lightweight rain ponchos. Send a clean lightweight plastic poncho to the recycling crew." }
+source_url = "https://www.gpes.cy.edu.tw/uploads/1569829153385ZTyBmXKM.pdf"
+stream = "recycling"
+listed_items = ["raincoat"]
+condition = "lightweight"
+condition_names = { zh-Hant-TW = "輕便型塑膠雨衣", en = "Lightweight plastic poncho" }
+
+[[choice]]
+id = "egg-and-husks"
+tags = ["food", "food-scrap", "fruit-parts", "shells"]
+parent = "meal-scraps"
+label = { zh-Hant-TW = "蛋殼、硬果殼、果核及橡皮筋", en = "Eggshells, hard fruit shells, pits and elastics" }
+guidance = { zh-Hant-TW = "市府圖卡點名蛋殼、椰子殼、花生殼、果核及橡皮筋。挑出這些物品隨一般垃圾交付。", en = "The city poster excludes eggshells, coconut and peanut shells, fruit pits and rubber bands. A hard mango pit follows the fruit-pit rule. Separate these for general garbage." }
+source_url = "https://school.tc.edu.tw/open-message/193632/get-file/5d9acb236136c122f52a21e8.pdf#page=21"
+stream = "general"
+listed_items = ["eggshell", "coconut-shell", "rubber-band"]
+items = ["mango-stone"]
+
+[[choice]]
+id = "other-rainwear"
+tags = ["clothing"]
+parent = "clothing-textiles"
+label = { zh-Hant-TW = "非輕便型雨衣", en = "Heavy or lined rainwear" }
+guidance = { zh-Hant-TW = "市府指引明列輕便雨衣可回收，未列有內襯或混合布料的雨衣。請向清潔隊說明材質後確認。", en = "The city shows lightweight plastic ponchos in its recycling guide. It does not specify a route for lined or heavy mixed-material rainwear. Ask the crew about the material." }
+source_url = "https://www.gpes.cy.edu.tw/uploads/1569829153385ZTyBmXKM.pdf"
+stream = "check"
+items = ["raincoat"]
+action_kind = "consult"
+condition = "other"
+condition_names = { zh-Hant-TW = "厚重、有內襯或混合材質", en = "Heavy, lined or mixed materials" }
+
+[[choice]]
+id = "cooked-meat"
+tags = ["food", "food-scrap", "meat"]
+parent = "meal-scraps"
+label = { zh-Hant-TW = "剩下的熟肉", en = "Leftover cooked meat" }
+guidance = { zh-Hant-TW = "剩菜屬市府廚餘類，熟肉適用；去除骨頭、包材後瀝水交廚餘桶。", en = "Cooked meat falls under the city’s leftover-food category. Remove bones and packaging, drain and use the food bin." }
+source_url = "https://www.gpes.cy.edu.tw/uploads/1569829153385ZTyBmXKM.pdf"
+stream = "food"
+match_tags = ["meat"]
+condition = "cooked"
+condition_names = { zh-Hant-TW = "煮熟的肉", en = "Cooked meat" }
+
+[[choice]]
+id = "uncooked-meat"
+tags = ["food", "meat"]
+parent = "meal-scraps"
+label = { zh-Hant-TW = "生肉與內臟", en = "Raw meat or offal" }
+guidance = { zh-Hant-TW = "市府的剩菜類別未單列生肉和內臟，應先向清潔隊確認亦適用廚餘收運。", en = "The city’s leftover-food entry does not identify raw meat or offal. Ask the crew whether the food collection takes this material." }
+source_url = "https://www.gpes.cy.edu.tw/uploads/1569829153385ZTyBmXKM.pdf"
+stream = "check"
+match_tags = ["meat"]
+action_kind = "consult"
+condition = "raw"
+condition_names = { zh-Hant-TW = "生肉或內臟", en = "Raw meat or offal" }

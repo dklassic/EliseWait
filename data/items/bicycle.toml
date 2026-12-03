@@ -1,0 +1,24 @@
+schema_version = 1
+id = "bicycle"
+tags = ["household-equipment", "household-goods"]
+
+[names]
+en = "Bicycle"
+zh-Hant-TW = "腳踏車"
+
+[aliases]
+en = ["bike", "pedal bicycle", "bicycles"]
+zh-Hant-TW = ["自行車", "單車"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []
+
+[taiwanese]
+"跤踏車" = ["kha-ta̍h-tshia"]
+"鐵馬" = ["thih-bé"]
+
+[hakka]
+"鐵馬" = ["teed24 ma11"]
+"腳踏車" = ["giog2 tab5 ca24", "giog5 tab2 cha53", "giog21 tab54 cha33", "giog2 tab5 cha11"]
+"自行車" = ["cii55 hang11 ca24", "cii33 hang55 cha53", "cii53 hang113 cha33", "cii24 hang55 cha11"]

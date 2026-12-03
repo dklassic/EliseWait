@@ -1,0 +1,373 @@
+# Pilot source registry. One source may publish multiple named resources.
+# The weekly job uses access + weekly. The browser uses access + browser_live.
+# A missing browser_live section disables client polling for that source.
+schema_version = 1
+
+[access.taipei_open]
+automated = "permitted"
+scope = "GET the downloads or APIs offered on the listed open-data catalog pages."
+evidence = "https://data.taipei/about/aboutus"
+guide = "https://data.taipei/about/manual"
+hosts = ["data.taipei"]
+reviewed = 2026-12-03
+
+[access.new_taipei_open]
+automated = "permitted"
+scope = "GET the catalog's documented full CSV download. The developer guide asks users planning large, frequent integrations to contact the platform."
+evidence = "https://data.ntpc.gov.tw/faq/c0e463c5-f153-4608-b32c-7a8077a7c58a"
+guide = "https://data.ntpc.gov.tw/applications"
+hosts = ["data.ntpc.gov.tw"]
+reviewed = 2026-12-03
+
+[access.tainan_open]
+automated = "permitted"
+scope = "GET the public JSON resource linked by the city's open-data portal for its collection stop dataset."
+evidence = "https://data.tainan.gov.tw/Resource/84df8cd6-8741-41ed-919c-5105a28ecd6d"
+hosts = ["soa.tainan.gov.tw"]
+reviewed = 2026-12-03
+
+[access.taichung_open]
+automated = "permitted"
+scope = "GET the JSON download linked by the city for the vehicle positions dataset."
+evidence = "https://opendata.taichung.gov.tw/develop-guide"
+hosts = ["newdatacenter.taichung.gov.tw"]
+reviewed = 2026-12-03
+
+[access.kaohsiung_open]
+automated = "permitted"
+scope = "GET the city's public JSON interface linked from its government open-data catalog entry. Its description gives a one-minute update interval."
+evidence = "https://data.gov.tw/dataset/138256"
+guide = "https://data.gov.tw/faqs/1467"
+hosts = ["openapi.kcg.gov.tw"]
+reviewed = 2026-12-03
+
+[access.cns_download]
+automated = "unverified"
+scope = "The publisher offers named ZIP files for download. Unattended recurring retrieval has not been verified for this host."
+evidence = "https://data.gov.tw/dataset/5961"
+hosts = ["data.cns11643.gov.tw"]
+reviewed = 2026-12-03
+
+[access.new_taipei_editorial]
+automated = "unverified"
+scope = "The publisher describes attributed reuse of covered content. No documented machine feed for this article has been identified."
+evidence = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpCp.aspx?ddsPageID=POLICY"
+hosts = []
+reviewed = 2026-12-03
+
+[access.taipei_editorial]
+automated = "unverified"
+scope = "The website notice allows attributed reuse of covered content. Use this article as a manually reviewed source of local rules."
+evidence = "https://www.dep.gov.taipei/News_Content.aspx?n=E184C1C509CAC820&s=CC1AB747D78F7D15&sms=D3F1D842A6D2B9AD"
+hosts = []
+reviewed = 2026-12-03
+
+[reuse.ogdl_v1]
+license = "Taiwan Open Government Data License 1.0"
+terms = "https://data.gov.tw/license"
+attribution = "Credit the providing agency, dataset name, release year/version, and license with its link. Obtain dataset-specific license evidence from the catalog entry."
+
+[reuse.cns_ogdl]
+license = "Taiwan Open Government Data License 1.0"
+terms = "https://www.cns11643.gov.tw/pageView.jsp?ID=59&SN=&lang=en"
+attribution = "數位發展部，CNS11643中文標準交換碼全字庫網站，https://www.cns11643.gov.tw. Include the release and OGDL 1.0 notice."
+
+[reuse.new_taipei_editorial]
+license = "Publisher site notice for covered content"
+terms = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpCp.aspx?ddsPageID=POLICY"
+attribution = "Credit the agency and original guidance. Review exclusions for any material being reused."
+
+[reuse.taipei_editorial]
+license = "Publisher site notice for covered content"
+terms = "https://www.dep.gov.taipei/News_Content.aspx?n=E184C1C509CAC820&s=CC1AB747D78F7D15&sms=D3F1D842A6D2B9AD"
+attribution = "Credit the agency and original guidance. Review exclusions for any material being reused."
+
+[[source]]
+id = "taipei-stop-schedule"
+area = "臺北市"
+publisher = "臺北市政府環境保護局"
+title = "臺北市垃圾車點位路線資訊"
+catalog = "https://data.taipei/dataset/detail?id=6bb3304b-4f46-4bb0-8cd1-60c66dcd1cae"
+access = "taipei_open"
+reuse = "ogdl_v1"
+weekly = "snapshot"
+adapter = "taipei_schedule"
+resources = { stops = "https://data.taipei/api/frontstage/tpeod/dataset/resource.download?rid=a6e90031-7ec4-4089-afb5-361a4efe7202" }
+
+[[source]]
+id = "taipei-pedestrian-bins"
+area = "臺北市"
+publisher = "臺北市政府環境保護局"
+title = "臺北市行人專用清潔箱"
+catalog = "https://data.taipei/dataset/detail?id=a835f3ba-7f50-4b0d-91a6-9df128632d1c"
+access = "taipei_open"
+reuse = "ogdl_v1"
+weekly = "snapshot"
+adapter = "taipei_bins"
+resources = { city = "https://data.taipei/api/frontstage/tpeod/dataset/resource.download?rid=267d550f-c6ec-46e0-b8af-fd5a464eb098", venue = "https://data.taipei/api/frontstage/tpeod/dataset/resource.download?rid=2030d728-9597-437d-81a4-cf2a44c7f114" }
+
+[[source]]
+id = "taipei-timed-facilities"
+area = "臺北市"
+publisher = "臺北市政府環境保護局"
+title = "臺北市垃圾資源回收、廚餘回收限時收受點"
+catalog = "https://data.taipei/dataset/detail?id=1acf38f3-1509-4cb1-898a-9b1d4f31a3af"
+access = "taipei_open"
+reuse = "ogdl_v1"
+weekly = "snapshot"
+adapter = "taipei_facilities"
+resources = { facilities = "https://data.taipei/api/frontstage/tpeod/dataset/resource.download?rid=0263f0ce-403a-45ed-a407-c69285b6cad2" }
+
+[[source]]
+id = "taipei-recycling-guide"
+area = "臺北市"
+publisher = "臺北市政府環境保護局"
+title = "臺北市資源回收分類方式"
+catalog = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
+access = "taipei_open"
+reuse = "ogdl_v1"
+weekly = "snapshot"
+adapter = "taipei_recycling"
+resources = { categories = "https://data.taipei/api/frontstage/tpeod/dataset/resource.download?rid=a4693269-1a96-4914-9c4d-cd7cfb3f3bce" }
+
+[[source]]
+id = "new-taipei-stop-schedule"
+area = "新北市"
+publisher = "新北市政府環境保護局"
+title = "新北市垃圾車路線"
+catalog = "https://data.gov.tw/dataset/125664"
+access = "new_taipei_open"
+reuse = "ogdl_v1"
+weekly = "snapshot"
+adapter = "new_taipei_schedule"
+resources = { stops = "https://data.ntpc.gov.tw/api/datasets/edc3ad26-8ae7-4916-a00b-bc6048d19bf8/csv/file" }
+
+[[source]]
+id = "new-taipei-truck-positions"
+area = "新北市"
+publisher = "新北市政府環境保護局"
+title = "新北市垃圾清運車輛所在位置"
+catalog = "https://data.gov.tw/dataset/122972"
+access = "new_taipei_open"
+reuse = "ogdl_v1"
+weekly = "health_check"
+adapter = "new_taipei_positions"
+resources = { observations = "https://data.ntpc.gov.tw/api/datasets/28ab4122-60e1-4065-98e5-abccb69aaca6/csv/file" }
+
+[source.browser_live]
+status = "blocked_origin"
+resource = "observations"
+checked = 2026-12-03
+evidence = "Chrome could not read either the full CSV or the documented paginated JSON from loopback. On 2026-12-03 at 12:31 Asia/Taipei, JSON page 0 from http://127.0.0.1:8080 returned HTTP 200 HTML without Access-Control-Allow-Origin. See docs/municipal-feed-access.md."
+fallback_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+
+# Candidate for the first direct browser integration during regional expansion.
+[[source]]
+id = "taichung-truck-positions"
+area = "臺中市"
+publisher = "臺中市政府環境保護局"
+title = "臺中市垃圾清運及資源回收車動態資訊"
+catalog = "https://data.gov.tw/dataset/83558"
+access = "taichung_open"
+reuse = "ogdl_v1"
+weekly = "disabled"
+adapter = "taichung_positions"
+resources = { observations = "https://newdatacenter.taichung.gov.tw/api/v1/no-auth/resource.download?rid=c923ad20-2ec6-43b9-b3ab-54527e99f7bc" }
+
+[source.browser_live]
+status = "test_origin_only"
+resource = "observations"
+checked = 2026-12-03
+evidence = "Credentialless Chrome fetch from loopback read JSON rows with route, time, X and Y. Verify the deployed web origin before enabling."
+min_interval_seconds = 600 # The catalog specifies a 10-minute update cadence.
+fallback_url = "https://cleaner.epb.taichung.gov.tw/"
+
+[[source]]
+id = "kaohsiung-truck-positions"
+area = "高雄市"
+publisher = "高雄市政府環境保護局"
+title = "垃圾車及資源回收車動態資訊"
+catalog = "https://data.gov.tw/dataset/138256"
+access = "kaohsiung_open"
+reuse = "ogdl_v1"
+weekly = "disabled"
+adapter = "kaohsiung_positions"
+resources = { observations = "https://openapi.kcg.gov.tw/Api/Service/Get/aaf4ce4b-4ca8-43de-bfaf-6dc97e89cac0" }
+
+[source.browser_live]
+status = "test_origin_only"
+resource = "observations"
+checked = 2026-12-03
+evidence = "A credentialless Chrome fetch from loopback read the JSON feed. A GET with a loopback Origin also returned Access-Control-Allow-Origin: *. Verify the deployment origin before enabling."
+min_interval_seconds = 60 # Dataset description says one minute. Its general metadata lists irregular updates.
+fallback_url = "https://kepbgps.kcg.gov.tw/"
+
+[[source]]
+id = "cns-character-readings"
+area = "Taiwan Mandarin"
+publisher = "數位發展部"
+title = "CNS11643中文標準交換碼全字庫"
+catalog = "https://data.gov.tw/dataset/5961"
+access = "cns_download"
+reuse = "cns_ogdl"
+weekly = "disabled"
+adapter = "cns_readings"
+resources = { unicode = "https://data.cns11643.gov.tw/opendata/MapingTables.zip", zhuyin = "https://data.cns11643.gov.tw/opendata/Properties.zip" }
+
+[[source]]
+id = "new-taipei-household-guide"
+area = "新北市"
+publisher = "新北市政府環境保護局"
+title = "回收項目有哪些"
+catalog = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+access = "new_taipei_editorial"
+reuse = "new_taipei_editorial"
+weekly = "disabled"
+
+[[source]]
+id = "taipei-household-food-scraps"
+area = "臺北市"
+publisher = "臺北市政府環境保護局"
+title = "家戶廚餘回收配合事項"
+catalog = "https://www.dep.gov.taipei/News_Content.aspx?n=D2AB82D610F8791F&s=7639C0E0E67DAFFE"
+access = "taipei_editorial"
+reuse = "taipei_editorial"
+weekly = "disabled"
+
+[[source]]
+id = "tainan-stop-schedule"
+area = "臺南市"
+publisher = "臺南市政府環境保護局"
+title = "臺南市垃圾清運點資料"
+catalog = "https://data.tainan.gov.tw/DataSet/Detail/57aaa860-bb03-43c2-a797-73971d6cc73d"
+access = "tainan_open"
+reuse = "ogdl_v1"
+weekly = "snapshot"
+adapter = "tainan_schedule"
+resources = { stops = "https://soa.tainan.gov.tw/Api/Service/Get/84df8cd6-8741-41ed-919c-5105a28ecd6d" }
+
+[access.taoyuan_withdrawn]
+automated = "withdrawn"
+scope = "The national catalogue retains this former Taoyuan export for reference. The municipal stop lookup is a separate resident service."
+evidence = "https://data.gov.tw/dataset/25888"
+hosts = []
+reviewed = 2026-12-03
+
+[access.national_route_directory]
+automated = "unverified"
+scope = "Editors verify individual published route timetables. No current documented bulk download or recurring retrieval permission was established for the HTML route directory."
+evidence = "https://data.gov.tw/dataset/37256"
+hosts = []
+reviewed = 2026-12-03
+
+[[source]]
+id = "taoyuan-historical-stops"
+area = "桃園市"
+publisher = "桃園市政府環境保護局"
+title = "垃圾車清運點資訊（已下架）"
+catalog = "https://data.gov.tw/dataset/25888"
+topic = "dataset"
+access = "taoyuan_withdrawn"
+reuse = "ogdl_v1"
+weekly = "disabled"
+
+[[source]]
+id = "national-route-directory"
+area = "全國"
+publisher = "環境部環境管理署"
+title = "全國垃圾車清運路線查詢網"
+catalog = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=ROUTE"
+topic = "calendars"
+access = "national_route_directory"
+reuse = "national_site"
+weekly = "disabled"
+
+[reuse.national_site]
+license = "Ministry website open-data declaration for covered material"
+terms = "https://www.moenv.gov.tw/announcement/publicdeclare/913.html"
+attribution = "Credit the Ministry and the local authority’s route timetable."
+
+[access.keelung_open]
+automated = "permitted"
+scope = "GET the published CSV download that Keelung EPB links on the government open-data platform."
+evidence = "https://data.gov.tw/dataset/128678"
+hosts = ["opendata-kl.askeycloud.com"]
+reviewed = 2026-12-03
+
+[[source]]
+id = "keelung-stop-schedule"
+area = "基隆市"
+publisher = "基隆市環境保護局"
+title = "基隆市環保局垃圾清運相關資料"
+catalog = "https://data.gov.tw/dataset/128678"
+access = "keelung_open"
+reuse = "ogdl_v1"
+weekly = "snapshot"
+adapter = "keelung_schedule"
+resources = { stops = "https://opendata-kl.askeycloud.com/route_klepb.csv" }
+
+[access.yilan_open]
+automated = "permitted"
+scope = "GET the published county-wide stop CSV from the county's open-data API. The release includes weekday visits for each township."
+evidence = "https://www.ilepb.gov.tw/Jobs/01011/"
+guide = "https://opendata.ilepb.gov.tw/Index"
+hosts = ["opendata.ilepb.gov.tw"]
+reviewed = 2026-12-03
+
+[[source]]
+id = "yilan-stop-schedule"
+area = "宜蘭縣"
+publisher = "宜蘭縣政府環境保護局"
+title = "宜蘭縣各鄉鎮市清運點資料（ILEPB04004）"
+catalog = "https://data.gov.tw/dataset/128901"
+access = "yilan_open"
+reuse = "ogdl_v1"
+weekly = "snapshot"
+adapter = "yilan_schedule"
+resources = { stops = "https://opendata.ilepb.gov.tw/ILEPB04004?format=csv&media=file" }
+
+[access.tainan_gps]
+automated = "permitted"
+scope = "The city publishes this JSON service for public use. The app reads it in the resident's active browser."
+evidence = "https://data.tainan.gov.tw/Resource/2c8a70d5-06f2-4353-9e92-c40d33bcd969"
+hosts = ["soa.tainan.gov.tw"]
+reviewed = 2026-12-03
+
+[[source]]
+id = "tainan-truck-positions"
+area = "臺南市"
+publisher = "臺南市政府環境保護局"
+title = "臺南市垃圾車GPS資料"
+catalog = "https://data.tainan.gov.tw/DataSet/Detail/de3c0118-9334-476a-bf3e-b64b107765d8"
+access = "tainan_gps"
+reuse = "ogdl_v1"
+weekly = "disabled"
+adapter = "tainan_positions"
+resources = { observations = "https://soa.tainan.gov.tw/Api/Service/Get/2c8a70d5-06f2-4353-9e92-c40d33bcd969" }
+
+[source.browser_live]
+status = "test_origin_only"
+resource = "observations"
+checked = 2026-12-03
+evidence = "Chrome on loopback received credentialless HTTP 200 JSON with 97 vehicle observations, including a 2026-12-03 14:15 Taiwan timestamp. Production origin verification is pending."
+min_interval_seconds = 300 # App polling interval; the publisher lists an irregular cadence.
+fallback_url = "https://clean.tnepb.gov.tw/"
+
+[access.boundary_catalog]
+automated = "permitted"
+scope = "Weekly GET of dataset 7441 metadata via the government's documented cross-platform API. Compare the published SHP link and reuse terms with the reviewed boundary release."
+evidence = "https://data.gov.tw/about/doc?chapter=27&doc=8"
+hosts = ["data.gov.tw"]
+reviewed = 2026-12-03
+
+[[source]]
+id = "nlsc-township-boundaries"
+area = "全國"
+publisher = "內政部國土測繪中心"
+title = "鄉鎮市區界線(TWD97經緯度)"
+catalog = "https://data.gov.tw/dataset/7441"
+access = "boundary_catalog"
+reuse = "ogdl_v1"
+weekly = "release_check"
+adapter = "nlsc_boundary_catalog"
+resources = { metadata = "https://data.gov.tw/api/v2/rest/dataset/7441" }

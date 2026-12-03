@@ -1,0 +1,29 @@
+area = "hsinchu-city"
+reviewed = "2026-12-03"
+sources = [
+  "https://www.hccepb.gov.tw/business-02.php?Bid=19&id=17",
+  "https://www.hccepb.gov.tw/service-05-detail.php?Qid=15198",
+  "https://www.hccepb.gov.tw/service-05-detail.php?Qid=12388",
+  "https://www.hccepb.gov.tw/service-05-detail.php?Qid=13378",
+]
+prepare = { zh-Hant-TW = "先向市環保局清潔隊電話登記，說明家中要排出的家具或家電。", en = "Call the city cleaning team to register and describe the furniture or appliances you want collected." }
+pickup = { zh-Hant-TW = "依清潔隊安排，在收運日上午六點前自行搬到住家門外的適當位置。例行收運為週一至週六上午。", en = "On the assigned day, move items to a suitable spot outside your home before 6 am. Regular collections take place Monday through Saturday mornings." }
+eligibility = { zh-Hant-TW = "一般家庭汰換的可移動大型家具及指定家電可免費清運。營業場所、房東出租物件產生的家具及裝潢廢棄物另洽處理。", en = "Free service covers freestanding household furniture and eligible appliances. Separate arrangements apply to businesses, landlords clearing rental properties and renovation waste." }
+
+[[channel]]
+kind = "phone"
+target = "tel:+88635388406;ext=9"
+label = { zh-Hant-TW = "新竹市清潔隊家具登記", en = "Hsinchu City furniture collection" }
+detail = { zh-Hant-TW = "撥分機 9 由專人登記。週一至週五 08:00–17:00，週六 08:00–16:00。", en = "Use extension 9 to register. Phone hours are 8 am–5 pm on weekdays and 8 am–4 pm on Saturdays." }
+source_url = "https://www.hccepb.gov.tw/service-05-detail.php?Qid=15198"
+phone_display = "03-538-8406 #9"
+
+[[item_rule]]
+type = "renovation"
+guidance = { zh-Hant-TW = "學校、機關、營業場所等非家戶場所裝修時，依市府說明應委託合法清除處理機構；裝修業者可查詢許可業者名單。", en = "For renovation debris from schools, institutions and business premises, the city directs applicants to licensed waste operators. The city’s guidance links to the permit directory." }
+source_url = "https://www.hccepb.gov.tw/service-05-detail.php?Qid=14466"
+
+[[item_rule]]
+type = "furniture"
+guidance = { zh-Hant-TW = "一般住家淘汰的床座、書櫃可打電話登記免費載運。出租業者另行處理；一般住戶須自行把家具搬到門外。", en = "Residents replacing a bed base or bookcase at home can call to arrange free collection. Landlords arrange their own removal. The crew collects outside, so move the furniture to the agreed spot." }
+source_url = "https://www.hccepb.gov.tw/service-05-detail.php?Qid=12400"

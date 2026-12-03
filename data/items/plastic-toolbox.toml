@@ -1,0 +1,15 @@
+schema_version = 1
+id = "plastic-toolbox"
+tags = ["container", "household-equipment", "household-goods", "plastic", "rigid-plastic-goods"]
+
+[names]
+en = "Hard plastic toolbox"
+zh-Hant-TW = "塑膠工具箱"
+
+[aliases]
+en = ["plastic tool case"]
+zh-Hant-TW = ["硬塑膠工具箱"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

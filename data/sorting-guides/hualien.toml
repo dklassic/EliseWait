@@ -1,0 +1,251 @@
+area = "hualien"
+reviewed = 2026-12-03
+verdicts_from = 2026-12-03
+complete_conditions = ["meat-scraps"]
+
+[[choice]]
+id = "paper"
+tags = ["paper"]
+label = { zh-Hant-TW = "用過的紙，還能回收嗎？", en = "Can this used paper be recycled?" }
+source_url = "https://www.hlepb.gov.tw/cht/index.php?article_id=317&code=list&flag=detail&ids=142"
+
+[[choice]]
+id = "box"
+tags = ["paper"]
+parent = "paper"
+label = { zh-Hant-TW = "沾有飯菜的紙餐盒", en = "Paper box with food scraps" }
+guidance = { zh-Hant-TW = "先倒出剩飯菜，稍微擦拭或以水沖洗內側，再交回收。", en = "Empty the scraps, then wipe or rinse the inside of the paper food box and give it to recycling." }
+source_url = "https://www.hlepb.gov.tw/cht/index.php?article_id=317&code=list&flag=detail&ids=142"
+stream = "recycling"
+listed_items = ["paper-lunch-box"]
+match_tags = ["paper-tableware"]
+
+[[choice]]
+id = "soiled"
+tags = ["paper", "printed-material"]
+parent = "paper"
+label = { zh-Hant-TW = "包過寵物排泄物的報紙", en = "Newspaper used for pet waste" }
+guidance = { zh-Hant-TW = "受排泄物或油污污染的紙，請放一般垃圾交清潔隊。", en = "Put paper contaminated with pet waste or grease in general garbage for the cleaning crew." }
+source_url = "https://www.hlepb.gov.tw/cht/index.php?article_id=317&code=list&flag=detail&ids=142"
+
+[[choice]]
+id = "receipt"
+tags = ["paper", "treated-paper"]
+parent = "paper"
+label = { zh-Hant-TW = "電子發票或護貝紙", en = "Thermal receipt or laminated paper" }
+guidance = { zh-Hant-TW = "將熱感紙發票、貼紙底襯或護貝紙投入一般垃圾。", en = "Put thermal receipts, sticker backing and laminated paper in general garbage." }
+source_url = "https://www.hlepb.gov.tw/cht/index.php?article_id=317&code=list&flag=detail&ids=142"
+stream = "general"
+listed_items = ["thermal-receipt", "paper-lined-sticker-backing", "laminated-paper", "carbon-paper", "waxed-paper", "tissue"]
+items = ["thermal-fax-paper", "oil-blotting-paper"]
+
+[[choice]]
+id = "kitchen"
+tags = ["food", "food-preparation"]
+label = { zh-Hant-TW = "廚房的剩油與食物", en = "Kitchen oil and food" }
+source_url = "https://www.hlepb.gov.tw/cht/index.php?article_id=317&code=list&flag=detail&ids=142"
+
+[[choice]]
+id = "oil"
+tags = ["oil"]
+parent = "kitchen"
+label = { zh-Hant-TW = "家戶回鍋油或過期沙拉油", en = "Used frying oil or expired household cooking oil" }
+guidance = { zh-Hant-TW = "家中產生的廢食用油另外交給清潔隊。餐飲業廢油應走事業廢棄物處理管道。", en = "Give household waste cooking oil to the cleaning team separately. Restaurants must use the commercial waste-oil channel." }
+source_url = "https://www.hlepb.gov.tw/cht/index.php?article_id=317&code=list&flag=detail&ids=142"
+stream = "recycling"
+listed_items = ["cooking-oil"]
+
+[[choice]]
+id = "food"
+tags = ["food"]
+parent = "kitchen"
+label = { zh-Hant-TW = "過期食物與剩菜", en = "Expired food and leftovers" }
+guidance = { zh-Hant-TW = "拆掉包裝並瀝乾湯水，再倒入廚餘桶。塑膠袋、牙籤和筷子留在桶外。", en = "Remove packaging, drain liquid and empty the food into the food-waste bin. Keep bags, toothpicks and chopsticks out." }
+source_url = "https://www.hlepb.gov.tw/cht/index.php?article_id=317&code=list&flag=detail&ids=142"
+
+[[choice]]
+id = "shopping-bag"
+tags = ["plastic", "bags", "flexible-packaging"]
+label = { zh-Hant-TW = "乾淨或沾油的購物袋", en = "Clean or greasy shopping bag" }
+guidance = { zh-Hant-TW = "先問所在地清潔隊採乾式或濕式回收。僅收乾淨袋的地區，裝過飲料、湯汁或油污的袋子不能交回收。", en = "Ask whether your local team accepts only dry, clean bags or also soiled bags. On clean-bag routes, keep bags that held drinks, soup or oil out of recycling." }
+source_url = "https://www.hlepb.gov.tw/cht/index.php?article_id=317&code=list&flag=detail&ids=142"
+
+[[choice]]
+id = "bulky"
+tags = ["furniture", "home-furnishing"]
+label = { zh-Hant-TW = "大型家具", en = "Bulky furniture" }
+guidance = { zh-Hant-TW = "先向當地鄉鎮市公所安排時間與地點，再自行將家具搬到約定處。", en = "Arrange a time and location with your township or city office, then move the furniture out to the agreed spot." }
+source_url = "https://www.hlepb.gov.tw/cht/index.php?article_id=316&code=list&flag=detail&ids=142"
+action = "bulky"
+stream = "bulky"
+match_tags = ["furniture"]
+action_kind = "booking"
+
+[[choice]]
+id = "produce"
+tags = ["food", "vegetable"]
+parent = "kitchen"
+label = { zh-Hant-TW = "水果、菜葉與茶咖啡渣", en = "Fruit, vegetable leaves and grounds" }
+guidance = { zh-Hant-TW = "縣府生廚餘表列有芭樂、蘋果、梨子、柚子皮、香蕉皮、柑橘皮、菜葉、茶葉渣與咖啡渣。拆除包裝、瀝水後倒入廚餘桶。", en = "The county lists guava, apple, pear, soft produce, leaves, peels, tea and coffee grounds as raw food scraps. Remove packaging and drain them." }
+source_url = "https://www.hlepb.gov.tw/cht/index.php?article_id=864&code=list&flag=detail&ids=68"
+stream = "food"
+listed_items = ["guava", "apple", "pear", "vegetable-leaves", "pomelo-peel", "orange-peel", "banana-peel", "tea-leaves", "coffee-grounds"]
+items = ["watermelon-rind"]
+match_tags = ["soft-fruit", "raw-leaves"]
+
+[[choice]]
+id = "meals"
+tags = ["food", "food-scrap"]
+parent = "kitchen"
+label = { zh-Hant-TW = "米飯、麵食與剩食", en = "Rice, noodles and meal leftovers" }
+guidance = { zh-Hant-TW = "將米麵、麵包等熟食與外包裝分開，瀝水後交廚餘。", en = "The cooked-food list includes rice, noodles, bread and leftover meals. Unwrap and drain them." }
+source_url = "https://www.hlepb.gov.tw/cht/index.php?article_id=864&code=list&flag=detail&ids=68"
+stream = "food"
+listed_items = ["cooked-rice", "noodles"]
+items = ["tofu"]
+match_tags = ["cooked-food"]
+
+[[choice]]
+id = "hard-scraps"
+tags = ["food", "bones", "plant-fiber"]
+parent = "kitchen"
+label = { zh-Hant-TW = "蔬果硬殼、粗纖維與骨頭", en = "Husks, tough fibres and bones" }
+source_url = "https://www.hlepb.gov.tw/cht/index.php?article_id=864&code=list&flag=detail&ids=68"
+
+[[choice]]
+id = "plant-exclusions"
+tags = ["food", "food-scrap", "plant-fiber"]
+parent = "hard-scraps"
+label = { zh-Hant-TW = "硬果殼、粗纖維與奶粉", en = "Hard husks, fibres and milk powder" }
+guidance = { zh-Hant-TW = "縣表不收椰子、榴槤殼、玉米芯、玉米殼、竹筍殼、甘蔗渣及奶粉等粉末。這些請交一般垃圾。", en = "Keep hard husks, corncobs and husks, bamboo shoot husks, cane pulp and powdered foods like milk powder out of the food bin. Use general garbage." }
+source_url = "https://www.hlepb.gov.tw/cht/index.php?article_id=864&code=list&flag=detail&ids=68"
+stream = "general"
+listed_items = ["coconut-shell", "durian-rind", "corn-cob", "corn-husk", "bamboo-shoot-husk", "sugarcane-pulp", "milk-powder"]
+
+[[choice]]
+id = "containers"
+tags = ["paper", "container", "bottle", "metal"]
+parent = "paper"
+label = { zh-Hant-TW = "可回收瓶罐與紙張", en = "Recyclable bottles, cans and paper" }
+guidance = { zh-Hant-TW = "花蓮縣公告列舉紙、鐵鋁、玻璃及塑膠等資源項目，容器清空，與乾淨廢紙分開交回收。", en = "Hualien lists paper, iron, aluminium, glass and common packaging plastics for recycling. Empty and sort containers separately from clean paper." }
+source_url = "https://www.hlepb.gov.tw/cht/index.php?article_id=317&code=list&flag=detail&ids=142"
+stream = "recycling"
+items = ["pudding-cup"]
+match_tags = ["plain-paper", "plastic-bottles", "metal-cans", "food-glass-bottles"]
+
+[[choice]]
+id = "electrical"
+tags = ["appliance", "lighting", "batteries", "energy-storage"]
+label = { zh-Hant-TW = "電器、電池與照明", en = "Appliances, batteries and lighting" }
+source_url = "https://www.hlepb.gov.tw/cht/index.php?article_id=317&code=list&flag=detail&ids=142"
+
+[[choice]]
+id = "devices"
+tags = ["electronics", "appliance"]
+parent = "electrical"
+label = { zh-Hant-TW = "家電、電腦及可攜電子用品", en = "Appliances, computers and portable electronics" }
+guidance = { zh-Hant-TW = "縣局列出電視、冰箱、洗衣機、冷暖氣機、電扇、電腦周邊、光碟、手機與充電器。聯絡當地清潔隊確認回收時間或地點。", en = "The county lists home appliances, computers, peripherals, discs, phones and chargers as recyclables. Confirm the handover time and location with the local crew." }
+source_url = "https://www.hlepb.gov.tw/cht/index.php?article_id=317&code=list&flag=detail&ids=142"
+stream = "recycling"
+listed_items = ["television", "refrigerator", "washing-machine", "air-conditioner", "electric-fan", "compact-disc", "mobile-phone", "phone-charger"]
+match_tags = ["computers"]
+action_kind = "consult"
+
+[[choice]]
+id = "batteries-lamps"
+tags = ["lighting", "batteries", "energy-storage"]
+parent = "electrical"
+label = { zh-Hant-TW = "電池與照明光源", en = "Batteries and lamps" }
+guidance = { zh-Hant-TW = "廢乾電池與照明光源均為資源項目，分開保管後交當地清潔隊。", en = "The county identifies batteries and lamps as recyclable. Keep them separate for the local recycling crew." }
+source_url = "https://www.hlepb.gov.tw/cht/index.php?article_id=317&code=list&flag=detail&ids=142"
+stream = "recycling"
+match_tags = ["batteries", "lamps"]
+
+[[choice]]
+id = "hard-shells"
+tags = ["food-scrap", "shells"]
+parent = "hard-scraps"
+label = { zh-Hant-TW = "硬貝殼與果核", en = "Hard mollusc shells and fruit stones" }
+guidance = { zh-Hant-TW = "縣環保局函示蚌殼及桃、李等硬果核都不可進廚餘。蛤蜊、蚵殼及芒果硬核適用此項，交一般垃圾。", en = "The county excludes hard mollusc shells and stones such as peach and plum pits. Apply that rule to clam and oyster shells and hard mango pits and use general garbage." }
+source_url = "https://ws.hl.gov.tw/Download.ashx?n=5Ye9LnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDY3L3JlbGZpbGUvMTQzNzgvMTYwMTc0L2MwYjNkZjFkLTg2ODgtNGU3MC1hMGNkLTE5MDc4YjM1OWE2MC5wZGY%3D"
+stream = "general"
+items = ["clam-shell", "oyster-shell", "mango-stone"]
+
+[[choice]]
+id = "meat-products"
+tags = ["food", "meat"]
+parent = "kitchen"
+label = { zh-Hant-TW = "肉類與豬肉製品", en = "Meat and pork products" }
+source_url = "https://www.hlepb.gov.tw/cht/index.php?article_id=864&code=list&flag=detail&ids=68"
+
+[[choice]]
+id = "pork-exclusion"
+tags = ["food", "meat"]
+parent = "meat-products"
+label = { zh-Hant-TW = "生豬肉及豬內臟", en = "Raw pork and pig offal" }
+guidance = { zh-Hant-TW = "縣廚餘圖卡在生肉類另列生豬肉與豬隻內臟為排除項目，交一般垃圾。", en = "The county chart specifically excludes uncooked pork and pig offal. Put them in general garbage." }
+source_url = "https://www.hlepb.gov.tw/cht/index.php?article_id=864&code=list&flag=detail&ids=68"
+stream = "general"
+listed_items = ["meat-scraps"]
+condition = "raw-pork"
+condition_names = { zh-Hant-TW = "生豬肉或豬內臟", en = "Raw pork or pig offal" }
+
+[[choice]]
+id = "meat-accepted"
+tags = ["food", "meat"]
+parent = "meat-products"
+label = { zh-Hant-TW = "非豬的禽畜或海鮮肉類", en = "Meat or seafood other than pork" }
+guidance = { zh-Hant-TW = "縣府圖卡將海鮮、牛、羊、雞、鴨等肉類列入熟廚餘項下。這些非豬肉類可瀝水交付。", en = "The county chart puts seafood, beef, lamb and poultry under its cooked-food category. Drain these non-pork meats before handover." }
+source_url = "https://www.hlepb.gov.tw/cht/index.php?article_id=864&code=list&flag=detail&ids=68"
+stream = "food"
+listed_items = ["meat-scraps"]
+condition = "other-meat"
+condition_names = { zh-Hant-TW = "非豬的禽畜或海鮮肉類（生或熟）", en = "Non-pork meat or seafood, raw or cooked" }
+
+[[choice]]
+id = "large-bones"
+tags = ["food", "bones"]
+parent = "hard-scraps"
+label = { zh-Hant-TW = "禽畜大骨", en = "Large animal bones" }
+guidance = { zh-Hant-TW = "縣府圖卡列明禽畜類大骨不可回收，與一般垃圾交付。", en = "The county excludes large livestock or poultry bones from food collection. Use general garbage." }
+source_url = "https://www.hlepb.gov.tw/cht/index.php?article_id=864&code=list&flag=detail&ids=68"
+stream = "general"
+listed_items = ["animal-bones"]
+condition = "large"
+condition_names = { zh-Hant-TW = "禽畜大骨", en = "Large animal bones" }
+
+[[choice]]
+id = "nonfood-items"
+tags = ["food-utensil", "household-goods"]
+parent = "kitchen"
+label = { zh-Hant-TW = "混入廚餘的雜物", en = "Non-food objects in food scraps" }
+guidance = { zh-Hant-TW = "圖卡提醒將牙籤、竹筷及橡皮筋挑出。這些物品無法按廚餘處理，交一般垃圾。", en = "Pick toothpicks, bamboo chopsticks and rubber bands out before collection. The food plant cannot process them. Bag them with general garbage." }
+source_url = "https://www.hlepb.gov.tw/cht/index.php?article_id=864&code=list&flag=detail&ids=68"
+stream = "general"
+listed_items = ["toothpick", "rubber-band", "disposable-chopsticks"]
+
+[[choice]]
+id = "small-bones"
+tags = ["food", "bones"]
+parent = "hard-scraps"
+label = { zh-Hant-TW = "小骨頭及魚刺", en = "Small bones and fish bones" }
+guidance = { zh-Hant-TW = "圖卡排除禽畜大骨，未列小骨與魚刺。將骨頭另放，告知所在地清潔隊大小及種類，確認交付方式。", en = "The county chart excludes large animal bones and gives no separate entry for small bones or fish bones. Keep them separate and confirm their size and type with the local crew." }
+source_url = "https://www.hlepb.gov.tw/cht/index.php?article_id=864&code=list&flag=detail&ids=68"
+stream = "check"
+items = ["animal-bones"]
+action_kind = "consult"
+condition = "small"
+condition_names = { zh-Hant-TW = "小骨頭或魚刺", en = "Small bones or fish bones" }
+
+[[choice]]
+id = "cooked-pork"
+tags = ["food", "meat"]
+parent = "meat-products"
+label = { zh-Hant-TW = "煮熟的豬肉及豬肉製品", en = "Cooked pork and pork products" }
+guidance = { zh-Hant-TW = "縣府防疫函要求豬肉製品暫勿丟廚餘桶。將熟豬肉或豬肉製品另放，先向清潔隊確認現行收運方式。", en = "The county’s disease-control notice temporarily excludes pork products from the food bin. Set cooked pork or pork products aside and confirm the current handover with the crew." }
+source_url = "https://ws.hl.gov.tw/Download.ashx?n=6Iqx6JOu57ij55Kw5aKD5L%2Bd6K235bGAIOWHvS5wZGY%3D&u=LzAwMS9VcGxvYWQvNDIyL3JlbGZpbGUvMTA2NzkvMTk2NzM5Lzc3YTJiNDY3LTU4NWMtNGE4Ni1hNGNmLTg2MTEwZjllOWQ1Yi5wZGY%3D#page=2"
+stream = "check"
+items = ["meat-scraps"]
+action_kind = "consult"
+condition = "cooked-pork"
+condition_names = { zh-Hant-TW = "熟豬肉或豬肉製品", en = "Cooked pork or pork products" }

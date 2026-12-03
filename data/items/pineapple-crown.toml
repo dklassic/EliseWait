@@ -1,0 +1,15 @@
+schema_version = 1
+id = "pineapple-crown"
+tags = ["food", "food-scrap", "fruit-parts", "plant-fiber"]
+
+[names]
+en = "Pineapple crown"
+zh-Hant-TW = "鳳梨冠芽"
+
+[aliases]
+en = ["pineapple top", "pineapple crown leaves"]
+zh-Hant-TW = ["鳳梨頭", "鳳梨芽冠"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

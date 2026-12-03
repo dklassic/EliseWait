@@ -1,0 +1,25 @@
+schema_version = 1
+id = "mobile-phone"
+tags = ["communication-equipment", "electronics"]
+
+[names]
+en = "Mobile phone"
+zh-Hant-TW = "手機"
+
+[aliases]
+en = ["cellphone", "cell phone", "smartphone", "mobile phones"]
+zh-Hant-TW = ["行動電話", "智慧型手機"]
+
+[common_typos]
+en = ["celphone"]
+zh-Hant-TW = ["手幾"]
+
+[zhuyin]
+"行動電話" = ["ㄒㄧㄥˊ ㄉㄨㄥˋ ㄉㄧㄢˋ ㄏㄨㄚˋ"]
+
+[taiwanese]
+"手機仔" = ["tshiú-ki-á"]
+
+[hakka]
+"手機仔" = ["su31 gi24 e31"]
+"手機" = ["shiu24 gi53", "shiu31 gi33", "shiu53 gi11", "shiu31 gi11"]

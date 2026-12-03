@@ -1,0 +1,422 @@
+area = "kaohsiung"
+reviewed = "2026-12-03"
+sources = [
+  "https://ksepb.kcg.gov.tw/Faq/commonquestions?ID=15ab2057-cb1c-4b3f-89ef-e22a6dfcde8b&PageType=1",
+  "https://ksepb.kcg.gov.tw/cleaningteam/squadron/map",
+  "https://dwmp.kcg.gov.tw/Content_List.aspx?n=AAA78133EB297F8B",
+]
+prepare = { zh-Hant-TW = "先確認家具種類與數量，致電所在地清潔隊。", en = "Identify the furniture and number of pieces, then call the team serving your address." }
+pickup = { zh-Hant-TW = "與清潔隊約定交付方式與時間，按約定交付。", en = "Agree on a collection time and handover arrangements with the team." }
+eligibility = { zh-Hant-TW = "一般家戶可詢問大型家具清運。數量過多時，市府要求付費委託民營業者。", en = "Households can request furniture collection. For large quantities, the city directs residents to a paid private collector." }
+
+[[channel]]
+kind = "directory"
+label = { zh-Hant-TW = "找所在地清潔隊", en = "Find the local cleaning team" }
+detail = { zh-Hant-TW = "依行政區查詢巨大家具清理電話及隊址。", en = "Find district telephone numbers and office addresses for bulky furniture." }
+target = "https://ksepb.kcg.gov.tw/cleaningteam/squadron/map"
+source_url = "https://ksepb.kcg.gov.tw/cleaningteam/squadron/map"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "三民西區清潔隊", en = "West Sanmin cleaning team" }
+detail = { zh-Hant-TW = "致電確認住家地址是否屬於該隊，並約定載運。", en = "Give your address to confirm the service area and arrange collection." }
+target = "tel:+88673164347"
+source_url = "https://ksepb.kcg.gov.tw/cleaningteam/squadron/map"
+district = "三民區"
+district_en = "Sanmin District"
+phone_display = "07-3164347"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "六龜區清潔隊", en = "Liugui cleaning team" }
+detail = { zh-Hant-TW = "致電確認住家地址是否屬於該隊，並約定載運。", en = "Give your address to confirm the service area and arrange collection." }
+target = "tel:+88676895717"
+source_url = "https://ksepb.kcg.gov.tw/cleaningteam/squadron/map"
+district = "六龜區"
+district_en = "Liugui District"
+phone_display = "07-6895717"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "杉林區清潔隊", en = "Shanlin cleaning team" }
+detail = { zh-Hant-TW = "致電確認住家地址是否屬於該隊，並約定載運。", en = "Give your address to confirm the service area and arrange collection." }
+target = "tel:+88676776335"
+source_url = "https://ksepb.kcg.gov.tw/cleaningteam/squadron/map"
+district = "杉林區"
+district_en = "Shanlin District"
+phone_display = "07-6776335"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "路竹區清潔隊", en = "Luzhu cleaning team" }
+detail = { zh-Hant-TW = "致電確認住家地址是否屬於該隊，並約定載運。", en = "Give your address to confirm the service area and arrange collection." }
+target = "tel:+88676979226"
+source_url = "https://ksepb.kcg.gov.tw/cleaningteam/squadron/map"
+district = "路竹區"
+district_en = "Luzhu District"
+phone_display = "07-6979226"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "茄萣區清潔隊", en = "Qieding cleaning team" }
+detail = { zh-Hant-TW = "致電確認住家地址是否屬於該隊，並約定載運。", en = "Give your address to confirm the service area and arrange collection." }
+target = "tel:+88676905228"
+source_url = "https://ksepb.kcg.gov.tw/cleaningteam/squadron/map"
+district = "茄萣區"
+district_en = "Qieding District"
+phone_display = "07-6905228"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "甲仙區清潔隊", en = "Jiaxian cleaning team" }
+detail = { zh-Hant-TW = "致電確認住家地址是否屬於該隊，並約定載運。", en = "Give your address to confirm the service area and arrange collection." }
+target = "tel:+88676752813"
+source_url = "https://ksepb.kcg.gov.tw/cleaningteam/squadron/map"
+district = "甲仙區"
+district_en = "Jiaxian District"
+phone_display = "07-6752813"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "阿蓮區清潔隊", en = "Alian cleaning team" }
+detail = { zh-Hant-TW = "致電確認住家地址是否屬於該隊，並約定載運。", en = "Give your address to confirm the service area and arrange collection." }
+target = "tel:+88676312148"
+source_url = "https://ksepb.kcg.gov.tw/cleaningteam/squadron/map"
+district = "阿蓮區"
+district_en = "Alian District"
+phone_display = "07-6312148"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "林園區清潔隊", en = "Linyuan cleaning team" }
+detail = { zh-Hant-TW = "致電確認住家地址是否屬於該隊，並約定載運。", en = "Give your address to confirm the service area and arrange collection." }
+target = "tel:+88676410246"
+source_url = "https://ksepb.kcg.gov.tw/cleaningteam/squadron/map"
+district = "林園區"
+district_en = "Linyuan District"
+phone_display = "07-6410246"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "大寮區清潔隊", en = "Daliao cleaning team" }
+detail = { zh-Hant-TW = "致電確認住家地址是否屬於該隊，並約定載運。", en = "Give your address to confirm the service area and arrange collection." }
+target = "tel:+88677815161"
+source_url = "https://ksepb.kcg.gov.tw/cleaningteam/squadron/map"
+district = "大寮區"
+district_en = "Daliao District"
+phone_display = "07-7815161"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "南鳳山區清潔隊", en = "South Fengshan cleaning team" }
+detail = { zh-Hant-TW = "致電確認住家地址是否屬於該隊，並約定載運。", en = "Give your address to confirm the service area and arrange collection." }
+target = "tel:+88677408025"
+source_url = "https://ksepb.kcg.gov.tw/cleaningteam/squadron/map"
+district = "鳳山區"
+district_en = "Fengshan District"
+phone_display = "07-7408025"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "北鳳山區清潔隊", en = "North Fengshan cleaning team" }
+detail = { zh-Hant-TW = "致電確認住家地址是否屬於該隊，並約定載運。", en = "Give your address to confirm the service area and arrange collection." }
+target = "tel:+88677429176"
+source_url = "https://ksepb.kcg.gov.tw/cleaningteam/squadron/map"
+district = "鳳山區"
+district_en = "Fengshan District"
+phone_display = "07-7429176"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "內門區清潔隊", en = "Neimen cleaning team" }
+detail = { zh-Hant-TW = "致電確認住家地址是否屬於該隊，並約定載運。", en = "Give your address to confirm the service area and arrange collection." }
+target = "tel:+88676673774"
+source_url = "https://ksepb.kcg.gov.tw/cleaningteam/squadron/map"
+district = "內門區"
+district_en = "Neimen District"
+phone_display = "07-6673774"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "旗山區清潔隊", en = "Qishan cleaning team" }
+detail = { zh-Hant-TW = "致電確認住家地址是否屬於該隊，並約定載運。", en = "Give your address to confirm the service area and arrange collection." }
+target = "tel:+88676612132"
+source_url = "https://ksepb.kcg.gov.tw/cleaningteam/squadron/map"
+district = "旗山區"
+district_en = "Qishan District"
+phone_display = "07-6612132"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "橋頭區清潔隊", en = "Qiaotou cleaning team" }
+detail = { zh-Hant-TW = "致電確認住家地址是否屬於該隊，並約定載運。", en = "Give your address to confirm the service area and arrange collection." }
+target = "tel:+88676114284"
+source_url = "https://ksepb.kcg.gov.tw/cleaningteam/squadron/map"
+district = "橋頭區"
+district_en = "Qiaotou District"
+phone_display = "07-6114284"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "大樹區清潔隊", en = "Dashu cleaning team" }
+detail = { zh-Hant-TW = "致電確認住家地址是否屬於該隊，並約定載運。", en = "Give your address to confirm the service area and arrange collection." }
+target = "tel:+88676525069"
+source_url = "https://ksepb.kcg.gov.tw/cleaningteam/squadron/map"
+district = "大樹區"
+district_en = "Dashu District"
+phone_display = "07-6525069"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "岡山區清潔隊", en = "Gangshan cleaning team" }
+detail = { zh-Hant-TW = "致電確認住家地址是否屬於該隊，並約定載運。", en = "Give your address to confirm the service area and arrange collection." }
+target = "tel:+88676221496"
+source_url = "https://ksepb.kcg.gov.tw/cleaningteam/squadron/map"
+district = "岡山區"
+district_en = "Gangshan District"
+phone_display = "07-6221496"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "永安區清潔隊", en = "Yongan cleaning team" }
+detail = { zh-Hant-TW = "致電確認住家地址是否屬於該隊，並約定載運。", en = "Give your address to confirm the service area and arrange collection." }
+target = "tel:+88676911793"
+source_url = "https://ksepb.kcg.gov.tw/cleaningteam/squadron/map"
+district = "永安區"
+district_en = "Yongan District"
+phone_display = "07-6911793"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "湖內區清潔隊", en = "Hunei cleaning team" }
+detail = { zh-Hant-TW = "致電確認住家地址是否屬於該隊，並約定載運。", en = "Give your address to confirm the service area and arrange collection." }
+target = "tel:+88676997478"
+source_url = "https://ksepb.kcg.gov.tw/cleaningteam/squadron/map"
+district = "湖內區"
+district_en = "Hunei District"
+phone_display = "07-6997478"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "美濃區清潔隊", en = "Meinong cleaning team" }
+detail = { zh-Hant-TW = "致電確認住家地址是否屬於該隊，並約定載運。", en = "Give your address to confirm the service area and arrange collection." }
+target = "tel:+88676817560"
+source_url = "https://ksepb.kcg.gov.tw/cleaningteam/squadron/map"
+district = "美濃區"
+district_en = "Meinong District"
+phone_display = "07-6817560"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "鳥松區清潔隊", en = "Niaosong cleaning team" }
+detail = { zh-Hant-TW = "致電確認住家地址是否屬於該隊，並約定載運。", en = "Give your address to confirm the service area and arrange collection." }
+target = "tel:+88677326697"
+source_url = "https://ksepb.kcg.gov.tw/cleaningteam/squadron/map"
+district = "鳥松區"
+district_en = "Niaosong District"
+phone_display = "07-7326697"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "仁武區清潔隊", en = "Renwu cleaning team" }
+detail = { zh-Hant-TW = "致電確認住家地址是否屬於該隊，並約定載運。", en = "Give your address to confirm the service area and arrange collection." }
+target = "tel:+88673748198"
+source_url = "https://ksepb.kcg.gov.tw/cleaningteam/squadron/map"
+district = "仁武區"
+district_en = "Renwu District"
+phone_display = "07-3748198"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "梓官區清潔隊", en = "Ziguan cleaning team" }
+detail = { zh-Hant-TW = "致電確認住家地址是否屬於該隊，並約定載運。", en = "Give your address to confirm the service area and arrange collection." }
+target = "tel:+88676195775"
+source_url = "https://ksepb.kcg.gov.tw/cleaningteam/squadron/map"
+district = "梓官區"
+district_en = "Ziguan District"
+phone_display = "07-6195775"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "彌陀區清潔隊", en = "Mituo cleaning team" }
+detail = { zh-Hant-TW = "致電確認住家地址是否屬於該隊，並約定載運。", en = "Give your address to confirm the service area and arrange collection." }
+target = "tel:+88676176870"
+source_url = "https://ksepb.kcg.gov.tw/cleaningteam/squadron/map"
+district = "彌陀區"
+district_en = "Mituo District"
+phone_display = "07-617-6870"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "田寮區清潔隊", en = "Tianliao cleaning team" }
+detail = { zh-Hant-TW = "致電確認住家地址是否屬於該隊，並約定載運。", en = "Give your address to confirm the service area and arrange collection." }
+target = "tel:+88676312569"
+source_url = "https://ksepb.kcg.gov.tw/cleaningteam/squadron/map"
+district = "田寮區"
+district_en = "Tianliao District"
+phone_display = "07-6312569"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "燕巢區清潔隊", en = "Yanchao cleaning team" }
+detail = { zh-Hant-TW = "致電確認住家地址是否屬於該隊，並約定載運。", en = "Give your address to confirm the service area and arrange collection." }
+target = "tel:+88676160044"
+source_url = "https://ksepb.kcg.gov.tw/cleaningteam/squadron/map"
+district = "燕巢區"
+district_en = "Yanchao District"
+phone_display = "07-6160044"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "大社區清潔隊", en = "Dashe cleaning team" }
+detail = { zh-Hant-TW = "致電確認住家地址是否屬於該隊，並約定載運。", en = "Give your address to confirm the service area and arrange collection." }
+target = "tel:+88673531756"
+source_url = "https://ksepb.kcg.gov.tw/cleaningteam/squadron/map"
+district = "大社區"
+district_en = "Dashe District"
+phone_display = "07-3531756"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "旗津區清潔隊", en = "Qijin cleaning team" }
+detail = { zh-Hant-TW = "致電確認住家地址是否屬於該隊，並約定載運。", en = "Give your address to confirm the service area and arrange collection." }
+target = "tel:+88675710816"
+source_url = "https://ksepb.kcg.gov.tw/cleaningteam/squadron/map"
+district = "旗津區"
+district_en = "Qijin District"
+phone_display = "07-5710816"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "小港區清潔隊", en = "Xiaogang cleaning team" }
+detail = { zh-Hant-TW = "致電確認住家地址是否屬於該隊，並約定載運。", en = "Give your address to confirm the service area and arrange collection." }
+target = "tel:+88678157664"
+source_url = "https://ksepb.kcg.gov.tw/cleaningteam/squadron/map"
+district = "小港區"
+district_en = "Xiaogang District"
+phone_display = "07-8157664"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "前鎮區清潔隊", en = "Cianjhen cleaning team" }
+detail = { zh-Hant-TW = "致電確認住家地址是否屬於該隊，並約定載運。", en = "Give your address to confirm the service area and arrange collection." }
+target = "tel:+88678158984"
+source_url = "https://ksepb.kcg.gov.tw/cleaningteam/squadron/map"
+district = "前鎮區"
+district_en = "Cianjhen District"
+phone_display = "07-8158984"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "鼓山區清潔隊", en = "Gushan cleaning team" }
+detail = { zh-Hant-TW = "致電確認住家地址是否屬於該隊，並約定載運。", en = "Give your address to confirm the service area and arrange collection." }
+target = "tel:+88675330951"
+source_url = "https://ksepb.kcg.gov.tw/cleaningteam/squadron/map"
+district = "鼓山區"
+district_en = "Gushan District"
+phone_display = "07-5330951"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "苓雅區清潔隊", en = "Lingya cleaning team" }
+detail = { zh-Hant-TW = "致電確認住家地址是否屬於該隊，並約定載運。", en = "Give your address to confirm the service area and arrange collection." }
+target = "tel:+88677132650"
+source_url = "https://ksepb.kcg.gov.tw/cleaningteam/squadron/map"
+district = "苓雅區"
+district_en = "Lingya District"
+phone_display = "07-7132650"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "前金區清潔隊", en = "Qianjin cleaning team" }
+detail = { zh-Hant-TW = "致電確認住家地址是否屬於該隊，並約定載運。", en = "Give your address to confirm the service area and arrange collection." }
+target = "tel:+88672416229"
+source_url = "https://ksepb.kcg.gov.tw/cleaningteam/squadron/map"
+district = "前金區"
+district_en = "Qianjin District"
+phone_display = "07-2416229"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "鹽埕區清潔隊", en = "Yancheng cleaning team" }
+detail = { zh-Hant-TW = "致電確認住家地址是否屬於該隊，並約定載運。", en = "Give your address to confirm the service area and arrange collection." }
+target = "tel:+88675330950"
+source_url = "https://ksepb.kcg.gov.tw/cleaningteam/squadron/map"
+district = "鹽埕區"
+district_en = "Yancheng District"
+phone_display = "07-5330950"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "新興區清潔隊", en = "Xinxing cleaning team" }
+detail = { zh-Hant-TW = "致電確認住家地址是否屬於該隊，並約定載運。", en = "Give your address to confirm the service area and arrange collection." }
+target = "tel:+88672387046"
+source_url = "https://ksepb.kcg.gov.tw/cleaningteam/squadron/map"
+district = "新興區"
+district_en = "Xinxing District"
+phone_display = "07-2387046"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "三民東區清潔隊", en = "East Sanmin cleaning team" }
+detail = { zh-Hant-TW = "致電確認住家地址是否屬於該隊，並約定載運。", en = "Give your address to confirm the service area and arrange collection." }
+target = "tel:+88673920932"
+source_url = "https://ksepb.kcg.gov.tw/cleaningteam/squadron/map"
+district = "三民區"
+district_en = "Sanmin District"
+phone_display = "07-3920932"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "楠梓區清潔隊", en = "Nanzi cleaning team" }
+detail = { zh-Hant-TW = "致電確認住家地址是否屬於該隊，並約定載運。", en = "Give your address to confirm the service area and arrange collection." }
+target = "tel:+88673510147"
+source_url = "https://ksepb.kcg.gov.tw/cleaningteam/squadron/map"
+district = "楠梓區"
+district_en = "Nanzi District"
+phone_display = "07-3510147"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "左營區清潔隊", en = "Zuoying cleaning team" }
+detail = { zh-Hant-TW = "致電確認住家地址是否屬於該隊，並約定載運。", en = "Give your address to confirm the service area and arrange collection." }
+target = "tel:+88675883485"
+source_url = "https://ksepb.kcg.gov.tw/cleaningteam/squadron/map"
+district = "左營區"
+district_en = "Zuoying District"
+phone_display = "07-5883485"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "那瑪夏區清潔隊", en = "Namasia cleaning team" }
+detail = { zh-Hant-TW = "致電確認住家地址是否屬於該隊，並約定載運。", en = "Give your address to confirm the service area and arrange collection." }
+target = "tel:+88676701001;ext=35"
+source_url = "https://dwmp.kcg.gov.tw/Content_List.aspx?n=AAA78133EB297F8B"
+district = "那瑪夏區"
+district_en = "Namasia District"
+phone_display = "07-6701001 #35"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "桃源區清潔隊", en = "Taoyuan cleaning team" }
+detail = { zh-Hant-TW = "致電確認住家地址是否屬於該隊，並約定載運。", en = "Give your address to confirm the service area and arrange collection." }
+target = "tel:+88676861523"
+source_url = "https://dwmp.kcg.gov.tw/Content_List.aspx?n=AAA78133EB297F8B"
+district = "桃源區"
+district_en = "Taoyuan District"
+phone_display = "07-6861523"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "茂林區清潔隊", en = "Maolin cleaning team" }
+detail = { zh-Hant-TW = "致電確認住家地址是否屬於該隊，並約定載運。", en = "Give your address to confirm the service area and arrange collection." }
+target = "tel:+88676801045;ext=36"
+source_url = "https://dwmp.kcg.gov.tw/Content_List.aspx?n=AAA78133EB297F8B"
+district = "茂林區"
+district_en = "Maolin District"
+phone_display = "07-6801045 #36"
+
+[[item_rule]]
+type = "furniture"
+guidance = { zh-Hant-TW = "聯絡區清潔隊前請先清點家具件數。大量廢家具須自行付費委託民營清除業者。", en = "Count the pieces before calling the district team. For large quantities, the city directs households to hire a private collector." }
+source_url = "https://ksepb.kcg.gov.tw/Faq/commonquestions?ID=15ab2057-cb1c-4b3f-89ef-e22a6dfcde8b&PageType=1"

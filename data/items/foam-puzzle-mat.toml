@@ -1,0 +1,15 @@
+schema_version = 1
+id = "foam-puzzle-mat"
+tags = ["foam", "home-furnishing", "household-goods", "plastic"]
+
+[names]
+en = "Interlocking foam floor mat"
+zh-Hant-TW = "拼接地墊"
+
+[aliases]
+en = ["foam puzzle mat", "foam floor tile"]
+zh-Hant-TW = ["組合式地墊", "巧拼地墊", "巧拼"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

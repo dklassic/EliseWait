@@ -1,0 +1,6 @@
+# Each pair works in both directions within the indicated syllable component.
+schema_version = 1
+near_initials = [["ㄓ", "ㄗ"]]
+# Keep the initial and medial: ㄆㄣˊ ↔ ㄆㄥˊ and ㄆㄧㄣˊ ↔ ㄆㄧㄥˊ.
+# The engine permits one such substitution per multisyllable query.
+near_finals = [["ㄣ", "ㄥ"]]

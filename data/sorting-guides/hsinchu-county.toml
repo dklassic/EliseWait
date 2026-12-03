@@ -1,0 +1,375 @@
+area = "hsinchu-county"
+reviewed = 2026-12-03
+verdicts_from = 2026-12-03
+
+[[choice]]
+id = "paper"
+tags = ["paper"]
+label = { zh-Hant-TW = "紙張、飲料紙盒或加工紙", en = "Paper, drink carton or treated paper" }
+source_url = "https://www.hcepb.gov.tw/convenience/recycling"
+
+[[choice]]
+id = "plain-paper"
+tags = ["paper", "plain-paper", "printed-material"]
+parent = "paper"
+label = { zh-Hant-TW = "乾淨報紙、信封或紙箱", en = "Clean newsprint, envelopes or cardboard" }
+guidance = { zh-Hant-TW = "去除膠帶及配件，乾淨紙張、報紙與紙板捆好交回收車。", en = "Remove tape and other parts. Bundle clean sheets, newspapers and cardboard and give them to the recycling crew." }
+source_url = "https://www.hcepb.gov.tw/convenience/recycling"
+action = "trucks"
+stream = "recycling"
+listed_items = ["notebook", "paper-tea-canister", "office-paper", "newspaper", "magazine", "paper-bag", "paper-flyer", "cardboard-box", "paper-envelope", "phone-book", "book", "paper-calendar", "tissue-roll-core", "business-card"]
+match_tags = ["plain-paper"]
+
+[[choice]]
+id = "paper-container"
+tags = ["paper", "paper-tableware", "food-packaging"]
+parent = "paper"
+label = { zh-Hant-TW = "紙便當盒、紙杯或飲料紙盒", en = "Paper lunch box, cup or drink carton" }
+guidance = { zh-Hant-TW = "去除吸管與剩食並簡單擦拭或沖洗。紙餐具、飲料紙盒與普通廢紙分開交回收車。", en = "Remove straws and food, then wipe or rinse paper tableware. Give lined containers and drink cartons to the recycling truck separately from ordinary waste paper." }
+source_url = "https://www.hcepb.gov.tw/convenience/recycling"
+action = "trucks"
+stream = "recycling"
+listed_items = ["milk-carton", "drink-carton", "paper-lunch-box"]
+items = ["paper-cup", "paper-bowl"]
+
+[[choice]]
+id = "treated-paper"
+tags = ["paper", "treated-paper", "adhesive"]
+parent = "paper"
+label = { zh-Hant-TW = "感熱紙、蠟紙或貼紙底襯", en = "Thermal paper, wax paper or sticker backing" }
+guidance = { zh-Hant-TW = "感熱紙、蠟紙、貼紙底襯及用過的衛生紙按一般垃圾交垃圾車。", en = "Give these processed papers and used tissues to the garbage truck as ordinary household garbage." }
+source_url = "https://www.hcepb.gov.tw/convenience/recycling"
+action = "trucks"
+stream = "general"
+listed_items = ["diaper", "tissue", "carbon-paper", "paper-lined-sticker-backing", "waxed-paper", "thermal-fax-paper", "thermal-receipt", "adhesive-sticker"]
+match_tags = ["treated-paper"]
+
+[[choice]]
+id = "glass"
+tags = ["glass", "ceramic"]
+label = { zh-Hant-TW = "玻璃、鏡子或陶瓷", en = "Glass, mirror or ceramics" }
+source_url = "https://www.hcepb.gov.tw/convenience/recycling"
+
+[[choice]]
+id = "glass-container"
+tags = ["container", "bottle", "glass"]
+parent = "glass"
+label = { zh-Hant-TW = "玻璃瓶或罐", en = "A glass bottle or jar" }
+guidance = { zh-Hant-TW = "取下瓶蓋、吸管，清空容器並簡單沖洗，交資源回收車。", en = "Remove caps and straws, empty the bottle and rinse it before handing it to the recycling crew." }
+source_url = "https://www.hcepb.gov.tw/convenience/recycling"
+action = "trucks"
+stream = "recycling"
+match_tags = ["food-glass-bottles"]
+
+[[choice]]
+id = "glass-excluded"
+tags = ["glass", "ceramic"]
+parent = "glass"
+label = { zh-Hant-TW = "鏡子、陶瓷或衛浴設備", en = "A mirror, ceramic object or bathroom fixture" }
+guidance = { zh-Hant-TW = "鏡子、陶瓷、磁磚與衛浴設備不可混入玻璃回收。請分開存放，向所在地清潔隊確認交付方式。", en = "The county excludes these from glass recycling. Keep them separate and contact the township cleaning team to identify the proper handoff." }
+source_url = "https://www.hcepb.gov.tw/convenience/recycling"
+
+[[choice]]
+id = "oil"
+tags = ["oil"]
+label = { zh-Hant-TW = "家戶廢食用油", en = "Household cooking oil" }
+guidance = { zh-Hant-TW = "將廢食用油裝瓶蓋緊，交回收車或送往清潔隊指定的食用油回收點。", en = "Seal spent cooking oil in a bottle or other container. Give it to the recycling truck or use the cleaning team’s designated oil collection point." }
+source_url = "https://www.hcepb.gov.tw/convenience/recycling"
+action = "trucks"
+stream = "recycling"
+listed_items = ["cooking-oil"]
+
+[[choice]]
+id = "clothing"
+tags = ["textile", "clothing"]
+label = { zh-Hant-TW = "可再穿的舊衣物", en = "Reusable clothing" }
+guidance = { zh-Hant-TW = "將可穿的舊衣洗淨、保持乾燥，投入標有政府許可字號的舊衣箱或交給收受舊衣的社福團體。", en = "Wash and dry wearable clothes. Take them to a clothing bin displaying the local government permit number or to a charity accepting used clothes." }
+source_url = "https://www.hcepb.gov.tw/convenience/recycling"
+stream = "recycling"
+match_tags = ["wearable-clothes"]
+action_kind = "dropoff"
+condition = "wearable"
+condition_names = { zh-Hant-TW = "乾淨且可繼續穿", en = "Clean and wearable" }
+
+[[choice]]
+id = "food"
+tags = ["food"]
+label = { zh-Hant-TW = "家戶廚餘", en = "Household food scraps" }
+guidance = { zh-Hant-TW = "鄉鎮市清潔隊分流收運家戶廚餘，請依所在地清潔隊的廚餘收運方式交付。", en = "Township cleaning teams collect household food waste separately. Use your local team’s food-waste collection when putting out kitchen scraps." }
+source_url = "https://www.hsinchu.gov.tw/News_Content.aspx?n=2861&s=283058"
+action = "trucks"
+
+[[choice]]
+id = "plastic"
+tags = ["plastic"]
+label = { zh-Hant-TW = "塑膠容器、泡殼或包裝袋", en = "A plastic container, blister shell or flexible wrapper" }
+source_url = "https://www.hcepb.gov.tw/convenience/recycling"
+
+[[choice]]
+id = "plastic-container"
+tags = ["plastic", "rigid-packaging", "container"]
+parent = "plastic"
+label = { zh-Hant-TW = "塑膠盒、托盤或商品泡殼", en = "A plastic box, tray or blister shell" }
+guidance = { zh-Hant-TW = "硬質塑膠容器、餐飲托盤請清空沖洗；商品泡殼須先去除標籤及異物，再交回收車。", en = "Empty and rinse rigid plastic containers and food trays. Remove labels and other materials from protective blister shells, then give them to the recycling crew." }
+source_url = "https://www.hcepb.gov.tw/convenience/recycling"
+action = "trucks"
+stream = "recycling"
+listed_items = ["plastic-blister-shell"]
+match_tags = ["plastic-bottles", "plastic-trays"]
+
+[[choice]]
+id = "plastic-bag"
+tags = ["plastic", "flexible-packaging"]
+parent = "plastic"
+label = { zh-Hant-TW = "沾油袋或鋁箔內層零食袋", en = "A greasy bag or foil-lined snack wrapper" }
+guidance = { zh-Hant-TW = "沾湯汁、油漬或血水的塑膠袋，以及有複合鋁箔層的零食袋，按一般垃圾交垃圾車。", en = "Keep plastic bags with soup, grease or blood and multilayer foil-lined snack bags out of plastic recycling. Give these items to the garbage truck." }
+source_url = "https://www.hcepb.gov.tw/convenience/recycling"
+action = "trucks"
+stream = "general"
+listed_items = ["snack-wrapper"]
+
+[[choice]]
+id = "bulky"
+tags = ["furniture", "home-furnishing"]
+label = { zh-Hant-TW = "大型家戶家具或床墊", en = "Large household furniture or a mattress" }
+guidance = { zh-Hant-TW = "先洽家具所在地的鄉鎮市清潔隊，說明品項與數量並確認收運安排。", en = "Contact the cleaning team in the township where the furniture is located. Give the type and quantity and confirm its collection arrangements." }
+source_url = "https://www.hsinchu.gov.tw/News_Content.aspx?n=153&s=258925"
+action = "bulky"
+stream = "bulky"
+match_tags = ["furniture"]
+action_kind = "booking"
+
+[[choice]]
+id = "clean-bag"
+tags = ["plastic", "bags", "flexible-packaging"]
+parent = "plastic"
+label = { zh-Hant-TW = "乾淨塑膠袋", en = "Clean plastic bag" }
+guidance = { zh-Hant-TW = "清空單一材質且無油污的袋子，集中交回收車。", en = "Empty clean single-material bags and gather them for the recycling truck." }
+source_url = "https://www.esco-reduction.com/%E8%AA%8D%E8%AD%98%E5%9B%9E%E6%94%B6/"
+stream = "recycling"
+listed_items = ["plastic-bag"]
+condition = "clean"
+condition_names = { zh-Hant-TW = "乾淨單一材質", en = "Clean, single material" }
+
+[[choice]]
+id = "dirty-bag"
+tags = ["plastic", "bags", "flexible-packaging"]
+parent = "plastic"
+label = { zh-Hant-TW = "沾油或髒污的塑膠袋", en = "Soiled plastic bag" }
+guidance = { zh-Hant-TW = "曾盛裝油脂、湯汁而仍髒污的袋子放入一般垃圾。", en = "Use general garbage for bags still contaminated with grease, liquid or food." }
+source_url = "https://www.esco-reduction.com/%E8%AA%8D%E8%AD%98%E5%9B%9E%E6%94%B6/"
+stream = "general"
+listed_items = ["plastic-bag"]
+condition = "dirty"
+condition_names = { zh-Hant-TW = "髒污或殘留油漬", en = "Dirty or greasy" }
+
+[[choice]]
+id = "kitchen-scraps"
+tags = ["food", "food-scrap"]
+label = { zh-Hant-TW = "備料剩餘、殼骨與廚房廢料", en = "Kitchen trimmings, shells and cooking waste" }
+source_url = "https://www.esco-reduction.com/%E8%AA%8D%E8%AD%98%E5%9B%9E%E6%94%B6/"
+
+[[choice]]
+id = "raw-and-cooked"
+tags = ["food"]
+parent = "kitchen-scraps"
+label = { zh-Hant-TW = "瀝乾的生熟廚餘", en = "Drained raw and cooked food" }
+guidance = { zh-Hant-TW = "縣內生熟廚餘同桶。菜葉、一般果皮、玉米芯、蛋殼及去袋的茶渣、咖啡渣均可瀝乾交付。", en = "Use one bucket for drained raw and cooked scraps. The county includes ordinary fruit peel, corncobs, eggshells and loose tea and coffee grounds." }
+source_url = "https://www.esco-reduction.com/%E8%AA%8D%E8%AD%98%E5%BB%9A%E9%A4%98/"
+stream = "food"
+listed_items = ["corn-cob", "coffee-grounds", "tea-leaves", "eggshell", "watermelon-rind", "orange-peel", "meat-scraps", "vegetable-leaves", "cooked-rice", "noodles"]
+items = ["pomelo-peel", "banana-peel", "tofu"]
+match_tags = ["soft-fruit", "raw-leaves", "raw-vegetables"]
+
+[[choice]]
+id = "kitchen-exclusions"
+tags = ["food", "food-scrap", "shells", "bones", "plant-fiber", "brewing"]
+parent = "kitchen-scraps"
+label = { zh-Hant-TW = "硬殼、長纖維及魚骨", en = "Shells, fibrous husks and fish bones" }
+guidance = { zh-Hant-TW = "海鮮硬殼、魚骨、大肉骨、果核、長纖維葉殼與蔗渣不進廚餘桶，請交一般垃圾。", en = "The county excludes hard seafood shells, fish bones, large meat bones, pits and long fibrous husks. Put these and fibrous cane residue in general garbage." }
+source_url = "https://www.esco-reduction.com/%E8%AA%8D%E8%AD%98%E5%BB%9A%E9%A4%98/"
+stream = "general"
+listed_items = ["oyster-shell", "clam-shell", "crab-shell", "fish-bones", "coconut-shell", "durian-rind", "pineapple-crown", "corn-husk", "bamboo-shoot-husk", "dumpling-leaf"]
+items = ["mango-stone", "tea-bag", "sugarcane-pulp", "shrimp-shell"]
+
+[[choice]]
+id = "plastic-materials"
+tags = ["plastic", "foam", "packaging"]
+parent = "plastic"
+label = { zh-Hant-TW = "塑膠用品、軟管與保麗龍包材", en = "Plastic products, tubing and foam packaging" }
+source_url = "https://www.esco-reduction.com/%E8%AA%8D%E8%AD%98%E5%9B%9E%E6%94%B6/"
+
+[[choice]]
+id = "plastic-products"
+tags = ["plastic", "rigid-plastic-goods"]
+parent = "plastic-materials"
+label = { zh-Hant-TW = "可回收硬質塑膠用品", en = "Accepted rigid plastic articles" }
+guidance = { zh-Hant-TW = "將圖表列出的硬塑膠用品清空，拆除其他材質附件，再交回收。", en = "Empty the accepted rigid plastic item, remove other materials and give it to the recycling crew." }
+source_url = "https://www.hcepb.gov.tw/convenience/recycling"
+stream = "recycling"
+listed_items = ["plastic-clothes-hanger", "washbasin", "plastic-food-box"]
+items = ["plastic-storage-box", "plastic-laundry-basket", "plastic-flowerpot"]
+
+[[choice]]
+id = "plastic-tubes"
+tags = ["plastic", "personal-care"]
+parent = "plastic-materials"
+label = { zh-Hant-TW = "牙膏管或壓克力板", en = "Toothpaste tube or acrylic sheet" }
+guidance = { zh-Hant-TW = "新竹縣回收宣導網將牙膏軟管及壓克力列為可回收塑膠製品。清空並交回收車。", en = "The county lists toothpaste tubes and acrylic among accepted plastic articles. Empty them and give them to recycling." }
+source_url = "https://www.esco-reduction.com/%E8%AA%8D%E8%AD%98%E5%9B%9E%E6%94%B6/"
+stream = "recycling"
+listed_items = ["toothpaste-tube", "acrylic-sheet"]
+
+[[choice]]
+id = "excluded-plastics"
+tags = ["plastic", "packaging", "stationery"]
+parent = "plastic-materials"
+label = { zh-Hant-TW = "不可回收的複合及小型塑膠品", en = "Excluded mixed and small plastic items" }
+guidance = { zh-Hant-TW = "指引排除這些材質或物品。將其放入一般垃圾，交垃圾車。", en = "The guide excludes these materials or articles from plastics recycling. Bag them for the garbage truck." }
+source_url = "https://www.esco-reduction.com/%E8%AA%8D%E8%AD%98%E5%9B%9E%E6%94%B6/"
+stream = "general"
+listed_items = ["foam-puzzle-mat", "plastic-cling-film", "packing-tape", "plastic-straw", "rain-boots", "raincoat"]
+items = ["ballpoint-pen-refill", "ballpoint-pen-barrel", "plastic-cup-sealing-film"]
+
+[[choice]]
+id = "metal-articles"
+tags = ["metal", "metal-wares"]
+label = { zh-Hant-TW = "金屬容器及金屬用品", en = "Metal containers and utensils" }
+guidance = { zh-Hant-TW = "清空容器並去除異材質附件，將金屬罐及可回收金屬用品交回收。", en = "Empty containers, separate non-metal fittings and hand the cans and accepted metal articles to recycling." }
+source_url = "https://www.esco-reduction.com/%E8%AA%8D%E8%AD%98%E5%9B%9E%E6%94%B6/"
+stream = "recycling"
+listed_items = ["aluminum-can", "steel-food-can", "milk-powder-tin", "cast-iron-pan", "aluminum-pot", "aluminum-basin", "metal-key"]
+items = ["umbrella-frame"]
+match_tags = ["metal-cans", "metal-wares"]
+
+[[choice]]
+id = "electrical-equipment"
+tags = ["electronics", "appliance", "lighting"]
+label = { zh-Hant-TW = "電子用品、燈具與家電", en = "Electronics, lamps and appliances" }
+source_url = "https://www.esco-reduction.com/%E8%AA%8D%E8%AD%98%E5%9B%9E%E6%94%B6/"
+
+[[choice]]
+id = "cells-lamps"
+tags = ["lighting", "batteries", "energy-storage"]
+parent = "electrical-equipment"
+label = { zh-Hant-TW = "電池及照明光源", en = "Batteries and lighting" }
+guidance = { zh-Hant-TW = "將電池與燈具分開，保護燈管避免破裂，單獨交資源回收。", en = "Separate batteries from lamps. Protect lamps against breakage and hand them to the recycling crew separately." }
+source_url = "https://www.hcepb.gov.tw/convenience/recycling"
+stream = "recycling"
+listed_items = ["alkaline-battery", "rechargeable-battery", "button-battery", "fluorescent-tube", "compact-fluorescent"]
+
+[[choice]]
+id = "information-equipment"
+tags = ["electronics", "communication-equipment"]
+parent = "electrical-equipment"
+label = { zh-Hant-TW = "電腦設備、手機及配件", en = "Computers, phones and accessories" }
+guidance = { zh-Hant-TW = "清除個人資料後，將指引收受的設備與配件分開交回收。", en = "Erase personal data and hand the accepted equipment and accessories to recycling separately." }
+source_url = "https://www.hcepb.gov.tw/convenience/recycling"
+stream = "recycling"
+listed_items = ["mobile-phone", "tablet", "charging-cable", "computer-motherboard", "laptop", "computer-monitor", "keyboard", "printer", "compact-disc", "phone-charger", "hard-drive", "computer-case", "computer-power-supply"]
+match_tags = ["computers"]
+
+[[choice]]
+id = "home-appliances"
+tags = ["appliance", "large-appliances"]
+parent = "electrical-equipment"
+label = { zh-Hant-TW = "大型家電", en = "Large household appliances" }
+guidance = { zh-Hant-TW = "更換家電時可請販售業者回收，或先聯絡清潔隊安排交付方式，再搬出。", en = "Arrange take-back with the appliance retailer or ask the cleaning team for collection arrangements before moving it outside." }
+source_url = "https://www.hcepb.gov.tw/convenience/recycling"
+stream = "recycling"
+listed_items = ["refrigerator", "washing-machine", "air-conditioner", "television"]
+action_kind = "booking"
+
+[[choice]]
+id = "small-electrics"
+tags = ["electronics", "appliance", "small-appliances"]
+parent = "electrical-equipment"
+label = { zh-Hant-TW = "小型家電", en = "Small electrical appliances" }
+guidance = { zh-Hant-TW = "這些家用電器按小家電回收，交資源回收車或指定回收點。", en = "Hand the appliances to the recycling crew or a designated appliance collection point." }
+source_url = "https://www.esco-reduction.com/%E8%AA%8D%E8%AD%98%E5%9B%9E%E6%94%B6/"
+stream = "recycling"
+listed_items = ["dvd-player", "hair-dryer", "electric-fan", "rice-cooker", "hot-water-dispenser", "induction-cooker", "microwave-oven", "dish-dryer", "dehumidifier"]
+
+[[choice]]
+id = "foam-packaging"
+tags = ["plastic", "foam", "packaging"]
+parent = "plastic-materials"
+label = { zh-Hant-TW = "乾淨保麗龍包材或餐盤", en = "Clean foam packaging or trays" }
+guidance = { zh-Hant-TW = "去除膠帶、食物和其他黏附物，將乾淨保麗龍交回收。", en = "Remove tape, food and attachments and hand the clean foam to recycling." }
+source_url = "https://www.hcepb.gov.tw/convenience/recycling"
+stream = "recycling"
+listed_items = ["packing-foam", "foam-food-tray"]
+
+[[choice]]
+id = "water-hose"
+tags = ["plastic", "household-equipment"]
+parent = "plastic-materials"
+label = { zh-Hant-TW = "家用水管", en = "Household water hose" }
+guidance = { zh-Hant-TW = "縣府宣導網在塑膠排除項目中另列水管。一般家用澆水軟管請作一般垃圾。", en = "The county’s plastics table specifically excludes water hoses. Bag a household garden hose as general garbage." }
+source_url = "https://www.esco-reduction.com/%E8%AA%8D%E8%AD%98%E5%9B%9E%E6%94%B6/"
+stream = "general"
+listed_items = ["plastic-hose"]
+
+[[choice]]
+id = "ordinary-container-glass"
+tags = ["glass", "container"]
+parent = "glass"
+label = { zh-Hant-TW = "一般玻璃瓶罐與盛裝容器", en = "Ordinary container glass" }
+guidance = { zh-Hant-TW = "倒空瓶罐、清除殘蠟或食物，拆除塑膠與金屬配件。普通玻璃容器包妥交資源回收車。", en = "Empty the container, remove wax or food and take off non-glass fittings. Wrap ordinary container glass for recycling." }
+source_url = "https://www.esco-reduction.com/%E8%AA%8D%E8%AD%98%E5%9B%9E%E6%94%B6/"
+stream = "recycling"
+items = ["glass-baby-bottle", "glass-candle-jar", "glass-food-container"]
+
+[[choice]]
+id = "fish-tank"
+tags = ["glass"]
+parent = "glass"
+label = { zh-Hant-TW = "魚缸及強化玻璃", en = "Aquariums and tempered glass" }
+guidance = { zh-Hant-TW = "魚缸和強化玻璃列為不適合焚燒的物品，聯絡清潔隊確認交付，不可直接投入垃圾車。", en = "The county lists aquariums and tempered glass for separate crew handling. Contact the cleaning team before making the handoff." }
+source_url = "https://www.esco-reduction.com/%E8%AA%8D%E8%AD%98%E5%9B%9E%E6%94%B6/"
+stream = "general"
+listed_items = ["glass-aquarium"]
+action_kind = "consult"
+
+[[choice]]
+id = "local-lookup"
+tags = ["household-goods", "electrical-accessory", "luggage"]
+label = { zh-Hant-TW = "向清潔隊確認未表列材質或大型物件", en = "Ask the cleaning team about an unlisted material or bulky item" }
+guidance = { zh-Hant-TW = "向所在地的鄉鎮市清潔隊說明品名、材質及尺寸，確認交付方式。", en = "Tell your township cleaning team the item name, material and size, and ask how to hand it over." }
+source_url = "https://www.hcepb.gov.tw/convenience/garbase-removal"
+stream = "check"
+items = ["ethernet-cable", "power-strip", "suitcase"]
+action_kind = "consult"
+
+[[choice]]
+id = "other-textiles"
+tags = ["textile", "bedding", "home-furnishing", "household-textiles"]
+label = { zh-Hant-TW = "窗簾、枕頭及手套", en = "Curtains, pillows and gloves" }
+guidance = { zh-Hant-TW = "縣府將窗簾、枕頭和手套排除於舊衣回收。無法使用的交一般垃圾。", en = "The county excludes curtains, pillows and gloves from used-clothing collection. Put unusable items in household garbage." }
+source_url = "https://www.esco-reduction.com/%E8%AA%8D%E8%AD%98%E5%9B%9E%E6%94%B6/"
+stream = "general"
+listed_items = ["pillow", "curtain", "clothing-gloves"]
+
+[[choice]]
+id = "hard-meat-bones"
+tags = ["food", "bones"]
+parent = "kitchen-scraps"
+label = { zh-Hant-TW = "大塊肉骨", en = "Large meat bones" }
+guidance = { zh-Hant-TW = "大骨由縣府列為肉類廚餘的排除項目，交一般垃圾。", en = "The county excludes large bones from recoverable meat scraps. Put them in general garbage." }
+source_url = "https://www.esco-reduction.com/%E8%AA%8D%E8%AD%98%E5%BB%9A%E9%A4%98/"
+stream = "general"
+listed_items = ["animal-bones"]
+condition = "large-hard"
+condition_names = { zh-Hant-TW = "大塊肉骨", en = "Large meat bones" }
+
+[[choice]]
+id = "soft-meat-bones"
+tags = ["food", "bones"]
+parent = "kitchen-scraps"
+label = { zh-Hant-TW = "可咀嚼的軟骨", en = "Soft cartilage" }
+guidance = { zh-Hant-TW = "縣府收一般肉類剩食，明列排除大骨。軟骨可與剩肉一起瀝乾交廚餘。", en = "The county lists meat scraps for food waste and excludes large bones. Drain soft cartilage along with the remaining meat." }
+source_url = "https://www.esco-reduction.com/%E8%AA%8D%E8%AD%98%E5%BB%9A%E9%A4%98/"
+stream = "food"
+items = ["animal-bones"]
+condition = "soft"
+condition_names = { zh-Hant-TW = "可咀嚼的軟骨", en = "Soft cartilage" }

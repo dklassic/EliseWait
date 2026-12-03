@@ -1,0 +1,15 @@
+schema_version = 1
+id = "plastic-bag"
+tags = ["bags", "film", "flexible-packaging", "packaging", "plastic"]
+
+[names]
+en = "Plastic shopping bag"
+zh-Hant-TW = "塑膠購物袋"
+
+[aliases]
+en = ["carrier bag", "plastic bag", "plastic shopping bags"]
+zh-Hant-TW = ["塑膠袋", "塑膠提袋"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

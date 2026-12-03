@@ -1,0 +1,15 @@
+schema_version = 1
+id = "sandwich-maker"
+tags = ["appliance", "food-preparation", "household-equipment", "household-goods", "small-appliances"]
+
+[names]
+en = "Sandwich maker"
+zh-Hant-TW = "三明治機"
+
+[aliases]
+en = ["sandwich press"]
+zh-Hant-TW = ["熱壓吐司機"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

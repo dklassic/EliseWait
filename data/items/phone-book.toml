@@ -1,0 +1,15 @@
+schema_version = 1
+id = "phone-book"
+tags = ["paper", "plain-paper", "printed-material"]
+
+[names]
+en = "Telephone directory"
+zh-Hant-TW = "電話簿"
+
+[aliases]
+en = ["phone book", "telephone book", "Yellow Pages"]
+zh-Hant-TW = ["電話號碼簿", "黃頁"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

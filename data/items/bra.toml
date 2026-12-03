@@ -1,0 +1,18 @@
+schema_version = 1
+id = "bra"
+tags = ["clothing", "textile"]
+
+[names]
+en = "Bra"
+zh-Hant-TW = "胸罩"
+
+[aliases]
+en = ["brassiere", "bras"]
+zh-Hant-TW = ["女性內衣", "奶罩", "文胸"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []
+
+[taiwanese]
+"奶帕仔" = ["ling-phè-á", "ni-phè-á"]

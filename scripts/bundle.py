@@ -1,0 +1,308 @@
+"""Assemble static metadata and a versioned offline manifest. Requires Python 3.11+."""
+from collections import defaultdict
+from datetime import date
+import fcntl
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+import tomllib
+
+from bundle_validation import bilingual_text, https_link, validate_calendar
+from source_records import source_records
+
+stage = Path(sys.argv[1])
+
+
+def read(path):
+    with Path(path).open("rb") as handle:
+        return tomllib.load(handle)
+
+
+def write(path, value):
+    path.write_text(json.dumps(value, ensure_ascii=False, default=str, separators=(",", ":")))
+
+
+def route_weekdays(snapshot):
+    """Summarize complete per-stop flags. A stream in the union means at least one stop serves it."""
+    streams = ("garbage", "food", "recycling")
+    rows = snapshot["records"]
+    if not rows:
+        return None
+
+    def week():
+        return [set() for _ in range(7)]
+
+    def serialize(days):
+        return [[stream for stream in streams if stream in day] for day in days]
+
+    # Positive service can be reported from a single stop. Absence requires complete flags.
+    known = [stream for stream in streams if all(stream in (r.get("days") or {}) for r in rows)]
+    reported = [stream for stream in streams if any(stream in (r.get("days") or {}) for r in rows)]
+    if not reported and not any(r.get("service_days") for r in rows):
+        return None
+    municipality = week()
+    districts = defaultdict(week)
+    for row in rows:
+        # An absent stream means unknown. An explicitly empty list means no scheduled visits.
+        flags = row.get("days") or {}
+        district = districts[row["district"]] if row.get("district") else None
+        for stream, weekdays in flags.items():
+            if not isinstance(weekdays, list):
+                raise ValueError(f"Expected weekday list on stop {row['id']}")
+            for day in weekdays:
+                if type(day) is not int or not 1 <= day <= 7:
+                    raise ValueError(f"Invalid ISO weekday on stop {row['id']}")
+                municipality[day - 1].add(stream)
+                if district is not None:
+                    district[day - 1].add(stream)
+    return {"source_url": snapshot["catalog"], **({"known_streams": known, "reported_streams": reported} if len(known) < len(streams) else {}),
+            "weekdays": serialize(municipality),
+            "districts": {name: serialize(days) for name, days in sorted(districts.items())}}
+
+
+def validate_item_guidance(record, path):
+    if not bilingual_text(record.get("guidance")) or not https_link(record.get("source_url")):
+        raise ValueError(f"Item guidance needs bilingual instructions and a source in {path}")
+    if "action_url" in record or "action_label" in record:
+        target = record.get("action_url", "")
+        phone = isinstance(target, str) and re.fullmatch(r"tel:\+[0-9]+(?:;ext=[0-9]+)?", target)
+        if not (https_link(target) or phone) or not bilingual_text(record.get("action_label")):
+            raise ValueError(f"Invalid item guidance action in {path}")
+    if "separate_service" in record and (type(record["separate_service"]) is not bool
+            or (record["separate_service"] and not record.get("action_url"))):
+        raise ValueError(f"A separate service needs a direct action in {path}")
+
+
+def bundle_bulky_services(area_ids, sorting_guides):
+    output = stage / "data/bulky"
+    output.mkdir()
+    available = []
+    types_path = Path("data/bulky-types.toml")
+    catalog = read(types_path)
+    date.fromisoformat(str(catalog["reviewed"]))
+    types = {}
+    dictionary_ids = {read(p)["id"] for p in Path("data/items").glob("*.toml")}
+    item_to_type_by_area = {}
+    for item in catalog["type"]:
+        key = item["id"]
+        if not re.fullmatch(r"[a-z][a-z0-9-]*", key) or key in types or not bilingual_text(item.get("name")):
+            raise ValueError(f"Invalid or duplicate bulky item type {key!r} in {types_path}")
+        if any(field in item for field in ("guidance", "source_url", "action_url", "action_label", "separate_service")):
+            validate_item_guidance(item, types_path)
+        linked_items = item.get("dictionary_items", [])
+        if not isinstance(linked_items, list):
+            raise ValueError(f"Invalid dictionary item list in {types_path}")
+        if not all(isinstance(item_id, str) and item_id in dictionary_ids for item_id in linked_items):
+            raise ValueError(f"Unknown dictionary item in bulky type {key!r}")
+        types[key] = item
+    for path in sorted(Path("data/bulky").glob("*.toml")):
+        service = read(path)
+        area = service["area"]
+        if area != path.stem or area not in area_ids:
+            raise ValueError(f"Unexpected service area in {path}")
+        date.fromisoformat(str(service["reviewed"]))
+        if not service["sources"] or not all(https_link(s) for s in service["sources"]):
+            raise ValueError(f"Invalid municipal sources in {path}")
+        for key in ("prepare", "pickup", "eligibility"):
+            if (key != "eligibility" or key in service) and not bilingual_text(service.get(key)):
+                raise ValueError(f"Missing bilingual {key} in {path}")
+        if not service["channel"]:
+            raise ValueError(f"Missing contact channels in {path}")
+        districts = {c["district"] for c in service["channel"] if c.get("district")}
+        for choice in sorting_guides[area]:
+            if "action_district" in choice and choice["action_district"] not in districts:
+                raise ValueError(f"Unknown booking district for sorting choice {choice['id']!r} in {area}")
+        rules = service.get("item_rule", [])
+        scopes = set()
+        for rule in rules:
+            key, district = rule["type"], rule.get("district")
+            if key not in types or (district is not None and district not in districts) or (key, district) in scopes:
+                raise ValueError(f"Invalid or duplicate bulky item scope {(key, district)!r} in {path}")
+            validate_item_guidance(rule, path)
+            scopes.add((key, district))
+        local_types = {key for key, district in scopes}
+        service["item_types"] = [item for key, item in types.items() if "guidance" in item or key in local_types]
+        handoffs = {}
+        for item in service["item_types"]:
+            for item_id in item.get("dictionary_items", []):
+                if item_id in handoffs:
+                    raise ValueError(f"Duplicate bulky handoff for {item_id!r} in {area}")
+                handoffs[item_id] = item["id"]
+        item_to_type_by_area[area] = handoffs
+        service["item_types_reviewed"] = catalog["reviewed"]
+        for channel in service["channel"]:
+            kind, target = channel["kind"], channel["target"]
+            if kind == "phone":
+                valid_target = re.fullmatch(r"tel:\+?[0-9][0-9()-]{2,20}(?:;ext=[0-9]+)?", target)
+                if "phone_display" in channel:
+                    dial = target.removeprefix("tel:")
+                    domestic = "0" + dial[4:] if dial.startswith("+886") else dial
+                    digits = re.sub(r"\D", "", channel["phone_display"])
+                    if digits not in (re.sub(r"\D", "", dial), re.sub(r"\D", "", domestic)):
+                        raise ValueError(f"Displayed phone number differs from {target} in {path}")
+            else:
+                valid_target = kind in ("online", "directory", "in_person") and https_link(target)
+            excluded = channel.get("exclude_districts", [])
+            if (not valid_target or not all(bilingual_text(channel.get(k)) for k in ("label", "detail"))
+                    or not isinstance(excluded, list) or not set(excluded).issubset(districts)
+                    or (channel.get("district") and not channel.get("district_en"))
+                    or ("source_url" in channel and not https_link(channel["source_url"]))):
+                raise ValueError(f"Invalid {kind} channel {target!r} in {path}")
+        write(output / (area + ".json"), service)
+        available.append(area)
+    return available, item_to_type_by_area
+
+
+sources = read("data/sources.toml")
+live = {}
+for source in sources["source"]:
+    policy = sources["access"][source["access"]]
+    browser = source.get("browser_live")
+    if policy["automated"] == "permitted" and browser:
+        live[source["id"]] = {
+            **browser, "url": source["resources"][browser["resource"]],
+            "adapter": source["adapter"], "catalog": source["catalog"], "hosts": policy["hosts"],
+        }
+rules = [read(path) for path in sorted(Path("data/rules").glob("*.toml"))]
+calendars = []
+for path in sorted(Path("data/calendars").glob("*.toml")):
+    calendar = read(path)
+    if calendar.get("area") != path.stem:
+        raise ValueError(f"Calendar area must match its filename: {path}")
+    calendars.append(calendar)
+area_registry = read("data/areas.toml")
+areas = area_registry["area"]
+sorting_help = area_registry["sorting_help"]
+if not re.fullmatch(r"0[0-9]{2,3}(?:-[0-9]+)+", sorting_help["phone"]) or not https_link(sorting_help["source_url"]):
+    raise ValueError("Invalid national recycling helpline")
+area_ids = {entry["id"] for entry in areas}
+snapshot_dir = Path("data/snapshots")
+catalog = json.loads((snapshot_dir / "catalog.json").read_text())
+snapshot_ids = {s["id"] for s in catalog["sources"]}
+output = stage / "data/snapshots"
+output.mkdir()
+shutil.copy2(snapshot_dir / "catalog.json", output)
+for source in catalog["sources"]:
+    path = source["path"]
+    if path != source["id"] + ".json" or Path(path).name != path:
+        raise ValueError(f"Invalid snapshot filename: {path}")
+    shutil.copy2(snapshot_dir / path, output / path)
+
+# A revoked or suspended source may still have a historical file in the checkout.
+# Ship only catalogued snapshots and derive the interface flags from the shipped data.
+def place_bounds(snapshot):
+    # New Taipei surrounds Taipei. A single city-wide rectangle would fetch both
+    # timetables even when every stop in the neighbouring city is kilometres away.
+    by_district = {}
+    for row in snapshot["records"]:
+        lat, lon = row.get("lat"), row.get("lon")
+        if isinstance(lat, (int, float)) and isinstance(lon, (int, float)):
+            by_district.setdefault(row.get("district", ""), []).append((lat, lon))
+    boxes = []
+    for points in by_district.values():
+        latitudes, longitudes = zip(*points)
+        boxes.append([min(latitudes), min(longitudes), max(latitudes), max(longitudes)])
+    return boxes
+
+
+daily_routes = {}
+nearby_bounds = {}
+for area in areas:
+    for feature in ("schedule", "bins", "facilities"):
+        key = feature + "_source"
+        if key in area and area[key] not in snapshot_ids:
+            del area[key]
+            area[feature] = False
+    if area.get("live_source") not in live:
+        area["live"] = False
+    if area.get("facilities_source"):
+        facility_id = area["facilities_source"]
+        nearby_bounds[facility_id] = place_bounds(json.loads((output / (facility_id + ".json")).read_text()))
+    if area.get("schedule") and area.get("schedule_source"):
+        snapshot = json.loads((output / (area["schedule_source"] + ".json")).read_text())
+        nearby_bounds[area["schedule_source"]] = place_bounds(snapshot)
+        summary = route_weekdays(snapshot)
+        if summary is not None:
+            directory = Path("data/bulky") / (area["id"] + ".toml")
+            if directory.exists():
+                summary["district_names"] = {
+                    entry["district"]: entry["district_en"] for entry in read(directory)["channel"]
+                    if entry.get("district") in summary["districts"] and entry.get("district_en")
+                }
+            daily_routes[area["id"]] = summary
+
+for calendar in calendars:
+    validate_calendar(calendar, area_ids)
+
+repository = os.getenv("GITHUB_REPOSITORY", "")
+if repository and not all(part.replace("-", "").replace("_", "").replace(".", "").isalnum()
+                          for part in repository.split("/")):
+    raise SystemExit("Invalid GITHUB_REPOSITORY")
+head = subprocess.check_output(["git", "rev-parse", "--short", "HEAD"], text=True).strip()
+dirty = bool(subprocess.check_output(["git", "status", "--porcelain", "--untracked-files=normal"]))
+index_hash = hashlib.sha256((stage / "data/search.json").read_bytes()).hexdigest()
+national_guide = read("data/national-sorting.toml")
+def public_choices(guide):
+    # Compiled bindings carry item membership, including overrides and exceptions.
+    return [{key: value for key, value in choice.items() if key not in ("listed_items", "items")}
+            for choice in guide["choice"]]
+
+
+guide_files = {p.stem: read(p) for p in sorted(Path("data/sorting-guides").glob("*.toml"))}
+sorting_guides = {area: public_choices(guide) for area, guide in guide_files.items()}
+bulky_areas, bulky_item_types = bundle_bulky_services(area_ids, sorting_guides)
+checks_path = snapshot_dir / "checks.json"
+checks = json.loads(checks_path.read_text()) if checks_path.exists() else {}
+records = source_records(Path("data"), catalog, checks)
+for source in sources["source"]:
+    records[source["catalog"]]["publisher"] = source["publisher"]
+write(stage / "data/guide.json", {
+    "areas": areas,
+    "source_records": records,
+    "sorting_help": sorting_help,
+    "tags": read("data/item-tags.toml")["tags"],
+    "sorting_guides": sorting_guides,
+    "national_verdicts_from": national_guide["verdicts_from"],
+    "guide_dates": {area: {k: guide[k] for k in ("reviewed", "verdicts_from")} for area, guide in guide_files.items()},
+    "national_choices": public_choices(national_guide),
+    "guide_bindings": json.loads((stage / "data/guide-bindings.json").read_text()),
+    "rules": {entry["area"]: entry for entry in rules},
+    "calendars": {entry["area"]: entry for entry in calendars},
+    "daily_routes": daily_routes,
+    "nearby_bounds": nearby_bounds,
+    "bulky_areas": bulky_areas, "bulky_item_types": bulky_item_types,
+    "live": live, "repository": repository,
+    "revision": head + ("+local" if dirty else ""), "index_sha256": index_hash,
+})
+(stage / "data/guide-bindings.json").unlink()
+# Cache the dictionary and shell together. Geographic snapshots are cached on first use.
+files = [p for p in sorted(stage.rglob("*")) if p.is_file() and
+         "snapshots" not in p.parts and p.name not in ("sw.js", "location-boundaries.json")]
+digest = hashlib.sha256()
+for path in files + sorted((stage / "data/snapshots").glob("*.json")) + [stage / "location-boundaries.json", stage / "sw.js"]:
+    digest.update(path.relative_to(stage).as_posix().encode())
+    digest.update(path.read_bytes())
+worker = stage / "sw.js"
+worker.write_text(worker.read_text().replace('"BUILD_VERSION"', json.dumps(digest.hexdigest()[:16]))
+                  .replace('["BUILD_FILES"]', json.dumps([p.relative_to(stage).as_posix() for p in files])))
+
+
+# Replace the generated output only after all assets and the worker are complete.
+# Concurrent local builds may compile in parallel and serialize this final rename.
+with Path("target/guide-publish.lock").open("w") as lock:
+    fcntl.flock(lock, fcntl.LOCK_EX)
+    destination = Path("dist")
+    previous = stage.parent / "previous"
+    if destination.exists():
+        destination.rename(previous)
+    try:
+        stage.rename(destination)
+    except OSError:
+        if previous.exists():
+            previous.rename(destination)
+        raise

@@ -1,0 +1,28 @@
+schema_version = 1
+id = "guava"
+tags = ["food", "food-scrap", "soft-fruit"]
+
+[names]
+en = "Guava"
+zh-Hant-TW = "芭樂"
+
+[aliases]
+en = ["guavas", "guava fruit"]
+zh-Hant-TW = ["番石榴", "拔辣"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []
+
+[zhuyin]
+"芭樂" = ["ㄅㄚ ㄌㄜˋ"]
+
+# 教育部臺灣台語常用詞辭典 https://sutian.moe.edu.tw/zh-hant/su/8936/
+[taiwanese]
+"菝仔" = ["pua̍t-á", "pa̍t-á"]
+
+# 教育部臺灣客語辭典 https://hakkadict.moe.edu.tw/search_result/?id=22103
+# https://hakkadict.moe.edu.tw/search_result/?accent=6&id=24022
+[hakka]
+"朳仔" = ["bad eˋ", "badˋ er", "bad erˋ", "badˊ aˋ"]
+"拉朳仔" = ["laˇ pad eˋ", "laˇ pad iˋ"]

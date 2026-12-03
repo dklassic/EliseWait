@@ -1,0 +1,21 @@
+schema_version = 1
+id = "suitcase"
+tags = ["household-goods", "luggage"]
+
+[names]
+en = "Suitcase"
+zh-Hant-TW = "行李箱"
+
+[aliases]
+en = ["luggage case", "travel suitcase"]
+zh-Hant-TW = ["旅行箱", "拉桿行李箱"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []
+
+[taiwanese]
+"皮箱" = ["phuê-siunn", "phê-siunn"]
+
+[hakka]
+"皮箱" = ["pi11 xiong24", "pi55 siong53", "pi113 siong33", "pi55 siong11", "pi53 siong11"]

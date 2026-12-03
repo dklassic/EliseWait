@@ -1,0 +1,15 @@
+schema_version = 1
+id = "steel-food-container"
+tags = ["container", "household-goods", "metal", "metal-wares"]
+
+[names]
+en = "Stainless-steel food container"
+zh-Hant-TW = "不鏽鋼保鮮盒"
+
+[aliases]
+en = ["stainless steel lunch box", "steel food box"]
+zh-Hant-TW = ["不銹鋼保鮮盒", "不鏽鋼便當盒", "白鐵保鮮盒"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

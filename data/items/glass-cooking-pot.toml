@@ -1,0 +1,15 @@
+schema_version = 1
+id = "glass-cooking-pot"
+tags = ["cookware", "food-preparation", "glass", "glassware", "household-goods"]
+
+[names]
+en = "Glass cooking pot"
+zh-Hant-TW = "玻璃鍋"
+
+[aliases]
+en = ["glass saucepan", "heatproof glass pot", "glass pot lid"]
+zh-Hant-TW = ["康寧玻璃鍋", "康寧鍋", "玻璃鍋蓋"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

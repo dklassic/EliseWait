@@ -1,0 +1,15 @@
+schema_version = 1
+id = "dvd-player"
+tags = ["appliance", "electronics", "household-equipment", "household-goods", "small-appliances"]
+
+[names]
+en = "DVD player"
+zh-Hant-TW = "影音光碟機"
+
+[aliases]
+en = ["DVD video player", "disc player"]
+zh-Hant-TW = ["DVD播放機", "VCD播放器"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

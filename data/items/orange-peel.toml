@@ -1,0 +1,15 @@
+schema_version = 1
+id = "orange-peel"
+tags = ["food", "food-scrap", "fruit-parts", "fruit-peel"]
+
+[names]
+en = "Orange peel"
+zh-Hant-TW = "橘子皮"
+
+[aliases]
+en = ["orange rind", "citrus peel"]
+zh-Hant-TW = ["橘皮", "柳丁皮"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

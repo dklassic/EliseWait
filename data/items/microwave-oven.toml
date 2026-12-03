@@ -1,0 +1,18 @@
+schema_version = 1
+id = "microwave-oven"
+tags = ["appliance", "food-preparation", "household-equipment", "household-goods", "small-appliances"]
+
+[names]
+en = "Microwave oven"
+zh-Hant-TW = "微波爐"
+
+[aliases]
+en = ["microwave"]
+zh-Hant-TW = ["微波炉"]
+
+[common_typos]
+en = ["micowave"]
+zh-Hant-TW = []
+
+[taiwanese]
+"微波爐" = ["bî-pho-lôo"]

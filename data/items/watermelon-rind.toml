@@ -1,0 +1,15 @@
+schema_version = 1
+id = "watermelon-rind"
+tags = ["food", "food-scrap", "fruit-parts", "fruit-peel"]
+
+[names]
+en = "Watermelon rind"
+zh-Hant-TW = "西瓜皮"
+
+[aliases]
+en = ["watermelon peel", "melon rind"]
+zh-Hant-TW = ["西瓜外皮"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

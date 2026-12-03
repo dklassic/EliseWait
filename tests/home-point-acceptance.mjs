@@ -1,0 +1,186 @@
+const NativeDate = Date;
+const instant = NativeDate.parse("2026-12-08T00:15:00+08:00");
+window.Date = class extends NativeDate {
+    constructor(...args) { super(...(args.length ? args : [instant])); }
+    static now() { return instant; }
+};
+
+let gpsRequests = 0;
+Object.defineProperty(navigator, "geolocation", {configurable: true, value: {
+    getCurrentPosition(success, failure) { gpsRequests++; if (gpsRequests === 1) failure({code: 1}); else success({coords: {latitude:25.034964, longitude:121.564472}}); }
+}});
+const get = id => document.getElementById(id);
+const visible = el => Boolean(el?.getClientRects().length);
+const stored = () => JSON.parse(localStorage.getItem("tw-guide-home-point"));
+const check = (ok, message) => { if (!ok) throw Error(message); };
+async function until(predicate, label) {
+    const deadline = performance.now() + 6000;
+    while (!predicate()) {
+        if (performance.now() > deadline) throw Error("Waiting for " + label + " on " + location.hash + " (" +
+            (get("home-point-status")?.textContent || get("home-nearby-results")?.textContent || "") + ")");
+        await new Promise(resolve => setTimeout(resolve, 16));
+    }
+}
+async function openEditor() {
+    await until(() => visible(get("home-point-open")), "the household-location control");
+    get("home-point-open").click();
+    await until(() => visible(get("home-point-input")), "the home-point editor");
+}
+function input(value) {
+    const el = get("home-point-input");
+    el.focus();
+    el.value = value;
+    el.dispatchEvent(new Event("input", {bubbles: true}));
+    el.dispatchEvent(new Event("change", {bubbles: true}));
+}
+async function save() {
+    await until(() => !get("home-point-save").disabled, "an enabled save button");
+    get("home-point-save").click();
+    await until(() => !visible(get("home-point-form")), "the saved home point");
+}
+const result = status => get("home-nearby-results")?.dataset.nearbyStatus === status;
+function setRadius(id, metres) {
+    const control = get(id);
+    control.value = String(metres);
+    control.dispatchEvent(new Event("input", {bubbles: true}));
+    control.dispatchEvent(new Event("change", {bubbles: true}));
+}
+function readVisits(metres) {
+    return [...get("home-nearby-results").querySelectorAll("li[data-stop-id]")].map(row => {
+        check(row.textContent.includes(row.dataset.time) && row.textContent.includes("測試街 " + row.dataset.stopId),
+            "a pickup is missing its time or address");
+        check(Number(row.dataset.distance) <= metres, "pickup beyond the selected radius");
+        return row.dataset.stopId;
+    });
+}
+function assertPrivate() {
+    check(!/25\.033|121\.564|latitude=|longitude=|[?&]lat=|[?&]lon=/.test(location.href), "home point leaked into the current URL");
+    for (const link of document.querySelectorAll("a[href]")) {
+        if (link.origin === location.origin) check(!/25\.033|121\.564/.test(link.href), "home point embedded in an app link");
+    }
+}
+async function audit() {
+    await openEditor();
+    check(get("home-point-input").labels?.length && !stored(), "coordinate input needs a label and explicit saving");
+    check(gpsRequests === 0, "merely opening the editor requested a device fix");
+    get("home-point-gps").click();
+    await until(() => gpsRequests === 1 && /denied/i.test(get("home-point-status").textContent), "GPS denial with manual input available");
+    const address = get("home-point-address");
+    address.closest("details").open = true;
+    address.value = "測試街 latest";
+    address.dispatchEvent(new Event("input", {bubbles: true}));
+    address.dispatchEvent(new KeyboardEvent("keydown", {key: "Enter", bubbles: true, cancelable: true}));
+    await until(() => get("home-point-results")?.querySelector("button"), "pressing Enter to search mapped addresses");
+    get("home-point-results").querySelector("button").click();
+    check(get("home-point-input").value.includes("25.033964") && !stored(), "address search did not prefill a point for confirmation");
+    input("25.033964, 121.564472");
+    await save();
+    await until(() => result("ready"), "today's nearby stops");
+    const board = get("nearby-next")?.closest(".home-board");
+    check(board && board.contains(get("home-today")) && board.contains(get("home-date")) &&
+        visible(get("nearby-next")) && visible(get("home-today")), "today’s schedule and next pickup should share one overview");
+    check(get("nearby-next").textContent.includes("in 20 h 15 min"), "missing countdown to 20:30");
+    check(get("nearby-next").textContent.includes("min walk"), "missing walking time");
+    check(get("nearby-next").querySelector('[data-waste-type="general"]') &&
+        !get("nearby-next").querySelector('[data-waste-type="recycling"]') &&
+        get("home-today").querySelector('[data-stream="recycling"]'), "the stop should show its own accepted materials");
+    const additionalStop = get("home-nearby-results").querySelector('[data-stop-id="inside-default"]');
+    const alternatives = additionalStop?.closest("details");
+    check(alternatives && !alternatives.open, "other upcoming stops should be collapsed initially");
+    alternatives.querySelector("summary").click();
+    check(alternatives.open && visible(additionalStop), "other stops should expand from the overview");
+    const preview = readVisits(201);
+    get("nearby-walk").closest("details").querySelector("summary").click();
+    get("nearby-walk").click();
+    await until(() => get("home-nearby-results").textContent.includes("From current position"), "GPS walking origin");
+    check(get("home-nearby-results").querySelector('[data-stop-id="inside-default"]').closest("details").open,
+        "recalculating walking times should preserve expanded stops");
+    get("nearby-full").click();
+    await until(() => get("nearby-distance") && result("ready"), "full timetable");
+    check(visible(get("home-page").querySelector("h1")) && visible(get("home-date")) &&
+        get("home-date").dateTime === "2026-12-08", "full timetable needs a visible heading and date");
+    get("area").click();
+    await until(() => visible(get("location-form")) && !visible(get("home-page")), "location settings from the full timetable");
+    check(get("location-district").value === "信義區", "location settings lost the saved home district");
+    get("location-cancel").click();
+    await until(() => visible(get("nearby-distance")) && result("ready"), "full timetable after canceling location settings");
+    const distance = get("nearby-distance");
+    check(distance instanceof HTMLSelectElement && distance.value === "100", "expected 100 m by default");
+    check([...distance.options].map(option => option.text).join(",") === "50,100,200,400,800,Unlimited", "unexpected distance options");
+    check(readVisits(100).includes("inside-default"), "expected the pickup just inside 100 m");
+    setRadius("nearby-distance", Infinity);
+    const all = readVisits(Infinity);
+    setRadius("nearby-distance", 50);
+    const filtered = readVisits(50);
+    get("nearby-back").click();
+    await until(() => get("nearby-next"), "return from full timetable");
+    const home = stored();
+    check(home?.lat === 25.033964 && home.lon === 121.564472 && home.area === "taipei" && home.district === "信義區",
+        "confirmed household point was not saved with its locality");
+    assertPrivate();
+    const frame = document.createElement("iframe");
+    frame.src = "/index.html#home?area=taoyuan&lang=en";
+    document.body.append(frame);
+    const inside = id => frame.contentDocument?.getElementById(id);
+    await until(() => visible(inside("home-point-open")), "dashboard in another municipality");
+    check(!inside("home-nearby-results")?.querySelector("[data-stop-id]"), "another municipality exposed the saved home's stops");
+    frame.contentWindow.location.hash = "#home?area=taipei&lang=en";
+    await until(() => inside("area-place")?.textContent === "Xinyi District" && visible(inside("home-point-open")), "returning to the saved municipality");
+    inside("home-point-open").click();
+    await until(() => inside("home-point-input")?.value.includes("121.564472"), "stored home on a fresh browser load");
+    frame.remove();
+
+    await openEditor();
+    input("91, 181");
+    get("home-point-save").click();
+    check(visible(get("home-point-form")) && stored().lat === home.lat, "invalid coordinates replaced the home");
+    input("25.033964, 121.564472");
+    const map = get("home-point-map");
+    await until(() => map.querySelector(".leaflet-map-pane"), "Leaflet in the editor");
+    const original = get("home-point-input").value;
+    const bounds = map.getBoundingClientRect();
+    const x = Math.round(bounds.left + bounds.width * 0.3), y = Math.round(bounds.top + bounds.height * 0.45);
+    function pointer(target, type, dx, buttons) {
+        target.dispatchEvent(new MouseEvent(type, {view: window, bubbles: true, cancelable: true,
+            clientX: x + dx, clientY: y, which: 1, button: 0, buttons}));
+    }
+    pointer(map, "mousedown", 0, 1);
+    pointer(map, "mousemove", 18, 1);
+    await new Promise(requestAnimationFrame);
+    pointer(map, "mousemove", 65, 1);
+    await new Promise(requestAnimationFrame);
+    pointer(map, "mouseup", 65, 0);
+    await until(() => get("home-point-input").value !== original, "dragging the map to update the point");
+    check(stored().lon === home.lon, "dragging the map wrote an unconfirmed home location");
+    get("home-point-cancel").click();
+    await until(() => !visible(get("home-point-form")) && result("ready"), "cancel without changing the house");
+    get("language").click();
+    await until(() => document.documentElement.lang === "zh-Hant-TW" && result("ready"), "Chinese nearby results");
+    check(/[\u3400-\u9fff]/.test(get("home-point-open").textContent), "Chinese location action missing");
+    await openEditor();
+    input("25.0700，121.5600");
+    await save();
+    await openEditor();
+    input("24.9937, 121.3010");
+    await save();
+    await until(() => result("ready") && get("home-nearby-results").textContent.includes("尚無此縣市"), "expanded results with the municipal coverage notice");
+    check(new URLSearchParams(get("area").hash.split("?")[1]).get("area") === "taoyuan" && stored().area === "taoyuan",
+        "saving a house failed to update the dashboard municipality");
+    const expandedNext = get("nearby-next")?.querySelector("[data-stop-id]");
+    check(visible(expandedNext) && Number(expandedNext.dataset.distance) > 50,
+        "the expanded search should feature an available pickup when none is within 50 metres");
+    const expandedVisits = readVisits(Infinity);
+    check(expandedVisits.filter(id => id === expandedNext.dataset.stopId).length === 1,
+        "the featured fallback stop should appear only once");
+    await openEditor();
+    get("home-point-remove").click();
+    await until(() => !stored() && !visible(get("home-point-form")), "forget the precise home point");
+    check(visible(get("home-point-open")) && visible(get("home-today")) &&
+        !get("home-nearby-results")?.querySelector("[data-stop-id]"), "removing the home point should restore the setup action and daily schedule");
+    return {preview, all, filtered};
+}
+try {
+    await fetch("/__result", {method: "POST", body: JSON.stringify(await audit())});
+} catch (error) {
+    await fetch("/__result", {method: "POST", body: JSON.stringify({error: error.stack || String(error)})});
+}

@@ -1,0 +1,2042 @@
+schema_version = 1
+area = "new-taipei"
+reviewed = 2026-12-03
+covers_subareas = true
+# Weekdays follow ISO numbering. Omitted days follow the selected local route or booking.
+
+[[rule]]
+item = "pet-bottle"
+tags = ["plastic-bottles"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+[rule.instructions]
+en = "Empty and rinse the bottle, then give it to the recycling crew."
+zh-Hant-TW = "倒空並沖淨瓶身，交給資源回收車。"
+
+[[rule]]
+item = "bottle-cap"
+tags = ["components", "plastic"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://www.epd.ntpc.gov.tw/UploadFile/DownloadArea/20240722170240804387.pdf"
+[rule.instructions]
+en = "Empty and rinse the bottle. Give its plastic cap to the recycling crew with the bottle."
+zh-Hant-TW = "清空瓶身、簡單清潔後，蓋子可連同瓶身交付回收。"
+
+[[rule]]
+item = "washbasin"
+tags = ["rigid-plastic-goods", "plastic"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+[rule.instructions]
+en = "For a portable basin made of rigid plastic, empty it and take it to the recycling crew. A fitted ceramic sink needs a building-waste service."
+zh-Hant-TW = "限可提起的單一硬塑膠盆。清空後交資源回收車。固定式陶瓷洗手台請另洽裝修廢棄物清運服務。"
+
+[[rule]]
+item = "shampoo-bottle"
+tags = ["plastic-bottles"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+[rule.instructions]
+en = "Rinse out any remaining contents and take the empty bottle to the recycling truck."
+zh-Hant-TW = "洗去瓶內殘留物，將空瓶交給資源回收車。"
+
+[[rule]]
+item = "body-wash-bottle"
+tags = ["plastic-bottles"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+[rule.instructions]
+en = "Rinse out any remaining contents and take the empty bottle to the recycling truck."
+zh-Hant-TW = "洗去瓶內殘留物，將空瓶交給資源回收車。"
+
+[[rule]]
+item = "plastic-milk-bottle"
+tags = ["plastic-bottles"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+[rule.instructions]
+en = "Rinse out any remaining contents and take the empty bottle to the recycling truck."
+zh-Hant-TW = "洗去瓶內殘留物，將空瓶交給資源回收車。"
+
+[[rule]]
+item = "plastic-egg-carton"
+tags = ["plastic-trays"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+[rule.instructions]
+en = "Empty it and hand the rigid plastic item to the recycling crew."
+zh-Hant-TW = "清空內容物，以硬質塑膠交給資源回收車。"
+
+[[rule]]
+item = "aluminum-can"
+tags = ["metal-cans"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+[rule.instructions]
+en = "Empty the can, remove food or drink residue, and give it to the recycling crew."
+zh-Hant-TW = "清空罐內飲料或食物，將乾淨的金屬罐交給資源回收車。"
+
+[[rule]]
+item = "steel-food-can"
+tags = ["metal-cans"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+[rule.instructions]
+en = "Empty the can, remove food or drink residue, and give it to the recycling crew."
+zh-Hant-TW = "清空罐內飲料或食物，將乾淨的金屬罐交給資源回收車。"
+
+[[rule]]
+item = "glass-bottle"
+tags = ["food-glass-bottles"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+[rule.instructions]
+en = "Empty and rinse the glass container. Carry it separately and hand it to the recycling crew."
+zh-Hant-TW = "倒空並洗淨玻璃容器。分開攜帶，交給資源回收車人員。"
+
+[[rule]]
+item = "glass-jar"
+tags = ["food-glass-bottles"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+[rule.instructions]
+en = "Empty and rinse the glass container. Carry it separately and hand it to the recycling crew."
+zh-Hant-TW = "倒空並洗淨玻璃容器。分開攜帶，交給資源回收車人員。"
+
+[[rule]]
+item = "drink-carton"
+tags = ["drink-cartons"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+[rule.instructions]
+en = "Remove the contents, clean off residue and give it to the recycling crew with paper containers. Keep it separate from plain paper."
+zh-Hant-TW = "倒掉殘渣，簡單清潔後將紙容器交給回收車，與報紙等廢紙分開。"
+
+[[rule]]
+item = "milk-carton"
+tags = ["drink-cartons"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+[rule.instructions]
+en = "Remove the contents, clean off residue and give it to the recycling crew with paper containers. Keep it separate from plain paper."
+zh-Hant-TW = "倒掉殘渣，簡單清潔後將紙容器交給回收車，與報紙等廢紙分開。"
+
+[[rule]]
+item = "paper-cup"
+tags = ["paper-tableware"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+[rule.instructions]
+en = "Remove the contents, clean off residue and give it to the recycling crew with paper containers. Keep it separate from plain paper."
+zh-Hant-TW = "倒掉殘渣，簡單清潔後將紙容器交給回收車，與報紙等廢紙分開。"
+
+[[rule]]
+item = "paper-lunch-box"
+tags = ["paper-tableware"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+[rule.instructions]
+en = "Remove the contents, clean off residue and give it to the recycling crew with paper containers. Keep it separate from plain paper."
+zh-Hant-TW = "倒掉殘渣，簡單清潔後將紙容器交給回收車，與報紙等廢紙分開。"
+
+[[rule]]
+item = "paper-bowl"
+tags = ["paper-tableware"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+[rule.instructions]
+en = "Remove the contents, clean off residue and give it to the recycling crew with paper containers. Keep it separate from plain paper."
+zh-Hant-TW = "倒掉殘渣，簡單清潔後將紙容器交給回收車，與報紙等廢紙分開。"
+
+[[rule]]
+item = "newspaper"
+tags = ["plain-paper"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+[rule.instructions]
+en = "Flatten clean, dry paper and give it to the recycling crew with waste paper."
+zh-Hant-TW = "將乾淨、乾燥的紙張攤平，按廢紙類交付回收。"
+
+[[rule]]
+item = "magazine"
+tags = ["plain-paper"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+[rule.instructions]
+en = "Flatten clean, dry paper and give it to the recycling crew with waste paper."
+zh-Hant-TW = "將乾淨、乾燥的紙張攤平，按廢紙類交付回收。"
+
+[[rule]]
+item = "office-paper"
+tags = ["plain-paper"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+[rule.instructions]
+en = "Flatten clean, dry paper and give it to the recycling crew with waste paper."
+zh-Hant-TW = "將乾淨、乾燥的紙張攤平，按廢紙類交付回收。"
+
+[[rule]]
+item = "cardboard-box"
+tags = ["plain-paper"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+[rule.instructions]
+en = "Empty and flatten the box before taking it to the recycling truck."
+zh-Hant-TW = "取出箱內物品並將紙箱壓平，再交回收車。"
+
+[[rule]]
+item = "paper-bag"
+tags = ["plain-paper"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+[rule.instructions]
+en = "Flatten clean, dry paper and give it to the recycling crew with waste paper."
+zh-Hant-TW = "將乾淨、乾燥的紙張攤平，按廢紙類交付回收。"
+
+[[rule]]
+item = "book"
+tags = ["plain-paper"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+[rule.instructions]
+en = "Take the books to the recycling truck."
+zh-Hant-TW = "將書本交給資源回收車。"
+
+[[rule]]
+item = "plastic-bag"
+tags = ["film", "plastic"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+condition = "clean"
+condition_names = { en = "Clean, single-material plastic", zh-Hant-TW = "乾淨、單一材質" }
+[rule.instructions]
+en = "Group clean, single-material plastic bags together and hand them separately to the recycling crew."
+zh-Hant-TW = "將乾淨的單一材質塑膠袋集中，與其他資源物分開交回收車。"
+
+[[rule]]
+item = "plastic-bag"
+tags = ["film", "plastic"]
+stream = "general"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+condition = "soiled"
+condition_names = { en = "Greasy or multilayer plastic", zh-Hant-TW = "油污或複合材質" }
+[rule.instructions]
+en = "Place it in a designated household garbage bag and take it to the garbage truck at your stop."
+zh-Hant-TW = "裝進專用垃圾袋，於家戶垃圾收運時交給垃圾車。"
+
+[[rule]]
+item = "packing-foam"
+tags = ["foam", "plastic"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+[rule.instructions]
+en = "Remove tape and dirt, then give the clean foam packing blocks to the recycling crew."
+zh-Hant-TW = "清除膠帶及髒污，將乾淨的保麗龍緩衝材交給回收車。"
+
+[[rule]]
+item = "mobile-phone"
+tags = ["communication-equipment"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+[rule.instructions]
+en = "Hand this household electronic item to the recycling crew."
+zh-Hant-TW = "將家戶汰換的產品交給資源回收車人員。"
+
+[[rule]]
+item = "tablet"
+tags = ["computers"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+[rule.instructions]
+en = "Hand this household electronic item to the recycling crew."
+zh-Hant-TW = "將家戶汰換的產品交給資源回收車人員。"
+
+[[rule]]
+item = "computer-monitor"
+tags = ["computers"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+[rule.instructions]
+en = "Hand this household electronic item to the recycling crew."
+zh-Hant-TW = "將家戶汰換的產品交給資源回收車人員。"
+
+[[rule]]
+item = "keyboard"
+tags = ["computers"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+[rule.instructions]
+en = "Hand this household electronic item to the recycling crew."
+zh-Hant-TW = "將家戶汰換的產品交給資源回收車人員。"
+
+[[rule]]
+item = "mouse"
+tags = ["computer-accessory"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+[rule.instructions]
+en = "Hand this household electronic item to the recycling crew."
+zh-Hant-TW = "將家戶汰換的產品交給資源回收車人員。"
+
+[[rule]]
+item = "printer"
+tags = ["computers"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+[rule.instructions]
+en = "Hand this household electronic item to the recycling crew."
+zh-Hant-TW = "將家戶汰換的產品交給資源回收車人員。"
+
+[[rule]]
+item = "hair-dryer"
+tags = ["small-appliances"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+[rule.instructions]
+en = "Hand this household electronic item to the recycling crew."
+zh-Hant-TW = "將家戶汰換的產品交給資源回收車人員。"
+
+[[rule]]
+item = "vacuum-cleaner"
+tags = ["small-appliances"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+[rule.instructions]
+en = "Hand this household electronic item to the recycling crew."
+zh-Hant-TW = "將家戶汰換的產品交給資源回收車人員。"
+
+[[rule]]
+item = "alkaline-battery"
+tags = ["batteries"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+[rule.instructions]
+en = "Keep the batteries separate from other recyclables and give them directly to the recycling crew."
+zh-Hant-TW = "將電池與其他回收物分開，直接交給回收車人員。"
+
+[[rule]]
+item = "button-battery"
+tags = ["batteries"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+[rule.instructions]
+en = "Keep the batteries separate from other recyclables and give them directly to the recycling crew."
+zh-Hant-TW = "將電池與其他回收物分開，直接交給回收車人員。"
+
+[[rule]]
+item = "rechargeable-battery"
+tags = ["batteries"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+[rule.instructions]
+en = "Keep the batteries separate from other recyclables and give them directly to the recycling crew."
+zh-Hant-TW = "將電池與其他回收物分開，直接交給回收車人員。"
+
+[[rule]]
+item = "power-bank"
+tags = ["electrical-accessory"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category54"
+[rule.instructions]
+en = "Carry the power bank separately, protect it from crushing and hand it intact to the recycling crew."
+zh-Hant-TW = "將行動電源完整交給回收車人員，與其他回收物分開攜帶，避免擠壓。"
+
+[[rule]]
+item = "fluorescent-tube"
+tags = ["lamps"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+[rule.instructions]
+en = "Protect the lamp in its original sleeve or a box and hand it separately to the recycling crew."
+zh-Hant-TW = "用燈管原包裝或紙盒保護燈管，分開交給回收車人員。"
+
+[[rule]]
+item = "compact-fluorescent"
+tags = ["lamps"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+[rule.instructions]
+en = "Protect the lamp in its original sleeve or a box and hand it separately to the recycling crew."
+zh-Hant-TW = "用燈管原包裝或紙盒保護燈管，分開交給回收車人員。"
+
+[[rule]]
+item = "cooking-oil"
+tags = ["oil"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+[rule.instructions]
+en = "Use a leakproof container and hand the used cooking oil to the recycling crew."
+zh-Hant-TW = "以不漏油的容器裝好，再將廢食用油交給回收車人員。"
+
+[[rule]]
+item = "compact-disc"
+tags = ["optical-media"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+[rule.instructions]
+en = "Collect the discs separately and give them to the recycling crew."
+zh-Hant-TW = "將光碟片單獨集中，交給回收車人員。"
+
+[[rule]]
+item = "t-shirt"
+tags = ["wearable-clothes"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+condition = "wearable"
+condition_names = { en = "Clean and wearable", zh-Hant-TW = "乾淨可穿" }
+[rule.instructions]
+en = "Clean and dry wearable clothing, then bag it for the recycling crew."
+zh-Hant-TW = "把仍可穿的衣物清潔後保持乾燥，整理成袋交回收車。"
+
+[[rule]]
+item = "t-shirt"
+tags = ["wearable-clothes"]
+stream = "general"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+condition = "damaged"
+condition_names = { en = "Damaged or too soiled to wear", zh-Hant-TW = "破損或髒污難以再穿" }
+[rule.instructions]
+en = "Place it in a designated household garbage bag and take it to the garbage truck at your stop."
+zh-Hant-TW = "裝進專用垃圾袋，於家戶垃圾收運時交給垃圾車。"
+
+[[rule]]
+item = "jacket"
+tags = ["wearable-clothes"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+condition = "wearable"
+condition_names = { en = "Clean and wearable", zh-Hant-TW = "乾淨可穿" }
+[rule.instructions]
+en = "Clean and dry wearable clothing, then bag it for the recycling crew."
+zh-Hant-TW = "把仍可穿的衣物清潔後保持乾燥，整理成袋交回收車。"
+
+[[rule]]
+item = "jacket"
+tags = ["wearable-clothes"]
+stream = "general"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+condition = "damaged"
+condition_names = { en = "Damaged or too soiled to wear", zh-Hant-TW = "破損或髒污難以再穿" }
+[rule.instructions]
+en = "Place it in a designated household garbage bag and take it to the garbage truck at your stop."
+zh-Hant-TW = "裝進專用垃圾袋，於家戶垃圾收運時交給垃圾車。"
+
+[[rule]]
+item = "trousers"
+tags = ["wearable-clothes"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+condition = "wearable"
+condition_names = { en = "Clean and wearable", zh-Hant-TW = "乾淨可穿" }
+[rule.instructions]
+en = "Clean and dry wearable clothing, then bag it for the recycling crew."
+zh-Hant-TW = "把仍可穿的衣物清潔後保持乾燥，整理成袋交回收車。"
+
+[[rule]]
+item = "trousers"
+tags = ["wearable-clothes"]
+stream = "general"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+condition = "damaged"
+condition_names = { en = "Damaged or too soiled to wear", zh-Hant-TW = "破損或髒污難以再穿" }
+[rule.instructions]
+en = "Place it in a designated household garbage bag and take it to the garbage truck at your stop."
+zh-Hant-TW = "裝進專用垃圾袋，於家戶垃圾收運時交給垃圾車。"
+
+[[rule]]
+item = "diaper"
+tags = ["hygiene-products"]
+stream = "general"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+[rule.instructions]
+en = "Place it in a designated household garbage bag and take it to the garbage truck at your stop."
+zh-Hant-TW = "裝進專用垃圾袋，於家戶垃圾收運時交給垃圾車。"
+
+[[rule]]
+item = "tissue"
+tags = ["hygiene-products", "paper"]
+stream = "general"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+[rule.instructions]
+en = "Place it in a designated household garbage bag and take it to the garbage truck at your stop."
+zh-Hant-TW = "裝進專用垃圾袋，於家戶垃圾收運時交給垃圾車。"
+
+[[rule]]
+item = "snack-wrapper"
+tags = ["film", "plastic"]
+stream = "general"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+[rule.instructions]
+en = "Place it in a designated household garbage bag and take it to the garbage truck at your stop."
+zh-Hant-TW = "裝進專用垃圾袋，於家戶垃圾收運時交給垃圾車。"
+
+[[rule]]
+item = "bamboo-shoot-husk"
+tags = ["plant-fiber"]
+stream = "general"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+[rule.instructions]
+en = "New Taipei classifies bamboo shoot husks as general waste. Put them in a designated garbage bag and give it to the garbage truck."
+zh-Hant-TW = "新北將筍殼列為一般垃圾。裝進專用垃圾袋交垃圾車。"
+
+[[rule]]
+item = "orange-peel"
+tags = ["fruit-peel"]
+stream = "food"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+effective_from = 2026-01-01
+[rule.instructions]
+en = "Drain excess liquid and remove packaging and utensils. Empty the scraps into the food-waste bin at a collection stop."
+zh-Hant-TW = "瀝掉水分，取出塑膠袋、包裝和餐具，再倒入清運點的廚餘收集桶。"
+
+[[rule]]
+item = "watermelon-rind"
+tags = ["fruit-peel"]
+stream = "food"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+effective_from = 2026-01-01
+[rule.instructions]
+en = "Drain excess liquid and remove packaging and utensils. Empty the scraps into the food-waste bin at a collection stop."
+zh-Hant-TW = "瀝掉水分，取出塑膠袋、包裝和餐具，再倒入清運點的廚餘收集桶。"
+
+[[rule]]
+item = "cooked-rice"
+tags = ["cooked-food"]
+stream = "food"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+effective_from = 2026-01-01
+condition = "unmolded"
+condition_names = { en = "No visible mold", zh-Hant-TW = "未發霉" }
+[rule.instructions]
+en = "Drain excess liquid and remove packaging and utensils. Empty the scraps into the food-waste bin at a collection stop."
+zh-Hant-TW = "瀝掉水分，取出塑膠袋、包裝和餐具，再倒入清運點的廚餘收集桶。"
+
+[[rule]]
+item = "cooked-rice"
+tags = ["cooked-food"]
+stream = "general"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+effective_from = 2026-01-01
+condition = "moldy"
+condition_names = { en = "Visibly moldy", zh-Hant-TW = "已發霉" }
+[rule.instructions]
+en = "Put moldy food in a designated New Taipei garbage bag and give it to the garbage truck."
+zh-Hant-TW = "將已發霉的食物裝入新北市專用垃圾袋，交給垃圾車。"
+
+[[rule]]
+item = "noodles"
+tags = ["cooked-food"]
+stream = "food"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+effective_from = 2026-01-01
+condition = "unmolded"
+condition_names = { en = "No visible mold", zh-Hant-TW = "未發霉" }
+[rule.instructions]
+en = "Drain excess liquid and remove packaging and utensils. Empty the scraps into the food-waste bin at a collection stop."
+zh-Hant-TW = "瀝掉水分，取出塑膠袋、包裝和餐具，再倒入清運點的廚餘收集桶。"
+
+[[rule]]
+item = "noodles"
+tags = ["cooked-food"]
+stream = "general"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+effective_from = 2026-01-01
+condition = "moldy"
+condition_names = { en = "Visibly moldy", zh-Hant-TW = "已發霉" }
+[rule.instructions]
+en = "Put moldy food in a designated New Taipei garbage bag and give it to the garbage truck."
+zh-Hant-TW = "將已發霉的食物裝入新北市專用垃圾袋，交給垃圾車。"
+
+[[rule]]
+item = "vegetable-leaves"
+tags = ["raw-leaves"]
+stream = "food"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+effective_from = 2026-01-01
+[rule.instructions]
+en = "Drain excess liquid and remove packaging and utensils. Empty the scraps into the food-waste bin at a collection stop."
+zh-Hant-TW = "瀝掉水分，取出塑膠袋、包裝和餐具，再倒入清運點的廚餘收集桶。"
+
+[[rule]]
+item = "coffee-grounds"
+tags = ["brewing-grounds"]
+stream = "food"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+effective_from = 2026-01-01
+[rule.instructions]
+en = "Drain excess liquid and remove packaging and utensils. Empty the scraps into the food-waste bin at a collection stop."
+zh-Hant-TW = "瀝掉水分，取出塑膠袋、包裝和餐具，再倒入清運點的廚餘收集桶。"
+
+[[rule]]
+item = "tea-leaves"
+tags = ["brewing-grounds"]
+stream = "food"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+effective_from = 2026-01-01
+[rule.instructions]
+en = "Drain excess liquid and remove packaging and utensils. Empty the scraps into the food-waste bin at a collection stop."
+zh-Hant-TW = "瀝掉水分，取出塑膠袋、包裝和餐具，再倒入清運點的廚餘收集桶。"
+
+[[rule]]
+item = "mattress"
+tags = ["bedding"]
+stream = "bulky"
+action_kind = "booking"
+action_url = "https://hfas.ntpc.gov.tw/Form/Create"
+source_url = "https://www.epd.ntpc.gov.tw/Faq/faq?PageIndex=6&PageType=1&id=04be6049-d52c-4163-a6cc-3f07f3619717"
+[rule.instructions]
+en = "Register the household mattress with the district cleaning team or use the city’s online furniture form. Put out the registered mattress at the time and location confirmed by the team."
+zh-Hant-TW = "家戶床墊可向區清潔隊登記，或使用市府的巨大家具線上預約系統。依清潔隊確認的時間與地點搬出已登記的床墊。"
+
+[[rule]]
+item = "sofa"
+tags = ["furniture"]
+stream = "bulky"
+action_kind = "booking"
+action_url = "https://hfas.ntpc.gov.tw/Form/Create"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category45"
+[rule.instructions]
+en = "Request a bulky pickup through New Taipei. Wait for the district cleaning team to confirm the time and place before setting the item out."
+zh-Hant-TW = "先向新北市預約大型家具清運，待區清潔隊確認時間及地點再搬出。"
+
+[[rule]]
+item = "cabinet"
+tags = ["furniture"]
+stream = "bulky"
+action_kind = "booking"
+action_url = "https://hfas.ntpc.gov.tw/Form/Create"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category45"
+[rule.instructions]
+en = "Request a bulky pickup through New Taipei. Wait for the district cleaning team to confirm the time and place before setting the item out."
+zh-Hant-TW = "先向新北市預約大型家具清運，待區清潔隊確認時間及地點再搬出。"
+
+[[rule]]
+item = "table"
+tags = ["furniture"]
+stream = "bulky"
+action_kind = "booking"
+action_url = "https://hfas.ntpc.gov.tw/Form/Create"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category45"
+[rule.instructions]
+en = "Request a bulky pickup through New Taipei. Wait for the district cleaning team to confirm the time and place before setting the item out."
+zh-Hant-TW = "先向新北市預約大型家具清運，待區清潔隊確認時間及地點再搬出。"
+
+[[rule]]
+item = "bicycle"
+tags = ["household-equipment"]
+stream = "bulky"
+action_kind = "booking"
+action_url = "https://hfas.ntpc.gov.tw/Form/Create"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category45"
+[rule.instructions]
+en = "Request a bulky pickup through New Taipei. Wait for the district cleaning team to confirm the time and place before setting the item out."
+zh-Hant-TW = "先向新北市預約大型家具清運，待區清潔隊確認時間及地點再搬出。"
+
+[[rule]]
+item = "adhesive-sticker"
+tags = ["adhesive"]
+stream = "general"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+[rule.instructions]
+en = "Put it in a designated household garbage bag and hand it to the garbage truck."
+zh-Hant-TW = "裝入專用垃圾袋，於當地垃圾車停靠時交付。"
+
+[[rule]]
+item = "air-conditioner"
+tags = ["large-appliances"]
+stream = "bulky"
+action_kind = "booking"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpCp.aspx?ddsPageID=CONTACT"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category42"
+[rule.instructions]
+en = "When replacing the air conditioner, ask the retailer to take back the old unit for free. For disposal alone, call the district cleaning team to agree on a time and place for free collection."
+zh-Hant-TW = "換購新冷氣機時，請店家免費收回舊機。若單純丟棄，打電話給區清潔隊約定免費收運時間及地點，再依約搬出。"
+
+[[rule]]
+item = "air-purifier"
+tags = ["small-appliances"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+[rule.instructions]
+en = "Take the air purifier to the recycling crew. If it has user-removable batteries, hand them over separately."
+zh-Hant-TW = "將空氣清淨機交給資源回收車。如有可取出的電池，先取出並分開交付。"
+
+[[rule]]
+item = "aluminum-basin"
+tags = ["metal-wares"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+[rule.instructions]
+en = "Remove any food or other residue and give the metal item to the recycling crew."
+zh-Hant-TW = "去掉鍋具或器皿上的殘渣，再將金屬製品交給回收車。"
+
+[[rule]]
+item = "aluminum-pot"
+tags = ["metal-wares"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+[rule.instructions]
+en = "Remove any food or other residue and give the metal item to the recycling crew."
+zh-Hant-TW = "去掉鍋具或器皿上的殘渣，再將金屬製品交給回收車。"
+
+[[rule]]
+item = "animal-bones"
+tags = ["bones"]
+stream = "general"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://www.epd.ntpc.gov.tw/StaticPage/food-waste"
+effective_from = 2026-01-01
+[rule.instructions]
+en = "Put discarded animal bones, including poultry and pork bones, in a designated garbage bag for the garbage truck."
+zh-Hant-TW = "雞骨、豬骨、牛骨等動物骨頭裝入專用垃圾袋，交給垃圾車。"
+
+[[rule]]
+item = "ballpoint-pen-barrel"
+tags = ["rigid-plastic-goods", "plastic"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+[rule.instructions]
+en = "Remove the used ink refill and put it in a designated garbage bag. Give the empty plastic barrel to the recycling crew."
+zh-Hant-TW = "抽出用完的筆芯並另外裝入專用垃圾袋，將空塑膠筆桿交給回收車。"
+
+[[rule]]
+item = "ballpoint-pen-refill"
+tags = ["stationery"]
+stream = "general"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://www.epd.ntpc.gov.tw/Faq/faq?CategoryID=85d4a51b-5196-43aa-9165-68522d832291&PageIndex=6&PageType=1&id=174704a1-b1da-425c-90bb-fb6cc3f2f085"
+[rule.instructions]
+en = "Put the used ink refill in a designated garbage bag. The empty plastic pen barrel can go to the recycling crew separately."
+zh-Hant-TW = "將用完的筆芯裝入專用垃圾袋，原子筆的空塑膠外殼可另交回收車。"
+
+[[rule]]
+item = "bedsheet"
+tags = ["bedding", "textile"]
+stream = "general"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+[rule.instructions]
+en = "For disposal, put it in a designated garbage bag and give it to the garbage truck. Keep it out of used-clothing collections."
+zh-Hant-TW = "如果要丟棄，請裝入專用垃圾袋，交給垃圾車。舊衣回收不收這項物品。"
+
+[[rule]]
+item = "blender"
+tags = ["small-appliances"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+[rule.instructions]
+en = "Take the blender to the recycling crew. If it has user-removable batteries, hand them over separately."
+zh-Hant-TW = "將果汁機交給資源回收車。如有可取出的電池，先取出並分開交付。"
+
+[[rule]]
+item = "bra"
+tags = ["clothing", "textile"]
+stream = "general"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category47"
+[rule.instructions]
+en = "New Taipei excludes bras from used-clothing collections. To dispose of one, put it in a designated garbage bag for the garbage truck."
+zh-Hant-TW = "胸罩屬新北市舊衣回收排除的內衣。欲丟棄請裝入專用垃圾袋交垃圾車。"
+
+[[rule]]
+item = "bubble-wrap"
+tags = ["film", "plastic"]
+stream = "general"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+[rule.instructions]
+en = "Put plastic bubble wrap from product or parcel packaging in a designated garbage bag for the garbage truck."
+zh-Hant-TW = "一般包裝用塑膠氣泡紙請裝入專用垃圾袋，交垃圾車。"
+
+[[rule]]
+item = "bug-zapper"
+tags = ["small-appliances"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+[rule.instructions]
+en = "Take the electric insect zapper to the recycling crew. If it has user-removable batteries, hand them over separately."
+zh-Hant-TW = "將捕蚊燈交給資源回收車。如有可取出的電池，先取出並分開交付。"
+
+[[rule]]
+item = "carbon-paper"
+tags = ["treated-paper"]
+stream = "general"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+[rule.instructions]
+en = "Put the coated carbon copy sheet in a designated garbage bag for the garbage truck."
+zh-Hant-TW = "複寫紙有轉印塗層，請裝入專用垃圾袋交垃圾車。"
+
+[[rule]]
+item = "cast-iron-pan"
+tags = ["metal-wares"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+[rule.instructions]
+en = "Remove any food or other residue and give the metal item to the recycling crew."
+zh-Hant-TW = "去掉鍋具或器皿上的殘渣，再將金屬製品交給回收車。"
+
+[[rule]]
+item = "cigarette-pack"
+tags = ["plain-paper"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+[rule.instructions]
+en = "Remove the film, inner liner and any contents. Flatten the clean outer paperboard pack and give it to the crew with waste paper."
+zh-Hant-TW = "取出塑膠外膜、內襯及殘留物，將乾淨的外層紙盒攤平交付廢紙回收。"
+
+[[rule]]
+item = "clam-shell"
+tags = ["seafood-shell"]
+stream = "general"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://www.epd.ntpc.gov.tw/StaticPage/food-waste"
+effective_from = 2026-01-01
+[rule.instructions]
+en = "Hard bivalve shells go in a designated garbage bag for the garbage truck."
+zh-Hant-TW = "硬質貝殼無法破碎處理，須裝入專用垃圾袋交垃圾車。"
+
+[[rule]]
+item = "coconut-shell"
+tags = ["shells"]
+stream = "food"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://www.epd.ntpc.gov.tw/StaticPage/food-waste"
+effective_from = 2026-01-01
+condition = "cuttable"
+condition_names = { en = "Can be cut into pieces", zh-Hant-TW = "能切成小塊" }
+[rule.instructions]
+en = "For household shells that you can cut into pieces, give the pieces to the food-waste collection crew."
+zh-Hant-TW = "家戶的果殼可切成小塊後交垃圾車廚餘桶。"
+
+[[rule]]
+item = "coconut-shell"
+tags = ["shells"]
+stream = "general"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://www.epd.ntpc.gov.tw/StaticPage/food-waste"
+effective_from = 2026-01-01
+condition = "uncuttable"
+condition_names = { en = "Cannot be cut into small pieces", zh-Hant-TW = "無法切成小塊" }
+[rule.instructions]
+en = "If the shell cannot be cut into small pieces, halve it and use a designated garbage bag for the garbage truck."
+zh-Hant-TW = "若無法切成小塊，請先對剖，再裝入專用垃圾袋交給垃圾車。"
+
+[[rule]]
+item = "coffee-maker"
+tags = ["small-appliances"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+[rule.instructions]
+en = "Take the coffee maker to the recycling crew. If it has user-removable batteries, hand them over separately."
+zh-Hant-TW = "將咖啡機交給資源回收車。如有可取出的電池，先取出並分開交付。"
+
+[[rule]]
+item = "computer-motherboard"
+tags = ["computers"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+[rule.instructions]
+en = "Hand it to the recycling crew with discarded computer and electrical accessories."
+zh-Hant-TW = "交給資源回收車，依廢資訊物品分類回收。"
+
+[[rule]]
+item = "copper-pot"
+tags = ["metal-wares"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+[rule.instructions]
+en = "Remove any food or other residue and give the metal item to the recycling crew."
+zh-Hant-TW = "去掉鍋具或器皿上的殘渣，再將金屬製品交給回收車。"
+
+[[rule]]
+item = "corn-husk"
+tags = ["plant-fiber"]
+stream = "food"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://www.epd.ntpc.gov.tw/StaticPage/food-waste"
+effective_from = 2026-01-01
+[rule.instructions]
+en = "Drain off liquids, remove any packaging and empty the scraps into the food-waste bin on the garbage truck."
+zh-Hant-TW = "瀝掉水分，取出包裝後，將廚餘倒入垃圾車的廚餘桶。"
+
+[[rule]]
+item = "dehumidifier"
+tags = ["small-appliances"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+[rule.instructions]
+en = "Take the dehumidifier to the recycling crew. If it has user-removable batteries, hand them over separately."
+zh-Hant-TW = "將除濕機交給資源回收車。如有可取出的電池，先取出並分開交付。"
+
+[[rule]]
+item = "dental-floss"
+tags = ["hygiene-products"]
+stream = "general"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+[rule.instructions]
+en = "Put it in a designated household garbage bag and hand it to the garbage truck."
+zh-Hant-TW = "裝入專用垃圾袋，於當地垃圾車停靠時交付。"
+
+[[rule]]
+item = "desktop-computer"
+tags = ["computers"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category42"
+[rule.instructions]
+en = "Erase personal data before handing the computer to the recycling crew at your local stop."
+zh-Hant-TW = "先刪除個人資料，再配合所在地資源回收車的班次交付。"
+
+[[rule]]
+item = "detergent-refill-pouch"
+tags = ["film", "plastic"]
+stream = "general"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+[rule.instructions]
+en = "Empty the multilayer refill pouch and put it in a designated household garbage bag."
+zh-Hant-TW = "用完內容物後將複合材質的洗衣精補充袋裝入專用垃圾袋，交垃圾車。"
+
+[[rule]]
+item = "dish-dryer"
+tags = ["small-appliances"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+[rule.instructions]
+en = "Take the dish dryer to the recycling crew. If it has user-removable batteries, hand them over separately."
+zh-Hant-TW = "將烘碗機交給資源回收車。如有可取出的電池，先取出並分開交付。"
+
+[[rule]]
+item = "disposable-chopsticks"
+tags = ["food-utensil", "wood"]
+stream = "general"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category42"
+[rule.instructions]
+en = "Put used disposable bamboo chopsticks in a designated garbage bag for the garbage truck."
+zh-Hant-TW = "用過的免洗竹筷裝入專用垃圾袋，交垃圾車。"
+
+[[rule]]
+item = "dress"
+tags = ["wearable-clothes"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category47"
+condition = "wearable"
+condition_names = { en = "Clean and wearable", zh-Hant-TW = "乾淨可再穿" }
+[rule.instructions]
+en = "Keep it clean and dry and give it to the recycling crew. City-approved used-clothing boxes also accept wearable clothes."
+zh-Hant-TW = "清潔整理後，保持乾燥，交給資源回收車。也可投入市府核准的舊衣回收箱。"
+
+[[rule]]
+item = "dress"
+tags = ["wearable-clothes"]
+stream = "general"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+condition = "damaged"
+condition_names = { en = "Damaged or too soiled to wear", zh-Hant-TW = "破損或髒污難以再穿" }
+[rule.instructions]
+en = "Put it in a designated household garbage bag and take it to the garbage truck at your stop."
+zh-Hant-TW = "丟棄時裝入專用垃圾袋，於收運點交給垃圾車。"
+
+[[rule]]
+item = "dumpling-leaf"
+tags = ["plant-fiber"]
+stream = "general"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+effective_from = 2026-01-01
+[rule.instructions]
+en = "Separate the wrapping leaf from the rice filling. Put the leaf in a designated garbage bag for the garbage truck."
+zh-Hant-TW = "將粽葉與米餡分開。粽葉裝入專用垃圾袋交垃圾車。"
+
+[[rule]]
+item = "durian-rind"
+tags = ["fruit-peel"]
+stream = "food"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://www.epd.ntpc.gov.tw/StaticPage/food-waste"
+effective_from = 2026-01-01
+condition = "cuttable"
+condition_names = { en = "Can be cut into pieces", zh-Hant-TW = "能切成小塊" }
+[rule.instructions]
+en = "For household shells that you can cut into pieces, give the pieces to the food-waste collection crew."
+zh-Hant-TW = "家戶的果殼可切成小塊後交垃圾車廚餘桶。"
+
+[[rule]]
+item = "durian-rind"
+tags = ["fruit-peel"]
+stream = "general"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://www.epd.ntpc.gov.tw/StaticPage/food-waste"
+effective_from = 2026-01-01
+condition = "uncuttable"
+condition_names = { en = "Cannot be cut into small pieces", zh-Hant-TW = "無法切成小塊" }
+[rule.instructions]
+en = "If the shell cannot be cut into small pieces, halve it and use a designated garbage bag for the garbage truck."
+zh-Hant-TW = "若無法切成小塊，請先對剖，再裝入專用垃圾袋交給垃圾車。"
+
+[[rule]]
+item = "dvd-player"
+tags = ["small-appliances"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+[rule.instructions]
+en = "Take the dvd player to the recycling crew. If it has user-removable batteries, hand them over separately."
+zh-Hant-TW = "將影音光碟機交給資源回收車。如有可取出的電池，先取出並分開交付。"
+
+[[rule]]
+item = "eggshell"
+tags = ["shells"]
+stream = "food"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://www.epd.ntpc.gov.tw/StaticPage/food-waste"
+effective_from = 2026-01-01
+[rule.instructions]
+en = "Drain off liquids, remove any packaging and empty the scraps into the food-waste bin on the garbage truck."
+zh-Hant-TW = "瀝掉水分，取出包裝後，將廚餘倒入垃圾車的廚餘桶。"
+
+[[rule]]
+item = "electric-fan"
+tags = ["small-appliances"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+[rule.instructions]
+en = "Take the electric fan to the recycling crew. If it has user-removable batteries, hand them over separately."
+zh-Hant-TW = "將電風扇交給資源回收車。如有可取出的電池，先取出並分開交付。"
+
+[[rule]]
+item = "ethernet-cable"
+tags = ["cable"]
+stream = "general"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+[rule.instructions]
+en = "Put an Ethernet cable in a designated garbage bag and hand it to the garbage truck."
+zh-Hant-TW = "新北市將網路線列為一般垃圾。放入專用垃圾袋後交垃圾車。"
+
+[[rule]]
+item = "floss-pick"
+tags = ["hygiene-products"]
+stream = "general"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+[rule.instructions]
+en = "Put it in a designated household garbage bag and hand it to the garbage truck."
+zh-Hant-TW = "裝入專用垃圾袋，於當地垃圾車停靠時交付。"
+
+[[rule]]
+item = "foam-food-tray"
+tags = ["foam", "plastic"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+[rule.instructions]
+en = "Remove the film, labels and food residue. Hand the clean foam food tray to the recycling crew."
+zh-Hant-TW = "清除生鮮托盤上的薄膜、貼紙及食物殘渣，將乾淨發泡塑膠托盤交給回收車。"
+
+[[rule]]
+item = "foam-puzzle-mat"
+tags = ["foam", "plastic"]
+stream = "general"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+[rule.instructions]
+en = "Put discarded household foam puzzle tiles that fit in a designated garbage bag out with regular garbage."
+zh-Hant-TW = "將淘汰的小塊拼接地墊裝入專用垃圾袋，交垃圾車。"
+
+[[rule]]
+item = "glass-aquarium"
+tags = ["glassware", "glass"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+condition = "small"
+condition_names = { en = "Small glass aquarium", zh-Hant-TW = "小型玻璃魚缸" }
+[rule.instructions]
+en = "Empty the water and substrate from a small glass aquarium and hand the glass to the recycling crew separately."
+zh-Hant-TW = "小型玻璃魚缸請清空水與底砂，與其他回收物分開交給回收人員。"
+
+[[rule]]
+item = "glass-aquarium"
+tags = ["glassware", "glass"]
+stream = "bulky"
+action_kind = "booking"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpCp.aspx?ddsPageID=CONTACT"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+condition = "large"
+condition_names = { en = "Large glass aquarium", zh-Hant-TW = "大型玻璃魚缸" }
+[rule.instructions]
+en = "Contact the district cleaning team with the size of the large glass tank. Arrange a collection time and handoff location with the crew."
+zh-Hant-TW = "大型玻璃魚缸須先與區清潔隊約定清運方式與時間。報上尺寸，依約定地點交付。"
+
+[[rule]]
+item = "glass-baby-bottle"
+tags = ["glassware", "glass"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+[rule.instructions]
+en = "Empty and rinse the bottle. Hand the glass container to the recycling crew separately."
+zh-Hant-TW = "倒清內容物並沖洗，與其他回收物分開交付玻璃容器。"
+
+[[rule]]
+item = "glass-candle-jar"
+tags = ["glass-packaging", "glass"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+[rule.instructions]
+en = "Remove leftover wax and hand the small empty glass jar to the recycling crew separately."
+zh-Hant-TW = "清出殘蠟，將小型空玻璃罐與其他物品分開交給回收人員。"
+
+[[rule]]
+item = "glass-cooking-pot"
+tags = ["glassware", "glass"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category16"
+[rule.instructions]
+en = "Empty the glass pot. Wrap the pot or lid securely so the glass cannot pierce the wrapping, then hand it separately to the recycling crew. Contact the district team in advance for oversized glass."
+zh-Hant-TW = "清空鍋內食物，妥善包裝玻璃鍋或玻璃鍋蓋以免穿破，單獨交給循線回收車。大型玻璃請先聯絡區清潔隊。"
+
+[[rule]]
+item = "glass-food-container"
+tags = ["glassware", "glass"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+[rule.instructions]
+en = "Empty and rinse the glass container. Remove lids made of other materials and hand the glass to the recycling crew separately."
+zh-Hant-TW = "清掉食物殘渣，將玻璃盒與其他材質的盒蓋分開，單獨交給回收人員。"
+
+[[rule]]
+item = "glass-tableware"
+tags = ["glassware", "glass"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category16"
+[rule.instructions]
+en = "Empty the glass cup or dish. Wrap it securely so the glass cannot pierce the wrapping, then hand it separately to the recycling crew."
+zh-Hant-TW = "玻璃杯、碗盤請先清空，妥善包裝以免玻璃穿破，單獨交給循線回收車。"
+
+[[rule]]
+item = "gum-wrapper"
+tags = ["flexible-packaging"]
+stream = "general"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+[rule.instructions]
+en = "Put it in a designated household garbage bag and hand it to the garbage truck."
+zh-Hant-TW = "裝入專用垃圾袋，於當地垃圾車停靠時交付。"
+
+[[rule]]
+item = "hot-water-dispenser"
+tags = ["small-appliances"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+[rule.instructions]
+en = "Take the electric hot water pot to the recycling crew. If it has user-removable batteries, hand them over separately."
+zh-Hant-TW = "將電熱水瓶交給資源回收車。如有可取出的電池，先取出並分開交付。"
+
+[[rule]]
+item = "induction-cooker"
+tags = ["small-appliances"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+[rule.instructions]
+en = "Take the induction cooker to the recycling crew. If it has user-removable batteries, hand them over separately."
+zh-Hant-TW = "將電磁爐交給資源回收車。如有可取出的電池，先取出並分開交付。"
+
+[[rule]]
+item = "laminated-paper"
+tags = ["treated-paper"]
+stream = "general"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category42"
+[rule.instructions]
+en = "Put the film-laminated sheet in a designated garbage bag and hand it to the garbage truck."
+zh-Hant-TW = "將覆塑膠膜的紙張裝入專用垃圾袋，交垃圾車。"
+
+[[rule]]
+item = "laptop"
+tags = ["computers"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category42"
+[rule.instructions]
+en = "Erase personal data before handing the computer to the recycling crew at your local stop."
+zh-Hant-TW = "先刪除個人資料，再配合所在地資源回收車的班次交付。"
+
+[[rule]]
+item = "meat-scraps"
+tags = ["meat"]
+stream = "general"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://www.epd.ntpc.gov.tw/StaticPage/food-waste"
+effective_from = 2026-01-01
+condition = "raw"
+condition_names = { en = "Raw", zh-Hant-TW = "未烹煮" }
+[rule.instructions]
+en = "Put uncooked meat or organs in a designated garbage bag for the garbage truck."
+zh-Hant-TW = "生肉及生內臟裝入專用垃圾袋，交給垃圾車。"
+
+[[rule]]
+item = "meat-scraps"
+tags = ["meat"]
+stream = "food"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://www.epd.ntpc.gov.tw/StaticPage/food-waste"
+effective_from = 2026-01-01
+condition = "cooked"
+condition_names = { en = "Cooked with no visible mold", zh-Hant-TW = "已煮熟且未發霉" }
+[rule.instructions]
+en = "Remove bones, drain the cooked meat and empty it into the food-waste bin if it has no visible mold."
+zh-Hant-TW = "取出骨頭，將未發霉的熟肉瀝乾，交垃圾車廚餘桶。"
+
+[[rule]]
+item = "meat-scraps"
+tags = ["meat"]
+stream = "general"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+effective_from = 2026-01-01
+condition = "moldy"
+condition_names = { en = "Cooked with visible mold", zh-Hant-TW = "熟肉已發霉" }
+[rule.instructions]
+en = "Put visibly moldy cooked meat in a designated garbage bag for the garbage truck."
+zh-Hant-TW = "已發霉的熟肉裝入專用垃圾袋，交垃圾車。"
+
+[[rule]]
+item = "microwave-oven"
+tags = ["small-appliances"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+[rule.instructions]
+en = "Take the microwave oven to the recycling crew. If it has user-removable batteries, hand them over separately."
+zh-Hant-TW = "將微波爐交給資源回收車。如有可取出的電池，先取出並分開交付。"
+
+[[rule]]
+item = "milk-powder"
+tags = ["food-scrap"]
+stream = "food"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://www.epd.ntpc.gov.tw/StaticPage/food-waste"
+effective_from = 2026-01-01
+condition = "unmolded"
+condition_names = { en = "No visible mold", zh-Hant-TW = "未發霉" }
+[rule.instructions]
+en = "Remove the powder from the tin or packet, mix it with water and give the mixture to the food-waste crew."
+zh-Hant-TW = "把未發霉的奶粉從罐子或袋內倒出，混水後交垃圾車廚餘桶。"
+
+[[rule]]
+item = "milk-powder"
+tags = ["food-scrap"]
+stream = "general"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+effective_from = 2026-01-01
+condition = "moldy"
+condition_names = { en = "Visibly moldy", zh-Hant-TW = "已發霉" }
+[rule.instructions]
+en = "Put it in a designated household garbage bag and take it to the garbage truck at your stop."
+zh-Hant-TW = "丟棄時裝入專用垃圾袋，於收運點交給垃圾車。"
+
+[[rule]]
+item = "milk-powder-tin"
+tags = ["metal-cans"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+[rule.instructions]
+en = "Empty the tin and remove any remaining powder before handing the clean metal container to the recycling crew."
+zh-Hant-TW = "清空奶粉或殘渣，將乾淨的鐵罐交給回收車。"
+
+[[rule]]
+item = "nonstick-frying-pan"
+tags = ["metal-wares"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+[rule.instructions]
+en = "Remove any food or other residue and give the metal item to the recycling crew."
+zh-Hant-TW = "去掉鍋具或器皿上的殘渣，再將金屬製品交給回收車。"
+
+[[rule]]
+item = "oil-blotting-paper"
+tags = ["hygiene-products", "paper"]
+stream = "general"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+[rule.instructions]
+en = "Put it in a designated household garbage bag and hand it to the garbage truck."
+zh-Hant-TW = "裝入專用垃圾袋，於當地垃圾車停靠時交付。"
+
+[[rule]]
+item = "oyster-shell"
+tags = ["seafood-shell"]
+stream = "general"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://www.epd.ntpc.gov.tw/StaticPage/food-waste"
+effective_from = 2026-01-01
+[rule.instructions]
+en = "Hard bivalve shells go in a designated garbage bag for the garbage truck."
+zh-Hant-TW = "硬質貝殼無法破碎處理，須裝入專用垃圾袋交垃圾車。"
+
+[[rule]]
+item = "packing-tape"
+tags = ["adhesive"]
+stream = "general"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://www.epd.ntpc.gov.tw/Faq/faq?CategoryID=85d4a51b-5196-43aa-9165-68522d832291&PageIndex=6&PageType=1&id=174704a1-b1da-425c-90bb-fb6cc3f2f085"
+[rule.instructions]
+en = "Put the used item in a designated household garbage bag and hand it to the garbage truck."
+zh-Hant-TW = "用過後裝入專用垃圾袋，交垃圾車。"
+
+[[rule]]
+item = "paper-calendar"
+tags = ["plain-paper"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+[rule.instructions]
+en = "Flatten the clean, uncoated paper and remove any non-paper parts before handing it to the recycling crew."
+zh-Hant-TW = "將乾淨的純紙攤平，拆掉非紙零件，再交給回收車。"
+
+[[rule]]
+item = "paper-envelope"
+tags = ["plain-paper"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+[rule.instructions]
+en = "Flatten the clean, uncoated paper and remove any non-paper parts before handing it to the recycling crew."
+zh-Hant-TW = "將乾淨的純紙攤平，拆掉非紙零件，再交給回收車。"
+
+[[rule]]
+item = "paper-flyer"
+tags = ["plain-paper"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+[rule.instructions]
+en = "Flatten the clean, uncoated paper and remove any non-paper parts before handing it to the recycling crew."
+zh-Hant-TW = "將乾淨的純紙攤平，拆掉非紙零件，再交給回收車。"
+
+[[rule]]
+item = "paper-lined-sticker-backing"
+tags = ["treated-paper"]
+stream = "general"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Content/336ab8a9cbe448ee9306d2895b59702d"
+[rule.instructions]
+en = "Put the used release liner from an adhesive label in a designated garbage bag for the garbage truck."
+zh-Hant-TW = "撕下貼紙後的底襯裝入專用垃圾袋，交垃圾車。"
+
+[[rule]]
+item = "paper-tea-canister"
+tags = ["plain-paper"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+[rule.instructions]
+en = "Remove the metal lid and any non-paper parts. Give the empty paperboard tube to the crew with waste paper."
+zh-Hant-TW = "純紙製的空茶葉罐歸入廢紙，先取下金屬蓋等非紙零件。"
+
+[[rule]]
+item = "perfume-glass-bottle"
+tags = ["glass-packaging", "glass"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+[rule.instructions]
+en = "Empty and rinse the bottle. Hand the glass container to the recycling crew separately."
+zh-Hant-TW = "倒清內容物並沖洗，與其他回收物分開交付玻璃容器。"
+
+[[rule]]
+item = "phone-book"
+tags = ["plain-paper"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+[rule.instructions]
+en = "Remove any plastic cover and hand the paper directory to the recycling crew."
+zh-Hant-TW = "整本電話簿可當廢紙交付回收，先取下塑膠書套。"
+
+[[rule]]
+item = "plastic-blister-shell"
+tags = ["plastic"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+[rule.instructions]
+en = "Remove the product and cardboard backing. Give the clean rigid shell made of a single plastic to the recycling crew."
+zh-Hant-TW = "取下商品與紙卡，將乾淨、單一塑膠材質的硬質包裝外殼交給回收車。"
+
+[[rule]]
+item = "plastic-cling-film"
+tags = ["film", "plastic"]
+stream = "general"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://www.epd.ntpc.gov.tw/Faq/faq?CategoryID=85d4a51b-5196-43aa-9165-68522d832291&PageIndex=6&PageType=1&id=174704a1-b1da-425c-90bb-fb6cc3f2f085"
+[rule.instructions]
+en = "Put the used item in a designated household garbage bag and hand it to the garbage truck."
+zh-Hant-TW = "用過後裝入專用垃圾袋，交垃圾車。"
+
+[[rule]]
+item = "plastic-clothes-hanger"
+tags = ["rigid-plastic-goods", "plastic"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+[rule.instructions]
+en = "For a rigid item made of a single plastic, empty it, remove other materials and hand it to the recycling crew."
+zh-Hant-TW = "限硬質單一塑膠製品。清空並去除雜物後交回收車。"
+
+[[rule]]
+item = "plastic-cup-sealing-film"
+tags = ["film", "plastic"]
+stream = "general"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category42"
+[rule.instructions]
+en = "Peel off the sealing film and put it in a designated garbage bag. Sort the empty cup separately by material."
+zh-Hant-TW = "從杯口撕下封膜，將封膜裝入專用垃圾袋。杯身依其材質另行分類。"
+
+[[rule]]
+item = "plastic-drink-cup"
+tags = ["food-packaging", "plastic"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+[rule.instructions]
+en = "Empty the container, remove any residue and give the clean plastic to the recycling crew."
+zh-Hant-TW = "倒清內容物，清除殘渣，將乾淨的塑膠容器交給回收車。"
+
+[[rule]]
+item = "plastic-film-canister"
+tags = ["rigid-plastic-goods", "plastic"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+[rule.instructions]
+en = "For a rigid item made of a single plastic, empty it, remove other materials and hand it to the recycling crew."
+zh-Hant-TW = "限硬質單一塑膠製品。清空並去除雜物後交回收車。"
+
+[[rule]]
+item = "plastic-hook"
+tags = ["rigid-plastic-goods", "plastic"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+[rule.instructions]
+en = "For a rigid item made of a single plastic, empty it, remove other materials and hand it to the recycling crew."
+zh-Hant-TW = "限硬質單一塑膠製品。清空並去除雜物後交回收車。"
+
+[[rule]]
+item = "plastic-laundry-basket"
+tags = ["rigid-plastic-goods", "plastic"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+[rule.instructions]
+en = "For a rigid item made of a single plastic, empty it, remove other materials and hand it to the recycling crew."
+zh-Hant-TW = "限硬質單一塑膠製品。清空並去除雜物後交回收車。"
+
+[[rule]]
+item = "plastic-oil-bottle"
+tags = ["plastic-bottles"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+[rule.instructions]
+en = "Empty the container, remove any residue and give the clean plastic to the recycling crew."
+zh-Hant-TW = "倒清內容物，清除殘渣，將乾淨的塑膠容器交給回收車。"
+
+[[rule]]
+item = "plastic-showerhead"
+tags = ["components", "plastic"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+[rule.instructions]
+en = "For a rigid item made of a single plastic, empty it, remove other materials and hand it to the recycling crew."
+zh-Hant-TW = "限硬質單一塑膠製品。清空並去除雜物後交回收車。"
+
+[[rule]]
+item = "plastic-storage-box"
+tags = ["rigid-plastic-goods", "plastic"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+[rule.instructions]
+en = "For a rigid item made of a single plastic, empty it, remove other materials and hand it to the recycling crew."
+zh-Hant-TW = "限硬質單一塑膠製品。清空並去除雜物後交回收車。"
+
+[[rule]]
+item = "plastic-straw"
+tags = ["food-utensil", "plastic"]
+stream = "general"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://www.epd.ntpc.gov.tw/Faq/faq?CategoryID=85d4a51b-5196-43aa-9165-68522d832291&PageIndex=6&PageType=1&id=174704a1-b1da-425c-90bb-fb6cc3f2f085"
+[rule.instructions]
+en = "Put the used item in a designated household garbage bag and hand it to the garbage truck."
+zh-Hant-TW = "用過後裝入專用垃圾袋，交垃圾車。"
+
+[[rule]]
+item = "pomelo-peel"
+tags = ["fruit-peel"]
+stream = "food"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://www.epd.ntpc.gov.tw/StaticPage/food-waste"
+effective_from = 2026-01-01
+[rule.instructions]
+en = "Drain off liquids, remove any packaging and empty the scraps into the food-waste bin on the garbage truck."
+zh-Hant-TW = "瀝掉水分，取出包裝後，將廚餘倒入垃圾車的廚餘桶。"
+
+[[rule]]
+item = "power-strip"
+tags = ["cable"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+[rule.instructions]
+en = "Hand it to the recycling crew with discarded computer and electrical accessories."
+zh-Hant-TW = "交給資源回收車，依廢資訊物品分類回收。"
+
+[[rule]]
+item = "probiotic-drink-bottle"
+tags = ["plastic-bottles"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+[rule.instructions]
+en = "Empty the container, remove any residue and give the clean plastic to the recycling crew."
+zh-Hant-TW = "倒清內容物，清除殘渣，將乾淨的塑膠容器交給回收車。"
+
+[[rule]]
+item = "rain-boots"
+tags = ["footwear"]
+stream = "general"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+[rule.instructions]
+en = "Put it in a designated household garbage bag and hand it to the garbage truck."
+zh-Hant-TW = "裝入專用垃圾袋，於當地垃圾車停靠時交付。"
+
+[[rule]]
+item = "raincoat"
+tags = ["clothing"]
+stream = "general"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+condition = "mixed-material"
+condition_names = { en = "Ordinary mixed-material raincoat", zh-Hant-TW = "一般複合材質雨衣" }
+[rule.instructions]
+en = "Put an ordinary mixed-material raincoat in a designated garbage bag and give it to the garbage truck. If you are unsure what it is made of, show the marking to the recycling crew."
+zh-Hant-TW = "一般複合材質雨衣裝專用垃圾袋交垃圾車。如果不確定材質，可出示標示請回收人員判定。"
+
+[[rule]]
+item = "raincoat"
+tags = ["clothing"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Upload/%E8%B3%87%E6%BA%90%E5%9B%9E%E6%94%B6%E5%BE%AA%E7%92%B0%E6%89%8B%E5%86%8A.pdf"
+condition = "lightweight-plastic"
+condition_names = { en = "Lightweight plastic raincoat or poncho", zh-Hant-TW = "輕便塑膠雨衣" }
+[rule.instructions]
+en = "Hand a lightweight plastic raincoat to the recycling truck with waste plastics."
+zh-Hant-TW = "輕便塑膠雨衣按廢塑膠類交循線回收車。"
+
+[[rule]]
+item = "refrigerator"
+tags = ["large-appliances"]
+stream = "bulky"
+action_kind = "booking"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpCp.aspx?ddsPageID=CONTACT"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category42"
+[rule.instructions]
+en = "When replacing the refrigerator, ask the retailer to take back the old unit for free. For disposal alone, call the district cleaning team to agree on a time and place for free collection."
+zh-Hant-TW = "換購新電冰箱時，請店家免費收回舊機。若單純丟棄，打電話給區清潔隊約定免費收運時間及地點，再依約搬出。"
+
+[[rule]]
+item = "rice-cooker"
+tags = ["small-appliances"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+[rule.instructions]
+en = "Take the rice cooker to the recycling crew. If it has user-removable batteries, hand them over separately."
+zh-Hant-TW = "將電鍋交給資源回收車。如有可取出的電池，先取出並分開交付。"
+
+[[rule]]
+item = "rigid-plastic-food-tray"
+tags = ["plastic-trays"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+[rule.instructions]
+en = "Empty the container, remove any residue and give the clean plastic to the recycling crew."
+zh-Hant-TW = "倒清內容物，清除殘渣，將乾淨的塑膠容器交給回收車。"
+
+[[rule]]
+item = "shoes"
+tags = ["footwear"]
+stream = "general"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category42"
+[rule.instructions]
+en = "For disposal, put it in a designated garbage bag and give it to the garbage truck. Keep it out of used-clothing collections."
+zh-Hant-TW = "如果要丟棄，請裝入專用垃圾袋，交給垃圾車。舊衣回收不收這項物品。"
+
+[[rule]]
+item = "shrimp-shell"
+tags = ["seafood-shell"]
+stream = "food"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://www.epd.ntpc.gov.tw/StaticPage/food-waste"
+effective_from = 2026-01-01
+[rule.instructions]
+en = "Drain ordinary shrimp heads and shells and use the food-waste bin. This guidance excludes hard lobster shells."
+zh-Hant-TW = "一般蝦頭、蝦殼可瀝乾交廚餘桶。龍蝦硬殼不適用。"
+
+[[rule]]
+item = "skirt"
+tags = ["wearable-clothes"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category47"
+condition = "wearable"
+condition_names = { en = "Clean and wearable", zh-Hant-TW = "乾淨可再穿" }
+[rule.instructions]
+en = "Keep it clean and dry and give it to the recycling crew. City-approved used-clothing boxes also accept wearable clothes."
+zh-Hant-TW = "清潔整理後，保持乾燥，交給資源回收車。也可投入市府核准的舊衣回收箱。"
+
+[[rule]]
+item = "skirt"
+tags = ["wearable-clothes"]
+stream = "general"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+condition = "damaged"
+condition_names = { en = "Damaged or too soiled to wear", zh-Hant-TW = "破損或髒污難以再穿" }
+[rule.instructions]
+en = "Put it in a designated household garbage bag and take it to the garbage truck at your stop."
+zh-Hant-TW = "丟棄時裝入專用垃圾袋，於收運點交給垃圾車。"
+
+[[rule]]
+item = "socks"
+tags = ["clothing", "textile"]
+stream = "general"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+[rule.instructions]
+en = "For disposal, put it in a designated garbage bag and give it to the garbage truck. Keep it out of used-clothing collections."
+zh-Hant-TW = "如果要丟棄，請裝入專用垃圾袋，交給垃圾車。舊衣回收不收這項物品。"
+
+[[rule]]
+item = "stainless-steel-pot"
+tags = ["metal-wares"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+[rule.instructions]
+en = "Remove any food or other residue and give the metal item to the recycling crew."
+zh-Hant-TW = "去掉鍋具或器皿上的殘渣，再將金屬製品交給回收車。"
+
+[[rule]]
+item = "steel-food-container"
+tags = ["metal-wares"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+[rule.instructions]
+en = "Remove any food or other residue and give the metal item to the recycling crew."
+zh-Hant-TW = "去掉鍋具或器皿上的殘渣，再將金屬製品交給回收車。"
+
+[[rule]]
+item = "steel-skimmer"
+tags = ["metal-wares"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+[rule.instructions]
+en = "Remove any food or other residue and give the metal item to the recycling crew."
+zh-Hant-TW = "去掉鍋具或器皿上的殘渣，再將金屬製品交給回收車。"
+
+[[rule]]
+item = "stuffed-toy"
+tags = ["textile"]
+stream = "general"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+[rule.instructions]
+en = "For disposal, put it in a designated garbage bag and give it to the garbage truck. Keep it out of used-clothing collections."
+zh-Hant-TW = "如果要丟棄，請裝入專用垃圾袋，交給垃圾車。舊衣回收不收這項物品。"
+
+[[rule]]
+item = "sugarcane-pulp"
+tags = ["plant-fiber"]
+stream = "food"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://www.epd.ntpc.gov.tw/StaticPage/food-waste"
+effective_from = 2026-01-01
+condition = "cuttable"
+condition_names = { en = "Can be cut", zh-Hant-TW = "可裁切" }
+[rule.instructions]
+en = "Cut sugarcane pulp into pieces no larger than 10 × 10 cm and use the food-waste bin."
+zh-Hant-TW = "將甘蔗渣裁成不超過 10 × 10 公分，交廚餘桶。"
+
+[[rule]]
+item = "sugarcane-pulp"
+tags = ["plant-fiber"]
+stream = "general"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://www.epd.ntpc.gov.tw/StaticPage/food-waste"
+effective_from = 2026-01-01
+condition = "uncuttable"
+condition_names = { en = "Cannot be cut", zh-Hant-TW = "無法裁切" }
+[rule.instructions]
+en = "Household pulp that cannot be cut to size goes in a designated garbage bag for the garbage truck."
+zh-Hant-TW = "家戶無法裁切的甘蔗渣，裝入專用垃圾袋交垃圾車。"
+
+[[rule]]
+item = "television"
+tags = ["large-appliances"]
+stream = "bulky"
+action_kind = "booking"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpCp.aspx?ddsPageID=CONTACT"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category42"
+[rule.instructions]
+en = "When replacing the television, ask the retailer to take back the old unit for free. For disposal alone, call the district cleaning team to agree on a time and place for free collection."
+zh-Hant-TW = "換購新電視機時，請店家免費收回舊機。若單純丟棄，打電話給區清潔隊約定免費收運時間及地點，再依約搬出。"
+
+[[rule]]
+item = "thermal-fax-paper"
+tags = ["treated-paper"]
+stream = "general"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+[rule.instructions]
+en = "Put used thermal fax paper in a designated household garbage bag."
+zh-Hant-TW = "使用感熱紙的傳真卷紙裝入專用垃圾袋，交垃圾車。"
+
+[[rule]]
+item = "thermal-receipt"
+tags = ["treated-paper"]
+stream = "general"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+[rule.instructions]
+en = "Put receipts printed on thermal paper, including thermal e-invoice slips, in a designated garbage bag. A clean receipt printed on plain, uncoated office paper goes with waste paper."
+zh-Hant-TW = "感熱紙收據、感熱紙電子發票證明聯裝專用垃圾袋，交垃圾車。若收據使用普通無塗層辦公用紙，乾淨紙張可交廢紙回收。"
+
+[[rule]]
+item = "toaster"
+tags = ["small-appliances"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+[rule.instructions]
+en = "Take the toaster to the recycling crew. If it has user-removable batteries, hand them over separately."
+zh-Hant-TW = "將烤麵包機交給資源回收車。如有可取出的電池，先取出並分開交付。"
+
+[[rule]]
+item = "toner-cartridge"
+tags = ["computer-accessory"]
+stream = "recycling"
+action_kind = "dropoff"
+action_url = "https://recycle.ntpc.gov.tw/Article/Index/category42"
+source_url = "https://www.epd.ntpc.gov.tw/Announcement/fn?PageType=1&id=0b4fe26a-5319-4ad5-8139-6a70b803a29c&pageIndex=2"
+[rule.instructions]
+en = "Ask the shop that sold the cartridge about takeback, or contact the manufacturer for its return instructions."
+zh-Hant-TW = "先聯絡購買碳粉匣的店家辦理逆向回收，或洽該品牌的製造商確認交回方式。"
+
+[[rule]]
+item = "towel"
+tags = ["household-textiles", "textile"]
+stream = "general"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+[rule.instructions]
+en = "For disposal, put it in a designated garbage bag and give it to the garbage truck. Keep it out of used-clothing collections."
+zh-Hant-TW = "如果要丟棄，請裝入專用垃圾袋，交給垃圾車。舊衣回收不收這項物品。"
+
+[[rule]]
+item = "washing-machine"
+tags = ["large-appliances"]
+stream = "bulky"
+action_kind = "booking"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpCp.aspx?ddsPageID=CONTACT"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category42"
+[rule.instructions]
+en = "When replacing the washing machine, ask the retailer to take back the old unit for free. For disposal alone, call the district cleaning team to agree on a time and place for free collection."
+zh-Hant-TW = "換購新洗衣機時，請店家免費收回舊機。若單純丟棄，打電話給區清潔隊約定免費收運時間及地點，再依約搬出。"
+
+[[rule]]
+item = "waxed-paper"
+tags = ["treated-paper"]
+stream = "general"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category42"
+[rule.instructions]
+en = "Put the wax-coated paper in a designated garbage bag for the garbage truck."
+zh-Hant-TW = "將上蠟的紙裝入專用垃圾袋，交垃圾車。"
+
+[[rule]]
+item = "wooden-lunch-box"
+tags = ["food-packaging", "wood"]
+stream = "general"
+action_kind = "pickup"
+action_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+[rule.instructions]
+en = "Remove leftover food and put the wood-veneer box in a designated garbage bag for the garbage truck."
+zh-Hant-TW = "清掉食物後將木片盒裝入專用垃圾袋，交垃圾車。"

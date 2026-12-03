@@ -1,0 +1,15 @@
+schema_version = 1
+id = "plastic-clothes-hanger"
+tags = ["household-goods", "plastic", "rigid-plastic-goods"]
+
+[names]
+en = "Plastic clothes hanger"
+zh-Hant-TW = "塑膠衣架"
+
+[aliases]
+en = ["plastic coat hanger", "all-plastic hanger"]
+zh-Hant-TW = ["全塑膠衣架", "塑膠曬衣架"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

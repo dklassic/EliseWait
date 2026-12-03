@@ -1,0 +1,21 @@
+schema_version = 1
+id = "pear"
+tags = ["food", "food-scrap", "soft-fruit"]
+
+[names]
+en = "Pear"
+zh-Hant-TW = "梨子"
+
+[aliases]
+en = ["pears", "pear flesh"]
+zh-Hant-TW = ["梨", "水梨"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []
+
+[taiwanese]
+"梨仔" = ["lâi-á"]
+
+[hakka]
+"梨仔" = ["li11 e31", "li55 er55", "li55 er53"]

@@ -1,0 +1,15 @@
+schema_version = 1
+id = "snack-wrapper"
+tags = ["film", "flexible-packaging", "food-packaging", "packaging", "plastic"]
+
+[names]
+en = "Foil-lined snack wrapper"
+zh-Hant-TW = "鋁膜零食袋"
+
+[aliases]
+en = ["chip bag", "foil-lined crisp packet"]
+zh-Hant-TW = ["洋芋片袋", "鋁膜餅乾袋"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

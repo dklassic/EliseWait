@@ -1,0 +1,199 @@
+# Recycling flags use the Keelung municipal CSV; blank stop flags remain unknown.
+area = "keelung"
+source_url = "https://www.klepb.klcg.gov.tw/tw/klepb1/3892.html"
+sources = ["https://www.klepb.klcg.gov.tw/wSite/public/Attachment/02610/f1759997972212.jpg", "https://data.gov.tw/dataset/128678", "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=ROUTE"]
+scope = { zh-Hant-TW = "限已公布的沿街路線。當天至少有一站收運所列類別，請確認自己站點的星期與時間。定點服務另查清潔隊。", en = "Published street routes have at least one stop for each listed stream. Check the days and times for your stop. Fixed-point services have separate timetables." }
+weekdays = [1, 2, 3, 4, 5, 6, 7]
+streams = ["garbage", "food", "recycling"]
+route_dependent = true
+partial_week = false
+
+[[exception]]
+dates = ["2026-02-09", "2026-02-10", "2026-02-12", "2026-02-13", "2026-02-14", "2026-02-15"]
+status = "special"
+source_url = "https://www.klcg.gov.tw/tw/klcg1/3168-313034.html"
+note = { zh-Hant-TW = "年終大掃除期間，仁愛區依原時段；其餘六區13:30起加開一趟，晚上照常。", en = "During the annual clean-up, Renai keeps its usual rounds. The other six districts add a round from 13:30 and keep the evening route." }
+
+[[exception]]
+dates = ["2026-02-11", "2026-02-17", "2026-02-18", "2026-02-19", "2026-02-22"]
+status = "suspended"
+source_url = "https://www.klcg.gov.tw/tw/klcg1/3168-313034.html"
+note = { zh-Hant-TW = "市府公告當日停止垃圾收運。", en = "The city holiday timetable suspends garbage collection." }
+
+[[exception]]
+dates = ["2026-02-16"]
+status = "special"
+source_url = "https://www.klcg.gov.tw/tw/klcg1/3168-313034.html"
+note = { zh-Hant-TW = "13:30起沿線收運，18:00後停開沿線班。19:00至23:00有16處定點服務。", en = "Street routes start at 13:30 and finish by 18:00. Sixteen fixed points open from 19:00 to 23:00." }
+
+[[exception]]
+dates = ["2026-02-20"]
+status = "special"
+source_url = "https://www.klcg.gov.tw/tw/klcg1/3168-313034.html"
+note = { zh-Hant-TW = "恢復垃圾、廚餘及資源回收，下午加收一班垃圾車。", en = "Garbage, food scrap and recycling services resume, with an extra garbage round in the afternoon." }
+
+[[weekday_service]]
+days = [3, 7]
+streams = ["garbage"]
+source_url = "https://www.klepb.klcg.gov.tw/wSite/public/Attachment/02610/f1759997972212.jpg"
+scope = { zh-Hant-TW = "週三、日停開沿街垃圾、廚餘及回收班。仁愛區以外的六區有晨間垃圾輔助點，請選擇行政區或查市府表列地點。", en = "All street routes are suspended. Morning backup points take general waste in six districts. Choose a district or check the city timetable for locations." }
+
+[[district]]
+name = "仁愛區"
+name_en = "Renai"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6231440902"
+sources = ["https://www.klepb.klcg.gov.tw/wSite/public/Attachment/02610/f1759997972212.jpg", "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6231440902", "https://data.gov.tw/dataset/128678"]
+scope = { zh-Hant-TW = "限已公布的沿街路線。當天至少有一站收運所列類別，請確認自己站點的星期與時間。週三、日無沿街班；市府列出的晨間輔助點位於其他六區。", en = "Published street routes have at least one stop for each listed stream. Check the days and times for your stop. There are no Wednesday or Sunday street rounds. The published morning backup sites are in the other six districts." }
+weekdays = [1, 2, 4, 5, 6]
+streams = ["garbage", "food", "recycling"]
+route_dependent = true
+partial_week = false
+
+[[district]]
+name = "暖暖區"
+name_en = "Nuannuan"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6111441419"
+sources = ["https://www.klepb.klcg.gov.tw/wSite/public/Attachment/02610/f1759997972212.jpg", "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6111441419", "https://data.gov.tw/dataset/128678"]
+scope = { zh-Hant-TW = "限已公布的沿街路線。當天至少有一站收運所列類別，請確認自己站點的星期與時間。定點服務另查清潔隊。", en = "Published street routes have at least one stop for each listed stream. Check the days and times for your stop. Fixed-point services have separate timetables." }
+weekdays = [1, 2, 3, 4, 5, 6, 7]
+streams = ["garbage", "food", "recycling"]
+route_dependent = true
+partial_week = false
+
+[[district.weekday_service]]
+days = [1, 5]
+streams = ["garbage", "food"]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6111441419"
+scope = { zh-Hant-TW = "部分站點收運所列類別，請依自己的站點班表交付。", en = "These materials are collected at some stops. Check the timetable for your stop." }
+
+[[district.weekday_service]]
+days = [3, 7]
+streams = ["garbage"]
+source_url = "https://www.klepb.klcg.gov.tw/wSite/public/Attachment/02610/f1759997972212.jpg"
+scope = { zh-Hant-TW = "週三、日停開沿街垃圾、廚餘及回收班。晨間定點僅列一般垃圾：碇內抽水站07:00–08:30，暖暖舊班部（源遠路78之1號）08:30–10:00。", en = "Street routes for all three streams are suspended. Morning fixed points take general waste. Dingnei Pumping Station, 07:00–08:30; former Nuannuan crew base, 78-1 Yuanyuan Road, 08:30–10:00." }
+
+[[district]]
+name = "七堵區"
+name_en = "Qidu"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6111441514"
+sources = ["https://www.klepb.klcg.gov.tw/wSite/public/Attachment/02610/f1759997972212.jpg", "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6111441514", "https://data.gov.tw/dataset/128678"]
+scope = { zh-Hant-TW = "限已公布的沿街路線。當天至少有一站收運所列類別，請確認自己站點的星期與時間。定點服務另查清潔隊。", en = "Published street routes have at least one stop for each listed stream. Check the days and times for your stop. Fixed-point services have separate timetables." }
+weekdays = [1, 2, 3, 4, 5, 6, 7]
+streams = ["garbage", "food", "recycling"]
+route_dependent = true
+partial_week = false
+
+[[district.weekday_service]]
+days = [4, 6]
+streams = ["garbage", "food"]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6111441514"
+scope = { zh-Hant-TW = "部分站點收運所列類別，請依自己的站點班表交付。", en = "These materials are collected at some stops. Check the timetable for your stop." }
+
+[[district.weekday_service]]
+days = [3, 7]
+streams = ["garbage"]
+source_url = "https://www.klepb.klcg.gov.tw/wSite/public/Attachment/02610/f1759997972212.jpg"
+scope = { zh-Hant-TW = "週三、日停開沿街垃圾、廚餘及回收班。晨間定點僅列一般垃圾：七堵班部（崇孝街11-4號）07:00–10:00；百福班部（百一街與福一街口）06:00–07:00。", en = "Street routes for all three streams are suspended. Morning fixed points take general waste. Qidu crew base, 11-4 Chongxiao Street, 07:00–10:00; Baifu crew base, Baiyi and Fuyi streets, 06:00–07:00." }
+
+[[district]]
+name = "中山區"
+name_en = "Zhongshan"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6111441219"
+sources = ["https://www.klepb.klcg.gov.tw/wSite/public/Attachment/02610/f1759997972212.jpg", "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6111441219", "https://data.gov.tw/dataset/128678"]
+scope = { zh-Hant-TW = "限已公布的沿街路線。當天至少有一站收運所列類別，請確認自己站點的星期與時間。定點服務另查清潔隊。", en = "Published street routes have at least one stop for each listed stream. Check the days and times for your stop. Fixed-point services have separate timetables." }
+weekdays = [1, 2, 3, 4, 5, 6, 7]
+streams = ["garbage", "food", "recycling"]
+route_dependent = true
+partial_week = false
+
+[[district.weekday_service]]
+days = [1, 5]
+streams = ["garbage", "food"]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6111441219"
+scope = { zh-Hant-TW = "部分站點收運所列類別，請依自己的站點班表交付。", en = "These materials are collected at some stops. Check the timetable for your stop." }
+
+[[district.weekday_service]]
+days = [3, 7]
+streams = ["garbage"]
+source_url = "https://www.klepb.klcg.gov.tw/wSite/public/Attachment/02610/f1759997972212.jpg"
+scope = { zh-Hant-TW = "週三、日停開沿街垃圾、廚餘及回收班。晨間定點僅列一般垃圾：西定路190號對面06:50–08:00，仁正國宅中山二路89巷口08:30–09:00。", en = "Street routes for all three streams are suspended. Morning fixed points take general waste. Opposite 190 Xiding Road, 06:50–08:00; Lane 89, Zhongshan 2nd Road, 08:30–09:00." }
+
+[[district]]
+name = "安樂區"
+name_en = "Anle"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6591441376"
+sources = ["https://www.klepb.klcg.gov.tw/wSite/public/Attachment/02610/f1759997972212.jpg", "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6591441376", "https://data.gov.tw/dataset/128678"]
+scope = { zh-Hant-TW = "限已公布的沿街路線。當天至少有一站收運所列類別，請確認自己站點的星期與時間。定點服務另查清潔隊。", en = "Published street routes have at least one stop for each listed stream. Check the days and times for your stop. Fixed-point services have separate timetables." }
+weekdays = [1, 2, 3, 4, 5, 6, 7]
+streams = ["garbage", "food", "recycling"]
+route_dependent = true
+partial_week = false
+
+[[district.weekday_service]]
+days = [1, 5]
+streams = ["garbage", "food"]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6591441376"
+scope = { zh-Hant-TW = "部分站點收運所列類別，請依自己的站點班表交付。", en = "These materials are collected at some stops. Check the timetable for your stop." }
+
+[[district.weekday_service]]
+days = [3, 7]
+streams = ["garbage"]
+source_url = "https://www.klepb.klcg.gov.tw/wSite/public/Attachment/02610/f1759997972212.jpg"
+scope = { zh-Hant-TW = "週三、日停開沿街垃圾、廚餘及回收班。晨間定點僅列一般垃圾：崇德路1號前06:30–08:00，安一班部（基金一路129巷底）06:00–09:00。", en = "Street routes for all three streams are suspended. Morning fixed points take general waste. Outside 1 Chongde Road, 06:30–08:00; Anyi crew base, end of Lane 129, Jijin 1st Road, 06:00–09:00." }
+
+[[district]]
+name = "信義區"
+name_en = "Xinyi"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6111441019"
+sources = ["https://www.klepb.klcg.gov.tw/wSite/public/Attachment/02610/f1759997972212.jpg", "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6111441019", "https://data.gov.tw/dataset/128678"]
+scope = { zh-Hant-TW = "限已公布的沿街路線。當天至少有一站收運所列類別，請確認自己站點的星期與時間。定點服務另查清潔隊。", en = "Published street routes have at least one stop for each listed stream. Check the days and times for your stop. Fixed-point services have separate timetables." }
+weekdays = [1, 2, 3, 4, 5, 6, 7]
+streams = ["garbage", "food", "recycling"]
+route_dependent = true
+partial_week = false
+
+[[district.weekday_service]]
+days = [2, 4]
+streams = ["garbage", "food"]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6111441019"
+scope = { zh-Hant-TW = "部分站點收運所列類別，請依自己的站點班表交付。", en = "These materials are collected at some stops. Check the timetable for your stop." }
+
+[[district.weekday_service]]
+days = [3, 7]
+streams = ["garbage"]
+source_url = "https://www.klepb.klcg.gov.tw/wSite/public/Attachment/02610/f1759997972212.jpg"
+scope = { zh-Hant-TW = "週三、日停開沿街垃圾、廚餘及回收班。晨間定點僅列一般垃圾：信義區公所對面（信二路179號）06:50–09:00，六合街原水源會館旁06:00–09:00。", en = "Street routes for all three streams are suspended. Morning fixed points take general waste. Opposite Xinyi District Office, 179 Xin 2nd Road, 06:50–09:00; beside the former Shuiyuan Hall on Liuhe Street, 06:00–09:00." }
+
+[[district]]
+name = "中正區"
+name_en = "Zhongzheng"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6091441126"
+sources = ["https://www.klepb.klcg.gov.tw/wSite/public/Attachment/02610/f1759997972212.jpg", "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6091441126", "https://data.gov.tw/dataset/128678"]
+scope = { zh-Hant-TW = "限已公布的沿街路線。當天至少有一站收運所列類別，請確認自己站點的星期與時間。定點服務另查清潔隊。", en = "Published street routes have at least one stop for each listed stream. Check the days and times for your stop. Fixed-point services have separate timetables." }
+weekdays = [1, 2, 3, 4, 5, 6, 7]
+streams = ["garbage", "food", "recycling"]
+route_dependent = true
+partial_week = false
+
+[[district.weekday_service]]
+days = [2, 6]
+streams = ["garbage", "food"]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6091441126"
+scope = { zh-Hant-TW = "部分站點收運所列類別，請依自己的站點班表交付。", en = "These materials are collected at some stops. Check the timetable for your stop." }
+
+[[district.weekday_service]]
+days = [3, 7]
+streams = ["garbage"]
+source_url = "https://www.klepb.klcg.gov.tw/wSite/public/Attachment/02610/f1759997972212.jpg"
+scope = { zh-Hant-TW = "週三、日停開沿街垃圾、廚餘及回收班。晨間定點僅列一般垃圾：義二路266號前06:30–08:30，中正國小07:30–08:00。", en = "Street routes for all three streams are suspended. Morning fixed points take general waste. Outside 266 Yi 2nd Road, 06:30–08:30; Zhongzheng Elementary School, 07:30–08:00." }
+
+[stop_notes]
+# Exact municipal address annotations qualify the timetable at this stop.
+source_url = "https://data.gov.tw/dataset/128678"
+rules = [
+  { text = ["星期一加收"], extra_days = [1] },
+  { text = ["星期二加收"], extra_days = [2] },
+  { text = ["星期二、星期六加收"], extra_days = [2, 6] },
+  { text = ["星期四、星期六加收"], extra_days = [4, 6] },
+  { text = ["星期四收"], days = [4] },
+]

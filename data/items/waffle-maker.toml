@@ -1,0 +1,15 @@
+schema_version = 1
+id = "waffle-maker"
+tags = ["appliance", "food-preparation", "household-equipment", "household-goods", "small-appliances"]
+
+[names]
+en = "Waffle maker"
+zh-Hant-TW = "鬆餅機"
+
+[aliases]
+en = ["waffle iron"]
+zh-Hant-TW = ["格子鬆餅機"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

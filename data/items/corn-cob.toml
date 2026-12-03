@@ -1,0 +1,15 @@
+schema_version = 1
+id = "corn-cob"
+tags = ["food", "food-scrap", "plant-fiber"]
+
+[names]
+en = "Corn cob"
+zh-Hant-TW = "玉米芯"
+
+[aliases]
+en = ["corncob", "corn cob core"]
+zh-Hant-TW = ["玉米心", "玉米梗"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

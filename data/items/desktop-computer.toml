@@ -1,0 +1,15 @@
+schema_version = 1
+id = "desktop-computer"
+tags = ["computers", "electronics"]
+
+[names]
+en = "Desktop computer"
+zh-Hant-TW = "桌上型電腦主機"
+
+[aliases]
+en = ["desktop PC", "computer tower", "desktop tower"]
+zh-Hant-TW = ["桌機", "電腦主機", "桌上電腦"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

@@ -1,0 +1,15 @@
+schema_version = 1
+id = "packing-tape"
+tags = ["adhesive", "packaging", "stationery"]
+
+[names]
+en = "Packing tape"
+zh-Hant-TW = "包裝膠帶"
+
+[aliases]
+en = ["adhesive packing tape", "parcel tape"]
+zh-Hant-TW = ["封箱膠帶", "透明膠帶"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

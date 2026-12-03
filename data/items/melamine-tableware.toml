@@ -1,0 +1,15 @@
+schema_version = 1
+id = "melamine-tableware"
+tags = ["plastic", "tableware"]
+
+[names]
+en = "Melamine tableware"
+zh-Hant-TW = "美耐皿餐具"
+
+[aliases]
+en = ["melamine plate", "melamine bowl"]
+zh-Hant-TW = ["美耐皿碗", "美耐皿盤"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

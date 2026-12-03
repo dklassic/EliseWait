@@ -1,0 +1,15 @@
+schema_version = 1
+id = "aluminum-drink-can-lid"
+tags = ["components", "metal", "metal-part", "packaging"]
+
+[names]
+en = "Aluminum drink can lid"
+zh-Hant-TW = "飲料鋁罐蓋"
+
+[aliases]
+en = ["aluminium can lid", "aluminum can top"]
+zh-Hant-TW = ["鋁製飲料罐蓋"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

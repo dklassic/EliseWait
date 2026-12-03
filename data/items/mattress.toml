@@ -1,0 +1,25 @@
+schema_version = 1
+id = "mattress"
+tags = ["bedding", "home-furnishing", "household-goods"]
+
+[names]
+en = "Mattress"
+zh-Hant-TW = "床墊"
+
+[aliases]
+en = ["mattresses", "spring mattress", "innerspring mattress", "pocket spring mattress"]
+zh-Hant-TW = ["彈簧床墊", "彈簧床", "獨立筒床墊"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []
+
+[zhuyin]
+"彈簧床" = ["ㄊㄢˊ ㄏㄨㄤˊ ㄔㄨㄤˊ"]
+"彈簧床墊" = ["ㄊㄢˊ ㄏㄨㄤˊ ㄔㄨㄤˊ ㄉㄧㄢˋ"]
+
+[taiwanese]
+"膨床" = ["phòng-tshn̂g"]
+
+[hakka]
+"膨床" = ["pong55 cong11", "pong11 cong55", "pong53 cong113", "pong53 cong55", "pong31 song53"]

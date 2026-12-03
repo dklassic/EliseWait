@@ -1,0 +1,21 @@
+schema_version = 1
+id = "television"
+tags = ["appliance", "electronics", "household-equipment", "household-goods", "large-appliances"]
+
+[names]
+en = "Television"
+zh-Hant-TW = "電視機"
+
+[aliases]
+en = ["TV", "TV set", "flatscreen TV"]
+zh-Hant-TW = ["電視", "液晶電視"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []
+
+[taiwanese]
+"電視" = ["tiān-sī"]
+
+[hakka]
+"電視" = ["tien55 sii55", "tien33 shi33", "tien53 shi53", "tien24 shi24", "teen55 shi55"]

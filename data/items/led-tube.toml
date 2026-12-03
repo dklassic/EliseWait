@@ -1,0 +1,15 @@
+schema_version = 1
+id = "led-tube"
+tags = ["household-equipment", "household-goods", "lamps", "lighting"]
+
+[names]
+en = "LED tube light"
+zh-Hant-TW = "LED燈管"
+
+[aliases]
+en = ["LED tube", "linear LED lamp"]
+zh-Hant-TW = ["直管型LED燈", "發光二極體燈管"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

@@ -1,0 +1,21 @@
+schema_version = 1
+id = "hair-dryer"
+tags = ["appliance", "household-equipment", "household-goods", "personal-care", "small-appliances"]
+
+[names]
+en = "Hair dryer"
+zh-Hant-TW = "吹風機"
+
+[aliases]
+en = ["hairdryer", "blow dryer"]
+zh-Hant-TW = ["電吹風"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []
+
+[taiwanese]
+"吹風機" = ["tshue-hong-ki", "tshe-hong-ki"]
+
+[hakka]
+"吹風機" = ["coi24 fung24 gi24", "chui53 fung53 gi53", "choi33 fung33 gi33", "che11 fung11 gi11"]

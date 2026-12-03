@@ -1,0 +1,15 @@
+schema_version = 1
+id = "blender"
+tags = ["appliance", "food-preparation", "household-equipment", "household-goods", "small-appliances"]
+
+[names]
+en = "Blender"
+zh-Hant-TW = "果汁機"
+
+[aliases]
+en = ["countertop blender", "smoothie maker"]
+zh-Hant-TW = ["調理機", "打汁機"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

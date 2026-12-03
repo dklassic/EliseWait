@@ -1,0 +1,15 @@
+schema_version = 1
+id = "vegetable-leaves"
+tags = ["food", "food-scrap", "raw-leaves", "vegetable"]
+
+[names]
+en = "Vegetable trimmings"
+zh-Hant-TW = "菜葉"
+
+[aliases]
+en = ["vegetable leaves", "vegetable scraps"]
+zh-Hant-TW = ["蔬菜葉", "菜根"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

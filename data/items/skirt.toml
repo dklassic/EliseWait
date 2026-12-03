@@ -1,0 +1,18 @@
+schema_version = 1
+id = "skirt"
+tags = ["clothing", "textile", "wearable-clothes"]
+
+[names]
+en = "Skirt"
+zh-Hant-TW = "裙子"
+
+[aliases]
+en = ["skirts"]
+zh-Hant-TW = ["短裙", "長裙", "半身裙"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []
+
+[taiwanese]
+"長裙" = ["tn̂g-kûn"]

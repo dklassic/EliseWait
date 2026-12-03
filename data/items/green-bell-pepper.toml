@@ -1,0 +1,21 @@
+schema_version = 1
+id = "green-bell-pepper"
+tags = ["food", "food-scrap", "raw-vegetables", "vegetable"]
+
+[names]
+en = "Green bell pepper"
+zh-Hant-TW = "青椒"
+
+[aliases]
+en = ["green sweet pepper"]
+zh-Hant-TW = ["青甜椒"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []
+
+[taiwanese]
+"大同仔" = ["tāi-tông-á"]
+"青番薑" = ["tshinn-huan-kiunn"]
+"青番仔薑" = ["tshenn-huan-á-kionn"]
+"菜椒" = ["tshài-tsio"]

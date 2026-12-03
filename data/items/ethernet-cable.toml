@@ -1,0 +1,15 @@
+schema_version = 1
+id = "ethernet-cable"
+tags = ["cable", "components", "computer-accessory", "electrical-accessory", "electronics"]
+
+[names]
+en = "Ethernet cable"
+zh-Hant-TW = "網路線"
+
+[aliases]
+en = ["network cable", "LAN cable"]
+zh-Hant-TW = ["網絡線", "網路跳線", "RJ45網路線"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

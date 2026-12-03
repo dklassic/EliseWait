@@ -1,0 +1,782 @@
+# The March 12 bureau timetable (vehicle 18) supersedes the January recycling days.
+# Both published runs match the January stop order, addresses and arrival times.
+
+[[stop]]
+id = "安南區-135-1"
+addr = "安和路五段100號"
+time = "14:45"
+stream = "recycling"
+original_days = [2, 6]
+days = [2, 4, 6]
+published = "2026-03-12"
+source_url = "https://w3fs.tainan.gov.tw/001/Upload/159/relfile/17515/4025050/5994213b-ed44-4c26-abc3-466ea164d1da.pdf#page=38"
+
+[[stop]]
+id = "安南區-135-2"
+addr = "安和路五段178巷口"
+time = "14:48"
+stream = "recycling"
+original_days = [2, 6]
+days = [2, 4, 6]
+published = "2026-03-12"
+source_url = "https://w3fs.tainan.gov.tw/001/Upload/159/relfile/17515/4025050/5994213b-ed44-4c26-abc3-466ea164d1da.pdf#page=38"
+
+[[stop]]
+id = "安南區-135-3"
+addr = "安和路五段276巷口"
+time = "14:51"
+stream = "recycling"
+original_days = [2, 6]
+days = [2, 4, 6]
+published = "2026-03-12"
+source_url = "https://w3fs.tainan.gov.tw/001/Upload/159/relfile/17515/4025050/5994213b-ed44-4c26-abc3-466ea164d1da.pdf#page=38"
+
+[[stop]]
+id = "安南區-135-4"
+addr = "安和路五段276巷45號"
+time = "14:54"
+stream = "recycling"
+original_days = [2, 6]
+days = [2, 4, 6]
+published = "2026-03-12"
+source_url = "https://w3fs.tainan.gov.tw/001/Upload/159/relfile/17515/4025050/5994213b-ed44-4c26-abc3-466ea164d1da.pdf#page=38"
+
+[[stop]]
+id = "安南區-135-5"
+addr = "安和路五段336巷口"
+time = "14:56"
+stream = "recycling"
+original_days = [2, 6]
+days = [2, 4, 6]
+published = "2026-03-12"
+source_url = "https://w3fs.tainan.gov.tw/001/Upload/159/relfile/17515/4025050/5994213b-ed44-4c26-abc3-466ea164d1da.pdf#page=38"
+
+[[stop]]
+id = "安南區-135-6"
+addr = "安和路五段368號"
+time = "14:59"
+stream = "recycling"
+original_days = [2, 6]
+days = [2, 4, 6]
+published = "2026-03-12"
+source_url = "https://w3fs.tainan.gov.tw/001/Upload/159/relfile/17515/4025050/5994213b-ed44-4c26-abc3-466ea164d1da.pdf#page=38"
+
+[[stop]]
+id = "安南區-135-7"
+addr = "安和路六段20巷口"
+time = "15:01"
+stream = "recycling"
+original_days = [2, 6]
+days = [2, 4, 6]
+published = "2026-03-12"
+source_url = "https://w3fs.tainan.gov.tw/001/Upload/159/relfile/17515/4025050/5994213b-ed44-4c26-abc3-466ea164d1da.pdf#page=38"
+
+[[stop]]
+id = "安南區-135-8"
+addr = "安和路六段120號"
+time = "15:03"
+stream = "recycling"
+original_days = [2, 6]
+days = [2, 4, 6]
+published = "2026-03-12"
+source_url = "https://w3fs.tainan.gov.tw/001/Upload/159/relfile/17515/4025050/5994213b-ed44-4c26-abc3-466ea164d1da.pdf#page=38"
+
+[[stop]]
+id = "安南區-135-9"
+addr = "安和路六段61之22號"
+time = "15:05"
+stream = "recycling"
+original_days = [2, 6]
+days = [2, 4, 6]
+published = "2026-03-12"
+source_url = "https://w3fs.tainan.gov.tw/001/Upload/159/relfile/17515/4025050/5994213b-ed44-4c26-abc3-466ea164d1da.pdf#page=38"
+
+[[stop]]
+id = "安南區-135-10"
+addr = "北安路四段713巷口"
+time = "15:07"
+stream = "recycling"
+original_days = [2, 6]
+days = [2, 4, 6]
+published = "2026-03-12"
+source_url = "https://w3fs.tainan.gov.tw/001/Upload/159/relfile/17515/4025050/5994213b-ed44-4c26-abc3-466ea164d1da.pdf#page=38"
+
+[[stop]]
+id = "安南區-135-11"
+addr = "北安路四段655號"
+time = "15:09"
+stream = "recycling"
+original_days = [2, 6]
+days = [2, 4, 6]
+published = "2026-03-12"
+source_url = "https://w3fs.tainan.gov.tw/001/Upload/159/relfile/17515/4025050/5994213b-ed44-4c26-abc3-466ea164d1da.pdf#page=38"
+
+[[stop]]
+id = "安南區-135-12"
+addr = "安和路五段269巷尾"
+time = "15:11"
+stream = "recycling"
+original_days = [2, 6]
+days = [2, 4, 6]
+published = "2026-03-12"
+source_url = "https://w3fs.tainan.gov.tw/001/Upload/159/relfile/17515/4025050/5994213b-ed44-4c26-abc3-466ea164d1da.pdf#page=38"
+
+[[stop]]
+id = "安南區-135-13"
+addr = "安和路五段325巷13號"
+time = "15:14"
+stream = "recycling"
+original_days = [2, 6]
+days = [2, 4, 6]
+published = "2026-03-12"
+source_url = "https://w3fs.tainan.gov.tw/001/Upload/159/relfile/17515/4025050/5994213b-ed44-4c26-abc3-466ea164d1da.pdf#page=38"
+
+[[stop]]
+id = "安南區-135-14"
+addr = "安和路五段189號"
+time = "15:16"
+stream = "recycling"
+original_days = [2, 6]
+days = [2, 4, 6]
+published = "2026-03-12"
+source_url = "https://w3fs.tainan.gov.tw/001/Upload/159/relfile/17515/4025050/5994213b-ed44-4c26-abc3-466ea164d1da.pdf#page=38"
+
+[[stop]]
+id = "安南區-135-15"
+addr = "安和路五段109號"
+time = "15:18"
+stream = "recycling"
+original_days = [2, 6]
+days = [2, 4, 6]
+published = "2026-03-12"
+source_url = "https://w3fs.tainan.gov.tw/001/Upload/159/relfile/17515/4025050/5994213b-ed44-4c26-abc3-466ea164d1da.pdf#page=38"
+
+[[stop]]
+id = "安南區-135-16"
+addr = "安和路五段81巷16號"
+time = "15:20"
+stream = "recycling"
+original_days = [2, 6]
+days = [2, 4, 6]
+published = "2026-03-12"
+source_url = "https://w3fs.tainan.gov.tw/001/Upload/159/relfile/17515/4025050/5994213b-ed44-4c26-abc3-466ea164d1da.pdf#page=38"
+
+[[stop]]
+id = "安南區-135-17"
+addr = "安和路五段81巷40弄口"
+time = "15:22"
+stream = "recycling"
+original_days = [2, 6]
+days = [2, 4, 6]
+published = "2026-03-12"
+source_url = "https://w3fs.tainan.gov.tw/001/Upload/159/relfile/17515/4025050/5994213b-ed44-4c26-abc3-466ea164d1da.pdf#page=38"
+
+[[stop]]
+id = "安南區-135-18"
+addr = "安和路五段81巷64弄口"
+time = "15:24"
+stream = "recycling"
+original_days = [2, 6]
+days = [2, 4, 6]
+published = "2026-03-12"
+source_url = "https://w3fs.tainan.gov.tw/001/Upload/159/relfile/17515/4025050/5994213b-ed44-4c26-abc3-466ea164d1da.pdf#page=38"
+
+[[stop]]
+id = "安南區-135-19"
+addr = "安和路五段81巷94號前"
+time = "15:26"
+stream = "recycling"
+original_days = [2, 6]
+days = [2, 4, 6]
+published = "2026-03-12"
+source_url = "https://w3fs.tainan.gov.tw/001/Upload/159/relfile/17515/4025050/5994213b-ed44-4c26-abc3-466ea164d1da.pdf#page=38"
+
+[[stop]]
+id = "安南區-135-20"
+addr = "長和路三段138號"
+time = "15:28"
+stream = "recycling"
+original_days = [2, 6]
+days = [2, 4, 6]
+published = "2026-03-12"
+source_url = "https://w3fs.tainan.gov.tw/001/Upload/159/relfile/17515/4025050/5994213b-ed44-4c26-abc3-466ea164d1da.pdf#page=38"
+
+[[stop]]
+id = "安南區-135-21"
+addr = "北安路四段與長和路口"
+time = "15:31"
+stream = "recycling"
+original_days = [2, 6]
+days = [2, 4, 6]
+published = "2026-03-12"
+source_url = "https://w3fs.tainan.gov.tw/001/Upload/159/relfile/17515/4025050/5994213b-ed44-4c26-abc3-466ea164d1da.pdf#page=38"
+
+[[stop]]
+id = "安南區-135-22"
+addr = "長和路四段152之20號"
+time = "15:33"
+stream = "recycling"
+original_days = [2, 6]
+days = [2, 4, 6]
+published = "2026-03-12"
+source_url = "https://w3fs.tainan.gov.tw/001/Upload/159/relfile/17515/4025050/5994213b-ed44-4c26-abc3-466ea164d1da.pdf#page=38"
+
+[[stop]]
+id = "安南區-135-23"
+addr = "長和路四段160巷5弄口"
+time = "15:35"
+stream = "recycling"
+original_days = [2, 6]
+days = [2, 4, 6]
+published = "2026-03-12"
+source_url = "https://w3fs.tainan.gov.tw/001/Upload/159/relfile/17515/4025050/5994213b-ed44-4c26-abc3-466ea164d1da.pdf#page=38"
+
+[[stop]]
+id = "安南區-135-24"
+addr = "長和路四段160巷40弄口"
+time = "15:37"
+stream = "recycling"
+original_days = [2, 6]
+days = [2, 4, 6]
+published = "2026-03-12"
+source_url = "https://w3fs.tainan.gov.tw/001/Upload/159/relfile/17515/4025050/5994213b-ed44-4c26-abc3-466ea164d1da.pdf#page=38"
+
+[[stop]]
+id = "安南區-135-25"
+addr = "長和路四段160巷58弄口"
+time = "15:38"
+stream = "recycling"
+original_days = [2, 6]
+days = [2, 4, 6]
+published = "2026-03-12"
+source_url = "https://w3fs.tainan.gov.tw/001/Upload/159/relfile/17515/4025050/5994213b-ed44-4c26-abc3-466ea164d1da.pdf#page=38"
+
+[[stop]]
+id = "安南區-135-26"
+addr = "長和路四段160巷76弄口"
+time = "15:39"
+stream = "recycling"
+original_days = [2, 6]
+days = [2, 4, 6]
+published = "2026-03-12"
+source_url = "https://w3fs.tainan.gov.tw/001/Upload/159/relfile/17515/4025050/5994213b-ed44-4c26-abc3-466ea164d1da.pdf#page=38"
+
+[[stop]]
+id = "安南區-135-27"
+addr = "長和路四段160巷106號"
+time = "15:40"
+stream = "recycling"
+original_days = [2, 6]
+days = [2, 4, 6]
+published = "2026-03-12"
+source_url = "https://w3fs.tainan.gov.tw/001/Upload/159/relfile/17515/4025050/5994213b-ed44-4c26-abc3-466ea164d1da.pdf#page=38"
+
+[[stop]]
+id = "安南區-135-28"
+addr = "長和路四段160巷5弄尾"
+time = "15:41"
+stream = "recycling"
+original_days = [2, 6]
+days = [2, 4, 6]
+published = "2026-03-12"
+source_url = "https://w3fs.tainan.gov.tw/001/Upload/159/relfile/17515/4025050/5994213b-ed44-4c26-abc3-466ea164d1da.pdf#page=39"
+
+[[stop]]
+id = "安南區-135-29"
+addr = "長和路四段186巷尾"
+time = "15:42"
+stream = "recycling"
+original_days = [2, 6]
+days = [2, 4, 6]
+published = "2026-03-12"
+source_url = "https://w3fs.tainan.gov.tw/001/Upload/159/relfile/17515/4025050/5994213b-ed44-4c26-abc3-466ea164d1da.pdf#page=39"
+
+[[stop]]
+id = "安南區-135-30"
+addr = "長和路四段160巷5弄181號"
+time = "15:46"
+stream = "recycling"
+original_days = [2, 6]
+days = [2, 4, 6]
+published = "2026-03-12"
+source_url = "https://w3fs.tainan.gov.tw/001/Upload/159/relfile/17515/4025050/5994213b-ed44-4c26-abc3-466ea164d1da.pdf#page=39"
+
+[[stop]]
+id = "安南區-135-31"
+addr = "長和路四段231巷78號"
+time = "15:53"
+stream = "recycling"
+original_days = [2, 6]
+days = [2, 4, 6]
+published = "2026-03-12"
+source_url = "https://w3fs.tainan.gov.tw/001/Upload/159/relfile/17515/4025050/5994213b-ed44-4c26-abc3-466ea164d1da.pdf#page=39"
+
+[[stop]]
+id = "安南區-135-32"
+addr = "長和路四段231巷寺廟邊"
+time = "15:56"
+stream = "recycling"
+original_days = [2, 6]
+days = [2, 4, 6]
+published = "2026-03-12"
+source_url = "https://w3fs.tainan.gov.tw/001/Upload/159/relfile/17515/4025050/5994213b-ed44-4c26-abc3-466ea164d1da.pdf#page=39"
+
+[[stop]]
+id = "安南區-135-33"
+addr = "本原街一段75巷32弄"
+time = "16:02"
+stream = "recycling"
+original_days = [2, 6]
+days = [2, 4, 6]
+published = "2026-03-12"
+source_url = "https://w3fs.tainan.gov.tw/001/Upload/159/relfile/17515/4025050/5994213b-ed44-4c26-abc3-466ea164d1da.pdf#page=39"
+
+[[stop]]
+id = "安南區-135-34"
+addr = "本原街一段167巷與97巷交叉口"
+time = "16:04"
+stream = "recycling"
+original_days = [2, 6]
+days = [2, 4, 6]
+published = "2026-03-12"
+source_url = "https://w3fs.tainan.gov.tw/001/Upload/159/relfile/17515/4025050/5994213b-ed44-4c26-abc3-466ea164d1da.pdf#page=39"
+
+[[stop]]
+id = "安南區-135-35"
+addr = "安中路二段2巷123弄口"
+time = "16:08"
+stream = "recycling"
+original_days = [2, 6]
+days = [2, 4, 6]
+published = "2026-03-12"
+source_url = "https://w3fs.tainan.gov.tw/001/Upload/159/relfile/17515/4025050/5994213b-ed44-4c26-abc3-466ea164d1da.pdf#page=39"
+
+[[stop]]
+id = "安南區-135-36"
+addr = "安中路二段2巷117弄口"
+time = "16:10"
+stream = "recycling"
+original_days = [2, 6]
+days = [2, 4, 6]
+published = "2026-03-12"
+source_url = "https://w3fs.tainan.gov.tw/001/Upload/159/relfile/17515/4025050/5994213b-ed44-4c26-abc3-466ea164d1da.pdf#page=39"
+
+[[stop]]
+id = "安南區-135-37"
+addr = "安吉路一段290巷32弄77號"
+time = "16:12"
+stream = "recycling"
+original_days = [2, 6]
+days = [2, 4, 6]
+published = "2026-03-12"
+source_url = "https://w3fs.tainan.gov.tw/001/Upload/159/relfile/17515/4025050/5994213b-ed44-4c26-abc3-466ea164d1da.pdf#page=39"
+
+[[stop]]
+id = "安南區-135-38"
+addr = "安吉路一段290巷32弄50號"
+time = "16:14"
+stream = "recycling"
+original_days = [2, 6]
+days = [2, 4, 6]
+published = "2026-03-12"
+source_url = "https://w3fs.tainan.gov.tw/001/Upload/159/relfile/17515/4025050/5994213b-ed44-4c26-abc3-466ea164d1da.pdf#page=39"
+
+[[stop]]
+id = "安南區-135-39"
+addr = "安中路二段70號"
+time = "16:17"
+stream = "recycling"
+original_days = [2, 6]
+days = [2, 4, 6]
+published = "2026-03-12"
+source_url = "https://w3fs.tainan.gov.tw/001/Upload/159/relfile/17515/4025050/5994213b-ed44-4c26-abc3-466ea164d1da.pdf#page=39"
+
+[[stop]]
+id = "安南區-135-40"
+addr = "安吉路一段236號"
+time = "16:20"
+stream = "recycling"
+original_days = [2, 6]
+days = [2, 4, 6]
+published = "2026-03-12"
+source_url = "https://w3fs.tainan.gov.tw/001/Upload/159/relfile/17515/4025050/5994213b-ed44-4c26-abc3-466ea164d1da.pdf#page=39"
+
+[[stop]]
+id = "安南區-135-41"
+addr = "安吉路一段490號"
+time = "16:24"
+stream = "recycling"
+original_days = [2, 6]
+days = [2, 4, 6]
+published = "2026-03-12"
+source_url = "https://w3fs.tainan.gov.tw/001/Upload/159/relfile/17515/4025050/5994213b-ed44-4c26-abc3-466ea164d1da.pdf#page=39"
+
+[[stop]]
+id = "安南區-135-42"
+addr = "安吉路一段560號"
+time = "16:27"
+stream = "recycling"
+original_days = [2, 6]
+days = [2, 4, 6]
+published = "2026-03-12"
+source_url = "https://w3fs.tainan.gov.tw/001/Upload/159/relfile/17515/4025050/5994213b-ed44-4c26-abc3-466ea164d1da.pdf#page=39"
+
+[[stop]]
+id = "安南區-135-43"
+addr = "安吉路二段136號"
+time = "16:30"
+stream = "recycling"
+original_days = [2, 6]
+days = [2, 4, 6]
+published = "2026-03-12"
+source_url = "https://w3fs.tainan.gov.tw/001/Upload/159/relfile/17515/4025050/5994213b-ed44-4c26-abc3-466ea164d1da.pdf#page=39"
+
+[[stop]]
+id = "安南區-135-44"
+addr = "長和路二段140巷43弄口"
+time = "18:23"
+stream = "recycling"
+original_days = [2, 6]
+days = [2, 4, 6]
+published = "2026-03-12"
+source_url = "https://w3fs.tainan.gov.tw/001/Upload/159/relfile/17515/4025050/5994213b-ed44-4c26-abc3-466ea164d1da.pdf#page=38"
+
+[[stop]]
+id = "安南區-135-45"
+addr = "安和路五段84巷56號"
+time = "18:26"
+stream = "recycling"
+original_days = [2, 6]
+days = [2, 4, 6]
+published = "2026-03-12"
+source_url = "https://w3fs.tainan.gov.tw/001/Upload/159/relfile/17515/4025050/5994213b-ed44-4c26-abc3-466ea164d1da.pdf#page=38"
+
+[[stop]]
+id = "安南區-135-46"
+addr = "長和路二段140巷185弄50號"
+time = "18:31"
+stream = "recycling"
+original_days = [2, 6]
+days = [2, 4, 6]
+published = "2026-03-12"
+source_url = "https://w3fs.tainan.gov.tw/001/Upload/159/relfile/17515/4025050/5994213b-ed44-4c26-abc3-466ea164d1da.pdf#page=38"
+
+[[stop]]
+id = "安南區-135-47"
+addr = "安和路五段336巷27弄19號"
+time = "18:39"
+stream = "recycling"
+original_days = [2, 6]
+days = [2, 4, 6]
+published = "2026-03-12"
+source_url = "https://w3fs.tainan.gov.tw/001/Upload/159/relfile/17515/4025050/5994213b-ed44-4c26-abc3-466ea164d1da.pdf#page=38"
+
+[[stop]]
+id = "安南區-135-48"
+addr = "安和路六段20巷106弄口"
+time = "18:41"
+stream = "recycling"
+original_days = [2, 6]
+days = [2, 4, 6]
+published = "2026-03-12"
+source_url = "https://w3fs.tainan.gov.tw/001/Upload/159/relfile/17515/4025050/5994213b-ed44-4c26-abc3-466ea164d1da.pdf#page=38"
+
+[[stop]]
+id = "安南區-135-49"
+addr = "安和路六段20巷131弄口"
+time = "18:43"
+stream = "recycling"
+original_days = [2, 6]
+days = [2, 4, 6]
+published = "2026-03-12"
+source_url = "https://w3fs.tainan.gov.tw/001/Upload/159/relfile/17515/4025050/5994213b-ed44-4c26-abc3-466ea164d1da.pdf#page=38"
+
+[[stop]]
+id = "安南區-135-50"
+addr = "安昌街85巷97弄口"
+time = "18:46"
+stream = "recycling"
+original_days = [2, 6]
+days = [2, 4, 6]
+published = "2026-03-12"
+source_url = "https://w3fs.tainan.gov.tw/001/Upload/159/relfile/17515/4025050/5994213b-ed44-4c26-abc3-466ea164d1da.pdf#page=38"
+
+[[stop]]
+id = "安南區-135-51"
+addr = "安和路六段20巷120弄50號前"
+time = "18:49"
+stream = "recycling"
+original_days = [2, 6]
+days = [2, 4, 6]
+published = "2026-03-12"
+source_url = "https://w3fs.tainan.gov.tw/001/Upload/159/relfile/17515/4025050/5994213b-ed44-4c26-abc3-466ea164d1da.pdf#page=38"
+
+[[stop]]
+id = "安南區-135-52"
+addr = "安昌街85巷29號"
+time = "18:52"
+stream = "recycling"
+original_days = [2, 6]
+days = [2, 4, 6]
+published = "2026-03-12"
+source_url = "https://w3fs.tainan.gov.tw/001/Upload/159/relfile/17515/4025050/5994213b-ed44-4c26-abc3-466ea164d1da.pdf#page=38"
+
+[[stop]]
+id = "安南區-135-53"
+addr = "安昌街79號"
+time = "18:55"
+stream = "recycling"
+original_days = [2, 6]
+days = [2, 4, 6]
+published = "2026-03-12"
+source_url = "https://w3fs.tainan.gov.tw/001/Upload/159/relfile/17515/4025050/5994213b-ed44-4c26-abc3-466ea164d1da.pdf#page=38"
+
+[[stop]]
+id = "安南區-135-54"
+addr = "安昌街19巷口"
+time = "18:57"
+stream = "recycling"
+original_days = [2, 6]
+days = [2, 4, 6]
+published = "2026-03-12"
+source_url = "https://w3fs.tainan.gov.tw/001/Upload/159/relfile/17515/4025050/5994213b-ed44-4c26-abc3-466ea164d1da.pdf#page=38"
+
+[[stop]]
+id = "安南區-135-55"
+addr = "安和路五段171巷32號"
+time = "19:00"
+stream = "recycling"
+original_days = [2, 6]
+days = [2, 4, 6]
+published = "2026-03-12"
+source_url = "https://w3fs.tainan.gov.tw/001/Upload/159/relfile/17515/4025050/5994213b-ed44-4c26-abc3-466ea164d1da.pdf#page=38"
+
+[[stop]]
+id = "安南區-135-56"
+addr = "安和路五段171巷72號"
+time = "19:04"
+stream = "recycling"
+original_days = [2, 6]
+days = [2, 4, 6]
+published = "2026-03-12"
+source_url = "https://w3fs.tainan.gov.tw/001/Upload/159/relfile/17515/4025050/5994213b-ed44-4c26-abc3-466ea164d1da.pdf#page=38"
+
+[[stop]]
+id = "安南區-135-57"
+addr = "安和路五段171巷92號"
+time = "19:06"
+stream = "recycling"
+original_days = [2, 6]
+days = [2, 4, 6]
+published = "2026-03-12"
+source_url = "https://w3fs.tainan.gov.tw/001/Upload/159/relfile/17515/4025050/5994213b-ed44-4c26-abc3-466ea164d1da.pdf#page=38"
+
+[[stop]]
+id = "安南區-135-58"
+addr = "安和路五段171巷116弄口"
+time = "19:08"
+stream = "recycling"
+original_days = [2, 6]
+days = [2, 4, 6]
+published = "2026-03-12"
+source_url = "https://w3fs.tainan.gov.tw/001/Upload/159/relfile/17515/4025050/5994213b-ed44-4c26-abc3-466ea164d1da.pdf#page=38"
+
+[[stop]]
+id = "安南區-135-59"
+addr = "北安路四段420巷31號邊"
+time = "19:10"
+stream = "recycling"
+original_days = [2, 6]
+days = [2, 4, 6]
+published = "2026-03-12"
+source_url = "https://w3fs.tainan.gov.tw/001/Upload/159/relfile/17515/4025050/5994213b-ed44-4c26-abc3-466ea164d1da.pdf#page=38"
+
+[[stop]]
+id = "安南區-135-60"
+addr = "北安路四段548巷10弄口"
+time = "19:13"
+stream = "recycling"
+original_days = [2, 6]
+days = [2, 4, 6]
+published = "2026-03-12"
+source_url = "https://w3fs.tainan.gov.tw/001/Upload/159/relfile/17515/4025050/5994213b-ed44-4c26-abc3-466ea164d1da.pdf#page=38"
+
+[[stop]]
+id = "安南區-135-61"
+addr = "安和路五段269巷11號旁"
+time = "19:16"
+stream = "recycling"
+original_days = [2, 6]
+days = [2, 4, 6]
+published = "2026-03-12"
+source_url = "https://w3fs.tainan.gov.tw/001/Upload/159/relfile/17515/4025050/5994213b-ed44-4c26-abc3-466ea164d1da.pdf#page=38"
+
+[[stop]]
+id = "安南區-135-62"
+addr = "安和路五段305號前"
+time = "19:20"
+stream = "recycling"
+original_days = [2, 6]
+days = [2, 4, 6]
+published = "2026-03-12"
+source_url = "https://w3fs.tainan.gov.tw/001/Upload/159/relfile/17515/4025050/5994213b-ed44-4c26-abc3-466ea164d1da.pdf#page=38"
+
+[[stop]]
+id = "安南區-135-63"
+addr = "安和路五段231號前"
+time = "19:22"
+stream = "recycling"
+original_days = [2, 6]
+days = [2, 4, 6]
+published = "2026-03-12"
+source_url = "https://w3fs.tainan.gov.tw/001/Upload/159/relfile/17515/4025050/5994213b-ed44-4c26-abc3-466ea164d1da.pdf#page=38"
+
+[[stop]]
+id = "安南區-135-64"
+addr = "安和路五段137號前"
+time = "19:25"
+stream = "recycling"
+original_days = [2, 6]
+days = [2, 4, 6]
+published = "2026-03-12"
+source_url = "https://w3fs.tainan.gov.tw/001/Upload/159/relfile/17515/4025050/5994213b-ed44-4c26-abc3-466ea164d1da.pdf#page=38"
+
+[[stop]]
+id = "安南區-135-65"
+addr = "長和路街四段186巷口"
+time = "19:31"
+stream = "recycling"
+original_days = [2, 6]
+days = [2, 4, 6]
+published = "2026-03-12"
+source_url = "https://w3fs.tainan.gov.tw/001/Upload/159/relfile/17515/4025050/5994213b-ed44-4c26-abc3-466ea164d1da.pdf#page=38"
+
+[[stop]]
+id = "安南區-135-66"
+addr = "長和路街四段200巷口"
+time = "19:35"
+stream = "recycling"
+original_days = [2, 6]
+days = [2, 4, 6]
+published = "2026-03-12"
+source_url = "https://w3fs.tainan.gov.tw/001/Upload/159/relfile/17515/4025050/5994213b-ed44-4c26-abc3-466ea164d1da.pdf#page=38"
+
+[[stop]]
+id = "安南區-135-67"
+addr = "長和路街四段231巷口"
+time = "19:37"
+stream = "recycling"
+original_days = [2, 6]
+days = [2, 4, 6]
+published = "2026-03-12"
+source_url = "https://w3fs.tainan.gov.tw/001/Upload/159/relfile/17515/4025050/5994213b-ed44-4c26-abc3-466ea164d1da.pdf#page=38"
+
+[[stop]]
+id = "安南區-135-68"
+addr = "長和路街四段231巷60弄與251巷交叉口"
+time = "19:39"
+stream = "recycling"
+original_days = [2, 6]
+days = [2, 4, 6]
+published = "2026-03-12"
+source_url = "https://w3fs.tainan.gov.tw/001/Upload/159/relfile/17515/4025050/5994213b-ed44-4c26-abc3-466ea164d1da.pdf#page=38"
+
+[[stop]]
+id = "安南區-135-69"
+addr = "本原街一段160號大廟前"
+time = "19:46"
+stream = "recycling"
+original_days = [2, 6]
+days = [2, 4, 6]
+published = "2026-03-12"
+source_url = "https://w3fs.tainan.gov.tw/001/Upload/159/relfile/17515/4025050/5994213b-ed44-4c26-abc3-466ea164d1da.pdf#page=38"
+
+[[stop]]
+id = "安南區-135-70"
+addr = "本原街一段195巷46號"
+time = "19:49"
+stream = "recycling"
+original_days = [2, 6]
+days = [2, 4, 6]
+published = "2026-03-12"
+source_url = "https://w3fs.tainan.gov.tw/001/Upload/159/relfile/17515/4025050/5994213b-ed44-4c26-abc3-466ea164d1da.pdf#page=38"
+
+[[stop]]
+id = "安南區-135-71"
+addr = "本原街一段195巷80弄口"
+time = "19:51"
+stream = "recycling"
+original_days = [2, 6]
+days = [2, 4, 6]
+published = "2026-03-12"
+source_url = "https://w3fs.tainan.gov.tw/001/Upload/159/relfile/17515/4025050/5994213b-ed44-4c26-abc3-466ea164d1da.pdf#page=39"
+
+[[stop]]
+id = "安南區-135-72"
+addr = "本原街一段195巷98號"
+time = "19:53"
+stream = "recycling"
+original_days = [2, 6]
+days = [2, 4, 6]
+published = "2026-03-12"
+source_url = "https://w3fs.tainan.gov.tw/001/Upload/159/relfile/17515/4025050/5994213b-ed44-4c26-abc3-466ea164d1da.pdf#page=39"
+
+[[stop]]
+id = "安南區-135-73"
+addr = "本原街一段195巷85弄7之3號聖安宮"
+time = "19:55"
+stream = "recycling"
+original_days = [2, 6]
+days = [2, 4, 6]
+published = "2026-03-12"
+source_url = "https://w3fs.tainan.gov.tw/001/Upload/159/relfile/17515/4025050/5994213b-ed44-4c26-abc3-466ea164d1da.pdf#page=39"
+
+[[stop]]
+id = "安南區-135-74"
+addr = "本原街一段195巷94弄口"
+time = "19:58"
+stream = "recycling"
+original_days = [2, 6]
+days = [2, 4, 6]
+published = "2026-03-12"
+source_url = "https://w3fs.tainan.gov.tw/001/Upload/159/relfile/17515/4025050/5994213b-ed44-4c26-abc3-466ea164d1da.pdf#page=39"
+
+[[stop]]
+id = "安南區-135-75"
+addr = "本原街一段287巷口"
+time = "20:00"
+stream = "recycling"
+original_days = [2, 6]
+days = [2, 4, 6]
+published = "2026-03-12"
+source_url = "https://w3fs.tainan.gov.tw/001/Upload/159/relfile/17515/4025050/5994213b-ed44-4c26-abc3-466ea164d1da.pdf#page=39"
+
+[[stop]]
+id = "安南區-135-76"
+addr = "本原街一段382巷口"
+time = "20:02"
+stream = "recycling"
+original_days = [2, 6]
+days = [2, 4, 6]
+published = "2026-03-12"
+source_url = "https://w3fs.tainan.gov.tw/001/Upload/159/relfile/17515/4025050/5994213b-ed44-4c26-abc3-466ea164d1da.pdf#page=39"
+
+[[stop]]
+id = "安南區-135-77"
+addr = "本原街一段408號前"
+time = "20:03"
+stream = "recycling"
+original_days = [2, 6]
+days = [2, 4, 6]
+published = "2026-03-12"
+source_url = "https://w3fs.tainan.gov.tw/001/Upload/159/relfile/17515/4025050/5994213b-ed44-4c26-abc3-466ea164d1da.pdf#page=39"
+
+[[stop]]
+id = "安南區-135-78"
+addr = "本原街一段440巷口"
+time = "20:04"
+stream = "recycling"
+original_days = [2, 6]
+days = [2, 4, 6]
+published = "2026-03-12"
+source_url = "https://w3fs.tainan.gov.tw/001/Upload/159/relfile/17515/4025050/5994213b-ed44-4c26-abc3-466ea164d1da.pdf#page=39"

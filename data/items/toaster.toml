@@ -1,0 +1,15 @@
+schema_version = 1
+id = "toaster"
+tags = ["appliance", "food-preparation", "household-equipment", "household-goods", "small-appliances"]
+
+[names]
+en = "Toaster"
+zh-Hant-TW = "烤麵包機"
+
+[aliases]
+en = ["bread toaster", "pop-up toaster"]
+zh-Hant-TW = ["烤吐司機", "烤土司機"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

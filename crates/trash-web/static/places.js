@@ -1,0 +1,714 @@
+import { wasteText, wasteLabel } from "./waste-types.js";
+import {
+  $,
+  state,
+  t,
+  local,
+  areaName,
+  esc,
+  url,
+  readLocal,
+  saveLocal,
+  icon,
+  today,
+  offsetDate,
+  weekdayLabel,
+  exception,
+} from "./common.js";
+import { sourceDates } from "./provenance.js";
+import * as gps from "./gps.js";
+import { districtCalendar } from "./collection-days.js";
+import { trackedLayer } from "./truck-map.js";
+import { distance, eligible, loadPlaceSnapshot } from "./stop-schedules.js";
+
+let generation = 0,
+  map,
+  layer,
+  clockTimer,
+  active,
+  geo = null;
+function stopPlaces() {
+  generation++;
+  active = null;
+  gps.pause();
+  clearInterval(clockTimer);
+  if (map) {
+    map.remove();
+    map = null;
+    layer = null;
+  }
+}
+function coordinates(r) {
+  return Number.isFinite(r.lat) && Number.isFinite(r.lon);
+}
+function taiwanTime() {
+  return new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Asia/Taipei",
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23",
+  }).format(new Date());
+}
+function link(area) {
+  const label = state.view === "bins" ? t("當地清運服務", "Local waste service") : t("官方垃圾車查詢", "Official tracker");
+  return `<a class="button" href="${url(area.tracker_url)}">${label} ↗</a>`;
+}
+const names = {
+  stops: ["收運站點", "Collection stops"],
+  facilities: ["限時收受點", "Timed household drop-offs"],
+  city_bin: ["市管行人垃圾桶", "City-managed litter bin"],
+  venue_bin: ["場館行人垃圾桶", "Venue-managed litter bin"],
+};
+function panelShell(p) {
+  const { area, isBins } = p;
+  const placePanel = `<section class="panel" id="place-panel"><p role="status">${t("載入資料中…", "Loading places…")}</p></section>`;
+  if (isBins)
+    return `<div class="page-title"><span class="eyebrow">${icon("pin")}${esc(areaName(area))}</span><h1>${t("公共垃圾桶", "Public bins")}</h1><p class="sub">${t("行人垃圾桶限收隨身垃圾。家戶垃圾請交垃圾車或限時收受點。", "Street litter only. Take household waste to a truck or timed drop-off.")}</p></div>${placePanel}`;
+  const hasMap = area.schedule || area.live;
+  const title = t("垃圾車地圖", "Truck map");
+  return `<div class="tracker-heading"><div><span class="eyebrow">${icon("pin")}${esc(areaName(area))}</span><h1>${title}</h1></div>
+      ${hasMap ? `<button id="map-locate">${icon("locate")} ${t("我的位置", "My location")}</button>` : ""}</div>
+      <section class="tracker-frame" aria-label="${title}">
+        <div id="live-box" class="tracker-status"></div>
+        ${
+          hasMap
+            ? `<div id="place-map" class="map truck-map" aria-label="${esc(areaName(area))} · ${title}"></div>
+        <div class="tracker-key"><div class="map-legend">
+          ${area.live ? `<span><i class="vehicle-key">${icon("truck")}</i>${t("最近回報", "Recent GPS")}</span>` : ""}
+          ${area.schedule ? `<span><i class="stop-key"></i><span id="stop-key-label">${t("預定站點", "Scheduled stop")}</span></span>` : ""}
+        </div></div>`
+            : ""
+        }
+      </section><section id="route-info"></section><p class="meta" id="map-feedback" role="status"></p>
+      <div id="vehicle-reports"></div>${placePanel}`;
+}
+function observationTime(row) {
+  return new Intl.DateTimeFormat(state.lang, {
+    timeZone: "Asia/Taipei",
+    dateStyle: "short",
+    timeStyle: "medium",
+  }).format(row.when);
+}
+function drawLive(refit = false) {
+  const p = active;
+  if (!p || p.isBins) return;
+  const info = p.live ?? { status: "unavailable" },
+    rows = info.rows || [],
+    now = Date.now();
+  const fresh = (row) =>
+    gps.freshObservation(row, p.feed?.min_interval_seconds || 600, now);
+  const query = p.liveQuery.trim().toLowerCase();
+  const matching = rows.filter(
+    (r) =>
+      !query ||
+      [r.id, r.route, r.address].join(" ").toLowerCase().includes(query),
+  );
+  p.liveMarkers = matching.filter(fresh);
+  const labels = {
+    loading: t("正在讀取市府 GPS…", "Requesting municipal GPS…"),
+    offline: t("裝置離線", "Device offline"),
+    paused: t("已暫停更新", "Updates paused"),
+    failed: t("暫時無法讀取即時車況", "Live feed temporarily unavailable"),
+    unavailable: t("本站無即時位置", "Live positions unavailable here"),
+    ok: !rows.length
+      ? t("目前無回報車輛", "No reporting vehicles")
+      : !matching.length
+        ? t("沒有符合的車輛", "No matching vehicles")
+        : p.liveMarkers.length
+          ? t(
+              `最近回報 ${p.liveMarkers.length} 輛`,
+              `${p.liveMarkers.length} recent GPS reports`,
+            )
+          : t("僅有歷史回報", "Only stale GPS reports"),
+  };
+  $("live-box").innerHTML =
+    `<span role="status" class="tracker-signal ${info.status === "ok" && p.liveMarkers.length ? "reporting" : ""}"><i></i>${esc(labels[info.status])}</span>${link(p.area)}`;
+  const reports = $("vehicle-reports");
+  if (rows.length) {
+    if (!$("vehicle-list-details")) {
+      reports.innerHTML = `<label class="tracker-search">${icon("search")}<input id="live-filter" type="search" aria-label="${t("車號、地址或路線", "Plate, address or route")}" placeholder="${t("搜尋車號、地址或路線", "Find a plate, address or route")}"></label>
+       <details class="tracker-details" id="vehicle-list-details"><summary><span>${t("車輛回報清單", "Vehicle reports")}</span><small id="vehicle-count"></small></summary><div class="details-body"><div id="live-list"></div><p class="source-line"><a href="${url(p.feed.catalog)}">${t("市府 GPS 資料", "Municipal GPS feed")}</a>${sourceDates(p.feed.catalog)}</p></div></details>`;
+      $("live-filter").value = p.liveQuery;
+      $("live-filter").oninput = (e) => {
+        p.liveQuery = e.target.value;
+        p.liveLimit = 25;
+        drawLive(true);
+      };
+    }
+    $("vehicle-count").textContent = matching.length;
+    const page = matching.slice(0, p.liveLimit);
+    $("live-list").innerHTML =
+      page
+        .map(
+          (r) =>
+            `<div class="place-row"><div><strong>${esc(r.id)}</strong> · ${wasteText(r.route)}<p>${esc(r.address)}</p><small>${esc(observationTime(r))} · ${fresh(r) ? t("最近回報", "Recent GPS fix") : t("歷史位置", "Stale GPS fix")}</small></div>${fresh(r) ? `<button data-gps="${esc(r.id)}">${t("地圖", "Map")}</button>` : ""}</div>`,
+        )
+        .join("") +
+      (matching.length > page.length
+        ? `<button id="more-trucks">${t("更多車輛", "More vehicles")}</button>`
+        : "");
+    if ($("more-trucks"))
+      $("more-trucks").onclick = () => {
+        p.liveLimit += 25;
+        drawLive();
+      };
+  } else reports.replaceChildren();
+  if (p.vehicles) {
+    p.vehicles.update(p.liveMarkers);
+    if (
+      p.liveMarkers.length &&
+      (refit || (!p.didFitVehicles && !p.userMoved))
+    ) {
+      p.vehicles.fit();
+      p.didFitVehicles = true;
+    }
+  }
+}
+
+async function showPlaces(guide, area) {
+  const id = ++generation,
+    isBins = state.view === "bins";
+  const cal = guide.calendars[area.id];
+  const feed = guide.live[area.live_source || area.fallback_live_source];
+  const p = {
+    area,
+    isBins,
+    feed,
+    cal,
+    allDates: false,
+    reportedStreams: guide.daily_routes?.[area.id]?.reported_streams,
+    mode: isBins ? "bins" : "stops",
+    q: "",
+    district: state.district,
+    village: state.village,
+    date: state.date || today(),
+    stream: state.stream,
+    days: state.days.split(",").filter(Boolean).map(Number),
+    onlySaved: false,
+    focus: isBins ? geo : null,
+    limit: 20,
+    page: 0,
+    list: [],
+    snap: null,
+    liveQuery: "",
+    liveLimit: 25,
+    liveMarkers: [],
+    guide,
+  };
+  active = p;
+  $("places").innerHTML = panelShell(p);
+  if (!isBins) {
+    if ($("place-map")) {
+      initMap(p);
+      $("map-locate").onclick = () => locate(p);
+    }
+    gps.attach(feed, (info) => {
+      if (active === p) {
+        p.live = info;
+        drawLive();
+      }
+    });
+    clockTimer = setInterval(() => {
+      if (!document.hidden && active === p) {
+        drawLive();
+        if (p.snap && p.mode === "stops") updateList(false);
+        checkReminders(p);
+      }
+    }, 60_000);
+  }
+  $("places").onclick = (e) => clickPlace(e, p);
+  if (isBins ? !area.bins : !area.schedule) {
+    $("place-panel").innerHTML = isBins
+      ? `<p>${t("當地垃圾桶清冊待確認。", "Local bin inventory unverified.")}</p>${link(area)}`
+      : `<p class="meta">${t("當地站點班表待確認。", "Local stop timetable unverified.")}</p>`;
+    return;
+  }
+  await loadMode(p, id);
+}
+async function loadMode(p, id = generation) {
+  const source =
+    p.mode === "facilities"
+      ? p.area.facilities_source
+      : p.isBins
+        ? p.area.bins_source
+        : p.area.schedule_source;
+  const attempt = Symbol();
+  p.attempt = attempt;
+  try {
+    const snap = await loadPlaceSnapshot(source);
+    if (id !== generation || p.attempt !== attempt) return;
+    p.snap = snap;
+    p.page = 0;
+    clearRoute(p);
+    if (p.isBins && map) {
+      map.remove();
+      map = null;
+    }
+    const districts = [...new Set(snap.records.map((r) => r.district))]
+      .filter(Boolean)
+      .sort((a, b) => a.localeCompare(b, "zh-TW"));
+    const opts = (value, label, current) =>
+      `<option value="${esc(value)}" ${value === current ? "selected" : ""}>${esc(label)}</option>`;
+    $("place-panel").innerHTML =
+      `${p.isBins ? "" : `<div class="row"><h2>${t(...names[p.mode])}</h2>${p.area.facilities_source ? `<button id="switch-mode">${p.mode === "stops" ? t(...names.facilities) : t(...names.stops)}</button>` : ""}</div>`}
+        <div class="filters"><label>${t("行政區", "District")}<select id="district">${opts("", t("全部行政區", "All districts"), p.district)}${districts.map((d) => opts(d, d, p.district)).join("")}</select></label>
+        <label>${p.isBins ? t("地址", "Address") : t("地址或路線", "Address or route")}<input id="place-query" type="search" value="${esc(p.q)}"></label>
+        ${p.mode === "stops" ? `<label>${t("收運日期", "Collection date")}<input id="date" type="date" value="${esc(p.date)}"></label><fieldset id="stream" class="material-filter"><legend>${t("收運類型", "Material")}</legend>${["", "general", "recycling", "food"].map(key =>
+          `<label><input type="radio" name="pickup-stream" value="${key}"${key === (p.stream || "") ? " checked" : ""}>${key ? wasteLabel(key) : t("全部類型", "All streams")}</label>`).join("")}</fieldset>` : ""}
+        ${p.mode === "stops" && p.reportedStreams ? `<button id="all-stop-dates" aria-pressed="false">${t("不限日期", "All dates")}</button>` : ""}
+        ${p.isBins ? `<label>${t("管理單位", "Inventory")}<select id="bin-kind">${opts("", t("全部", "Both inventories"), "")}${["city_bin", "venue_bin"].map((k) => opts(k, t(...names[k]), "")).join("")}</select></label>` : ""}
+        ${p.isBins ? `<button id="locate">${icon("locate")} ${t("我的位置", "Use my location")}</button>` : ""}
+        ${p.mode === "stops" ? `<button id="saved" aria-pressed="${p.onlySaved}">${icon("star")} ${t("已儲存站點", "Saved stops")}</button>` : ""}</div>
+        ${p.isBins ? `<p class="meta" id="geo-status" role="status"></p><div id="place-map" class="map" aria-label="${t("垃圾桶地圖", "Bin map")}"></div><p class="meta">${t("點地圖可依距離排序。開放時間待確認。", "Tap the map to sort by distance. Opening hours unverified.")}</p>` : ""}
+        <div id="service-note"></div>
+        ${p.isBins ? '<div id="listing"></div>' : `<details class="tracker-details" id="stop-list-details"><summary><span>${p.mode === "stops" ? t("站點班表", "Stop timetable") : t("收受點清單", "Drop-off list")}</span><small id="stop-count"></small></summary><div class="details-body" id="listing"></div></details>`}
+        <p id="reminder-state" class="meta" role="status"></p>
+        <p class="source-line">${esc(snap.publisher)} · <a href="${url(snap.catalog)}">${esc(snap.title)}</a> · <a href="${url(snap.license_url)}">${esc(snap.license)}</a>${sourceDates(snap.catalog)}</p>`;
+    $("district").onchange = (e) => {
+      p.district = e.target.value;
+      p.village = "";
+      p.page = 0;
+      updateList();
+    };
+    $("place-query").oninput = (e) => {
+      p.q = e.target.value;
+      p.page = 0;
+      updateList();
+    };
+    if ($("all-stop-dates")) $("all-stop-dates").onclick = () => {
+      p.allDates = !p.allDates;
+      p.page = 0;
+      $("date").disabled = p.allDates;
+      $("all-stop-dates").setAttribute("aria-pressed", String(p.allDates));
+      map?.closePopup();
+      updateList();
+    };
+    if ($("stream"))
+      $("stream").onchange = (e) => {
+        p.stream = e.target.value;
+        p.days = [];
+        p.page = 0;
+        updateList();
+      };
+    if ($("date"))
+      $("date").onchange = (e) => {
+        if (e.target.value) {
+          p.date = e.target.value;
+          p.page = 0;
+          updateList();
+        }
+      };
+    if ($("bin-kind"))
+      $("bin-kind").onchange = (e) => {
+        p.kind = e.target.value;
+        p.page = 0;
+        updateList();
+      };
+    if ($("switch-mode"))
+      $("switch-mode").onclick = () => {
+        p.mode = p.mode === "stops" ? "facilities" : "stops";
+        p.onlySaved = false;
+        p.q = "";
+        loadMode(p);
+      };
+    if ($("locate")) $("locate").onclick = () => locate(p);
+    if ($("saved"))
+      $("saved").onclick = () => {
+        p.onlySaved = !p.onlySaved;
+        $("saved").setAttribute("aria-pressed", p.onlySaved);
+        p.page = 0;
+        updateList();
+      };
+    if (p.isBins) initMap(p);
+    updateList();
+    checkReminders(p);
+  } catch (e) {
+    if (id !== generation || p.attempt !== attempt) return;
+    $("place-panel").innerHTML =
+      `<p role="alert">${t("班表或地點資料載入失敗。", "The local dataset could not be loaded.")}</p><button id="retry-data">${t("重試", "Retry")}</button> ${link(p.area)}`;
+    $("retry-data").onclick = () => loadMode(p);
+  }
+}
+
+function stopActions(r, saved, dated) {
+  return `<button data-route="${esc(r.route_id)}">${t("路線站序", "Route stops")}</button><button data-save="${esc(r.id)}" aria-pressed="${!!saved}">${icon("star")} ${saved ? t("已儲存", "Saved") : t("儲存", "Save")}</button>${dated ? `<button data-remind="${esc(r.id)}">${icon("clock")} ${t("提醒", "Remind")}</button>` : ""}`;
+}
+function stopEvidence(row) {
+  return Object.values(row.days_correction || {}).map(c => `<p><a href="${url(c.source_url)}">${t("更新班表", "Revised timetable")} · ${esc(c.published)}</a></p>`).join("");
+}
+function walkLink(r) {
+  const destination = coordinates(r) ? r.lat + "," + r.lon : r.addr;
+  return `<a class="button" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=walking&amp;destination=${encodeURIComponent(destination)}">${t("步行路線 ↗", "Walk here ↗")}</a>`;
+}
+function mapPopup(p, row, kind) {
+  const el = document.createElement("div");
+  el.className = "tracker-popup";
+  if (kind === "vehicle") {
+    el.innerHTML = `<span class="badge">${t("最近回報", "Recent GPS fix")}</span><h3>${esc(row.id)}</h3>
+       <p>${t("路線", "Route")} ${wasteText(row.route || "—")}</p><p>${esc(row.address)}</p>
+       <small>${esc(observationTime(row))} · ${t("臺灣時間", "Taiwan time")}</small>`;
+  } else {
+    const isStop = p.mode === "stops";
+    el.innerHTML = `<span class="badge">${isStop ? (p.allDates ? t("收運站點", "Collection stop") : t("預定站點", "Scheduled stop")) : t("限時收受點", "Timed drop-off")}</span><h3>${wasteText(row.addr)}</h3>
+       <p>${isStop ? `${esc(row.time)}${row.end_time ? "–" + esc(row.end_time) : ""} · ${wasteText(row.route)} ${esc(row.run || "")}` : esc(row.operator)}</p>
+       ${stopEvidence(row)}
+       ${row.note ? `<p>${wasteText(row.note)}</p>` : ""}
+       <div class="actions">${isStop ? stopActions(row, readLocal("stops", {})[p.area.id + "|" + row.id], !p.allDates) : ""}${walkLink(row)}</div><small data-popup-feedback role="status"></small>`;
+    el.addEventListener("click", (event) => {
+      if (event.target.closest("button")) {
+        event.stopPropagation();
+        clickPlace(event, p);
+      }
+    });
+  }
+  return el;
+}
+function clearRoute(p) {
+  if (p.routeLine) {
+    p.routeLine.remove();
+    p.routeLine = null;
+  }
+  if ($("route-info")) $("route-info").replaceChildren();
+}
+
+function initMap(p) {
+  if (!globalThis.L) return;
+  map = L.map("place-map", { scrollWheelZoom: false }).setView(
+    p.focus ||
+      { taichung: [24.15, 120.67], kaohsiung: [22.63, 120.3] }[p.area.id] || [
+        25.04, 121.54,
+      ],
+    12,
+  );
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    maxZoom: 19,
+    attribution:
+      '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>',
+  }).addTo(map);
+  layer = L.layerGroup().addTo(map);
+  if (!p.isBins) {
+    p.stops = trackedLayer(map, "stop", (row, kind) => mapPopup(p, row, kind));
+    p.vehicles = trackedLayer(map, "vehicle", (row, kind) =>
+      mapPopup(p, row, kind),
+    );
+    const preserveView = () => {
+      p.userMoved = true;
+    };
+    map
+      .getContainer()
+      .addEventListener("pointerdown", preserveView, { passive: true });
+    map.getContainer().addEventListener("keydown", preserveView);
+    return;
+  }
+  drawMarkers();
+  map.on("click", (e) => {
+    if (!p.snap) return;
+    p.focus = [e.latlng.lat, e.latlng.lng];
+    p.page = 0;
+    updateList(false);
+  });
+}
+function locate(p) {
+  const status = $(p.isBins ? "geo-status" : "map-feedback");
+  if (!navigator.geolocation) {
+    status.textContent = t(
+      "瀏覽器不支援定位。",
+      "Location unavailable in this browser.",
+    );
+    return;
+  }
+  status.textContent = t("正在取得位置…", "Locating…");
+  navigator.geolocation.getCurrentPosition(
+    (pos) => {
+      if (active !== p) return;
+      p.focus = geo = [pos.coords.latitude, pos.coords.longitude];
+      p.page = 0;
+      status.textContent = t("已依您的位置排序", "Sorted from your location");
+      if (!p.isBins && map) {
+        p.userMoved = true;
+        layer.clearLayers();
+        L.circleMarker(p.focus, {
+          radius: 6,
+          color: "#fff",
+          weight: 2,
+          fillColor: "#295bc0",
+          fillOpacity: 1,
+        })
+          .bindTooltip(t("我的位置", "My location"))
+          .addTo(layer);
+        map.setView(p.focus, 15);
+      }
+      if (p.snap) updateList(p.isBins);
+    },
+    () => {
+      if (active === p)
+        status.textContent = t(
+          "無法定位。請選行政區或點選地圖。",
+          "Location unavailable. Select a district or a map point.",
+        );
+    },
+    { timeout: 10000, maximumAge: 300000 },
+  );
+}
+function drawMarkers() {
+  if (!map || !active) return;
+  layer.clearLayers();
+  for (const row of active.list) {
+    if (!coordinates(row)) continue;
+    const label = document.createElement("span");
+    label.textContent = row.addr;
+    L.circleMarker([row.lat, row.lon], {
+      radius: 6,
+      weight: 2,
+      color: "#fff",
+      fillColor: "#1a6349",
+      fillOpacity: 1,
+    })
+      .addTo(layer)
+      .bindPopup(label);
+  }
+  if (active.focus)
+    L.circleMarker(active.focus, { radius: 5, color: "#345996" })
+      .bindTooltip(t("距離起點", "Distance origin"))
+      .addTo(layer);
+}
+function updateList(fit = true) {
+  const p = active;
+  if (!p?.snap || !$("listing")) return;
+  if ($("stop-key-label")) $("stop-key-label").textContent = p.mode === "facilities"
+    ? t("限時收受點", "Timed drop-off") : p.allDates ? t("收運站點", "Collection stop") : t("預定站點", "Scheduled stop");
+  const query = p.q
+    .trim()
+    .normalize("NFKC")
+    .toLowerCase()
+    .replaceAll("台", "臺");
+  const saved = readLocal("stops", {}),
+    ex = exception(districtCalendar(p.cal, p.district), p.date) || exception(p.cal, p.date);
+  const matching = p.snap.records.filter(
+    (r) =>
+      (!p.district || r.district === p.district) &&
+      (!p.village || r.village === p.village) &&
+      (!p.kind || r.kind === p.kind) &&
+      (!p.onlySaved || saved[p.area.id + "|" + r.id]) &&
+      (!query ||
+        [r.addr, r.route, r.route_id, r.operator, r.village, r.district]
+          .join(" ")
+          .normalize("NFKC")
+          .toLowerCase()
+          .replaceAll("台", "臺")
+          .includes(query)),
+  );
+  const time = taiwanTime(),
+    upcomingOnly = p.date === today();
+  const results =
+    p.mode === "stops" && p.allDates
+      ? matching.filter(r => !p.stream || r.days?.[p.stream === "general" ? "garbage" : p.stream]?.length)
+      : p.mode === "stops" ? matching.filter(
+          (r) =>
+            eligible(r, p.date, p.stream, p.days, p.cal, p.reportedStreams) &&
+            (!upcomingOnly || (r.end_time || r.time) >= time),
+        )
+      : matching;
+  const d = (r) => distance(...p.focus, r.lat, r.lon);
+  const ordered = p.focus
+    ? results
+        .map((r) => [r, d(r)])
+        .sort((a, b) => a[1] - b[1])
+        .map((a) => a[0])
+    : results
+        .slice()
+        .sort(
+          (a, b) =>
+            (a.time || "").localeCompare(b.time || "") ||
+            a.district.localeCompare(b.district, "zh-TW") ||
+            a.addr.localeCompare(b.addr, "zh-TW"),
+        );
+  const total = ordered.length;
+  p.page = Math.min(p.page, Math.max(0, Math.ceil(total / p.limit) - 1));
+  p.list = ordered.slice(p.page * p.limit, p.page * p.limit + p.limit);
+  const nextDate =
+    p.mode === "stops" && !p.allDates && !total && matching.length
+      ? Array.from({ length: 7 }, (_, i) => offsetDate(p.date, i + 1)).find(
+          (date) =>
+            matching.some((r) => eligible(r, date, p.stream, p.days, p.cal, p.reportedStreams)),
+        )
+      : null;
+  $("service-note").innerHTML =
+    (p.mode === "stops" && p.reportedStreams && p.stream && !p.reportedStreams.includes(p.stream === "general" ? "garbage" : p.stream)
+      ? `<p class="notice">${t("站點資料未列此類收運日。", "The stop dataset does not publish days for this material.")} ${link(p.area)}</p>` : "") +
+    (ex && p.mode === "stops" && !p.allDates
+      ? `<p class="notice">${wasteText(local(ex.note))} <a href="${url(ex.source_url)}">${t("官方公告", "Service notice")}</a>${sourceDates(ex.source_url)}</p>`
+      : "") +
+    (p.days.length && p.mode === "stops"
+      ? `<p class="meta">${t("此物品的收運日", "Collection days for this item")} · ${p.days.map(weekdayLabel).join(" / ")}</p>`
+      : "") +
+    (nextDate
+      ? `<p class="notice">${t("下次預定收運", "Next scheduled pickup")} <button data-date="${nextDate}">${nextDate} ${icon("arrow")}</button></p>`
+      : "");
+  $("listing").innerHTML =
+    `<div class="section-line"><h3>${total ? `${p.page * p.limit + 1}–${Math.min((p.page + 1) * p.limit, total)} / ${total}` : t("沒有符合的地點", "No matching locations")}</h3>${p.mode === "stops" ? `<span>${p.allDates ? t("不限日期 · 臺灣時間", "All dates · Taiwan time") : t("預定班表 · 臺灣時間", "Scheduled · Taiwan time")}</span>` : ""}</div>` +
+    p.list
+      .map((r) => {
+        const dist = p.focus && coordinates(r) ? Math.round(d(r)) : null;
+        const note =
+          r.kind === "timed_facility"
+            ? `${esc(r.operator || "")} · ${wasteText(r.note || t("開放時間未確認", "Hours unverified"))}`
+            : p.isBins
+              ? `${t(...names[r.kind])} · ${esc(r.operator)}`
+              : `${esc(r.time)}${r.end_time ? "–" + esc(r.end_time) : ""} · ${wasteText(r.route)} ${esc(r.run || "")}`;
+        return (
+          `<article class="place-row"><div><strong>${wasteText(r.addr)}</strong><p>${esc(r.district)} ${r.village ? esc(r.village) : ""}${dist !== null ? " · " + (dist >= 1000 ? (dist / 1000).toFixed(1) + " km" : dist + " m") : ""}</p><p>${note}</p>${r.note && r.kind !== "timed_facility" ? `<p>${wasteText(r.note)}</p>` : ""}</div><div class="actions">` +
+          (p.mode === "stops"
+            ? stopEvidence(r) + stopActions(r, saved[p.area.id + "|" + r.id], !p.allDates)
+            : "") +
+          walkLink(r) +
+          "</div></article>"
+        );
+      })
+      .join("") +
+    `<div class="filters">${p.page ? `<button data-page="-1">${t("上一頁", "Previous")}</button>` : ""}${(p.page + 1) * p.limit < total ? `<button data-page="1">${t("下一頁", "Next")}</button>` : ""}</div>`;
+  if (!p.isBins) {
+    if ($("stop-count"))
+      $("stop-count").textContent = total.toLocaleString(state.lang);
+    p.stops?.update(results);
+    if (fit) {
+      clearRoute(p);
+      if (!p.didFitVehicles || p.q || p.district || p.onlySaved) p.stops?.fit();
+    }
+    return;
+  }
+  drawMarkers();
+  if (fit && map) {
+    const coords = p.list.filter(coordinates).map((r) => [r.lat, r.lon]);
+    if (coords.length)
+      map.fitBounds(L.latLngBounds(coords), {
+        padding: [24, 24],
+        maxZoom: 16,
+        animate: false,
+      });
+  }
+}
+function clickPlace(e, p) {
+  const node = e.target.closest("button");
+  if (!node) return;
+  const d = node.dataset;
+  if (d.page) {
+    p.page += Number(d.page);
+    updateList(p.isBins);
+    $(p.isBins ? "place-map" : "stop-list-details")?.scrollIntoView({
+      block: "nearest",
+    });
+  }
+  if (d.date) {
+    p.date = d.date;
+    $("date").value = p.date;
+    updateList();
+  }
+  if (d.save) {
+    const key = p.area.id + "|" + d.save;
+    const saved = readLocal("stops", {});
+    if (saved[key]) delete saved[key];
+    else saved[key] = true;
+    saveLocal("stops", saved);
+    node.setAttribute("aria-pressed", !!saved[key]);
+    node.innerHTML =
+      icon("star") +
+      " " +
+      (saved[key] ? t("已儲存", "Saved") : t("儲存", "Save"));
+    updateList(false);
+  }
+  if (d.route) {
+    const rows = p.snap.records
+      .filter((r) => r.route_id === d.route)
+      .sort((a, b) => a.sequence - b.sequence || a.time.localeCompare(b.time));
+    clearRoute(p);
+    const routePoints = rows.filter(coordinates).map((r) => [r.lat, r.lon]);
+    if (map && routePoints.length) {
+      map.closePopup();
+      p.routeLine = L.polyline(routePoints, {
+        color: "#285248",
+        weight: 3,
+        dashArray: "7 6",
+        interactive: false,
+      }).addTo(map);
+      map.fitBounds(L.latLngBounds(routePoints), {
+        padding: [28, 28],
+        maxZoom: 16,
+        animate: false,
+      });
+    }
+    $("route-info").innerHTML =
+      `<div class="notice"><div class="row"><strong>${esc(rows[0]?.route)} · ${t("站序示意", "Scheduled stop sequence")}</strong><button data-collapse="1" aria-label="${t("關閉路線", "Close route")}">×</button></div><details><summary>${t("依序查看站點", "View ordered stops")} (${rows.length})</summary><ol>${rows.map((r) => `<li>${esc(r.time)} · ${wasteText(r.addr)}</li>`).join("")}</ol></details></div>`;
+    $("route-info").scrollIntoView({ block: "nearest" });
+  }
+  if (d.collapse) clearRoute(p);
+  if (d.gps && map) {
+    p.vehicles.open(d.gps);
+    $("place-map").scrollIntoView({ block: "center" });
+  }
+  if (d.remind) {
+    const row = p.snap?.records.find((r) => r.id === d.remind);
+    if (!row) return;
+    const key = p.area.id + "|" + p.date + "|" + row.id;
+    const reminders = readLocal("reminders", {});
+    const existing = !!reminders[key];
+    if (existing) delete reminders[key];
+    else
+      reminders[key] = {
+        area: p.area.id,
+        date: p.date,
+        time: row.time,
+        stop: row.id,
+        stream: p.stream,
+        days: p.days,
+      };
+    saveLocal("reminders", reminders);
+    $("reminder-state").textContent = existing
+      ? t("已取消提醒。", "Reminder removed.")
+      : t(
+          "請保持本頁開啟，預定收運前五分鐘提醒。再按可取消。",
+          "Keep this page open for a reminder five minutes before pickup. Press again to cancel.",
+        );
+    const feedback = node
+      .closest(".tracker-popup")
+      ?.querySelector("[data-popup-feedback]");
+    if (feedback) feedback.textContent = $("reminder-state").textContent;
+    checkReminders(p);
+  }
+}
+function checkReminders(p) {
+  if (!p.snap || p.mode !== "stops" || document.hidden) return;
+  const reminders = readLocal("reminders", {});
+  let changed = false;
+  for (const [key, entry] of Object.entries(reminders)) {
+    if (entry.date < today()) {
+      delete reminders[key];
+      changed = true;
+      continue;
+    }
+    if (entry.area !== p.area.id || entry.date !== today()) continue;
+    const row = p.snap.records.find((r) => r.id === entry.stop);
+    if (!row || !eligible(row, entry.date, entry.stream, entry.days, p.cal, p.reportedStreams)) {
+      delete reminders[key];
+      changed = true;
+      continue;
+    }
+    const delta =
+      Date.parse(entry.date + "T" + row.time + ":00+08:00") - Date.now();
+    if (delta < 0) {
+      delete reminders[key];
+      changed = true;
+      continue;
+    }
+    if (delta <= 300_000 && $("reminder-state")) {
+      $("reminder-state").textContent =
+        `${t("收運提醒", "Pickup reminder")} · ${row.time} · ${row.addr}`;
+      $("reminder-state").setAttribute("role", "alert");
+      delete reminders[key];
+      changed = true;
+    }
+  }
+  if (changed) saveLocal("reminders", reminders);
+}
+
+export { showPlaces, stopPlaces, eligible, distance };

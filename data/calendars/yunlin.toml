@@ -1,0 +1,272 @@
+area = "yunlin"
+route_dependent = true
+partial_week = true
+source_url = "https://www.ylepb.gov.tw/form/index.asp?Parser=2,6,61"
+scope = { zh-Hant-TW = "各鄉鎮市的清運時間與路線不同。請選擇所在地的鄉鎮市查看班表。", en = "Collection times and routes vary by township. Choose your township to see its timetable." }
+
+[[district]]
+name = "斗六市"
+name_en = "Douliu"
+weekdays = [1, 2, 4, 6]
+streams = ["garbage", "food", "recycling"]
+source_url = "https://clean-dl.yunlin.gov.tw/News_Content.aspx?n=9463&sms=15450&s=421594"
+scope = { zh-Hant-TW = "每週一、二、四、六垃圾車全線行駛並有資源回收車。", en = "Every route takes garbage and recyclables on Monday, Tuesday, Thursday and Saturday." }
+
+[[district.weekday_service]]
+days = [1, 2, 4, 6]
+streams = ["garbage", "food", "recycling"]
+source_url = "https://clean-dl.yunlin.gov.tw/cp.aspx?n=9464"
+scope = { zh-Hant-TW = "資收車隨垃圾車；將瀝乾廚餘倒入垃圾車後方的廚餘桶。", en = "Recycling trucks follow the garbage trucks. Drain food scraps and use the container on the back of the garbage truck." }
+
+[[district]]
+name = "斗南鎮"
+name_en = "Dounan"
+weekdays = [1, 2, 4, 5, 6]
+streams = ["garbage", "food", "recycling"]
+route_dependent = true
+source_url = "https://dounan.yunlin.gov.tw/cp.aspx?n=5471"
+scope = { zh-Hant-TW = "沿線垃圾、廚餘與回收週一、二、四、五、六。夜間定點週四沒有回收車；請先確認沿線或定點。", en = "Street garbage, food and recycling routes run Monday, Tuesday, Thursday, Friday and Saturday. Evening fixed stops have no recycling truck on Thursday." }
+
+[[district.weekday_service]]
+days = [1, 2, 5, 6]
+streams = ["garbage", "food", "recycling"]
+source_url = "https://dounan.yunlin.gov.tw/cp.aspx?n=5471"
+scope = { zh-Hant-TW = "沿線垃圾車後附廚餘桶；沿線與夜間定點均有回收車。", en = "Use the food bin behind street-route garbage trucks. Both street routes and evening fixed stops have recycling trucks." }
+
+[[district.weekday_service]]
+days = [4]
+streams = ["garbage", "food", "recycling"]
+source_url = "https://dounan.yunlin.gov.tw/cp.aspx?n=5471"
+scope = { zh-Hant-TW = "沿線仍收垃圾、廚餘與回收；夜間定點週四無回收車。", en = "Street routes take garbage, food scraps and recyclables. Evening fixed stops have no Thursday recycling truck." }
+
+[[district]]
+name = "北港鎮"
+name_en = "Beigang"
+weekdays = [1, 2, 4, 5, 6]
+streams = ["garbage", "food"]
+route_dependent = true
+source_url = "https://ws.yunlin.gov.tw/Download.ashx?n=5YyX5riv6Y6u5YWs5omA5riF5r2U6ZqK5pyN5YuZ6aCF55uu44CB5Z6D5Zy%2B5riF6YGL5pa55byP5Y%2BK5pmC6ZaTLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDk4L3JlbGZpbGUvMTIwOTAvNjk2Ni82NDExMWRiMC1mNjQxLTQ3YzItOTI1Mi03M2ZmMmNmY2UwZGIucGRm#page=1"
+scope = { zh-Hant-TW = "市區與郊區的垃圾、生廚餘及熟廚餘週一、二、四、五、六收運。資收車每週兩次，星期依路線。", en = "Urban and outlying routes take garbage and raw or cooked food scraps on Monday, Tuesday, Thursday, Friday and Saturday. Recycling runs twice a week according to route." }
+
+[[district]]
+name = "西螺鎮"
+name_en = "Xiluo"
+weekdays = [1, 2, 4, 5]
+streams = ["garbage", "recycling"]
+route_dependent = true
+partial_week = true
+source_url = "https://hsilo.yunlin.gov.tw/cp.aspx?n=26141"
+scope = { zh-Hant-TW = "公所總表與各線班表都列週一、二、四、五下午5時起出車；兩處對週末日期記載不同，出門前請向清潔隊確認。", en = "The township summary and individual route listings agree on Monday, Tuesday, Thursday and Friday from 17:00. They list different weekend days. Confirm weekend service with the cleaning team." }
+
+[[district]]
+name = "二崙鄉"
+name_en = "Erlun"
+weekdays = [1, 2, 4, 5, 6]
+streams = ["garbage", "food", "recycling"]
+route_dependent = true
+partial_week = true
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6111466518&ddsPageID=LINEINFO"
+scope = { zh-Hant-TW = "僅限 P64920001「18張犁活動中心」15:30 的班表，其他路線請另查。", en = "Published entry for 18張犁活動中心 at 15:30 on route P64920001. Check other routes separately." }
+
+[[district]]
+name = "元長鄉"
+name_en = "Yuanchang"
+weekdays = [1, 2, 4, 5, 7]
+streams = ["garbage", "food", "recycling"]
+route_dependent = true
+partial_week = true
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6591466970&ddsPageID=LINEINFO"
+scope = { zh-Hant-TW = "僅限 P65520001「長南村」17:30 的班表，其他路線請另查。", en = "Published entry for 長南村 at 17:30 on route P65520001. Check other routes separately." }
+
+[[district]]
+name = "口湖鄉"
+name_en = "Kouhu"
+weekdays = [1, 2, 4, 5, 6]
+streams = ["garbage", "recycling"]
+route_dependent = true
+source_url = "https://kouhu.yunlin.gov.tw/News_Content.aspx?n=22590&s=548551"
+scope = { zh-Hant-TW = "公所五條路線每週一、二、四、五、六收一般垃圾。資收分線每日輪流收；廚餘班次請依自己的站點。", en = "The township’s five routes collect garbage on Monday, Tuesday, Thursday, Friday and Saturday. Each recycling day serves a different route. Confirm food-scrap days for your stop." }
+
+[[district.weekday_service]]
+days = [1]
+streams = ["garbage", "recycling"]
+source_url = "https://kouhu.yunlin.gov.tw/News_Content.aspx?n=22590&s=548551"
+scope = { zh-Hant-TW = "一般垃圾依五線班表；本日的回收車只走椬梧線。", en = "Garbage follows the five route timetables. Recycling today serves only the Yiwu route." }
+
+[[district.weekday_service]]
+days = [2]
+streams = ["garbage", "recycling"]
+source_url = "https://kouhu.yunlin.gov.tw/News_Content.aspx?n=22590&s=548551"
+scope = { zh-Hant-TW = "一般垃圾依五線班表；本日的回收車只走下崙線。", en = "Garbage follows the five route timetables. Recycling today serves only the Xialun route." }
+
+[[district.weekday_service]]
+days = [4]
+streams = ["garbage", "recycling"]
+source_url = "https://kouhu.yunlin.gov.tw/News_Content.aspx?n=22590&s=548551"
+scope = { zh-Hant-TW = "一般垃圾依五線班表；本日的回收車只走口湖線。", en = "Garbage follows the five route timetables. Recycling today serves only the Kouhu route." }
+
+[[district.weekday_service]]
+days = [5]
+streams = ["garbage", "recycling"]
+source_url = "https://kouhu.yunlin.gov.tw/News_Content.aspx?n=22590&s=548551"
+scope = { zh-Hant-TW = "一般垃圾依五線班表；本日的回收車只走金湖線。", en = "Garbage follows the five route timetables. Recycling today serves only the Jinhu route." }
+
+[[district.weekday_service]]
+days = [6]
+streams = ["garbage", "recycling"]
+source_url = "https://kouhu.yunlin.gov.tw/News_Content.aspx?n=22590&s=548551"
+scope = { zh-Hant-TW = "一般垃圾依五線班表；本日的回收車只走頂湖線。", en = "Garbage follows the five route timetables. Recycling today serves only the Dinghu route." }
+
+[[district]]
+name = "古坑鄉"
+name_en = "Gukeng"
+weekdays = [1, 3, 5]
+streams = ["garbage", "food", "recycling"]
+route_dependent = true
+partial_week = true
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6731466251&ddsPageID=LINEINFO"
+scope = { zh-Hant-TW = "僅限 P64620001「古坑鄉公所停車場」17:25 的班表，其他路線請另查。", en = "Published entry for 古坑鄉公所停車場 at 17:25 on route P64620001. Check other routes separately." }
+
+[[district]]
+name = "臺西鄉"
+name_en = "Taixi"
+weekdays = [1, 2, 4, 5, 6]
+streams = ["garbage", "food", "recycling"]
+route_dependent = true
+partial_week = true
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6591465875&ddsPageID=LINEINFO"
+scope = { zh-Hant-TW = "僅限 P63620002「台西鄉公所」16:20 的班表，其他路線請另查。", en = "Published entry for 台西鄉公所 at 16:20 on route P63620002. Check other routes separately." }
+
+[[district]]
+name = "四湖鄉"
+name_en = "Sihu"
+weekdays = [1, 2, 4, 5, 6]
+streams = ["garbage", "food", "recycling"]
+route_dependent = true
+partial_week = true
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6351466899&ddsPageID=LINEINFO"
+scope = { zh-Hant-TW = "僅限 P65420001「市場巷(OK超商)」18:16 的班表，其他路線請另查。", en = "Published entry for 市場巷(OK超商) at 18:16 on route P65420001. Check other routes separately." }
+
+[[district.weekday_service]]
+days = [2, 4, 6]
+streams = ["garbage", "food"]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6351466899&ddsPageID=LINEINFO"
+scope = { zh-Hant-TW = "僅限 P65420001「市場巷(OK超商)」18:16 的班表，其他路線請另查。", en = "Published entry for 市場巷(OK超商) at 18:16 on route P65420001. Check other routes separately." }
+
+[[district]]
+name = "土庫鎮"
+name_en = "Tuku"
+weekdays = [1, 2, 4, 5, 6]
+streams = ["garbage", "food", "recycling"]
+route_dependent = true
+partial_week = true
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6971465732&ddsPageID=LINEINFO"
+scope = { zh-Hant-TW = "僅限 P63320001「土庫鎮公園」16:30 的班表，其他路線請另查。", en = "Published entry for 土庫鎮公園 at 16:30 on route P63320001. Check other routes separately." }
+
+[[district]]
+name = "大埤鄉"
+name_en = "Dapi"
+weekdays = [2, 4, 6]
+streams = ["garbage", "food", "recycling"]
+route_dependent = true
+partial_week = true
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6731465556&ddsPageID=LINEINFO"
+scope = { zh-Hant-TW = "僅限 P63120001「吉田村」17:15 的班表，其他路線請另查。", en = "Published entry for 吉田村 at 17:15 on route P63120001. Check other routes separately." }
+
+[[district]]
+name = "崙背鄉"
+name_en = "Lunbei"
+weekdays = [1, 3, 5]
+streams = ["garbage", "recycling"]
+route_dependent = true
+partial_week = true
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6111465918&ddsPageID=LINEINFO"
+scope = { zh-Hant-TW = "僅限 P63720001「阿勸村（阿勸、中厝）」17:00 的班表，其他路線請另查。", en = "Published entry for 阿勸村（阿勸、中厝） at 17:00 on route P63720001. Check other routes separately." }
+
+[[district]]
+name = "東勢鄉"
+name_en = "Dongshi"
+weekdays = [1, 2, 3, 4, 5, 6]
+streams = ["garbage", "food", "recycling"]
+route_dependent = true
+partial_week = true
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6111465813&ddsPageID=LINEINFO"
+scope = { zh-Hant-TW = "僅限 P63520001「新吉」17:00 的班表，其他路線請另查。", en = "Published entry for 新吉 at 17:00 on route P63520001. Check other routes separately." }
+
+[[district.weekday_service]]
+days = [1, 3, 5]
+streams = ["garbage", "food"]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6111465813&ddsPageID=LINEINFO"
+scope = { zh-Hant-TW = "僅限 P63520001「新吉」17:00 的班表，其他路線請另查。", en = "Published entry for 新吉 at 17:00 on route P63520001. Check other routes separately." }
+
+[[district]]
+name = "林內鄉"
+name_en = "Linnei"
+weekdays = [1, 2, 4, 5, 6]
+streams = ["garbage", "food", "recycling"]
+route_dependent = true
+partial_week = true
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6091466225&ddsPageID=LINEINFO"
+scope = { zh-Hant-TW = "僅限 P64320001「和興路25-1號」14:08 的班表，其他路線請另查。", en = "Published entry for 和興路25-1號 at 14:08 on route P64320001. Check other routes separately." }
+
+[[district]]
+name = "水林鄉"
+name_en = "Shuilin"
+weekdays = [2, 4, 6]
+streams = ["garbage", "food", "recycling"]
+route_dependent = true
+partial_week = true
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6731466756&ddsPageID=LINEINFO"
+scope = { zh-Hant-TW = "僅限 P65220002「西井活動中心」18:30 的班表，其他路線請另查。", en = "Published entry for 西井活動中心 at 18:30 on route P65220002. Check other routes separately." }
+
+[[district.weekday_service]]
+days = [6]
+streams = ["garbage", "food"]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6731466756&ddsPageID=LINEINFO"
+scope = { zh-Hant-TW = "僅限 P65220002「西井活動中心」18:30 的班表，其他路線請另查。", en = "Published entry for 西井活動中心 at 18:30 on route P65220002. Check other routes separately." }
+
+[[district]]
+name = "莿桐鄉"
+name_en = "Citong"
+weekdays = [1, 2, 4, 5, 6]
+streams = ["garbage", "food", "recycling"]
+route_dependent = true
+partial_week = true
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6611466368&ddsPageID=LINEINFO"
+scope = { zh-Hant-TW = "僅限 P64720002「莿桐中油加油站」16:30 的班表，其他路線請另查。", en = "Published entry for 莿桐中油加油站 at 16:30 on route P64720002. Check other routes separately." }
+
+[[district.weekday_service]]
+days = [1, 4, 6]
+streams = ["garbage", "food"]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6611466368&ddsPageID=LINEINFO"
+scope = { zh-Hant-TW = "僅限 P64720002「莿桐中油加油站」16:30 的班表，其他路線請另查。", en = "Published entry for 莿桐中油加油站 at 16:30 on route P64720002. Check other routes separately." }
+
+[[district]]
+name = "虎尾鎮"
+name_en = "Huwei"
+weekdays = [1, 2, 4, 5, 6]
+streams = ["garbage", "food", "recycling"]
+route_dependent = true
+partial_week = true
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6971465637&ddsPageID=LINEINFO"
+scope = { zh-Hant-TW = "僅限 P63220001「立仁里林森路與莊敬街口」16:25 的班表，其他路線請另查。", en = "Published entry for 立仁里林森路與莊敬街口 at 16:25 on route P63220001. Check other routes separately." }
+
+[[district]]
+name = "褒忠鄉"
+name_en = "Baozhong"
+weekdays = [1, 2, 4, 5, 6]
+streams = ["garbage", "food", "recycling"]
+route_dependent = true
+partial_week = true
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6471465782&ddsPageID=LINEINFO"
+scope = { zh-Hant-TW = "僅限 P63420002「褒忠公有零售市場」17:05 的班表，其他路線請另查。", en = "Published entry for 褒忠公有零售市場 at 17:05 on route P63420002. Check other routes separately." }
+
+[[district]]
+name = "麥寮鄉"
+name_en = "Mailiao"
+weekdays = [1, 2, 4, 5, 6]
+streams = ["garbage", "food", "recycling"]
+route_dependent = true
+partial_week = true
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6231466001&ddsPageID=LINEINFO"
+scope = { zh-Hant-TW = "僅限 P63820012「麥寮線（路線起始時間）」14:05 的班表，其他路線請另查。", en = "Published entry for 麥寮線（路線起始時間） at 14:05 on route P63820012. Check other routes separately." }

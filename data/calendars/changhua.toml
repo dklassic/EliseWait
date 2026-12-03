@@ -1,0 +1,422 @@
+area = "changhua"
+route_dependent = true
+partial_week = true
+source_url = "https://www.chepb.gov.tw/u4982386534729052667/z4TextList"
+scope = { zh-Hant-TW = "各鄉鎮市自行排班。先選鄉鎮，再確認是沿街路線或指定定點。", en = "Each township sets its own timetable. Select your township and check whether the entry is for a street route or a fixed stop." }
+
+[[exception]]
+dates = ["2026-09-27"]
+status = "special"
+source_url = "https://www.chepb.gov.tw/n15019075070729976858/ArticleContent"
+note = { zh-Hant-TW = "全縣暫停收運，僅彰化市定點照常服務。", en = "Collection is suspended across the county except at Changhua City’s fixed drop-off points." }
+
+[[district]]
+name = "彰化市"
+name_en = "Changhua City"
+weekdays = [1, 2, 3, 4, 5, 6, 7]
+streams = ["garbage", "recycling"]
+route_dependent = true
+source_url = "https://www.changhua.gov.tw/Content/62"
+scope = { zh-Hant-TW = "沿線垃圾與回收週一、二、四、五、六收運，國定假日停開。市公所另設五處晨間生活垃圾定點。", en = "Street collection runs on Monday, Tuesday, Thursday, Friday and Saturday except national holidays. The city also operates five morning household-garbage drop-offs." }
+
+[[district.weekday_service]]
+days = [1, 2, 4, 5, 6]
+streams = ["garbage", "recycling"]
+source_url = "https://www.changhua.gov.tw/Content/62"
+scope = { zh-Hant-TW = "沿線垃圾與回收，國定假日依公告；五處定點另收一般垃圾。", en = "Street routes take garbage and recyclables except on national holidays. The five fixed stops also take household garbage." }
+
+[[district.weekday_service]]
+days = [3, 7]
+streams = ["garbage"]
+source_url = "https://www.changhua.gov.tw/Content/62"
+scope = { zh-Hant-TW = "僅晨間定點，06:30–08:30 於三民路、中正路、中興路、清潔隊部及一德南路收生活垃圾。", en = "Morning drop-offs only, 06:30–08:30 on Sanmin Road, Zhongzheng Road, Zhongxing Road, at the cleaning-team office and on Yide South Road." }
+
+
+[[district.exception]]
+dates = ["2026-09-25"]
+status = "special"
+source_url = "https://www.chepb.gov.tw/n15019075070729976858/ArticleContent"
+note = { zh-Hant-TW = "中秋節彰化市沿街垃圾停收，請依公所定點收運公告。", en = "Changhua City suspends street collection for Mid-Autumn Festival. Check the city’s fixed drop-off points." }
+
+[[district]]
+name = "和美鎮"
+name_en = "Hemei"
+weekdays = [1, 2, 3, 4, 5, 6, 7]
+streams = ["garbage"]
+route_dependent = true
+partial_week = true
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6611488067&ddsPageID=LINEINFO"
+scope = { zh-Hant-TW = "限圖書館後方廣停三停車場（12:20）的中午定點，此站只收一般垃圾。其他站點請查自己的路線。", en = "Applies to the 12:20 midday stop in the Guangting 3 car park behind the library, which takes household garbage only. Check the timetable for other stops." }
+
+[[district]]
+name = "北斗鎮"
+name_en = "Beidou"
+weekdays = [1, 2, 3, 4, 5, 6]
+streams = ["garbage", "food", "recycling"]
+route_dependent = true
+partial_week = true
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6591462275&ddsPageID=LINEINFO"
+scope = { zh-Hant-TW = "限第1線興農路二段323巷82號（16:03）。其他站點請查自己的路線。", en = "Applies to the 16:03 stop at 82, Lane 323, Section 2, Xingnong Road on route 1. Check the timetable for other stops." }
+
+[[district.weekday_service]]
+days = [1, 3, 4]
+streams = ["garbage", "food", "recycling"]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6591462275&ddsPageID=LINEINFO"
+scope = { zh-Hant-TW = "限第1線興農路二段323巷82號（16:03）。其他站點請查自己的路線。", en = "Applies to the 16:03 stop at 82, Lane 323, Section 2, Xingnong Road on route 1. Check the timetable for other stops." }
+
+[[district.weekday_service]]
+days = [2, 5, 6]
+streams = ["garbage", "food"]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6591462275&ddsPageID=LINEINFO"
+scope = { zh-Hant-TW = "限第1線興農路二段323巷82號（16:03）。其他站點請查自己的路線。", en = "Applies to the 16:03 stop at 82, Lane 323, Section 2, Xingnong Road on route 1. Check the timetable for other stops." }
+
+
+[[district.exception]]
+dates = ["2026-09-25"]
+status = "suspended"
+source_url = "https://www.chepb.gov.tw/n15019075070729976858/ArticleContent"
+note = { zh-Hant-TW = "北斗鎮沿線及定點均暫停收運。", en = "Beidou suspends street and fixed-stop collection." }
+
+[[district.exception]]
+dates = ["2026-09-28"]
+status = "special"
+source_url = "https://www.chepb.gov.tw/n15019075070729976858/ArticleContent"
+note = { zh-Hant-TW = "北斗鎮定點停收；沿街收運請依各線班表。", en = "Beidou fixed stops are suspended. Check the separate street-route timetable." }
+
+[[district]]
+name = "員林市"
+name_en = "Yuanlin"
+weekdays = [1, 2, 4, 5, 6]
+streams = ["garbage"]
+route_dependent = true
+partial_week = true
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6851461544&ddsPageID=LINEINFO"
+scope = { zh-Hant-TW = "限十七份公園籃球場晨間定點（06:30–07:30），此班僅收一般垃圾。其他站點請查自己的路線。", en = "Applies to the 06:30–07:30 household-garbage drop-off at Shiqifen Park basketball court. Check the timetable for other stops." }
+
+[[district]]
+name = "溪湖鎮"
+name_en = "Xihu"
+weekdays = [1, 2, 3, 4, 5, 6]
+streams = ["garbage", "food", "recycling"]
+route_dependent = true
+partial_week = true
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6851461944&ddsPageID=LINEINFO"
+scope = { zh-Hant-TW = "限第一路線福安路78號（15:30）。其他站點請查自己的路線。", en = "Applies to the 15:30 stop at 78 Fu’an Road on route 1. Check the timetable for other stops." }
+
+[[district.weekday_service]]
+days = [2, 4, 6]
+streams = ["garbage", "food", "recycling"]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6851461944&ddsPageID=LINEINFO"
+scope = { zh-Hant-TW = "限第一路線福安路78號（15:30）。其他站點請查自己的路線。", en = "Applies to the 15:30 stop at 78 Fu’an Road on route 1. Check the timetable for other stops." }
+
+[[district.weekday_service]]
+days = [1, 3, 5]
+streams = ["garbage", "food"]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6851461944&ddsPageID=LINEINFO"
+scope = { zh-Hant-TW = "限第一路線福安路78號（15:30）。其他站點請查自己的路線。", en = "Applies to the 15:30 stop at 78 Fu’an Road on route 1. Check the timetable for other stops." }
+
+[[district]]
+name = "二林鎮"
+name_en = "Erlin"
+weekdays = [1, 4, 5]
+streams = ["garbage", "food", "recycling"]
+route_dependent = true
+partial_week = true
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6851462744&ddsPageID=LINEINFO"
+scope = { zh-Hant-TW = "僅限 N52620013「二溪路一段」17:05 的班表，其他路線請另查。", en = "Published entry for 二溪路一段 at 17:05 on route N52620013. Check other routes separately." }
+
+[[district.weekday_service]]
+days = [5]
+streams = ["garbage", "food"]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6851462744&ddsPageID=LINEINFO"
+scope = { zh-Hant-TW = "僅限 N52620013「二溪路一段」17:05 的班表，其他路線請另查。", en = "Published entry for 二溪路一段 at 17:05 on route N52620013. Check other routes separately." }
+
+[[district]]
+name = "二水鄉"
+name_en = "Ershui"
+weekdays = [1, 3, 5]
+streams = ["garbage", "food", "recycling"]
+route_dependent = true
+partial_week = true
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6611462968&ddsPageID=LINEINFO"
+scope = { zh-Hant-TW = "僅限 N53020009「戶政事務所」16:37 的班表，其他路線請另查。", en = "Published entry for 戶政事務所 at 16:37 on route N53020009. Check other routes separately." }
+
+[[district.weekday_service]]
+days = [3]
+streams = ["garbage", "food"]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6611462968&ddsPageID=LINEINFO"
+scope = { zh-Hant-TW = "僅限 N53020009「戶政事務所」16:37 的班表，其他路線請另查。", en = "Published entry for 戶政事務所 at 16:37 on route N53020009. Check other routes separately." }
+
+[[district]]
+name = "伸港鄉"
+name_en = "Shengang"
+weekdays = [1, 3, 5]
+streams = ["garbage", "food", "recycling"]
+route_dependent = true
+partial_week = true
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6971461332&ddsPageID=LINEINFO"
+scope = { zh-Hant-TW = "僅限 N50920001「仁愛路102巷24號巷口」17:46 的班表，其他路線請另查。", en = "Published entry for 仁愛路102巷24號巷口 at 17:46 on route N50920001. Check other routes separately." }
+
+[[district]]
+name = "埔心鄉"
+name_en = "Puxin"
+weekdays = [1, 2, 4, 5, 6]
+streams = ["garbage", "food", "recycling"]
+route_dependent = true
+partial_week = true
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6351461899&ddsPageID=LINEINFO"
+scope = { zh-Hant-TW = "僅限 N51320001「忠義北路76號」15:58 的班表，其他路線請另查。", en = "Published entry for 忠義北路76號 at 15:58 on route N51320001. Check other routes separately." }
+
+[[district.weekday_service]]
+days = [2, 5]
+streams = ["garbage", "food"]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6351461899&ddsPageID=LINEINFO"
+scope = { zh-Hant-TW = "僅限 N51320001「忠義北路76號」15:58 的班表，其他路線請另查。", en = "Published entry for 忠義北路76號 at 15:58 on route N51320001. Check other routes separately." }
+
+[[district]]
+name = "埔鹽鄉"
+name_en = "Puyan"
+weekdays = [1, 3, 5]
+streams = ["garbage", "food", "recycling"]
+route_dependent = true
+partial_week = true
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6591462075&ddsPageID=LINEINFO"
+scope = { zh-Hant-TW = "僅限 N51620002「彰化縣埔鹽鄉，國中路100巷33號」15:00 的班表，其他路線請另查。", en = "Published entry for 彰化縣埔鹽鄉，國中路100巷33號 at 15:00 on route N51620002. Check other routes separately." }
+
+[[district]]
+name = "埤頭鄉"
+name_en = "Pitou"
+weekdays = [1, 5]
+streams = ["garbage", "food", "recycling"]
+route_dependent = true
+partial_week = true
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6091462425&ddsPageID=LINEINFO"
+scope = { zh-Hant-TW = "僅限 N52320001「斗苑東路268號」16:17 的班表，其他路線請另查。", en = "Published entry for 斗苑東路268號 at 16:17 on route N52320001. Check other routes separately." }
+
+[[district.weekday_service]]
+days = [5]
+streams = ["garbage", "food"]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6091462425&ddsPageID=LINEINFO"
+scope = { zh-Hant-TW = "僅限 N52320001「斗苑東路268號」16:17 的班表，其他路線請另查。", en = "Published entry for 斗苑東路268號 at 16:17 on route N52320001. Check other routes separately." }
+
+[[district]]
+name = "大城鄉"
+name_en = "Dacheng"
+weekdays = [1]
+streams = ["garbage", "food", "recycling"]
+route_dependent = true
+partial_week = true
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6091462825&ddsPageID=LINEINFO"
+scope = { zh-Hant-TW = "僅限 N52730001「豐美活動中心」15:35 的班表，其他路線請另查。", en = "Published entry for 豐美活動中心 at 15:35 on route N52730001. Check other routes separately." }
+
+[[district]]
+name = "大村鄉"
+name_en = "Dacun"
+weekdays = [1, 2, 4, 5, 6]
+streams = ["garbage", "food", "recycling"]
+route_dependent = true
+partial_week = true
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6231462001&ddsPageID=LINEINFO"
+scope = { zh-Hant-TW = "僅限 N51520001「加錫社區活動中心」18:35 的班表，其他路線請另查。", en = "Published entry for 加錫社區活動中心 at 18:35 on route N51520001. Check other routes separately." }
+
+[[district.weekday_service]]
+days = [2, 5, 6]
+streams = ["garbage", "food"]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6231462001&ddsPageID=LINEINFO"
+scope = { zh-Hant-TW = "僅限 N51520001「加錫社區活動中心」18:35 的班表，其他路線請另查。", en = "Published entry for 加錫社區活動中心 at 18:35 on route N51520001. Check other routes separately." }
+
+[[district]]
+name = "永靖鄉"
+name_en = "Yongjing"
+weekdays = [1, 2, 3, 4, 5, 6]
+streams = ["garbage", "food", "recycling"]
+route_dependent = true
+partial_week = true
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6611461768&ddsPageID=LINEINFO"
+scope = { zh-Hant-TW = "僅限 N51220001「永久路口回轉」18:00 的班表，其他路線請另查。", en = "Published entry for 永久路口回轉 at 18:00 on route N51220001. Check other routes separately." }
+
+[[district.weekday_service]]
+days = [1, 4, 6]
+streams = ["garbage", "food"]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6611461768&ddsPageID=LINEINFO"
+scope = { zh-Hant-TW = "僅限 N51220001「永久路口回轉」18:00 的班表，其他路線請另查。", en = "Published entry for 永久路口回轉 at 18:00 on route N51220001. Check other routes separately." }
+
+[[district.weekday_service]]
+days = [3]
+streams = ["food"]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6611461768&ddsPageID=LINEINFO"
+scope = { zh-Hant-TW = "僅限 N51220001「永久路口回轉」18:00 的班表，其他路線請另查。", en = "Published entry for 永久路口回轉 at 18:00 on route N51220001. Check other routes separately." }
+
+[[district]]
+name = "溪州鄉"
+name_en = "Xizhou"
+weekdays = [1, 3, 5]
+streams = ["garbage", "food", "recycling"]
+route_dependent = true
+partial_week = true
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6351462594&ddsPageID=LINEINFO"
+scope = { zh-Hant-TW = "僅限 N52420001「彰化縣溪州鄉南充路21號」16:59 的班表，其他路線請另查。", en = "Published entry for 彰化縣溪州鄉南充路21號 at 16:59 on route N52420001. Check other routes separately." }
+
+[[district.weekday_service]]
+days = [5]
+streams = ["garbage", "food"]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6351462594&ddsPageID=LINEINFO"
+scope = { zh-Hant-TW = "僅限 N52420001「彰化縣溪州鄉南充路21號」16:59 的班表，其他路線請另查。", en = "Published entry for 彰化縣溪州鄉南充路21號 at 16:59 on route N52420001. Check other routes separately." }
+
+[[district]]
+name = "田中鎮"
+name_en = "Tianzhong"
+weekdays = [1, 2, 4, 5, 6]
+streams = ["garbage", "food", "recycling"]
+route_dependent = true
+partial_week = true
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6351462194&ddsPageID=LINEINFO"
+scope = { zh-Hant-TW = "僅限 N52020001「東閔路三段274號」16:10 的班表，其他路線請另查。", en = "Published entry for 東閔路三段274號 at 16:10 on route N52020001. Check other routes separately." }
+
+[[district.weekday_service]]
+days = [1, 5]
+streams = ["garbage", "food"]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6351462194&ddsPageID=LINEINFO"
+scope = { zh-Hant-TW = "僅限 N52020001「東閔路三段274號」16:10 的班表，其他路線請另查。", en = "Published entry for 東閔路三段274號 at 16:10 on route N52020001. Check other routes separately." }
+
+[[district.weekday_service]]
+days = [4]
+streams = ["garbage", "recycling"]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6351462194&ddsPageID=LINEINFO"
+scope = { zh-Hant-TW = "僅限 N52020001「東閔路三段274號」16:10 的班表，其他路線請另查。", en = "Published entry for 東閔路三段274號 at 16:10 on route N52020001. Check other routes separately." }
+
+[[district]]
+name = "田尾鄉"
+name_en = "Tianwei"
+weekdays = [1, 2, 4, 5, 6]
+streams = ["garbage", "food", "recycling"]
+route_dependent = true
+partial_week = true
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6731462356&ddsPageID=LINEINFO"
+scope = { zh-Hant-TW = "僅限 N52220002「田尾村(光復路三段)」17:35 的班表，其他路線請另查。", en = "Published entry for 田尾村(光復路三段) at 17:35 on route N52220002. Check other routes separately." }
+
+[[district]]
+name = "社頭鄉"
+name_en = "Shetou"
+weekdays = [1, 2, 4, 5, 6]
+streams = ["garbage", "food", "recycling"]
+route_dependent = true
+partial_week = true
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6111461613&ddsPageID=LINEINFO"
+scope = { zh-Hant-TW = "僅限 N51120001「信義三路(圖書館)」17:31 的班表，其他路線請另查。", en = "Published entry for 信義三路(圖書館) at 17:31 on route N51120001. Check other routes separately." }
+
+[[district.weekday_service]]
+days = [1, 2, 5]
+streams = ["garbage", "food"]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6111461613&ddsPageID=LINEINFO"
+scope = { zh-Hant-TW = "僅限 N51120001「信義三路(圖書館)」17:31 的班表，其他路線請另查。", en = "Published entry for 信義三路(圖書館) at 17:31 on route N51120001. Check other routes separately." }
+
+[[district]]
+name = "福興鄉"
+name_en = "Fuxing"
+weekdays = [1, 3, 5]
+streams = ["garbage", "food", "recycling"]
+route_dependent = true
+partial_week = true
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6231461001&ddsPageID=LINEINFO"
+scope = { zh-Hant-TW = "僅限 N50620004「員鹿路二段237巷巷道(福興文化廣場)」18:55 的班表，其他路線請另查。", en = "Published entry for 員鹿路二段237巷巷道(福興文化廣場) at 18:55 on route N50620004. Check other routes separately." }
+
+[[district]]
+name = "秀水鄉"
+name_en = "Xiushui"
+weekdays = [1, 2, 3, 4, 5, 6]
+streams = ["garbage", "food", "recycling"]
+route_dependent = true
+partial_week = true
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6091460625&ddsPageID=LINEINFO"
+scope = { zh-Hant-TW = "僅限 N50410001「枋林巷104號」13:30 的班表，其他路線請另查。", en = "Published entry for 枋林巷104號 at 13:30 on route N50410001. Check other routes separately." }
+
+[[district.weekday_service]]
+days = [1, 3, 5]
+streams = ["garbage", "food"]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6091460625&ddsPageID=LINEINFO"
+scope = { zh-Hant-TW = "僅限 N50410001「枋林巷104號」13:30 的班表，其他路線請另查。", en = "Published entry for 枋林巷104號 at 13:30 on route N50410001. Check other routes separately." }
+
+[[district]]
+name = "竹塘鄉"
+name_en = "Zhutang"
+weekdays = [1, 3, 5]
+streams = ["garbage", "food", "recycling"]
+route_dependent = true
+partial_week = true
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6351462699&ddsPageID=LINEINFO"
+scope = { zh-Hant-TW = "僅限 N52530003「竹塘村竹林路以南含竹五路」14:00 的班表，其他路線請另查。", en = "Published entry for 竹塘村竹林路以南含竹五路 at 14:00 on route N52530003. Check other routes separately." }
+
+[[district.weekday_service]]
+days = [3]
+streams = ["garbage", "food"]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6351462699&ddsPageID=LINEINFO"
+scope = { zh-Hant-TW = "僅限 N52530003「竹塘村竹林路以南含竹五路」14:00 的班表，其他路線請另查。", en = "Published entry for 竹塘村竹林路以南含竹五路 at 14:00 on route N52530003. Check other routes separately." }
+
+[[district]]
+name = "線西鄉"
+name_en = "Xianxi"
+weekdays = [1, 2, 3, 5, 6]
+streams = ["garbage", "food"]
+route_dependent = true
+partial_week = true
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6591461075&ddsPageID=LINEINFO"
+scope = { zh-Hant-TW = "僅限 N50710001「彰化縣線西鄉頂犁路691號」06:02 的班表，其他路線請另查。", en = "Published entry for 彰化縣線西鄉頂犁路691號 at 06:02 on route N50710001. Check other routes separately." }
+
+[[district]]
+name = "芬園鄉"
+name_en = "Fenyuan"
+weekdays = [1, 2, 3, 5, 6]
+streams = ["garbage", "food", "recycling"]
+route_dependent = true
+partial_week = true
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6111460213&ddsPageID=LINEINFO"
+scope = { zh-Hant-TW = "僅限 N50220001「彰南路三段403號」16:00 的班表，其他路線請另查。", en = "Published entry for 彰南路三段403號 at 16:00 on route N50220001. Check other routes separately." }
+
+[[district.weekday_service]]
+days = [2, 6]
+streams = ["garbage", "food"]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6111460213&ddsPageID=LINEINFO"
+scope = { zh-Hant-TW = "僅限 N50220001「彰南路三段403號」16:00 的班表，其他路線請另查。", en = "Published entry for 彰南路三段403號 at 16:00 on route N50220001. Check other routes separately." }
+
+[[district]]
+name = "花壇鄉"
+name_en = "Huatan"
+weekdays = [1, 3, 5]
+streams = ["garbage", "food", "recycling"]
+route_dependent = true
+partial_week = true
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6611460263&ddsPageID=LINEINFO"
+scope = { zh-Hant-TW = "僅限 N50320001「火車站」16:00 的班表，其他路線請另查。", en = "Published entry for 火車站 at 16:00 on route N50320001. Check other routes separately." }
+
+[[district.weekday_service]]
+days = [1, 3]
+streams = ["garbage", "food"]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6611460263&ddsPageID=LINEINFO"
+scope = { zh-Hant-TW = "僅限 N50320001「火車站」16:00 的班表，其他路線請另查。", en = "Published entry for 火車站 at 16:00 on route N50320001. Check other routes separately." }
+
+[[district]]
+name = "芳苑鄉"
+name_en = "Fangyuan"
+weekdays = [1, 2, 3, 4, 5, 6]
+streams = ["garbage", "food", "recycling"]
+route_dependent = true
+partial_week = true
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6091462920&ddsPageID=LINEINFO"
+scope = { zh-Hant-TW = "僅限 N52820003「三合村」16:00 的班表，其他路線請另查。", en = "Published entry for 三合村 at 16:00 on route N52820003. Check other routes separately." }
+
+[[district.weekday_service]]
+days = [3, 4]
+streams = ["garbage"]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6091462920&ddsPageID=LINEINFO"
+scope = { zh-Hant-TW = "僅限 N52820003「三合村」16:00 的班表，其他路線請另查。", en = "Published entry for 三合村 at 16:00 on route N52820003. Check other routes separately." }
+
+[[district]]
+name = "鹿港鎮"
+name_en = "Lukang"
+weekdays = [1, 4, 5]
+streams = ["garbage", "food", "recycling"]
+route_dependent = true
+partial_week = true
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6091460825&ddsPageID=LINEINFO"
+scope = { zh-Hant-TW = "僅限 N50520001「頂草路四段45巷308號」06:00 的班表，其他路線請另查。", en = "Published entry for 頂草路四段45巷308號 at 06:00 on route N50520001. Check other routes separately." }

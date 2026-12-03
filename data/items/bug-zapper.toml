@@ -1,0 +1,15 @@
+schema_version = 1
+id = "bug-zapper"
+tags = ["appliance", "household-equipment", "household-goods", "small-appliances"]
+
+[names]
+en = "Electric insect zapper"
+zh-Hant-TW = "捕蚊燈"
+
+[aliases]
+en = ["bug zapper", "mosquito lamp"]
+zh-Hant-TW = ["滅蚊燈", "電蚊燈"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

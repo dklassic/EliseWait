@@ -1,0 +1,18 @@
+schema_version = 1
+id = "dress"
+tags = ["clothing", "textile", "wearable-clothes"]
+
+[names]
+en = "Dress"
+zh-Hant-TW = "洋裝"
+
+[aliases]
+en = ["one-piece dress", "dresses"]
+zh-Hant-TW = ["連身裙", "連衣裙"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []
+
+[taiwanese]
+"洋裝" = ["iûnn-tsong"]

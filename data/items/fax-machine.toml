@@ -1,0 +1,15 @@
+schema_version = 1
+id = "fax-machine"
+tags = ["appliance", "communication-equipment", "electronics", "household-equipment", "household-goods", "small-appliances"]
+
+[names]
+en = "Fax machine"
+zh-Hant-TW = "傳真機"
+
+[aliases]
+en = ["facsimile machine"]
+zh-Hant-TW = ["家用傳真機"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

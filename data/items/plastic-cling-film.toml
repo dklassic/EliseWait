@@ -1,0 +1,15 @@
+schema_version = 1
+id = "plastic-cling-film"
+tags = ["film", "flexible-packaging", "food-packaging", "packaging", "plastic"]
+
+[names]
+en = "Plastic cling film"
+zh-Hant-TW = "保鮮膜"
+
+[aliases]
+en = ["plastic wrap", "clingfilm", "cling wrap"]
+zh-Hant-TW = ["塑膠保鮮膜", "食物保鮮膜"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

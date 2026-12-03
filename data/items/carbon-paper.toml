@@ -1,0 +1,18 @@
+schema_version = 1
+id = "carbon-paper"
+tags = ["paper", "stationery", "treated-paper"]
+
+[names]
+en = "Carbon paper"
+zh-Hant-TW = "複寫紙"
+
+[aliases]
+en = ["carbon copy paper", "carbon sheet"]
+zh-Hant-TW = ["複寫用紙"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []
+
+[taiwanese]
+"𪐞紙" = ["tòo-tsuá"]

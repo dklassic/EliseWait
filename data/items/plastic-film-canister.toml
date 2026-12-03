@@ -1,0 +1,15 @@
+schema_version = 1
+id = "plastic-film-canister"
+tags = ["container", "household-goods", "packaging", "plastic", "rigid-packaging", "rigid-plastic-goods"]
+
+[names]
+en = "Plastic film canister"
+zh-Hant-TW = "塑膠底片盒"
+
+[aliases]
+en = ["35mm film canister", "plastic film pot"]
+zh-Hant-TW = ["軟片盒", "底片罐"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

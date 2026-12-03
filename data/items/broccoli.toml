@@ -1,0 +1,15 @@
+schema_version = 1
+id = "broccoli"
+tags = ["food", "food-scrap", "raw-vegetables", "vegetable"]
+
+[names]
+en = "Broccoli"
+zh-Hant-TW = "青花菜"
+
+[aliases]
+en = ["broccoli florets"]
+zh-Hant-TW = ["綠花椰菜"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

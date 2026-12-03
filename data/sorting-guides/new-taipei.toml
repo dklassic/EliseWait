@@ -1,0 +1,239 @@
+area = "new-taipei"
+reviewed = 2026-12-03
+verdicts_from = 2026-12-03
+
+[[choice]]
+id = "paper"
+tags = ["paper"]
+label = { zh-Hant-TW = "紙張、紙板或紙容器", en = "Paper, cardboard or a paper container" }
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+
+[[choice]]
+id = "plain-paper"
+tags = ["paper", "plain-paper"]
+parent = "paper"
+label = { zh-Hant-TW = "乾淨紙張、信封或紙箱", en = "Clean sheets, envelopes or boxes" }
+guidance = { zh-Hant-TW = "把乾淨紙箱壓平，與紙張、信封一起交回收車；飲料紙盒和紙便當盒另分紙容器。", en = "Flatten clean boxes and give them to the recycling crew with waste paper. Keep drink cartons and paper lunch boxes in the paper-container stream." }
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+action = "trucks"
+stream = "recycling"
+match_tags = ["plain-paper"]
+
+[[choice]]
+id = "paper-container"
+tags = ["paper", "paper-tableware", "food-packaging"]
+parent = "paper"
+label = { zh-Hant-TW = "紙碗、紙杯或飲料紙盒", en = "A disposable paper bowl, cup or carton" }
+guidance = { zh-Hant-TW = "取出吸管與剩食，擦拭或沖洗後按紙容器交回收車。", en = "Remove the straw and food. Rinse or wipe the cup, bowl or carton and give it to the recycling truck as a paper container." }
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+action = "trucks"
+
+[[choice]]
+id = "treated-paper"
+tags = ["paper", "treated-paper", "adhesive"]
+parent = "paper"
+label = { zh-Hant-TW = "感熱紙收據、貼紙底襯或護貝紙", en = "Thermal till slip, sticker backing or laminated sheet" }
+guidance = { zh-Hant-TW = "這些特殊加工紙裝新北市專用垃圾袋，交垃圾車。", en = "Put these treated papers in a designated New Taipei garbage bag for the garbage truck." }
+source_url = "https://recycle.ntpc.gov.tw/Article/Content/336ab8a9cbe448ee9306d2895b59702d"
+action = "trucks"
+
+[[choice]]
+id = "food"
+tags = ["food"]
+label = { zh-Hant-TW = "剩食或備料殘渣", en = "Leftovers or food-preparation scraps" }
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category43"
+
+[[choice]]
+id = "food-scraps"
+tags = ["food", "food-scrap", "vegetable"]
+parent = "food"
+label = { zh-Hant-TW = "蔬果或煮熟的剩菜飯", en = "Vegetables, fruit or cooked leftovers" }
+guidance = { zh-Hant-TW = "可回收的蔬果與熟食瀝水後，倒進垃圾車的廚餘桶。家戶廚餘免分生熟。", en = "Drain accepted scraps and empty them into the truck’s food-waste bucket. Household raw and cooked scraps share one bucket." }
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category43"
+action = "trucks"
+stream = "food"
+listed_items = ["guava", "tofu", "peanut-shell", "mango-stone", "apple", "banana", "grape", "strawberry", "watermelon", "pineapple", "papaya", "mango", "pear", "wax-apple", "dragon-fruit", "cabbage", "spinach", "cauliflower"]
+items = ["banana-peel"]
+match_tags = ["soft-fruit", "raw-leaves", "raw-vegetables"]
+
+[[choice]]
+id = "food-excluded"
+tags = ["food", "bones"]
+parent = "food"
+label = { zh-Hant-TW = "未煮過的生肉、內臟或動物骨頭", en = "Uncooked meat, raw organs or animal bones" }
+guidance = { zh-Hant-TW = "未煮過的生肉、內臟及動物骨頭請裝專用垃圾袋，交垃圾車。", en = "Put raw meat, raw organs and animal bones in a designated garbage bag and hand it to the garbage truck." }
+source_url = "https://www.epd.ntpc.gov.tw/StaticPage/food-waste"
+action = "trucks"
+stream = "general"
+listed_items = ["animal-bones"]
+
+[[choice]]
+id = "glass"
+tags = ["glass"]
+label = { zh-Hant-TW = "玻璃或外觀相似的器皿", en = "Glass or something that looks like glass" }
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+
+[[choice]]
+id = "glass-container"
+tags = ["container", "glass", "food"]
+parent = "glass"
+label = { zh-Hant-TW = "玻璃罐或玻璃保鮮盒", en = "A glass jar or food container" }
+guidance = { zh-Hant-TW = "倒空洗淨後，將玻璃器皿分開交給回收人員。", en = "Empty and clean it. Keep the glass separate and hand it directly to the recycling crew." }
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+action = "trucks"
+
+[[choice]]
+id = "ceramics"
+tags = ["ceramic", "tableware"]
+parent = "glass"
+label = { zh-Hant-TW = "陶瓷杯、餐盤或花瓶", en = "A ceramic mug, plate or vase" }
+guidance = { zh-Hant-TW = "陶瓷器具不屬回收玻璃。少量家戶陶瓷請單獨交給資源回收車，交付時告知人員內容物。", en = "The city asks the recycling crew to take small quantities of household ceramics separately for handling. Tell the crew what the item is when handing it over." }
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+action = "trucks"
+
+[[choice]]
+id = "plastic"
+tags = ["plastic"]
+label = { zh-Hant-TW = "塑膠容器、袋子或包裝膜", en = "A plastic container, bag or wrapper" }
+guidance = { zh-Hant-TW = "乾淨單一材質塑膠袋及空飲料塑膠瓶交回收車。鋁箔複合零食袋、杯口封膜和吸管裝專用垃圾袋交垃圾車。", en = "Give clean single-material plastic bags and empty plastic drink bottles to the recycling crew. Put foil-lined snack packaging, cup sealing film and drinking straws in a designated garbage bag." }
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+action = "trucks"
+
+[[choice]]
+id = "clothing"
+tags = ["textile", "clothing"]
+label = { zh-Hant-TW = "可繼續穿的衣物", en = "Wearable clothing" }
+guidance = { zh-Hant-TW = "乾淨、乾燥且還能穿的上衣、長褲與外套可交舊衣回收。發霉衣物、內衣褲、襪子及寢具請勿混入。", en = "Offer clean, dry and wearable shirts, trousers and jackets for used-clothing collection. Keep mouldy clothes, underwear, socks and bedding out of the clothing collection." }
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+
+[[choice]]
+id = "bulky"
+tags = ["furniture", "home-furnishing"]
+label = { zh-Hant-TW = "大型家戶家具或床墊", en = "Large household furniture or a mattress" }
+guidance = { zh-Hant-TW = "沙發、衣櫃或床墊請先向所在地區清潔隊登記，確認收運安排後再搬出。", en = "For a sofa, wardrobe or mattress, register the item with the local cleaning team first and wait for a confirmed pickup arrangement." }
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category55"
+action = "bulky"
+stream = "bulky"
+match_tags = ["furniture"]
+action_kind = "booking"
+
+[[choice]]
+id = "kitchen-refuse"
+tags = ["food-scrap", "food-utensil", "bones"]
+parent = "food"
+label = { zh-Hant-TW = "牙籤、茶包袋及魚骨", en = "Toothpicks, tea bags and fish bones" }
+guidance = { zh-Hant-TW = "新北列出不可入廚餘桶的食物包材、牙籤與動物骨頭。裝入專用垃圾袋。", en = "Put discarded filter bags, toothpicks and bones in a designated garbage bag. The city excludes these from the food-waste bucket." }
+source_url = "https://www.epd.ntpc.gov.tw/StaticPage/food-waste"
+stream = "general"
+listed_items = ["toothpick", "tea-bag"]
+items = ["fish-bones"]
+
+[[choice]]
+id = "fibrous-food"
+tags = ["food", "food-scrap", "fruit-parts", "plant-fiber"]
+parent = "food"
+label = { zh-Hant-TW = "玉米心及鳳梨頭", en = "Corncobs and pineapple crowns" }
+guidance = { zh-Hant-TW = "市府辭典列為廚餘，瀝乾後交垃圾車廚餘桶。", en = "The city dictionary lists corncobs and pineapple crowns as food waste. Drain them and use the food-waste bucket." }
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category16"
+stream = "food"
+listed_items = ["corn-cob", "pineapple-crown"]
+
+[[choice]]
+id = "hard-seafood"
+tags = ["food", "shells", "seafood-shell"]
+parent = "food"
+label = { zh-Hant-TW = "螃蟹硬殼", en = "Hard crab shells" }
+guidance = { zh-Hant-TW = "螃蟹殼屬不可回收的海鮮硬殼，放專用垃圾袋交垃圾車。", en = "The dictionary excludes hard crab shells from food waste. Use a designated garbage bag." }
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category16"
+stream = "general"
+listed_items = ["crab-shell"]
+
+[[choice]]
+id = "other-plastic"
+tags = ["plastic", "packaging"]
+label = { zh-Hant-TW = "其他塑膠製品與包材", en = "Other plastics and packaging" }
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category16"
+
+[[choice]]
+id = "dictionary-rejects"
+tags = ["foam", "flexible-packaging"]
+parent = "other-plastic"
+label = { zh-Hant-TW = "水果網套、手機殼及其他不可回收物", en = "Fruit nets, phone cases and other excluded items" }
+guidance = { zh-Hant-TW = "這些物品分別列於市府不可回收清單，請裝專用垃圾袋交垃圾車。", en = "The city dictionary assigns these items to general garbage. Use a designated bag and give it to the garbage truck." }
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category16"
+stream = "general"
+listed_items = ["fruit-foam-net", "phone-case", "acrylic-sheet", "melamine-tableware", "photographic-print"]
+
+[[choice]]
+id = "household-pipe"
+tags = ["plastic"]
+parent = "other-plastic"
+label = { zh-Hant-TW = "家用 PE 或 PVC 水管", en = "Household PE or PVC hose" }
+guidance = { zh-Hant-TW = "PE 水管可交回收，家戶 PVC 水管裁至 30 公分後交回收車。裝修拆出的 PVC 硬管由施工廠商或合格清除業者處理。", en = "Recycle PE hose. Cut household PVC tubing into 30 cm sections for the recycling truck. Have the contractor or a licensed collector handle rigid PVC removed during renovation." }
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category16"
+stream = "recycling"
+listed_items = ["plastic-hose"]
+
+[[choice]]
+id = "toothpaste-tube"
+tags = ["personal-care", "container"]
+parent = "other-plastic"
+label = { zh-Hant-TW = "牙膏軟管", en = "Toothpaste tube" }
+guidance = { zh-Hant-TW = "擠空、清潔並壓扁塑膠牙膏軟管，交回收車。", en = "Empty, rinse and flatten the plastic toothpaste tube for the recycling truck." }
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category16"
+stream = "recycling"
+listed_items = ["toothpaste-tube"]
+
+[[choice]]
+id = "ceramic-fragments"
+tags = ["ceramic"]
+parent = "glass"
+label = { zh-Hant-TW = "陶瓷碎片", en = "Ceramic fragments" }
+guidance = { zh-Hant-TW = "家戶陶瓷不進資源回收原料，包妥後交循線回收車另行收運。", en = "Wrap household ceramic fragments securely and hand them to the recycling crew for separate noncombustible waste collection." }
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category16"
+stream = "general"
+items = ["ceramic-shards"]
+
+[[choice]]
+id = "luggage-types"
+tags = ["luggage"]
+label = { zh-Hant-TW = "行李箱與旅行袋", en = "Suitcases and travel bags" }
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category16"
+
+[[choice]]
+id = "large-hard-case"
+tags = ["luggage"]
+parent = "luggage-types"
+label = { zh-Hant-TW = "硬殼箱 25 公升以上", en = "Hard shell, 25 L or larger" }
+guidance = { zh-Hant-TW = "市府將這種硬殼箱列為巨大垃圾，與區清潔隊約定收運後再搬出。", en = "The city treats this hard-shell case as bulky waste. Book with the district cleaning team before setting it out." }
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category16"
+stream = "bulky"
+listed_items = ["suitcase"]
+action_kind = "booking"
+condition = "hard-large"
+condition_names = { zh-Hant-TW = "硬殼箱 25 公升以上", en = "Hard shell, 25 L or larger" }
+
+[[choice]]
+id = "small-hard-case"
+tags = ["luggage"]
+parent = "luggage-types"
+label = { zh-Hant-TW = "硬殼箱小於 25 公升", en = "Hard shell, under 25 L" }
+guidance = { zh-Hant-TW = "小硬殼箱可詢區隊交循線回收車。各隊收運方式有別，先確認。", en = "The city allows smaller hard-shell cases on the recycling route subject to district crew arrangements. Confirm with the crew first." }
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category16"
+stream = "recycling"
+listed_items = ["suitcase"]
+action_kind = "consult"
+condition = "hard-small"
+condition_names = { zh-Hant-TW = "硬殼箱小於 25 公升", en = "Hard shell, under 25 L" }
+
+[[choice]]
+id = "fabric-case"
+tags = ["luggage"]
+parent = "luggage-types"
+label = { zh-Hant-TW = "軟殼布面", en = "Soft fabric shell" }
+guidance = { zh-Hant-TW = "軟殼行李箱裝專用垃圾袋；單件超過 25 公升可免用專用袋，直接交垃圾車。", en = "Use a designated bag for a soft-sided suitcase. A single case larger than 25 L may be given directly to the garbage truck without the bag." }
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category16"
+stream = "general"
+listed_items = ["suitcase"]
+condition = "fabric"
+condition_names = { zh-Hant-TW = "軟殼布面", en = "Soft fabric shell" }

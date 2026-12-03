@@ -1,0 +1,56 @@
+.location-picker {
+  max-width: 44rem;
+  margin: clamp(.5rem, 4vw, 3rem) auto;
+  padding: clamp(1.25rem, 4vw, 3rem);
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 17px;
+}
+.location-picker h1 {
+  margin: 0 0 1.25rem;
+  font-size: clamp(2rem, 4vw, 3.3rem);
+}
+.location-picker button, .location-picker select {
+  min-height: 44px;
+}
+.location-picker #location-locate {
+  background: #eaf0e4;
+  color: var(--green);
+}
+.location-picker #location-status {
+  margin-top: .6rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.location-picker #location-status:empty { margin: 0; }
+.location-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-block: 1.5rem;
+}
+.location-fields label {
+  display: grid;
+  gap: .4rem;
+  font-size: .9rem;
+  font-weight: 650;
+}
+.location-fields select {
+  min-width: 0;
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: .5rem;
+  background: var(--white);
+  font-size: 1rem;
+}
+.location-fields select:disabled, .location-picker button:disabled {
+  cursor: default;
+  opacity: .6;
+}
+.location-actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+@media (max-width: 540px) {
+  .location-fields { grid-template-columns: minmax(0, 1fr); }
+}
+
+.bar nav[hidden], .preferences .area-link[hidden], footer[hidden] { display: none; }

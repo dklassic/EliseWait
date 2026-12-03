@@ -1,0 +1,15 @@
+schema_version = 1
+id = "office-paper"
+tags = ["paper", "plain-paper", "stationery"]
+
+[names]
+en = "Office paper"
+zh-Hant-TW = "影印紙"
+
+[aliases]
+en = ["printer paper", "copy paper", "office printout", "plain paper", "plain paper receipt", "uncoated paper receipt", "plain paper invoice"]
+zh-Hant-TW = ["辦公用紙", "列印紙", "紙張", "白紙", "普通紙收據", "未塗層的紙本收據", "普通紙發票"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

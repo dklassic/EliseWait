@@ -1,0 +1,15 @@
+schema_version = 1
+id = "glass-sauce-bottle"
+tags = ["bottle", "container", "food-glass-bottles", "food-packaging", "glass", "glass-packaging", "packaging", "rigid-packaging"]
+
+[names]
+en = "Glass sauce bottle"
+zh-Hant-TW = "玻璃醬料瓶"
+
+[aliases]
+en = ["glass soy sauce bottle", "glass condiment bottle"]
+zh-Hant-TW = ["醬油玻璃瓶"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

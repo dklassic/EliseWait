@@ -1,0 +1,446 @@
+schema_version = 1
+area = "taoyuan"
+reviewed = 2026-12-03
+covers_subareas = true
+
+[[rule]]
+item = "cardboard-box"
+tags = ["plain-paper"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://route.tyoem.gov.tw/"
+source_url = "https://recycle.tyoem.gov.tw/A_news_Page.aspx?id=345"
+[rule.instructions]
+zh-Hant-TW = "移除膠帶、泡棉和塑膠膜，壓平綑好交回收車。"
+en = "Remove tape, foam and plastic film. Flatten and bundle the box for the recycling truck."
+
+[[rule]]
+item = "magazine"
+tags = ["plain-paper"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://route.tyoem.gov.tw/"
+source_url = "https://recycle.tyoem.gov.tw/A_news_Page.aspx?id=345"
+[rule.instructions]
+zh-Hant-TW = "拆除塑膠封面、線圈及釘書針，與廢紙綑好交回收車。"
+en = "Remove plastic covers, bindings and staples. Bundle with clean paper for the recycling truck."
+
+[[rule]]
+item = "book"
+tags = ["plain-paper"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://route.tyoem.gov.tw/"
+source_url = "https://recycle.tyoem.gov.tw/A_news_Page.aspx?id=345"
+[rule.instructions]
+zh-Hant-TW = "拆除塑膠封面、線圈及釘書針，與廢紙綑好交回收車。"
+en = "Remove plastic covers, bindings and staples. Bundle with clean paper for the recycling truck."
+
+[[rule]]
+item = "newspaper"
+tags = ["plain-paper"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://route.tyoem.gov.tw/"
+source_url = "https://recycle.tyoem.gov.tw/A_news_Page.aspx?id=345"
+[rule.instructions]
+zh-Hant-TW = "拆除塑膠封面、線圈及釘書針，與廢紙綑好交回收車。"
+en = "Remove plastic covers, bindings and staples. Bundle with clean paper for the recycling truck."
+
+[[rule]]
+item = "office-paper"
+tags = ["plain-paper"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://route.tyoem.gov.tw/"
+source_url = "https://recycle.tyoem.gov.tw/A_news_Page.aspx?id=345"
+[rule.instructions]
+zh-Hant-TW = "清潔的紙張綑好或裝箱，交回收車。"
+en = "Bundle or box clean paper for the recycling truck."
+
+[[rule]]
+item = "paper-calendar"
+tags = ["plain-paper"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://route.tyoem.gov.tw/"
+source_url = "https://recycle.tyoem.gov.tw/A_news_Page.aspx?id=345"
+[rule.instructions]
+zh-Hant-TW = "清潔的紙張綑好或裝箱，交回收車。"
+en = "Bundle or box clean paper for the recycling truck."
+
+[[rule]]
+item = "paper-envelope"
+tags = ["plain-paper"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://route.tyoem.gov.tw/"
+source_url = "https://recycle.tyoem.gov.tw/A_news_Page.aspx?id=345"
+[rule.instructions]
+zh-Hant-TW = "清潔的紙張綑好或裝箱，交回收車。"
+en = "Bundle or box clean paper for the recycling truck."
+
+[[rule]]
+item = "paper-bag"
+tags = ["plain-paper"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://route.tyoem.gov.tw/"
+source_url = "https://recycle.tyoem.gov.tw/A_news_Page.aspx?id=345"
+[rule.instructions]
+zh-Hant-TW = "清潔的紙張綑好或裝箱，交回收車。"
+en = "Bundle or box clean paper for the recycling truck."
+
+[[rule]]
+item = "phone-book"
+tags = ["plain-paper"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://route.tyoem.gov.tw/"
+source_url = "https://recycle.tyoem.gov.tw/A_news_Page.aspx?id=345"
+[rule.instructions]
+zh-Hant-TW = "清潔的紙張綑好或裝箱，交回收車。"
+en = "Bundle or box clean paper for the recycling truck."
+
+[[rule]]
+item = "paper-flyer"
+tags = ["plain-paper"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://route.tyoem.gov.tw/"
+source_url = "https://recycle.tyoem.gov.tw/A_news_Page.aspx?id=345"
+[rule.instructions]
+zh-Hant-TW = "清潔的紙張綑好或裝箱，交回收車。"
+en = "Bundle or box clean paper for the recycling truck."
+
+[[rule]]
+item = "milk-carton"
+tags = ["drink-cartons"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://route.tyoem.gov.tw/"
+source_url = "https://recycle.tyoem.gov.tw/A_news_Page.aspx?id=345"
+[rule.instructions]
+zh-Hant-TW = "清空、沖洗並晾乾，與普通廢紙分開，作為紙容器交回收車。"
+en = "Empty, rinse and dry. Give it to the recycling truck with paper containers, separate from ordinary paper."
+
+[[rule]]
+item = "drink-carton"
+tags = ["drink-cartons"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://route.tyoem.gov.tw/"
+source_url = "https://recycle.tyoem.gov.tw/A_news_Page.aspx?id=345"
+[rule.instructions]
+zh-Hant-TW = "清空、沖洗並晾乾，與普通廢紙分開，作為紙容器交回收車。"
+en = "Empty, rinse and dry. Give it to the recycling truck with paper containers, separate from ordinary paper."
+
+[[rule]]
+item = "paper-cup"
+tags = ["paper-tableware"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://route.tyoem.gov.tw/"
+source_url = "https://recycle.tyoem.gov.tw/A_news_Page.aspx?id=345"
+[rule.instructions]
+zh-Hant-TW = "清空、沖洗並晾乾，與普通廢紙分開，作為紙容器交回收車。"
+en = "Empty, rinse and dry. Give it to the recycling truck with paper containers, separate from ordinary paper."
+
+[[rule]]
+item = "paper-bowl"
+tags = ["paper-tableware"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://route.tyoem.gov.tw/"
+source_url = "https://recycle.tyoem.gov.tw/A_news_Page.aspx?id=345"
+[rule.instructions]
+zh-Hant-TW = "清空、沖洗並晾乾，與普通廢紙分開，作為紙容器交回收車。"
+en = "Empty, rinse and dry. Give it to the recycling truck with paper containers, separate from ordinary paper."
+
+[[rule]]
+item = "paper-lunch-box"
+tags = ["paper-tableware"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://route.tyoem.gov.tw/"
+source_url = "https://recycle.tyoem.gov.tw/A_news_Page.aspx?id=345"
+[rule.instructions]
+zh-Hant-TW = "清空、沖洗並晾乾，與普通廢紙分開，作為紙容器交回收車。"
+en = "Empty, rinse and dry. Give it to the recycling truck with paper containers, separate from ordinary paper."
+
+[[rule]]
+item = "thermal-receipt"
+tags = ["treated-paper"]
+stream = "general"
+action_kind = "pickup"
+action_url = "https://route.tyoem.gov.tw/"
+source_url = "https://recycle.tyoem.gov.tw/A_news_Page.aspx?id=345"
+[rule.instructions]
+zh-Hant-TW = "放一般垃圾，交垃圾車。"
+en = "Place it in household garbage for the garbage truck."
+
+[[rule]]
+item = "thermal-fax-paper"
+tags = ["treated-paper"]
+stream = "general"
+action_kind = "pickup"
+action_url = "https://route.tyoem.gov.tw/"
+source_url = "https://recycle.tyoem.gov.tw/A_news_Page.aspx?id=345"
+[rule.instructions]
+zh-Hant-TW = "放一般垃圾，交垃圾車。"
+en = "Place it in household garbage for the garbage truck."
+
+[[rule]]
+item = "waxed-paper"
+tags = ["treated-paper"]
+stream = "general"
+action_kind = "pickup"
+action_url = "https://route.tyoem.gov.tw/"
+source_url = "https://recycle.tyoem.gov.tw/A_news_Page.aspx?id=345"
+[rule.instructions]
+zh-Hant-TW = "放一般垃圾，交垃圾車。"
+en = "Place it in household garbage for the garbage truck."
+
+[[rule]]
+item = "paper-lined-sticker-backing"
+tags = ["treated-paper"]
+stream = "general"
+action_kind = "pickup"
+action_url = "https://route.tyoem.gov.tw/"
+source_url = "https://recycle.tyoem.gov.tw/A_news_Page.aspx?id=345"
+[rule.instructions]
+zh-Hant-TW = "放一般垃圾，交垃圾車。"
+en = "Place it in household garbage for the garbage truck."
+
+[[rule]]
+item = "carbon-paper"
+tags = ["treated-paper"]
+stream = "general"
+action_kind = "pickup"
+action_url = "https://route.tyoem.gov.tw/"
+source_url = "https://recycle.tyoem.gov.tw/A_news_Page.aspx?id=345"
+[rule.instructions]
+zh-Hant-TW = "放一般垃圾，交垃圾車。"
+en = "Place it in household garbage for the garbage truck."
+
+[[rule]]
+item = "tissue"
+tags = ["hygiene-products", "paper"]
+stream = "general"
+action_kind = "pickup"
+action_url = "https://route.tyoem.gov.tw/"
+source_url = "https://recycle.tyoem.gov.tw/A_news_Page.aspx?id=345"
+[rule.instructions]
+zh-Hant-TW = "放一般垃圾，交垃圾車。"
+en = "Place it in household garbage for the garbage truck."
+
+[[rule]]
+item = "diaper"
+tags = ["hygiene-products"]
+stream = "general"
+action_kind = "pickup"
+action_url = "https://route.tyoem.gov.tw/"
+source_url = "https://recycle.tyoem.gov.tw/A_news_Page.aspx?id=345"
+[rule.instructions]
+zh-Hant-TW = "放一般垃圾，交垃圾車。"
+en = "Place it in household garbage for the garbage truck."
+
+[[rule]]
+item = "pet-bottle"
+tags = ["plastic-bottles"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://route.tyoem.gov.tw/"
+source_url = "https://recycle.tyoem.gov.tw/E_Resource_method.aspx"
+[rule.instructions]
+zh-Hant-TW = "有材質回收辨識碼的塑膠瓶，倒空、沖洗、壓扁後交回收車。"
+en = "For a bottle bearing a plastic recycling code, empty, rinse and flatten it for the recycling truck."
+
+[[rule]]
+item = "plastic-milk-bottle"
+tags = ["plastic-bottles"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://route.tyoem.gov.tw/"
+source_url = "https://recycle.tyoem.gov.tw/E_Resource_method.aspx"
+[rule.instructions]
+zh-Hant-TW = "有材質回收辨識碼的塑膠瓶，倒空、沖洗、壓扁後交回收車。"
+en = "For a bottle bearing a plastic recycling code, empty, rinse and flatten it for the recycling truck."
+
+[[rule]]
+item = "shampoo-bottle"
+tags = ["plastic-bottles"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://route.tyoem.gov.tw/"
+source_url = "https://recycle.tyoem.gov.tw/E_Resource_method.aspx"
+[rule.instructions]
+zh-Hant-TW = "有材質回收辨識碼的塑膠瓶，倒空、沖洗、壓扁後交回收車。"
+en = "For a bottle bearing a plastic recycling code, empty, rinse and flatten it for the recycling truck."
+
+[[rule]]
+item = "body-wash-bottle"
+tags = ["plastic-bottles"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://route.tyoem.gov.tw/"
+source_url = "https://recycle.tyoem.gov.tw/E_Resource_method.aspx"
+[rule.instructions]
+zh-Hant-TW = "有材質回收辨識碼的塑膠瓶，倒空、沖洗、壓扁後交回收車。"
+en = "For a bottle bearing a plastic recycling code, empty, rinse and flatten it for the recycling truck."
+
+[[rule]]
+item = "probiotic-drink-bottle"
+tags = ["plastic-bottles"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://route.tyoem.gov.tw/"
+source_url = "https://recycle.tyoem.gov.tw/E_Resource_method.aspx"
+[rule.instructions]
+zh-Hant-TW = "有材質回收辨識碼的塑膠瓶，倒空、沖洗、壓扁後交回收車。"
+en = "For a bottle bearing a plastic recycling code, empty, rinse and flatten it for the recycling truck."
+
+[[rule]]
+item = "glass-bottle"
+tags = ["food-glass-bottles"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://route.tyoem.gov.tw/"
+source_url = "https://recycle.tyoem.gov.tw/E_Resource_method.aspx"
+[rule.instructions]
+zh-Hant-TW = "食品或飲料玻璃容器請去蓋，倒空、沖洗後交回收車。"
+en = "Remove the lid, empty and rinse the glass food or drink container for the recycling truck."
+
+[[rule]]
+item = "glass-jar"
+tags = ["food-glass-bottles"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://route.tyoem.gov.tw/"
+source_url = "https://recycle.tyoem.gov.tw/E_Resource_method.aspx"
+[rule.instructions]
+zh-Hant-TW = "食品或飲料玻璃容器請去蓋，倒空、沖洗後交回收車。"
+en = "Remove the lid, empty and rinse the glass food or drink container for the recycling truck."
+
+[[rule]]
+item = "plastic-bag"
+tags = ["film", "plastic"]
+condition = "clean"
+condition_names = { en = "Clean, single material", zh-Hant-TW = "乾淨單一材質" }
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://route.tyoem.gov.tw/"
+source_url = "https://recycle.tyoem.gov.tw/J_Resource_Recovery.aspx"
+[rule.instructions]
+zh-Hant-TW = "清空乾淨的單一材質塑膠袋交回收車。內襯紙或鋁箔的複合袋請另分。"
+en = "Give clean, empty single-material plastic bags to the recycling truck. Separate paper- or foil-lined bags."
+
+[[rule]]
+item = "cooked-rice"
+tags = ["cooked-food"]
+stream = "food"
+action_kind = "pickup"
+action_url = "https://route.tyoem.gov.tw/"
+source_url = "https://recycle.tyoem.gov.tw/F_Food_classification_method.aspx"
+[rule.instructions]
+zh-Hant-TW = "移除包裝及雜物，瀝乾後倒入垃圾車的廚餘桶。"
+en = "Remove packaging, drain the scraps and empty them into the garbage truck’s food-waste bucket."
+
+[[rule]]
+item = "tea-leaves"
+tags = ["brewing-grounds"]
+stream = "food"
+action_kind = "pickup"
+action_url = "https://route.tyoem.gov.tw/"
+source_url = "https://recycle.tyoem.gov.tw/F_Food_classification_method.aspx"
+[rule.instructions]
+zh-Hant-TW = "移除包裝及雜物，瀝乾後倒入垃圾車的廚餘桶。"
+en = "Remove packaging, drain the scraps and empty them into the garbage truck’s food-waste bucket."
+
+[[rule]]
+item = "coffee-grounds"
+tags = ["brewing-grounds"]
+stream = "food"
+action_kind = "pickup"
+action_url = "https://route.tyoem.gov.tw/"
+source_url = "https://recycle.tyoem.gov.tw/F_Food_classification_method.aspx"
+[rule.instructions]
+zh-Hant-TW = "移除包裝及雜物，瀝乾後倒入垃圾車的廚餘桶。"
+en = "Remove packaging, drain the scraps and empty them into the garbage truck’s food-waste bucket."
+
+[[rule]]
+item = "orange-peel"
+tags = ["fruit-peel"]
+stream = "food"
+action_kind = "pickup"
+action_url = "https://route.tyoem.gov.tw/"
+source_url = "https://recycle.tyoem.gov.tw/F_Food_classification_method.aspx"
+[rule.instructions]
+zh-Hant-TW = "移除包裝及雜物，瀝乾後倒入垃圾車的廚餘桶。"
+en = "Remove packaging, drain the scraps and empty them into the garbage truck’s food-waste bucket."
+
+[[rule]]
+item = "pomelo-peel"
+tags = ["fruit-peel"]
+stream = "food"
+action_kind = "pickup"
+action_url = "https://route.tyoem.gov.tw/"
+source_url = "https://recycle.tyoem.gov.tw/F_Food_classification_method.aspx"
+[rule.instructions]
+zh-Hant-TW = "移除包裝及雜物，瀝乾後倒入垃圾車的廚餘桶。"
+en = "Remove packaging, drain the scraps and empty them into the garbage truck’s food-waste bucket."
+
+[[rule]]
+item = "corn-husk"
+tags = ["plant-fiber"]
+stream = "food"
+action_kind = "pickup"
+action_url = "https://route.tyoem.gov.tw/"
+source_url = "https://recycle.tyoem.gov.tw/F_Food_classification_method.aspx"
+[rule.instructions]
+zh-Hant-TW = "移除包裝及雜物，瀝乾後倒入垃圾車的廚餘桶。"
+en = "Remove packaging, drain the scraps and empty them into the garbage truck’s food-waste bucket."
+
+[[rule]]
+item = "bamboo-shoot-husk"
+tags = ["plant-fiber"]
+stream = "general"
+action_kind = "pickup"
+action_url = "https://route.tyoem.gov.tw/"
+source_url = "https://recycle.tyoem.gov.tw/F_Food_classification_method.aspx"
+[rule.instructions]
+zh-Hant-TW = "這類硬殼或纖維殘渣併入一般垃圾，交垃圾車。"
+en = "Put these tough shells or fibrous scraps in household garbage for the garbage truck."
+
+[[rule]]
+item = "clam-shell"
+tags = ["seafood-shell"]
+stream = "general"
+action_kind = "pickup"
+action_url = "https://route.tyoem.gov.tw/"
+source_url = "https://recycle.tyoem.gov.tw/F_Food_classification_method.aspx"
+[rule.instructions]
+zh-Hant-TW = "這類硬殼或纖維殘渣併入一般垃圾，交垃圾車。"
+en = "Put these tough shells or fibrous scraps in household garbage for the garbage truck."
+
+[[rule]]
+item = "durian-rind"
+tags = ["fruit-peel"]
+stream = "general"
+action_kind = "pickup"
+action_url = "https://route.tyoem.gov.tw/"
+source_url = "https://recycle.tyoem.gov.tw/F_Food_classification_method.aspx"
+[rule.instructions]
+zh-Hant-TW = "這類硬殼或纖維殘渣併入一般垃圾，交垃圾車。"
+en = "Put these tough shells or fibrous scraps in household garbage for the garbage truck."
+
+[[rule]]
+item = "dumpling-leaf"
+tags = ["plant-fiber"]
+stream = "general"
+action_kind = "pickup"
+action_url = "https://route.tyoem.gov.tw/"
+source_url = "https://recycle.tyoem.gov.tw/F_Food_classification_method.aspx"
+[rule.instructions]
+zh-Hant-TW = "這類硬殼或纖維殘渣併入一般垃圾，交垃圾車。"
+en = "Put these tough shells or fibrous scraps in household garbage for the garbage truck."

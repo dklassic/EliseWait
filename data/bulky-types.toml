@@ -1,0 +1,66 @@
+# Shared item guidance. Local procedures live in [[item_rule]] in data/bulky/<area>.toml.
+reviewed = "2026-12-03"
+
+[[type]]
+id = "furniture"
+dictionary_items = ["sofa", "cabinet", "table"]
+name = { zh-Hant-TW = "沙發、櫥櫃、桌椅", en = "Sofas, cabinets, tables and chairs" }
+guidance = { zh-Hant-TW = "大型家具依所在地清潔隊指定方式交付。先說明品項、件數及尺寸，再確認放置時間與地點。", en = "Tell your local cleaning team the type, number and size of the pieces. Confirm where and when it wants them placed." }
+source_url = "https://oaout.moenv.gov.tw/Law/LawContent.aspx?id=FL015638"
+
+[[type]]
+id = "mattress"
+dictionary_items = ["mattress"]
+name = { zh-Hant-TW = "床墊與床架", en = "Mattresses and bed frames" }
+guidance = { zh-Hant-TW = "預約時請說明大小、是否有彈簧，以及床架是否也要清運，讓清潔隊確認分類與費用。", en = "When you call, give the size, whether the mattress contains springs and whether you have a bed frame as well. Ask your team which category and fee apply." }
+source_url = "https://oaout.moenv.gov.tw/Law/LawContent.aspx?id=FL015638"
+
+[[type]]
+id = "appliances"
+dictionary_items = ["air-conditioner", "refrigerator", "television", "washing-machine"]
+name = { zh-Hant-TW = "冰箱、洗衣機、電視、冷暖氣機", en = "Fridges, washers, TVs and air conditioners" }
+guidance = { zh-Hant-TW = "購買這四類新家電時，可請販賣業者在同址送貨時免費搬走同品項、同數量的舊機。沒有換購新機也可聯絡清潔隊，另約回收時間與地點。", en = "When buying one of these appliances, ask the seller to take back the same number and type of old units for free at the same delivery address and time. If you are disposing of an appliance without replacing it, arrange a handover with the cleaning team." }
+source_url = "https://recycle.moenv.gov.tw/Services/QA/7"
+
+[[type]]
+id = "bicycles"
+dictionary_items = ["bicycle"]
+name = { zh-Hant-TW = "腳踏自行車", en = "Pedal bicycles" }
+guidance = { zh-Hant-TW = "告知清潔隊是整輛腳踏自行車，詢問收運時間和交車地點。", en = "Tell your cleaning team you have a complete pedal bicycle and arrange when and where to hand it over." }
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/pubweb/pubwebCP.aspx?dbid=3470362084&ddsPageID=RESOURCEANDRESOURCES"
+
+[[type]]
+id = "motor-vehicles"
+separate_service = true
+name = { zh-Hant-TW = "報廢汽車與機車", en = "Cars, motorcycles and scooters" }
+guidance = { zh-Hant-TW = "車主可使用環境部一站通預約合法回收商拖車，備妥車主證件與車籍資料。若也要辦理車籍報廢，可在符合線上條件時一併申辦，或到監理站辦理。", en = "Use the Ministry’s vehicle service to arrange pickup by a registered recycler. Have the owner’s ID and vehicle details ready. To cancel the vehicle registration as well, apply online if eligible or visit a motor vehicle office." }
+source_url = "https://www.gov.tw/News_Content_26_656571"
+action_url = "https://recyclecar.moenv.gov.tw/"
+action_label = { zh-Hant-TW = "前往車輛回收服務一站通", en = "Arrange vehicle recycling" }
+
+[[type]]
+id = "renovation"
+name = { zh-Hant-TW = "裝潢、拆除與自行修繕材料", en = "Renovation and demolition materials" }
+guidance = { zh-Hant-TW = "告知清潔隊材料、數量及是否自行施工。委託業者裝修時，先與承包商確認廢料清運方式及合法去處。", en = "Identify the materials and quantity, and tell the team whether you did the work yourself. For contracted work, agree with the contractor how the debris will reach an authorized facility." }
+source_url = "https://enews.moenv.gov.tw/moenv-news/zh-tw/News/2592"
+action_url = "https://wcds.moenv.gov.tw/wcds/"
+action_label = { zh-Hant-TW = "查詢合法清除處理機構", en = "Find licensed waste operators" }
+
+[[type]]
+id = "reuse"
+name = { zh-Hant-TW = "還能使用或修理的家具", en = "Furniture for reuse or repair" }
+guidance = { zh-Hant-TW = "在環境部全國維修地圖選「家具類」，依地區及需要的維修、捐送或交換服務查詢。先向據點確認是否收件及如何交付。", en = "Choose furniture on the Ministry’s map, then filter by area and repair, donation or exchange. Contact the provider to confirm it accepts your piece and how to get it there." }
+source_url = "https://recycle.moenv.gov.tw/utmap/stations"
+action_url = "https://recycle.moenv.gov.tw/utmap/stations"
+action_label = { zh-Hant-TW = "查找家具維修或捐送據點", en = "Find furniture repair or donation services" }
+
+[[type]]
+id = "branches"
+name = { zh-Hant-TW = "庭院修剪樹枝", en = "Pruned garden branches" }
+guidance = { zh-Hant-TW = "修剪庭院產生的樹枝屬巨大垃圾。告知清潔隊枝條長度及數量，確認當地指定的排出方式。", en = "Taiwan’s rules include pruned garden branches as bulky waste. Describe the branch lengths and quantity to your cleaning team and ask how to put them out." }
+source_url = "https://oaout.moenv.gov.tw/Law/LawContent.aspx?id=FL015638"
+
+[[type]]
+id = "suitcases"
+dictionary_items = ["suitcase"]
+name = { zh-Hant-TW = "行李箱", en = "Suitcases" }

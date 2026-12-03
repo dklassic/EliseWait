@@ -1,0 +1,321 @@
+area = "nantou"
+reviewed = 2026-12-03
+verdicts_from = 2026-12-03
+
+[[choice]]
+id = "containers"
+tags = ["container"]
+label = { zh-Hant-TW = "用過的容器", en = "Used containers" }
+source_url = "https://www.ntepb.gov.tw/sub/news/Details.aspx?Parser=9,19,333,320,,,15730"
+
+[[choice]]
+id = "paper"
+tags = ["paper", "paper-tableware", "drink-cartons"]
+parent = "containers"
+label = { zh-Hant-TW = "冰淇淋紙盒或紙杯", en = "Ice cream carton or paper cup" }
+guidance = { zh-Hant-TW = "清洗容器、晾乾後交回收，和一般廢紙分開。", en = "Rinse the carton or cup and let it dry. Recycle it separately from ordinary paper." }
+source_url = "https://www.ntepb.gov.tw/sub/news/Details.aspx?Parser=9,19,333,320,,,15730"
+stream = "recycling"
+match_tags = ["paper-tableware", "drink-cartons"]
+
+[[choice]]
+id = "glass"
+tags = ["glass"]
+parent = "containers"
+label = { zh-Hant-TW = "玻璃瓶罐", en = "Glass bottle or jar" }
+guidance = { zh-Hant-TW = "清空瓶罐、取下瓶蓋，小心保持完整，再交回收。", en = "Empty the glass container and remove the lid. Keep the glass intact for recycling." }
+source_url = "https://www.ntepb.gov.tw/sub/news/Details.aspx?Parser=9,19,333,320,,,15730"
+stream = "recycling"
+match_tags = ["food-glass-bottles"]
+
+[[choice]]
+id = "plastic-bag"
+tags = ["plastic", "bags", "flexible-packaging"]
+parent = "containers"
+label = { zh-Hant-TW = "購物袋或內層鍍鋁的零食袋", en = "Shopping bag or foil-lined snack bag" }
+guidance = { zh-Hant-TW = "一般購物袋、日用品袋及夾鏈袋可交回收。含鋁箔或鍍鋁夾層的複合袋放一般垃圾。", en = "Recycle ordinary shopping, household-product and zip-top bags. Put multilayer bags with foil or a metallised lining in general garbage." }
+source_url = "https://www.ntepb.gov.tw/sub/news/Details.aspx?Parser=9,19,333,320,,,15730"
+
+[[choice]]
+id = "small"
+tags = ["lighting", "batteries", "energy-storage"]
+label = { zh-Hant-TW = "乾電池或燈泡", en = "Battery or light bulb" }
+guidance = { zh-Hant-TW = "電池集中保管避免短路，燈泡分開保護避免破碎，交清潔隊或其他回收點。", en = "Keep batteries from shorting and lamps from breaking. Hand them to the cleaning crew or a collection point." }
+source_url = "https://www.ntepb.gov.tw/sub/news/Details.aspx?Parser=9,19,333,320,,,15730"
+stream = "recycling"
+match_tags = ["batteries", "lamps"]
+listed_items = ["compact-fluorescent", "fluorescent-tube", "led-tube", "button-battery", "alkaline-battery", "rechargeable-battery"]
+
+[[choice]]
+id = "food"
+tags = ["food"]
+label = { zh-Hant-TW = "廚餘桶收什麼？", en = "What goes in the food-waste bin?" }
+source_url = "https://www.ntepb.gov.tw/sub/content/index.aspx?Parser=1%2C19%2C440%2C324%2C366"
+
+[[choice]]
+id = "soft-food"
+tags = ["food", "brewing-grounds"]
+parent = "food"
+label = { zh-Hant-TW = "飯麵、蔬果或咖啡渣", en = "Rice, noodles, produce or coffee grounds" }
+guidance = { zh-Hant-TW = "將剩飯、麵條、果皮、菜葉及咖啡渣瀝乾交廚餘桶。先拆除咖啡或茶的濾袋。", en = "Drain leftover rice, noodles, peels, vegetable leaves and coffee grounds for food-waste collection. Remove coffee and tea filter bags first." }
+source_url = "https://www.ntepb.gov.tw/sub/content/index.aspx?Parser=1%2C19%2C440%2C324%2C366"
+stream = "food"
+listed_items = ["cooked-rice", "noodles", "coffee-grounds"]
+items = ["banana-peel", "orange-peel", "watermelon-rind", "pomelo-peel", "tofu", "meat-scraps"]
+match_tags = ["soft-fruit", "raw-leaves", "raw-vegetables", "brewing-grounds"]
+
+[[choice]]
+id = "hard-shells"
+tags = ["food-scrap", "shells"]
+parent = "food"
+label = { zh-Hant-TW = "硬殼或大骨頭", en = "Hard shells or large bones" }
+guidance = { zh-Hant-TW = "蛤蜊、椰子、榴槤的外殼及大骨頭不進廚餘桶，改以一般垃圾排出。", en = "Put clam shells, coconut shells, durian husks and large bones in general garbage." }
+source_url = "https://www.ntepb.gov.tw/sub/content/index.aspx?Parser=1%2C19%2C440%2C324%2C366"
+stream = "general"
+listed_items = ["clam-shell", "coconut-shell", "durian-rind", "tea-bag", "animal-bones"]
+items = ["oyster-shell", "fish-bones", "crab-shell", "peanut-shell"]
+
+[[choice]]
+id = "bulky"
+tags = ["furniture", "home-furnishing"]
+label = { zh-Hant-TW = "大型家具", en = "Large furniture" }
+guidance = { zh-Hant-TW = "向家具所在地的清潔隊電話登記，確認日期與地點，再搬到一樓約定處。", en = "Call the cleaning team for the address of the furniture. Confirm the collection date and move the item to the agreed ground-level location." }
+source_url = "https://www.ntepb.gov.tw/Sub/content_type/List.aspx?Parser=15,19,367,324,,,,105"
+action = "bulky"
+stream = "bulky"
+match_tags = ["furniture"]
+action_kind = "booking"
+
+[[choice]]
+id = "clean-paper"
+tags = ["paper", "plain-paper", "packaging"]
+label = { zh-Hant-TW = "乾淨廢紙與紙板", en = "Clean paper and cardboard" }
+guidance = { zh-Hant-TW = "拆除膠帶與非紙零件，將乾淨紙張、紙箱分開交回收。", en = "Remove tape and non-paper parts and recycle the clean paper or cardboard with waste paper." }
+source_url = "https://www.ntepb.gov.tw/sub/news/Details.aspx?Parser=9,19,333,320,,,15730"
+stream = "recycling"
+match_tags = ["plain-paper"]
+
+[[choice]]
+id = "bottles-cans"
+tags = ["metal", "plastic", "container"]
+parent = "containers"
+label = { zh-Hant-TW = "塑膠瓶及鐵鋁罐", en = "Plastic bottles and metal cans" }
+guidance = { zh-Hant-TW = "飲料瓶罐和日用品容器先清空並略為沖洗，再壓扁交資源回收。", en = "Empty and rinse drink and household containers. Flatten them where practical and give them to recycling." }
+source_url = "https://www.ntepb.gov.tw/sub/news/Details.aspx?Parser=9,19,333,320,,,15730"
+stream = "recycling"
+listed_items = ["pet-bottle", "aluminum-can", "steel-food-can"]
+match_tags = ["plastic-bottles", "metal-cans"]
+
+[[choice]]
+id = "other-plastic"
+tags = ["plastic", "packaging"]
+label = { zh-Hant-TW = "塑膠製品與包材", en = "Plastic products and packaging" }
+source_url = "https://www.ntepb.gov.tw/sub/news/Details.aspx?Parser=9,19,333,320,,,15730"
+
+[[choice]]
+id = "clean-bag"
+tags = ["plastic", "bags", "flexible-packaging"]
+parent = "other-plastic"
+label = { zh-Hant-TW = "乾淨塑膠袋", en = "Clean plastic bag" }
+guidance = { zh-Hant-TW = "清空單一材質且無油污的袋子，集中交回收車。", en = "Empty clean single-material bags and gather them for the recycling truck." }
+source_url = "https://www.ntepb.gov.tw/sub/news/Details.aspx?Parser=9,19,333,320,,,15730"
+stream = "recycling"
+listed_items = ["plastic-bag"]
+condition = "clean"
+condition_names = { zh-Hant-TW = "乾淨單一材質", en = "Clean, single material" }
+
+[[choice]]
+id = "dirty-bag"
+tags = ["plastic", "bags", "flexible-packaging"]
+parent = "other-plastic"
+label = { zh-Hant-TW = "沾油或髒污的塑膠袋", en = "Soiled plastic bag" }
+guidance = { zh-Hant-TW = "曾盛裝油脂、湯汁而仍髒污的袋子放入一般垃圾。", en = "Use general garbage for bags still contaminated with grease, liquid or food." }
+source_url = "https://www.ntepb.gov.tw/sub/news/Details.aspx?Parser=9,19,333,320,,,15730"
+stream = "general"
+listed_items = ["plastic-bag"]
+condition = "dirty"
+condition_names = { zh-Hant-TW = "髒污或殘留油漬", en = "Dirty or greasy" }
+
+[[choice]]
+id = "foam-packaging"
+tags = ["plastic", "foam", "packaging"]
+parent = "other-plastic"
+label = { zh-Hant-TW = "乾淨保麗龍包材或餐盤", en = "Clean foam packaging or trays" }
+guidance = { zh-Hant-TW = "去除膠帶、食物和其他黏附物，將乾淨保麗龍交回收。", en = "Remove tape, food and attachments and hand the clean foam to recycling." }
+source_url = "https://www.ntepb.gov.tw/sub/news/Details.aspx?Parser=9,19,333,320,,,15730"
+stream = "recycling"
+listed_items = ["packing-foam", "foam-food-tray"]
+
+[[choice]]
+id = "wearable"
+tags = ["textile", "clothing"]
+label = { zh-Hant-TW = "可穿用的舊衣", en = "Wearable clothes" }
+guidance = { zh-Hant-TW = "洗淨晾乾後，將仍可穿用的衣服交舊衣回收。", en = "Wash and dry wearable clothes and give them to used-clothing collection." }
+source_url = "https://www.ntepb.gov.tw/sub/news/Details.aspx?Parser=9,19,333,320,,,15730"
+stream = "recycling"
+match_tags = ["wearable-clothes"]
+condition = "wearable"
+condition_names = { zh-Hant-TW = "乾淨且可繼續穿", en = "Clean and wearable" }
+
+[[choice]]
+id = "electrical-equipment"
+tags = ["electronics", "appliance", "optical-media"]
+label = { zh-Hant-TW = "資訊設備、家電與光碟", en = "Computers, appliances and optical discs" }
+source_url = "https://www.ntepb.gov.tw/sub/news/Details.aspx?Parser=9,19,333,320,,,15730"
+
+[[choice]]
+id = "information-equipment"
+tags = ["electronics", "communication-equipment"]
+parent = "electrical-equipment"
+label = { zh-Hant-TW = "電腦設備、手機及配件", en = "Computers, phones and accessories" }
+guidance = { zh-Hant-TW = "清除個人資料後，將指引收受的設備與配件分開交回收。", en = "Erase personal data and hand the accepted equipment and accessories to recycling separately." }
+source_url = "https://www.ntepb.gov.tw/df_ufiles/sub6/11350102-2%E5%8D%97%E6%8A%95%E7%B8%A3%E8%B3%87%E6%BA%90%E5%9B%9E%E6%94%B6%E6%88%90%E6%9E%9C%E7%B5%B1%E8%A8%88%E7%B7%A8%E8%A3%BD%E8%AA%AA%E6%98%8E.pdf#page=2"
+stream = "recycling"
+listed_items = ["mobile-phone", "phone-charger", "laptop", "tablet", "computer-motherboard", "hard-drive", "computer-monitor", "printer", "keyboard", "computer-case", "computer-power-supply"]
+match_tags = ["computers"]
+
+[[choice]]
+id = "foil-lined-bags"
+tags = ["flexible-packaging", "packaging", "food-packaging"]
+parent = "other-plastic"
+label = { zh-Hant-TW = "鍍鋁零食包裝袋", en = "Foil-lined snack wrapper" }
+guidance = { zh-Hant-TW = "有鍍鋁或鋁箔夾層的複合袋放一般垃圾。", en = "Put laminated foil-lined bags in general garbage." }
+source_url = "https://www.ntepb.gov.tw/sub/news/Details.aspx?Parser=9,19,333,320,,,15730"
+stream = "general"
+listed_items = ["snack-wrapper"]
+items = ["detergent-refill-pouch"]
+
+[[choice]]
+id = "plant-remnants"
+tags = ["fruit-parts", "plant-fiber"]
+parent = "food"
+label = { zh-Hant-TW = "果核、種子與甘蔗渣", en = "Fruit stones, seeds and cane residue" }
+guidance = { zh-Hant-TW = "縣府將一般植物果核、種子及甘蔗渣列入廚餘。埔里鎮另有當地排除項目。", en = "The county FAQ includes plant pits, seeds and cane residue in food waste. Puli publishes local exclusions for these materials." }
+source_url = "https://www.ntepb.gov.tw/faq/Details.aspx?Parser=27%2C9%2C66%2C%2C%2C%2C956"
+stream = "food"
+listed_items = ["sugarcane-pulp"]
+items = ["mango-stone"]
+
+[[choice]]
+id = "puli-fibrous"
+tags = ["plant-fiber", "fruit-parts"]
+parent = "food"
+label = { zh-Hant-TW = "埔里鎮的果核與高纖維外殼", en = "Puli’s pits and fibrous husks" }
+guidance = { zh-Hant-TW = "埔里排除芒果籽、蔗渣、玉米殼與筍殼等難分解的纖維及硬物。交一般垃圾。", en = "Puli excludes mango stones, cane residue, corn husks and bamboo-shoot husks from food waste. Bag them as general garbage." }
+source_url = "https://www.puli.gov.tw/Tag/PostDoc?AspxAutoDetectCookieSupport=1&ID=30030"
+stream = "general"
+listed_items = ["mango-stone", "sugarcane-pulp", "bamboo-shoot-husk", "corn-husk"]
+district = "埔里鎮"
+
+[[choice]]
+id = "puli-soft"
+tags = ["food", "food-scrap", "shells", "seafood-shell"]
+parent = "food"
+label = { zh-Hant-TW = "埔里鎮的蛋殼及軟蝦殼", en = "Puli eggshells and shrimp shells" }
+guidance = { zh-Hant-TW = "埔里鎮明列蛋殼、蝦殼及小魚刺可作廚餘。先去除其他雜物並瀝乾。", en = "Puli lists eggshells, shrimp shells and small fish bones for food-waste collection. Remove packaging and drain them." }
+source_url = "https://www.puli.gov.tw/Tag/PostDoc?AspxAutoDetectCookieSupport=1&ID=30030"
+stream = "food"
+listed_items = ["eggshell", "shrimp-shell", "fish-bones"]
+district = "埔里鎮"
+
+[[choice]]
+id = "ordinary-container-glass"
+tags = ["glass", "container"]
+parent = "containers"
+label = { zh-Hant-TW = "一般玻璃瓶罐與盛裝容器", en = "Ordinary container glass" }
+guidance = { zh-Hant-TW = "倒空瓶罐、清除殘蠟或食物，拆除塑膠與金屬配件。普通玻璃容器包妥交資源回收車。", en = "Empty the container, remove wax or food and take off non-glass fittings. Wrap ordinary container glass for recycling." }
+source_url = "https://www.ntepb.gov.tw/sub/news/Details.aspx?Parser=9,19,333,320,,,15730"
+stream = "recycling"
+items = ["glass-candle-jar", "glass-food-container", "glass-baby-bottle"]
+
+[[choice]]
+id = "net"
+tags = ["foam", "flexible-packaging"]
+parent = "other-plastic"
+label = { zh-Hant-TW = "水果發泡網套", en = "Expanded-foam fruit net" }
+guidance = { zh-Hant-TW = "保麗龍容器及包裝緩衝材均回收。屬發泡塑膠包材的乾淨水果網套集中交回收。", en = "The county collects polystyrene containers and packaging cushions. A clean fruit net made of expanded polystyrene follows the foam-packaging stream." }
+source_url = "https://www.ntepb.gov.tw/sub/news/Details.aspx?Parser=9,19,333,320,,,15730"
+stream = "recycling"
+items = ["fruit-foam-net"]
+
+[[choice]]
+id = "rigid-plastic"
+tags = ["plastic", "footwear", "clothing"]
+parent = "other-plastic"
+label = { zh-Hant-TW = "可辨識材質的塑膠用品", en = "Identifiable plastic articles" }
+guidance = { zh-Hant-TW = "縣府的回收分類收錄水管、臉盆、保鮮盒及塑膠雨具。純塑膠用品拆去其他材質附件後交付。", en = "The county’s recycling definitions include plastic hoses, basins, storage boxes and plastic rainwear. Remove non-plastic fittings before handing over single-plastic articles." }
+source_url = "https://www.ntepb.gov.tw/df_ufiles/sub6/11350102-2%E5%8D%97%E6%8A%95%E7%B8%A3%E8%B3%87%E6%BA%90%E5%9B%9E%E6%94%B6%E6%88%90%E6%9E%9C%E7%B5%B1%E8%A8%88%E7%B7%A8%E8%A3%BD%E8%AA%AA%E6%98%8E.pdf#page=2"
+stream = "recycling"
+listed_items = ["plastic-hose", "washbasin", "plastic-storage-box", "plastic-bucket", "plastic-food-box"]
+items = ["plastic-showerhead", "rain-boots", "raincoat"]
+condition = "single-material"
+condition_names = { zh-Hant-TW = "單一塑膠材質", en = "Single plastic material" }
+
+[[choice]]
+id = "homeware"
+tags = ["glass", "metal", "metal-wares", "tableware"]
+label = { zh-Hant-TW = "玻璃餐具與金屬用品", en = "Glass tableware and metal utensils" }
+source_url = "https://www.ntepb.gov.tw/sub/news/Details.aspx?Parser=9,19,333,320,,,15730"
+
+[[choice]]
+id = "household-glass"
+tags = ["glass", "tableware"]
+parent = "homeware"
+label = { zh-Hant-TW = "一般玻璃餐具", en = "Ordinary glass tableware" }
+guidance = { zh-Hant-TW = "縣府的其他玻璃製品含玻璃杯、碗盤和燭臺，排除強化與隔熱玻璃。一般玻璃分開包妥回收。", en = "The county includes ordinary glass cups, bowls, plates and candleholders and excludes tempered and insulating glass. Wrap ordinary glass for recycling." }
+source_url = "https://www.ntepb.gov.tw/df_ufiles/sub6/11350102-2%E5%8D%97%E6%8A%95%E7%B8%A3%E8%B3%87%E6%BA%90%E5%9B%9E%E6%94%B6%E6%88%90%E6%9E%9C%E7%B5%B1%E8%A8%88%E7%B7%A8%E8%A3%BD%E8%AA%AA%E6%98%8E.pdf#page=2"
+stream = "recycling"
+listed_items = ["glass-tableware"]
+
+[[choice]]
+id = "metal-articles"
+tags = ["metal", "metal-wares"]
+parent = "homeware"
+label = { zh-Hant-TW = "金屬容器及金屬用品", en = "Metal containers and utensils" }
+guidance = { zh-Hant-TW = "清空容器並去除異材質附件，將金屬罐及可回收金屬用品交回收。", en = "Empty containers, separate non-metal fittings and hand the cans and accepted metal articles to recycling." }
+source_url = "https://www.ntepb.gov.tw/df_ufiles/sub6/11350102-2%E5%8D%97%E6%8A%95%E7%B8%A3%E8%B3%87%E6%BA%90%E5%9B%9E%E6%94%B6%E6%88%90%E6%9E%9C%E7%B5%B1%E8%A8%88%E7%B7%A8%E8%A3%BD%E8%AA%AA%E6%98%8E.pdf#page=2"
+stream = "recycling"
+items = ["metal-key", "umbrella-frame"]
+match_tags = ["metal-wares"]
+
+[[choice]]
+id = "small-electrics"
+tags = ["electronics", "appliance", "small-appliances"]
+parent = "electrical-equipment"
+label = { zh-Hant-TW = "小型家電", en = "Small electrical appliances" }
+guidance = { zh-Hant-TW = "這些家用電器按小家電回收，交資源回收車或指定回收點。", en = "Hand the appliances to the recycling crew or a designated appliance collection point." }
+source_url = "https://www.ntepb.gov.tw/df_ufiles/sub6/11350102-2%E5%8D%97%E6%8A%95%E7%B8%A3%E8%B3%87%E6%BA%90%E5%9B%9E%E6%94%B6%E6%88%90%E6%9E%9C%E7%B5%B1%E8%A8%88%E7%B7%A8%E8%A3%BD%E8%AA%AA%E6%98%8E.pdf#page=2"
+stream = "recycling"
+listed_items = ["hot-water-dispenser", "induction-cooker", "rice-cooker", "microwave-oven", "coffee-maker", "hair-dryer", "vacuum-cleaner", "electric-fan", "electric-heater"]
+match_tags = ["small-appliances"]
+
+[[choice]]
+id = "home-appliances"
+tags = ["appliance", "large-appliances"]
+parent = "electrical-equipment"
+label = { zh-Hant-TW = "大型家電", en = "Large household appliances" }
+guidance = { zh-Hant-TW = "更換家電時可請販售業者回收，或先聯絡清潔隊安排交付方式，再搬出。", en = "Arrange take-back with the appliance retailer or ask the cleaning team for collection arrangements before moving it outside." }
+source_url = "https://www.ntepb.gov.tw/df_ufiles/sub6/11350102-2%E5%8D%97%E6%8A%95%E7%B8%A3%E8%B3%87%E6%BA%90%E5%9B%9E%E6%94%B6%E6%88%90%E6%9E%9C%E7%B5%B1%E8%A8%88%E7%B7%A8%E8%A3%BD%E8%AA%AA%E6%98%8E.pdf#page=2"
+stream = "recycling"
+listed_items = ["refrigerator", "washing-machine", "air-conditioner", "television"]
+action_kind = "booking"
+
+[[choice]]
+id = "optical-discs"
+tags = ["electronics", "optical-media"]
+parent = "electrical-equipment"
+label = { zh-Hant-TW = "光碟片", en = "Optical discs" }
+guidance = { zh-Hant-TW = "拆除外盒，將廢光碟片單獨交回收。", en = "Remove the case and give the optical disc to recycling separately." }
+source_url = "https://www.ntepb.gov.tw/sub/news/Details.aspx?Parser=9,19,333,320,,,15730"
+stream = "recycling"
+listed_items = ["compact-disc"]
+
+[[choice]]
+id = "marked-trays"
+tags = ["plastic", "food-packaging"]
+parent = "containers"
+label = { zh-Hant-TW = "有回收材質碼的塑膠托盤", en = "Marked plastic food trays" }
+guidance = { zh-Hant-TW = "縣府分類納入裝填食物的塑膠托盤、杯、碗、免洗餐具與平板容器。清空洗淨後交回收。", en = "The county includes plastic food trays, cups, bowls and disposable tableware. Empty and rinse them for recycling." }
+source_url = "https://www.ntepb.gov.tw/df_ufiles/sub6/11350102-2%E5%8D%97%E6%8A%95%E7%B8%A3%E8%B3%87%E6%BA%90%E5%9B%9E%E6%94%B6%E6%88%90%E6%9E%9C%E7%B5%B1%E8%A8%88%E7%B7%A8%E8%A3%BD%E8%AA%AA%E6%98%8E.pdf#page=2"
+stream = "recycling"
+match_tags = ["plastic-trays"]

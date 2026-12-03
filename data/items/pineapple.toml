@@ -1,0 +1,22 @@
+schema_version = 1
+id = "pineapple"
+tags = ["food", "food-scrap", "soft-fruit"]
+
+[names]
+en = "Pineapple"
+zh-Hant-TW = "鳳梨"
+
+[aliases]
+en = ["pineapple flesh", "pineapple fruit"]
+zh-Hant-TW = ["鳳梨果肉"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []
+
+[taiwanese]
+"王梨" = ["ông-lâi"]
+
+[hakka]
+"番梨" = ["fan11 li53"]
+"黃梨" = ["vong11 li11", "vong55 li55", "vong113 li113"]

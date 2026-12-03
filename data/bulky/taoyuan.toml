@@ -1,0 +1,151 @@
+area = "taoyuan"
+reviewed = "2026-12-03"
+sources = [
+  "https://route.tyoem.gov.tw/clean/",
+  "https://tyoem.tycg.gov.tw/News_Content.aspx?n=21967&s=1441074",
+]
+prepare = { zh-Hant-TW = "準備聯絡電話、住址、放置地點、家具類別與數量，留下可收簡訊的手機。", en = "Prepare a contact number, home and pickup addresses, and each item’s type and quantity. Provide a mobile number for text notifications." }
+pickup = { zh-Hant-TW = "清潔隊按量能安排時間，以簡訊或電話通知。等通知再自行搬至一樓車輛可到達、不阻礙通行處。", en = "The district team assigns a time and notifies you by text or phone. Wait for that notice, then move the items to a ground-floor spot accessible to the truck and clear of traffic." }
+eligibility = { zh-Hant-TW = "適用於隨水費繳交清除處理費的一般家戶等對象。家庭自行修繕的磚瓦、陶瓷等另向區隊電話或臨櫃登記。", en = "The service covers households that pay waste collection charges through their water bill. For DIY renovation debris such as tiles or ceramics, contact the district team by phone or in person." }
+
+[[channel]]
+kind = "online"
+target = "https://route.tyoem.gov.tw/clean/"
+label = { zh-Hant-TW = "桃園巨大廢傢俱清運申請", en = "Request furniture pickup in Taoyuan" }
+detail = { zh-Hant-TW = "填寫放置地點與物品數量，等候排班通知。", en = "Enter the pickup location and item counts, then wait for the assigned collection time." }
+source_url = "https://route.tyoem.gov.tw/clean/"
+
+[[channel]]
+kind = "phone"
+target = "tel:+88633027566"
+label = { zh-Hant-TW = "桃園區巨大廢棄物窗口", en = "Taoyuan bulky waste team" }
+detail = { zh-Hant-TW = "申請清運，或更改已登記的品項、數量或時間。", en = "Request collection or change an existing request’s items, quantity or time." }
+source_url = "https://tyoem.tycg.gov.tw/News_Content.aspx?n=21967&s=1441074"
+district = "桃園區"
+district_en = "Taoyuan"
+phone_display = "03-302-7566"
+
+[[channel]]
+kind = "phone"
+target = "tel:+88634379628"
+label = { zh-Hant-TW = "中壢區巨大廢棄物窗口", en = "Zhongli bulky waste team" }
+detail = { zh-Hant-TW = "申請清運，或更改已登記的品項、數量或時間。", en = "Request collection or change an existing request’s items, quantity or time." }
+source_url = "https://tyoem.tycg.gov.tw/News_Content.aspx?n=21967&s=1441074"
+district = "中壢區"
+district_en = "Zhongli"
+phone_display = "03-437-9628"
+
+[[channel]]
+kind = "phone"
+target = "tel:+88634573264"
+label = { zh-Hant-TW = "平鎮區巨大廢棄物窗口", en = "Pingzhen bulky waste team" }
+detail = { zh-Hant-TW = "申請清運，或更改已登記的品項、數量或時間。", en = "Request collection or change an existing request’s items, quantity or time." }
+source_url = "https://tyoem.tycg.gov.tw/News_Content.aspx?n=21967&s=1441074"
+district = "平鎮區"
+district_en = "Pingzhen"
+phone_display = "03-457-3264"
+
+[[channel]]
+kind = "phone"
+target = "tel:+88633632415"
+label = { zh-Hant-TW = "八德區巨大廢棄物窗口", en = "Bade bulky waste team" }
+detail = { zh-Hant-TW = "申請清運，或更改已登記的品項、數量或時間。", en = "Request collection or change an existing request’s items, quantity or time." }
+source_url = "https://tyoem.tycg.gov.tw/News_Content.aspx?n=21967&s=1441074"
+district = "八德區"
+district_en = "Bade"
+phone_display = "03-363-2415"
+
+[[channel]]
+kind = "phone"
+target = "tel:+88634853304"
+label = { zh-Hant-TW = "楊梅區巨大廢棄物窗口", en = "Yangmei bulky waste team" }
+detail = { zh-Hant-TW = "申請清運，或更改已登記的品項、數量或時間。", en = "Request collection or change an existing request’s items, quantity or time." }
+source_url = "https://tyoem.tycg.gov.tw/News_Content.aspx?n=21967&s=1441074"
+district = "楊梅區"
+district_en = "Yangmei"
+phone_display = "03-485-3304"
+
+[[channel]]
+kind = "phone"
+target = "tel:+88633526354"
+label = { zh-Hant-TW = "蘆竹區巨大廢棄物窗口", en = "Luzhu bulky waste team" }
+detail = { zh-Hant-TW = "申請清運，或更改已登記的品項、數量或時間。", en = "Request collection or change an existing request’s items, quantity or time." }
+source_url = "https://tyoem.tycg.gov.tw/News_Content.aspx?n=21967&s=1441074"
+district = "蘆竹區"
+district_en = "Luzhu"
+phone_display = "03-352-6354"
+
+[[channel]]
+kind = "phone"
+target = "tel:+88633503877"
+label = { zh-Hant-TW = "龜山區巨大廢棄物窗口", en = "Guishan bulky waste team" }
+detail = { zh-Hant-TW = "申請清運，或更改已登記的品項、數量或時間。", en = "Request collection or change an existing request’s items, quantity or time." }
+source_url = "https://tyoem.tycg.gov.tw/News_Content.aspx?n=21967&s=1441074"
+district = "龜山區"
+district_en = "Guishan"
+phone_display = "03-350-3877"
+
+[[channel]]
+kind = "phone"
+target = "tel:+88634796726"
+label = { zh-Hant-TW = "龍潭區巨大廢棄物窗口", en = "Longtan bulky waste team" }
+detail = { zh-Hant-TW = "申請清運，或更改已登記的品項、數量或時間。", en = "Request collection or change an existing request’s items, quantity or time." }
+source_url = "https://tyoem.tycg.gov.tw/News_Content.aspx?n=21967&s=1441074"
+district = "龍潭區"
+district_en = "Longtan"
+phone_display = "03-479-6726"
+
+[[channel]]
+kind = "phone"
+target = "tel:+88633884988"
+label = { zh-Hant-TW = "大溪區巨大廢棄物窗口", en = "Daxi bulky waste team" }
+detail = { zh-Hant-TW = "申請清運，或更改已登記的品項、數量或時間。", en = "Request collection or change an existing request’s items, quantity or time." }
+source_url = "https://tyoem.tycg.gov.tw/News_Content.aspx?n=21967&s=1441074"
+district = "大溪區"
+district_en = "Daxi"
+phone_display = "03-388-4988"
+
+[[channel]]
+kind = "phone"
+target = "tel:+88634734873"
+label = { zh-Hant-TW = "觀音區巨大廢棄物窗口", en = "Guanyin bulky waste team" }
+detail = { zh-Hant-TW = "申請清運，或更改已登記的品項、數量或時間。", en = "Request collection or change an existing request’s items, quantity or time." }
+source_url = "https://tyoem.tycg.gov.tw/News_Content.aspx?n=21967&s=1441074"
+district = "觀音區"
+district_en = "Guanyin"
+phone_display = "03-473-4873"
+
+[[channel]]
+kind = "phone"
+target = "tel:+88633866360"
+label = { zh-Hant-TW = "大園區巨大廢棄物窗口", en = "Dayuan bulky waste team" }
+detail = { zh-Hant-TW = "申請清運，或更改已登記的品項、數量或時間。", en = "Request collection or change an existing request’s items, quantity or time." }
+source_url = "https://tyoem.tycg.gov.tw/News_Content.aspx?n=21967&s=1441074"
+district = "大園區"
+district_en = "Dayuan"
+phone_display = "03-386-6360"
+
+[[channel]]
+kind = "phone"
+target = "tel:+88634861197"
+label = { zh-Hant-TW = "新屋區巨大廢棄物窗口", en = "Xinwu bulky waste team" }
+detail = { zh-Hant-TW = "申請清運，或更改已登記的品項、數量或時間。", en = "Request collection or change an existing request’s items, quantity or time." }
+source_url = "https://tyoem.tycg.gov.tw/News_Content.aspx?n=21967&s=1441074"
+district = "新屋區"
+district_en = "Xinwu"
+phone_display = "03-486-1197"
+
+[[channel]]
+kind = "phone"
+target = "tel:+88633821371"
+label = { zh-Hant-TW = "復興區巨大廢棄物窗口", en = "Fuxing bulky waste team" }
+detail = { zh-Hant-TW = "申請清運，或更改已登記的品項、數量或時間。", en = "Request collection or change an existing request’s items, quantity or time." }
+source_url = "https://tyoem.tycg.gov.tw/News_Content.aspx?n=21967&s=1441074"
+district = "復興區"
+district_en = "Fuxing"
+phone_display = "03-382-1371"
+
+[[item_rule]]
+type = "renovation"
+guidance = { zh-Hant-TW = "自己裝修留下的廢陶瓷、磚瓦或木料，請直接打電話給當地清潔隊或到隊部現場填表，說明種類與數量。", en = "For ceramics, bricks, tiles or wood from your own repairs, phone the district team or fill out the form at its office. Give the material and quantity." }
+source_url = "https://route.tyoem.gov.tw/clean/"

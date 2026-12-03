@@ -1,0 +1,249 @@
+area = "penghu"
+reviewed = 2026-12-03
+verdicts_from = 2026-12-03
+
+[[choice]]
+id = "food"
+tags = ["food"]
+label = { zh-Hant-TW = "吃剩的食物與海鮮殼", en = "Leftover food and seafood shells" }
+source_url = "https://www.penghu.gov.tw/phepb/home.jsp?act=view&dataserno=11510220004&id=52"
+
+[[choice]]
+id = "soft"
+tags = ["food", "food-scrap"]
+parent = "food"
+label = { zh-Hant-TW = "飯菜、蛋殼或咖啡渣", en = "Leftovers, eggshells or coffee grounds" }
+guidance = { zh-Hant-TW = "澎湖生熟廚餘一起收。剩飯菜、蛋殼、菜葉和咖啡渣瀝乾後放廚餘桶，並取出餐具與塑膠袋。", en = "Penghu collects raw and cooked food together. Drain leftovers, eggshells, vegetable leaves and coffee grounds and put them in the food bin. Remove bags and utensils." }
+source_url = "https://www.penghu.gov.tw/phepb/home.jsp?act=view&dataserno=11510220004&id=52"
+stream = "food"
+listed_items = ["eggshell", "coffee-grounds", "cooked-rice", "vegetable-leaves"]
+items = ["orange-peel", "banana-peel", "watermelon-rind", "pomelo-peel"]
+match_tags = ["soft-fruit", "raw-leaves"]
+
+[[choice]]
+id = "shells"
+tags = ["food", "shells", "seafood-shell"]
+parent = "food"
+label = { zh-Hant-TW = "蚵殼、蛤蜊殼、蝦蟹殼或大骨", en = "Oyster, clam, shrimp or crab shells, or large bones" }
+guidance = { zh-Hant-TW = "蚵殼、蛤蜊殼、蝦蟹殼及動物大骨放一般垃圾。", en = "Put oyster, clam, shrimp and crab shells and large animal bones in general garbage." }
+source_url = "https://www.penghu.gov.tw/phepb/home.jsp?act=view&dataserno=11510220004&id=52"
+stream = "general"
+listed_items = ["shrimp-shell", "clam-shell", "oyster-shell", "crab-shell"]
+
+[[choice]]
+id = "packaging"
+tags = ["packaging"]
+label = { zh-Hant-TW = "飲料或外帶餐點的包裝", en = "Drink and takeaway packaging" }
+source_url = "https://www.penghu.gov.tw/phepb/home.jsp?act=view&dataserno=11510220004&id=52"
+
+[[choice]]
+id = "paperbox"
+tags = ["paper", "paper-tableware", "food-packaging"]
+parent = "packaging"
+label = { zh-Hant-TW = "紙餐盒、紙杯或牛奶盒", en = "Takeaway box, paper cup or milk carton" }
+guidance = { zh-Hant-TW = "先倒空飲料與食物，把紙餐盒、紙盤、紙杯或牛奶盒分出，交資源回收。", en = "Empty food and drink first. Set aside paper food boxes, plates, cups and milk cartons for recycling." }
+source_url = "https://www.penghu.gov.tw/phepb/home.jsp?act=view&dataserno=11510220004&id=52"
+stream = "recycling"
+listed_items = ["paper-cup", "paper-bowl", "milk-carton", "paper-lunch-box"]
+
+[[choice]]
+id = "bottle"
+tags = ["container", "drink-container"]
+parent = "packaging"
+label = { zh-Hant-TW = "寶特瓶、塑膠容器或鋁箔包", en = "PET bottle, plastic container or drink carton" }
+guidance = { zh-Hant-TW = "將容器中的飲料或食物倒空，再分類交回收。", en = "Empty the food or drink before sorting the plastic container, PET bottle or foil-lined drink carton for recycling." }
+source_url = "https://www.penghu.gov.tw/phepb/home.jsp?act=view&dataserno=11510220004&id=52"
+stream = "recycling"
+listed_items = ["pet-bottle", "drink-carton"]
+items = ["pudding-cup"]
+match_tags = ["plastic-bottles", "plastic-trays"]
+
+[[choice]]
+id = "household"
+tags = ["household-goods"]
+label = { zh-Hant-TW = "家中常見廢棄物", en = "Common household items" }
+source_url = "https://www.npu.edu.tw/df_ufiles/087/114%E5%AD%B8%E5%B9%B4%E5%BA%A6%E6%96%B0%E7%94%9F%E5%85%A5%E5%AD%B8%E8%BC%94%E5%B0%8E%E6%89%8B%E5%86%8A%E3%80%90%E6%A0%B8%E5%AE%9A%E7%89%88%E3%80%91.pdf#page=131"
+
+[[choice]]
+id = "tissue"
+tags = ["hygiene-products", "food-utensil", "textile"]
+parent = "household"
+label = { zh-Hant-TW = "衛生紙、免洗筷或布偶", en = "Used tissue, chopsticks or plush toy" }
+guidance = { zh-Hant-TW = "衛生紙、用過的免洗筷和廢棄布偶交一般垃圾車。", en = "Give used tissues, disposable chopsticks and discarded plush toys to the general garbage truck." }
+source_url = "https://www.npu.edu.tw/df_ufiles/087/114%E5%AD%B8%E5%B9%B4%E5%BA%A6%E6%96%B0%E7%94%9F%E5%85%A5%E5%AD%B8%E8%BC%94%E5%B0%8E%E6%89%8B%E5%86%8A%E3%80%90%E6%A0%B8%E5%AE%9A%E7%89%88%E3%80%91.pdf#page=131"
+stream = "general"
+listed_items = ["tissue", "diaper", "disposable-chopsticks", "stuffed-toy"]
+
+[[choice]]
+id = "glass-metal"
+tags = ["container", "bottle", "glass", "metal"]
+parent = "household"
+label = { zh-Hant-TW = "玻璃瓶罐或金屬罐", en = "Glass jar, bottle or metal can" }
+guidance = { zh-Hant-TW = "玻璃及金屬容器都屬資源回收物，請和一般垃圾分開交回收。", en = "Set glass bottles and jars and metal cans aside for recycling, separate from general garbage." }
+source_url = "https://www.npu.edu.tw/df_ufiles/087/114%E5%AD%B8%E5%B9%B4%E5%BA%A6%E6%96%B0%E7%94%9F%E5%85%A5%E5%AD%B8%E8%BC%94%E5%B0%8E%E6%89%8B%E5%86%8A%E3%80%90%E6%A0%B8%E5%AE%9A%E7%89%88%E3%80%91.pdf#page=131"
+stream = "recycling"
+listed_items = ["glass-bottle", "glass-jar", "aluminum-can", "steel-food-can"]
+match_tags = ["metal-cans", "food-glass-bottles"]
+
+[[choice]]
+id = "bulky"
+tags = ["furniture", "home-furnishing"]
+label = { zh-Hant-TW = "馬公市的大型家具", en = "Large furniture in Magong City" }
+guidance = { zh-Hant-TW = "可登入縣府線上申辦，填寫申請並附現場照片，再等市公所確認清運安排。", en = "Sign in to the county service, complete the Magong application and attach a site photo. Wait for the city to confirm collection." }
+source_url = "https://www.gov.tw/News_Content_2_316373"
+action = "bulky"
+action_district = "馬公市"
+stream = "bulky"
+match_tags = ["furniture"]
+action_kind = "booking"
+district = "馬公市"
+
+[[choice]]
+id = "tough-scraps"
+tags = ["food", "fruit-parts", "plant-fiber"]
+parent = "food"
+label = { zh-Hant-TW = "硬果核、粗纖維與大骨", en = "Hard fruit stones, long fibres and large bones" }
+guidance = { zh-Hant-TW = "縣廚餘廠不收芒果核、椰殼、榴槤殼、大骨、玉米芯、玉米葉、粽葉及甘蔗渣。這些交一般垃圾。", en = "The food plant excludes hard stones, coconut and durian husks, large bones, corncobs and husks, dumpling leaves and cane pulp. Send them to the garbage truck." }
+source_url = "https://www.phepb.gov.tw/home.jsp?act=view&dataserno=202506250001&id=18"
+stream = "general"
+listed_items = ["mango-stone", "coconut-shell", "durian-rind", "corn-cob", "corn-husk", "dumpling-leaf", "sugarcane-pulp"]
+
+[[choice]]
+id = "large-bones"
+tags = ["food", "bones"]
+parent = "food"
+label = { zh-Hant-TW = "豬牛等大骨", en = "Large animal bones" }
+guidance = { zh-Hant-TW = "澎湖縣廚餘廠排除大骨；將這類骨頭交一般垃圾車。", en = "Large bones are outside Penghu’s food-plant intake. Use the general garbage truck." }
+source_url = "https://www.phepb.gov.tw/home.jsp?act=view&dataserno=202506250001&id=18"
+stream = "general"
+listed_items = ["animal-bones"]
+condition = "large"
+condition_names = { zh-Hant-TW = "豬、牛、羊大骨", en = "Large pork, beef or lamb bones" }
+
+[[choice]]
+id = "meals"
+tags = ["food"]
+parent = "food"
+label = { zh-Hant-TW = "麵食、豆製品與奶粉", en = "Noodles, soy products and milk powder" }
+guidance = { zh-Hant-TW = "澎湖收米麵、豆製品與可食用粉末，不分生熟，瀝去水分後交廚餘。", en = "Penghu accepts noodles, soy products and edible powders in its combined food collection. Remove water before handover." }
+source_url = "https://www.phepb.gov.tw/home.jsp?act=view&dataserno=202506250001&id=18"
+stream = "food"
+listed_items = ["noodles"]
+items = ["tofu", "milk-powder"]
+
+[[choice]]
+id = "foam"
+tags = ["foam", "packaging"]
+parent = "packaging"
+label = { zh-Hant-TW = "保麗龍與紙張", en = "Polystyrene foam and paper" }
+guidance = { zh-Hant-TW = "縣府分類表將乾淨的保麗龍、容器及廢紙列入回收物，依材料分開交付。", en = "The county chart lists clean foam, containers and wastepaper as recyclable. Separate by material for handover." }
+source_url = "https://www.npu.edu.tw/df_ufiles/087/114%E5%AD%B8%E5%B9%B4%E5%BA%A6%E6%96%B0%E7%94%9F%E5%85%A5%E5%AD%B8%E8%BC%94%E5%B0%8E%E6%89%8B%E5%86%8A%E3%80%90%E6%A0%B8%E5%AE%9A%E7%89%88%E3%80%91.pdf#page=131"
+stream = "recycling"
+items = ["packing-foam", "foam-food-tray"]
+match_tags = ["plain-paper"]
+
+[[choice]]
+id = "clothes"
+tags = ["clothing", "textile"]
+parent = "household"
+label = { zh-Hant-TW = "可穿的舊衣物", en = "Wearable clothes" }
+guidance = { zh-Hant-TW = "將乾淨、可再穿的衣物打包，交舊衣類回收。", en = "Bundle clean wearable garments for the county’s used-clothing stream." }
+source_url = "https://www.npu.edu.tw/df_ufiles/087/114%E5%AD%B8%E5%B9%B4%E5%BA%A6%E6%96%B0%E7%94%9F%E5%85%A5%E5%AD%B8%E8%BC%94%E5%B0%8E%E6%89%8B%E5%86%8A%E3%80%90%E6%A0%B8%E5%AE%9A%E7%89%88%E3%80%91.pdf#page=131"
+stream = "recycling"
+match_tags = ["wearable-clothes"]
+condition = "wearable"
+condition_names = { zh-Hant-TW = "乾淨可穿", en = "Clean and wearable" }
+
+[[choice]]
+id = "electronics"
+tags = ["electronics", "communication-equipment"]
+parent = "household"
+label = { zh-Hant-TW = "電子電器、資訊物品與手機", en = "Electrical appliances, computers and phones" }
+guidance = { zh-Hant-TW = "縣表將電子電器、資訊物品、光碟與手機列為回收物。請向所在地清潔隊確認大型物件的交付方式。", en = "The county lists electrical and computer equipment, phones and optical discs for recycling. Check handover arrangements for large items with the local crew." }
+source_url = "https://www.npu.edu.tw/df_ufiles/087/114%E5%AD%B8%E5%B9%B4%E5%BA%A6%E6%96%B0%E7%94%9F%E5%85%A5%E5%AD%B8%E8%BC%94%E5%B0%8E%E6%89%8B%E5%86%8A%E3%80%90%E6%A0%B8%E5%AE%9A%E7%89%88%E3%80%91.pdf#page=131"
+stream = "recycling"
+listed_items = ["mobile-phone", "compact-disc", "laptop", "desktop-computer", "television", "washing-machine", "air-conditioner"]
+match_tags = ["computers", "large-appliances"]
+action_kind = "consult"
+
+[[choice]]
+id = "lamps-batteries"
+tags = ["lighting", "batteries", "energy-storage"]
+parent = "household"
+label = { zh-Hant-TW = "廢電池與照明光源", en = "Batteries and lamps" }
+guidance = { zh-Hant-TW = "將縣表所列電池與照明光源單獨分出，燈管包妥防撞再交回收。", en = "The county lists dry cells and lamps for recycling. Separate them and cushion fragile tubes." }
+source_url = "https://www.npu.edu.tw/df_ufiles/087/114%E5%AD%B8%E5%B9%B4%E5%BA%A6%E6%96%B0%E7%94%9F%E5%85%A5%E5%AD%B8%E8%BC%94%E5%B0%8E%E6%89%8B%E5%86%8A%E3%80%90%E6%A0%B8%E5%AE%9A%E7%89%88%E3%80%91.pdf#page=131"
+stream = "recycling"
+listed_items = ["fluorescent-tube", "compact-fluorescent"]
+match_tags = ["batteries"]
+
+[[choice]]
+id = "cooked-meat"
+tags = ["food", "meat"]
+parent = "food"
+label = { zh-Hant-TW = "煮熟的肉類", en = "Cooked meat" }
+guidance = { zh-Hant-TW = "廚餘廠列熟的雞、鴨、魚、肉類為可收項目。去除骨殼、包材及水分。", en = "The food plant accepts cooked poultry, fish and meat. Remove excluded bones, shells, packaging and excess water." }
+source_url = "https://www.phepb.gov.tw/home.jsp?act=view&dataserno=202506250001&id=18"
+stream = "food"
+listed_items = ["meat-scraps"]
+condition = "cooked"
+condition_names = { zh-Hant-TW = "煮熟的肉", en = "Cooked meat" }
+
+[[choice]]
+id = "long-plant-fibres"
+tags = ["plant-fiber"]
+parent = "food"
+label = { zh-Hant-TW = "難分解的長纖維", en = "Tough long plant fibres" }
+guidance = { zh-Hant-TW = "分類表將玉米葉、粽葉等長纖維排除於廚餘。筍殼及鳳梨冠芽同樣屬粗韌的纖維，交一般垃圾。", en = "The plant excludes long fibrous plant material, including corn and dumpling leaves. Tough bamboo shoot husks and pineapple crowns meet this exclusion and go in general garbage." }
+source_url = "https://www.phepb.gov.tw/home.jsp?act=view&dataserno=202506250001&id=18"
+stream = "general"
+items = ["bamboo-shoot-husk", "pineapple-crown"]
+
+[[choice]]
+id = "clean-bags"
+tags = ["plastic", "bags", "flexible-packaging"]
+parent = "packaging"
+label = { zh-Hant-TW = "乾淨塑膠袋", en = "Clean plastic bags" }
+guidance = { zh-Hant-TW = "縣府分類圖將塑膠袋列在資源回收。清空乾淨單一材質袋，再交回收車。", en = "The county’s sorting poster includes plastic bags. Empty clean single-material bags before handing them to the recycling crew." }
+source_url = "https://www.npu.edu.tw/df_ufiles/087/114%E5%AD%B8%E5%B9%B4%E5%BA%A6%E6%96%B0%E7%94%9F%E5%85%A5%E5%AD%B8%E8%BC%94%E5%B0%8E%E6%89%8B%E5%86%8A%E3%80%90%E6%A0%B8%E5%AE%9A%E7%89%88%E3%80%91.pdf#page=131"
+stream = "recycling"
+listed_items = ["plastic-bag"]
+condition = "clean"
+condition_names = { zh-Hant-TW = "乾淨單一材質", en = "Clean and single-material" }
+
+[[choice]]
+id = "small-bones"
+tags = ["food", "bones"]
+parent = "food"
+label = { zh-Hant-TW = "小骨頭及魚刺", en = "Small bones and fish bones" }
+guidance = { zh-Hant-TW = "縣表明列大骨交垃圾車，沒有說明小雞骨或魚刺是否可進廚餘廠。分開保留並向所在地清潔隊確認交付。", en = "The county explicitly excludes large bones. Its plant list leaves small poultry and fish bones unspecified. Set them aside and ask the local cleaning crew which stream accepts them." }
+source_url = "https://www.phepb.gov.tw/home.jsp?act=view&dataserno=202506250001&id=18"
+stream = "check"
+items = ["animal-bones"]
+action_kind = "consult"
+condition = "small"
+condition_names = { zh-Hant-TW = "小骨頭或魚刺", en = "Small bones or fish bones" }
+
+[[choice]]
+id = "fish-bones-check"
+tags = ["food", "bones"]
+parent = "food"
+label = { zh-Hant-TW = "魚刺的交付方式", en = "Fish bones" }
+guidance = { zh-Hant-TW = "廚餘廠明列大骨、硬殼為不可收項目，但未獨立說明魚刺。排出前告知清潔隊骨刺大小並確認。", en = "The plant lists large bones and shells among its exclusions. It gives no separate instruction for fish bones. Confirm the size and handover with the local crew." }
+source_url = "https://www.phepb.gov.tw/home.jsp?act=view&dataserno=202506250001&id=18"
+stream = "check"
+items = ["fish-bones"]
+action_kind = "consult"
+
+[[choice]]
+id = "uncooked-meat"
+tags = ["food", "meat"]
+parent = "food"
+label = { zh-Hant-TW = "生肉與內臟", en = "Raw meat or offal" }
+guidance = { zh-Hant-TW = "縣廚餘廠明列熟肉，未明列生肉與內臟。先向所在地清潔隊說明品項，確認去向。", en = "Penghu’s published intake specifies cooked meat. Ask the township crew how to hand over raw meat or offal before using the food bin." }
+source_url = "https://www.phepb.gov.tw/home.jsp?act=view&dataserno=202506250001&id=18"
+stream = "check"
+match_tags = ["meat"]
+action_kind = "consult"
+condition = "raw"
+condition_names = { zh-Hant-TW = "生肉或內臟", en = "Raw meat or offal" }

@@ -1,0 +1,114 @@
+"""Join reviewed government publications to their uses in the offline guide."""
+from collections import defaultdict
+from datetime import date, datetime
+import tomllib
+from urllib.parse import urlsplit
+from zoneinfo import ZoneInfo
+
+
+def read_toml(path):
+    with path.open("rb") as handle:
+        return tomllib.load(handle)
+
+
+def source_uses(data):
+    """Actions such as tel: and municipal forms are only evidence when cited as such."""
+    uses = defaultdict(lambda: {"areas": set(), "topics": set()})
+
+    def add(url, area, topic):
+        if url:
+            uses[url]["areas"].add(area)
+            uses[url]["topics"].add(topic)
+
+    def citations(node, area, topic):
+        if isinstance(node, list):
+            for child in node:
+                citations(child, area, topic)
+        elif isinstance(node, dict):
+            add(node.get("source_url"), area, topic)
+            for url in node.get("sources", []):
+                add(url, area, topic)
+            for child in node.values():
+                citations(child, area, topic)
+
+    registry = read_toml(data / "areas.toml")
+    citations(registry["sorting_help"], "national", "rules")
+    areas = registry["area"]
+    area_ids = {area["name_zh"]: area["id"] for area in areas}
+    for area in areas:
+        for key in ("evidence_url", "guide_url", "lookup_url", "tracker_url", "authority_url"):
+            add(area.get(key), area["id"], "directory")
+    for directory in ("rules", "sorting-guides", "calendars", "stop-corrections", "bulky"):
+        for path in sorted((data / directory).glob("*.toml")):
+            citations(read_toml(path), path.stem, {"sorting-guides": "rules", "stop-corrections": "calendars"}.get(directory, directory))
+    citations(read_toml(data / "national-sorting.toml"), "national", "rules")
+    citations(read_toml(data / "bulky-types.toml"), "national", "bulky")
+    for entry in read_toml(data / "sources.toml")["source"]:
+        topic = entry.get("topic") or ("dataset" if entry.get("adapter") else "rules")
+        add(entry["catalog"], area_ids.get(entry["area"], "national"), topic)
+    return {url: {key: sorted(values) for key, values in record.items()}
+            for url, record in sorted(uses.items())}
+
+
+def civil_date(value):
+    if type(value) is not date:
+        raise ValueError(f"Expected a TOML date such as 2026-12-03, found {value!r}")
+    return value
+
+
+def taiwan_date(stamp):
+    parsed = datetime.fromisoformat(stamp)
+    if parsed.utcoffset() is None:
+        raise ValueError(f"Missing time zone on snapshot timestamp {stamp}")
+    return parsed.astimezone(ZoneInfo("Asia/Taipei")).date()
+
+
+def source_records(data, catalog, checks):
+    uses = source_uses(data)
+    records = {}
+    boundary = read_toml(data / "location/source.toml")
+    rows = read_toml(data / "source-records.toml")["source"]
+    rows.append({"url": boundary["catalog"], **{
+        key: boundary[key] for key in ("title", "publisher", "publisher_published", "publisher_updated",
+                                       "date_basis", "app_updated", "app_checked", "layer", "license", "license_url")
+    }})
+    for row in rows:
+        url = row["url"]
+        if url in records or urlsplit(url).scheme != "https" or not urlsplit(url).hostname:
+            raise ValueError(f"Invalid or duplicate verification record for {url}")
+        updated, checked = (civil_date(row[k]) for k in ("app_updated", "app_checked"))
+        published = civil_date(row["publisher_published"]) if "publisher_published" in row else None
+        revised = civil_date(row["publisher_updated"]) if "publisher_updated" in row else None
+        month = row.get("publisher_publication_month")
+        if month is not None:
+            if published or not isinstance(month, str):
+                raise ValueError(f"Expected one publisher publication date or month for {url}")
+            # The first day bounds the comparison; only the original month is displayed.
+            published = date.fromisoformat(month + "-01")
+            if published.isoformat()[:7] != month:
+                raise ValueError(f"Invalid publication month for {url}")
+        if updated > checked or (revised and revised > checked) or (published and published > (revised or checked)):
+            raise ValueError(f"Inconsistent source dates for {url}")
+        if row.get("date_basis", "publication") not in ("publication", "resource", "catalog"):
+            raise ValueError(f"Unknown publisher date basis for {url}")
+        if not row["title"].strip():
+            raise ValueError(f"Missing source title for {url}")
+        records[url] = {k: v for k, v in row.items() if k != "url"}
+    missing = uses.keys() - records.keys()
+    if missing:
+        raise ValueError(f"Government sources missing verification records: {sorted(missing)}")
+    # A contributor may retain historical evidence after replacing a link.
+    records = {url: {**records[url], **usage} for url, usage in uses.items()}
+    if "nlsc-township-boundaries" in checks:
+        record = records[boundary["catalog"]]
+        record["app_checked"] = max(record["app_checked"], taiwan_date(checks["nlsc-township-boundaries"]))
+    for entry in catalog["sources"]:
+        record = records[entry["catalog"]]
+        imported = taiwan_date(entry["retrieved_at"])
+        record["publisher_date_checked"] = record["app_checked"]
+        record["app_updated"] = max(record["app_updated"], imported)
+        record["app_checked"] = max(record["app_checked"], imported,
+                                    taiwan_date(checks.get(entry["id"], entry["retrieved_at"])))
+        record.update(snapshot=entry["path"], snapshot_imported=imported, count=entry["count"],
+                      release_year=entry["release_year"], license=entry["license"], license_url=entry["license_url"])
+    return records

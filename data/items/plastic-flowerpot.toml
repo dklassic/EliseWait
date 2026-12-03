@@ -1,0 +1,15 @@
+schema_version = 1
+id = "plastic-flowerpot"
+tags = ["container", "household-goods", "plastic", "rigid-plastic-goods"]
+
+[names]
+en = "Plastic flowerpot"
+zh-Hant-TW = "塑膠花盆"
+
+[aliases]
+en = ["plastic plant pot", "plastic flower pot"]
+zh-Hant-TW = ["塑膠植栽盆", "塑膠盆栽盆"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

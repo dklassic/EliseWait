@@ -1,0 +1,22 @@
+schema_version = 1
+id = "magazine"
+tags = ["paper", "plain-paper", "printed-material"]
+
+[names]
+en = "Magazine"
+zh-Hant-TW = "雜誌"
+
+[aliases]
+en = ["magazines", "periodical"]
+zh-Hant-TW = ["期刊", "舊雜誌"]
+
+[common_typos]
+en = ["magzine"]
+zh-Hant-TW = []
+
+[taiwanese]
+"雜誌" = ["tsa̍p-tsì"]
+"期刊" = ["kî-khan"]
+
+[hakka]
+"雜誌" = ["cab5 zii55", "cab2 zhi11", "cab54 zhi53", "cab5 zhi53", "cab43 zhi31"]

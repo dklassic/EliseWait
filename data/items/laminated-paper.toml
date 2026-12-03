@@ -1,0 +1,15 @@
+schema_version = 1
+id = "laminated-paper"
+tags = ["paper", "treated-paper"]
+
+[names]
+en = "Plastic-laminated paper"
+zh-Hant-TW = "上膜紙張"
+
+[aliases]
+en = ["plastic-coated paper", "film-laminated paper"]
+zh-Hant-TW = ["塑膠覆膜紙", "上膜紙"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

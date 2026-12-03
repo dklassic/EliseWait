@@ -1,0 +1,24 @@
+schema_version = 1
+id = "book"
+tags = ["paper", "plain-paper", "printed-material"]
+
+[names]
+en = "Book"
+zh-Hant-TW = "書本"
+
+[aliases]
+en = ["books", "textbook", "paperback"]
+zh-Hant-TW = ["舊書", "課本", "書籍"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []
+
+[taiwanese]
+"課本" = ["khò-pún"]
+"冊" = ["tsheh"]
+
+[hakka]
+"課本" = ["ko55 bun31", "ko11 bun24", "ko53 bun31", "ko53 bun53", "koo31 bun31"]
+"書本" = ["su24 bun31", "shu53 bun24", "shu33 bun31", "shu11 bun53", "shi11 bun31"]
+"冊" = ["cag2", "cag21", "ca24"]

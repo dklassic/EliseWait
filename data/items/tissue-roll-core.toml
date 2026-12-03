@@ -1,0 +1,15 @@
+schema_version = 1
+id = "tissue-roll-core"
+tags = ["paper", "plain-paper"]
+
+[names]
+en = "Cardboard tissue roll core"
+zh-Hant-TW = "衛生紙紙芯"
+
+[aliases]
+en = ["toilet roll tube", "cardboard roll core"]
+zh-Hant-TW = ["衛生紙滾筒", "衛生紙捲筒"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

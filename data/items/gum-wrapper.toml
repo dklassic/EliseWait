@@ -1,0 +1,15 @@
+schema_version = 1
+id = "gum-wrapper"
+tags = ["flexible-packaging", "food-packaging", "packaging"]
+
+[names]
+en = "Chewing gum wrapper"
+zh-Hant-TW = "口香糖包裝紙"
+
+[aliases]
+en = ["gum wrapper", "gum wrapping paper"]
+zh-Hant-TW = ["口香糖包裝", "口香糖紙"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

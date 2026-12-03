@@ -1,0 +1,284 @@
+schema_version = 1
+# Local capabilities describe data available inside this app.
+# tracker_url and evidence_url are human-facing links. Neither authorizes automated access.
+# Local environmental authorities: https://www.moenv.gov.tw/links/local-websites/1174.html
+# The national route directory provides a county and township selector.
+
+[sorting_help]
+phone = "0800-085-717"
+source_url = "https://recycle.moenv.gov.tw/Vfooter/ResourceRecoveryLine"
+
+[[area]]
+id = "taipei"
+schedule_source = "taipei-stop-schedule"
+bins_source = "taipei-pedestrian-bins"
+facilities_source = "taipei-timed-facilities"
+name_en = "Taipei City"
+name_zh = "臺北市"
+guide_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx"
+tracker_url = "https://garbage.gov.taipei/"
+evidence_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=ROUTELINK"
+rules = true
+schedule = true
+bins = true
+live = false
+
+[[area]]
+id = "new-taipei"
+schedule_source = "new-taipei-stop-schedule"
+fallback_live_source = "new-taipei-truck-positions"
+name_en = "New Taipei City"
+name_zh = "新北市"
+guide_url = "https://recycle.ntpc.gov.tw/Article/Index/category16"
+tracker_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+evidence_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=ROUTELINK"
+rules = true
+schedule = true
+bins = false
+live = false
+
+[[area]]
+id = "taoyuan"
+name_en = "Taoyuan City"
+name_zh = "桃園市"
+guide_url = "https://recycle.tyoem.gov.tw/E_Recycling_Dictionary.aspx"
+tracker_url = "https://route.tyoem.gov.tw/"
+evidence_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=ROUTELINK"
+rules = true
+schedule = false
+bins = false
+live = false
+
+[[area]]
+id = "taichung"
+name_en = "Taichung City"
+name_zh = "臺中市"
+guide_url = "https://recycle.epb.taichung.gov.tw/recying/resource.asp"
+tracker_url = "https://cleaner.epb.taichung.gov.tw/"
+evidence_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=ROUTELINK"
+rules = true
+schedule = false
+bins = false
+live = true
+live_source = "taichung-truck-positions"
+
+[[area]]
+id = "tainan"
+live_source = "tainan-truck-positions"
+schedule_source = "tainan-stop-schedule"
+name_en = "Tainan City"
+name_zh = "臺南市"
+guide_url = "https://web.tainan.gov.tw/epb/cp.aspx?n=16262"
+tracker_url = "https://clean.tnepb.gov.tw/"
+evidence_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=ROUTELINK"
+rules = true
+schedule = true
+bins = false
+live = true
+
+[[area]]
+id = "kaohsiung"
+name_en = "Kaohsiung City"
+name_zh = "高雄市"
+guide_url = "https://recycle.ksepb.kcg.gov.tw/StaticPage/classify"
+tracker_url = "https://kepbgps.kcg.gov.tw/"
+evidence_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=ROUTELINK"
+rules = true
+schedule = false
+bins = false
+live = true
+live_source = "kaohsiung-truck-positions"
+
+[[area]]
+id = "keelung"
+schedule_source = "keelung-stop-schedule"
+name_en = "Keelung City"
+name_zh = "基隆市"
+guide_url = "https://exlaw.klcg.gov.tw/LawContent.aspx?id=GL000659"
+tracker_url = "https://green-cycle.klcg.gov.tw/"
+evidence_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=ROUTELINK&p=2"
+rules = true
+schedule = true
+bins = false
+live = false
+
+[[area]]
+id = "hsinchu-city"
+name_en = "Hsinchu City"
+name_zh = "新竹市"
+guide_url = "https://www.hccepb.gov.tw/service/file/FileDownload/20250505165001-1.pdf"
+tracker_url = "https://7966.hccg.gov.tw/WEB/index.html"
+evidence_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=ROUTELINK&p=2"
+rules = true
+schedule = false
+bins = false
+live = false
+
+[[area]]
+id = "chiayi-city"
+name_en = "Chiayi City"
+name_zh = "嘉義市"
+guide_url = "https://www.gpes.cy.edu.tw/uploads/1569829153385ZTyBmXKM.pdf"
+tracker_url = "https://cleaner.web.cycepb.gov.tw/"
+evidence_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=ROUTELINK&p=2"
+rules = true
+schedule = false
+bins = false
+live = false
+
+[[area]]
+id = "yilan"
+schedule_source = "yilan-stop-schedule"
+name_en = "Yilan County"
+name_zh = "宜蘭縣"
+guide_url = "https://opendata.e-land.gov.tw/dataset/117011-2016-12-20-1482211887"
+tracker_url = "https://eupapp.ilepb.gov.tw/"
+evidence_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=ROUTELINK"
+rules = true
+schedule = true
+bins = false
+live = false
+
+[[area]]
+id = "hsinchu-county"
+name_en = "Hsinchu County"
+name_zh = "新竹縣"
+guide_url = "https://www.esco-reduction.com/%E8%AA%8D%E8%AD%98%E5%9B%9E%E6%94%B6/"
+tracker_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=ROUTE"
+evidence_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=ROUTE&p=25"
+rules = true
+schedule = false
+bins = false
+live = false
+
+[[area]]
+id = "miaoli"
+name_en = "Miaoli County"
+name_zh = "苗栗縣"
+guide_url = "https://law.miaoli.gov.tw/GLRSNEWSOUT/LawContent.aspx?id=FL033541"
+tracker_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=ROUTE"
+evidence_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=ROUTE&p=27"
+rules = true
+schedule = false
+bins = false
+live = false
+
+[[area]]
+id = "changhua"
+name_en = "Changhua County"
+name_zh = "彰化縣"
+guide_url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx"
+tracker_url = "https://www.chepb.gov.tw/u4982386534729052667/z4TextList"
+evidence_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=ROUTELINK"
+rules = true
+schedule = false
+bins = false
+live = false
+
+[[area]]
+id = "nantou"
+name_en = "Nantou County"
+name_zh = "南投縣"
+guide_url = "https://www.ntepb.gov.tw/sub/news/Details.aspx?Parser=9,19,333,320,,,15730"
+tracker_url = "https://www.gup.com.tw/ntepb/"
+evidence_url = "https://www.ntepb.gov.tw/sub/news/Details.aspx?Parser=9,19,333,320,,,16114"
+rules = true
+schedule = false
+bins = false
+live = false
+
+[[area]]
+id = "yunlin"
+name_en = "Yunlin County"
+name_zh = "雲林縣"
+guide_url = "https://www.ylepb.gov.tw/form/index-1.asp?Parser=3,3,24,,,,4233,1156,,,2"
+tracker_url = "https://www.ylepb.gov.tw/form/index.asp?Parser=2,6,61"
+evidence_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=ROUTELINK&p=2"
+rules = true
+schedule = false
+bins = false
+live = false
+
+[[area]]
+id = "chiayi-county"
+name_en = "Chiayi County"
+name_zh = "嘉義縣"
+guide_url = "https://cyepb.cyhg.gov.tw/cp.aspx?n=3992"
+tracker_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=ROUTE"
+evidence_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=ROUTE&p=34"
+rules = true
+schedule = false
+bins = false
+live = false
+
+[[area]]
+id = "pingtung"
+name_en = "Pingtung County"
+name_zh = "屏東縣"
+guide_url = "https://recycledpt.com/index.php/about-recycle"
+tracker_url = "https://www.ptepb.gov.tw/News9.aspx?CategorySN=2249&n=6B27569C255F6B27"
+evidence_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=ROUTELINK&p=2"
+rules = true
+schedule = false
+bins = false
+live = false
+
+[[area]]
+id = "taitung"
+name_en = "Taitung County"
+name_zh = "臺東縣"
+guide_url = "https://ttepb.taitung.gov.tw/News.aspx?n=15185&sms=13355"
+tracker_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=ROUTE"
+evidence_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=ROUTE&p=38"
+rules = true
+schedule = false
+bins = false
+live = false
+
+[[area]]
+id = "hualien"
+name_en = "Hualien County"
+name_zh = "花蓮縣"
+guide_url = "https://www.hlepb.gov.tw/cht/index.php?article_id=317&code=list&flag=detail&ids=142"
+tracker_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=ROUTE"
+evidence_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=ROUTELINK&p=2"
+rules = true
+schedule = false
+bins = false
+live = false
+
+[[area]]
+id = "penghu"
+name_en = "Penghu County"
+name_zh = "澎湖縣"
+guide_url = "https://www.penghu.gov.tw/phepb/home.jsp?act=view&dataserno=11510220004&id=52"
+tracker_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=ROUTE"
+evidence_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=ROUTE&p=39"
+rules = true
+schedule = false
+bins = false
+live = false
+
+[[area]]
+id = "kinmen"
+name_en = "Kinmen County"
+name_zh = "金門縣"
+guide_url = "https://kepb.kinmen.gov.tw/News_Content.aspx?n=AD685BA70CE9DD0C&s=660F5BAE2FFCFDB9&sms=A2C62D68901B977C"
+tracker_url = "https://kepb.kinmen.gov.tw/cp.aspx?n=C219D4DEF1A9AB4F"
+evidence_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=ROUTE&p=41"
+rules = true
+schedule = false
+bins = false
+live = false
+
+[[area]]
+id = "lienchiang"
+name_en = "Lienchiang County"
+name_zh = "連江縣"
+guide_url = "https://www.matsu-news.gov.tw/news/article/245380"
+tracker_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=ROUTE"
+evidence_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=ROUTE&p=41"
+rules = true
+schedule = false
+bins = false
+live = false

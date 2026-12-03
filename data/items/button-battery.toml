@@ -1,0 +1,21 @@
+schema_version = 1
+id = "button-battery"
+tags = ["batteries", "energy-storage"]
+
+[names]
+en = "Button cell battery"
+zh-Hant-TW = "鈕扣電池"
+
+[aliases]
+en = ["coin cell", "button battery", "battery", "batteries"]
+zh-Hant-TW = ["鈕釦電池", "電池"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []
+
+[taiwanese]
+"電池" = ["tiān-tî"]
+
+[hakka]
+"電池" = ["tien55 cii11", "tien33 chi55", "tien53 chi113", "tien24 chi55"]

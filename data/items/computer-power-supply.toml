@@ -1,0 +1,15 @@
+schema_version = 1
+id = "computer-power-supply"
+tags = ["components", "computer-accessory", "computers", "electrical-accessory", "electronics"]
+
+[names]
+en = "Computer power supply"
+zh-Hant-TW = "電腦電源供應器"
+
+[aliases]
+en = ["desktop PSU"]
+zh-Hant-TW = ["電腦電源器"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

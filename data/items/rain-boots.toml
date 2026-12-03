@@ -1,0 +1,21 @@
+schema_version = 1
+id = "rain-boots"
+tags = ["clothing", "footwear"]
+
+[names]
+en = "Rain boots"
+zh-Hant-TW = "雨鞋"
+
+[aliases]
+en = ["rubber boots", "Wellington boots"]
+zh-Hant-TW = ["雨靴", "膠雨靴"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []
+
+[taiwanese]
+"雨鞋" = ["hōo-ê", "hōo-uê"]
+
+[hakka]
+"雨鞋" = ["bbu31 he53"]

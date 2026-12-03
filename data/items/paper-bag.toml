@@ -1,0 +1,19 @@
+schema_version = 1
+id = "paper-bag"
+tags = ["bags", "flexible-packaging", "packaging", "paper", "plain-paper"]
+
+[names]
+en = "Uncoated paper bag"
+zh-Hant-TW = "紙袋"
+
+[aliases]
+en = ["brown paper bag", "kraft bag"]
+zh-Hant-TW = ["牛皮紙袋", "純紙提袋"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []
+
+[taiwanese]
+"紙袋仔" = ["tsuá-tē-á"]
+"紙橐仔" = ["tsuá-lok-á"]

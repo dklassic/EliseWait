@@ -1,0 +1,21 @@
+schema_version = 1
+id = "air-conditioner"
+tags = ["appliance", "household-equipment", "household-goods", "large-appliances"]
+
+[names]
+en = "Air conditioner"
+zh-Hant-TW = "冷氣機"
+
+[aliases]
+en = ["air conditioning unit", "window AC"]
+zh-Hant-TW = ["冷氣", "冷暖氣機", "分離式冷氣"]
+
+[common_typos]
+en = ["air conditoner"]
+zh-Hant-TW = []
+
+[taiwanese]
+"冷氣" = ["líng-khì"]
+
+[hakka]
+"冷氣" = ["lang24 hi55", "lang53 hi11", "len33 ki53", "len11 ki53", "len11 ki31"]

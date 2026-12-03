@@ -1,0 +1,15 @@
+schema_version = 1
+id = "toner-cartridge"
+tags = ["components", "computer-accessory", "electronics", "stationery"]
+
+[names]
+en = "Toner cartridge"
+zh-Hant-TW = "碳粉匣"
+
+[aliases]
+en = ["laser printer cartridge", "empty toner cartridge"]
+zh-Hant-TW = ["雷射印表機碳粉匣", "碳粉盒"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

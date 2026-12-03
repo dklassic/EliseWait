@@ -1,0 +1,103 @@
+area = "keelung"
+reviewed = "2026-12-03"
+sources = [
+  "https://www.klcg.gov.tw/tw/klcg1/3168-310472.html",
+  "https://www.klepb.klcg.gov.tw/tw/klepb1/3872.html",
+  "https://green-cycle.klcg.gov.tw/#/wasteApply",
+]
+prepare = { zh-Hant-TW = "先確認物品類別。床墊、桌椅、櫥櫃可線上或向轄區隊登記。冰箱、洗衣機、按摩椅等大型回收物另打資源回收班。", en = "Identify the item first. Register mattresses, tables, chairs and cabinets online or with the district team. For items such as refrigerators, washers or massage chairs, call the appliance recycling line." }
+pickup = { zh-Hant-TW = "家用大型廢棄物依區隊指定的時間與地點放置。裝潢建材另行處理。", en = "Set household bulky waste out at the time and place assigned by the team. Renovation materials require separate handling." }
+eligibility = { zh-Hant-TW = "一般家戶大型廢棄物目前免收清運費。已核准停徵隨水費垃圾清除處理費的社區，停徵期間由社區自行清運。", en = "Household bulky waste collection is currently free. Communities with an approved suspension of the waste fee on their water bill arrange their own collection during that period." }
+
+[[channel]]
+kind = "online"
+target = "https://green-cycle.klcg.gov.tw/#/wasteApply"
+label = { zh-Hant-TW = "基隆大型廢棄物登記", en = "Register bulky waste in Keelung" }
+detail = { zh-Hant-TW = "填報家具或床墊等大型廢棄物。", en = "Submit a request for furniture, mattresses and other eligible bulky items." }
+source_url = "https://www.klcg.gov.tw/tw/klcg1/3168-310472.html"
+
+[[channel]]
+kind = "phone"
+target = "tel:+886224654142"
+label = { zh-Hant-TW = "大型家電及回收物專線", en = "Appliances and large recyclables" }
+detail = { zh-Hant-TW = "冰箱、冷氣、洗衣機、按摩椅、跑步機等由資源回收班安排。", en = "Call for refrigerators, air conditioners, washers, massage chairs or treadmills." }
+source_url = "https://www.klcg.gov.tw/tw/klcg1/3168-310472.html"
+phone_display = "02-2465-4142"
+
+[[channel]]
+kind = "phone"
+target = "tel:+886224312589"
+label = { zh-Hant-TW = "仁愛區家具清運登記", en = "Renai furniture collection" }
+detail = { zh-Hant-TW = "致電登記大型家具。電話受理 08:00–12:00、13:00–20:00，週三至 16:30，週日休息。", en = "Call to register furniture. Phone hours are 8 am–noon and 1–8 pm, ending at 4:30 pm on Wednesdays. Closed Sundays." }
+source_url = "https://www.klepb.klcg.gov.tw/tw/klepb1/3872.html"
+district = "仁愛區"
+district_en = "Renai"
+phone_display = "02-2431-2589"
+
+[[channel]]
+kind = "phone"
+target = "tel:+886224312589"
+label = { zh-Hant-TW = "暖暖區家具清運登記", en = "Nuannuan furniture collection" }
+detail = { zh-Hant-TW = "致電登記大型家具。電話受理 08:00–12:00、13:00–20:00，週三至 16:30，週日休息。", en = "Call to register furniture. Phone hours are 8 am–noon and 1–8 pm, ending at 4:30 pm on Wednesdays. Closed Sundays." }
+source_url = "https://www.klepb.klcg.gov.tw/tw/klepb1/3872.html"
+district = "暖暖區"
+district_en = "Nuannuan"
+phone_display = "02-2431-2589"
+
+[[channel]]
+kind = "phone"
+target = "tel:+886224312589"
+label = { zh-Hant-TW = "七堵區家具清運登記", en = "Qidu furniture collection" }
+detail = { zh-Hant-TW = "致電登記大型家具。電話受理 08:00–12:00、13:00–20:00，週三至 16:30，週日休息。", en = "Call to register furniture. Phone hours are 8 am–noon and 1–8 pm, ending at 4:30 pm on Wednesdays. Closed Sundays." }
+source_url = "https://www.klepb.klcg.gov.tw/tw/klepb1/3872.html"
+district = "七堵區"
+district_en = "Qidu"
+phone_display = "02-2431-2589"
+
+[[channel]]
+kind = "phone"
+target = "tel:+886224666863"
+label = { zh-Hant-TW = "中山區家具清運登記", en = "Zhongshan furniture collection" }
+detail = { zh-Hant-TW = "致電登記大型家具。電話受理 08:00–12:00、13:00–20:00，週三至 16:30，週日休息。", en = "Call to register furniture. Phone hours are 8 am–noon and 1–8 pm, ending at 4:30 pm on Wednesdays. Closed Sundays." }
+source_url = "https://www.klepb.klcg.gov.tw/tw/klepb1/3872.html"
+district = "中山區"
+district_en = "Zhongshan"
+phone_display = "02-2466-6863"
+
+[[channel]]
+kind = "phone"
+target = "tel:+886224666863"
+label = { zh-Hant-TW = "安樂區家具清運登記", en = "Anle furniture collection" }
+detail = { zh-Hant-TW = "致電登記大型家具。電話受理 08:00–12:00、13:00–20:00，週三至 16:30，週日休息。", en = "Call to register furniture. Phone hours are 8 am–noon and 1–8 pm, ending at 4:30 pm on Wednesdays. Closed Sundays." }
+source_url = "https://www.klepb.klcg.gov.tw/tw/klepb1/3872.html"
+district = "安樂區"
+district_en = "Anle"
+phone_display = "02-2466-6863"
+
+[[channel]]
+kind = "phone"
+target = "tel:+886224666863"
+label = { zh-Hant-TW = "信義區家具清運登記", en = "Xinyi furniture collection" }
+detail = { zh-Hant-TW = "致電登記大型家具。電話受理 08:00–12:00、13:00–20:00，週三至 16:30，週日休息。", en = "Call to register furniture. Phone hours are 8 am–noon and 1–8 pm, ending at 4:30 pm on Wednesdays. Closed Sundays." }
+source_url = "https://www.klepb.klcg.gov.tw/tw/klepb1/3872.html"
+district = "信義區"
+district_en = "Xinyi"
+phone_display = "02-2466-6863"
+
+[[channel]]
+kind = "phone"
+target = "tel:+886224666863"
+label = { zh-Hant-TW = "中正區家具清運登記", en = "Zhongzheng furniture collection" }
+detail = { zh-Hant-TW = "致電登記大型家具。電話受理 08:00–12:00、13:00–20:00，週三至 16:30，週日休息。", en = "Call to register furniture. Phone hours are 8 am–noon and 1–8 pm, ending at 4:30 pm on Wednesdays. Closed Sundays." }
+source_url = "https://www.klepb.klcg.gov.tw/tw/klepb1/3872.html"
+district = "中正區"
+district_en = "Zhongzheng"
+phone_display = "02-2466-6863"
+
+[[item_rule]]
+type = "appliances"
+separate_service = true
+guidance = { zh-Hant-TW = "市資源回收班也處理按摩椅及跑步機。這些器材與冰箱、洗衣機等大型家電請打回收專線登記。", en = "The city recycling team also handles massage chairs and treadmills. Use its recycling line for this equipment and for large appliances such as fridges and washers." }
+source_url = "https://www.klcg.gov.tw/tw/klcg1/3168-310472.html"
+action_url = "tel:+886224654142"
+action_label = { zh-Hant-TW = "撥打資源回收班 02-2465-4142", en = "Call the recycling team at 02-2465-4142" }

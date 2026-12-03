@@ -1,0 +1,15 @@
+schema_version = 1
+id = "induction-cooker"
+tags = ["appliance", "food-preparation", "household-equipment", "household-goods", "small-appliances"]
+
+[names]
+en = "Induction cooker"
+zh-Hant-TW = "電磁爐"
+
+[aliases]
+en = ["induction hob", "induction cooktop"]
+zh-Hant-TW = ["電磁調理爐", "IH爐"]
+
+[common_typos]
+en = []
+zh-Hant-TW = ["電磁盧"]

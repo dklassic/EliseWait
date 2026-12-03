@@ -1,0 +1,18 @@
+schema_version = 1
+id = "waxed-paper"
+tags = ["paper", "treated-paper"]
+
+[names]
+en = "Waxed paper"
+zh-Hant-TW = "蠟紙"
+
+[aliases]
+en = ["wax paper", "wax-coated paper"]
+zh-Hant-TW = ["防潮蠟紙"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []
+
+[taiwanese]
+"蠟紙" = ["la̍h-tsuá"]

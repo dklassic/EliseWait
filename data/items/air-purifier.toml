@@ -1,0 +1,15 @@
+schema_version = 1
+id = "air-purifier"
+tags = ["appliance", "household-equipment", "household-goods", "small-appliances"]
+
+[names]
+en = "Air purifier"
+zh-Hant-TW = "空氣清淨機"
+
+[aliases]
+en = ["air cleaner"]
+zh-Hant-TW = ["空氣淨化器", "空氣清淨器"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

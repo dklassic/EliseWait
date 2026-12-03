@@ -1,0 +1,21 @@
+schema_version = 1
+id = "grape"
+tags = ["food", "food-scrap", "soft-fruit"]
+
+[names]
+en = "Grapes"
+zh-Hant-TW = "葡萄"
+
+[aliases]
+en = ["grape", "grape flesh"]
+zh-Hant-TW = ["葡萄果肉"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []
+
+[taiwanese]
+"葡萄" = ["phû-tô"]
+
+[hakka]
+"葡萄" = ["pu11 to11", "pu55 to55", "pu113 to113", "pu53 too53"]

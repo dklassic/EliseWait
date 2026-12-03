@@ -1,0 +1,21 @@
+schema_version = 1
+id = "rubber-band"
+tags = ["household-goods", "rubber"]
+
+[names]
+en = "Rubber band"
+zh-Hant-TW = "橡皮筋"
+
+[aliases]
+en = ["elastic band", "rubber bands"]
+zh-Hant-TW = ["橡皮圈", "橡皮繩"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []
+
+[taiwanese]
+"樹奶束仔" = ["tshiū-ling-sok-á", "tshiū-ni-sok-á"]
+
+[hakka]
+"樹奶仔" = ["su55 nen55 e31", "shu33 nen11 er55", "shu24 nen53 er53"]

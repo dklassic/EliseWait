@@ -1,0 +1,15 @@
+schema_version = 1
+id = "pomelo-peel"
+tags = ["food", "food-scrap", "fruit-parts", "fruit-peel"]
+
+[names]
+en = "Pomelo peel"
+zh-Hant-TW = "柚子皮"
+
+[aliases]
+en = ["pomelo rind", "pomelo skin"]
+zh-Hant-TW = ["文旦皮", "柚皮"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

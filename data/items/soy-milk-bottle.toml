@@ -1,0 +1,15 @@
+schema_version = 1
+id = "soy-milk-bottle"
+tags = ["bottle", "container", "drink-container", "food-packaging", "packaging", "plastic", "plastic-bottles", "rigid-packaging"]
+
+[names]
+en = "Plastic soy milk bottle"
+zh-Hant-TW = "塑膠豆漿瓶"
+
+[aliases]
+en = ["soy milk jug"]
+zh-Hant-TW = ["豆漿塑膠瓶"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

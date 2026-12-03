@@ -1,0 +1,21 @@
+schema_version = 1
+id = "cabinet"
+tags = ["furniture", "home-furnishing", "household-goods"]
+
+[names]
+en = "Large cabinet"
+zh-Hant-TW = "大型櫥櫃"
+
+[aliases]
+en = ["wardrobe", "large cupboard", "cabinet"]
+zh-Hant-TW = ["衣櫃", "大櫃子"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []
+
+[taiwanese]
+"衫仔櫥" = ["sann-á-tû"]
+
+[hakka]
+"衫櫥" = ["sam53 chu55", "sam33 chu113", "sam11 chu55", "sam11 chi53", "sam24 cu11"]

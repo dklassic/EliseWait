@@ -1,0 +1,267 @@
+area = "taitung"
+reviewed = 2026-12-03
+verdicts_from = 2026-12-03
+
+[[choice]]
+id = "food"
+tags = ["food"]
+label = { zh-Hant-TW = "骨頭、果殼與廚餘", en = "Bones, shells and food scraps" }
+source_url = "https://www.ttdaren.gov.tw/home/attachments/article/1876/1100322-%E5%87%BD1100003933%E9%99%84%E4%BB%B6%E4%B8%80.pdf"
+
+[[choice]]
+id = "small-bones"
+tags = ["food", "food-scrap", "shells", "seafood-shell"]
+parent = "food"
+label = { zh-Hant-TW = "雞鴨小骨、蛋殼或蝦蟹殼", en = "Small poultry bones, eggshells or shrimp and crab shells" }
+guidance = { zh-Hant-TW = "縣府的堆肥廚餘分類收雞鴨小骨、蛋殼和蝦蟹殼。瀝乾、挑掉雜物再放廚餘桶。", en = "The county compost stream accepts small chicken and duck bones, eggshells and shrimp or crab shells. Drain and remove non-food items before putting the scraps in the food bin." }
+source_url = "https://www.ttdaren.gov.tw/home/attachments/article/1876/1100322-%E5%87%BD1100003933%E9%99%84%E4%BB%B6%E4%B8%80.pdf"
+stream = "food"
+listed_items = ["eggshell", "shrimp-shell", "crab-shell", "peanut-shell"]
+
+[[choice]]
+id = "large-bones"
+tags = ["food", "fruit-parts", "shells", "seafood-shell", "plant-fiber"]
+parent = "food"
+label = { zh-Hant-TW = "豬牛羊大骨、貝殼或硬果殼", en = "Large livestock bones, clam shells or hard fruit husks" }
+guidance = { zh-Hant-TW = "豬、牛、羊的大骨、蛤蜊及其他貝殼、椰子與榴槤外殼交一般垃圾。", en = "Put large pork, beef and lamb bones, clam and other mollusc shells, coconut shells and durian husks in general garbage." }
+source_url = "https://www.ttdaren.gov.tw/home/attachments/article/1876/1100322-%E5%87%BD1100003933%E9%99%84%E4%BB%B6%E4%B8%80.pdf"
+stream = "general"
+listed_items = ["coconut-shell", "durian-rind", "clam-shell"]
+items = ["oyster-shell"]
+
+[[choice]]
+id = "leftovers"
+tags = ["food", "food-scrap"]
+parent = "food"
+label = { zh-Hant-TW = "剩飯麵、蔬果或咖啡渣", en = "Leftover rice, noodles, produce or coffee grounds" }
+guidance = { zh-Hant-TW = "縣堆肥表收果菜、果皮、米麵、禽畜肉、豆腐、茶葉渣、咖啡渣與甘蔗渣。去除包裝及雜物，再瀝乾交廚餘。", en = "The county compost list includes fruit, vegetables, peels, grains, meat, tofu, tea leaves, coffee grounds and cane pulp. Remove packaging and drain before collection." }
+source_url = "https://www.ttdaren.gov.tw/home/attachments/article/1876/1100322-%E5%87%BD1100003933%E9%99%84%E4%BB%B6%E4%B8%80.pdf"
+stream = "food"
+listed_items = ["vegetable-leaves", "cooked-rice", "noodles", "meat-scraps", "tea-leaves", "coffee-grounds", "sugarcane-pulp", "tofu"]
+items = ["banana-peel", "orange-peel", "watermelon-rind"]
+match_tags = ["soft-fruit", "raw-leaves", "raw-vegetables"]
+
+[[choice]]
+id = "city"
+tags = ["metal", "batteries", "appliance", "container"]
+label = { zh-Hant-TW = "臺東市的資源回收車", en = "Recycling truck in Taitung City" }
+source_url = "https://www.taitungcity.gov.tw/article/%E5%B8%B8%E8%A6%8B%E5%95%8F%E9%A1%8C%E5%8F%8A%E7%AD%94%E8%A6%86"
+
+[[choice]]
+id = "clothes"
+tags = ["clothing", "textile"]
+parent = "city"
+label = { zh-Hant-TW = "臺東市的乾淨舊衣", en = "Clean used clothing in Taitung City" }
+guidance = { zh-Hant-TW = "臺東市清潔隊列收乾淨舊衣。將衣物整理乾淨後交市區資源回收車。", en = "Taitung City lists clean used clothing for collection. Give clean garments to the city recycling truck." }
+source_url = "https://www.taitungcity.gov.tw/article/%E5%B8%B8%E8%A6%8B%E5%95%8F%E9%A1%8C%E5%8F%8A%E7%AD%94%E8%A6%86"
+stream = "recycling"
+match_tags = ["wearable-clothes"]
+district = "臺東市"
+condition = "wearable"
+condition_names = { zh-Hant-TW = "乾淨可穿", en = "Clean and wearable" }
+
+[[choice]]
+id = "glass"
+tags = ["glass"]
+parent = "city"
+label = { zh-Hant-TW = "臺東市的玻璃瓶或桌面玻璃", en = "Glass bottles or glass tabletops in Taitung City" }
+guidance = { zh-Hant-TW = "玻璃瓶可交市區回收車。窗戶或桌面的平板玻璃不在收運項目內，搬出前先向市清潔隊洽詢。", en = "Give glass bottles to the city recycling truck. It excludes flat glass from windows and tabletops. Ask the city crew about handover before moving it out." }
+source_url = "https://www.taitungcity.gov.tw/article/%E5%B8%B8%E8%A6%8B%E5%95%8F%E9%A1%8C%E5%8F%8A%E7%AD%94%E8%A6%86"
+stream = "recycling"
+listed_items = ["glass-bottle"]
+match_tags = ["food-glass-bottles"]
+district = "臺東市"
+
+[[choice]]
+id = "clean-bag"
+tags = ["plastic", "foam"]
+parent = "city"
+label = { zh-Hant-TW = "臺東市的塑膠袋或保麗龍", en = "Plastic bag or foam packaging in Taitung City" }
+guidance = { zh-Hant-TW = "乾淨塑膠袋、保麗龍可交回收車。沾湯汁、油漬的袋子及無法清乾淨的保麗龍，不可混入回收。", en = "Give clean bags and clean foam to the city recycling truck. Keep bags with soup or grease and foam that cannot be cleaned out of recycling." }
+source_url = "https://www.taitungcity.gov.tw/article/%E5%B8%B8%E8%A6%8B%E5%95%8F%E9%A1%8C%E5%8F%8A%E7%AD%94%E8%A6%86"
+stream = "recycling"
+listed_items = ["packing-foam"]
+district = "臺東市"
+
+[[choice]]
+id = "bulky"
+tags = ["furniture", "home-furnishing"]
+label = { zh-Hant-TW = "臺東市的大型廢棄物", en = "Bulky waste in Taitung City" }
+guidance = { zh-Hant-TW = "先向市清潔隊申請，說明品項、數量和地址，依核定費用及約定時間交付。", en = "Apply to the city cleaning team with the items, quantities and address. Confirm the charge and scheduled handover before putting anything out." }
+source_url = "https://www.taitungcity.gov.tw/article/%E5%A4%A7%E5%9E%8B%E5%BB%A2%E6%A3%84%E7%89%A9%E7%94%B3%E8%AB%8B"
+action = "bulky"
+action_district = "臺東市"
+stream = "bulky"
+match_tags = ["furniture"]
+action_kind = "booking"
+district = "臺東市"
+
+[[choice]]
+id = "small-poultry"
+tags = ["food", "bones"]
+parent = "food"
+label = { zh-Hant-TW = "小型禽骨", en = "Small poultry bones" }
+guidance = { zh-Hant-TW = "縣堆肥廠可處理小雞骨、鴨骨。先瀝水再投入廚餘桶。", en = "The compost plant accepts small chicken and duck bones. Drain them into the food-waste stream." }
+source_url = "https://www.ttdaren.gov.tw/home/attachments/article/1876/1100322-%E5%87%BD1100003933%E9%99%84%E4%BB%B6%E4%B8%80.pdf"
+stream = "food"
+listed_items = ["animal-bones"]
+condition = "small"
+condition_names = { zh-Hant-TW = "小型雞、鴨骨", en = "Small poultry bones" }
+
+[[choice]]
+id = "large-livestock"
+tags = ["food", "bones"]
+parent = "food"
+label = { zh-Hant-TW = "大型牲畜骨頭", en = "Large livestock bones" }
+guidance = { zh-Hant-TW = "縣堆肥廠不能處理大型豬、牛、羊骨，裝袋交垃圾車。", en = "Large pork, beef and lamb bones exceed the compost plant’s limits. Bag them for garbage collection." }
+source_url = "https://www.ttdaren.gov.tw/home/attachments/article/1876/1100322-%E5%87%BD1100003933%E9%99%84%E4%BB%B6%E4%B8%80.pdf"
+stream = "general"
+listed_items = ["animal-bones"]
+condition = "large"
+condition_names = { zh-Hant-TW = "豬、牛、羊大骨", en = "Large pork, beef or lamb bones" }
+
+[[choice]]
+id = "utensils"
+tags = ["food-utensil"]
+parent = "food"
+label = { zh-Hant-TW = "廚餘中的雜物", en = "Non-food items in kitchen scraps" }
+guidance = { zh-Hant-TW = "縣指引將牙籤、竹筷、橡皮筋與衛生紙列為一般垃圾，請挑出交垃圾車。", en = "Pick toothpicks, bamboo chopsticks, elastic bands and tissues out of food scraps and put them in general garbage." }
+source_url = "https://www.ttdaren.gov.tw/home/attachments/article/1876/1100322-%E5%87%BD1100003933%E9%99%84%E4%BB%B6%E4%B8%80.pdf"
+stream = "general"
+listed_items = ["toothpick", "disposable-chopsticks", "rubber-band", "tissue"]
+
+[[choice]]
+id = "city-plastic-exclusions"
+tags = ["plastic", "adhesive", "film"]
+parent = "city"
+label = { zh-Hant-TW = "臺東市不收的塑膠與膠帶", en = "Excluded plastics in Taitung City" }
+guidance = { zh-Hant-TW = "臺東市清潔隊將膠帶、塑膠膜及樹脂類用品排除於資源回收。", en = "The city excludes adhesive tape, plastic film and resin articles from recycling. Set them out with general garbage." }
+source_url = "https://www.taitungcity.gov.tw/article/%E5%B8%B8%E8%A6%8B%E5%95%8F%E9%A1%8C%E5%8F%8A%E7%AD%94%E8%A6%86"
+stream = "general"
+listed_items = ["packing-tape"]
+items = ["plastic-cling-film"]
+district = "臺東市"
+
+[[choice]]
+id = "clean-plastic-bags"
+tags = ["plastic", "bags", "flexible-packaging"]
+parent = "city"
+label = { zh-Hant-TW = "乾淨的單一材質塑膠袋", en = "Clean single-material plastic bags" }
+guidance = { zh-Hant-TW = "清空後集中乾淨單一材質塑膠袋，交回收車。", en = "Empty clean single-material plastic bags and gather them for the recycling truck." }
+source_url = "https://www.taitungcity.gov.tw/article/%E5%B8%B8%E8%A6%8B%E5%95%8F%E9%A1%8C%E5%8F%8A%E7%AD%94%E8%A6%86"
+stream = "recycling"
+listed_items = ["plastic-bag"]
+condition = "clean"
+condition_names = { zh-Hant-TW = "乾淨單一材質", en = "Clean and single-material" }
+district = "臺東市"
+
+[[choice]]
+id = "city-hard-scraps"
+tags = ["food-scrap", "bones", "plant-fiber"]
+parent = "city"
+label = { zh-Hant-TW = "臺東市的硬殼、魚刺與纖維", en = "Hard shells, fish bones and fibrous scraps in Taitung City" }
+guidance = { zh-Hant-TW = "臺東市公所明列柚皮、芒果核、魚刺、甘蔗渣、玉米芯、玉米葉、筍殼及鳳梨頭交一般垃圾車。", en = "The Taitung City office directs pomelo peels, mango pits, fish bones, cane pulp, corncobs and husks, bamboo husks and pineapple crowns to the garbage truck." }
+source_url = "https://www.taitungcity.gov.tw/article/%E5%B8%B8%E8%A6%8B%E5%95%8F%E9%A1%8C%E5%8F%8A%E7%AD%94%E8%A6%86"
+stream = "general"
+listed_items = ["pomelo-peel", "mango-stone", "sugarcane-pulp", "fish-bones", "corn-cob", "corn-husk", "bamboo-shoot-husk", "pineapple-crown"]
+district = "臺東市"
+
+[[choice]]
+id = "county-paper"
+tags = ["paper", "container"]
+label = { zh-Hant-TW = "全縣的一般廢紙及紙容器", en = "Paper and paper containers across Taitung County" }
+source_url = "https://ncsd.ndc.gov.tw/Fore/News_detail/55be1238-dfff-4db0-aa95-524e9209c4e5"
+
+[[choice]]
+id = "paper-foodware"
+tags = ["paper", "paper-tableware", "tableware"]
+parent = "county-paper"
+label = { zh-Hant-TW = "淋膜紙餐具", en = "Lined paper foodware" }
+guidance = { zh-Hant-TW = "臺東縣將淋膜紙餐具與一般廢紙分開收。餐盒、湯碗及其他紙餐具去掉食物、醬料與油水，再分類疊好回收。", en = "The county collects lined paper foodware separately from ordinary paper. Clear away food, sauce and oil, then sort and stack lunch boxes, soup bowls and other paper dishes for recycling." }
+source_url = "https://ncsd.ndc.gov.tw/Fore/News_detail/55be1238-dfff-4db0-aa95-524e9209c4e5"
+stream = "recycling"
+listed_items = ["paper-lunch-box", "paper-bowl"]
+match_tags = ["paper-tableware"]
+
+[[choice]]
+id = "clean-paper"
+tags = ["paper", "plain-paper"]
+parent = "county-paper"
+label = { zh-Hant-TW = "一般乾淨廢紙", en = "Ordinary clean paper" }
+guidance = { zh-Hant-TW = "縣府將一般紙類和紙容器分開回收。乾淨的純紙張與紙板應列入一般紙類。", en = "The county distinguishes wastepaper from lined paper foodware. Recycle clean uncoated paper and board as ordinary paper." }
+source_url = "https://ncsd.ndc.gov.tw/Fore/News_detail/55be1238-dfff-4db0-aa95-524e9209c4e5"
+stream = "recycling"
+match_tags = ["plain-paper"]
+
+[[choice]]
+id = "foil-lined-carton"
+tags = ["paper", "drink-cartons", "packaging", "container", "drink-container"]
+parent = "county-paper"
+label = { zh-Hant-TW = "鋁箔飲料紙盒", en = "Foil-lined drink cartons" }
+guidance = { zh-Hant-TW = "縣環保局指示先喝完或倒空，拉平紙盒邊角並壓扁，再交資源回收車。", en = "Empty the carton, open its folded corners and flatten it before giving it to the county recycling truck." }
+source_url = "https://taitung.forest.gov.tw/0000473"
+stream = "recycling"
+listed_items = ["drink-carton"]
+
+[[choice]]
+id = "lithium-batteries"
+tags = ["electrical-accessory", "energy-storage"]
+label = { zh-Hant-TW = "鋰電池與行動電源", en = "Lithium batteries and power banks" }
+guidance = { zh-Hant-TW = "縣環保局要求行動電源及鋰電池分開交回收車，勿放一般垃圾車壓縮。", en = "The county directs power banks and lithium batteries to the recycling truck. Keep them out of the garbage compactor." }
+source_url = "https://www.cna.com.tw/postwrite/chi/409894"
+stream = "recycling"
+listed_items = ["power-bank"]
+
+[[choice]]
+id = "city-recycling"
+tags = ["container", "bottle", "metal", "batteries", "energy-storage"]
+parent = "city"
+label = { zh-Hant-TW = "臺東市的金屬、瓶罐與乾電池", en = "Metal, bottles and dry cells in Taitung City" }
+guidance = { zh-Hant-TW = "市公所回收鐵、鋁與其他金屬、塑膠及寶特瓶、鋁箔包、乾電池和光碟。將容器清空，電池和光碟另交。", en = "Taitung City lists iron, aluminium and other metals, plastic containers, PET bottles, cartons, dry cells and discs for recycling. Empty containers and hand batteries and discs over separately." }
+source_url = "https://www.taitungcity.gov.tw/article/%E5%B8%B8%E8%A6%8B%E5%95%8F%E9%A1%8C%E5%8F%8A%E7%AD%94%E8%A6%86"
+stream = "recycling"
+listed_items = ["compact-disc", "pet-bottle"]
+match_tags = ["metal-wares", "metal-cans", "plastic-bottles", "batteries", "drink-cartons"]
+district = "臺東市"
+
+[[choice]]
+id = "city-appliances"
+tags = ["appliance"]
+parent = "city"
+label = { zh-Hant-TW = "臺東市的家用電器", en = "Household appliances in Taitung City" }
+guidance = { zh-Hant-TW = "市公所列廢家電為回收類，大型家電請先通知清潔隊確認收運大小、時間、地點。", en = "Taitung City includes household appliances in recycling. Confirm the size, time and location with the city crew for bulky equipment." }
+source_url = "https://www.taitungcity.gov.tw/article/%E5%B8%B8%E8%A6%8B%E5%95%8F%E9%A1%8C%E5%8F%8A%E7%AD%94%E8%A6%86"
+stream = "recycling"
+match_tags = ["small-appliances", "large-appliances"]
+action_kind = "consult"
+district = "臺東市"
+
+[[choice]]
+id = "city-aquarium"
+tags = ["glass"]
+parent = "city"
+label = { zh-Hant-TW = "臺東市的平板玻璃魚缸", en = "Flat-glass aquarium in Taitung City" }
+guidance = { zh-Hant-TW = "市公所排除門窗、桌面等平面玻璃。由平板玻璃組裝的魚缸符合該項，先告知清潔隊尺寸，確認包裹與交付處。", en = "The city excludes flat glass, including windowpanes and tabletops. An aquarium assembled from flat panes falls under the same exclusion. Confirm wrapping and handover for its size with the crew." }
+source_url = "https://www.taitungcity.gov.tw/article/%E5%B8%B8%E8%A6%8B%E5%95%8F%E9%A1%8C%E5%8F%8A%E7%AD%94%E8%A6%86"
+stream = "general"
+items = ["glass-aquarium"]
+action_kind = "consult"
+district = "臺東市"
+
+[[choice]]
+id = "county-bulky"
+tags = ["bedding", "furniture", "home-furnishing"]
+label = { zh-Hant-TW = "全縣的廢棄大型家具與彈簧床墊", en = "Bulky furniture and spring mattresses across Taitung County" }
+source_url = "https://ttepb.taitung.gov.tw/News_Content.aspx?n=15185&s=107175"
+
+[[choice]]
+id = "book-county-bulky"
+tags = ["furniture", "home-furnishing"]
+parent = "county-bulky"
+label = { zh-Hant-TW = "向所在地公所預約清運", en = "Arrange collection with the local township or city office" }
+guidance = { zh-Hant-TW = "縣環保局將大型廢家具列為巨大垃圾，並舉例沙發、桌子與彈簧床墊。先聯絡住家所在地公所，說明品項與尺寸，確認當地是否受理、費用、時間與放置地點。", en = "Taitung County classifies bulky furniture as bulky waste and names sofas, tables and spring mattresses. Contact the office serving your home with the item and its size. Confirm acceptance, charges, collection time and placement before setting it out." }
+source_url = "https://ttepb.taitung.gov.tw/News_Content.aspx?n=15185&s=107174"
+stream = "bulky"
+listed_items = ["mattress", "sofa", "table"]
+match_tags = ["furniture"]
+action_kind = "booking"

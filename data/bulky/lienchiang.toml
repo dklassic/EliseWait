@@ -1,0 +1,72 @@
+area = "lienchiang"
+reviewed = "2026-12-03"
+sources = [
+  "https://www.matsuerb.gov.tw/chhtml/newsdet/4?mcid=255",
+  "https://www.chukuang.gov.tw/Chhtml/content/2371",
+  "https://data.moenv.gov.tw/dataset/detail/WR_S_04",
+]
+prepare = { zh-Hant-TW = "大型家具或巨大廢棄物先致電縣環境資源局，說明所在島嶼及物品。莒光鄉也可洽鄉公所登記。", en = "For large furniture or bulky waste, call the county bureau with your island and item description. Juguang residents can also register with their township office." }
+pickup = { zh-Hant-TW = "先與承辦單位確認是否收運、交付地點及日期，再搬出物品。", en = "Confirm that the office accepts the item and agree a handover point and date before moving it out." }
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "連江縣大型家具及巨大廢棄物窗口", en = "Lienchiang County bulky waste contact" }
+detail = { zh-Hant-TW = "縣環境資源局將大型家具與巨大廢棄物洽詢指定至分機 160。", en = "The county bureau directs enquiries about large furniture and bulky waste to extension 160." }
+target = "tel:+88683626520;ext=160"
+source_url = "https://www.matsuerb.gov.tw/chhtml/newsdet/4?mcid=255"
+phone_display = "0836-26520 #160"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "莒光鄉環保課", en = "Juguang Township environmental section" }
+detail = { zh-Hant-TW = "先致電登記預約並填寫廢家具申請書，可洽分機 61 或 62。", en = "Call to register and fill out the waste furniture application. Ask for extension 61 or 62." }
+target = "tel:+88683689146;ext=61"
+source_url = "https://www.chukuang.gov.tw/Chhtml/content/2371"
+district = "莒光鄉"
+district_en = "Juguang Township"
+phone_display = "0836-89146 #61"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "南竿鄉清潔隊洽詢", en = "Nangan cleaning team enquiries" }
+detail = { zh-Hant-TW = "向鄉清潔隊詢問物品是否受理及交付方式。可洽分機 61 至 66。", en = "Ask the township cleaning team whether it accepts your item and how to hand it over. Ask for an extension from 61 to 66." }
+target = "tel:+88683622757;ext=61"
+source_url = "https://data.moenv.gov.tw/dataset/detail/WR_S_04"
+district = "南竿鄉"
+district_en = "Nangan Township"
+phone_display = "0836-22757 #61"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "北竿鄉清潔隊洽詢", en = "Beigan cleaning team enquiries" }
+detail = { zh-Hant-TW = "向鄉清潔隊詢問物品是否受理及交付方式。", en = "Ask the township cleaning team whether it accepts your item and how to hand it over." }
+target = "tel:+88683655218;ext=206"
+source_url = "https://data.moenv.gov.tw/dataset/detail/WR_S_04"
+district = "北竿鄉"
+district_en = "Beigan Township"
+phone_display = "0836-55218 #206"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "東引鄉清潔隊洽詢", en = "Dongyin cleaning team enquiries" }
+detail = { zh-Hant-TW = "向鄉清潔隊詢問物品是否受理及交付方式。", en = "Ask the township cleaning team whether it accepts your item and how to hand it over." }
+target = "tel:+88683677205;ext=61"
+source_url = "https://data.moenv.gov.tw/dataset/detail/WR_S_04"
+district = "東引鄉"
+district_en = "Dongyin Township"
+phone_display = "0836-77205 #61"
+
+[[item_rule]]
+type = "mattress"
+guidance = { zh-Hant-TW = "彈簧床墊與金屬床架、桌椅、櫥櫃可向所在島嶼的回收人員預約時間。", en = "For a spring mattress, metal bed frame, table, chair or cabinet, arrange a time with the recycling team on your island." }
+source_url = "https://www.matsuerb.gov.tw/upload/pdf-20250610140208.pdf#page=6"
+
+[[item_rule]]
+type = "reuse"
+guidance = { zh-Hant-TW = "木製家具可洽環境資源局安排修復或拆解再利用。請先說明家具材質及受損狀況。", en = "For wooden furniture, ask the county bureau about repair or recovery of reusable parts. Describe the materials and damage when you call." }
+source_url = "https://www.matsuerb.gov.tw/upload/pdf-20250610140208.pdf#page=6"
+
+[[item_rule]]
+type = "bicycles"
+guidance = { zh-Hant-TW = "廢腳踏自行車由所在島嶼的回收人員另約時間收運。", en = "Contact the recycling team on your island and arrange a collection time for the bicycle." }
+source_url = "https://www.matsuerb.gov.tw/upload/pdf-20250610140208.pdf#page=6"

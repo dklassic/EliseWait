@@ -1,0 +1,15 @@
+schema_version = 1
+id = "peanut-shell"
+tags = ["food", "food-scrap", "shells"]
+
+[names]
+en = "Peanut shell"
+zh-Hant-TW = "花生殼"
+
+[aliases]
+en = ["peanut hull", "groundnut shell"]
+zh-Hant-TW = ["落花生殼", "花生外殼"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

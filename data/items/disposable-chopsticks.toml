@@ -1,0 +1,19 @@
+schema_version = 1
+id = "disposable-chopsticks"
+tags = ["food-utensil", "tableware", "wood"]
+
+[names]
+en = "Disposable bamboo chopsticks"
+zh-Hant-TW = "免洗竹筷"
+
+[aliases]
+en = ["takeaway bamboo chopsticks", "disposable chopsticks"]
+zh-Hant-TW = ["竹製免洗筷", "衛生筷", "竹筷"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []
+
+# 教育部臺灣台語常用詞辭典 https://sutian.moe.edu.tw/zh-hant/su/13822/
+[taiwanese]
+"衛生箸" = ["uē-sing-tī", "uē-sing-tū"]

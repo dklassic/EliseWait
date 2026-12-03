@@ -1,0 +1,15 @@
+schema_version = 1
+id = "glass-aquarium"
+tags = ["glass", "glassware", "household-equipment", "household-goods"]
+
+[names]
+en = "Glass aquarium"
+zh-Hant-TW = "玻璃魚缸"
+
+[aliases]
+en = ["fish tank", "glass fish tank", "large aquarium", "small aquarium"]
+zh-Hant-TW = ["魚缸", "玻璃水族箱", "大型魚缸", "小型魚缸"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

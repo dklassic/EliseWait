@@ -1,0 +1,21 @@
+schema_version = 1
+id = "compact-disc"
+tags = ["electronics", "optical-media"]
+
+[names]
+en = "Compact disc"
+zh-Hant-TW = "光碟片"
+
+[aliases]
+en = ["CD", "DVD", "compact disk"]
+zh-Hant-TW = ["光碟", "光盤"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []
+
+[taiwanese]
+"光碟" = ["kong-tia̍p"]
+
+[hakka]
+"光碟" = ["gong24 tiab5", "gong53 tiab2", "gong33 tiab54", "gong11 tiab5", "gong11 teeb43"]

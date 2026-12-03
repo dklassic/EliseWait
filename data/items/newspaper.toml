@@ -1,0 +1,23 @@
+schema_version = 1
+id = "newspaper"
+tags = ["paper", "plain-paper", "printed-material"]
+
+[names]
+en = "Newspaper"
+zh-Hant-TW = "報紙"
+
+[aliases]
+en = ["newspapers", "old newspaper"]
+zh-Hant-TW = ["舊報紙"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []
+
+[taiwanese]
+"報紙" = ["pò-tsuá"]
+"新聞紙" = ["sin-bûn-tsuá"]
+
+[hakka]
+"報紙" = ["bo55 zii31", "bo11 zhi24", "bo53 zhi31", "bo53 zhi53", "boo31 zhi31"]
+"新聞紙" = ["xin24 vun11 zii31", "sin53 vun55 zhi24", "sin33 vun113 zhi31", "sin11 vun55 zhi53", "sin11 bbun53 zhi31"]

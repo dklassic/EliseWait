@@ -1,0 +1,15 @@
+schema_version = 1
+id = "fruit-foam-net"
+tags = ["flexible-packaging", "foam", "food-packaging", "packaging", "plastic"]
+
+[names]
+en = "Foam fruit net"
+zh-Hant-TW = "水果網套"
+
+[aliases]
+en = ["foam fruit sleeve", "fruit foam packaging"]
+zh-Hant-TW = ["水果保護網", "水果防撞網套"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

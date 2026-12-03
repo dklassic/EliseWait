@@ -1,0 +1,15 @@
+schema_version = 1
+id = "dental-floss"
+tags = ["hygiene-products", "personal-care"]
+
+[names]
+en = "Dental floss"
+zh-Hant-TW = "牙線"
+
+[aliases]
+en = ["used dental floss", "floss string"]
+zh-Hant-TW = ["用過的牙線", "牙線絲"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

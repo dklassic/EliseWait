@@ -1,0 +1,15 @@
+schema_version = 1
+id = "glass-candle-jar"
+tags = ["container", "glass", "glass-packaging", "household-goods", "packaging", "rigid-packaging"]
+
+[names]
+en = "Glass candle jar"
+zh-Hant-TW = "玻璃蠟燭罐"
+
+[aliases]
+en = ["candle jar", "glass candle holder jar"]
+zh-Hant-TW = ["蠟燭玻璃罐", "玻璃燭罐"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

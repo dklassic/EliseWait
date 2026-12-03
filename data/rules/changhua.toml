@@ -1,0 +1,550 @@
+schema_version = 1
+area = "changhua"
+reviewed = 2026-12-03
+covers_subareas = true
+
+[[rule]]
+item = "suitcase"
+tags = ["luggage"]
+effective_from = 2026-12-03
+stream = "general"
+action_kind = "pickup"
+action_url = "https://www.chepb.gov.tw/u4982386534729052667/z4TextList"
+source_url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx?pagen=22"
+[rule.instructions]
+zh-Hant-TW = "縣內除指定八鄉鎮市外，將行李箱交垃圾車。"
+en = "Outside the eight listed townships and cities, hand the suitcase to the garbage truck."
+
+[[rule]]
+item = "suitcase"
+tags = ["luggage"]
+district = "員林市"
+effective_from = 2026-12-03
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://www.chepb.gov.tw/u4982386534729052667/z4TextList"
+source_url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx?pagen=22"
+[rule.instructions]
+zh-Hant-TW = "此鄉鎮市列為回收，將空行李箱交資源回收車。"
+en = "This township or city lists suitcases for the recycling truck."
+
+[[rule]]
+item = "suitcase"
+tags = ["luggage"]
+district = "和美鎮"
+effective_from = 2026-12-03
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://www.chepb.gov.tw/u4982386534729052667/z4TextList"
+source_url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx?pagen=22"
+[rule.instructions]
+zh-Hant-TW = "此鄉鎮市列為回收，將空行李箱交資源回收車。"
+en = "This township or city lists suitcases for the recycling truck."
+
+[[rule]]
+item = "suitcase"
+tags = ["luggage"]
+district = "北斗鎮"
+effective_from = 2026-12-03
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://www.chepb.gov.tw/u4982386534729052667/z4TextList"
+source_url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx?pagen=22"
+[rule.instructions]
+zh-Hant-TW = "此鄉鎮市列為回收，將空行李箱交資源回收車。"
+en = "This township or city lists suitcases for the recycling truck."
+
+[[rule]]
+item = "suitcase"
+tags = ["luggage"]
+district = "二林鎮"
+effective_from = 2026-12-03
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://www.chepb.gov.tw/u4982386534729052667/z4TextList"
+source_url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx?pagen=22"
+[rule.instructions]
+zh-Hant-TW = "此鄉鎮市列為回收，將空行李箱交資源回收車。"
+en = "This township or city lists suitcases for the recycling truck."
+
+[[rule]]
+item = "suitcase"
+tags = ["luggage"]
+district = "埔心鄉"
+effective_from = 2026-12-03
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://www.chepb.gov.tw/u4982386534729052667/z4TextList"
+source_url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx?pagen=22"
+[rule.instructions]
+zh-Hant-TW = "此鄉鎮市列為回收，將空行李箱交資源回收車。"
+en = "This township or city lists suitcases for the recycling truck."
+
+[[rule]]
+item = "suitcase"
+tags = ["luggage"]
+district = "田尾鄉"
+effective_from = 2026-12-03
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://www.chepb.gov.tw/u4982386534729052667/z4TextList"
+source_url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx?pagen=22"
+[rule.instructions]
+zh-Hant-TW = "此鄉鎮市列為回收，將空行李箱交資源回收車。"
+en = "This township or city lists suitcases for the recycling truck."
+
+[[rule]]
+item = "suitcase"
+tags = ["luggage"]
+district = "芳苑鄉"
+effective_from = 2026-12-03
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://www.chepb.gov.tw/u4982386534729052667/z4TextList"
+source_url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx?pagen=22"
+[rule.instructions]
+zh-Hant-TW = "此鄉鎮市列為回收，將空行李箱交資源回收車。"
+en = "This township or city lists suitcases for the recycling truck."
+
+[[rule]]
+item = "suitcase"
+tags = ["luggage"]
+district = "埤頭鄉"
+effective_from = 2026-12-03
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://www.chepb.gov.tw/u4982386534729052667/z4TextList"
+source_url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx?pagen=22"
+[rule.instructions]
+zh-Hant-TW = "此鄉鎮市列為回收，將空行李箱交資源回收車。"
+en = "This township or city lists suitcases for the recycling truck."
+
+[[rule]]
+item = "foam-puzzle-mat"
+tags = ["foam", "plastic"]
+effective_from = 2026-12-03
+stream = "general"
+action_kind = "pickup"
+action_url = "https://www.chepb.gov.tw/u4982386534729052667/z4TextList"
+source_url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx?pagen=21"
+[rule.instructions]
+zh-Hant-TW = "田尾鄉以外，巧拼地墊交垃圾車。"
+en = "Outside Tianwei, take interlocking foam mats to the garbage truck."
+
+[[rule]]
+item = "foam-puzzle-mat"
+tags = ["foam", "plastic"]
+district = "田尾鄉"
+effective_from = 2026-12-03
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://www.chepb.gov.tw/u4982386534729052667/z4TextList"
+source_url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx?pagen=21"
+[rule.instructions]
+zh-Hant-TW = "田尾鄉收巧拼地墊，交資源回收車。"
+en = "Tianwei accepts interlocking foam mats on its recycling truck."
+
+[[rule]]
+item = "plastic-hose"
+tags = ["plastic"]
+effective_from = 2026-12-03
+stream = "general"
+action_kind = "pickup"
+action_url = "https://www.chepb.gov.tw/u4982386534729052667/z4TextList"
+source_url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx?pagen=21"
+[rule.instructions]
+zh-Hant-TW = "剪至每段不超過一公尺，除田尾、埔鹽外交垃圾車。"
+en = "Cut into lengths no longer than one metre. Outside Tianwei and Puyan, give the pieces to the garbage truck."
+
+[[rule]]
+item = "plastic-hose"
+tags = ["plastic"]
+district = "田尾鄉"
+effective_from = 2026-12-03
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://www.chepb.gov.tw/u4982386534729052667/z4TextList"
+source_url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx?pagen=21"
+[rule.instructions]
+zh-Hant-TW = "剪至每段不超過一公尺，再交資源回收車。"
+en = "Cut the hose into lengths no longer than one metre and give them to the recycling truck."
+
+[[rule]]
+item = "plastic-hose"
+tags = ["plastic"]
+district = "埔鹽鄉"
+effective_from = 2026-12-03
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://www.chepb.gov.tw/u4982386534729052667/z4TextList"
+source_url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx?pagen=21"
+[rule.instructions]
+zh-Hant-TW = "剪至每段不超過一公尺，再交資源回收車。"
+en = "Cut the hose into lengths no longer than one metre and give them to the recycling truck."
+
+[[rule]]
+item = "rain-boots"
+tags = ["footwear"]
+effective_from = 2026-12-03
+stream = "general"
+action_kind = "pickup"
+action_url = "https://www.chepb.gov.tw/u4982386534729052667/z4TextList"
+source_url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx?pagen=19"
+[rule.instructions]
+zh-Hant-TW = "除了田尾、溪州、大城，縣府指引將雨鞋列為一般垃圾。"
+en = "Outside Tianwei, Xizhou and Dacheng, give discarded rain boots to the garbage truck."
+
+[[rule]]
+item = "rain-boots"
+tags = ["footwear"]
+district = "田尾鄉"
+effective_from = 2026-12-03
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://www.chepb.gov.tw/u4982386534729052667/z4TextList"
+source_url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx?pagen=19"
+[rule.instructions]
+zh-Hant-TW = "這個鄉的回收車收雨鞋，請分開交付。"
+en = "This township collects rain boots on its recycling truck."
+
+[[rule]]
+item = "rain-boots"
+tags = ["footwear"]
+district = "溪州鄉"
+effective_from = 2026-12-03
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://www.chepb.gov.tw/u4982386534729052667/z4TextList"
+source_url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx?pagen=19"
+[rule.instructions]
+zh-Hant-TW = "這個鄉的回收車收雨鞋，請分開交付。"
+en = "This township collects rain boots on its recycling truck."
+
+[[rule]]
+item = "rain-boots"
+tags = ["footwear"]
+district = "大城鄉"
+effective_from = 2026-12-03
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://www.chepb.gov.tw/u4982386534729052667/z4TextList"
+source_url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx?pagen=19"
+[rule.instructions]
+zh-Hant-TW = "這個鄉的回收車收雨鞋，請分開交付。"
+en = "This township collects rain boots on its recycling truck."
+
+[[rule]]
+item = "eggshell"
+tags = ["shells"]
+effective_from = 2026-12-03
+stream = "general"
+action_kind = "pickup"
+action_url = "https://www.chepb.gov.tw/u4982386534729052667/z4TextList"
+source_url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx?pagen=3"
+[rule.instructions]
+zh-Hant-TW = "除田尾鄉外，蛋殼放一般垃圾。"
+en = "Outside Tianwei, bag eggshells as general garbage."
+
+[[rule]]
+item = "eggshell"
+tags = ["shells"]
+district = "田尾鄉"
+effective_from = 2026-12-03
+stream = "food"
+action_kind = "pickup"
+action_url = "https://www.chepb.gov.tw/u4982386534729052667/z4TextList"
+source_url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx?pagen=3"
+[rule.instructions]
+zh-Hant-TW = "田尾鄉回收蛋殼作為生廚餘。"
+en = "In Tianwei, give eggshells to the raw-food collection."
+
+[[rule]]
+item = "plastic-showerhead"
+tags = ["components", "plastic"]
+effective_from = 2026-12-03
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://www.chepb.gov.tw/u4982386534729052667/z4TextList"
+source_url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx?pagen=15"
+[rule.instructions]
+zh-Hant-TW = "縣內指引收受蓮蓬頭本體。分開管線後交資源回收車。"
+en = "Separate the shower head from the hose and give the head to the recycling crew."
+
+[[rule]]
+item = "plastic-showerhead"
+tags = ["components", "plastic"]
+district = "鹿港鎮"
+effective_from = 2026-12-03
+stream = "general"
+action_kind = "pickup"
+action_url = "https://www.chepb.gov.tw/u4982386534729052667/z4TextList"
+source_url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx?pagen=15"
+[rule.instructions]
+zh-Hant-TW = "此鄉鎮排除蓮蓬頭回收，交垃圾車。"
+en = "This township directs shower heads to general garbage."
+
+[[rule]]
+item = "plastic-showerhead"
+tags = ["components", "plastic"]
+district = "田中鎮"
+effective_from = 2026-12-03
+stream = "general"
+action_kind = "pickup"
+action_url = "https://www.chepb.gov.tw/u4982386534729052667/z4TextList"
+source_url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx?pagen=15"
+[rule.instructions]
+zh-Hant-TW = "此鄉鎮排除蓮蓬頭回收，交垃圾車。"
+en = "This township directs shower heads to general garbage."
+
+[[rule]]
+item = "plastic-showerhead"
+tags = ["components", "plastic"]
+district = "芬園鄉"
+effective_from = 2026-12-03
+stream = "general"
+action_kind = "pickup"
+action_url = "https://www.chepb.gov.tw/u4982386534729052667/z4TextList"
+source_url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx?pagen=15"
+[rule.instructions]
+zh-Hant-TW = "此鄉鎮排除蓮蓬頭回收，交垃圾車。"
+en = "This township directs shower heads to general garbage."
+
+[[rule]]
+item = "plastic-showerhead"
+tags = ["components", "plastic"]
+district = "大村鄉"
+effective_from = 2026-12-03
+stream = "general"
+action_kind = "pickup"
+action_url = "https://www.chepb.gov.tw/u4982386534729052667/z4TextList"
+source_url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx?pagen=15"
+[rule.instructions]
+zh-Hant-TW = "此鄉鎮排除蓮蓬頭回收，交垃圾車。"
+en = "This township directs shower heads to general garbage."
+
+[[rule]]
+item = "plastic-showerhead"
+tags = ["components", "plastic"]
+district = "竹塘鄉"
+effective_from = 2026-12-03
+stream = "general"
+action_kind = "pickup"
+action_url = "https://www.chepb.gov.tw/u4982386534729052667/z4TextList"
+source_url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx?pagen=15"
+[rule.instructions]
+zh-Hant-TW = "此鄉鎮排除蓮蓬頭回收，交垃圾車。"
+en = "This township directs shower heads to general garbage."
+
+[[rule]]
+item = "nonstick-frying-pan"
+tags = ["metal-wares"]
+effective_from = 2026-12-03
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://www.chepb.gov.tw/u4982386534729052667/z4TextList"
+source_url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx?pagen=16"
+[rule.instructions]
+zh-Hant-TW = "大村鄉以外的平底鍋交資源回收車。"
+en = "Outside Dacun, hand frying pans to the recycling truck."
+
+[[rule]]
+item = "nonstick-frying-pan"
+tags = ["metal-wares"]
+district = "大村鄉"
+effective_from = 2026-12-03
+stream = "general"
+action_kind = "pickup"
+action_url = "https://www.chepb.gov.tw/u4982386534729052667/z4TextList"
+source_url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx?pagen=16"
+[rule.instructions]
+zh-Hant-TW = "大村鄉將平底鍋列為一般垃圾，交垃圾車。"
+en = "Dacun lists frying pans for the garbage truck."
+
+[[rule]]
+item = "fluorescent-tube"
+tags = ["lamps"]
+effective_from = 2026-12-03
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://www.chepb.gov.tw/u4982386534729052667/z4TextList"
+source_url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx?pagen=16"
+[rule.instructions]
+zh-Hant-TW = "完整包妥防破，單獨交回收人員。"
+en = "Protect the tube from breakage and hand it separately to the recycling crew."
+
+[[rule]]
+item = "fluorescent-tube"
+tags = ["lamps"]
+district = "芬園鄉"
+effective_from = 2026-12-03
+stream = "general"
+action_kind = "pickup"
+action_url = "https://www.chepb.gov.tw/u4982386534729052667/z4TextList"
+source_url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx?pagen=16"
+[rule.instructions]
+zh-Hant-TW = "芬園鄉指引指定垃圾車收運。燈管請完整包妥，單獨告知人員，勿混入一般袋內。"
+en = "The township designates the garbage crew for handoff. Protect the tube and identify it to the crew separately."
+
+[[rule]]
+item = "cooking-oil"
+tags = ["oil"]
+effective_from = 2026-12-03
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://www.chepb.gov.tw/u4982386534729052667/z4TextList"
+source_url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx?pagen=20"
+[rule.instructions]
+zh-Hant-TW = "裝有蓋容器並標示廢食用油，交回收車，或依選擇鄉鎮的指定方式交付。"
+en = "Seal and label the container as used cooking oil for recycling. Select your township for its collection method."
+
+[[rule]]
+item = "cooking-oil"
+tags = ["oil"]
+district = "秀水鄉"
+effective_from = 2026-12-03
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://www.chepb.gov.tw/u4982386534729052667/z4TextList"
+source_url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx?pagen=20"
+[rule.instructions]
+zh-Hant-TW = "裝有蓋容器並標示廢食用油，直接交秀水鄉垃圾車隨車人員。"
+en = "Seal and label the container and hand it directly to the Xiushui garbage crew for separate handling."
+
+[[rule]]
+item = "cooking-oil"
+tags = ["oil"]
+district = "溪州鄉"
+effective_from = 2026-12-03
+stream = "food"
+action_kind = "pickup"
+action_url = "https://www.chepb.gov.tw/u4982386534729052667/z4TextList"
+source_url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx?pagen=20"
+[rule.instructions]
+zh-Hant-TW = "本鄉指引指定熟廚餘收運，食用油請裝有蓋容器、註明廢食用油，再交付人員。"
+en = "Seal and label used cooking oil and hand it to the crew for the township’s cooked-food collection."
+
+[[rule]]
+item = "cooking-oil"
+tags = ["oil"]
+district = "永靖鄉"
+effective_from = 2026-12-03
+stream = "food"
+action_kind = "pickup"
+action_url = "https://www.chepb.gov.tw/u4982386534729052667/z4TextList"
+source_url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx?pagen=20"
+[rule.instructions]
+zh-Hant-TW = "本鄉指引指定熟廚餘收運，食用油請裝有蓋容器、註明廢食用油，再交付人員。"
+en = "Seal and label used cooking oil and hand it to the crew for the township’s cooked-food collection."
+
+[[rule]]
+item = "sticky-note"
+tags = ["plain-paper", "adhesive"]
+effective_from = 2026-12-03
+stream = "general"
+action_kind = "pickup"
+action_url = "https://www.chepb.gov.tw/u4982386534729052667/z4TextList"
+source_url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx?pagen=5"
+[rule.instructions]
+zh-Hant-TW = "田尾以外，便條紙、便利貼交一般垃圾車。"
+en = "Outside Tianwei, memo notes and sticky notes go on the garbage truck."
+
+[[rule]]
+item = "sticky-note"
+tags = ["plain-paper", "adhesive"]
+district = "田尾鄉"
+effective_from = 2026-12-03
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://www.chepb.gov.tw/u4982386534729052667/z4TextList"
+source_url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx?pagen=5"
+[rule.instructions]
+zh-Hant-TW = "田尾鄉將便條紙、便利貼列為資源回收物。"
+en = "Tianwei accepts memo notes and sticky notes for recycling."
+
+[[rule]]
+item = "fruit-foam-net"
+tags = ["foam", "plastic"]
+effective_from = 2026-12-03
+stream = "general"
+action_kind = "pickup"
+action_url = "https://www.chepb.gov.tw/u4982386534729052667/z4TextList"
+source_url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx?pagen=21"
+[rule.instructions]
+zh-Hant-TW = "除溪州鄉外，水果外層網套交一般垃圾。"
+en = "Outside Xizhou, give the outer foam fruit sleeve to general garbage."
+
+[[rule]]
+item = "fruit-foam-net"
+tags = ["foam", "plastic"]
+district = "溪州鄉"
+effective_from = 2026-12-03
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://www.chepb.gov.tw/u4982386534729052667/z4TextList"
+source_url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx?pagen=21"
+[rule.instructions]
+zh-Hant-TW = "溪州鄉將水果外層網套列為可回收，請交資源回收車。"
+en = "Xizhou accepts outer fruit sleeves on the recycling truck."
+
+[[rule]]
+item = "toner-cartridge"
+tags = ["computer-accessory"]
+effective_from = 2026-12-03
+stream = "recycling"
+action_kind = "dropoff"
+action_url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx?pagen=22"
+source_url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx?pagen=22"
+[rule.instructions]
+zh-Hant-TW = "優先交由原生產或販賣業者逆向回收。無逆向回收管道時，確認所在地清潔隊收運方式。"
+en = "Return the cartridge to the manufacturer or seller first. If take-back is unavailable, confirm the township handoff before disposal."
+
+[[rule]]
+item = "toner-cartridge"
+tags = ["computer-accessory"]
+district = "田尾鄉"
+effective_from = 2026-12-03
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://www.chepb.gov.tw/u4982386534729052667/z4TextList"
+source_url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx?pagen=22"
+[rule.instructions]
+zh-Hant-TW = "本地列在縣府指引收碳粉匣的鄉鎮，可交資源回收車。"
+en = "The county lists this township for toner cartridges on the recycling truck."
+
+[[rule]]
+item = "toner-cartridge"
+tags = ["computer-accessory"]
+district = "埔心鄉"
+effective_from = 2026-12-03
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://www.chepb.gov.tw/u4982386534729052667/z4TextList"
+source_url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx?pagen=22"
+[rule.instructions]
+zh-Hant-TW = "本地列在縣府指引收碳粉匣的鄉鎮，可交資源回收車。"
+en = "The county lists this township for toner cartridges on the recycling truck."
+
+[[rule]]
+item = "toner-cartridge"
+tags = ["computer-accessory"]
+district = "北斗鎮"
+effective_from = 2026-12-03
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://www.chepb.gov.tw/u4982386534729052667/z4TextList"
+source_url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx?pagen=22"
+[rule.instructions]
+zh-Hant-TW = "本地列在縣府指引收碳粉匣的鄉鎮，可交資源回收車。"
+en = "The county lists this township for toner cartridges on the recycling truck."
+
+[[rule]]
+item = "bicycle"
+tags = ["household-equipment"]
+effective_from = 2026-12-03
+stream = "recycling"
+action_kind = "booking"
+action_url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx?pagen=12"
+source_url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx?pagen=12"
+[rule.instructions]
+zh-Hant-TW = "先向清潔隊預約收運時間及地點。"
+en = "Arrange a time and place for bicycle collection with the local cleaning team."

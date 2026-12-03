@@ -1,0 +1,15 @@
+schema_version = 1
+id = "hair-clipper"
+tags = ["appliance", "household-equipment", "household-goods", "personal-care", "small-appliances"]
+
+[names]
+en = "Electric hair clippers"
+zh-Hant-TW = "電動理髮器"
+
+[aliases]
+en = ["hair clippers"]
+zh-Hant-TW = ["電動理髮刀", "電推剪"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

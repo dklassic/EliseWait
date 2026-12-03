@@ -1,0 +1,18 @@
+schema_version = 1
+id = "plastic-bucket"
+tags = ["container", "household-goods", "plastic", "rigid-plastic-goods"]
+
+[names]
+en = "Plastic bucket"
+zh-Hant-TW = "塑膠水桶"
+
+[aliases]
+en = ["plastic pail"]
+zh-Hant-TW = ["塑膠桶"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []
+
+[taiwanese]
+"塑膠桶" = ["sok-ka-tháng"]

@@ -1,0 +1,15 @@
+schema_version = 1
+id = "landline-telephone"
+tags = ["appliance", "communication-equipment", "electronics", "household-equipment", "household-goods", "small-appliances"]
+
+[names]
+en = "Landline telephone"
+zh-Hant-TW = "市內電話機"
+
+[aliases]
+en = ["corded telephone", "landline phone"]
+zh-Hant-TW = ["家用電話機", "室內電話機"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

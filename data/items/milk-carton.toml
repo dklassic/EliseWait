@@ -1,0 +1,15 @@
+schema_version = 1
+id = "milk-carton"
+tags = ["container", "drink-cartons", "drink-container", "food-packaging", "packaging", "paper"]
+
+[names]
+en = "Paper milk carton"
+zh-Hant-TW = "牛奶紙盒"
+
+[aliases]
+en = ["milk carton", "gable-top carton"]
+zh-Hant-TW = ["鮮奶紙盒", "屋頂型紙盒"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

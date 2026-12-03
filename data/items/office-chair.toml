@@ -1,0 +1,15 @@
+schema_version = 1
+id = "office-chair"
+tags = ["furniture", "home-furnishing", "household-goods"]
+
+[names]
+en = "Office chair"
+zh-Hant-TW = "辦公椅"
+
+[aliases]
+en = ["desk chair"]
+zh-Hant-TW = ["電腦椅"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

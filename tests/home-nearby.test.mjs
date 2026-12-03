@@ -1,0 +1,151 @@
+import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { readFileSync } from "node:fs";
+import test from "node:test";
+
+import { eligible } from "../crates/trash-web/static/stop-schedules.js";
+import { nearbySources, nearbyVisits, selectUpcoming } from "../crates/trash-web/static/home-nearby.js";
+
+const city = {id: "local", schedule_source: "stops"};
+const home = {lat: 25.04, lon: 121.52};
+const north = m => home.lat + m / 6371000 * 180 / Math.PI;
+const date = "2026-12-08"; // Tuesday in Taiwan
+const feed = (rows, kind = "stop", area = city) => ({kind, area, snapshot: {records: rows}});
+const row = (id, m, time, extra = {}) => ({
+  id, addr: id, time, days: {garbage: [2]}, lat: north(m), lon: home.lon, ...extra,
+});
+
+test("the initial 50 m and custom radii include the exact edge and use unrounded distances", () => {
+  const rows = [row("edge", 50, "08:00"), row("over", 50.001, "08:00"),
+    row("custom-edge", 237, "08:00"), row("outside", 237.001, "08:00"),
+    row("later", .5, "09:00"), row("nearer", 40.1, "08:00"), row("further", 40.2, "08:00"),
+    row("same", 0, "08:00"), row("blank", 0, "08:00", {lat: null}),
+    row("bin", 0, "08:00", {kind: "city_bin"}), row("off", 0, "08:00", {days: {garbage: [1]}})];
+  const {visits} = nearbyVisits({}, [feed(rows)], date, home);
+  assert.deepEqual(visits.map(v => v.row.id), ["same", "nearer", "further", "edge", "later"]);
+  assert.deepEqual(nearbyVisits({}, [feed(rows)], date, home, 237).visits.map(v => v.row.id),
+    ["same", "nearer", "further", "edge", "over", "custom-edge", "later"]);
+  assert.deepEqual(nearbyVisits({}, [feed(rows)], date, home, 30).visits.map(v => v.row.id),
+    ["same", "later"]);
+});
+
+test("the countdown rolls over and outer rings fill only vacant spots", () => {
+  const rows = [row("ended", 10, "07:00"), row("active", 20, "07:59", {end_time:"08:02"}),
+    row("early-far", 130, "08:01"), row("mid", 80, "08:02"), row("close", 35, "08:05"),
+    row("repeat", 35, "08:06"), row("too-far", 300, "08:00")];
+  const {visits} = nearbyVisits({}, [feed(rows)], date, home, Infinity);
+  const preview = selectUpcoming(visits, 480);
+  assert.equal(preview.next.row.id, "active");
+  assert.deepEqual(preview.others.map(v => v.row.id), ["early-far", "mid", "close"]);
+  assert.equal(preview.radius, 200);
+  assert.equal(selectUpcoming(visits, 483).next.row.id, "close");
+  assert.deepEqual(selectUpcoming(visits, 500).others, []);
+});
+
+test("carry-over periods are clipped to the civil day and follow the previous service day's flags and notices", () => {
+  const monday = {days: {garbage: [1]}};
+  const rows = [row("cross", 0, "23:50", {...monday, end_time: "24:10"}),
+    row("late", 0, "24:11", {...monday, end_time: "24:13"}), row("tomorrow", 0, "24:17"),
+    row("tonight", 0, "23:50", {end_time: "24:10"})];
+  const periods = guide => nearbyVisits(guide, [feed(rows)], date, home).visits.map(v => [v.row.id, v.time, v.end]);
+  assert.deepEqual(periods({}), [["cross", "00:00", "00:10"], ["late", "00:11", "00:13"], ["tonight", "23:50", "24:00"]]);
+  const cancelMonday = {calendars: {local: {exception: [{dates: ["2026-12-07"], source_url: "https://example.tw/holiday"}]}}};
+  assert.deepEqual(periods(cancelMonday), [["tonight", "23:50", "24:00"]]);
+});
+
+test("a published correction takes effect on its publication date, with district-specific exceptions", () => {
+  const revised = {days: {recycling: [2]}, days_correction: {
+    recycling: {original_days: [1], published: "2026-12-09", source_url: "https://example.tw/revision"}},
+    district: "北區"};
+  const rows = [row("corrected", 2, "16:00", revised), row("holiday", 1, "08:00", {district: "南區"})];
+  const guide = {calendars: {local: {district: [{name: "南區", exception: [{dates: ["2026-12-15"], source_url: "https://example.tw/holiday"}]}]}}};
+  const before = nearbyVisits(guide, [feed(rows)], date, home);
+  const after = nearbyVisits(guide, [feed(rows)], "2026-12-15", home);
+  assert.deepEqual(before.visits.map(v => v.row.id), ["holiday"]);
+  assert.deepEqual(after.visits.map(v => v.streams), [["recycling"]]);
+  assert.ok(after.notices.has("https://example.tw/holiday"));
+  assert.ok(after.evidence.has("https://example.tw/revision"));
+});
+
+test("a border point admits the neighbouring snapshot without fetching distant cities or bin feeds", () => {
+  const neighbour = {id: "adjacent", schedule_source: "other", bins_source: "bins"};
+  const far = {id: "far", schedule_source: "distant"};
+  const guide = {areas: [city, neighbour, far], nearby_bounds: {
+    other: [[north(195), home.lon, 26, 123]], distant: [[22, 120, 24, 121], [26, 121, 28, 124]],
+  }};
+  assert.deepEqual(nearbySources(guide, city, home).map(s => s.id), ["stops"]);
+  assert.deepEqual(nearbySources(guide, city, home, 200).map(s => s.id), ["stops", "other"]);
+  const {visits} = nearbyVisits(guide, [feed([row("neighbor", 195, "08:00")], "stop", neighbour)], date, home, 200);
+  assert.equal(visits[0].area, neighbour);
+});
+
+function calendarFor(id) {
+  const path = new URL("../data/calendars/" + id + ".toml", import.meta.url);
+  return JSON.parse(execFileSync("python3", ["-c",
+    "import sys,tomllib,json;print(json.dumps(tomllib.load(open(sys.argv[1],'rb'))))", path.pathname]));
+}
+
+test("Taipei street annotations constrain service and unreviewed monthly conditions do not inherit citywide days", () => {
+  const calendar = calendarFor("taipei");
+  const stops = JSON.parse(readFileSync(new URL("../data/snapshots/taipei-stop-schedule.json", import.meta.url))).records;
+  const byStreet = name => stops.find(r => r.addr.includes(name));
+  const monday = "2026-12-07", tuesday = "2026-12-08";
+  const antai = byStreet("安泰街174號"), chengda = byStreet("政大二街166號");
+  assert.equal(eligible(antai, monday, "", [], calendar), true);
+  assert.equal(eligible(antai, tuesday, "", [], calendar), false);
+  assert.equal(eligible(chengda, monday, "", [], calendar), true);
+  assert.equal(eligible(chengda, tuesday, "", [], calendar), false);
+  const reported = byStreet("東昇路38之16號");
+  const query = (stop, date) => nearbyVisits({calendars: {local: calendar}}, [feed([stop])], date, stop);
+  assert.deepEqual(query(reported, tuesday).visits.map(v => v.streams), [[]]);
+  assert.deepEqual(query(reported, monday).visits, []);
+  const unreviewed = query({...antai, addr: "測試街（每月第二個星期一收運）"}, monday);
+  assert.deepEqual(unreviewed.visits, []);
+  assert.ok(unreviewed.uncertain);
+  assert.equal(eligible({...antai, addr: "廣場（八月桂花香）"}, monday, "", [], calendar), true);
+});
+
+test("dated extra Keelung calls confirm visits without inventing accepted materials", () => {
+  const cal = calendarFor("keelung");
+  const snapshot = JSON.parse(readFileSync(new URL("../data/snapshots/keelung-stop-schedule.json", import.meta.url)));
+  const extra = snapshot.records.find(r => r.addr === "大成街59號(星期一加收)");
+  const restricted = snapshot.records.find(r => r.addr.includes("基金二路3巷41號"));
+  assert.equal(eligible(extra, "2026-12-07", "", [], cal, ["recycling"]), true);
+  assert.equal(eligible(extra, "2026-12-07", "general", [], cal, ["recycling"]), false);
+  assert.equal(eligible(extra, "2026-12-08", "", [], cal, ["recycling"]), false);
+  assert.equal(eligible(restricted, "2026-12-08", "recycling", [], cal), false);
+  assert.equal(eligible(restricted, "2026-12-10", "recycling", [], cal), true);
+});
+
+test("Tainan restricts broad stream flags to the address's days and suppresses ambiguous locations", () => {
+  const cal = calendarFor("tainan");
+  const snapshot = JSON.parse(readFileSync(new URL("../data/snapshots/tainan-stop-schedule.json", import.meta.url)));
+  const weekdayStop = snapshot.records.find(r => r.addr.includes("臨安路二段250號"));
+  const twoSites = snapshot.records.find(r => r.addr.includes("大智路309號(週一、六)"));
+  assert.equal(eligible(weekdayStop, "2026-12-08", "", [], cal), false);
+  assert.equal(eligible(weekdayStop, "2026-12-09", "general", [], cal), true);
+  assert.equal(eligible(twoSites, "2026-12-08", "", [], cal), false);
+});
+
+test("Taipei's reviewed facilities retain split windows, weekday changes and material restrictions on a street collection day off", () => {
+  const calendar = calendarFor("taipei");
+  const snapshot = JSON.parse(readFileSync(new URL("../data/snapshots/taipei-timed-facilities.json", import.meta.url), "utf8"));
+  const guide = {calendars: {local: calendar}};
+  const site = name => snapshot.records.find(r => r.operator === name);
+  const visit = (row, date) => nearbyVisits(guide, [feed([row], "facility")], date, row);
+  for (const row of snapshot.records) {
+    const result = visit(row, date);
+    assert.equal(result.uncertain, false, row.operator);
+    assert.ok(result.visits.length || row.operator === "松山", row.operator);
+  }
+  const sunday = "2026-12-06";
+  assert.deepEqual(visit(site("天母"), sunday).visits.map(v => [v.time, v.end]),
+    [["07:00", "10:00"], ["14:00", "17:00"], ["20:00", "22:00"]]);
+  assert.equal(visit(site("景美"), sunday).visits[0].end, "15:00");
+  assert.equal(visit(site("景美"), date).visits[0].end, "22:00");
+  assert.deepEqual(visit(site("景美"), date).visits[0].streams, ["garbage", "recycling"]);
+  assert.equal(visit(site("松山"), sunday).visits.length, 1);
+  assert.equal(visit(site("石牌"), sunday).visits.length, 0);
+  assert.equal(visit(site("松山"), "2026-10-23").visits.length, 0);
+  assert.equal(visit({...site("天母"), note: "changed"}, date).uncertain, true);
+});

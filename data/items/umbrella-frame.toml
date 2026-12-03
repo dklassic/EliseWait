@@ -1,0 +1,15 @@
+schema_version = 1
+id = "umbrella-frame"
+tags = ["components", "household-goods", "metal", "metal-part"]
+
+[names]
+en = "Metal umbrella frame"
+zh-Hant-TW = "金屬傘骨"
+
+[aliases]
+en = ["umbrella ribs", "umbrella skeleton"]
+zh-Hant-TW = ["雨傘骨", "傘骨"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

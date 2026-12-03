@@ -1,0 +1,167 @@
+area = "taipei"
+reviewed = "2026-12-03"
+sources = [
+  "https://www.gov.taipei/News_Content.aspx?n=EEC70A4186D4C828&s=402ACF2A9AD6B8EB&sms=87415A8B9CE81B16",
+  "https://www.dep.gov.taipei/cp.aspx?n=F1AE8510EEF140EF&s=742C034D0FE5D980",
+  "https://1999.gov.taipei/Front/main",
+]
+prepare = { zh-Hant-TW = "至少在預定搬出前一天聯絡清潔隊，說明要清運的物品，約定放置時間和地點。", en = "Contact the district team at least one day before putting items out. Describe the items and agree on a time and place." }
+pickup = { zh-Hant-TW = "按約只搬出已登記的物品。清潔隊通常請住戶晚間九點後放置，隔天清運。例行清運日為週一至週六。", en = "Put out only the registered items at the agreed time and place. Teams usually request placement after 9 pm for collection the next day. Regular collections run Monday through Saturday." }
+eligibility = { zh-Hant-TW = "一般家庭的沙發、桌椅、櫥櫃或彈簧床墊等可預約免費清運。住家兼營商業或機構另依其廢棄物處理方式。", en = "Households can arrange free collection of items such as sofas, tables, cabinets and spring mattresses. Separate arrangements apply to institutions and premises used for business." }
+
+[[channel]]
+kind = "online"
+target = "https://1999.gov.taipei/Front/main"
+label = { zh-Hant-TW = "臺北市陳情系統派工申請", en = "Request collection through Taipei 1999" }
+detail = { zh-Hant-TW = "選「登錄案件」，再選「開始登錄案件」。在「垃圾、噪音、汙染及資源回收」選「大型廢棄物清運（派工）」。送出後清潔隊會來電確認。", en = "Select 登錄案件, then 開始登錄案件 to open a case. Under 垃圾、噪音、汙染及資源回收 (waste and recycling), choose 大型廢棄物清運（派工） for bulky pickup. The district team will call to confirm." }
+source_url = "https://www.gov.taipei/News_Content.aspx?n=EEC70A4186D4C828&s=402ACF2A9AD6B8EB&sms=87415A8B9CE81B16"
+
+[[channel]]
+kind = "phone"
+target = "tel:1999"
+label = { zh-Hant-TW = "臺北市民熱線", en = "Taipei 1999 hotline" }
+detail = { zh-Hant-TW = "市內撥 1999，說明要申請大型廢棄物收運。", en = "From Taipei, call 1999 and ask to arrange bulky household waste collection." }
+source_url = "https://www.dep.gov.taipei/cp.aspx?n=F1AE8510EEF140EF&s=742C034D0FE5D980"
+phone_display = "1999"
+
+[[channel]]
+kind = "phone"
+target = "tel:+886223022988"
+label = { zh-Hant-TW = "萬華區清潔隊", en = "Wanhua district cleaning team" }
+detail = { zh-Hant-TW = "告知里別及物品，請所屬清潔隊安排收運。", en = "Give your neighborhood and item details so the team can arrange pickup." }
+source_url = "https://www.dep.gov.taipei/cp.aspx?n=F1AE8510EEF140EF&s=742C034D0FE5D980"
+district = "萬華區"
+district_en = "Wanhua"
+phone_display = "02-2302-2988"
+
+[[channel]]
+kind = "phone"
+target = "tel:+886225949904"
+label = { zh-Hant-TW = "大同區清潔隊", en = "Datong district cleaning team" }
+detail = { zh-Hant-TW = "告知里別及物品，請所屬清潔隊安排收運。", en = "Give your neighborhood and item details so the team can arrange pickup." }
+source_url = "https://www.dep.gov.taipei/cp.aspx?n=F1AE8510EEF140EF&s=742C034D0FE5D980"
+district = "大同區"
+district_en = "Datong"
+phone_display = "02-2594-9904"
+
+[[channel]]
+kind = "phone"
+target = "tel:+886225033447"
+label = { zh-Hant-TW = "中山區清潔隊", en = "Zhongshan district cleaning team" }
+detail = { zh-Hant-TW = "告知里別及物品，請所屬清潔隊安排收運。", en = "Give your neighborhood and item details so the team can arrange pickup." }
+source_url = "https://www.dep.gov.taipei/cp.aspx?n=F1AE8510EEF140EF&s=742C034D0FE5D980"
+district = "中山區"
+district_en = "Zhongshan"
+phone_display = "02-2503-3447"
+
+[[channel]]
+kind = "phone"
+target = "tel:+886227234982"
+label = { zh-Hant-TW = "信義區清潔隊", en = "Xinyi district cleaning team" }
+detail = { zh-Hant-TW = "告知里別及物品，請所屬清潔隊安排收運。", en = "Give your neighborhood and item details so the team can arrange pickup." }
+source_url = "https://www.dep.gov.taipei/cp.aspx?n=F1AE8510EEF140EF&s=742C034D0FE5D980"
+district = "信義區"
+district_en = "Xinyi"
+phone_display = "02-2723-4982"
+
+[[channel]]
+kind = "phone"
+target = "tel:+886227371303"
+label = { zh-Hant-TW = "大安區清潔隊", en = "Daan district cleaning team" }
+detail = { zh-Hant-TW = "告知里別及物品，請所屬清潔隊安排收運。", en = "Give your neighborhood and item details so the team can arrange pickup." }
+source_url = "https://www.dep.gov.taipei/cp.aspx?n=F1AE8510EEF140EF&s=742C034D0FE5D980"
+district = "大安區"
+district_en = "Daan"
+phone_display = "02-2737-1303"
+
+[[channel]]
+kind = "phone"
+target = "tel:+886225147712"
+label = { zh-Hant-TW = "松山區清潔隊", en = "Songshan district cleaning team" }
+detail = { zh-Hant-TW = "告知里別及物品，請所屬清潔隊安排收運。", en = "Give your neighborhood and item details so the team can arrange pickup." }
+source_url = "https://www.dep.gov.taipei/cp.aspx?n=F1AE8510EEF140EF&s=742C034D0FE5D980"
+district = "松山區"
+district_en = "Songshan"
+phone_display = "02-2514-7712"
+
+[[channel]]
+kind = "phone"
+target = "tel:+886223320725"
+label = { zh-Hant-TW = "中正區清潔隊", en = "Zhongzheng district cleaning team" }
+detail = { zh-Hant-TW = "告知里別及物品，請所屬清潔隊安排收運。", en = "Give your neighborhood and item details so the team can arrange pickup." }
+source_url = "https://www.dep.gov.taipei/cp.aspx?n=F1AE8510EEF140EF&s=742C034D0FE5D980"
+district = "中正區"
+district_en = "Zhongzheng"
+phone_display = "02-2332-0725"
+
+[[channel]]
+kind = "phone"
+target = "tel:+886227917730"
+label = { zh-Hant-TW = "內湖區清潔隊", en = "Neihu district cleaning team" }
+detail = { zh-Hant-TW = "告知里別及物品，請所屬清潔隊安排收運。", en = "Give your neighborhood and item details so the team can arrange pickup." }
+source_url = "https://www.dep.gov.taipei/cp.aspx?n=F1AE8510EEF140EF&s=742C034D0FE5D980"
+district = "內湖區"
+district_en = "Neihu"
+phone_display = "02-2791-7730"
+
+[[channel]]
+kind = "phone"
+target = "tel:+886229363050"
+label = { zh-Hant-TW = "文山區清潔隊", en = "Wenshan district cleaning team" }
+detail = { zh-Hant-TW = "告知里別及物品，請所屬清潔隊安排收運。", en = "Give your neighborhood and item details so the team can arrange pickup." }
+source_url = "https://www.dep.gov.taipei/cp.aspx?n=F1AE8510EEF140EF&s=742C034D0FE5D980"
+district = "文山區"
+district_en = "Wenshan"
+phone_display = "02-2936-3050"
+
+[[channel]]
+kind = "phone"
+target = "tel:+886227834725"
+label = { zh-Hant-TW = "南港區清潔隊", en = "Nangang district cleaning team" }
+detail = { zh-Hant-TW = "告知里別及物品，請所屬清潔隊安排收運。", en = "Give your neighborhood and item details so the team can arrange pickup." }
+source_url = "https://www.dep.gov.taipei/cp.aspx?n=F1AE8510EEF140EF&s=742C034D0FE5D980"
+district = "南港區"
+district_en = "Nangang"
+phone_display = "02-2783-4725"
+
+[[channel]]
+kind = "phone"
+target = "tel:+886228830962"
+label = { zh-Hant-TW = "士林區清潔隊", en = "Shilin district cleaning team" }
+detail = { zh-Hant-TW = "告知里別及物品，請所屬清潔隊安排收運。", en = "Give your neighborhood and item details so the team can arrange pickup." }
+source_url = "https://www.dep.gov.taipei/cp.aspx?n=F1AE8510EEF140EF&s=742C034D0FE5D980"
+district = "士林區"
+district_en = "Shilin"
+phone_display = "02-2883-0962"
+
+[[channel]]
+kind = "phone"
+target = "tel:+886228218867"
+label = { zh-Hant-TW = "北投區清潔隊", en = "Beitou district cleaning team" }
+detail = { zh-Hant-TW = "告知里別及物品，請所屬清潔隊安排收運。", en = "Give your neighborhood and item details so the team can arrange pickup." }
+source_url = "https://www.dep.gov.taipei/cp.aspx?n=F1AE8510EEF140EF&s=742C034D0FE5D980"
+district = "北投區"
+district_en = "Beitou"
+phone_display = "02-2821-8867"
+
+[[channel]]
+kind = "directory"
+target = "https://www.gov.taipei/News_Content.aspx?n=EEC70A4186D4C828&s=402ACF2A9AD6B8EB&sms=87415A8B9CE81B16"
+label = { zh-Hant-TW = "按行政區及里查預約電話", en = "Find the number for your neighborhood" }
+detail = { zh-Hant-TW = "市府說明頁下方附有十二區的里別預約專線表。", en = "The city instructions link phone lists by neighborhood for all 12 districts." }
+source_url = "https://www.gov.taipei/News_Content.aspx?n=EEC70A4186D4C828&s=402ACF2A9AD6B8EB&sms=87415A8B9CE81B16"
+
+[[item_rule]]
+type = "suitcases"
+guidance = { zh-Hant-TW = "一至兩只行李箱免用專用垃圾袋，可直接交給資源回收車；三只以上請向清潔隊預約大型廢棄物清運。", en = "Hand one or two suitcases directly to the recycling truck without a city trash bag. For three or more, book a bulky pickup with the cleaning team." }
+source_url = "https://www.gov.taipei/News_Content.aspx?n=EEC70A4186D4C828&s=E58586B9A3DF8B7A&sms=87415A8B9CE81B16"
+
+[[item_rule]]
+type = "renovation"
+guidance = { zh-Hant-TW = "自己修繕留下的非石材類材料，先報品項與數量。區隊依數量、施工者及當時已受理的案件決定能否收運。", en = "For non-stone materials from your own repairs, report what you have and how much. The district team checks the volume, who did the work and its existing bookings before accepting." }
+source_url = "https://www.gov.taipei/News_Content.aspx?n=EEC70A4186D4C828&s=402ACF2A9AD6B8EB&sms=87415A8B9CE81B16"
+
+[[item_rule]]
+type = "bicycles"
+guidance = { zh-Hant-TW = "自家淘汰的自行車可向區隊登記，至少在預定排出日前一天預約。", en = "Register a household bicycle with the district team at least one day before you plan to put it out." }
+source_url = "https://www.gov.taipei/News_Content.aspx?n=EEC70A4186D4C828&s=402ACF2A9AD6B8EB&sms=87415A8B9CE81B16"

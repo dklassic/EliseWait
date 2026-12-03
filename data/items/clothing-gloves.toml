@@ -1,0 +1,15 @@
+schema_version = 1
+id = "clothing-gloves"
+tags = ["clothing", "textile"]
+
+[names]
+en = "Cloth gloves"
+zh-Hant-TW = "布手套"
+
+[aliases]
+en = ["cotton gloves"]
+zh-Hant-TW = ["棉手套", "棉質手套"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

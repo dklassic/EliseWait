@@ -1,0 +1,15 @@
+schema_version = 1
+id = "aluminum-can"
+tags = ["container", "drink-container", "food-packaging", "metal", "metal-cans", "packaging", "rigid-packaging"]
+
+[names]
+en = "Aluminum drink can"
+zh-Hant-TW = "鋁罐"
+
+[aliases]
+en = ["soda can", "aluminium can", "beer can"]
+zh-Hant-TW = ["鋁飲料罐", "鋁製啤酒罐"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

@@ -1,0 +1,15 @@
+schema_version = 1
+id = "electric-heater"
+tags = ["appliance", "household-equipment", "household-goods", "small-appliances"]
+
+[names]
+en = "Electric space heater"
+zh-Hant-TW = "電暖器"
+
+[aliases]
+en = ["electric heater", "space heater"]
+zh-Hant-TW = ["電暖爐"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

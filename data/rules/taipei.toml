@@ -1,0 +1,2493 @@
+schema_version = 1
+area = "taipei"
+reviewed = 2026-12-03
+covers_subareas = true
+# Weekdays follow ISO numbering. Omitted days follow the selected local route or booking.
+
+[[rule]]
+item = "pet-bottle"
+tags = ["plastic-bottles"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://www.gov.taipei/News_Content.aspx?n=EEC70A4186D4C828&s=6054691617332AA6"
+days = [2, 4, 6]
+[rule.instructions]
+en = "Empty and rinse the bottle, then give it to the recycling crew."
+zh-Hant-TW = "倒空並沖淨瓶身，交給資源回收車。"
+
+[[rule]]
+item = "bottle-cap"
+tags = ["components", "plastic"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
+days = [2, 4, 6]
+[rule.instructions]
+en = "Take the plastic drink-bottle cap to the recycling crew with the empty bottle."
+zh-Hant-TW = "這是飲料瓶上的塑膠蓋。隨清空的瓶身交給資源回收車。"
+
+[[rule]]
+item = "washbasin"
+tags = ["rigid-plastic-goods", "plastic"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
+days = [2, 4, 6]
+[rule.instructions]
+en = "For a portable basin made of rigid plastic, empty it and take it to the recycling crew. A fitted ceramic sink needs a building-waste service."
+zh-Hant-TW = "限可提起的單一硬塑膠盆。清空後交資源回收車。固定式陶瓷洗手台請另洽裝修廢棄物清運服務。"
+
+[[rule]]
+item = "shampoo-bottle"
+tags = ["plastic-bottles"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://www.gov.taipei/News_Content.aspx?n=EEC70A4186D4C828&s=6054691617332AA6"
+days = [2, 4, 6]
+[rule.instructions]
+en = "Rinse out any remaining contents and take the empty bottle to the recycling truck."
+zh-Hant-TW = "洗去瓶內殘留物，將空瓶交給資源回收車。"
+
+[[rule]]
+item = "body-wash-bottle"
+tags = ["plastic-bottles"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://www.gov.taipei/News_Content.aspx?n=EEC70A4186D4C828&s=6054691617332AA6"
+days = [2, 4, 6]
+[rule.instructions]
+en = "Rinse out any remaining contents and take the empty bottle to the recycling truck."
+zh-Hant-TW = "洗去瓶內殘留物，將空瓶交給資源回收車。"
+
+[[rule]]
+item = "plastic-milk-bottle"
+tags = ["plastic-bottles"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://www.gov.taipei/News_Content.aspx?n=EEC70A4186D4C828&s=6054691617332AA6"
+days = [2, 4, 6]
+[rule.instructions]
+en = "Rinse out any remaining contents and take the empty bottle to the recycling truck."
+zh-Hant-TW = "洗去瓶內殘留物，將空瓶交給資源回收車。"
+
+[[rule]]
+item = "plastic-egg-carton"
+tags = ["plastic-trays"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
+days = [2, 4, 6]
+[rule.instructions]
+en = "Empty it and hand the rigid plastic item to the recycling crew."
+zh-Hant-TW = "清空內容物，以硬質塑膠交給資源回收車。"
+
+[[rule]]
+item = "aluminum-can"
+tags = ["metal-cans"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://www.gov.taipei/News_Content.aspx?n=EEC70A4186D4C828&s=6054691617332AA6"
+days = [2, 4, 6]
+[rule.instructions]
+en = "Empty the can, remove food or drink residue, and give it to the recycling crew."
+zh-Hant-TW = "清空罐內飲料或食物，將乾淨的金屬罐交給資源回收車。"
+
+[[rule]]
+item = "steel-food-can"
+tags = ["metal-cans"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://www.gov.taipei/News_Content.aspx?n=EEC70A4186D4C828&s=6054691617332AA6"
+days = [2, 4, 6]
+[rule.instructions]
+en = "Empty the can, remove food or drink residue, and give it to the recycling crew."
+zh-Hant-TW = "清空罐內飲料或食物，將乾淨的金屬罐交給資源回收車。"
+
+[[rule]]
+item = "glass-bottle"
+tags = ["food-glass-bottles"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://www.dep.gov.taipei/News_Content.aspx?n=ACEFA960B5A4ACD7&s=37625B7E10B981DC"
+days = [2, 4, 6]
+[rule.instructions]
+en = "Empty and rinse the glass container. Carry it separately and hand it to the recycling crew."
+zh-Hant-TW = "倒空並洗淨玻璃容器。分開攜帶，交給資源回收車人員。"
+
+[[rule]]
+item = "glass-jar"
+tags = ["food-glass-bottles"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://www.dep.gov.taipei/News_Content.aspx?n=ACEFA960B5A4ACD7&s=37625B7E10B981DC"
+days = [2, 4, 6]
+[rule.instructions]
+en = "Empty and rinse the glass container. Carry it separately and hand it to the recycling crew."
+zh-Hant-TW = "倒空並洗淨玻璃容器。分開攜帶，交給資源回收車人員。"
+
+[[rule]]
+item = "drink-carton"
+tags = ["drink-cartons"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://www.dep.gov.taipei/News_Content.aspx?n=ACEFA960B5A4ACD7&s=252B16B10D3CA3F9"
+days = [2, 4, 6]
+[rule.instructions]
+en = "Remove the contents, clean off residue and give it to the recycling crew with paper containers. Keep it separate from plain paper."
+zh-Hant-TW = "倒掉殘渣，簡單清潔後將紙容器交給回收車，與報紙等廢紙分開。"
+
+[[rule]]
+item = "milk-carton"
+tags = ["drink-cartons"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://www.dep.gov.taipei/News_Content.aspx?n=ACEFA960B5A4ACD7&s=252B16B10D3CA3F9"
+days = [2, 4, 6]
+[rule.instructions]
+en = "Remove the contents, clean off residue and give it to the recycling crew with paper containers. Keep it separate from plain paper."
+zh-Hant-TW = "倒掉殘渣，簡單清潔後將紙容器交給回收車，與報紙等廢紙分開。"
+
+[[rule]]
+item = "paper-cup"
+tags = ["paper-tableware"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://www.dep.gov.taipei/News_Content.aspx?n=ACEFA960B5A4ACD7&s=252B16B10D3CA3F9"
+days = [2, 4, 6]
+[rule.instructions]
+en = "Remove the contents, clean off residue and give it to the recycling crew with paper containers. Keep it separate from plain paper."
+zh-Hant-TW = "倒掉殘渣，簡單清潔後將紙容器交給回收車，與報紙等廢紙分開。"
+
+[[rule]]
+item = "paper-lunch-box"
+tags = ["paper-tableware"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://www.dep.gov.taipei/News_Content.aspx?n=ACEFA960B5A4ACD7&s=252B16B10D3CA3F9"
+days = [2, 4, 6]
+[rule.instructions]
+en = "Remove the contents, clean off residue and give it to the recycling crew with paper containers. Keep it separate from plain paper."
+zh-Hant-TW = "倒掉殘渣，簡單清潔後將紙容器交給回收車，與報紙等廢紙分開。"
+
+[[rule]]
+item = "paper-bowl"
+tags = ["paper-tableware"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://www.dep.gov.taipei/News_Content.aspx?n=ACEFA960B5A4ACD7&s=252B16B10D3CA3F9"
+days = [2, 4, 6]
+[rule.instructions]
+en = "Remove the contents, clean off residue and give it to the recycling crew with paper containers. Keep it separate from plain paper."
+zh-Hant-TW = "倒掉殘渣，簡單清潔後將紙容器交給回收車，與報紙等廢紙分開。"
+
+[[rule]]
+item = "newspaper"
+tags = ["plain-paper"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
+days = [1, 5]
+[rule.instructions]
+en = "Flatten clean, dry paper and give it to the recycling crew with waste paper."
+zh-Hant-TW = "將乾淨、乾燥的紙張攤平，按廢紙類交付回收。"
+
+[[rule]]
+item = "magazine"
+tags = ["plain-paper"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
+days = [1, 5]
+[rule.instructions]
+en = "Flatten clean, dry paper and give it to the recycling crew with waste paper."
+zh-Hant-TW = "將乾淨、乾燥的紙張攤平，按廢紙類交付回收。"
+
+[[rule]]
+item = "office-paper"
+tags = ["plain-paper"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
+days = [1, 5]
+[rule.instructions]
+en = "Flatten clean, dry paper and give it to the recycling crew with waste paper."
+zh-Hant-TW = "將乾淨、乾燥的紙張攤平，按廢紙類交付回收。"
+
+[[rule]]
+item = "cardboard-box"
+tags = ["plain-paper"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
+days = [1, 5]
+[rule.instructions]
+en = "Empty and flatten the box before taking it to the recycling truck."
+zh-Hant-TW = "取出箱內物品並將紙箱壓平，再交回收車。"
+
+[[rule]]
+item = "paper-bag"
+tags = ["plain-paper"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
+days = [1, 5]
+[rule.instructions]
+en = "Flatten clean, dry paper and give it to the recycling crew with waste paper."
+zh-Hant-TW = "將乾淨、乾燥的紙張攤平，按廢紙類交付回收。"
+
+[[rule]]
+item = "book"
+tags = ["plain-paper"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
+days = [1, 5]
+[rule.instructions]
+en = "Bundle books separately from loose paper. Contact the district cleaning team in advance for 200 or more books."
+zh-Hant-TW = "與散紙分開綑好後交回收車。達200本時，先與區清潔隊預約。"
+
+[[rule]]
+item = "plastic-bag"
+tags = ["film", "plastic"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
+days = [1, 5]
+condition = "clean"
+condition_names = { en = "Clean, single-material plastic", zh-Hant-TW = "乾淨、單一材質" }
+[rule.instructions]
+en = "Group clean, single-material plastic bags together and hand them separately to the recycling crew."
+zh-Hant-TW = "將乾淨的單一材質塑膠袋集中，與其他資源物分開交回收車。"
+
+[[rule]]
+item = "plastic-bag"
+tags = ["film", "plastic"]
+stream = "general"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
+days = [1, 2, 4, 5, 6]
+condition = "soiled"
+condition_names = { en = "Greasy or multilayer plastic", zh-Hant-TW = "油污或複合材質" }
+[rule.instructions]
+en = "Place it in a designated household garbage bag and take it to the garbage truck at your stop."
+zh-Hant-TW = "裝進專用垃圾袋，於家戶垃圾收運時交給垃圾車。"
+
+[[rule]]
+item = "packing-foam"
+tags = ["foam", "plastic"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
+days = [2, 4, 6]
+[rule.instructions]
+en = "Remove tape and dirt, then give the clean foam packing blocks to the recycling crew."
+zh-Hant-TW = "清除膠帶及髒污，將乾淨的保麗龍緩衝材交給回收車。"
+
+[[rule]]
+item = "mobile-phone"
+tags = ["communication-equipment"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
+days = [2, 4, 6]
+[rule.instructions]
+en = "Hand this household electronic item to the recycling crew."
+zh-Hant-TW = "將家戶汰換的產品交給資源回收車人員。"
+
+[[rule]]
+item = "tablet"
+tags = ["computers"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
+days = [2, 4, 6]
+[rule.instructions]
+en = "Hand this household electronic item to the recycling crew."
+zh-Hant-TW = "將家戶汰換的產品交給資源回收車人員。"
+
+[[rule]]
+item = "computer-monitor"
+tags = ["computers"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
+days = [2, 4, 6]
+[rule.instructions]
+en = "Hand this household electronic item to the recycling crew."
+zh-Hant-TW = "將家戶汰換的產品交給資源回收車人員。"
+
+[[rule]]
+item = "keyboard"
+tags = ["computers"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
+days = [2, 4, 6]
+[rule.instructions]
+en = "Hand this household electronic item to the recycling crew."
+zh-Hant-TW = "將家戶汰換的產品交給資源回收車人員。"
+
+[[rule]]
+item = "mouse"
+tags = ["computer-accessory"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
+days = [2, 4, 6]
+[rule.instructions]
+en = "Hand this household electronic item to the recycling crew."
+zh-Hant-TW = "將家戶汰換的產品交給資源回收車人員。"
+
+[[rule]]
+item = "printer"
+tags = ["computers"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
+days = [2, 4, 6]
+[rule.instructions]
+en = "Hand this household electronic item to the recycling crew."
+zh-Hant-TW = "將家戶汰換的產品交給資源回收車人員。"
+
+[[rule]]
+item = "hair-dryer"
+tags = ["small-appliances"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
+days = [2, 4, 6]
+[rule.instructions]
+en = "Hand this household electronic item to the recycling crew."
+zh-Hant-TW = "將家戶汰換的產品交給資源回收車人員。"
+
+[[rule]]
+item = "vacuum-cleaner"
+tags = ["small-appliances"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
+days = [2, 4, 6]
+[rule.instructions]
+en = "Hand this household electronic item to the recycling crew."
+zh-Hant-TW = "將家戶汰換的產品交給資源回收車人員。"
+
+[[rule]]
+item = "alkaline-battery"
+tags = ["batteries"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
+days = [1, 2, 4, 5, 6]
+[rule.instructions]
+en = "Keep the batteries separate from other recyclables and give them directly to the recycling crew."
+zh-Hant-TW = "將電池與其他回收物分開，直接交給回收車人員。"
+
+[[rule]]
+item = "button-battery"
+tags = ["batteries"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
+days = [1, 2, 4, 5, 6]
+[rule.instructions]
+en = "Keep the batteries separate from other recyclables and give them directly to the recycling crew."
+zh-Hant-TW = "將電池與其他回收物分開，直接交給回收車人員。"
+
+[[rule]]
+item = "rechargeable-battery"
+tags = ["batteries"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
+days = [1, 2, 4, 5, 6]
+[rule.instructions]
+en = "Keep the batteries separate from other recyclables and give them directly to the recycling crew."
+zh-Hant-TW = "將電池與其他回收物分開，直接交給回收車人員。"
+
+[[rule]]
+item = "power-bank"
+tags = ["electrical-accessory"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://www.tldep.gov.taipei/Public/News/TpeDep_Detail.aspx?SN=9733505"
+days = [1, 2, 4, 5, 6]
+[rule.instructions]
+en = "Carry the power bank separately, protect it from crushing and hand it intact to the recycling crew."
+zh-Hant-TW = "將行動電源完整交給回收車人員，與其他回收物分開攜帶，避免擠壓。"
+
+[[rule]]
+item = "fluorescent-tube"
+tags = ["lamps"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://www.dep.gov.taipei/News_Content.aspx?n=ACEFA960B5A4ACD7&s=37625B7E10B981DC"
+days = [1, 2, 4, 5, 6]
+[rule.instructions]
+en = "Protect the lamp in its original sleeve or a box and hand it separately to the recycling crew."
+zh-Hant-TW = "用燈管原包裝或紙盒保護燈管，分開交給回收車人員。"
+
+[[rule]]
+item = "compact-fluorescent"
+tags = ["lamps"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://www.dep.gov.taipei/News_Content.aspx?n=ACEFA960B5A4ACD7&s=37625B7E10B981DC"
+days = [1, 2, 4, 5, 6]
+[rule.instructions]
+en = "Protect the lamp in its original sleeve or a box and hand it separately to the recycling crew."
+zh-Hant-TW = "用燈管原包裝或紙盒保護燈管，分開交給回收車人員。"
+
+[[rule]]
+item = "cooking-oil"
+tags = ["oil"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
+days = [1, 2, 4, 5, 6]
+[rule.instructions]
+en = "Use a leakproof container and hand the used cooking oil to the recycling crew."
+zh-Hant-TW = "以不漏油的容器裝好，再將廢食用油交給回收車人員。"
+
+[[rule]]
+item = "compact-disc"
+tags = ["optical-media"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
+days = [1, 2, 4, 5, 6]
+[rule.instructions]
+en = "Collect the discs separately and give them to the recycling crew."
+zh-Hant-TW = "將光碟片單獨集中，交給回收車人員。"
+
+[[rule]]
+item = "t-shirt"
+tags = ["wearable-clothes"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
+days = [1, 5]
+condition = "wearable"
+condition_names = { en = "Clean and wearable", zh-Hant-TW = "乾淨可穿" }
+[rule.instructions]
+en = "Clean and dry wearable clothing, then bag it for the recycling crew."
+zh-Hant-TW = "把仍可穿的衣物清潔後保持乾燥，整理成袋交回收車。"
+
+[[rule]]
+item = "t-shirt"
+tags = ["wearable-clothes"]
+stream = "general"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
+days = [1, 2, 4, 5, 6]
+condition = "damaged"
+condition_names = { en = "Damaged or too soiled to wear", zh-Hant-TW = "破損或髒污難以再穿" }
+[rule.instructions]
+en = "Place it in a designated household garbage bag and take it to the garbage truck at your stop."
+zh-Hant-TW = "裝進專用垃圾袋，於家戶垃圾收運時交給垃圾車。"
+
+[[rule]]
+item = "jacket"
+tags = ["wearable-clothes"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
+days = [1, 5]
+condition = "wearable"
+condition_names = { en = "Clean and wearable", zh-Hant-TW = "乾淨可穿" }
+[rule.instructions]
+en = "Clean and dry wearable clothing, then bag it for the recycling crew."
+zh-Hant-TW = "把仍可穿的衣物清潔後保持乾燥，整理成袋交回收車。"
+
+[[rule]]
+item = "jacket"
+tags = ["wearable-clothes"]
+stream = "general"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
+days = [1, 2, 4, 5, 6]
+condition = "damaged"
+condition_names = { en = "Damaged or too soiled to wear", zh-Hant-TW = "破損或髒污難以再穿" }
+[rule.instructions]
+en = "Place it in a designated household garbage bag and take it to the garbage truck at your stop."
+zh-Hant-TW = "裝進專用垃圾袋，於家戶垃圾收運時交給垃圾車。"
+
+[[rule]]
+item = "trousers"
+tags = ["wearable-clothes"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
+days = [1, 5]
+condition = "wearable"
+condition_names = { en = "Clean and wearable", zh-Hant-TW = "乾淨可穿" }
+[rule.instructions]
+en = "Clean and dry wearable clothing, then bag it for the recycling crew."
+zh-Hant-TW = "把仍可穿的衣物清潔後保持乾燥，整理成袋交回收車。"
+
+[[rule]]
+item = "trousers"
+tags = ["wearable-clothes"]
+stream = "general"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
+days = [1, 2, 4, 5, 6]
+condition = "damaged"
+condition_names = { en = "Damaged or too soiled to wear", zh-Hant-TW = "破損或髒污難以再穿" }
+[rule.instructions]
+en = "Place it in a designated household garbage bag and take it to the garbage truck at your stop."
+zh-Hant-TW = "裝進專用垃圾袋，於家戶垃圾收運時交給垃圾車。"
+
+[[rule]]
+item = "diaper"
+tags = ["hygiene-products"]
+stream = "general"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
+days = [1, 2, 4, 5, 6]
+[rule.instructions]
+en = "Place it in a designated household garbage bag and take it to the garbage truck at your stop."
+zh-Hant-TW = "裝進專用垃圾袋，於家戶垃圾收運時交給垃圾車。"
+
+[[rule]]
+item = "tissue"
+tags = ["hygiene-products", "paper"]
+stream = "general"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
+days = [1, 2, 4, 5, 6]
+[rule.instructions]
+en = "Place it in a designated household garbage bag and take it to the garbage truck at your stop."
+zh-Hant-TW = "裝進專用垃圾袋，於家戶垃圾收運時交給垃圾車。"
+
+[[rule]]
+item = "snack-wrapper"
+tags = ["film", "plastic"]
+stream = "general"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
+days = [1, 2, 4, 5, 6]
+[rule.instructions]
+en = "Place it in a designated household garbage bag and take it to the garbage truck at your stop."
+zh-Hant-TW = "裝進專用垃圾袋，於家戶垃圾收運時交給垃圾車。"
+
+[[rule]]
+item = "bamboo-shoot-husk"
+tags = ["plant-fiber"]
+stream = "food"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://www.dep.gov.taipei/News_Content.aspx?n=D2AB82D610F8791F&s=7639C0E0E67DAFFE"
+days = [1, 2, 4, 5, 6]
+effective_from = 2026-01-01
+[rule.instructions]
+en = "Taipei accepts fibrous bamboo shoot husks as food scraps. Drain them and empty them into the food-waste bin at collection time."
+zh-Hant-TW = "筍殼屬臺北市收受的纖維類廚餘。瀝乾後，於收運時倒入廚餘桶。"
+
+[[rule]]
+item = "orange-peel"
+tags = ["fruit-peel"]
+stream = "food"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://www.dep.gov.taipei/News_Content.aspx?n=D2AB82D610F8791F&s=7639C0E0E67DAFFE"
+days = [1, 2, 4, 5, 6]
+effective_from = 2026-01-01
+[rule.instructions]
+en = "Drain excess liquid and remove packaging and utensils. Empty the scraps into the food-waste bin at a collection stop."
+zh-Hant-TW = "瀝掉水分，取出塑膠袋、包裝和餐具，再倒入清運點的廚餘收集桶。"
+
+[[rule]]
+item = "watermelon-rind"
+tags = ["fruit-peel"]
+stream = "food"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://www.dep.gov.taipei/News_Content.aspx?n=D2AB82D610F8791F&s=7639C0E0E67DAFFE"
+days = [1, 2, 4, 5, 6]
+effective_from = 2026-01-01
+[rule.instructions]
+en = "Drain excess liquid and remove packaging and utensils. Empty the scraps into the food-waste bin at a collection stop."
+zh-Hant-TW = "瀝掉水分，取出塑膠袋、包裝和餐具，再倒入清運點的廚餘收集桶。"
+
+[[rule]]
+item = "cooked-rice"
+tags = ["cooked-food"]
+stream = "food"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://www.dep.gov.taipei/News_Content.aspx?n=D2AB82D610F8791F&s=7639C0E0E67DAFFE"
+days = [1, 2, 4, 5, 6]
+effective_from = 2026-01-01
+[rule.instructions]
+en = "Drain excess liquid and remove packaging and utensils. Empty the scraps into the food-waste bin at a collection stop."
+zh-Hant-TW = "瀝掉水分，取出塑膠袋、包裝和餐具，再倒入清運點的廚餘收集桶。"
+
+[[rule]]
+item = "noodles"
+tags = ["cooked-food"]
+stream = "food"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://www.dep.gov.taipei/News_Content.aspx?n=D2AB82D610F8791F&s=7639C0E0E67DAFFE"
+days = [1, 2, 4, 5, 6]
+effective_from = 2026-01-01
+[rule.instructions]
+en = "Drain excess liquid and remove packaging and utensils. Empty the scraps into the food-waste bin at a collection stop."
+zh-Hant-TW = "瀝掉水分，取出塑膠袋、包裝和餐具，再倒入清運點的廚餘收集桶。"
+
+[[rule]]
+item = "vegetable-leaves"
+tags = ["raw-leaves"]
+stream = "food"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://www.dep.gov.taipei/News_Content.aspx?n=D2AB82D610F8791F&s=7639C0E0E67DAFFE"
+days = [1, 2, 4, 5, 6]
+effective_from = 2026-01-01
+[rule.instructions]
+en = "Drain excess liquid and remove packaging and utensils. Empty the scraps into the food-waste bin at a collection stop."
+zh-Hant-TW = "瀝掉水分，取出塑膠袋、包裝和餐具，再倒入清運點的廚餘收集桶。"
+
+[[rule]]
+item = "coffee-grounds"
+tags = ["brewing-grounds"]
+stream = "food"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://www.dep.gov.taipei/News_Content.aspx?n=D2AB82D610F8791F&s=7639C0E0E67DAFFE"
+days = [1, 2, 4, 5, 6]
+effective_from = 2026-01-01
+[rule.instructions]
+en = "Drain excess liquid and remove packaging and utensils. Empty the scraps into the food-waste bin at a collection stop."
+zh-Hant-TW = "瀝掉水分，取出塑膠袋、包裝和餐具，再倒入清運點的廚餘收集桶。"
+
+[[rule]]
+item = "tea-leaves"
+tags = ["brewing-grounds"]
+stream = "food"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://www.dep.gov.taipei/News_Content.aspx?n=D2AB82D610F8791F&s=7639C0E0E67DAFFE"
+days = [1, 2, 4, 5, 6]
+effective_from = 2026-01-01
+[rule.instructions]
+en = "Drain excess liquid and remove packaging and utensils. Empty the scraps into the food-waste bin at a collection stop."
+zh-Hant-TW = "瀝掉水分，取出塑膠袋、包裝和餐具，再倒入清運點的廚餘收集桶。"
+
+[[rule]]
+item = "mattress"
+tags = ["bedding"]
+stream = "bulky"
+action_kind = "booking"
+action_url = "https://www.dep.gov.taipei/News_Content.aspx?n=ACEFA960B5A4ACD7&s=402ACF2A9AD6B8EB"
+source_url = "https://www.tldep.gov.taipei/Public/News/TpeDep_Detail.aspx?SN=9128313"
+[rule.instructions]
+en = "Call 1999 or your district cleaning team at least one day before putting out a household mattress. Tell the crew its size and whether it has springs, then use the agreed time and place."
+zh-Hant-TW = "家戶床墊請至少在搬出前一天撥 1999 或聯絡區清潔隊。說明大小及是否含彈簧，依約定時間和地點搬出。"
+
+[[rule]]
+item = "sofa"
+tags = ["furniture"]
+stream = "bulky"
+action_kind = "booking"
+action_url = "https://www.dep.gov.taipei/News_Content.aspx?n=ACEFA960B5A4ACD7&s=402ACF2A9AD6B8EB"
+source_url = "https://www.gov.taipei/News_Content.aspx?n=EEC70A4186D4C828&s=402ACF2A9AD6B8EB&sms=87415A8B9CE81B16"
+[rule.instructions]
+en = "Call your district cleaning team at least one day ahead. Set the item out at the time and place you agree with the team."
+zh-Hant-TW = "至少提前一天聯絡所屬行政區清潔隊。依雙方約定的時段、地點搬出。"
+
+[[rule]]
+item = "cabinet"
+tags = ["furniture"]
+stream = "bulky"
+action_kind = "booking"
+action_url = "https://www.dep.gov.taipei/News_Content.aspx?n=ACEFA960B5A4ACD7&s=402ACF2A9AD6B8EB"
+source_url = "https://www.gov.taipei/News_Content.aspx?n=EEC70A4186D4C828&s=402ACF2A9AD6B8EB&sms=87415A8B9CE81B16"
+[rule.instructions]
+en = "Call your district cleaning team at least one day ahead. Set the item out at the time and place you agree with the team."
+zh-Hant-TW = "至少提前一天聯絡所屬行政區清潔隊。依雙方約定的時段、地點搬出。"
+
+[[rule]]
+item = "table"
+tags = ["furniture"]
+stream = "bulky"
+action_kind = "booking"
+action_url = "https://www.dep.gov.taipei/News_Content.aspx?n=ACEFA960B5A4ACD7&s=402ACF2A9AD6B8EB"
+source_url = "https://www.gov.taipei/News_Content.aspx?n=EEC70A4186D4C828&s=402ACF2A9AD6B8EB&sms=87415A8B9CE81B16"
+[rule.instructions]
+en = "Call your district cleaning team at least one day ahead. Set the item out at the time and place you agree with the team."
+zh-Hant-TW = "至少提前一天聯絡所屬行政區清潔隊。依雙方約定的時段、地點搬出。"
+
+[[rule]]
+item = "bicycle"
+tags = ["household-equipment"]
+stream = "bulky"
+action_kind = "booking"
+action_url = "https://www.dep.gov.taipei/News_Content.aspx?n=ACEFA960B5A4ACD7&s=402ACF2A9AD6B8EB"
+source_url = "https://www.gov.taipei/News_Content.aspx?n=EEC70A4186D4C828&s=402ACF2A9AD6B8EB&sms=87415A8B9CE81B16"
+[rule.instructions]
+en = "Call your district cleaning team at least one day ahead. Set the item out at the time and place you agree with the team."
+zh-Hant-TW = "至少提前一天聯絡所屬行政區清潔隊。依雙方約定的時段、地點搬出。"
+
+[[rule]]
+item = "acrylic-sheet"
+tags = ["rigid-plastic-goods", "plastic"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
+days = [2, 4, 6]
+[rule.instructions]
+en = "Hand the household acrylic sheet to the recycling crew with waste plastic."
+zh-Hant-TW = "將單一材質的家用壓克力板交回收車，保持板材完整以便交付。"
+
+[[rule]]
+item = "air-conditioner"
+tags = ["large-appliances"]
+stream = "bulky"
+action_kind = "booking"
+action_url = "https://1999.gov.taipei/Front/main"
+source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=82"
+[rule.instructions]
+en = "When replacing the air conditioner, ask the retailer to take the old one when delivering the new one. For collection alone, contact the district cleaning team at least one day before setting it out and agree on a time and place."
+zh-Hant-TW = "換購冷氣機可向送貨業者提出同品項一換一回收。若只需清運，請至少提前一天與區清潔隊約定時間、地點，再搬出舊機。"
+
+[[rule]]
+item = "aluminum-basin"
+tags = ["metal-wares"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
+days = [2, 4, 6]
+[rule.instructions]
+en = "Remove any food or other residue and give the metal item to the recycling crew."
+zh-Hant-TW = "去掉鍋具或器皿上的殘渣，再將金屬製品交給回收車。"
+
+[[rule]]
+item = "aluminum-pot"
+tags = ["metal-wares"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
+days = [2, 4, 6]
+[rule.instructions]
+en = "Remove any food or other residue and give the metal item to the recycling crew."
+zh-Hant-TW = "去掉鍋具或器皿上的殘渣，再將金屬製品交給回收車。"
+
+[[rule]]
+item = "bedsheet"
+tags = ["bedding", "textile"]
+stream = "general"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
+days = [1, 2, 4, 5, 6]
+[rule.instructions]
+en = "For disposal, put it in a designated garbage bag and give it to the garbage truck. Keep it out of used-clothing collections."
+zh-Hant-TW = "如果要丟棄，請裝入專用垃圾袋，交給垃圾車。舊衣回收不收這項物品。"
+
+[[rule]]
+item = "bra"
+tags = ["clothing", "textile"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
+days = [1, 5]
+condition = "elastic-intact"
+condition_names = { en = "Clean with intact elastic", zh-Hant-TW = "乾淨且彈性完整" }
+[rule.instructions]
+en = "Wash it and check that the elastic is still intact. Give it to the recycling crew on a used-clothing collection day."
+zh-Hant-TW = "洗淨並確認鬆緊帶仍有彈性，於舊衣回收日交回收車。"
+
+[[rule]]
+item = "bra"
+tags = ["clothing", "textile"]
+stream = "general"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
+days = [1, 2, 4, 5, 6]
+condition = "unusable"
+condition_names = { en = "Too soiled to clean or worn-out elastic", zh-Hant-TW = "髒污難清或彈性已壞" }
+[rule.instructions]
+en = "Put it in a designated household garbage bag and take it to the garbage truck at your stop."
+zh-Hant-TW = "丟棄時裝入專用垃圾袋，於收運點交給垃圾車。"
+
+[[rule]]
+item = "bug-zapper"
+tags = ["small-appliances"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
+days = [2, 4, 6]
+[rule.instructions]
+en = "Take the electric insect zapper to the recycling crew. Use a collection day for three-dimensional recyclables."
+zh-Hant-TW = "將捕蚊燈交給資源回收車。依立體類回收日攜出。"
+
+[[rule]]
+item = "carbon-paper"
+tags = ["treated-paper"]
+stream = "general"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
+days = [1, 2, 4, 5, 6]
+[rule.instructions]
+en = "Put the coated carbon copy sheet in a designated garbage bag for the garbage truck."
+zh-Hant-TW = "複寫紙有轉印塗層，請裝入專用垃圾袋交垃圾車。"
+
+[[rule]]
+item = "cast-iron-pan"
+tags = ["metal-wares"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
+days = [2, 4, 6]
+[rule.instructions]
+en = "Remove any food or other residue and give the metal item to the recycling crew."
+zh-Hant-TW = "去掉鍋具或器皿上的殘渣，再將金屬製品交給回收車。"
+
+[[rule]]
+item = "cigarette-pack"
+tags = ["plain-paper"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
+days = [1, 5]
+[rule.instructions]
+en = "Remove the film, inner liner and any contents. Flatten the clean outer paperboard pack and give it to the crew with waste paper."
+zh-Hant-TW = "取出塑膠外膜、內襯及殘留物，將乾淨的外層紙盒攤平交付廢紙回收。"
+
+[[rule]]
+item = "clam-shell"
+tags = ["seafood-shell"]
+stream = "food"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://www.dep.gov.taipei/News_Content.aspx?n=D2AB82D610F8791F&s=7639C0E0E67DAFFE"
+days = [1, 2, 4, 5, 6]
+effective_from = 2026-01-01
+[rule.instructions]
+en = "Drain off liquids, remove any packaging and empty the scraps into the food-waste bin on the garbage truck."
+zh-Hant-TW = "瀝掉水分，取出包裝後，將廚餘倒入垃圾車的廚餘桶。"
+
+[[rule]]
+item = "coconut-shell"
+tags = ["shells"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://www.dep.gov.taipei/News_Content.aspx?n=D2AB82D610F8791F&s=7639C0E0E67DAFFE"
+days = [1, 2, 4, 5, 6]
+effective_from = 2026-01-01
+[rule.instructions]
+en = "Bag the shells separately and give them to the recycling crew for free collection and shredding. Keep them separate from other food scraps and garbage."
+zh-Hant-TW = "單獨裝袋，免費交給資源回收車，供另行破碎處理。請與其他廚餘和一般垃圾分開。"
+
+[[rule]]
+item = "coffee-maker"
+tags = ["small-appliances"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=80"
+days = [2, 4, 6]
+[rule.instructions]
+en = "Take the coffee maker to the recycling crew. Use a collection day for three-dimensional recyclables."
+zh-Hant-TW = "將咖啡機交給資源回收車。依立體類回收日攜出。"
+
+[[rule]]
+item = "copper-pot"
+tags = ["metal-wares"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
+days = [2, 4, 6]
+[rule.instructions]
+en = "Remove any food or other residue and give the metal item to the recycling crew."
+zh-Hant-TW = "去掉鍋具或器皿上的殘渣，再將金屬製品交給回收車。"
+
+[[rule]]
+item = "corn-husk"
+tags = ["plant-fiber"]
+stream = "food"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://www.dep.gov.taipei/News_Content.aspx?n=D2AB82D610F8791F&s=7639C0E0E67DAFFE"
+days = [1, 2, 4, 5, 6]
+effective_from = 2026-01-01
+[rule.instructions]
+en = "Drain off liquids, remove any packaging and empty the scraps into the food-waste bin on the garbage truck."
+zh-Hant-TW = "瀝掉水分，取出包裝後，將廚餘倒入垃圾車的廚餘桶。"
+
+[[rule]]
+item = "desktop-computer"
+tags = ["computers"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=102"
+days = [2, 4, 6]
+[rule.instructions]
+en = "Remove your personal data and hand the computer to the recycling crew on a day for three-dimensional recyclables."
+zh-Hant-TW = "清除個人資料後，於立體類回收日將電腦交給資源回收車。"
+
+[[rule]]
+item = "detergent-refill-pouch"
+tags = ["film", "plastic"]
+stream = "general"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
+days = [1, 2, 4, 5, 6]
+[rule.instructions]
+en = "Empty the multilayer refill pouch and put it in a designated household garbage bag."
+zh-Hant-TW = "用完內容物後將複合材質的洗衣精補充袋裝入專用垃圾袋，交垃圾車。"
+
+[[rule]]
+item = "dish-dryer"
+tags = ["small-appliances"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=80"
+days = [2, 4, 6]
+[rule.instructions]
+en = "Take the dish dryer to the recycling crew. Use a collection day for three-dimensional recyclables."
+zh-Hant-TW = "將烘碗機交給資源回收車。依立體類回收日攜出。"
+
+[[rule]]
+item = "dress"
+tags = ["wearable-clothes"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
+days = [1, 5]
+condition = "wearable"
+condition_names = { en = "Clean and wearable", zh-Hant-TW = "乾淨可再穿" }
+[rule.instructions]
+en = "Keep it clean and dry and give it to the recycling crew."
+zh-Hant-TW = "清潔整理後，保持乾燥，交給資源回收車。"
+
+[[rule]]
+item = "dress"
+tags = ["wearable-clothes"]
+stream = "general"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
+days = [1, 2, 4, 5, 6]
+condition = "damaged"
+condition_names = { en = "Damaged or too soiled to wear", zh-Hant-TW = "破損或髒污難以再穿" }
+[rule.instructions]
+en = "Put it in a designated household garbage bag and take it to the garbage truck at your stop."
+zh-Hant-TW = "丟棄時裝入專用垃圾袋，於收運點交給垃圾車。"
+
+[[rule]]
+item = "dumpling-leaf"
+tags = ["plant-fiber"]
+stream = "general"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://www.dep.gov.taipei/News_Content.aspx?n=D2AB82D610F8791F&s=7639C0E0E67DAFFE"
+days = [1, 2, 4, 5, 6]
+effective_from = 2026-01-01
+[rule.instructions]
+en = "Separate the wrapping leaf from the rice filling. Use a designated garbage bag for the leaf and the food-waste bin for leftover rice."
+zh-Hant-TW = "將粽葉與米餡分開。粽葉放入專用垃圾袋，剩下的米餡可交廚餘桶。"
+
+[[rule]]
+item = "durian-rind"
+tags = ["fruit-peel"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://www.dep.gov.taipei/News_Content.aspx?n=D2AB82D610F8791F&s=7639C0E0E67DAFFE"
+days = [1, 2, 4, 5, 6]
+effective_from = 2026-01-01
+[rule.instructions]
+en = "Bag the shells separately and give them to the recycling crew for free collection and shredding. Keep them separate from other food scraps and garbage."
+zh-Hant-TW = "單獨裝袋，免費交給資源回收車，供另行破碎處理。請與其他廚餘和一般垃圾分開。"
+
+[[rule]]
+item = "dvd-player"
+tags = ["small-appliances"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=80"
+days = [2, 4, 6]
+[rule.instructions]
+en = "Take the dvd player to the recycling crew. Use a collection day for three-dimensional recyclables."
+zh-Hant-TW = "將影音光碟機交給資源回收車。依立體類回收日攜出。"
+
+[[rule]]
+item = "eggshell"
+tags = ["shells"]
+stream = "food"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
+days = [1, 2, 4, 5, 6]
+effective_from = 2026-01-01
+[rule.instructions]
+en = "Drain off liquids, remove any packaging and empty the scraps into the food-waste bin on the garbage truck."
+zh-Hant-TW = "瀝掉水分，取出包裝後，將廚餘倒入垃圾車的廚餘桶。"
+
+[[rule]]
+item = "electric-fan"
+tags = ["small-appliances"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=80"
+days = [2, 4, 6]
+condition = "portable"
+condition_names = { en = "Small, portable fan", zh-Hant-TW = "小型可手提" }
+[rule.instructions]
+en = "Take a small desk fan to the recycling truck on a day for three-dimensional recyclables."
+zh-Hant-TW = "小型桌扇可於立體類回收日交資源回收車。"
+
+[[rule]]
+item = "electric-fan"
+tags = ["small-appliances"]
+stream = "bulky"
+action_kind = "booking"
+action_url = "https://1999.gov.taipei/Front/main"
+source_url = "https://www.gov.taipei/News_Content.aspx?n=EEC70A4186D4C828&s=402ACF2A9AD6B8EB&sms=87415A8B9CE81B16"
+condition = "bulky"
+condition_names = { en = "Bulky fan", zh-Hant-TW = "體積龐大" }
+[rule.instructions]
+en = "For a bulky fan, arrange a time and place with your district cleaning team at least one day before setting it out."
+zh-Hant-TW = "大型電扇至少提前一天與區清潔隊約定收運時間及地點，再依約搬出。"
+
+[[rule]]
+item = "foam-food-tray"
+tags = ["foam", "plastic"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
+days = [2, 4, 6]
+[rule.instructions]
+en = "Remove the film, labels and food residue. Hand the clean foam food tray to the recycling crew."
+zh-Hant-TW = "清除生鮮托盤上的薄膜、貼紙及食物殘渣，將乾淨發泡塑膠托盤交給回收車。"
+
+[[rule]]
+item = "foam-puzzle-mat"
+tags = ["foam", "plastic"]
+stream = "general"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
+days = [1, 2, 4, 5, 6]
+[rule.instructions]
+en = "Put discarded household foam puzzle tiles that fit in a designated garbage bag out with regular garbage."
+zh-Hant-TW = "將淘汰的小塊拼接地墊裝入專用垃圾袋，交垃圾車。"
+
+[[rule]]
+item = "fruit-foam-net"
+tags = ["foam", "plastic"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
+days = [2, 4, 6]
+[rule.instructions]
+en = "Remove the fruit and give the clean foam sleeve to the recycling crew with foam packaging."
+zh-Hant-TW = "取下水果，將乾淨、無食物殘渣的發泡塑膠網套交回收車。"
+
+[[rule]]
+item = "hot-water-dispenser"
+tags = ["small-appliances"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=102"
+days = [2, 4, 6]
+[rule.instructions]
+en = "Take the electric hot water pot to the recycling crew. Use a collection day for three-dimensional recyclables."
+zh-Hant-TW = "將電熱水瓶交給資源回收車。依立體類回收日攜出。"
+
+[[rule]]
+item = "induction-cooker"
+tags = ["small-appliances"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=102"
+days = [2, 4, 6]
+[rule.instructions]
+en = "Take the induction cooker to the recycling crew. Use a collection day for three-dimensional recyclables."
+zh-Hant-TW = "將電磁爐交給資源回收車。依立體類回收日攜出。"
+
+[[rule]]
+item = "laminated-paper"
+tags = ["treated-paper"]
+stream = "general"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
+days = [1, 2, 4, 5, 6]
+[rule.instructions]
+en = "Put it in a designated household garbage bag and hand it to the garbage truck."
+zh-Hant-TW = "裝入專用垃圾袋，於當地垃圾車停靠時交付。"
+
+[[rule]]
+item = "laptop"
+tags = ["computers"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=102"
+days = [2, 4, 6]
+[rule.instructions]
+en = "Remove your personal data and hand the computer to the recycling crew on a day for three-dimensional recyclables."
+zh-Hant-TW = "清除個人資料後，於立體類回收日將電腦交給資源回收車。"
+
+[[rule]]
+item = "meat-scraps"
+tags = ["meat"]
+stream = "food"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://www.dep.gov.taipei/News_Content.aspx?n=D2AB82D610F8791F&s=7639C0E0E67DAFFE"
+days = [1, 2, 4, 5, 6]
+effective_from = 2026-01-01
+[rule.instructions]
+en = "Both raw and cooked meat are accepted. Remove the packaging, drain any liquid, then empty the meat into the food-waste bin."
+zh-Hant-TW = "生肉或熟肉皆可。撕去包裝、瀝乾，再倒入垃圾車的廚餘桶。"
+
+[[rule]]
+item = "microwave-oven"
+tags = ["small-appliances"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=102"
+days = [2, 4, 6]
+[rule.instructions]
+en = "Take the microwave oven to the recycling crew. Use a collection day for three-dimensional recyclables."
+zh-Hant-TW = "將微波爐交給資源回收車。依立體類回收日攜出。"
+
+[[rule]]
+item = "milk-powder-tin"
+tags = ["metal-cans"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
+days = [2, 4, 6]
+[rule.instructions]
+en = "Empty the tin and remove any remaining powder before handing the clean metal container to the recycling crew."
+zh-Hant-TW = "清空奶粉或殘渣，將乾淨的鐵罐交給回收車。"
+
+[[rule]]
+item = "oyster-shell"
+tags = ["seafood-shell"]
+stream = "food"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://www.dep.gov.taipei/News_Content.aspx?n=D2AB82D610F8791F&s=7639C0E0E67DAFFE"
+days = [1, 2, 4, 5, 6]
+effective_from = 2026-01-01
+[rule.instructions]
+en = "Drain off liquids, remove any packaging and empty the scraps into the food-waste bin on the garbage truck."
+zh-Hant-TW = "瀝掉水分，取出包裝後，將廚餘倒入垃圾車的廚餘桶。"
+
+[[rule]]
+item = "paper-calendar"
+tags = ["plain-paper"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
+days = [1, 5]
+[rule.instructions]
+en = "Flatten the clean, uncoated paper and remove any non-paper parts before handing it to the recycling crew."
+zh-Hant-TW = "將乾淨的純紙攤平，拆掉非紙零件，再交給回收車。"
+
+[[rule]]
+item = "paper-envelope"
+tags = ["plain-paper"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
+days = [1, 5]
+[rule.instructions]
+en = "Flatten the clean, uncoated paper and remove any non-paper parts before handing it to the recycling crew."
+zh-Hant-TW = "將乾淨的純紙攤平，拆掉非紙零件，再交給回收車。"
+
+[[rule]]
+item = "paper-flyer"
+tags = ["plain-paper"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
+days = [1, 5]
+[rule.instructions]
+en = "Flatten the clean, uncoated paper and remove any non-paper parts before handing it to the recycling crew."
+zh-Hant-TW = "將乾淨的純紙攤平，拆掉非紙零件，再交給回收車。"
+
+[[rule]]
+item = "paper-lined-sticker-backing"
+tags = ["treated-paper"]
+stream = "general"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
+days = [1, 2, 4, 5, 6]
+[rule.instructions]
+en = "Put the used release liner from an adhesive label in a designated garbage bag."
+zh-Hant-TW = "用過的貼紙底襯裝入專用垃圾袋，交垃圾車。"
+
+[[rule]]
+item = "perfume-glass-bottle"
+tags = ["glass-packaging", "glass"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://www.dep.gov.taipei/News_Content.aspx?n=ACEFA960B5A4ACD7&s=37625B7E10B981DC"
+days = [2, 4, 6]
+[rule.instructions]
+en = "Empty and rinse the bottle. Hand the glass container to the recycling crew separately."
+zh-Hant-TW = "倒清內容物並沖洗，與其他回收物分開交付玻璃容器。"
+
+[[rule]]
+item = "phone-book"
+tags = ["plain-paper"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
+days = [1, 5]
+[rule.instructions]
+en = "Bundle the phone books separately from loose paper. For 200 or more volumes, contact the district cleaning team to arrange a collection."
+zh-Hant-TW = "電話簿與散裝廢紙分開綑好回收。達 200 本請另外聯絡區清潔隊約時間。"
+
+[[rule]]
+item = "photographic-print"
+tags = ["paper"]
+stream = "general"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
+days = [1, 2, 4, 5, 6]
+[rule.instructions]
+en = "Put photographic paper and photographic prints in a designated garbage bag for the garbage truck."
+zh-Hant-TW = "相片紙及洗印的照片請裝入專用垃圾袋，交垃圾車。"
+
+[[rule]]
+item = "plastic-clothes-hanger"
+tags = ["rigid-plastic-goods", "plastic"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
+days = [2, 4, 6]
+[rule.instructions]
+en = "For a rigid item made of a single plastic, empty it, remove other materials and hand it to the recycling crew."
+zh-Hant-TW = "限硬質單一塑膠製品。清空並去除雜物後交回收車。"
+
+[[rule]]
+item = "plastic-drink-cup"
+tags = ["food-packaging", "plastic"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
+days = [2, 4, 6]
+[rule.instructions]
+en = "Empty the container, remove any residue and give the clean plastic to the recycling crew."
+zh-Hant-TW = "倒清內容物，清除殘渣，將乾淨的塑膠容器交給回收車。"
+
+[[rule]]
+item = "plastic-film-canister"
+tags = ["rigid-plastic-goods", "plastic"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
+days = [2, 4, 6]
+[rule.instructions]
+en = "For a rigid item made of a single plastic, empty it, remove other materials and hand it to the recycling crew."
+zh-Hant-TW = "限硬質單一塑膠製品。清空並去除雜物後交回收車。"
+
+[[rule]]
+item = "plastic-hook"
+tags = ["rigid-plastic-goods", "plastic"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
+days = [2, 4, 6]
+[rule.instructions]
+en = "For a rigid item made of a single plastic, empty it, remove other materials and hand it to the recycling crew."
+zh-Hant-TW = "限硬質單一塑膠製品。清空並去除雜物後交回收車。"
+
+[[rule]]
+item = "plastic-hose"
+tags = ["plastic"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
+days = [2, 4, 6]
+[rule.instructions]
+en = "Drain the water from the household plastic hose and give it to the recycling crew with other waste plastic."
+zh-Hant-TW = "排空家用塑膠軟管中的水，以廢塑膠交回收車。"
+
+[[rule]]
+item = "plastic-laundry-basket"
+tags = ["rigid-plastic-goods", "plastic"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
+days = [2, 4, 6]
+[rule.instructions]
+en = "For a rigid item made of a single plastic, empty it, remove other materials and hand it to the recycling crew."
+zh-Hant-TW = "限硬質單一塑膠製品。清空並去除雜物後交回收車。"
+
+[[rule]]
+item = "plastic-oil-bottle"
+tags = ["plastic-bottles"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
+days = [2, 4, 6]
+[rule.instructions]
+en = "Empty the container, remove any residue and give the clean plastic to the recycling crew."
+zh-Hant-TW = "倒清內容物，清除殘渣，將乾淨的塑膠容器交給回收車。"
+
+[[rule]]
+item = "plastic-storage-box"
+tags = ["rigid-plastic-goods", "plastic"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
+days = [2, 4, 6]
+[rule.instructions]
+en = "For a rigid item made of a single plastic, empty it, remove other materials and hand it to the recycling crew."
+zh-Hant-TW = "限硬質單一塑膠製品。清空並去除雜物後交回收車。"
+
+[[rule]]
+item = "pomelo-peel"
+tags = ["fruit-peel"]
+stream = "food"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://www.dep.gov.taipei/News_Content.aspx?n=D2AB82D610F8791F&s=7639C0E0E67DAFFE"
+days = [1, 2, 4, 5, 6]
+effective_from = 2026-01-01
+[rule.instructions]
+en = "Drain off liquids, remove any packaging and empty the scraps into the food-waste bin on the garbage truck."
+zh-Hant-TW = "瀝掉水分，取出包裝後，將廚餘倒入垃圾車的廚餘桶。"
+
+[[rule]]
+item = "probiotic-drink-bottle"
+tags = ["plastic-bottles"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
+days = [2, 4, 6]
+[rule.instructions]
+en = "Empty the container, remove any residue and give the clean plastic to the recycling crew."
+zh-Hant-TW = "倒清內容物，清除殘渣，將乾淨的塑膠容器交給回收車。"
+
+[[rule]]
+item = "rain-boots"
+tags = ["footwear"]
+stream = "general"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
+days = [1, 2, 4, 5, 6]
+[rule.instructions]
+en = "Put it in a designated household garbage bag and hand it to the garbage truck."
+zh-Hant-TW = "裝入專用垃圾袋，於當地垃圾車停靠時交付。"
+
+[[rule]]
+item = "refrigerator"
+tags = ["large-appliances"]
+stream = "bulky"
+action_kind = "booking"
+action_url = "https://1999.gov.taipei/Front/main"
+source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=82"
+[rule.instructions]
+en = "When replacing the refrigerator, ask the retailer to take the old one when delivering the new one. For collection alone, contact the district cleaning team at least one day before setting it out and agree on a time and place."
+zh-Hant-TW = "換購電冰箱可向送貨業者提出同品項一換一回收。若只需清運，請至少提前一天與區清潔隊約定時間、地點，再搬出舊機。"
+
+[[rule]]
+item = "rice-cooker"
+tags = ["small-appliances"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=102"
+days = [2, 4, 6]
+[rule.instructions]
+en = "Take the rice cooker to the recycling crew. Use a collection day for three-dimensional recyclables."
+zh-Hant-TW = "將電鍋交給資源回收車。依立體類回收日攜出。"
+
+[[rule]]
+item = "rigid-plastic-food-tray"
+tags = ["plastic-trays"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
+days = [2, 4, 6]
+[rule.instructions]
+en = "Empty the container, remove any residue and give the clean plastic to the recycling crew."
+zh-Hant-TW = "倒清內容物，清除殘渣，將乾淨的塑膠容器交給回收車。"
+
+[[rule]]
+item = "shoes"
+tags = ["footwear"]
+stream = "general"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
+days = [1, 2, 4, 5, 6]
+[rule.instructions]
+en = "For disposal, put it in a designated garbage bag and give it to the garbage truck. Keep it out of used-clothing collections."
+zh-Hant-TW = "如果要丟棄，請裝入專用垃圾袋，交給垃圾車。舊衣回收不收這項物品。"
+
+[[rule]]
+item = "shrimp-shell"
+tags = ["seafood-shell"]
+stream = "food"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://www.dep.gov.taipei/News_Content.aspx?n=D2AB82D610F8791F&s=7639C0E0E67DAFFE"
+days = [1, 2, 4, 5, 6]
+effective_from = 2026-01-01
+[rule.instructions]
+en = "Drain off liquids, remove any packaging and empty the scraps into the food-waste bin on the garbage truck."
+zh-Hant-TW = "瀝掉水分，取出包裝後，將廚餘倒入垃圾車的廚餘桶。"
+
+[[rule]]
+item = "skirt"
+tags = ["wearable-clothes"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
+days = [1, 5]
+condition = "wearable"
+condition_names = { en = "Clean and wearable", zh-Hant-TW = "乾淨可再穿" }
+[rule.instructions]
+en = "Keep it clean and dry and give it to the recycling crew."
+zh-Hant-TW = "清潔整理後，保持乾燥，交給資源回收車。"
+
+[[rule]]
+item = "skirt"
+tags = ["wearable-clothes"]
+stream = "general"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
+days = [1, 2, 4, 5, 6]
+condition = "damaged"
+condition_names = { en = "Damaged or too soiled to wear", zh-Hant-TW = "破損或髒污難以再穿" }
+[rule.instructions]
+en = "Put it in a designated household garbage bag and take it to the garbage truck at your stop."
+zh-Hant-TW = "丟棄時裝入專用垃圾袋，於收運點交給垃圾車。"
+
+[[rule]]
+item = "socks"
+tags = ["clothing", "textile"]
+stream = "general"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
+days = [1, 2, 4, 5, 6]
+[rule.instructions]
+en = "For disposal, put it in a designated garbage bag and give it to the garbage truck. Keep it out of used-clothing collections."
+zh-Hant-TW = "如果要丟棄，請裝入專用垃圾袋，交給垃圾車。舊衣回收不收這項物品。"
+
+[[rule]]
+item = "stainless-steel-pot"
+tags = ["metal-wares"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
+days = [2, 4, 6]
+[rule.instructions]
+en = "Remove any food or other residue and give the metal item to the recycling crew."
+zh-Hant-TW = "去掉鍋具或器皿上的殘渣，再將金屬製品交給回收車。"
+
+[[rule]]
+item = "steel-food-container"
+tags = ["metal-wares"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
+days = [2, 4, 6]
+[rule.instructions]
+en = "Remove any food or other residue and give the metal item to the recycling crew."
+zh-Hant-TW = "去掉鍋具或器皿上的殘渣，再將金屬製品交給回收車。"
+
+[[rule]]
+item = "steel-skimmer"
+tags = ["metal-wares"]
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
+days = [2, 4, 6]
+[rule.instructions]
+en = "Remove any food or other residue and give the metal item to the recycling crew."
+zh-Hant-TW = "去掉鍋具或器皿上的殘渣，再將金屬製品交給回收車。"
+
+[[rule]]
+item = "stuffed-toy"
+tags = ["textile"]
+stream = "general"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
+days = [1, 2, 4, 5, 6]
+[rule.instructions]
+en = "For disposal, put it in a designated garbage bag and give it to the garbage truck. Keep it out of used-clothing collections."
+zh-Hant-TW = "如果要丟棄，請裝入專用垃圾袋，交給垃圾車。舊衣回收不收這項物品。"
+
+[[rule]]
+item = "television"
+tags = ["large-appliances"]
+stream = "bulky"
+action_kind = "booking"
+action_url = "https://1999.gov.taipei/Front/main"
+source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=82"
+[rule.instructions]
+en = "When replacing the television, ask the retailer to take the old one when delivering the new one. For collection alone, contact the district cleaning team at least one day before setting it out and agree on a time and place."
+zh-Hant-TW = "換購電視機可向送貨業者提出同品項一換一回收。若只需清運，請至少提前一天與區清潔隊約定時間、地點，再搬出舊機。"
+
+[[rule]]
+item = "toner-cartridge"
+tags = ["computer-accessory"]
+stream = "recycling"
+action_kind = "dropoff"
+action_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=102"
+source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=102"
+[rule.instructions]
+en = "Take the empty cartridge back through its manufacturer or distributor. Contact them first for the return location or procedure."
+zh-Hant-TW = "用完的碳粉匣由生產或經銷廠商逆向回收。請先聯絡廠商確認交回地點或方式。"
+
+[[rule]]
+item = "towel"
+tags = ["household-textiles", "textile"]
+stream = "general"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
+days = [1, 2, 4, 5, 6]
+[rule.instructions]
+en = "For disposal, put it in a designated garbage bag and give it to the garbage truck. Keep it out of used-clothing collections."
+zh-Hant-TW = "如果要丟棄，請裝入專用垃圾袋，交給垃圾車。舊衣回收不收這項物品。"
+
+[[rule]]
+item = "washing-machine"
+tags = ["large-appliances"]
+stream = "bulky"
+action_kind = "booking"
+action_url = "https://1999.gov.taipei/Front/main"
+source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=82"
+[rule.instructions]
+en = "When replacing the washing machine, ask the retailer to take the old one when delivering the new one. For collection alone, contact the district cleaning team at least one day before setting it out and agree on a time and place."
+zh-Hant-TW = "換購洗衣機可向送貨業者提出同品項一換一回收。若只需清運，請至少提前一天與區清潔隊約定時間、地點，再搬出舊機。"
+
+[[rule]]
+item = "wooden-lunch-box"
+tags = ["food-packaging", "wood"]
+stream = "general"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
+days = [1, 2, 4, 5, 6]
+[rule.instructions]
+en = "Remove leftover food and put the wood-veneer box in a designated garbage bag for the garbage truck."
+zh-Hant-TW = "清掉食物後將木片盒裝入專用垃圾袋，交垃圾車。"
+
+[[rule]]
+item = "bubble-wrap"
+tags = ["film", "plastic"]
+effective_from = 2026-12-03
+stream = "general"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=29"
+[rule.instructions]
+zh-Hant-TW = "裝入臺北市專用垃圾袋，交垃圾車。"
+en = "Place it in a designated Taipei garbage bag and give it to the garbage truck."
+
+[[rule]]
+item = "dental-floss"
+tags = ["hygiene-products"]
+effective_from = 2026-12-03
+stream = "general"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=29"
+[rule.instructions]
+zh-Hant-TW = "裝入臺北市專用垃圾袋，交垃圾車。"
+en = "Place it in a designated Taipei garbage bag and give it to the garbage truck."
+
+[[rule]]
+item = "floss-pick"
+tags = ["hygiene-products"]
+effective_from = 2026-12-03
+stream = "general"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=29"
+[rule.instructions]
+zh-Hant-TW = "裝入臺北市專用垃圾袋，交垃圾車。"
+en = "Place it in a designated Taipei garbage bag and give it to the garbage truck."
+
+[[rule]]
+item = "animal-bones"
+tags = ["bones"]
+effective_from = 2026-12-03
+stream = "general"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=32"
+[rule.instructions]
+zh-Hant-TW = "裝入臺北市專用垃圾袋，交垃圾車。"
+en = "Place it in a designated Taipei garbage bag and give it to the garbage truck."
+
+[[rule]]
+item = "fish-bones"
+tags = ["bones"]
+effective_from = 2026-12-03
+stream = "general"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=32"
+[rule.instructions]
+zh-Hant-TW = "裝入臺北市專用垃圾袋，交垃圾車。"
+en = "Place it in a designated Taipei garbage bag and give it to the garbage truck."
+
+[[rule]]
+item = "waxed-paper"
+tags = ["treated-paper"]
+effective_from = 2026-12-03
+stream = "general"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=35"
+[rule.instructions]
+zh-Hant-TW = "裝入臺北市專用垃圾袋，交垃圾車。"
+en = "Place it in a designated Taipei garbage bag and give it to the garbage truck."
+
+[[rule]]
+item = "disposable-chopsticks"
+tags = ["food-utensil", "wood"]
+effective_from = 2026-12-03
+stream = "general"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=37"
+[rule.instructions]
+zh-Hant-TW = "裝入臺北市專用垃圾袋，交垃圾車。"
+en = "Place it in a designated Taipei garbage bag and give it to the garbage truck."
+
+[[rule]]
+item = "packing-tape"
+tags = ["adhesive"]
+effective_from = 2026-12-03
+stream = "general"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=37"
+[rule.instructions]
+zh-Hant-TW = "裝入臺北市專用垃圾袋，交垃圾車。"
+en = "Place it in a designated Taipei garbage bag and give it to the garbage truck."
+
+[[rule]]
+item = "adhesive-sticker"
+tags = ["adhesive"]
+effective_from = 2026-12-03
+stream = "general"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=38"
+[rule.instructions]
+zh-Hant-TW = "裝入臺北市專用垃圾袋，交垃圾車。"
+en = "Place it in a designated Taipei garbage bag and give it to the garbage truck."
+
+[[rule]]
+item = "thermal-receipt"
+tags = ["treated-paper"]
+effective_from = 2026-12-03
+stream = "general"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=38"
+[rule.instructions]
+zh-Hant-TW = "裝入臺北市專用垃圾袋，交垃圾車。"
+en = "Place it in a designated Taipei garbage bag and give it to the garbage truck."
+
+[[rule]]
+item = "thermal-fax-paper"
+tags = ["treated-paper"]
+effective_from = 2026-12-03
+stream = "general"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=38"
+[rule.instructions]
+zh-Hant-TW = "裝入臺北市專用垃圾袋，交垃圾車。"
+en = "Place it in a designated Taipei garbage bag and give it to the garbage truck."
+
+[[rule]]
+item = "plastic-cling-film"
+tags = ["film", "plastic"]
+effective_from = 2026-12-03
+stream = "general"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=42"
+[rule.instructions]
+zh-Hant-TW = "裝入臺北市專用垃圾袋，交垃圾車。"
+en = "Place it in a designated Taipei garbage bag and give it to the garbage truck."
+
+[[rule]]
+item = "ballpoint-pen-refill"
+tags = ["stationery"]
+effective_from = 2026-12-03
+stream = "general"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=43"
+[rule.instructions]
+zh-Hant-TW = "裝入臺北市專用垃圾袋，交垃圾車。"
+en = "Place it in a designated Taipei garbage bag and give it to the garbage truck."
+
+[[rule]]
+item = "melamine-tableware"
+tags = ["plastic"]
+effective_from = 2026-12-03
+stream = "general"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=44"
+[rule.instructions]
+zh-Hant-TW = "裝入臺北市專用垃圾袋，交垃圾車。"
+en = "Place it in a designated Taipei garbage bag and give it to the garbage truck."
+
+[[rule]]
+item = "oil-blotting-paper"
+tags = ["hygiene-products", "paper"]
+effective_from = 2026-12-03
+stream = "general"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=45"
+[rule.instructions]
+zh-Hant-TW = "裝入臺北市專用垃圾袋，交垃圾車。"
+en = "Place it in a designated Taipei garbage bag and give it to the garbage truck."
+
+[[rule]]
+item = "gum-wrapper"
+tags = ["flexible-packaging"]
+effective_from = 2026-12-03
+stream = "general"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=48"
+[rule.instructions]
+zh-Hant-TW = "裝入臺北市專用垃圾袋，交垃圾車。"
+en = "Place it in a designated Taipei garbage bag and give it to the garbage truck."
+
+[[rule]]
+item = "ethernet-cable"
+tags = ["cable"]
+effective_from = 2026-12-03
+stream = "general"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=77"
+[rule.instructions]
+zh-Hant-TW = "裝入臺北市專用垃圾袋，交垃圾車。"
+en = "Place it in a designated Taipei garbage bag and give it to the garbage truck."
+
+[[rule]]
+item = "phone-case"
+tags = ["components"]
+effective_from = 2026-12-03
+stream = "general"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=79"
+[rule.instructions]
+zh-Hant-TW = "裝入臺北市專用垃圾袋，交垃圾車。"
+en = "Place it in a designated Taipei garbage bag and give it to the garbage truck."
+
+[[rule]]
+item = "plastic-straw"
+tags = ["food-utensil", "plastic"]
+effective_from = 2026-12-03
+stream = "general"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=81"
+[rule.instructions]
+zh-Hant-TW = "裝入臺北市專用垃圾袋，交垃圾車。"
+en = "Place it in a designated Taipei garbage bag and give it to the garbage truck."
+
+[[rule]]
+item = "plastic-cup-sealing-film"
+tags = ["film", "plastic"]
+effective_from = 2026-12-03
+stream = "general"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=81"
+[rule.instructions]
+zh-Hant-TW = "裝入臺北市專用垃圾袋，交垃圾車。"
+en = "Place it in a designated Taipei garbage bag and give it to the garbage truck."
+
+[[rule]]
+item = "air-purifier"
+tags = ["small-appliances"]
+effective_from = 2026-12-03
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=9"
+days = [2, 4, 6]
+[rule.instructions]
+zh-Hant-TW = "清除殘留物，隨立體類回收物交資源回收車。"
+en = "Remove any residue and hand the item to the recycling crew with three-dimensional recyclables."
+
+[[rule]]
+item = "plastic-blister-shell"
+tags = ["plastic"]
+effective_from = 2026-12-03
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=11"
+days = [2, 4, 6]
+[rule.instructions]
+zh-Hant-TW = "清除殘留物，隨立體類回收物交資源回收車。"
+en = "Remove any residue and hand the item to the recycling crew with three-dimensional recyclables."
+
+[[rule]]
+item = "toaster"
+tags = ["small-appliances"]
+effective_from = 2026-12-03
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=59"
+days = [2, 4, 6]
+[rule.instructions]
+zh-Hant-TW = "清除殘留物，隨立體類回收物交資源回收車。"
+en = "Remove any residue and hand the item to the recycling crew with three-dimensional recyclables."
+
+[[rule]]
+item = "dehumidifier"
+tags = ["small-appliances"]
+effective_from = 2026-12-03
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=59"
+days = [2, 4, 6]
+[rule.instructions]
+zh-Hant-TW = "清除殘留物，隨立體類回收物交資源回收車。"
+en = "Remove any residue and hand the item to the recycling crew with three-dimensional recyclables."
+
+[[rule]]
+item = "blender"
+tags = ["small-appliances"]
+effective_from = 2026-12-03
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=60"
+days = [2, 4, 6]
+[rule.instructions]
+zh-Hant-TW = "清除殘留物，隨立體類回收物交資源回收車。"
+en = "Remove any residue and hand the item to the recycling crew with three-dimensional recyclables."
+
+[[rule]]
+item = "ballpoint-pen-barrel"
+tags = ["rigid-plastic-goods", "plastic"]
+effective_from = 2026-12-03
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=67"
+days = [2, 4, 6]
+[rule.instructions]
+zh-Hant-TW = "清除殘留物，隨立體類回收物交資源回收車。"
+en = "Remove any residue and hand the item to the recycling crew with three-dimensional recyclables."
+
+[[rule]]
+item = "plastic-showerhead"
+tags = ["components", "plastic"]
+effective_from = 2026-12-03
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=67"
+days = [2, 4, 6]
+[rule.instructions]
+zh-Hant-TW = "清除殘留物，隨立體類回收物交資源回收車。"
+en = "Remove any residue and hand the item to the recycling crew with three-dimensional recyclables."
+
+[[rule]]
+item = "toothpaste-tube"
+tags = ["personal-care"]
+effective_from = 2026-12-03
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=69"
+days = [2, 4, 6]
+[rule.instructions]
+zh-Hant-TW = "清除殘留物，隨立體類回收物交資源回收車。"
+en = "Remove any residue and hand the item to the recycling crew with three-dimensional recyclables."
+
+[[rule]]
+item = "nonstick-frying-pan"
+tags = ["metal-wares"]
+effective_from = 2026-12-03
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=76"
+days = [2, 4, 6]
+[rule.instructions]
+zh-Hant-TW = "清除殘留物，隨立體類回收物交資源回收車。"
+en = "Remove any residue and hand the item to the recycling crew with three-dimensional recyclables."
+
+[[rule]]
+item = "power-strip"
+tags = ["cable"]
+effective_from = 2026-12-03
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=77"
+days = [2, 4, 6]
+[rule.instructions]
+zh-Hant-TW = "清除殘留物，隨立體類回收物交資源回收車。"
+en = "Remove any residue and hand the item to the recycling crew with three-dimensional recyclables."
+
+[[rule]]
+item = "glass-candle-jar"
+tags = ["glass-packaging", "glass"]
+effective_from = 2026-12-03
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=71"
+days = [2, 4, 6]
+[rule.instructions]
+zh-Hant-TW = "清空後包妥避免玻璃穿破，單獨交回收車。體積過大時先洽清潔隊預約。"
+en = "Empty and wrap the glass securely to prevent cuts. Hand it to the recycling crew separately. Arrange collection first for oversized glass."
+
+[[rule]]
+item = "glass-cooking-pot"
+tags = ["glassware", "glass"]
+effective_from = 2026-12-03
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=71"
+days = [2, 4, 6]
+[rule.instructions]
+zh-Hant-TW = "清空後包妥避免玻璃穿破，單獨交回收車。體積過大時先洽清潔隊預約。"
+en = "Empty and wrap the glass securely to prevent cuts. Hand it to the recycling crew separately. Arrange collection first for oversized glass."
+
+[[rule]]
+item = "glass-food-container"
+tags = ["glassware", "glass"]
+effective_from = 2026-12-03
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=72"
+days = [2, 4, 6]
+[rule.instructions]
+zh-Hant-TW = "清空後包妥避免玻璃穿破，單獨交回收車。體積過大時先洽清潔隊預約。"
+en = "Empty and wrap the glass securely to prevent cuts. Hand it to the recycling crew separately. Arrange collection first for oversized glass."
+
+[[rule]]
+item = "glass-baby-bottle"
+tags = ["glassware", "glass"]
+effective_from = 2026-12-03
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=79"
+days = [2, 4, 6]
+[rule.instructions]
+zh-Hant-TW = "清空後包妥避免玻璃穿破，單獨交回收車。體積過大時先洽清潔隊預約。"
+en = "Empty and wrap the glass securely to prevent cuts. Hand it to the recycling crew separately. Arrange collection first for oversized glass."
+
+[[rule]]
+item = "glass-tableware"
+tags = ["glassware", "glass"]
+effective_from = 2026-12-03
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=89"
+days = [2, 4, 6]
+[rule.instructions]
+zh-Hant-TW = "清空後包妥避免玻璃穿破，單獨交回收車。體積過大時先洽清潔隊預約。"
+en = "Empty and wrap the glass securely to prevent cuts. Hand it to the recycling crew separately. Arrange collection first for oversized glass."
+
+[[rule]]
+item = "glass-aquarium"
+tags = ["glassware", "glass"]
+effective_from = 2026-12-03
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=89"
+days = [2, 4, 6]
+[rule.instructions]
+zh-Hant-TW = "清空後包妥避免玻璃穿破，單獨交回收車。體積過大時先洽清潔隊預約。"
+en = "Empty and wrap the glass securely to prevent cuts. Hand it to the recycling crew separately. Arrange collection first for oversized glass."
+
+[[rule]]
+item = "milk-powder"
+tags = ["food-scrap"]
+effective_from = 2026-12-03
+stream = "food"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=50"
+days = [1, 2, 4, 5, 6]
+[rule.instructions]
+zh-Hant-TW = "將食物與包裝分開，依臺北市現行生熟廚餘合併收運方式交付廚餘桶。"
+en = "Remove packaging and give the scraps to the city’s combined raw and cooked food-waste bucket."
+
+[[rule]]
+item = "banana-peel"
+tags = ["fruit-peel"]
+effective_from = 2026-12-03
+stream = "food"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=51"
+days = [1, 2, 4, 5, 6]
+[rule.instructions]
+zh-Hant-TW = "將食物與包裝分開，依臺北市現行生熟廚餘合併收運方式交付廚餘桶。"
+en = "Remove packaging and give the scraps to the city’s combined raw and cooked food-waste bucket."
+
+[[rule]]
+item = "peanut-shell"
+tags = ["shells"]
+effective_from = 2026-12-03
+stream = "food"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=51"
+days = [1, 2, 4, 5, 6]
+[rule.instructions]
+zh-Hant-TW = "將食物與包裝分開，依臺北市現行生熟廚餘合併收運方式交付廚餘桶。"
+en = "Remove packaging and give the scraps to the city’s combined raw and cooked food-waste bucket."
+
+[[rule]]
+item = "sugarcane-pulp"
+tags = ["plant-fiber"]
+effective_from = 2026-12-03
+stream = "food"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=51"
+days = [1, 2, 4, 5, 6]
+[rule.instructions]
+zh-Hant-TW = "將食物與包裝分開，依臺北市現行生熟廚餘合併收運方式交付廚餘桶。"
+en = "Remove packaging and give the scraps to the city’s combined raw and cooked food-waste bucket."
+
+[[rule]]
+item = "pineapple-crown"
+tags = ["plant-fiber"]
+effective_from = 2026-12-03
+stream = "food"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=52"
+days = [1, 2, 4, 5, 6]
+[rule.instructions]
+zh-Hant-TW = "將食物與包裝分開，依臺北市現行生熟廚餘合併收運方式交付廚餘桶。"
+en = "Remove packaging and give the scraps to the city’s combined raw and cooked food-waste bucket."
+
+[[rule]]
+item = "corn-cob"
+tags = ["plant-fiber"]
+effective_from = 2026-12-03
+stream = "food"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=52"
+days = [1, 2, 4, 5, 6]
+[rule.instructions]
+zh-Hant-TW = "將食物與包裝分開，依臺北市現行生熟廚餘合併收運方式交付廚餘桶。"
+en = "Remove packaging and give the scraps to the city’s combined raw and cooked food-waste bucket."
+
+[[rule]]
+item = "barbecue-grate"
+tags = ["metal-wares"]
+effective_from = 2026-12-03
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=10"
+days = [2, 4, 6]
+[rule.instructions]
+zh-Hant-TW = "清除殘留物，隨立體類回收物交資源回收車。"
+en = "Remove any residue and hand the item to the recycling crew with three-dimensional recyclables."
+
+[[rule]]
+item = "waffle-maker"
+tags = ["small-appliances"]
+effective_from = 2026-12-03
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=56"
+days = [2, 4, 6]
+[rule.instructions]
+zh-Hant-TW = "清除殘留物，隨立體類回收物交資源回收車。"
+en = "Remove any residue and hand the item to the recycling crew with three-dimensional recyclables."
+
+[[rule]]
+item = "electric-iron"
+tags = ["small-appliances"]
+effective_from = 2026-12-03
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=57"
+days = [2, 4, 6]
+[rule.instructions]
+zh-Hant-TW = "清除殘留物，隨立體類回收物交資源回收車。"
+en = "Remove any residue and hand the item to the recycling crew with three-dimensional recyclables."
+
+[[rule]]
+item = "juicer"
+tags = ["small-appliances"]
+effective_from = 2026-12-03
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=57"
+days = [2, 4, 6]
+[rule.instructions]
+zh-Hant-TW = "清除殘留物，隨立體類回收物交資源回收車。"
+en = "Remove any residue and hand the item to the recycling crew with three-dimensional recyclables."
+
+[[rule]]
+item = "electric-shaver"
+tags = ["small-appliances"]
+effective_from = 2026-12-03
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=57"
+days = [2, 4, 6]
+[rule.instructions]
+zh-Hant-TW = "清除殘留物，隨立體類回收物交資源回收車。"
+en = "Remove any residue and hand the item to the recycling crew with three-dimensional recyclables."
+
+[[rule]]
+item = "sandwich-maker"
+tags = ["small-appliances"]
+effective_from = 2026-12-03
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=60"
+days = [2, 4, 6]
+[rule.instructions]
+zh-Hant-TW = "清除殘留物，隨立體類回收物交資源回收車。"
+en = "Remove any residue and hand the item to the recycling crew with three-dimensional recyclables."
+
+[[rule]]
+item = "computer-case"
+tags = ["computers"]
+effective_from = 2026-12-03
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=63"
+days = [2, 4, 6]
+[rule.instructions]
+zh-Hant-TW = "清除殘留物，隨立體類回收物交資源回收車。"
+en = "Remove any residue and hand the item to the recycling crew with three-dimensional recyclables."
+
+[[rule]]
+item = "metal-spoon"
+tags = ["metal-wares"]
+effective_from = 2026-12-03
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=75"
+days = [2, 4, 6]
+[rule.instructions]
+zh-Hant-TW = "清除殘留物，隨立體類回收物交資源回收車。"
+en = "Remove any residue and hand the item to the recycling crew with three-dimensional recyclables."
+
+[[rule]]
+item = "metal-tongs"
+tags = ["metal-wares"]
+effective_from = 2026-12-03
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=81"
+days = [2, 4, 6]
+[rule.instructions]
+zh-Hant-TW = "清除殘留物，隨立體類回收物交資源回收車。"
+en = "Remove any residue and hand the item to the recycling crew with three-dimensional recyclables."
+
+[[rule]]
+item = "fax-machine"
+tags = ["small-appliances"]
+effective_from = 2026-12-03
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=86"
+days = [2, 4, 6]
+[rule.instructions]
+zh-Hant-TW = "清除殘留物，隨立體類回收物交資源回收車。"
+en = "Remove any residue and hand the item to the recycling crew with three-dimensional recyclables."
+
+[[rule]]
+item = "plastic-bucket"
+tags = ["rigid-plastic-goods", "plastic"]
+effective_from = 2026-12-03
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=93"
+days = [2, 4, 6]
+[rule.instructions]
+zh-Hant-TW = "清除殘留物，隨立體類回收物交資源回收車。"
+en = "Remove any residue and hand the item to the recycling crew with three-dimensional recyclables."
+
+[[rule]]
+item = "metal-scissors"
+tags = ["metal-wares"]
+effective_from = 2026-12-03
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=95"
+days = [2, 4, 6]
+[rule.instructions]
+zh-Hant-TW = "將剪刀尖端包妥，清楚標示並交回收人員。"
+en = "Cover the blades, identify the sharp contents and hand them to the recycling crew."
+
+[[rule]]
+item = "electric-heater"
+tags = ["small-appliances"]
+effective_from = 2026-12-03
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=17"
+days = [2, 4, 6]
+[rule.instructions]
+zh-Hant-TW = "家用小電暖器交資源回收車。大型電暖器須先向清潔隊預約。"
+en = "Give a small space heater to the recycling truck. Reserve a pickup with the crew for a large unit."
+
+[[rule]]
+item = "office-chair"
+tags = ["furniture"]
+effective_from = 2026-12-03
+stream = "bulky"
+action_kind = "booking"
+action_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=27"
+source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=27"
+[rule.instructions]
+zh-Hant-TW = "與清潔隊約定時間地點再搬出辦公椅。"
+en = "Book the pickup time and location before moving the office chair outside."
+
+[[rule]]
+item = "glass-oil-bottle"
+tags = ["food-glass-bottles"]
+effective_from = 2026-12-03
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=71"
+days = [2, 4, 6]
+[rule.instructions]
+zh-Hant-TW = "清空後包妥避免玻璃穿破，單獨交回收車。體積過大時先洽清潔隊預約。"
+en = "Empty and wrap the glass securely to prevent cuts. Hand it to the recycling crew separately. Arrange collection first for oversized glass."
+
+[[rule]]
+item = "sticky-note"
+tags = ["plain-paper", "adhesive"]
+effective_from = 2026-12-03
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=70"
+days = [1, 5]
+[rule.instructions]
+zh-Hant-TW = "將用過的便利貼與其他廢紙一起收集，在平面類回收日交付。"
+en = "Collect used sticky notes with the city’s flat paper recyclables."
+
+[[rule]]
+item = "paper-tea-canister"
+tags = ["plain-paper"]
+effective_from = 2026-12-03
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=70"
+days = [1, 5]
+[rule.instructions]
+zh-Hant-TW = "拆除非紙零件，將純紙筒壓平，交廢紙回收。"
+en = "Remove non-paper fittings and flatten the paperboard tube for paper recycling."
+
+[[rule]]
+item = "ceramic-shards"
+tags = ["ceramic"]
+effective_from = 2026-12-03
+stream = "general"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=25"
+days = [1, 2, 4, 5, 6]
+[rule.instructions]
+zh-Hant-TW = "陶瓷不可作玻璃回收。小量家戶陶瓷器碎片包妥防穿刺，單獨交給回收車處理。"
+en = "Wrap household ceramic fragments securely and hand them separately to the recycling crew for noncombustible waste handling."
+
+[[rule]]
+item = "raincoat"
+tags = ["clothing"]
+condition = "reusable"
+condition_names = { zh-Hant-TW = "一般厚雨衣", en = "Ordinary reusable raincoat" }
+effective_from = 2026-12-03
+stream = "general"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=29"
+[rule.instructions]
+zh-Hant-TW = "裝入臺北市專用垃圾袋，交垃圾車。"
+en = "Place it in a designated Taipei garbage bag and give it to the garbage truck."
+
+[[rule]]
+item = "raincoat"
+tags = ["clothing"]
+condition = "lightweight"
+condition_names = { zh-Hant-TW = "單一塑膠輕便雨衣", en = "Single-material disposable poncho" }
+effective_from = 2026-12-03
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=89"
+days = [1, 5]
+[rule.instructions]
+zh-Hant-TW = "清除附件與髒污，將乾淨的輕便單一塑膠雨衣按塑膠袋回收。"
+en = "Remove dirt and attachments and recycle the clean single-material disposable poncho with plastic bags."
+
+[[rule]]
+item = "suitcase"
+tags = ["luggage"]
+condition = "one-two"
+condition_names = { zh-Hant-TW = "一至兩只", en = "One or two cases" }
+effective_from = 2026-12-03
+stream = "recycling"
+action_kind = "pickup"
+action_url = "https://garbage.gov.taipei/"
+source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=101"
+days = [1, 2, 4, 5, 6]
+[rule.instructions]
+zh-Hant-TW = "一、兩只行李箱可交清潔隊回收車。"
+en = "Give one or two suitcases to the city recycling crew."
+
+[[rule]]
+item = "suitcase"
+tags = ["luggage"]
+condition = "three-plus"
+condition_names = { zh-Hant-TW = "三只以上", en = "Three or more cases" }
+effective_from = 2026-12-03
+stream = "recycling"
+action_kind = "booking"
+action_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=101"
+source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=101"
+[rule.instructions]
+zh-Hant-TW = "三只以上請先和清潔隊約定收運時間。"
+en = "Arrange a collection time with the district crew for three or more suitcases."

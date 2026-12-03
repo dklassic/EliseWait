@@ -1,0 +1,15 @@
+schema_version = 1
+id = "paper-bowl"
+tags = ["container", "food-packaging", "packaging", "paper", "paper-tableware", "tableware"]
+
+[names]
+en = "Paper bowl"
+zh-Hant-TW = "紙碗"
+
+[aliases]
+en = ["paper noodle bowl", "instant noodle paper bowl"]
+zh-Hant-TW = ["泡麵紙碗", "紙湯碗"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

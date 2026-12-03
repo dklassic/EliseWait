@@ -1,0 +1,15 @@
+schema_version = 1
+id = "thermal-fax-paper"
+tags = ["paper", "stationery", "treated-paper"]
+
+[names]
+en = "Thermal fax paper"
+zh-Hant-TW = "感熱傳真紙"
+
+[aliases]
+en = ["fax roll", "thermal fax roll"]
+zh-Hant-TW = ["熱感傳真紙"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

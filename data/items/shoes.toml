@@ -1,0 +1,23 @@
+schema_version = 1
+id = "shoes"
+tags = ["clothing", "footwear"]
+
+[names]
+en = "Shoes"
+zh-Hant-TW = "鞋子"
+
+[aliases]
+en = ["shoe", "sneakers", "trainers"]
+zh-Hant-TW = ["運動鞋", "布鞋", "皮鞋"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []
+
+[taiwanese]
+"布鞋" = ["pòo-ê", "pòo-uê"]
+"皮鞋" = ["phuê-ê", "phê-uê"]
+
+[hakka]
+"布鞋" = ["bu55 hai11", "bu11 hai55", "bu53 he113", "bu53 he55", "bu31 he53"]
+"皮鞋" = ["pi11 hai11", "pi55 hai55", "pi113 he113", "pi55 he55", "pi53 he53"]

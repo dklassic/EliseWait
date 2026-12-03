@@ -1,0 +1,18 @@
+schema_version = 1
+id = "computer-motherboard"
+tags = ["components", "computer-accessory", "computers", "electronics"]
+
+[names]
+en = "Computer motherboard"
+zh-Hant-TW = "主機板"
+
+[aliases]
+en = ["motherboard", "mainboard"]
+zh-Hant-TW = ["電腦主機板", "電腦主板"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []
+
+[taiwanese]
+"主機板" = ["tsú-ki-pán"]

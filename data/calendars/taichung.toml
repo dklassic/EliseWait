@@ -1,0 +1,519 @@
+area = "taichung"
+source_url = "https://data.gov.tw/dataset/84004"
+scope = { zh-Hant-TW = "各區沿街班表所列的收運日。某類物品當天至少有一站收運，各站班次不同。廚餘隨一般垃圾車收運，定點班另查市府班表。", en = "Days reflect published street routes. Each listed material has service at some stops. Food scraps travel on the garbage truck. Check your stop and the separate fixed-point timetable." }
+weekdays = [1, 2, 3, 4, 5, 6]
+streams = ["garbage", "food", "recycling"]
+route_dependent = true
+partial_week = true
+
+[[exception]]
+dates = ["2026-01-01", "2026-02-17", "2026-02-19", "2026-02-28", "2026-04-04", "2026-05-01", "2026-06-19", "2026-09-25", "2026-09-28", "2026-10-10", "2026-12-25"]
+status = "special"
+source_url = "https://www.epb.taichung.gov.tw/3173778/post"
+note = { zh-Hant-TW = "國定假日停開沿街班，請按各區公告的指定時間和地點交付垃圾。", en = "Street collection is replaced by timed fixed-point service. Use the district list for locations and times." }
+
+[[exception]]
+dates = ["2026-02-15"]
+status = "special"
+source_url = "https://www.taichung.gov.tw/3198660/post"
+note = { zh-Hant-TW = "小年夜加開沿街垃圾清運。", en = "Extra street collection runs on the Sunday before Lunar New Year." }
+
+[[exception]]
+dates = ["2026-02-16"]
+status = "special"
+source_url = "https://www.taichung.gov.tw/3198660/post"
+note = { zh-Hant-TW = "除夕提早約四小時沿街收運，夜間沿線及定點班停開。", en = "Street routes start about four hours early. Evening street and fixed-point runs are cancelled." }
+
+[[exception]]
+dates = ["2026-02-18", "2026-02-22"]
+status = "suspended"
+source_url = "https://www.taichung.gov.tw/3198660/post"
+note = { zh-Hant-TW = "春節公告停收垃圾。", en = "The city suspends garbage collection on these holiday dates." }
+
+[[exception]]
+dates = ["2026-10-23", "2026-10-24"]
+status = "suspended"
+source_url = "https://www.epb.taichung.gov.tw/3400813/post"
+note = { zh-Hant-TW = "颱風期間暫停垃圾清運。", en = "The city suspends garbage collection during the typhoon." }
+
+[[exception]]
+dates = ["2026-10-25"]
+status = "special"
+source_url = "https://www.epb.taichung.gov.tw/3400813/post"
+note = { zh-Hant-TW = "颱風後加開國定假日定點班，僅收一般垃圾及廚餘，請查各區時刻表。", en = "After the typhoon, holiday fixed points take general waste and food scraps. Check your district’s timetable." }
+
+[[exception]]
+dates = ["2026-11-28"]
+status = "special"
+source_url = "https://www.taichung.gov.tw/8868/8872/9962/3418046"
+note = { zh-Hant-TW = "選舉日改行國定假日定點班，當天無沿街垃圾車。", en = "On election day, timed holiday fixed points replace street collection." }
+
+[[district]]
+name = "和平區"
+name_en = "Heping District"
+source_url = "https://data.gov.tw/dataset/84004"
+scope = { zh-Hant-TW = "本區沿街班表至少一站收運所列類別。廚餘隨垃圾車，請查實際站點時間。", en = "At least one street stop in this district takes each listed stream. Food scraps travel on the garbage truck. Check your own stop." }
+weekdays = [1, 2, 3, 4, 5]
+streams = ["garbage", "food", "recycling"]
+route_dependent = true
+partial_week = true
+
+[[district]]
+name = "中區"
+name_en = "Central District"
+source_url = "https://data.gov.tw/dataset/84004"
+scope = { zh-Hant-TW = "本區沿街班表至少一站收運所列類別。廚餘隨垃圾車，請查實際站點時間。", en = "At least one street stop in this district takes each listed stream. Food scraps travel on the garbage truck. Check your own stop." }
+weekdays = [1, 2, 4, 5, 6]
+streams = ["garbage", "food", "recycling"]
+route_dependent = true
+partial_week = true
+
+[[district.weekday_service]]
+days = [2, 5]
+streams = ["garbage", "food"]
+source_url = "https://data.gov.tw/dataset/84004"
+scope = { zh-Hant-TW = "部分站點收運所列類別，請依自己的站點班表交付。", en = "These materials are collected at some stops. Check the timetable for your stop." }
+
+[[district.recycling_group]]
+days = [1]
+name = { zh-Hant-TW = "建議分日交付：紙類、玻璃容器", en = "Suggested sorting day: paper and glass" }
+examples = { zh-Hant-TW = "普通紙張、玻璃瓶；紙餐盒屬紙容器。先確認本站當日有回收車。", en = "Plain paper and glass bottles. Paper meal boxes go with containers. Check your stop first." }
+source_url = "https://recycle.epb.taichung.gov.tw/other/other10.asp"
+
+[[district.recycling_group]]
+days = [4]
+name = { zh-Hant-TW = "建議分日交付：容器", en = "Suggested sorting day: containers" }
+examples = { zh-Hant-TW = "紙容器、塑膠容器、金屬容器。", en = "Paper, plastic and metal containers." }
+source_url = "https://recycle.epb.taichung.gov.tw/other/other10.asp"
+
+[[district.recycling_group]]
+days = [6]
+name = { zh-Hant-TW = "綜合回收", en = "All accepted recyclables" }
+examples = { zh-Hant-TW = "週六有回收車的站點可交付各類應回收物。", en = "Saturday recycling runs take all accepted recyclable categories." }
+source_url = "https://recycle.epb.taichung.gov.tw/other/other10.asp"
+
+[[district]]
+name = "西區"
+name_en = "West District"
+source_url = "https://data.gov.tw/dataset/84004"
+scope = { zh-Hant-TW = "本區沿街班表至少一站收運所列類別。廚餘隨垃圾車，請查實際站點時間。", en = "At least one street stop in this district takes each listed stream. Food scraps travel on the garbage truck. Check your own stop." }
+weekdays = [1, 2, 4, 5, 6]
+streams = ["garbage", "food", "recycling"]
+route_dependent = true
+partial_week = true
+
+[[district.weekday_service]]
+days = [5]
+streams = ["garbage", "food"]
+source_url = "https://data.gov.tw/dataset/84004"
+scope = { zh-Hant-TW = "部分站點收運所列類別，請依自己的站點班表交付。", en = "These materials are collected at some stops. Check the timetable for your stop." }
+
+[[district.recycling_group]]
+days = [1]
+name = { zh-Hant-TW = "建議分日交付：紙類、玻璃容器", en = "Suggested sorting day: paper and glass" }
+examples = { zh-Hant-TW = "普通紙張、玻璃瓶；紙餐盒屬紙容器。先確認本站當日有回收車。", en = "Plain paper and glass bottles. Paper meal boxes go with containers. Check your stop first." }
+source_url = "https://recycle.epb.taichung.gov.tw/other/other10.asp"
+
+[[district.recycling_group]]
+days = [4]
+name = { zh-Hant-TW = "建議分日交付：容器", en = "Suggested sorting day: containers" }
+examples = { zh-Hant-TW = "紙容器、塑膠容器、金屬容器。", en = "Paper, plastic and metal containers." }
+source_url = "https://recycle.epb.taichung.gov.tw/other/other10.asp"
+
+[[district.recycling_group]]
+days = [6]
+name = { zh-Hant-TW = "綜合回收", en = "All accepted recyclables" }
+examples = { zh-Hant-TW = "週六有回收車的站點可交付各類應回收物。", en = "Saturday recycling runs take all accepted recyclable categories." }
+source_url = "https://recycle.epb.taichung.gov.tw/other/other10.asp"
+
+[[district]]
+name = "北區"
+name_en = "North District"
+source_url = "https://data.gov.tw/dataset/84004"
+scope = { zh-Hant-TW = "本區沿街班表至少一站收運所列類別。廚餘隨垃圾車，請查實際站點時間。", en = "At least one street stop in this district takes each listed stream. Food scraps travel on the garbage truck. Check your own stop." }
+weekdays = [1, 2, 4, 5, 6]
+streams = ["garbage", "food", "recycling"]
+route_dependent = true
+partial_week = true
+
+[[district.recycling_group]]
+days = [1]
+name = { zh-Hant-TW = "建議分日交付：紙類、玻璃容器", en = "Suggested sorting day: paper and glass" }
+examples = { zh-Hant-TW = "普通紙張、玻璃瓶；紙餐盒屬紙容器。先確認本站當日有回收車。", en = "Plain paper and glass bottles. Paper meal boxes go with containers. Check your stop first." }
+source_url = "https://recycle.epb.taichung.gov.tw/other/other10.asp"
+
+[[district.recycling_group]]
+days = [2, 4]
+name = { zh-Hant-TW = "建議分日交付：容器", en = "Suggested sorting day: containers" }
+examples = { zh-Hant-TW = "紙容器、塑膠容器、金屬容器。", en = "Paper, plastic and metal containers." }
+source_url = "https://recycle.epb.taichung.gov.tw/other/other10.asp"
+
+[[district.recycling_group]]
+days = [6]
+name = { zh-Hant-TW = "綜合回收", en = "All accepted recyclables" }
+examples = { zh-Hant-TW = "週六有回收車的站點可交付各類應回收物。", en = "Saturday recycling runs take all accepted recyclable categories." }
+source_url = "https://recycle.epb.taichung.gov.tw/other/other10.asp"
+
+[[district]]
+name = "東區"
+name_en = "East District"
+source_url = "https://data.gov.tw/dataset/84004"
+scope = { zh-Hant-TW = "本區沿街班表至少一站收運所列類別。廚餘隨垃圾車，請查實際站點時間。", en = "At least one street stop in this district takes each listed stream. Food scraps travel on the garbage truck. Check your own stop." }
+weekdays = [1, 2, 4, 5, 6]
+streams = ["garbage", "food", "recycling"]
+route_dependent = true
+partial_week = true
+
+[[district.weekday_service]]
+days = [5]
+streams = ["garbage", "food"]
+source_url = "https://data.gov.tw/dataset/84004"
+scope = { zh-Hant-TW = "部分站點收運所列類別，請依自己的站點班表交付。", en = "These materials are collected at some stops. Check the timetable for your stop." }
+
+[[district.recycling_group]]
+days = [1]
+name = { zh-Hant-TW = "建議分日交付：紙類、玻璃容器", en = "Suggested sorting day: paper and glass" }
+examples = { zh-Hant-TW = "普通紙張、玻璃瓶；紙餐盒屬紙容器。先確認本站當日有回收車。", en = "Plain paper and glass bottles. Paper meal boxes go with containers. Check your stop first." }
+source_url = "https://recycle.epb.taichung.gov.tw/other/other10.asp"
+
+[[district.recycling_group]]
+days = [4]
+name = { zh-Hant-TW = "建議分日交付：容器", en = "Suggested sorting day: containers" }
+examples = { zh-Hant-TW = "紙容器、塑膠容器、金屬容器。", en = "Paper, plastic and metal containers." }
+source_url = "https://recycle.epb.taichung.gov.tw/other/other10.asp"
+
+[[district.recycling_group]]
+days = [6]
+name = { zh-Hant-TW = "綜合回收", en = "All accepted recyclables" }
+examples = { zh-Hant-TW = "週六有回收車的站點可交付各類應回收物。", en = "Saturday recycling runs take all accepted recyclable categories." }
+source_url = "https://recycle.epb.taichung.gov.tw/other/other10.asp"
+
+[[district]]
+name = "南區"
+name_en = "South District"
+source_url = "https://data.gov.tw/dataset/84004"
+scope = { zh-Hant-TW = "本區沿街班表至少一站收運所列類別。廚餘隨垃圾車，請查實際站點時間。", en = "At least one street stop in this district takes each listed stream. Food scraps travel on the garbage truck. Check your own stop." }
+weekdays = [1, 2, 4, 5, 6]
+streams = ["garbage", "food", "recycling"]
+route_dependent = true
+partial_week = true
+
+[[district.weekday_service]]
+days = [2, 5]
+streams = ["garbage", "food"]
+source_url = "https://data.gov.tw/dataset/84004"
+scope = { zh-Hant-TW = "部分站點收運所列類別，請依自己的站點班表交付。", en = "These materials are collected at some stops. Check the timetable for your stop." }
+
+[[district.recycling_group]]
+days = [1]
+name = { zh-Hant-TW = "建議分日交付：紙類、玻璃容器", en = "Suggested sorting day: paper and glass" }
+examples = { zh-Hant-TW = "普通紙張、玻璃瓶；紙餐盒屬紙容器。先確認本站當日有回收車。", en = "Plain paper and glass bottles. Paper meal boxes go with containers. Check your stop first." }
+source_url = "https://recycle.epb.taichung.gov.tw/other/other10.asp"
+
+[[district.recycling_group]]
+days = [4]
+name = { zh-Hant-TW = "建議分日交付：容器", en = "Suggested sorting day: containers" }
+examples = { zh-Hant-TW = "紙容器、塑膠容器、金屬容器。", en = "Paper, plastic and metal containers." }
+source_url = "https://recycle.epb.taichung.gov.tw/other/other10.asp"
+
+[[district.recycling_group]]
+days = [6]
+name = { zh-Hant-TW = "綜合回收", en = "All accepted recyclables" }
+examples = { zh-Hant-TW = "週六有回收車的站點可交付各類應回收物。", en = "Saturday recycling runs take all accepted recyclable categories." }
+source_url = "https://recycle.epb.taichung.gov.tw/other/other10.asp"
+
+[[district]]
+name = "南屯區"
+name_en = "Nantun District"
+source_url = "https://data.gov.tw/dataset/84004"
+scope = { zh-Hant-TW = "本區沿街班表至少一站收運所列類別。廚餘隨垃圾車，請查實際站點時間。", en = "At least one street stop in this district takes each listed stream. Food scraps travel on the garbage truck. Check your own stop." }
+weekdays = [1, 2, 4, 5, 6]
+streams = ["garbage", "food", "recycling"]
+route_dependent = true
+partial_week = true
+
+[[district.weekday_service]]
+days = [5]
+streams = ["garbage", "food"]
+source_url = "https://data.gov.tw/dataset/84004"
+scope = { zh-Hant-TW = "部分站點收運所列類別，請依自己的站點班表交付。", en = "These materials are collected at some stops. Check the timetable for your stop." }
+
+[[district.recycling_group]]
+days = [1]
+name = { zh-Hant-TW = "建議分日交付：紙類、玻璃容器", en = "Suggested sorting day: paper and glass" }
+examples = { zh-Hant-TW = "普通紙張、玻璃瓶；紙餐盒屬紙容器。先確認本站當日有回收車。", en = "Plain paper and glass bottles. Paper meal boxes go with containers. Check your stop first." }
+source_url = "https://recycle.epb.taichung.gov.tw/other/other10.asp"
+
+[[district.recycling_group]]
+days = [4]
+name = { zh-Hant-TW = "建議分日交付：容器", en = "Suggested sorting day: containers" }
+examples = { zh-Hant-TW = "紙容器、塑膠容器、金屬容器。", en = "Paper, plastic and metal containers." }
+source_url = "https://recycle.epb.taichung.gov.tw/other/other10.asp"
+
+[[district.recycling_group]]
+days = [6]
+name = { zh-Hant-TW = "綜合回收", en = "All accepted recyclables" }
+examples = { zh-Hant-TW = "週六有回收車的站點可交付各類應回收物。", en = "Saturday recycling runs take all accepted recyclable categories." }
+source_url = "https://recycle.epb.taichung.gov.tw/other/other10.asp"
+
+[[district]]
+name = "西屯區"
+name_en = "Xitun District"
+source_url = "https://data.gov.tw/dataset/84004"
+scope = { zh-Hant-TW = "本區沿街班表至少一站收運所列類別。廚餘隨垃圾車，請查實際站點時間。", en = "At least one street stop in this district takes each listed stream. Food scraps travel on the garbage truck. Check your own stop." }
+weekdays = [1, 2, 4, 5, 6]
+streams = ["garbage", "food", "recycling"]
+route_dependent = true
+partial_week = true
+
+[[district.weekday_service]]
+days = [5]
+streams = ["garbage", "food"]
+source_url = "https://data.gov.tw/dataset/84004"
+scope = { zh-Hant-TW = "部分站點收運所列類別，請依自己的站點班表交付。", en = "These materials are collected at some stops. Check the timetable for your stop." }
+
+[[district.recycling_group]]
+days = [1]
+name = { zh-Hant-TW = "建議分日交付：紙類、玻璃容器", en = "Suggested sorting day: paper and glass" }
+examples = { zh-Hant-TW = "普通紙張、玻璃瓶；紙餐盒屬紙容器。先確認本站當日有回收車。", en = "Plain paper and glass bottles. Paper meal boxes go with containers. Check your stop first." }
+source_url = "https://recycle.epb.taichung.gov.tw/other/other10.asp"
+
+[[district.recycling_group]]
+days = [2, 4]
+name = { zh-Hant-TW = "建議分日交付：容器", en = "Suggested sorting day: containers" }
+examples = { zh-Hant-TW = "紙容器、塑膠容器、金屬容器。", en = "Paper, plastic and metal containers." }
+source_url = "https://recycle.epb.taichung.gov.tw/other/other10.asp"
+
+[[district.recycling_group]]
+days = [6]
+name = { zh-Hant-TW = "綜合回收", en = "All accepted recyclables" }
+examples = { zh-Hant-TW = "週六有回收車的站點可交付各類應回收物。", en = "Saturday recycling runs take all accepted recyclable categories." }
+source_url = "https://recycle.epb.taichung.gov.tw/other/other10.asp"
+
+[[district]]
+name = "北屯區"
+name_en = "Beitun District"
+source_url = "https://data.gov.tw/dataset/84004"
+scope = { zh-Hant-TW = "本區沿街班表至少一站收運所列類別。廚餘隨垃圾車，請查實際站點時間。", en = "At least one street stop in this district takes each listed stream. Food scraps travel on the garbage truck. Check your own stop." }
+weekdays = [1, 2, 4, 5, 6]
+streams = ["garbage", "food", "recycling"]
+route_dependent = true
+partial_week = true
+
+[[district.recycling_group]]
+days = [1]
+name = { zh-Hant-TW = "建議分日交付：紙類、玻璃容器", en = "Suggested sorting day: paper and glass" }
+examples = { zh-Hant-TW = "普通紙張、玻璃瓶；紙餐盒屬紙容器。先確認本站當日有回收車。", en = "Plain paper and glass bottles. Paper meal boxes go with containers. Check your stop first." }
+source_url = "https://recycle.epb.taichung.gov.tw/other/other10.asp"
+
+[[district.recycling_group]]
+days = [4]
+name = { zh-Hant-TW = "建議分日交付：容器", en = "Suggested sorting day: containers" }
+examples = { zh-Hant-TW = "紙容器、塑膠容器、金屬容器。", en = "Paper, plastic and metal containers." }
+source_url = "https://recycle.epb.taichung.gov.tw/other/other10.asp"
+
+[[district.recycling_group]]
+days = [6]
+name = { zh-Hant-TW = "綜合回收", en = "All accepted recyclables" }
+examples = { zh-Hant-TW = "週六有回收車的站點可交付各類應回收物。", en = "Saturday recycling runs take all accepted recyclable categories." }
+source_url = "https://recycle.epb.taichung.gov.tw/other/other10.asp"
+
+[[district]]
+name = "石岡區"
+name_en = "Shigang District"
+source_url = "https://data.gov.tw/dataset/84004"
+scope = { zh-Hant-TW = "本區沿街班表至少一站收運所列類別。廚餘隨垃圾車，請查實際站點時間。", en = "At least one street stop in this district takes each listed stream. Food scraps travel on the garbage truck. Check your own stop." }
+weekdays = [1, 2, 4, 5, 6]
+streams = ["garbage", "food", "recycling"]
+route_dependent = true
+partial_week = true
+
+[[district]]
+name = "大里區"
+name_en = "Dali District"
+source_url = "https://data.gov.tw/dataset/84004"
+scope = { zh-Hant-TW = "本區沿街班表至少一站收運所列類別。廚餘隨垃圾車，請查實際站點時間。", en = "At least one street stop in this district takes each listed stream. Food scraps travel on the garbage truck. Check your own stop." }
+weekdays = [1, 2, 4, 5, 6]
+streams = ["garbage", "food", "recycling"]
+route_dependent = true
+partial_week = true
+
+[[district]]
+name = "豐原區"
+name_en = "Fengyuan District"
+source_url = "https://data.gov.tw/dataset/84004"
+scope = { zh-Hant-TW = "本區沿街班表至少一站收運所列類別。廚餘隨垃圾車，請查實際站點時間。", en = "At least one street stop in this district takes each listed stream. Food scraps travel on the garbage truck. Check your own stop." }
+weekdays = [1, 2, 4, 5, 6]
+streams = ["garbage", "food", "recycling"]
+route_dependent = true
+partial_week = true
+
+[[district]]
+name = "潭子區"
+name_en = "Tanzi District"
+source_url = "https://data.gov.tw/dataset/84004"
+scope = { zh-Hant-TW = "本區沿街班表至少一站收運所列類別。廚餘隨垃圾車，請查實際站點時間。", en = "At least one street stop in this district takes each listed stream. Food scraps travel on the garbage truck. Check your own stop." }
+weekdays = [1, 2, 4, 5, 6]
+streams = ["garbage", "food", "recycling"]
+route_dependent = true
+partial_week = true
+
+[[district]]
+name = "太平區"
+name_en = "Taiping District"
+source_url = "https://data.gov.tw/dataset/84004"
+scope = { zh-Hant-TW = "本區沿街班表至少一站收運所列類別。廚餘隨垃圾車，請查實際站點時間。", en = "At least one street stop in this district takes each listed stream. Food scraps travel on the garbage truck. Check your own stop." }
+weekdays = [1, 2, 4, 5, 6]
+streams = ["garbage", "food", "recycling"]
+route_dependent = true
+partial_week = true
+
+[[district]]
+name = "神岡區"
+name_en = "Shengang District"
+source_url = "https://data.gov.tw/dataset/84004"
+scope = { zh-Hant-TW = "本區沿街班表至少一站收運所列類別。廚餘隨垃圾車，請查實際站點時間。", en = "At least one street stop in this district takes each listed stream. Food scraps travel on the garbage truck. Check your own stop." }
+weekdays = [1, 2, 4, 5, 6]
+streams = ["garbage", "food", "recycling"]
+route_dependent = true
+partial_week = true
+
+[[district]]
+name = "大雅區"
+name_en = "Daya District"
+source_url = "https://data.gov.tw/dataset/84004"
+scope = { zh-Hant-TW = "本區沿街班表至少一站收運所列類別。廚餘隨垃圾車，請查實際站點時間。", en = "At least one street stop in this district takes each listed stream. Food scraps travel on the garbage truck. Check your own stop." }
+weekdays = [1, 2, 4, 5, 6]
+streams = ["garbage", "food", "recycling"]
+route_dependent = true
+partial_week = true
+
+[[district]]
+name = "烏日區"
+name_en = "Wuri District"
+source_url = "https://data.gov.tw/dataset/84004"
+scope = { zh-Hant-TW = "本區沿街班表至少一站收運所列類別。廚餘隨垃圾車，請查實際站點時間。", en = "At least one street stop in this district takes each listed stream. Food scraps travel on the garbage truck. Check your own stop." }
+weekdays = [1, 2, 4, 5, 6]
+streams = ["garbage", "food", "recycling"]
+route_dependent = true
+partial_week = true
+
+[[district]]
+name = "霧峰區"
+name_en = "Wufeng District"
+source_url = "https://data.gov.tw/dataset/84004"
+scope = { zh-Hant-TW = "本區沿街班表至少一站收運所列類別。廚餘隨垃圾車，請查實際站點時間。", en = "At least one street stop in this district takes each listed stream. Food scraps travel on the garbage truck. Check your own stop." }
+weekdays = [1, 2, 4, 5, 6]
+streams = ["garbage", "food", "recycling"]
+route_dependent = true
+partial_week = true
+
+[[district]]
+name = "后里區"
+name_en = "Houli District"
+source_url = "https://data.gov.tw/dataset/84004"
+scope = { zh-Hant-TW = "本區沿街班表至少一站收運所列類別。廚餘隨垃圾車，請查實際站點時間。", en = "At least one street stop in this district takes each listed stream. Food scraps travel on the garbage truck. Check your own stop." }
+weekdays = [1, 2, 4, 5, 6]
+streams = ["garbage", "food", "recycling"]
+route_dependent = true
+partial_week = true
+
+[[district]]
+name = "沙鹿區"
+name_en = "Shalu District"
+source_url = "https://data.gov.tw/dataset/84004"
+scope = { zh-Hant-TW = "本區沿街班表至少一站收運所列類別。廚餘隨垃圾車，請查實際站點時間。", en = "At least one street stop in this district takes each listed stream. Food scraps travel on the garbage truck. Check your own stop." }
+weekdays = [1, 2, 4, 5, 6]
+streams = ["garbage", "food", "recycling"]
+route_dependent = true
+partial_week = true
+
+[[district]]
+name = "梧棲區"
+name_en = "Wuqi District"
+source_url = "https://data.gov.tw/dataset/84004"
+scope = { zh-Hant-TW = "本區沿街班表至少一站收運所列類別。廚餘隨垃圾車，請查實際站點時間。", en = "At least one street stop in this district takes each listed stream. Food scraps travel on the garbage truck. Check your own stop." }
+weekdays = [1, 2, 4, 5, 6]
+streams = ["garbage", "food", "recycling"]
+route_dependent = true
+partial_week = true
+
+[[district]]
+name = "清水區"
+name_en = "Qingshui District"
+source_url = "https://data.gov.tw/dataset/84004"
+scope = { zh-Hant-TW = "本區沿街班表至少一站收運所列類別。廚餘隨垃圾車，請查實際站點時間。", en = "At least one street stop in this district takes each listed stream. Food scraps travel on the garbage truck. Check your own stop." }
+weekdays = [1, 2, 4, 5, 6]
+streams = ["garbage", "food", "recycling"]
+route_dependent = true
+partial_week = true
+
+[[district]]
+name = "大肚區"
+name_en = "Dadu District"
+source_url = "https://data.gov.tw/dataset/84004"
+scope = { zh-Hant-TW = "本區沿街班表至少一站收運所列類別。廚餘隨垃圾車，請查實際站點時間。", en = "At least one street stop in this district takes each listed stream. Food scraps travel on the garbage truck. Check your own stop." }
+weekdays = [1, 2, 4, 5, 6]
+streams = ["garbage", "food", "recycling"]
+route_dependent = true
+partial_week = true
+
+[[district]]
+name = "龍井區"
+name_en = "Longjing District"
+source_url = "https://data.gov.tw/dataset/84004"
+scope = { zh-Hant-TW = "本區沿街班表至少一站收運所列類別。廚餘隨垃圾車，請查實際站點時間。", en = "At least one street stop in this district takes each listed stream. Food scraps travel on the garbage truck. Check your own stop." }
+weekdays = [1, 2, 4, 5, 6]
+streams = ["garbage", "food", "recycling"]
+route_dependent = true
+partial_week = true
+
+[[district]]
+name = "外埔區"
+name_en = "Waipu District"
+source_url = "https://data.gov.tw/dataset/84004"
+scope = { zh-Hant-TW = "本區沿街班表至少一站收運所列類別。廚餘隨垃圾車，請查實際站點時間。", en = "At least one street stop in this district takes each listed stream. Food scraps travel on the garbage truck. Check your own stop." }
+weekdays = [1, 2, 4, 5, 6]
+streams = ["garbage", "food", "recycling"]
+route_dependent = true
+partial_week = true
+
+[[district]]
+name = "大甲區"
+name_en = "Dajia District"
+source_url = "https://data.gov.tw/dataset/84004"
+scope = { zh-Hant-TW = "本區沿街班表至少一站收運所列類別。廚餘隨垃圾車，請查實際站點時間。", en = "At least one street stop in this district takes each listed stream. Food scraps travel on the garbage truck. Check your own stop." }
+weekdays = [1, 2, 4, 5, 6]
+streams = ["garbage", "food", "recycling"]
+route_dependent = true
+partial_week = true
+
+[[district]]
+name = "東勢區"
+name_en = "Dongshi District"
+source_url = "https://data.gov.tw/dataset/84004"
+scope = { zh-Hant-TW = "本區沿街班表至少一站收運所列類別。廚餘隨垃圾車，請查實際站點時間。", en = "At least one street stop in this district takes each listed stream. Food scraps travel on the garbage truck. Check your own stop." }
+weekdays = [1, 2, 4, 5, 6]
+streams = ["garbage", "food", "recycling"]
+route_dependent = true
+partial_week = true
+
+[[district]]
+name = "大安區"
+name_en = "Daan District"
+source_url = "https://data.gov.tw/dataset/84004"
+scope = { zh-Hant-TW = "本區沿街班表至少一站收運所列類別。廚餘隨垃圾車，請查實際站點時間。", en = "At least one street stop in this district takes each listed stream. Food scraps travel on the garbage truck. Check your own stop." }
+weekdays = [1, 2, 4, 5, 6]
+streams = ["garbage", "food", "recycling"]
+route_dependent = true
+partial_week = true
+
+[[district]]
+name = "新社區"
+name_en = "Xinshe District"
+source_url = "https://data.gov.tw/dataset/84004"
+scope = { zh-Hant-TW = "本區沿街班表至少一站收運所列類別。廚餘隨垃圾車，請查實際站點時間。", en = "At least one street stop in this district takes each listed stream. Food scraps travel on the garbage truck. Check your own stop." }
+weekdays = [1, 2, 4, 5, 6]
+streams = ["garbage", "food", "recycling"]
+route_dependent = true
+partial_week = true

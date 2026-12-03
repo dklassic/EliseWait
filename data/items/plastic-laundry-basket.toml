@@ -1,0 +1,15 @@
+schema_version = 1
+id = "plastic-laundry-basket"
+tags = ["container", "household-cleaning", "household-goods", "plastic", "rigid-plastic-goods"]
+
+[names]
+en = "Plastic laundry basket"
+zh-Hant-TW = "塑膠洗衣籃"
+
+[aliases]
+en = ["plastic laundry hamper", "rigid laundry basket"]
+zh-Hant-TW = ["塑膠洗衣籃子", "塑膠衣物籃"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

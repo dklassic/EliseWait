@@ -1,0 +1,15 @@
+schema_version = 1
+id = "aluminum-basin"
+tags = ["container", "household-goods", "metal", "metal-wares"]
+
+[names]
+en = "Aluminum basin"
+zh-Hant-TW = "鋁盆"
+
+[aliases]
+en = ["aluminium basin", "aluminum wash basin"]
+zh-Hant-TW = ["鋁製臉盆", "鋁製盆"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

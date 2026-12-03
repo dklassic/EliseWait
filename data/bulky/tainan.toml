@@ -1,0 +1,413 @@
+area = "tainan"
+reviewed = "2026-12-03"
+sources = [
+  "https://clean.tnepb.gov.tw/services_6.aspx",
+  "https://www.tainan.gov.tw/News_Content.aspx?n=13371&s=7791233&sms=9749",
+  "https://clean.tnepb.gov.tw/services_4.aspx",
+  "https://web.tainan.gov.tw/epb/cp.aspx?n=16016",
+]
+prepare = { zh-Hant-TW = "線上申請需填聯絡資料並上傳一張欲清運物品的照片。也可在上班日致電區清潔隊。", en = "For an online request, provide contact details and a photo of the item. You can also call your district team on a working day." }
+pickup = { zh-Hant-TW = "等區清潔隊聯繫並約好時間後，再將物品搬至約定位置。", en = "Wait for the district team to confirm the date and place before moving the item out." }
+eligibility = { zh-Hant-TW = "服務對象為一般住戶。委託裝修產生的建築廢棄物，由承包商或合格清理業者載運。", en = "The service is for households. Arrange removal of waste from contracted renovation work with the contractor or a licensed collector." }
+
+[[channel]]
+kind = "online"
+label = { zh-Hant-TW = "申請大型廢棄物清運", en = "Request a bulky pickup online" }
+detail = { zh-Hant-TW = "閱讀受理原則後進入申請。", en = "Read the terms and continue to the form." }
+target = "https://clean.tnepb.gov.tw/services_6.aspx"
+source_url = "https://www.tainan.gov.tw/News_Content.aspx?n=13371&s=7791233&sms=9749"
+
+[[channel]]
+kind = "directory"
+label = { zh-Hant-TW = "各區清潔隊聯絡表", en = "District cleaning team directory" }
+detail = { zh-Hant-TW = "可查各區隊的電話與地址。", en = "Look up the telephone number and address of your district team." }
+target = "https://clean.tnepb.gov.tw/services_4.aspx"
+source_url = "https://clean.tnepb.gov.tw/services_4.aspx"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "休假日詢問環保局", en = "Contact the bureau on holidays" }
+detail = { zh-Hant-TW = "休假日請撥分機 1100，上班日請洽區隊。", en = "On non-working days ask for extension 1100. District teams handle weekday requests." }
+target = "tel:+88662686751;ext=1100"
+source_url = "https://web.tainan.gov.tw/epb/cp.aspx?n=16016"
+phone_display = "06-268-6751 #1100"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "東區清潔隊", en = "East cleaning team" }
+detail = { zh-Hant-TW = "上班日登記廢家具，電話預約建議於上午辦理。", en = "Call on a working day to register furniture. The city suggests calling in the morning." }
+target = "tel:+88662900322"
+source_url = "https://clean.tnepb.gov.tw/services_4.aspx"
+district = "東區"
+district_en = "East District"
+phone_display = "06-290-0322"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "中西安平區清潔隊", en = "West Central/Anping cleaning team" }
+detail = { zh-Hant-TW = "上班日登記廢家具，電話預約建議於上午辦理。", en = "Call on a working day to register furniture. The city suggests calling in the morning." }
+target = "tel:+88663912221"
+source_url = "https://clean.tnepb.gov.tw/services_4.aspx"
+district = "中西區"
+district_en = "West Central District"
+phone_display = "06-391-2221"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "中西安平區清潔隊", en = "West Central/Anping cleaning team" }
+detail = { zh-Hant-TW = "上班日登記廢家具，電話預約建議於上午辦理。", en = "Call on a working day to register furniture. The city suggests calling in the morning." }
+target = "tel:+88663912221"
+source_url = "https://clean.tnepb.gov.tw/services_4.aspx"
+district = "安平區"
+district_en = "Anping District"
+phone_display = "06-391-2221"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "南區清潔隊", en = "South cleaning team" }
+detail = { zh-Hant-TW = "上班日登記廢家具，電話預約建議於上午辦理。", en = "Call on a working day to register furniture. The city suggests calling in the morning." }
+target = "tel:+88662963004"
+source_url = "https://clean.tnepb.gov.tw/services_4.aspx"
+district = "南區"
+district_en = "South District"
+phone_display = "06-296-3004"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "北區清潔隊", en = "North cleaning team" }
+detail = { zh-Hant-TW = "上班日登記廢家具，電話預約建議於上午辦理。", en = "Call on a working day to register furniture. The city suggests calling in the morning." }
+target = "tel:+88663841101"
+source_url = "https://clean.tnepb.gov.tw/services_4.aspx"
+district = "北區"
+district_en = "North District"
+phone_display = "06-384-1101"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "安南區清潔隊", en = "Annan cleaning team" }
+detail = { zh-Hant-TW = "上班日登記廢家具，電話預約建議於上午辦理。", en = "Call on a working day to register furniture. The city suggests calling in the morning." }
+target = "tel:+88663841813"
+source_url = "https://clean.tnepb.gov.tw/services_4.aspx"
+district = "安南區"
+district_en = "Annan District"
+phone_display = "06-384-1813"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "新營區清潔隊", en = "Xinying cleaning team" }
+detail = { zh-Hant-TW = "上班日登記廢家具，電話預約建議於上午辦理。", en = "Call on a working day to register furniture. The city suggests calling in the morning." }
+target = "tel:+88666526646"
+source_url = "https://clean.tnepb.gov.tw/services_4.aspx"
+district = "新營區"
+district_en = "Xinying District"
+phone_display = "06-652-6646"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "鹽水區清潔隊", en = "Yanshui cleaning team" }
+detail = { zh-Hant-TW = "上班日登記廢家具，電話預約建議於上午辦理。", en = "Call on a working day to register furniture. The city suggests calling in the morning." }
+target = "tel:+88666524368"
+source_url = "https://clean.tnepb.gov.tw/services_4.aspx"
+district = "鹽水區"
+district_en = "Yanshui District"
+phone_display = "06-652-4368"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "柳營區清潔隊", en = "Liuying cleaning team" }
+detail = { zh-Hant-TW = "上班日登記廢家具，電話預約建議於上午辦理。", en = "Call on a working day to register furniture. The city suggests calling in the morning." }
+target = "tel:+88666220558"
+source_url = "https://clean.tnepb.gov.tw/services_4.aspx"
+district = "柳營區"
+district_en = "Liuying District"
+phone_display = "06-622-0558"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "白河區清潔隊", en = "Baihe cleaning team" }
+detail = { zh-Hant-TW = "上班日登記廢家具，電話預約建議於上午辦理。", en = "Call on a working day to register furniture. The city suggests calling in the morning." }
+target = "tel:+88666853340"
+source_url = "https://clean.tnepb.gov.tw/services_4.aspx"
+district = "白河區"
+district_en = "Baihe District"
+phone_display = "06-685-3340"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "後壁區清潔隊", en = "Houbi cleaning team" }
+detail = { zh-Hant-TW = "上班日登記廢家具，電話預約建議於上午辦理。", en = "Call on a working day to register furniture. The city suggests calling in the morning." }
+target = "tel:+88666336305"
+source_url = "https://clean.tnepb.gov.tw/services_4.aspx"
+district = "後壁區"
+district_en = "Houbi District"
+phone_display = "06-633-6305"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "東山區清潔隊", en = "Dongshan cleaning team" }
+detail = { zh-Hant-TW = "上班日登記廢家具，電話預約建議於上午辦理。", en = "Call on a working day to register furniture. The city suggests calling in the morning." }
+target = "tel:+88666801307"
+source_url = "https://clean.tnepb.gov.tw/services_4.aspx"
+district = "東山區"
+district_en = "Dongshan District"
+phone_display = "06-680-1307"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "麻豆區清潔隊", en = "Madou cleaning team" }
+detail = { zh-Hant-TW = "上班日登記廢家具，電話預約建議於上午辦理。", en = "Call on a working day to register furniture. The city suggests calling in the morning." }
+target = "tel:+88665716877"
+source_url = "https://clean.tnepb.gov.tw/services_4.aspx"
+district = "麻豆區"
+district_en = "Madou District"
+phone_display = "06-571-6877"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "下營區清潔隊", en = "Xiaying cleaning team" }
+detail = { zh-Hant-TW = "上班日登記廢家具，電話預約建議於上午辦理。", en = "Call on a working day to register furniture. The city suggests calling in the morning." }
+target = "tel:+88666792141"
+source_url = "https://clean.tnepb.gov.tw/services_4.aspx"
+district = "下營區"
+district_en = "Xiaying District"
+phone_display = "06-679-2141"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "佳里區清潔隊", en = "Jiali cleaning team" }
+detail = { zh-Hant-TW = "上班日登記廢家具，電話預約建議於上午辦理。", en = "Call on a working day to register furniture. The city suggests calling in the morning." }
+target = "tel:+88667224514"
+source_url = "https://clean.tnepb.gov.tw/services_4.aspx"
+district = "佳里區"
+district_en = "Jiali District"
+phone_display = "06-722-4514"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "西港區清潔隊", en = "Xigang cleaning team" }
+detail = { zh-Hant-TW = "上班日登記廢家具，電話預約建議於上午辦理。", en = "Call on a working day to register furniture. The city suggests calling in the morning." }
+target = "tel:+88667961537"
+source_url = "https://clean.tnepb.gov.tw/services_4.aspx"
+district = "西港區"
+district_en = "Xigang District"
+phone_display = "06-796-1537"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "七股區清潔隊", en = "Qigu cleaning team" }
+detail = { zh-Hant-TW = "上班日登記廢家具，電話預約建議於上午辦理。", en = "Call on a working day to register furniture. The city suggests calling in the morning." }
+target = "tel:+88667874100"
+source_url = "https://clean.tnepb.gov.tw/services_4.aspx"
+district = "七股區"
+district_en = "Qigu District"
+phone_display = "06-787-4100"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "將軍區清潔隊", en = "Jiangjun cleaning team" }
+detail = { zh-Hant-TW = "上班日登記廢家具，電話預約建議於上午辦理。", en = "Call on a working day to register furniture. The city suggests calling in the morning." }
+target = "tel:+88667946393"
+source_url = "https://clean.tnepb.gov.tw/services_4.aspx"
+district = "將軍區"
+district_en = "Jiangjun District"
+phone_display = "06-794-6393"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "北門區清潔隊", en = "Beimen cleaning team" }
+detail = { zh-Hant-TW = "上班日登記廢家具，電話預約建議於上午辦理。", en = "Call on a working day to register furniture. The city suggests calling in the morning." }
+target = "tel:+88667862397"
+source_url = "https://clean.tnepb.gov.tw/services_4.aspx"
+district = "北門區"
+district_en = "Beimen District"
+phone_display = "06-786-2397"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "學甲區清潔隊", en = "Xuejia cleaning team" }
+detail = { zh-Hant-TW = "上班日登記廢家具，電話預約建議於上午辦理。", en = "Call on a working day to register furniture. The city suggests calling in the morning." }
+target = "tel:+88667831059"
+source_url = "https://clean.tnepb.gov.tw/services_4.aspx"
+district = "學甲區"
+district_en = "Xuejia District"
+phone_display = "06-783-1059"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "新化區清潔隊", en = "Xinhua cleaning team" }
+detail = { zh-Hant-TW = "上班日登記廢家具，電話預約建議於上午辦理。", en = "Call on a working day to register furniture. The city suggests calling in the morning." }
+target = "tel:+88665905541"
+source_url = "https://clean.tnepb.gov.tw/services_4.aspx"
+district = "新化區"
+district_en = "Xinhua District"
+phone_display = "06-590-5541"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "善化區清潔隊", en = "Shanhua cleaning team" }
+detail = { zh-Hant-TW = "上班日登記廢家具，電話預約建議於上午辦理。", en = "Call on a working day to register furniture. The city suggests calling in the morning." }
+target = "tel:+88665814128"
+source_url = "https://clean.tnepb.gov.tw/services_4.aspx"
+district = "善化區"
+district_en = "Shanhua District"
+phone_display = "06-581-4128"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "官田區清潔隊", en = "Guantian cleaning team" }
+detail = { zh-Hant-TW = "上班日登記廢家具，電話預約建議於上午辦理。", en = "Call on a working day to register furniture. The city suggests calling in the morning." }
+target = "tel:+88665795490"
+source_url = "https://clean.tnepb.gov.tw/services_4.aspx"
+district = "官田區"
+district_en = "Guantian District"
+phone_display = "06-579-5490"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "大內區清潔隊", en = "Danei cleaning team" }
+detail = { zh-Hant-TW = "上班日登記廢家具，電話預約建議於上午辦理。", en = "Call on a working day to register furniture. The city suggests calling in the morning." }
+target = "tel:+88665764414"
+source_url = "https://clean.tnepb.gov.tw/services_4.aspx"
+district = "大內區"
+district_en = "Danei District"
+phone_display = "06-576-4414"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "六甲區清潔隊", en = "Liujia cleaning team" }
+detail = { zh-Hant-TW = "上班日登記廢家具，電話預約建議於上午辦理。", en = "Call on a working day to register furniture. The city suggests calling in the morning." }
+target = "tel:+88665795697"
+source_url = "https://clean.tnepb.gov.tw/services_4.aspx"
+district = "六甲區"
+district_en = "Liujia District"
+phone_display = "06-579-5697"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "新市區清潔隊", en = "Xinshi cleaning team" }
+detail = { zh-Hant-TW = "上班日登記廢家具，電話預約建議於上午辦理。", en = "Call on a working day to register furniture. The city suggests calling in the morning." }
+target = "tel:+88665998934"
+source_url = "https://clean.tnepb.gov.tw/services_4.aspx"
+district = "新市區"
+district_en = "Xinshi District"
+phone_display = "06-599-8934"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "安定區清潔隊", en = "Anding cleaning team" }
+detail = { zh-Hant-TW = "上班日登記廢家具，電話預約建議於上午辦理。", en = "Call on a working day to register furniture. The city suggests calling in the morning." }
+target = "tel:+88665813583"
+source_url = "https://clean.tnepb.gov.tw/services_4.aspx"
+district = "安定區"
+district_en = "Anding District"
+phone_display = "06-581-3583"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "山上區清潔隊", en = "Shanshang cleaning team" }
+detail = { zh-Hant-TW = "上班日登記廢家具，電話預約建議於上午辦理。", en = "Call on a working day to register furniture. The city suggests calling in the morning." }
+target = "tel:+88665782269"
+source_url = "https://clean.tnepb.gov.tw/services_4.aspx"
+district = "山上區"
+district_en = "Shanshang District"
+phone_display = "06-578-2269"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "玉井區清潔隊", en = "Yujing cleaning team" }
+detail = { zh-Hant-TW = "上班日登記廢家具，電話預約建議於上午辦理。", en = "Call on a working day to register furniture. The city suggests calling in the morning." }
+target = "tel:+88665749471"
+source_url = "https://clean.tnepb.gov.tw/services_4.aspx"
+district = "玉井區"
+district_en = "Yujing District"
+phone_display = "06-574-9471"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "楠西區清潔隊", en = "Nanxi cleaning team" }
+detail = { zh-Hant-TW = "上班日登記廢家具，電話預約建議於上午辦理。", en = "Call on a working day to register furniture. The city suggests calling in the morning." }
+target = "tel:+88665752699"
+source_url = "https://clean.tnepb.gov.tw/services_4.aspx"
+district = "楠西區"
+district_en = "Nanxi District"
+phone_display = "06-575-2699"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "南化區清潔隊", en = "Nanhua cleaning team" }
+detail = { zh-Hant-TW = "上班日登記廢家具，電話預約建議於上午辦理。", en = "Call on a working day to register furniture. The city suggests calling in the morning." }
+target = "tel:+88665773429"
+source_url = "https://clean.tnepb.gov.tw/services_4.aspx"
+district = "南化區"
+district_en = "Nanhua District"
+phone_display = "06-577-3429"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "左鎮區清潔隊", en = "Zuozhen cleaning team" }
+detail = { zh-Hant-TW = "上班日登記廢家具，電話預約建議於上午辦理。", en = "Call on a working day to register furniture. The city suggests calling in the morning." }
+target = "tel:+88665732890"
+source_url = "https://clean.tnepb.gov.tw/services_4.aspx"
+district = "左鎮區"
+district_en = "Zuozhen District"
+phone_display = "06-573-2890"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "仁德區清潔隊", en = "Rende cleaning team" }
+detail = { zh-Hant-TW = "上班日登記廢家具，電話預約建議於上午辦理。", en = "Call on a working day to register furniture. The city suggests calling in the morning." }
+target = "tel:+88662706722"
+source_url = "https://clean.tnepb.gov.tw/services_4.aspx"
+district = "仁德區"
+district_en = "Rende District"
+phone_display = "06-270-6722"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "歸仁區清潔隊", en = "Guiren cleaning team" }
+detail = { zh-Hant-TW = "上班日登記廢家具，電話預約建議於上午辦理。", en = "Call on a working day to register furniture. The city suggests calling in the morning." }
+target = "tel:+88662304064"
+source_url = "https://clean.tnepb.gov.tw/services_4.aspx"
+district = "歸仁區"
+district_en = "Guiren District"
+phone_display = "06-230-4064"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "關廟區清潔隊", en = "Guanmiao cleaning team" }
+detail = { zh-Hant-TW = "上班日登記廢家具，電話預約建議於上午辦理。", en = "Call on a working day to register furniture. The city suggests calling in the morning." }
+target = "tel:+88665955800"
+source_url = "https://clean.tnepb.gov.tw/services_4.aspx"
+district = "關廟區"
+district_en = "Guanmiao District"
+phone_display = "06-595-5800"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "龍崎區清潔隊", en = "Longqi cleaning team" }
+detail = { zh-Hant-TW = "上班日登記廢家具，電話預約建議於上午辦理。", en = "Call on a working day to register furniture. The city suggests calling in the morning." }
+target = "tel:+88665940351"
+source_url = "https://clean.tnepb.gov.tw/services_4.aspx"
+district = "龍崎區"
+district_en = "Longqi District"
+phone_display = "06-594-0351"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "永康區清潔隊", en = "Yongkang cleaning team" }
+detail = { zh-Hant-TW = "上班日登記廢家具，電話預約建議於上午辦理。", en = "Call on a working day to register furniture. The city suggests calling in the morning." }
+target = "tel:+88662547116"
+source_url = "https://clean.tnepb.gov.tw/services_4.aspx"
+district = "永康區"
+district_en = "Yongkang District"
+phone_display = "06-254-7116"
+
+[[item_rule]]
+type = "reuse"
+guidance = { zh-Hant-TW = "保持家具原狀。上班日先洽區隊登記，依約搬到門外並保持出入口暢通。適合再生的家具可送往府城藏金閣修復。", en = "Keep the piece intact. Register with your district team on a working day and leave it outside as agreed, with entrances clear. Suitable pieces can go to the municipal furniture restoration centre." }
+source_url = "https://web.tainan.gov.tw/epb/News_Content.aspx?n=15951&s=3736314"
+
+[[item_rule]]
+type = "renovation"
+guidance = { zh-Hant-TW = "委託修繕房屋產生的建築廢棄物，請承包商或合格清理業者載運。家戶大型家具另行預約。", en = "Arrange removal of debris from contracted building work through your contractor or a licensed collector. Book household furniture separately." }
+source_url = "https://web.tainan.gov.tw/epb/News_Content.aspx?n=15951&s=3736314"

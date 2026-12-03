@@ -1,0 +1,4405 @@
+# Citation records for the resident-facing guide. Dates are Taiwan civil dates.
+# publisher_updated is optional when a revision date for this specific publication
+# is unconfirmed. Never substitute a site footer date or the date it was visited.
+# app_updated records the adoption or last change of the source-backed information.
+# Rechecking unchanged advice advances only app_checked. For imported datasets,
+# the build uses the actual snapshot and successful refresh times for these fields.
+
+[[source]]
+url = "https://1999.gov.taipei/Front/main"
+title = "臺北市陳情系統派工申請"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://7966.hccg.gov.tw/WEB/index.html"
+title = "新竹市環境保護局-新竹市清運車便民查詢網"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://clean-dl.yunlin.gov.tw/Message.aspx?n=8694&sms=15585"
+title = "斗六市大型家具申請表"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://clean.tnepb.gov.tw/"
+title = "臺南市 · 地方清運資訊（clean.tnepb.gov.tw）"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://clean.tnepb.gov.tw/services_4.aspx"
+title = "各區清潔隊聯絡表"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://clean.tnepb.gov.tw/services_6.aspx"
+title = "申請大型廢棄物清運"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://cleaner.epb.taichung.gov.tw/"
+title = "臺中市清運點動態查詢"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://cleaner.web.cycepb.gov.tw/"
+title = "嘉義市政府環境保護局清潔車管理系統"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://cleaner.web.cycepb.gov.tw/application.html"
+title = "嘉義市政府環境保護局清潔車管理系統"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://cleaner.web.cycepb.gov.tw/biggarbage_0.aspx"
+title = "填寫市環保局清運申請"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpCp.aspx?ddsPageID=CONTACT"
+title = "各區巨大垃圾預約電話"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
+title = "地圖查詢 | 新北市政府環境保護局 - 垃圾清運資訊查詢網"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://cyepb.cyhg.gov.tw/"
+title = "嘉義縣 · 地方清運資訊（cyepb.cyhg.gov.tw）"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://data.gov.tw/dataset/122972"
+title = "新北市垃圾清運車輛所在位置"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://data.gov.tw/dataset/125664"
+title = "新北市垃圾車路線"
+publisher_updated = 2026-12-01
+date_basis = "catalog"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://data.gov.tw/dataset/138256"
+title = "垃圾車及資源回收車動態資訊"
+publisher_updated = 2025-06-24
+date_basis = "catalog"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://data.gov.tw/dataset/5961"
+title = "CNS11643中文標準交換碼全字庫"
+publisher_updated = 2026-11-16
+date_basis = "catalog"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://data.gov.tw/dataset/83558"
+title = "臺中市垃圾清運及資源回收車動態資訊"
+publisher_updated = 2026-08-10
+date_basis = "catalog"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://data.moenv.gov.tw/dataset/detail/WR_S_04"
+title = "全國各縣市清潔隊資料"
+publisher_updated = 2026-11-18
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://data.taipei/dataset/detail?id=1acf38f3-1509-4cb1-898a-9b1d4f31a3af"
+title = "臺北市垃圾資源回收、廚餘回收限時收受點"
+publisher_updated = 2026-02-23
+date_basis = "resource"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://data.taipei/dataset/detail?id=6bb3304b-4f46-4bb0-8cd1-60c66dcd1cae"
+title = "臺北市垃圾車點位路線資訊"
+publisher_updated = 2026-12-02
+date_basis = "catalog"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
+title = "臺北市資源回收分類方式"
+publisher_updated = 2026-10-29
+date_basis = "resource"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://data.taipei/dataset/detail?id=a835f3ba-7f50-4b0d-91a6-9df128632d1c"
+title = "臺北市行人專用清潔箱"
+publisher_updated = 2026-11-30
+date_basis = "catalog"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=102"
+title = "臺北市資源回收物品分類指南（第 102 頁）"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=80"
+title = "臺北市資源回收物品分類指南（第 80 頁）"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=82"
+title = "臺北市資源回收物品分類指南（第 82 頁）"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://dounan.yunlin.gov.tw/cp.aspx?n=5666"
+title = "雲林縣 · 大型廢棄物服務資訊（dounan.yunlin.gov.tw）"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://dwmp.kcg.gov.tw/Content_List.aspx?n=AAA78133EB297F8B"
+title = "高雄市政府環境保護局資源回收廠-廢棄物進廠"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://enews.moenv.gov.tw/moenv-news/zh-tw/News/2592"
+title = "環境部裝潢修繕廢棄物申報新規3月1日起分階段上路 清運及處理業者應即時申報來源及去處-新聞發布｜環境部新聞專區"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://epb.chiayi.gov.tw/"
+title = "嘉義市政府環境保護局"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://eservice.penghu.gov.tw/Service_Content.aspx?n=A7ECB1F9E8CAF76E&p=97081B9A59BC2357&s=224F2426BFCBC81C"
+title = "馬公市大型家具線上申辦"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://eservice.yunlin.gov.tw/ApplyCase/FileAgree/187/201907947/500008"
+title = "虎尾鎮大型傢俱申請表"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://eservices.taichung.gov.tw/AdvSearch/CaseInfo/160/Notices/150010"
+title = "線上申請（和平區以外）"
+publisher_updated = 2026-09-01
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://eupapp.ilepb.gov.tw/"
+title = "宜蘭縣垃圾車清運資訊"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://eyec.ey.gov.tw/Page/132367994E9F5EC8"
+title = "臺東縣各鄉鎮市公所"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://garbage.gov.taipei/"
+title = "臺北市 · 地方清運資訊（garbage.gov.taipei）"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://green-cycle.klcg.gov.tw/"
+title = "基隆市垃圾車清運資訊"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://green-cycle.klcg.gov.tw/#/wasteApply"
+title = "基隆大型廢棄物登記"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://happy-resources.mlepb-aetc.tw/page/about/index.aspx?kind=1363&lang=TW"
+title = "查各鄉鎮市清運方式"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hccepb.ihc-recycle.com.tw/"
+title = "新竹市環境保護局-資源回收網"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hfas.ntpc.gov.tw/Form/Create"
+title = "新北市巨大家具清運申請"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://huwei.yunlin.gov.tw/News_Content.aspx?n=33427&s=552875"
+title = "廢棄物(垃圾)之丟置法規依據及流程"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/pubweb/pubwebCP.aspx?dbid=3470362084&ddsPageID=RESOURCEANDRESOURCES"
+title = "全國 · 大型廢棄物服務資訊（hwms.moenv.gov.tw）"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6351109394&ddsPageID=LINEINFO"
+title = "路線資訊│全國垃圾車清運路線查詢網"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=ROUTE"
+title = "清運路線查詢│全國垃圾車清運路線查詢網"
+publisher_updated = 2026-12-03
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=ROUTE&p=25"
+title = "清運路線查詢│全國垃圾車清運路線查詢網"
+publisher_updated = 2026-12-03
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=ROUTE&p=27"
+title = "清運路線查詢│全國垃圾車清運路線查詢網"
+publisher_updated = 2026-12-03
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=ROUTE&p=34"
+title = "清運路線查詢│全國垃圾車清運路線查詢網"
+publisher_updated = 2026-12-03
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=ROUTE&p=38"
+title = "清運路線查詢│全國垃圾車清運路線查詢網"
+publisher_updated = 2026-12-03
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=ROUTE&p=39"
+title = "清運路線查詢│全國垃圾車清運路線查詢網"
+publisher_updated = 2026-12-03
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=ROUTE&p=41"
+title = "清運路線查詢│全國垃圾車清運路線查詢網"
+publisher_updated = 2026-12-03
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=ROUTELINK"
+title = "相關連結│全國垃圾車清運路線查詢網"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=ROUTELINK&p=2"
+title = "相關連結│全國垃圾車清運路線查詢網"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://jiaosi.e-land.gov.tw/cp.aspx?n=7059&s=2764"
+title = "宜蘭縣礁溪鄉公所-清潔隊"
+publisher_updated = 2025-03-26
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://kepb.kinmen.gov.tw/News_Content.aspx?n=7B1AF66A63B98AB4&s=6A169E4AFBCC7A80&sms=B675900615BB79BF"
+title = "金門縣 · 大型廢棄物服務資訊（kepb.kinmen.gov.tw）"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://kepb.kinmen.gov.tw/News_Content.aspx?n=AD685BA70CE9DD0C&s=660F5BAE2FFCFDB9&sms=A2C62D68901B977C"
+title = "金門縣 · 地方清運資訊（kepb.kinmen.gov.tw）"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://kepb.kinmen.gov.tw/cp.aspx?n=C219D4DEF1A9AB4F"
+title = "金門縣環境保護局－環保業務 Q＆A"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://kepbgps.kcg.gov.tw/"
+title = "高雄市 · 地方清運資訊（kepbgps.kcg.gov.tw）"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://ksepb.kcg.gov.tw/Faq/commonquestions?ID=15ab2057-cb1c-4b3f-89ef-e22a6dfcde8b&PageType=1"
+title = "巨大廢棄物要怎麼回收？"
+publisher_published = 2019-10-24
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://ksepb.kcg.gov.tw/cleaningteam/squadron/map"
+title = "找所在地清潔隊"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://oaout.moenv.gov.tw/Law/LawContent.aspx?id=FL015638"
+title = "環境部主管法規共用系統-法規內容-一般廢棄物回收清除處理辦法"
+publisher_updated = 2025-01-03
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://oaout.moenv.gov.tw/law/LawContent.aspx?id=FL015638"
+title = "環境部主管法規共用系統-法規內容-一般廢棄物回收清除處理辦法"
+publisher_updated = 2025-01-03
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://puzi.cyhg.gov.tw/cp.aspx?n=9879"
+title = "嘉義縣 · 大型廢棄物服務資訊（puzi.cyhg.gov.tw）"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://recycle.epb.taichung.gov.tw/"
+title = "臺中市 · 地方清運資訊（recycle.epb.taichung.gov.tw）"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://recycle.epb.taichung.gov.tw/qa/qa_02-5.asp"
+title = "臺中市政府環境保護局-常見問答-廢棄車輛篇"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://recycle.epb.taichung.gov.tw/recying/recying_10.asp"
+title = "臺中市政府環境保護局-認識回收-家戶巨大垃圾清理方式"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://recycle.epb.taichung.gov.tw/sweep/sweep.asp"
+title = "查各區清潔隊電話"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://recycle.ksepb.kcg.gov.tw/StaticPage/classify"
+title = "垃圾分類 - 資源回收網"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://recycle.moenv.gov.tw/Services/QA/7"
+title = "環境部資源循環署 - 資源回收管理基金管理會"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://recycle.moenv.gov.tw/utmap/stations"
+title = "全國維修地圖"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://recycle.ntpc.gov.tw/Article/Content/336ab8a9cbe448ee9306d2895b59702d"
+title = "新北市環保局說明回收分類與專用垃圾袋適用品項"
+publisher_published = 2018-05-29
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
+title = "回收項目有哪些"
+publisher_published = 2019-12-18
+publisher_updated = 2026-07-28
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://recycle.ntpc.gov.tw/Article/Index/category16"
+title = "新北市資源回收物品分類查詢"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://recycle.ntpc.gov.tw/Article/Index/category42"
+title = "新北市資源回收資訊網 - 資源回收"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://recycle.ntpc.gov.tw/Article/Index/category45"
+title = "新北市資源回收資訊網 - 巨大垃圾與二手物"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://recycle.ntpc.gov.tw/Article/Index/category47"
+title = "新北市資源回收資訊網 - 舊衣二手物"
+publisher_published = 2021-03-22
+publisher_updated = 2025-12-12
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://recycle.ntpc.gov.tw/Article/Index/category54"
+title = "新北市資源回收資訊網 - 新北市回收規定"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://recycle.ntpc.gov.tw/Upload/%E8%B3%87%E6%BA%90%E5%9B%9E%E6%94%B6%E5%BE%AA%E7%92%B0%E6%89%8B%E5%86%8A.pdf"
+title = "新北市政府環境保護局 垃圾分類手冊（居家篇）"
+publisher_publication_month = "2019-06"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://recycle.ntpc.gov.tw/Article/Index/category55"
+title = "新北市資源回收資訊網 - 巨大垃圾(大型家具)線上預約清運"
+publisher_published = 2024-11-27
+publisher_updated = 2026-06-02
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://recycle.tnepb.gov.tw/"
+title = "臺南市 · 地方清運資訊（recycle.tnepb.gov.tw）"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://recycle.tyoem.gov.tw/"
+title = "桃園市政府環境保護局-資源回收教育網"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://recycledpt.com/index.php/about-recycle"
+title = "屏東縣政府環境保護局-資源回收網 - 認識回收"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://recycledpt.com/quickmenu-cleanings-squadron-information.html"
+title = "查詢鄉鎮市清潔隊"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://route.tyoem.gov.tw/"
+title = "首頁 | 桃園市政府環境管理處-垃圾清運路線即時查詢系統"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://route.tyoem.gov.tw/clean/"
+title = "桃園巨大廢傢俱清運申請"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://ttepb.taitung.gov.tw/"
+title = "臺東縣 · 地方清運資訊（ttepb.taitung.gov.tw）"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://tyoem.tycg.gov.tw/News_Content.aspx?n=21967&s=1441074"
+title = "巨大廢傢俱清運申請"
+publisher_published = 2016-02-23
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://web.tainan.gov.tw/epb/cp.aspx?n=16016"
+title = "臺南市政府環境保護局-各項業務洽辦窗口"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://web.tainan.gov.tw/epb/News_Content.aspx?n=15951&s=3736314"
+title = "大型傢俱須如何處理？"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://ws.hl.gov.tw/Download.ashx?icon=.pdf&n=MTE0MDkwM%2BaXpeW4uOeUn%2Ba0u1%2FmqZ%2Fpl5wucGRm&u=LzAwMS9VcGxvYWQvNTQwL3JlbGZpbGUvMjYxMzIvMTgwMDM3L2Y4YjkxNzM5LWJhMDQtNDI0OC1hMjkxLTA2YjFhYTRiOGFiMi5wZGY%3D"
+title = "花蓮縣 · 大型廢棄物服務資訊（ws.hl.gov.tw）"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://ws.yunlin.gov.tw/001/Upload/400/relpic/8998/5924/c6238f1e-21fe-4b06-b3db-a221ff97640d.jpg"
+title = "雲林縣 · 大型廢棄物服務資訊（ws.yunlin.gov.tw）"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://wuqiu.kinmen.gov.tw/"
+title = "烏坵鄉公所"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.changhua.gov.tw/ApplyCleanUp"
+title = "彰化市清運申請表"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.chcg.gov.tw/ch2/print_all.aspx?bull_id=423783"
+title = "年終大掃除正當時　彰化縣環保局提醒民眾把握時間預約清運巨大家具"
+publisher_published = 2026-01-15
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx"
+title = "資源回收及廚餘分類資訊_彰化縣環境保護局"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.chepb.gov.tw/u4982386534729052667/z4TextList"
+title = "各鄉鎮市清潔隊電話"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.chepb.gov.tw/u4982386534729052667/z4TextList?pagen=2"
+title = "彰化縣環境保護局"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.chepb.gov.tw/u4982386534729052667/z4TextList?pagen=3"
+title = "彰化縣環境保護局"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.chukuang.gov.tw/Chhtml/content/2371"
+title = "連江縣 · 大型廢棄物服務資訊（www.chukuang.gov.tw）"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.dep.gov.taipei/News_Content.aspx?n=ACEFA960B5A4ACD7&s=252B16B10D3CA3F9"
+title = "臺北市政府環境保護局-常見問答-請問紙餐盒、牛奶盒、鋁箔包等如何回收？"
+publisher_updated = 2026-11-20
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.dep.gov.taipei/News_Content.aspx?n=ACEFA960B5A4ACD7&s=37625B7E10B981DC"
+title = "臺北市政府環境保護局-常見問答-廢日光燈管或廢玻璃容器如何回收？"
+publisher_updated = 2026-11-20
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.dep.gov.taipei/News_Content.aspx?n=ACEFA960B5A4ACD7&s=A00A0483EDD01410"
+title = "臺北市政府環境保護局-常見問答-市民如何排出垃圾及回收物？"
+publisher_updated = 2026-11-26
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.dep.gov.taipei/News_Content.aspx?n=B18D1A1E2787E330&s=97012D996F76C178&sms=305AECD29BED80F5"
+title = "臺北市政府環境保護局-資源循環管理科-臺北市資源回收分類與回收時間一覽表"
+publisher_updated = 2026-10-29
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.dep.gov.taipei/News_Content.aspx?n=CB6D5C560DE4D2DD&s=2601924A016A39F6&sms=72544237BBE4C5F6"
+title = "臺北市政府環境保護局-新聞稿-春節連假 北市環保局小年夜、除夕加班收運垃圾"
+publisher_updated = 2026-02-09
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.dep.gov.taipei/News_Content.aspx?n=CB6D5C560DE4D2DD&s=3E218D1354177F57&sms=72544237BBE4C5F6"
+title = "臺北市政府環境保護局-新聞稿-農曆春節將至 年終大掃除 115年小年夜、除夕　臺北市加收垃圾"
+publisher_updated = 2026-02-06
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.dep.gov.taipei/News_Content.aspx?n=D2AB82D610F8791F&s=7639C0E0E67DAFFE"
+title = "家戶廚餘回收配合事項"
+publisher_updated = 2026-01-06
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.dep.gov.taipei/cp.aspx?n=F1AE8510EEF140EF&s=742C034D0FE5D980"
+title = "臺北市政府環境保護局-聯絡資訊-環保局聯絡資訊"
+publisher_updated = 2025-08-07
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.epb.taichung.gov.tw/2505283/post"
+title = "單位沿革：寶之林廢棄家具再生中心"
+publisher_published = 2023-11-27
+publisher_updated = 2025-07-01
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.epb.taichung.gov.tw/882640/17181/605251/post"
+title = "各區清潔隊地址及電話"
+publisher_published = 2025-01-02
+publisher_updated = 2026-05-26
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.epd.ntpc.gov.tw/Announcement/fn?PageType=1&id=0b4fe26a-5319-4ad5-8139-6a70b803a29c&pageIndex=2"
+title = "守護清運安全 從正確分類做起 新北環保局加強「破袋稽查」 違者最高罰6千元"
+publisher_published = 2026-01-28
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.epd.ntpc.gov.tw/Faq/faq?CategoryID=85d4a51b-5196-43aa-9165-68522d832291&PageIndex=6&PageType=1&id=174704a1-b1da-425c-90bb-fb6cc3f2f085"
+title = "是不是所有的塑膠類製品都能夠回收？哪些塑膠類不能回收？"
+publisher_published = 2018-10-08
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.epd.ntpc.gov.tw/Faq/faq?PageIndex=6&PageType=1&id=04be6049-d52c-4163-a6cc-3f07f3619717"
+title = "常見問答 - 新北市政府環保局"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.epd.ntpc.gov.tw/Faq/faq?PageIndex=6&PageType=1&id=3eb7ef2a-6345-427b-8dff-9defa7a70b8c"
+title = "哪些是巨大垃圾？應該如何處理？"
+publisher_published = 2018-10-08
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.epd.ntpc.gov.tw/StaticPage/food-waste"
+title = "廚餘回收再利用 - 新北市政府環保局"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.epd.ntpc.gov.tw/UploadFile/DownloadArea/20240722170240804387.pdf"
+title = "新北市環保局資源回收分類資料（PDF）"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.gov.taipei/News_Content.aspx?n=EEC70A4186D4C828&s=402ACF2A9AD6B8EB&sms=87415A8B9CE81B16"
+title = "按行政區及里查預約電話"
+publisher_updated = 2026-11-26
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.gov.taipei/News_Content.aspx?n=EEC70A4186D4C828&s=6054691617332AA6"
+title = "臺北市政府全球資訊網-常見問答-瓶罐回收時之液體或氣體之處理方式"
+publisher_updated = 2026-10-16
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.gov.taipei/News_Content.aspx?n=EEC70A4186D4C828&s=E58586B9A3DF8B7A&sms=87415A8B9CE81B16"
+title = "臺北市政府全球資訊網-常見問答-請問廢棄的行李箱、安全帽、雨傘、獎盃(座)及長柄掃具要如何回收？"
+publisher_updated = 2026-11-20
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.gov.tw/News_Content_26_656571"
+title = "我的E政府-主題策展-帶您看廢棄物回收資訊，汽機車及節能家電獎補助措施！"
+publisher_updated = 2026-03-27
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.gov.tw/News_Content_2_316373"
+title = "我的E政府-申辦服務-大型家俱、代清運大型廢棄物"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.guanshan.gov.tw/service/service2"
+title = "便民服務-常見問題"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.gup.com.tw/ntepb/"
+title = "南投縣 · 地方清運資訊（www.gup.com.tw）"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.hccepb.gov.tw/business-02.php?Bid=18&id=17"
+title = "新竹市 · 清運時程（www.hccepb.gov.tw）"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.hccepb.gov.tw/business-02.php?Bid=19&id=17"
+title = "新竹市 · 大型廢棄物服務資訊（www.hccepb.gov.tw）"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.hccepb.gov.tw/news-detail.php?Nid=3350"
+title = "新竹市 · 清運時程（www.hccepb.gov.tw）"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.hccepb.gov.tw/service-05-detail.php?Qid=12388"
+title = "環保問與答：大型家具可用手機預約嗎？"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.hccepb.gov.tw/service-05-detail.php?Qid=12400"
+title = "環保問與答：單人床座及書櫃如何清運？"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.hccepb.gov.tw/service-05-detail.php?Qid=13378"
+title = "環保問與答：雙人床墊及沙發清運"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.hccepb.gov.tw/service-05-detail.php?Qid=14466"
+title = "環保問與答：地板貼業者施工的廢棄邊角料"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.hccepb.gov.tw/service-05-detail.php?Qid=15198"
+title = "環保問與答：大型家具清運"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.hcepb.gov.tw/convenience/garbase-removal"
+title = "查所在地公所聯絡電話"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.hcepb.gov.tw/convenience/recycling"
+title = "新竹縣 · 地方清運資訊（www.hcepb.gov.tw）"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.hl-land.gov.tw/cp.aspx?n=199"
+title = "花蓮縣各鄉鎮市公所"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.hlepb.gov.tw/cht/index.php?article_id=115&code=list&flag=detail&ids=142"
+title = "花蓮環境保護局 > 便民服務 > 常見問答 > 資源回收 > 家中進行裝潢或拆除工程後所產生的廢棄物應如何處理？"
+publisher_updated = 2019-06-17
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.hlepb.gov.tw/cht/index.php?article_id=316&code=list&flag=detail&ids=142"
+title = "資源回收常見問答：其他"
+publisher_updated = 2021-04-07
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.hlepb.gov.tw/cht/index.php?article_id=317&code=list&flag=detail&ids=142"
+title = "花蓮環境保護局 > 便民服務 > 常見問答 > 資源回收 > 垃圾強制分類"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.hsinchu.gov.tw/News_Content.aspx?n=153&s=258925"
+title = "清明連假即將到來　竹縣垃圾清運時間調整"
+publisher_published = 2024-04-03
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.hukou.gov.tw/order/iframworkordertype2_list.php?dir=order2&menu=&typeid=2770&workordertype_id=3"
+title = "湖口鄉大型傢俱清運申請"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.ilepb.gov.tw/FAQ/FAQContent.aspx?id=12&p=1"
+title = "查各鄉鎮市公所電話"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.ilepb.gov.tw/Jobs/01011/"
+title = "宜蘭縣政府環境保護局-資源回收"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.ilepb.gov.tw/OpenAttch_id.ashx?guid=f0658028-4f92-4df1-b8ff-71535efd930a#page=3"
+title = "宜蘭縣 · 大型廢棄物服務資訊（www.ilepb.gov.tw）"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.jw.gov.tw/cp.aspx?n=7032"
+title = "壯圍鄉清潔隊"
+publisher_published = 2015-11-03
+publisher_updated = 2025-10-07
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.klcg.gov.tw/tw/klcg1/3168-310472.html"
+title = "基隆市政府－市政新聞－清運大型廢棄物不必等！妥善利用登記平台、省時又安心！"
+publisher_published = 2025-12-10
+publisher_updated = 2025-12-10
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.klepb.klcg.gov.tw/tw/klepb1/3872.html"
+title = "民眾常用服務電話例如"
+publisher_published = 2022-05-18
+publisher_updated = 2026-07-29
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.lotong.gov.tw/"
+title = "宜蘭縣 · 大型廢棄物服務資訊（www.lotong.gov.tw）"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.matsuerb.gov.tw/chhtml/content/42"
+title = "連江縣環境資源局"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.matsuerb.gov.tw/chhtml/newsdet/4?mcid=255"
+title = "大型家俱或大量回收物聯絡電話"
+publisher_published = 2015-01-13
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.matsuerb.gov.tw/upload/pdf-20250610140208.pdf#page=6"
+title = "連江縣 · 大型廢棄物服務資訊（www.matsuerb.gov.tw）"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.mlcg.gov.tw/News_Content.aspx?n=2568&s=114978"
+title = "苗栗市公所-大型垃圾如何申請清運?"
+publisher_published = 2016-08-08
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.mlepb.gov.tw/"
+title = "苗栗縣政府環境保護局"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.ntepb.gov.tw/Sub/content_type/List.aspx?Parser=15,19,367,324,,,,105"
+title = "一般廢棄物處理 -巨大廢棄物回收再利用-廢棄物管理科 (南投縣政府環境保護局)"
+publisher_updated = 2025-11-13
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.ntepb.gov.tw/df_ufiles/sub4/%E5%8D%97%E6%8A%95%E7%B8%A3%E5%90%84%E9%84%89%E9%8E%AE%E5%B8%82%E5%B7%A8%E5%A4%A7%E5%BB%A2%E6%A3%84%E7%89%A9%E5%9B%9E%E6%94%B6%E6%B8%85%E9%81%8B%E8%81%AF%E7%B5%A1%E9%9B%BB%E8%A9%B1.pdf"
+title = "查全縣家具清運電話（PDF）"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.ntepb.gov.tw/faq/Details.aspx?Parser=27,9,66,,,,2479"
+title = "南投縣政府環境保護局全球資訊網-環保知識-FAQ"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.ntepb.gov.tw/sub/content/index.aspx?Parser=1,19,339,322"
+title = "資源回收-認識資源回收-廢棄物管理科 (南投縣政府環境保護局)"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.ntepb.gov.tw/sub/faq/Details.aspx?Parser=27%2C19%2C325%2C%2C%2C%2C2479%2C111"
+title = "南投縣 · 大型廢棄物服務資訊（www.ntepb.gov.tw）"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.ntepb.gov.tw/sub/news/Details.aspx?Parser=9,19,333,320,,,16114"
+title = "南投縣整合13鄉鎮市垃圾車定位系統　一站式查詢更便利-廢棄物管理科 (南投縣政府環境保護局)"
+publisher_updated = 2026-11-12
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.penghu.gov.tw/Cmakun/index.jsp"
+title = "馬公市清潔隊櫃檯"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.penghu.gov.tw/ch/#v-pills-organ04"
+title = "澎湖縣各鄉市公所"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.penghu.gov.tw/phepb/index.jsp"
+title = "澎湖縣 · 地方清運資訊（www.penghu.gov.tw）"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.ptcg.gov.tw/cp.aspx?n=1A65125E6AEAE54A"
+title = "屏東市代清除收費表"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.ptcg.gov.tw/cp.aspx?n=681A82C34DDE1CBB&s=9F1289392023B99C"
+title = "屏東市公所-行政單位 -清潔隊"
+publisher_updated = 2026-11-06
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.ptepb.gov.tw/"
+title = "屏東縣 · 地方清運資訊（www.ptepb.gov.tw）"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.ptepb.gov.tw/News9.aspx?CategorySN=2249&n=6B27569C255F6B27"
+title = "屏東縣 · 地方清運資訊（www.ptepb.gov.tw）"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.shoufeng.gov.tw/News_Content.aspx?n=1385&s=7340"
+title = "家中有大型廢棄物要如何丟棄呢？要收費嗎？"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.tainan.gov.tw/News_Content.aspx?n=13371&s=7791233&sms=9749"
+title = "8月8日大型廢棄物清運線上申請上路"
+publisher_published = 2021-08-06
+publisher_updated = 2021-10-19
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.taitungcity.gov.tw/article/%E5%A4%A7%E5%9E%8B%E5%BB%A2%E6%A3%84%E7%89%A9%E7%94%B3%E8%AB%8B"
+title = "大型廢棄物申請 | 臺東市公所"
+publisher_published = 2015-07-23
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.taitungcity.gov.tw/article/%E8%87%BA%E6%9D%B1%E5%B8%82%E5%85%AC%E6%89%80%E4%B8%80%E8%88%AC%28%E4%BA%8B%E6%A5%AD%29%E5%BB%A2%E6%A3%84%E7%89%A9%E4%BB%A3%E6%B8%85%E9%81%8B%E4%BB%A3%E8%99%95%E7%90%86%E6%94%B6%E8%B2%BB%E6%A8%99%E6%BA%96"
+title = "臺東市公所一般(事業)廢棄物代清運代處理收費標準"
+publisher_published = 2022-12-06
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.tldep.gov.taipei/Public/News/TpeDep_Detail.aspx?SN=9128313"
+title = "環保局新聞稿 - 臺北市環境品質資訊網"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.tldep.gov.taipei/Public/News/TpeDep_Detail.aspx?SN=9733505"
+title = "環保局新聞稿 - 臺北市環境品質資訊網"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.ylepb.gov.tw/"
+title = "雲林縣環境保護局全球資訊網"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.ylepb.gov.tw/faq/index-1.asp?Parser=27,6,63,,,,1716,1105"
+title = "雲林縣環境保護局全球資訊網-便民服務-環保FAQ"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.ylepb.gov.tw/form/index.asp?Parser=2,6,61"
+title = "雲林縣環境保護局全球資訊網-便民服務-清運路線"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.yuanli.gov.tw/Message.aspx?n=7623&sms=13823"
+title = "苑裡鎮大型傢俱登記"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.yuanshan.gov.tw/cp.aspx?n=5794"
+title = "員山鄉清潔隊"
+publisher_published = 2015-10-30
+publisher_updated = 2026-07-24
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.yunlin.gov.tw/cp.aspx?n=14936"
+title = "全縣清潔隊聯絡資訊"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.zhubei.gov.tw/iframworkorder.php?menu=&typeid=1307&typeid2=&workordertype_id=49"
+title = "竹北市大型廢棄物清運申請"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://yilan.e-land.gov.tw/News.aspx?n=18707&sms=16138"
+title = "宜蘭市清潔隊臨櫃申請"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://cyepb.cyhg.gov.tw/cp.aspx?n=3992"
+title = "嘉義縣環境保護局－資源回收宣導"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://exlaw.klcg.gov.tw/LawContent.aspx?id=GL000659"
+title = "基隆市一般廢棄物分類回收項目及清除辦法"
+publisher_published = 2020-12-28
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://files.chcg.gov.tw/files/51_20240719090117423_%E4%B8%80%E8%88%AC%E6%B0%91%E7%9C%BE%E6%88%96%E5%AE%B6%E6%88%B6%E6%8E%92%E5%87%BA%E7%86%9F%E5%BB%9A%E9%A4%98%E5%8F%8A%E7%94%9F%E5%BB%9A%E9%A4%98-%E6%8C%87%E5%BC%95%E9%A0%85%E7%9B%AE.pdf"
+title = "一般民眾或家戶排出熟廚餘及生廚餘－指引項目"
+publisher_published = 2024-07-15
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://kepb.kinmen.gov.tw/cp.aspx?n=72B1C2142CAF66CB"
+title = "金門縣環境保護局－資源回收物項目"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://kouhu.yunlin.gov.tw/News_Content.aspx?n=22610&s=541955"
+title = "廚餘請分類，資源再翻倍"
+publisher_published = 2026-01-05
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://ksepb.kcg.gov.tw/staticpage/management07"
+title = "高雄市家戶廚餘回收分類"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://law.miaoli.gov.tw/GLRSNEWSOUT/LawContent.aspx?id=FL033541&media=print"
+title = "苗栗縣一般廢棄物分類回收及清除辦法"
+publisher_published = 2001-06-13
+publisher_updated = 2002-10-15
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://recycle.epb.taichung.gov.tw/other/other10.asp"
+title = "臺中市環保局－分日回收"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://recycle.epb.taichung.gov.tw/recying/recying_11.asp"
+title = "臺中市環保局－資源回收小撇步・分類指南報您知"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://recycle.epb.taichung.gov.tw/recying/recying_15.asp"
+title = "臺中市環保局－廚餘回收分類方式"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://recycle.moenv.gov.tw/Vfooter/ResourceRecoveryLine"
+title = "環境部資源循環署－資源回收專線"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://recycle.ntpc.gov.tw/Article/Index/category43"
+title = "新北市資源回收資訊網－廚餘回收"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://recycle.tyoem.gov.tw/A_news_Page.aspx?id=345"
+title = "紙類分類要確實 丟得正確最環保"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://recycle.tyoem.gov.tw/E_Resource_method.aspx"
+title = "桃園市政府環境保護局－資源回收方式"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://recycle.tyoem.gov.tw/F_Food_classification_method.aspx"
+title = "桃園市政府環境保護局－廚餘分類方式"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://recycle.tyoem.gov.tw/J_Resource_Recovery.aspx"
+title = "桃園市政府環境保護局－資源回收篇"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://w3fs.tainan.gov.tw/Download.ashx?n=6LOH5rqQ5Zue5pS25a6j5bCOLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvMTE3L3JlbGZpbGUvMTI0ODMvMTI3ODg2L2NkN2FlZWMzLTQxY2ItNDA5ZC05YjgxLWZmZWE3YzNjYzUwOC5wZGY%3D"
+title = "臺南市資源垃圾分類表"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://web.tainan.gov.tw/epb/News_Content.aspx?n=15951&s=3736334&sms=17517"
+title = "廚餘回收有哪些應注意事項？"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://web.tainan.gov.tw/epb/News_Content.aspx?n=15951&s=3736370&sms=17517"
+title = "有關資源回收物的回收品項及垃圾分類搞不清楚？"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.chepb.gov.tw/GetFile.ashx?ID=5299769726051902050"
+title = "彰化縣資源回收及廚餘細分類項目指引"
+publisher_updated = 2024-07-22
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.gpes.cy.edu.tw/uploads/1569829153385ZTyBmXKM.pdf"
+title = "嘉義市垃圾強制分類檢查懶人包"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.hccepb.gov.tw/service/file/FileDownload/20250505165001-1.pdf"
+title = "新竹市垃圾強制分類表"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.hsinchu.gov.tw/News_Content.aspx?n=2861&s=283058"
+title = "新竹縣政府環境保護局－鄉鎮市公所廚餘分類回收及黑水虻處理"
+publisher_updated = 2026-03-09
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.ilepb.gov.tw/FAQ/FAQContent.aspx?id=44"
+title = "宜蘭縣垃圾粗分類 Q & A"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.ilepb.gov.tw/Jobs/01011/%E5%AE%9C%E8%98%AD%E7%B8%A3%E4%B8%80%E8%88%AC%E6%B0%91%E7%9C%BE%E6%88%96%E5%AE%B6%E6%88%B6%E6%8E%92%E5%87%BA%E7%86%9F%E5%BB%9A%E9%A4%98%E5%8F%8A%E7%94%9F%E5%BB%9A%E9%A4%98%E5%88%86%E9%A1%9E%E6%8C%87%E5%BC%95.pdf"
+title = "宜蘭縣一般民眾或家戶排出熟廚餘及生廚餘分類指引"
+publisher_updated = 2025-12-25
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.ilepb.gov.tw/Jobs/01011/01/"
+title = "宜蘭縣政府環境保護局－紙餐具回收宣導專區"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.ilepb.gov.tw/PubNews/PubNewsContent.aspx?id=3468"
+title = "宜蘭縣7月起擴大垃圾沿線破袋稽查"
+publisher_published = 2024-07-28
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.klepb.klcg.gov.tw/tw/klepb1/3879-261422.html"
+title = "基隆市環境保護局－紙餐具回收宣導專區"
+publisher_published = 2022-09-15
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.klnn.klcg.gov.tw/tw/klnn/848-107691.html"
+title = "倒垃圾時，請使用能看出內容物的袋子"
+publisher_published = 2021-04-29
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.matsu-news.gov.tw/news/article/245380"
+title = "垃圾分類指引更新！蛋殼、貝殼、蝦蟹殼及動物骨頭改丟一般垃圾"
+publisher_published = 2026-10-19
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.matsuerb.gov.tw/upload/pdf-20250610140208.pdf#page=1"
+title = "連江縣環境資源局垃圾分類指引"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.miaoli.gov.tw/News_Content2.aspx?n=285&s=750360"
+title = "苗栗縣環境保護局－紙餐具清理、分類、堆疊回收"
+publisher_published = 2024-05-06
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.miaoli.gov.tw/News_Content2.aspx?n=285&s=871558"
+title = "苗栗縣廚餘回收分類2.0上路囉"
+publisher_published = 2025-07-08
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.npu.edu.tw/df_ufiles/087/114%E5%AD%B8%E5%B9%B4%E5%BA%A6%E6%96%B0%E7%94%9F%E5%85%A5%E5%AD%B8%E8%BC%94%E5%B0%8E%E6%89%8B%E5%86%8A%E3%80%90%E6%A0%B8%E5%AE%9A%E7%89%88%E3%80%91.pdf#page=131"
+title = "澎湖縣政府環境保護局－澎湖縣資源回收及垃圾分類表"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.ntepb.gov.tw/sub/content/index.aspx?Parser=1%2C19%2C440%2C324%2C366"
+title = "南投縣政府環境保護局－廚餘簡介"
+publisher_updated = 2026-04-28
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.ntepb.gov.tw/sub/news/Details.aspx?Parser=9,19,333,320,,,15730"
+title = "垃圾分3類！資源回收分類指引宣導"
+publisher_published = 2025-07-14
+publisher_updated = 2025-07-17
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.penghu.gov.tw/phepb/home.jsp?act=view&dataserno=11510220004&id=52"
+title = "垃圾分類稽查抽查720袋 合格率約81.3％！環保局提醒落實分類，違規排出恐受罰"
+publisher_published = 2026-10-22
+publisher_updated = 2026-10-22
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.taitungcity.gov.tw/article/%E5%B8%B8%E8%A6%8B%E5%95%8F%E9%A1%8C%E5%8F%8A%E7%AD%94%E8%A6%86"
+title = "臺東市公所－常見問題及答覆（環境清潔類）"
+publisher_updated = 2019-05-15
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.ttdaren.gov.tw/home/attachments/article/1876/1100322-%E5%87%BD1100003933%E9%99%84%E4%BB%B6%E4%B8%80.pdf"
+title = "臺東縣廚餘分類指引"
+publisher_published = 2021-03-22
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.ylepb.gov.tw/df_ufiles/a/1080430%E5%9B%9E%E6%94%B6%E5%88%86%E9%A1%9E%E6%A8%99%E6%BA%96%E5%85%AC%E5%91%8A%E7%89%88.pdf"
+title = "雲林縣資源回收分類標準"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.ylepb.gov.tw/form/index-1.asp?Parser=9,3,24,,,,6697,2269"
+title = "雲林廚餘回收分生熟 循善利用綠生活"
+publisher_updated = 2024-11-07
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://clean-dl.yunlin.gov.tw/News_Content.aspx?n=9463&sms=15450&s=421594"
+title = "斗六市垃圾清運時間調整公告"
+publisher_published = 2023-07-04
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://clean-dl.yunlin.gov.tw/cp.aspx?n=9464"
+title = "斗六市公所清潔隊｜業務職掌與清運服務"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpCp.aspx?dbid=5470179184&ddsPageID=NTPEPD"
+title = "新北市環保局｜115年春節期間垃圾清運常見問題"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://data.gov.tw/dataset/128678"
+title = "基隆市環境保護局｜垃圾清運相關資料"
+publisher_published = 2020-08-27
+publisher_updated = 2024-06-27
+date_basis = "catalog"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://data.gov.tw/dataset/128901"
+title = "宜蘭縣各鄉鎮市清運點資料（ILEPB04004）"
+publisher_published = 2020-07-27
+publisher_updated = 2025-06-20
+date_basis = "catalog"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://data.gov.tw/dataset/25888"
+title = "桃園市垃圾車清運點資訊（歷史資料，已下架）"
+date_basis = "catalog"
+publisher_updated = 2024-10-18
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://data.gov.tw/dataset/84004"
+title = "臺中市環境保護局｜臺中市定時定點垃圾收運地點"
+publisher_published = 2018-05-28
+publisher_updated = 2026-07-31
+date_basis = "catalog"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://data.kcg.gov.tw/DataSet/Detail/0510cbf6-e361-46db-a6dc-dc610ebefd88"
+title = "高雄市苓雅區垃圾清運路線及時間"
+publisher_published = 2019-08-20
+publisher_updated = 2025-06-30
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://data.kcg.gov.tw/DataSet/Detail/7570c195-6829-4a0b-bda0-b49f3d70c995"
+title = "高雄市楠梓區垃圾清運路線及時間"
+publisher_published = 2019-08-20
+publisher_updated = 2025-06-30
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://data.kcg.gov.tw/DataSet/Detail/a0afc632-e877-4742-bb7c-3b9b2bb239b5"
+title = "高雄市彌陀區垃圾清運路線及時間"
+publisher_published = 2019-08-20
+publisher_updated = 2025-06-30
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://data.kcg.gov.tw/DataSet/Detail/d332a95f-1a7a-47b7-ad62-cf30bf81869d"
+title = "高雄市仁武區垃圾清運路線及時間"
+publisher_published = 2019-08-20
+publisher_updated = 2025-06-30
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://data.kcg.gov.tw/DataSet/Detail/db5d090f-95b6-41b9-859d-21446c46bb2b"
+title = "高雄市六龜區垃圾清運路線及時間"
+publisher_published = 2019-08-22
+publisher_updated = 2025-06-30
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://data.tainan.gov.tw/DataSet/Detail/57aaa860-bb03-43c2-a797-73971d6cc73d"
+title = "臺南市垃圾清運點資料"
+publisher_published = 2019-10-15
+publisher_updated = 2026-01-28
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://data.tainan.gov.tw/DataSet/Detail/de3c0118-9334-476a-bf3e-b64b107765d8"
+title = "臺南市政府環保局－垃圾車GPS資料"
+publisher_published = 2021-01-12
+publisher_updated = 2026-01-21
+date_basis = "catalog"
+app_checked = 2026-12-03
+app_updated = 2026-12-03
+
+[[source]]
+url = "https://dounan.yunlin.gov.tw/cp.aspx?n=5471"
+title = "斗南鎮公所｜業務職掌：清潔隊"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://eoc.gov.taipei/News/Detail/1591?MenuId=51"
+title = "防災臺北｜10月23日暫停垃圾、廚餘與回收物收運"
+publisher_published = 2026-10-22
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://eoc.gov.taipei/News/Detail/1606"
+title = "防災臺北｜10月24日晚間恢復垃圾收運"
+publisher_published = 2026-10-23
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://epb.chiayi.gov.tw/News_Content.aspx?n=4116&s=815020"
+title = "嘉義市湖子內專區等4線，試辦每週回收4日收運"
+publisher_published = 2024-05-08
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hsilo.yunlin.gov.tw/cp.aspx?n=26141"
+title = "西螺鎮垃圾清運預定時間表"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=5111748610&ddsPageID=LINEINFO"
+title = "三民東區3｜全國垃圾車清運路線查詢網"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6091153620&ddsPageID=LINEINFO"
+title = "臺東市清運路線 V95020014"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6091217923&ddsPageID=LINEINFO"
+title = "民雄鄉晨間定點清運｜全國垃圾車清運路線查詢網"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6091452028&ddsPageID=LINEINFO"
+title = "環境部全國清運路線網－桃園市龍潭區九龍線"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6091453523&ddsPageID=LINEINFO"
+title = "環境部全國清運路線網－桃園市復興區巴陵線"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6091460625&ddsPageID=LINEINFO"
+title = "環境部清運班表｜秀水鄉 N50410001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6091460825&ddsPageID=LINEINFO"
+title = "環境部清運班表｜鹿港鎮 N50520001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6091462425&ddsPageID=LINEINFO"
+title = "環境部清運班表｜埤頭鄉 N52320001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6091462825&ddsPageID=LINEINFO"
+title = "環境部清運班表｜大城鄉 N52730001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6091462920&ddsPageID=LINEINFO"
+title = "環境部清運班表｜芳苑鄉 N52820003"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6091464825&ddsPageID=LINEINFO"
+title = "環境部清運班表｜東石鄉 Q61420002"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6091465425&ddsPageID=LINEINFO"
+title = "環境部清運班表｜布袋鎮 Q62520001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6091466225&ddsPageID=LINEINFO"
+title = "環境部清運班表｜林內鄉 P64320001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6091471222&ddsPageID=LINEINFO"
+title = "環境部清運班表｜前金區 E80120001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6091471327&ddsPageID=LINEINFO"
+title = "環境部清運班表｜苓雅區 E80220001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6091471727&ddsPageID=LINEINFO"
+title = "環境部清運班表｜前鎮區 E80620001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6091478622&ddsPageID=LINEINFO"
+title = "花蓮市清運路線 U97020008"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6111386811&ddsPageID=LINEINFO"
+title = "草屯鎮第1線｜全國垃圾車清運路線查詢網"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6111396513&ddsPageID=LINEINFO"
+title = "左營區第1責任區｜全國垃圾車清運路線查詢網"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6111452911&ddsPageID=LINEINFO"
+title = "環境部全國清運路線網－桃園市桃園區市中心區第二區"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6111453416&ddsPageID=LINEINFO"
+title = "環境部全國清運路線網－桃園市大溪區西一區"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6111453511&ddsPageID=LINEINFO"
+title = "環境部全國清運路線網－桃園市復興區三澤線"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6111453616&ddsPageID=LINEINFO"
+title = "環境部全國清運路線網－桃園市大園區路線一"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6111460213&ddsPageID=LINEINFO"
+title = "環境部清運班表｜芬園鄉 N50220001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6111461613&ddsPageID=LINEINFO"
+title = "環境部清運班表｜社頭鄉 N51120001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6111464413&ddsPageID=LINEINFO"
+title = "環境部清運班表｜中埔鄉 Q60620001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6111464918&ddsPageID=LINEINFO"
+title = "環境部清運班表｜六腳鄉 Q61520001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6111465813&ddsPageID=LINEINFO"
+title = "環境部清運班表｜東勢鄉 P63520001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6111465918&ddsPageID=LINEINFO"
+title = "環境部清運班表｜崙背鄉 P63720001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6111466518&ddsPageID=LINEINFO"
+title = "環境部清運班表｜二崙鄉 P64920001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6111473610&ddsPageID=LINEINFO"
+title = "環境部清運班表｜阿蓮區 E82220001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6111474915&ddsPageID=LINEINFO"
+title = "環境部清運班表｜杉林區 E84620001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6231451204&ddsPageID=LINEINFO"
+title = "環境部全國清運路線網－桃園市中壢區路一班  第1區"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6231453604&ddsPageID=LINEINFO"
+title = "環境部全國清運路線網－桃園市復興區羅馬線(二四)"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6231461001&ddsPageID=LINEINFO"
+title = "環境部清運班表｜福興鄉 N50620004"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6231462001&ddsPageID=LINEINFO"
+title = "環境部清運班表｜大村鄉 N51520001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6231463801&ddsPageID=LINEINFO"
+title = "環境部清運班表｜水里鄉 M55320002"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6231464506&ddsPageID=LINEINFO"
+title = "環境部清運班表｜大埔鄉 Q60720001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6231465306&ddsPageID=LINEINFO"
+title = "環境部清運班表｜溪口鄉 Q62320001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6231466001&ddsPageID=LINEINFO"
+title = "環境部清運班表｜麥寮鄉 P63820012"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6231473808&ddsPageID=LINEINFO"
+title = "環境部清運班表｜梓官區 E82620001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6231473903&ddsPageID=LINEINFO"
+title = "環境部清運班表｜永安區 E82820001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6231474503&ddsPageID=LINEINFO"
+title = "環境部清運班表｜林園區 E83220001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6231474703&ddsPageID=LINEINFO"
+title = "環境部清運班表｜旗山區 E84220001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6351092696&ddsPageID=LINEINFO"
+title = "南投市第一區清運路線｜全國垃圾車清運路線查詢網"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6351453597&ddsPageID=LINEINFO"
+title = "環境部全國清運路線網－桃園市復興區支線(二四)"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6351461899&ddsPageID=LINEINFO"
+title = "環境部清運班表｜埔心鄉 N51320001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6351462194&ddsPageID=LINEINFO"
+title = "環境部清運班表｜田中鎮 N52020001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6351462594&ddsPageID=LINEINFO"
+title = "環境部清運班表｜溪州鄉 N52420001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6351462699&ddsPageID=LINEINFO"
+title = "環境部清運班表｜竹塘鄉 N52530003"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6351463899&ddsPageID=LINEINFO"
+title = "環境部清運班表｜信義鄉 M55630001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6351466899&ddsPageID=LINEINFO"
+title = "環境部清運班表｜四湖鄉 P65420001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6351471496&ddsPageID=LINEINFO"
+title = "環境部清運班表｜鹽埕區 E80320001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6351473991&ddsPageID=LINEINFO"
+title = "環境部清運班表｜鳳山區 E83020001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6351474591&ddsPageID=LINEINFO"
+title = "環境部清運班表｜鳥松區 E83320001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6351474896&ddsPageID=LINEINFO"
+title = "環境部清運班表｜內門區 E84520001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6351474991&ddsPageID=LINEINFO"
+title = "環境部清運班表｜那瑪夏區 E84920002"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6471104582&ddsPageID=LINEINFO"
+title = "屏東市第一區日間定時定點收運路線 T90010026"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6471452985&ddsPageID=LINEINFO"
+title = "環境部全國清運路線網－桃園市龜山區第1條＜中興、山德區＞"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6471453585&ddsPageID=LINEINFO"
+title = "環境部全國清運路線網－桃園市復興區枕頭山線"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6471463182&ddsPageID=LINEINFO"
+title = "環境部清運班表｜中寮鄉 M54120001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6471463887&ddsPageID=LINEINFO"
+title = "環境部清運班表｜魚池鄉 M55520002"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6471465782&ddsPageID=LINEINFO"
+title = "環境部清運班表｜褒忠鄉 P63420002"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6471473389&ddsPageID=LINEINFO"
+title = "環境部清運班表｜大社區 E81520001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6591305877&ddsPageID=LINEINFO"
+title = "太保市週六定點清運路線｜全國垃圾車清運路線查詢網"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6591451678&ddsPageID=LINEINFO"
+title = "環境部全國清運路線網－桃園市平鎮區重劃區"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6591453573&ddsPageID=LINEINFO"
+title = "環境部全國清運路線網－桃園市復興區台七線"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6591461075&ddsPageID=LINEINFO"
+title = "環境部清運班表｜線西鄉 N50710001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6591462075&ddsPageID=LINEINFO"
+title = "環境部清運班表｜埔鹽鄉 N51620002"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6591462275&ddsPageID=LINEINFO"
+title = "北斗鎮第1線｜全國垃圾車清運路線查詢網"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6591463570&ddsPageID=LINEINFO"
+title = "環境部清運班表｜仁愛鄉 M54630002"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6591463675&ddsPageID=LINEINFO"
+title = "環境部清運班表｜名間鄉 M55120001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6591464170&ddsPageID=LINEINFO"
+title = "環境部清運班表｜梅山鄉 Q60320022"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6591465875&ddsPageID=LINEINFO"
+title = "環境部清運班表｜台西鄉 P63620002"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6591466970&ddsPageID=LINEINFO"
+title = "環境部清運班表｜元長鄉 P65520001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6591473672&ddsPageID=LINEINFO"
+title = "環境部清運班表｜田寮區 E82320001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6611094060&ddsPageID=LINEINFO"
+title = "水上鄉路線4｜全國垃圾車清運路線查詢網"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6611451666&ddsPageID=LINEINFO"
+title = "環境部全國清運路線網－桃園市平鎮區廣興一四"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6611453161&ddsPageID=LINEINFO"
+title = "環境部全國清運路線網－桃園市八德區第1條路線"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6611453561&ddsPageID=LINEINFO"
+title = "環境部全國清運路線網－桃園市復興區羅馬線(一三五)"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6611460263&ddsPageID=LINEINFO"
+title = "環境部清運班表｜花壇鄉 N50320001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6611461768&ddsPageID=LINEINFO"
+title = "環境部清運班表｜永靖鄉 N51220001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6611462968&ddsPageID=LINEINFO"
+title = "環境部清運班表｜二水鄉 N53020009"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6611464368&ddsPageID=LINEINFO"
+title = "環境部清運班表｜阿里山鄉 Q60510001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6611464968&ddsPageID=LINEINFO"
+title = "環境部清運班表｜新港鄉 Q61620001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6611466368&ddsPageID=LINEINFO"
+title = "環境部清運班表｜莿桐鄉 P64720002"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6611473260&ddsPageID=LINEINFO"
+title = "環境部清運班表｜仁武區 E81410001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6611473860&ddsPageID=LINEINFO"
+title = "環境部清運班表｜彌陀區 E82720025"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6611474765&ddsPageID=LINEINFO"
+title = "環境部清運班表｜美濃區 E84320001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6611474965&ddsPageID=LINEINFO"
+title = "環境部清運班表｜桃源區 E84820001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6611488067&ddsPageID=LINEINFO"
+title = "和美鎮中午市場定點｜全國垃圾車清運路線查詢網"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6731345156&ddsPageID=LINEINFO"
+title = "嘉義市軍輝路垃圾清運路線｜全國垃圾車清運路線查詢網"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6731452159&ddsPageID=LINEINFO"
+title = "環境部全國清運路線網－桃園市楊梅區垃圾清運路一線"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6731453559&ddsPageID=LINEINFO"
+title = "環境部全國清運路線網－桃園市復興區羅浮線"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6731462356&ddsPageID=LINEINFO"
+title = "環境部清運班表｜田尾鄉 N52220002"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6731463756&ddsPageID=LINEINFO"
+title = "環境部清運班表｜集集鎮 M55210001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6731464051&ddsPageID=LINEINFO"
+title = "環境部清運班表｜番路鄉 Q60220001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6731464251&ddsPageID=LINEINFO"
+title = "環境部清運班表｜竹崎鄉 Q60420001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6731465356&ddsPageID=LINEINFO"
+title = "環境部清運班表｜義竹鄉 Q62420001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6731465556&ddsPageID=LINEINFO"
+title = "環境部清運班表｜大埤鄉 P63120001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6731466251&ddsPageID=LINEINFO"
+title = "環境部清運班表｜古坑鄉 P64620001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6731466756&ddsPageID=LINEINFO"
+title = "環境部清運班表｜水林鄉 P65220002"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6731472953&ddsPageID=LINEINFO"
+title = "環境部清運班表｜小港區 E81220001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6731473553&ddsPageID=LINEINFO"
+title = "環境部清運班表｜路竹區 E82120001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6731474353&ddsPageID=LINEINFO"
+title = "環境部清運班表｜大寮區 E83120002"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6731474658&ddsPageID=LINEINFO"
+title = "環境部清運班表｜大樹區 E84020001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6731474858&ddsPageID=LINEINFO"
+title = "環境部清運班表｜六龜區 E84420001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6731487655&ddsPageID=LINEINFO"
+title = "環境部清運班表｜竹山鎮 M55720011"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6851339042&ddsPageID=LINEINFO"
+title = "馬公市清運路線 2 車 X88020002"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6851388342&ddsPageID=LINEINFO"
+title = "朴子市崁後線｜全國垃圾車清運路線查詢網"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6851388742&ddsPageID=LINEINFO"
+title = "大林鎮夜間路線1-夜-2｜全國垃圾車清運路線查詢網"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6851403047&ddsPageID=LINEINFO"
+title = "嘉義市PM11035路線｜全國垃圾車清運路線查詢網"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6851453547&ddsPageID=LINEINFO"
+title = "環境部全國清運路線網－桃園市復興區新興線"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6851461544&ddsPageID=LINEINFO"
+title = "員林市十七份公園籃球場晨間定點｜全國垃圾車清運路線查詢網"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6851461944&ddsPageID=LINEINFO"
+title = "溪湖鎮第一路線｜全國垃圾車清運路線查詢網"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6851462744&ddsPageID=LINEINFO"
+title = "環境部清運班表｜二林鎮 N52620013"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6851464649&ddsPageID=LINEINFO"
+title = "環境部清運班表｜鹿草鄉 Q61120002"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6851473446&ddsPageID=LINEINFO"
+title = "環境部清運班表｜岡山區 E82020001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6851473741&ddsPageID=LINEINFO"
+title = "環境部清運班表｜橋頭區 E82520017"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6851474941&ddsPageID=LINEINFO"
+title = "環境部清運班表｜甲仙區 E84720001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6971153632&ddsPageID=LINEINFO"
+title = "臺東市清運路線 V95020015"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6971452335&ddsPageID=LINEINFO"
+title = "環境部全國清運路線網－桃園市新屋區夜一線"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6971452430&ddsPageID=LINEINFO"
+title = "環境部全國清運路線網－桃園市觀音區草漯線"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6971453535&ddsPageID=LINEINFO"
+title = "環境部全國清運路線網－桃園市復興區支線(一三五)"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6971453735&ddsPageID=LINEINFO"
+title = "環境部全國清運路線網－桃園市蘆竹區山腳區1線"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6971461332&ddsPageID=LINEINFO"
+title = "環境部清運班表｜伸港鄉 N50920001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6971463437&ddsPageID=LINEINFO"
+title = "環境部清運班表｜國姓鄉 M54420001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6971465637&ddsPageID=LINEINFO"
+title = "環境部清運班表｜虎尾鎮 P63220001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6971465732&ddsPageID=LINEINFO"
+title = "環境部清運班表｜土庫鎮 P63320001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6971471034&ddsPageID=LINEINFO"
+title = "環境部清運班表｜新興區 E80020001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6971471539&ddsPageID=LINEINFO"
+title = "環境部清運班表｜鼓山區 E80420001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6971471634&ddsPageID=LINEINFO"
+title = "環境部清運班表｜旗津區 E80510001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6971473739&ddsPageID=LINEINFO"
+title = "環境部清運班表｜燕巢區 E82420001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6971473939&ddsPageID=LINEINFO"
+title = "環境部清運班表｜湖內區 E82920001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6971475034&ddsPageID=LINEINFO"
+title = "環境部清運班表｜茄萣區 E85220001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6091441126"
+title = "基隆市中正區｜C20220001 34-1中正區正榮街"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6091449821"
+title = "新竹縣竹北市｜J30220008 竹北006晚上"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6091449926"
+title = "新竹縣竹北市｜J30220018 竹北016晚上"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6091450723"
+title = "新竹縣寶山鄉｜J30820001 雙新線"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6091451123"
+title = "新竹縣尖石鄉｜J31330005 尖石005早上"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6091454723"
+title = "苗栗縣苑裡鎮｜K35820001 第一清運區"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6091454923"
+title = "苗栗縣苗栗市｜K36020015 清運路線1"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6091455123"
+title = "苗栗縣公館鄉｜K36330001 路線一"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6091455428"
+title = "苗栗縣西湖鄉｜K36820001 內線"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6091476422"
+title = "環境部清運班表 · 屏東縣竹田鄉 T91120001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6091476527"
+title = "環境部清運班表 · 屏東縣內埔鄉 T91220001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6091476822"
+title = "環境部清運班表 · 屏東縣泰武鄉 T92120001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6091477422"
+title = "環境部清運班表 · 屏東縣枋寮鄉 T94020001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6091477727"
+title = "環境部清運班表 · 屏東縣滿州鄉 T94720001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6091478527"
+title = "環境部清運班表 · 臺東縣達仁鄉 V96620001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6091479022"
+title = "環境部清運班表 · 花蓮縣壽豐鄉 U97420004"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6111441019"
+title = "基隆市信義區｜C20120001 35-1信義區東明路月眉路口"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6111441219"
+title = "基隆市中山區｜C20320001 24-1中山區復興路(僅二四六收運)  24-2中山區新西街"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6111441419"
+title = "基隆市暖暖區｜C20520001 4-1暖暖區源遠路150之1巷口 4-2暖中路暖暖高中"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6111441514"
+title = "基隆市七堵區｜C20620001 7-1七堵區堵南街30號 7-2明德三路12號"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6111451016"
+title = "新竹縣五峰鄉｜J31120004 忠喜線"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6111451111"
+title = "新竹縣尖石鄉｜J31330004 尖石004早上"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6111454311"
+title = "苗栗縣頭份市｜K35120017 線路12 流東里、珊湖里、斗煥里、興隆里"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6111455111"
+title = "苗栗縣頭屋鄉｜K36220002 乙線-象山.明德.曲洞.飛鳳.鳴鳳"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6111475210"
+title = "環境部清運班表 · 澎湖縣七美鄉 X88320002"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6111475410"
+title = "環境部清運班表 · 金門縣金寧鄉 W89220001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6111475515"
+title = "環境部清運班表 · 金門縣烈嶼鄉 W89420001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6111475915"
+title = "環境部清運班表 · 屏東縣霧臺鄉 T90220001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6111477115"
+title = "環境部清運班表 · 屏東縣林邊鄉 T92720001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6111477515"
+title = "環境部清運班表 · 屏東縣春日鄉 T94220001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6111478010"
+title = "環境部清運班表 · 臺東縣卑南鄉 V95420001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6111478210"
+title = "環境部清運班表 · 臺東縣池上鄉 V95820001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6111478515"
+title = "環境部清運班表 · 臺東縣大武鄉 V96520001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6111479210"
+title = "環境部清運班表 · 花蓮縣萬榮鄉 U97920001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6111479315"
+title = "環境部清運班表 · 花蓮縣卓溪鄉 U98220001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6231440902"
+title = "基隆市仁愛區｜C20020001 16-1仁愛區龍安街198巷27號 16-2仁二路137巷(民防指揮部)"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6231450204"
+title = "新竹縣湖口鄉｜J30320016 湖口老街1430至1500延線收集"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6231451004"
+title = "新竹縣五峰鄉｜J31120003 花園竹林線"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6231451109"
+title = "新竹縣尖石鄉｜J31320003 尖石003夜間"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6231455109"
+title = "苗栗縣頭屋鄉｜K36220001 甲線-頭屋.象山.北坑.獅潭"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6231455309"
+title = "苗栗縣銅鑼鄉｜K36620004 A大中平-樟樹"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6231476303"
+title = "環境部清運班表 · 屏東縣長治鄉 T90820001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6231478703"
+title = "環境部清運班表 · 花蓮縣新城鄉 U97120001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6351450597"
+title = "新竹縣關西鎮｜J30620001 市區線晚上17.00"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6351450797"
+title = "新竹縣竹東鎮｜J31020001 5號車BLP-3572竹東001晚上沿街"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6351450892"
+title = "新竹縣竹東鎮｜J31020014 43號車679-R9竹東011早上"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6351451197"
+title = "新竹縣峨眉鄉｜J31520001 峨嵋001早上"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6351455197"
+title = "苗栗縣大湖鄉｜K36430007 大湖市區線"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6351455397"
+title = "苗栗縣三義鄉｜K36730009 周六線-勝興車站-市場-水美街"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6351475096"
+title = "環境部清運班表 · 澎湖縣馬公市 X88020001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6351475191"
+title = "環境部清運班表 · 澎湖縣望安鄉 X88210002"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6351475296"
+title = "環境部清運班表 · 澎湖縣湖西鄉 X88510001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6351476391"
+title = "環境部清運班表 · 屏東縣麟洛鄉 T90920001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6351476896"
+title = "環境部清運班表 · 屏東縣萬巒鄉 T92320001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6351477096"
+title = "環境部清運班表 · 屏東縣南州鄉 T92620001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6351477591"
+title = "環境部清運班表 · 屏東縣牡丹鄉 T94520001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6471441683"
+title = "環境部清運班表 · 連江縣北竿鄉 Z21020001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6471450385"
+title = "新竹縣新豐鄉｜J30420001 重興村、崎頂村"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6471450985"
+title = "新竹縣五峰鄉｜J31120001 上大隘線"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6471451185"
+title = "新竹縣峨眉鄉｜J31520002 峨眉002早上"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6471453880"
+title = "苗栗縣竹南鎮｜K35020001 垃圾不落地第一條收集路線"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6471454480"
+title = "苗栗縣南庄鄉｜K35320001 東村東河線"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6471475884"
+title = "環境部清運班表 · 屏東縣三地門鄉 T90120001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6471476589"
+title = "環境部清運班表 · 屏東縣萬丹鄉 T91320001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6471477484"
+title = "環境部清運班表 · 屏東縣枋山鄉 T94120001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6471478189"
+title = "環境部清運班表 · 臺東縣海端鄉 V95720001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6471478389"
+title = "環境部清運班表 · 臺東縣長濱鄉 V96220001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6471479189"
+title = "環境部清運班表 · 花蓮縣瑞穗鄉 U97820001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6591441376"
+title = "基隆市安樂區｜C20420001 25-1安樂區崇德路25-2安樂區崇德路10巷"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6591450678"
+title = "新竹縣芎林鄉｜J30720003 1號線376-R9"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6591454078"
+title = "苗栗縣頭份市｜K35110001 巷道"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6591454573"
+title = "苗栗縣後龍鎮｜K35620001 市區清運(一)"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6591454678"
+title = "苗栗縣通霄鎮｜K35730009 第七清運區(日間)"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6591454973"
+title = "苗栗縣苗栗市｜K36020021 清運路線7"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6591455278"
+title = "苗栗縣銅鑼鄉｜K36620001 銅鑼夜間"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6591475377"
+title = "環境部清運班表 · 金門縣金湖鎮 W89120001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6591476177"
+title = "環境部清運班表 · 屏東縣高樹鄉 T90620001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6591477177"
+title = "環境部清運班表 · 屏東縣東港鎮 T92820001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6591477272"
+title = "環境部清運班表 · 屏東縣佳冬鄉 T93120001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6591477672"
+title = "環境部清運班表 · 屏東縣恆春鎮 T94620001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6591477977"
+title = "環境部清運班表 · 臺東縣延平鄉 V95320001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6591478072"
+title = "環境部清運班表 · 臺東縣鹿野鄉 V95520001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6591478472"
+title = "環境部清運班表 · 臺東縣金峰鄉 V96410002"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6611450561"
+title = "新竹縣新埔鎮｜J30520003 枋寮大線"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6611451066"
+title = "新竹縣橫山鄉｜J31210002 橫山002下午"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6611455066"
+title = "苗栗縣造橋鄉｜K36120003 清運路線3"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6611455361"
+title = "苗栗縣三義鄉｜K36730005 丙線－伯公坑－鯉魚潭村－苗49沿線－來來釣魚池－車亭前－上湖－八櫃－木雕南街"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6611475165"
+title = "環境部清運班表 · 澎湖縣西嶼鄉 X88120001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6611477060"
+title = "環境部清運班表 · 屏東縣新埤鄉 T92520001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6611478260"
+title = "環境部清運班表 · 臺東縣東河鄉 V95930001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6611478565"
+title = "環境部清運班表 · 花蓮縣花蓮市 U97020001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6611479165"
+title = "環境部清運班表 · 花蓮縣豐濱鄉 U97720001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6731451159"
+title = "新竹縣北埔鄉｜J31420001 北埔001-1晚上"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6731454454"
+title = "苗栗縣三灣鄉｜K35230002 山塘背"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6731455054"
+title = "苗栗縣造橋鄉｜K36120002 清運路線2"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6731455254"
+title = "苗栗縣泰安鄉｜K36510008 路線6"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6731455359"
+title = "苗栗縣三義鄉｜K36730003 乙線－渡假村口－龍邦社區－鄉公所－三義高中－火車站－雙草湖－中正路南下－六角亭－裕苗社區－吉祥社區"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6731455454"
+title = "苗栗縣卓蘭鎮｜K36930003 山區線"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6731476058"
+title = "環境部清運班表 · 屏東縣九如鄉 T90420001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6731476153"
+title = "環境部清運班表 · 屏東縣里港鄉 T90520005"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6731476258"
+title = "環境部清運班表 · 屏東縣鹽埔鄉 T90720001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6731476858"
+title = "環境部清運班表 · 屏東縣來義鄉 T92220001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6731477258"
+title = "環境部清運班表 · 屏東縣琉球鄉 T92920001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6731477353"
+title = "環境部清運班表 · 屏東縣新園鄉 T93220001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6731477553"
+title = "環境部清運班表 · 屏東縣車城鄉 T94420001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6731477953"
+title = "環境部清運班表 · 臺東縣蘭嶼鄉 V95220004"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6731478753"
+title = "環境部清運班表 · 花蓮縣秀林鄉 U97220001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6731479058"
+title = "環境部清運班表 · 花蓮縣鳳林鎮 U97520001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6851441740"
+title = "環境部清運班表 · 連江縣東引鄉 Z21220001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6851450547"
+title = "新竹縣新埔鎮｜J30520001 照門小線"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6851454547"
+title = "苗栗縣獅潭鄉｜K35430001 獅潭鄉垃圾清運路線表"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6851455042"
+title = "苗栗縣造橋鄉｜K36120001 清運路線1"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6851455442"
+title = "苗栗縣卓蘭鎮｜K36920002 郊區線"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6851475541"
+title = "環境部清運班表 · 金門縣烏坵鄉 W89610001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6851475941"
+title = "環境部清運班表 · 屏東縣瑪家鄉 T90320001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6851478141"
+title = "環境部清運班表 · 臺東縣關山鎮 V95620001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6851478341"
+title = "環境部清運班表 · 臺東縣成功鎮 V96120001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6851478446"
+title = "環境部清運班表 · 臺東縣太麻里鄉 V96320001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6851479141"
+title = "環境部清運班表 · 花蓮縣光復鄉 U97620001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6851479246"
+title = "環境部清運班表 · 花蓮縣玉里鎮 U98120001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6971441633"
+title = "環境部清運班表 · 連江縣南竿鄉 Z20920001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6971441738"
+title = "環境部清運班表 · 連江縣莒光鄉 Z21120001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6971451030"
+title = "新竹縣橫山鄉｜J31220001 橫山001晚上"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6971454030"
+title = "苗栗縣竹南鎮｜K35020002 垃圾不落地第二條收集路線"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6971455335"
+title = "苗栗縣銅鑼鄉｜K36620007 B小中平"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6971455430"
+title = "苗栗縣卓蘭鎮｜K36920001 市區線"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6971475234"
+title = "環境部清運班表 · 澎湖縣白沙鄉 X88410001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6971475339"
+title = "環境部清運班表 · 金門縣金沙鎮 W89020001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6971476634"
+title = "環境部清運班表 · 屏東縣潮州鎮 T92020001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6971476939"
+title = "環境部清運班表 · 屏東縣崁頂鄉 T92420001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6971477539"
+title = "環境部清運班表 · 屏東縣獅子鄉 T94320001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6971477939"
+title = "環境部清運班表 · 臺東縣綠島鄉 V95110002"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6971479339"
+title = "環境部清運班表 · 花蓮縣富里鄉 U98310001"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://jincheng.kinmen.gov.tw/News_Content.aspx?Create=1&n=0774E0992D54597A&s=4020ADF4AFAA2F76&sms=B675900615BB79BF"
+title = "金城鎮公所 · 請問金城鎮垃圾收集和資源回收的時間是什麼時候？"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://kepbgps.kcg.gov.tw/newsmain.aspx?n_id=116"
+title = "本市週三、週日不收垃圾及資源回收，資源回收各收運路線時間不一"
+publisher_published = 2026-02-01
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://kouhu.yunlin.gov.tw/News_Content.aspx?n=22590&s=548551"
+title = "口湖鄉清潔隊路線圖及時間表"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://ksepb.kcg.gov.tw/cleanup/springfestival/3e2b24f2-1073-4559-b630-db989cc4fea1"
+title = "高雄市環保局｜左營區115年春節清運"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://maolin.kcg.gov.tw/News_Content.aspx?n=3A07FE2E28E16ED2&s=009394D0170DCA24&sms=380FEA14D103A4EF"
+title = "高雄市茂林區公所清潔隊宣導資料"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://tyoem.tycg.gov.tw/News_Content.aspx?n=21952&s=1443549"
+title = "桃園市環境管理處－週三週日沿線停收及定點服務"
+publisher_published = 2016-08-02
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://tyoem.tycg.gov.tw/News_Content.aspx?n=21967&s=1594431"
+title = "桃園市各區清潔中隊家戶垃圾定點收受點"
+publisher_published = 2025-11-18
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://w3fs.tainan.gov.tw/001/Upload/159/relfile/17515/4025050/5994213b-ed44-4c26-abc3-466ea164d1da.pdf#page=2"
+title = "臺南市安南區準時垃圾不落地清運服務公告"
+publisher_published = 2026-03-12
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://w3fs.tainan.gov.tw/001/Upload/159/relfile/17515/4025050/5994213b-ed44-4c26-abc3-466ea164d1da.pdf#page=38"
+title = "臺南市安南區清運公告｜編號18收運路線（第38頁）"
+publisher_published = 2026-03-12
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://w3fs.tainan.gov.tw/001/Upload/159/relfile/17515/4025050/5994213b-ed44-4c26-abc3-466ea164d1da.pdf#page=39"
+title = "臺南市安南區清運公告｜編號18收運路線（第39頁）"
+publisher_published = 2026-03-12
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://w3fs.tainan.gov.tw/001/Upload/159/relfile/17515/4025050/a7e65c67-cfe3-4485-bf1d-01b9a42b3026.pdf#page=3"
+title = "臺南市南區準時垃圾不落地清運服務公告"
+publisher_published = 2023-03-10
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://w3fs.tainan.gov.tw/Download.ashx?icon=.pdf&n=5Lit6KW%2F5Y2A5Z6D5Zy%2B6LuK6Lev57eaMTE0LjExLjA3LnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvMTU5L2NrZmlsZS83ZWU1YjdiNC05YWE2LTQ5NjYtOGYxYi1hY2I4OTkyMmRmZTIucGRm#page=3"
+title = "臺南市中西區準時垃圾不落地清運服務公告"
+publisher_published = 2024-08-06
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://w3fs.tainan.gov.tw/Download.ashx?icon=.pdf&n=5YyX5Y2A5riF6YGL6Lev57eaMTEy5bm0MeaciOWFrOWRiuadvzIwMjIwMTEyKOaXpemWkykucGRm&u=LzAwMS9VcGxvYWQvMTU5L2NrZmlsZS81MGJkZThmYS01OTU5LTQ1ZjAtODE1My04NWYyMTkyZjhiZjMucGRm#page=3"
+title = "臺南市北區準時垃圾不落地清運服務公告"
+publisher_published = 2023-01-13
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://w3fs.tainan.gov.tw/Download.ashx?icon=.pdf&n=MTEyLTEyLTA3IOaXpemWk%2Ba4hemBi%2Bi3r%2Be3muWFrOWRii5wZGY%3D&u=LzAwMS9VcGxvYWQvMTU5L2NrZmlsZS8zMDU5ZDY3OC0zNWVjLTRmOWYtOGY5Yy0yNDI1YjM4YmRkMTQucGRm#page=2"
+title = "臺南市東區準時垃圾不落地清運服務公告"
+publisher_published = 2023-12-07
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://w3fs.tainan.gov.tw/Download.ashx?n=5a6J5bmz5Y2A5aSc6ZaT6Lev57eaMTE1MDIyNi5wZGY%3D&u=LzAwMS9VcGxvYWQvMTU5L3JlbGZpbGUvMTc1MTUvNDAyNTA1MC85YzU4MjRhYi1kODhiLTRiNjItYWZhNC0yNDk0MzY3M2VjMzMucGRm#page=3"
+title = "臺南市安平區準時垃圾不落地清運服務公告"
+publisher_published = 2026-02-11
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://web.tainan.gov.tw/epb/news_content.aspx?n=15914&s=8798134&sms=17505"
+title = "春節連假環境維護不停歇　初四恢復垃圾收運"
+publisher_published = 2026-02-19
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://ws.yunlin.gov.tw/Download.ashx?n=5YyX5riv6Y6u5YWs5omA5riF5r2U6ZqK5pyN5YuZ6aCF55uu44CB5Z6D5Zy%2B5riF6YGL5pa55byP5Y%2BK5pmC6ZaTLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDk4L3JlbGZpbGUvMTIwOTAvNjk2Ni82NDExMWRiMC1mNjQxLTQ3YzItOTI1Mi03M2ZmMmNmY2UwZGIucGRm#page=1"
+title = "北港鎮公所清潔隊服務項目、垃圾清運方式及時間"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.changhua.gov.tw/Content/62"
+title = "彰化市公所｜清潔隊"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.chepb.gov.tw/n15019075070729976858/ArticleContent"
+title = "115年中秋節、教師節4天連假 彰化縣垃圾收運調整一次看！"
+publisher_published = 2026-09-21
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.chukuang.gov.tw/chhtml/Detail/2569?mcid=85846"
+title = "莒光鄉公所 · 自112年7月1日起每週五垃圾車停止收運、資源回收（含廚餘）"
+publisher_updated = 2023-06-26
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.dongyin.gov.tw/chhtml/Detail/2618?mcid=66492"
+title = "東引鄉公所 · 垃圾車收集垃圾時間更動通知"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.epb.taichung.gov.tw/3173778/post"
+title = "臺中市環保局｜115年國定假日定時定點垃圾收運表"
+publisher_published = 2025-12-26
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.epb.taichung.gov.tw/3400813/post"
+title = "臺中市環保局｜颱風停收後10月25日加開定時定點收運"
+publisher_published = 2026-10-24
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.epd.ntpc.gov.tw/Announcement/fn?PageType=1&id=288b6eda-8334-456e-ac30-0c995778275f"
+title = "新北市環保局｜10月24日中午後加班收運垃圾"
+publisher_published = 2026-10-23
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.epd.ntpc.gov.tw/Announcement/fn?PageType=1&id=edd06ae6-c99c-4848-a6a3-99751f8d18e9"
+title = "新北市環保局｜10月23日全市停收垃圾"
+publisher_published = 2026-10-22
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.hccepb.gov.tw/news-detail.php?Nid=3470"
+title = "新竹市環保局｜115年中秋節與教師節垃圾清運安排"
+publisher_published = 2026-09-21
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.hcepb.gov.tw/announcement/announcement-news/detail?id=5e5e2558-8111-42e0-ba79-bf08029cbd15"
+title = "新竹縣環保局｜11月28日地方公職人員選舉投票日清運時間"
+publisher_published = 2026-11-25
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.hsinchu.gov.tw/News_Content.aspx?n=153&s=279533"
+title = "新竹縣政府｜115年春節各鄉鎮市垃圾清運指南"
+publisher_published = 2026-01-31
+publisher_updated = 2026-01-31
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.hualien.gov.tw/clearing/page/W68PxOv74sIv"
+title = "花蓮市公所清潔隊 · 垃圾清運"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.ilepb.gov.tw/News/NewsContent.aspx?cp=10&id=3949&p=1"
+title = "宜蘭縣環保局｜115年春節各鄉鎮市垃圾收運安排"
+publisher_published = 2026-01-09
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.ji-an.gov.tw/clean/data/4?cate=5"
+title = "吉安鄉立清潔隊 · 垃圾清運與各村資源回收日程表"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.klcg.gov.tw/tw/klcg1/3168-313034.html"
+title = "基隆市環保局｜115年春節垃圾清運時間"
+publisher_published = 2026-02-11
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.klepb.klcg.gov.tw/tw/klepb1/3892.html"
+title = "基隆市環保局｜垃圾清運時間表"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.klepb.klcg.gov.tw/wSite/public/Attachment/02610/f1759997972212.jpg"
+title = "基隆市環保局｜七區每週清運日與晨間垃圾輔助點"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.lugu.gov.tw/index.php/file-download?link=%2FFilesLoader%2F202511131535171106%E2%97%8F%E9%B9%BF%E8%B0%B7%E4%BB%A3%E8%A1%A8%E6%9C%83_%E7%AC%AC22%E5%B1%86%E7%AC%AC5%E6%AC%A1%E5%AE%9A%E6%9C%9F%E5%A4%A7%E6%9C%83%E8%AD%B0%E4%BA%8B%E9%8C%84.pdf#page=71"
+title = "鹿谷鄉民代表會第22屆第5次定期大會工作報告｜清潔隊"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.matsu-news.gov.tw/news/article/246598"
+title = "「幸福資收站」年度最後開站　12月兌換場次公布"
+publisher_published = 2026-12-03
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.miaoli.gov.tw/News_Content2.aspx?n=285&s=927573"
+title = "苗栗縣政府｜115年春節18鄉鎮市垃圾清運時間"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.nankan.gov.tw/chhtml/Detail/2221?mcid=99595"
+title = "南竿鄉公所 · 週末垃圾清運改為週六晚間"
+publisher_updated = 2025-02-06
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.penghu.gov.tw/Thsiyu/ch/home.jsp?id=100"
+title = "西嶼鄉公所清潔隊 · 北中南區垃圾清運路線時間表"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.penghu.gov.tw/ch/home.jsp?act=view&dataserno=202609040031&id=10089"
+title = "馬公市9月6日起試辦週日定時定點垃圾清運 4處服務據點上路"
+publisher_published = 2026-09-04
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.ptcg.gov.tw/Content_List.aspx?n=45B6E50009DBD69A"
+title = "屏東市公所 · 資收車隨垃圾車收運時間表"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.puli.gov.tw/Tag/PostDoc?AspxAutoDetectCookieSupport=1&ID=30034"
+title = "垃圾車收運時間星期三五日與星期一時間不同？"
+publisher_published = 2014-10-03
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.puli.gov.tw/attachment/37430_114%E5%B9%B4%E5%BA%A6%E7%B8%BD%E6%B1%BA%E7%AE%97.pdf#page=26"
+title = "114年度南投縣埔里鎮總決算｜清潔隊工作成果"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.sanwan.gov.tw/News_Content.aspx?n=3789&s=738078"
+title = "三灣鄉公所｜垃圾車清運路線圖表"
+publisher_published = 2024-03-18
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.taichung.gov.tw/3198660/post"
+title = "臺中市政府｜115年春節垃圾收運安排"
+publisher_published = 2026-01-26
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.taichung.gov.tw/8868/8872/9962/3418046"
+title = "臺中市政府｜11月28日投票日改定時定點垃圾收運"
+publisher_published = 2026-11-23
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+# Direct route evidence, as linked by the ministry route index on 2026-12-03.
+
+[[source]]
+url = "https://www.taitungcity.gov.tw/article/%E8%87%BA%E6%9D%B1%E5%B8%82%E5%AE%9A%E9%BB%9E%E5%AE%9A%E6%99%82%E5%9E%83%E5%9C%BE%E6%B8%85%E9%81%8B%E9%BB%9E%E5%AE%A3%E5%B0%8E%E5%85%AC%E5%91%8A2025033119"
+title = "臺東市定時定點垃圾清運及回收點宣導公告"
+publisher_published = 2025-03-31
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.tnepb.gov.tw/mode05_view.aspx?item=20251204085651003"
+title = "臺南市101年7月1日起垃圾清運週收四日Q&A"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6731396351&ddsPageID=LINEINFO"
+title = "楠梓區日間配套｜全國垃圾車清運路線查詢網"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://ksemd.ksepb.kcg.gov.tw/StaticPage/waste-collection"
+title = "高雄市環境保護局環境管理處｜垃圾清運"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://ncsd.ndc.gov.tw/_ofu/VLR/ca84da29-1cdb-4245-a8b0-d0bca80836b2/VLR.pdf#page=76"
+title = "嘉義市2025永續發展自願檢視報告｜垃圾清運路線"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/pubweb/pubwebCP.aspx?dbid=4852921145&ddsPageID=RESOURCEANDRESOURCES"
+title = "一般廢棄物回收項目排出方式"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://oaout.moenv.gov.tw/Law/LawContent.aspx?id=GL006478"
+title = "執行機關一般廢棄物應回收項目"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://biomass.moenv.gov.tw/BusinessFoodWasteDisposalView"
+title = "事業廚餘去化專區：廚餘分類與排出"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://enews.moenv.gov.tw/moenv-news/zh-tw/News/14583"
+title = "吃完水果好滿足，果皮分類別糊塗"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://recycle.moenv.gov.tw/Services/QA/18"
+title = "舊衣類回收常見問答"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://enews.moenv.gov.tw/moenv-news/zh-tw/News/14477"
+title = "舊電池別亂丟：分類、絕緣、回收"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://recycle.moenv.gov.tw/Understanding/KnowLedge"
+title = "資源回收網：回收知識"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://recycle.moenv.gov.tw/Services/QA/5"
+title = "紙容器類回收常見問答"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.hlepb.gov.tw/cht/index.php?article_id=864&code=list&flag=detail&ids=68"
+title = "花蓮縣環境保護局｜廚餘回收垃圾減量方法"
+publisher_updated = 2025-07-10
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://tnda.tainan.gov.tw/civilbook/page.asp?page=83"
+title = "臺南市市民手冊｜廚餘分類"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://web.tainan.gov.tw/epb/News_Content.aspx?n=15914&s=8806809&sms=17505"
+title = "臺南市環保局｜臺南市落實廚餘源頭分類 加強稽查以遏止廚餘違規傾倒"
+publisher_published = 2026-04-07
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://ws.kinmen.gov.tw/Download.ashx?n=6LOH5rqQ5Zue5pS25YiG6aGe5oyH5Y2X5bCN54Wn6KGoKDIzMDUwM%2BaUuSkucGRm&u=LzAwMS9VcGxvYWQvMzE3L3JlbGZpbGUvMTE5NTkvNjQyNjIwL2JhZDNlZWQwLTUwOWYtNDk5My04NWY0LTdlMmUxNzZkMWM4NC5wZGY%3D#page=1"
+title = "金門縣環境保護局｜資源回收分類指南對照表"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://kepb.kinmen.gov.tw/News_Content.aspx?n=7D21F5AE88BA5200&s=F207ED5226182CF7&sms=A2C62D68901B977C"
+title = "金門縣環境保護局｜端午飄粽香 環保局籲粽葉粽繩勿混入廚餘"
+publisher_published = 2026-06-15
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.phepb.gov.tw/home.jsp?act=view&dataserno=202506250001&id=18"
+title = "澎湖縣環境保護局｜澎湖縣廚餘分類類別及對應處理方式"
+publisher_published = 2025-06-25
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.matsuerb.gov.tw/upload/pdf-20250610140208.pdf#page=2"
+title = "連江縣環境資源局垃圾分類指引｜第2頁"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.matsuerb.gov.tw/upload/pdf-20250610140208.pdf#page=3"
+title = "連江縣環境資源局垃圾分類指引｜第3頁"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.matsuerb.gov.tw/upload/pdf-20250610140208.pdf#page=4"
+title = "連江縣環境資源局垃圾分類指引｜第4頁"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.matsuerb.gov.tw/upload/pdf-20250610140208.pdf#page=5"
+title = "連江縣環境資源局垃圾分類指引｜第5頁"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://ppg.ly.gov.tw/ppg/SittingAttachment/download/2025052394/PPGB60500_4500_99999_1140623_0009.pdf#page=2"
+title = "環境部函復家戶粽葉與骨頭分類研商結果"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/pubweb/pubwebCP.aspx?dbid=3357912191&ddsPageID=RESOURCEANDRESOURCES"
+title = "廚餘回收百科"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.esco-reduction.com/%E8%AA%8D%E8%AD%98%E5%9B%9E%E6%94%B6/"
+title = "認識回收 – 新竹縣資源回收暨源頭減量宣導網"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.esco-reduction.com/%E8%AA%8D%E8%AD%98%E5%BB%9A%E9%A4%98/"
+title = "認識廚餘 – 新竹縣資源回收暨源頭減量宣導網"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.miaoli.gov.tw/News_Content2.aspx?n=285&s=968666"
+title = "落實源頭分類 共創宜居環境"
+publisher_published = 2026-06-24
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://opendata.e-land.gov.tw/dataset/117011-2016-12-20-1482211887"
+title = "宜蘭縣資源回收物分類指引明細表"
+publisher_updated = 2026-11-16
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=29"
+title = "臺北市資源回收物品分類指南（第 29 頁）"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=32"
+title = "臺北市資源回收物品分類指南（第 32 頁）"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=35"
+title = "臺北市資源回收物品分類指南（第 35 頁）"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=37"
+title = "臺北市資源回收物品分類指南（第 37 頁）"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=38"
+title = "臺北市資源回收物品分類指南（第 38 頁）"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=42"
+title = "臺北市資源回收物品分類指南（第 42 頁）"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=43"
+title = "臺北市資源回收物品分類指南（第 43 頁）"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=44"
+title = "臺北市資源回收物品分類指南（第 44 頁）"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=45"
+title = "臺北市資源回收物品分類指南（第 45 頁）"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=48"
+title = "臺北市資源回收物品分類指南（第 48 頁）"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=77"
+title = "臺北市資源回收物品分類指南（第 77 頁）"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=79"
+title = "臺北市資源回收物品分類指南（第 79 頁）"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=81"
+title = "臺北市資源回收物品分類指南（第 81 頁）"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=9"
+title = "臺北市資源回收物品分類指南（第 9 頁）"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=11"
+title = "臺北市資源回收物品分類指南（第 11 頁）"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=59"
+title = "臺北市資源回收物品分類指南（第 59 頁）"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=60"
+title = "臺北市資源回收物品分類指南（第 60 頁）"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=67"
+title = "臺北市資源回收物品分類指南（第 67 頁）"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=69"
+title = "臺北市資源回收物品分類指南（第 69 頁）"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=76"
+title = "臺北市資源回收物品分類指南（第 76 頁）"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=71"
+title = "臺北市資源回收物品分類指南（第 71 頁）"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=72"
+title = "臺北市資源回收物品分類指南（第 72 頁）"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=89"
+title = "臺北市資源回收物品分類指南（第 89 頁）"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=50"
+title = "臺北市資源回收物品分類指南（第 50 頁）"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=51"
+title = "臺北市資源回收物品分類指南（第 51 頁）"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=52"
+title = "臺北市資源回收物品分類指南（第 52 頁）"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=70"
+title = "臺北市資源回收物品分類指南（第 70 頁）"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=25"
+title = "臺北市資源回收物品分類指南（第 25 頁）"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=101"
+title = "臺北市資源回收物品分類指南（第 101 頁）"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx?pagen=22"
+title = "彰化縣資源回收及廚餘細分類項目指引（第 22 頁）"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx?pagen=21"
+title = "彰化縣資源回收及廚餘細分類項目指引（第 21 頁）"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx?pagen=19"
+title = "彰化縣資源回收及廚餘細分類項目指引（第 19 頁）"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx?pagen=3"
+title = "彰化縣資源回收及廚餘細分類項目指引（第 3 頁）"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx?pagen=15"
+title = "彰化縣資源回收及廚餘細分類項目指引（第 15 頁）"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx?pagen=16"
+title = "彰化縣資源回收及廚餘細分類項目指引（第 16 頁）"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx?pagen=20"
+title = "彰化縣資源回收及廚餘細分類項目指引（第 20 頁）"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx?pagen=12"
+title = "彰化縣資源回收及廚餘細分類項目指引（第 12 頁）"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.youtube.com/watch?v=JlHPiOWXQuM"
+title = "嘉義市政府環境保護局｜嘉義市垃圾強制分類宣導"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://ws.hl.gov.tw/Download.ashx?n=5Ye9LnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDY3L3JlbGZpbGUvMTQzNzgvMTYwMTc0L2MwYjNkZjFkLTg2ODgtNGU3MC1hMGNkLTE5MDc4YjM1OWE2MC5wZGY%3D"
+title = "花蓮縣環境保護局｜請各公所加強宣導民眾落實廚餘分類"
+publisher_published = 2024-06-19
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://uc.udn.com.tw/photo/2024/09/12/0/30495014.png"
+title = "屏東縣環保局｜一定要回收廚餘項目（縣府圖卡）"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://ksepb.kcg.gov.tw/StaticPage/management06"
+title = "高雄市政府環境保護局｜資源回收"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://recycle.ksepb.kcg.gov.tw/StaticPage/table?SiteDirectory=recycle"
+title = "高雄市政府環境保護局｜資源回收分類表"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://recycle.ksepb.kcg.gov.tw/Announcement/bulletin?PageType=1&SiteDirectory=recycle&id=644b2e74-cb2d-47b6-974f-830f04bf2143"
+title = "高雄市政府環境保護局｜資源回收分類手冊電子書"
+publisher_published = 2026-09-07
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://school.tc.edu.tw/open-message/193632/get-file/5d9acb236136c122f52a21e8.pdf#page=21"
+title = "嘉義市政府｜廚餘分類圖卡（學校宣導簡報第21頁右圖）"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://w3fs.tainan.gov.tw/Download.ashx?n=5bua6aSY5YiG6aGe6KGoLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvMTU5L3JlbGZpbGUvMTc0NzcvNjAzNC8xNTMyNTIxZi1jNDk0LTQ3YzQtYjFhNy01NTNhYWE3MTg2ZDQucGRm"
+title = "臺南市政府環境保護局｜臺南市廚餘分類類別"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://recycle.tyoem.gov.tw/E_Recycling_Dictionary.aspx"
+title = "桃園市資源回收教育網 · 回收大辭典"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx?pagen=8"
+title = "彰化縣資源回收及廚餘細分類項目指引（第 8 頁）"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx?pagen=25"
+title = "彰化縣資源回收及廚餘細分類項目指引（第 25 頁）"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx?pagen=27"
+title = "彰化縣資源回收及廚餘細分類項目指引（第 27 頁）"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx?pagen=2"
+title = "彰化縣資源回收及廚餘細分類項目指引（第 2 頁）"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx?pagen=10"
+title = "彰化縣資源回收及廚餘細分類項目指引（第 10 頁）"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx?pagen=18"
+title = "彰化縣資源回收及廚餘細分類項目指引（第 18 頁）"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx?pagen=11"
+title = "彰化縣資源回收及廚餘細分類項目指引（第 11 頁）"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx?pagen=9"
+title = "彰化縣資源回收及廚餘細分類項目指引（第 9 頁）"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx?pagen=17"
+title = "彰化縣資源回收及廚餘細分類項目指引（第 17 頁）"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx?pagen=1"
+title = "彰化縣資源回收及廚餘細分類項目指引（第 1 頁）"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx?pagen=14"
+title = "彰化縣資源回收及廚餘細分類項目指引（第 14 頁）"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.hccepb.gov.tw/service-05-detail.php?Qid=15291"
+title = "新竹市環保問與答 · 蛤蜊殼、蝦殼是屬於廚餘類嗎？"
+publisher_published = 2026-08-06
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://recycle.epb.taichung.gov.tw/recying/resource.asp?Page=2"
+title = "臺中市資源回收網 · 資源回收物查詢（第 2 頁）"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://recycle.epb.taichung.gov.tw/recying/resource.asp?Page=12"
+title = "臺中市資源回收網 · 資源回收物查詢（第 12 頁）"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://recycle.epb.taichung.gov.tw/recying/resource.asp?Page=13"
+title = "臺中市資源回收網 · 資源回收物查詢（第 13 頁）"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://recycle.epb.taichung.gov.tw/recying/resource.asp?Page=17"
+title = "臺中市資源回收網 · 資源回收物查詢（第 17 頁）"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://recycle.epb.taichung.gov.tw/recying/resource.asp?Page=19"
+title = "臺中市資源回收網 · 資源回收物查詢（第 19 頁）"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://recycle.epb.taichung.gov.tw/recying/resource.asp?Page=21"
+title = "臺中市資源回收網 · 資源回收物查詢（第 21 頁）"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://recycle.epb.taichung.gov.tw/recying/resource.asp?Page=18"
+title = "臺中市資源回收網 · 資源回收物查詢（第 18 頁）"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.ntepb.gov.tw/faq/Details.aspx?Parser=27%2C9%2C66%2C%2C%2C%2C956"
+title = "南投縣政府環境保護局 · 廚餘分類表"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.puli.gov.tw/Tag/PostDoc?AspxAutoDetectCookieSupport=1&ID=30030"
+title = "埔里鎮公所 · 回收的廚餘中，什麼東西不可放入？"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://ws.hl.gov.tw/Download.ashx?n=6Iqx6JOu57ij55Kw5aKD5L%2Bd6K235bGAIOWHvS5wZGY%3D&u=LzAwMS9VcGxvYWQvNDIyL3JlbGZpbGUvMTA2NzkvMTk2NzM5Lzc3YTJiNDY3LTU4NWMtNGE4Ni1hNGNmLTg2MTEwZjllOWQ1Yi5wZGY%3D#page=2"
+title = "花蓮縣環境保護局｜非洲豬瘟防疫期間廚餘清運規定"
+publisher_published = 2025-10-28
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://web.tainan.gov.tw/epb/News_Content.aspx?n=15914&s=8771818&sms=17505"
+title = "臺南市政府環境保護局｜中秋歡聚零負擔 垃圾分類報你哉"
+publisher_published = 2025-10-03
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://recycle.epb.taichung.gov.tw/recying/resource.asp?Page=3"
+title = "臺中市資源回收網 · 資源回收物查詢（第 3 頁）"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://recycle.epb.taichung.gov.tw/recying/resource.asp?Page=6"
+title = "臺中市資源回收網 · 資源回收物查詢（第 6 頁）"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.chepb.gov.tw/kID/KID05.aspx"
+title = "彰化縣環境保護局 · 資源回收"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.hccepb.gov.tw/news-detail.php?Nid=2841"
+title = "廚餘變堆肥！新竹市全面回收「生、熟廚餘」友善土地永續環境"
+publisher_published = 2022-06-10
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.hccepb.gov.tw/service-05-detail.php?Qid=13796"
+title = "新竹市環保問與答 · 防撞包材及氣泡紙如何回收"
+publisher_published = 2024-07-08
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.hccepb.gov.tw/service-05-detail.php?Qid=11335"
+title = "新竹市環保問與答 · 玻璃魚缸如何處理"
+publisher_published = 2021-03-09
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.hccepb.gov.tw/service-05-detail.php?Qid=15340"
+title = "新竹市環保問與答 · 強化玻璃魚缸及木櫃清運"
+publisher_published = 2026-10-04
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.ntepb.gov.tw/df_ufiles/sub6/11350102-2%E5%8D%97%E6%8A%95%E7%B8%A3%E8%B3%87%E6%BA%90%E5%9B%9E%E6%94%B6%E6%88%90%E6%9E%9C%E7%B5%B1%E8%A8%88%E7%B7%A8%E8%A3%BD%E8%AA%AA%E6%98%8E.pdf#page=2"
+title = "南投縣資源回收成果統計編製說明 · 分類定義（第 2 頁）"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://ncsd.ndc.gov.tw/Fore/News_detail/55be1238-dfff-4db0-aa95-524e9209c4e5"
+title = "臺東縣環保局｜環保代替拋棄並落實分類 環保局結合活動宣導紙餐具回收"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://taitung.forest.gov.tw/0000473"
+title = "臺東縣環保局｜落實垃圾分類及資源回收宣導"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.cna.com.tw/postwrite/chi/409894"
+title = "臺東縣政府｜落實分類 從源頭做起 臺東縣啟動破袋稽查宣導作業"
+publisher_published = 2025-08-18
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://ws.tycg.gov.tw/Download.ashx?n=5Z6D5Zy%2B5YiG6aGe5a6j5bCOLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNjAvcmVsZmlsZS8xOTMyNS8xNTgzNDM0LzU1ODcxNDU2LWIwYzQtNDE2OC1hNDJmLWE4OTNmOGU5YjM2OS5wZGY%3D#page=2"
+title = "桃園市政府環境保護局 · 分開交給我，回收愛地球（第 2 頁）"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.hccepb.gov.tw/service-05-detail.php?Qid=11375"
+title = "新竹市環保問與答 · 家戶網路線如何處理"
+publisher_published = 2021-03-16
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://webws.miaoli.gov.tw/Download.ashx?n=6IuX5qCX57ij6aCt5Lu95biC6LOH5rqQ5Zue5pS25YiG6aGe5oyH5byVLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDU1L3JlbGZpbGUvMTA0NzUvNzQ2NjQyL2Q5Mjg0YjU2LWJmNDAtNDYxZS04ZmM2LTM4ZjRjOTY1YzE1OC5wZGY%3D#page=7"
+title = "苗栗縣頭份市資源回收分類指引（第 7 頁）"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://recycle.tyoem.gov.tw/A_news_Page.aspx?id=314"
+title = "行李箱別亂丟！桃園市環管處教你正確分類"
+publisher_published = 2025-10-23
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://web.tainan.gov.tw/epb/News_Content.aspx?n=15914&s=8749447"
+title = "臺南市政府環境保護局｜搬家季別亂丟 大型家具、行李箱、鏡子這樣處理才對"
+publisher_published = 2025-06-18
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.matsu-news.gov.tw/news/article/212545"
+title = "連江縣環資局｜塑膠廢棄物無法回收再利用 安全帽、行李箱等請丟垃圾車"
+publisher_published = 2023-07-18
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://bjgov.yunlin.gov.tw/News_Content.aspx?n=34628&s=584708"
+title = "雲林縣褒忠鄉公所清潔隊：資源回收處理細項內容"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://linnei.yunlin.gov.tw/ForumList1.aspx?n=6001&s=70321&sms=14296"
+title = "雲林縣林內鄉公所：大型傢俱搬運項目涵蓋哪些？"
+publisher_updated = 2025-03-17
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx"
+title = "臺北市資源回收物品分類指南"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://recycle.epb.taichung.gov.tw/recying/resource.asp"
+title = "臺中市資源回收網 · 資源回收物查詢"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://law.miaoli.gov.tw/GLRSNEWSOUT/LawContent.aspx?id=FL033541"
+title = "苗栗縣一般廢棄物分類回收及清除辦法"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/pubweb/pubwebCP.aspx?dbid=4098713924&ddsPageID=RESOURCEANDRESOURCES"
+title = "環境部 廢塑膠袋回收"
+publisher_published = 2021-01-12
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx?pagen=23"
+title = "彰化縣資源回收及廚餘細分類項目指引（第 23 頁）"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx?pagen=7"
+title = "彰化縣資源回收及廚餘細分類項目指引（第 7 頁）"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.hccepb.gov.tw/service-05-detail.php?Qid=14562"
+title = "新竹市環保問與答 · 布面、塑膠拉桿行李箱如何處理"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.hccepb.gov.tw/service-05-detail.php?Qid=15038"
+title = "新竹市環保問與答 · 軟殼行李箱如何處理"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://recycle.epb.taichung.gov.tw/recying/resource.asp?Page=7"
+title = "臺中市資源回收網 · 資源回收物查詢（第 7 頁）"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://recycle.epb.taichung.gov.tw/recying/resource.asp?Page=11"
+title = "臺中市資源回收網 · 資源回收物查詢（第 11 頁）"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://recycle.epb.taichung.gov.tw/recying/resource.asp?Page=9"
+title = "臺中市資源回收網 · 資源回收物查詢（第 9 頁）"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=10"
+title = "臺北市資源回收物品分類指南（第 10 頁）"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=56"
+title = "臺北市資源回收物品分類指南（第 56 頁）"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=57"
+title = "臺北市資源回收物品分類指南（第 57 頁）"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=63"
+title = "臺北市資源回收物品分類指南（第 63 頁）"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=75"
+title = "臺北市資源回收物品分類指南（第 75 頁）"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=86"
+title = "臺北市資源回收物品分類指南（第 86 頁）"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=93"
+title = "臺北市資源回收物品分類指南（第 93 頁）"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=95"
+title = "臺北市資源回收物品分類指南（第 95 頁）"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=17"
+title = "臺北市資源回收物品分類指南（第 17 頁）"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=27"
+title = "臺北市資源回收物品分類指南（第 27 頁）"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx?pagen=5"
+title = "彰化縣資源回收及廚餘細分類項目指引（第 5 頁）"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://web.tainan.gov.tw/epb/cp.aspx?n=16262"
+title = "臺南市政府環境保護局｜垃圾強制分類專區"
+publisher_published = 2019-01-21
+publisher_updated = 2025-10-02
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.ylepb.gov.tw/form/index-1.asp?Parser=3,3,24,,,,4233,1156,,,2"
+title = "雲林縣環境保護局｜回收分類一覽表"
+publisher_published = 2019-05-16
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://ttepb.taitung.gov.tw/News.aspx?n=15185&sms=13355"
+title = "臺東縣環境保護局｜廢管Q&A"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://ttepb.taitung.gov.tw/News_Content.aspx?n=15185&s=107175"
+title = "臺東縣環境保護局｜哪些是巨大垃圾？"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://ttepb.taitung.gov.tw/News_Content.aspx?n=15185&s=107174"
+title = "臺東縣環境保護局｜如何處理不要的廢傢俱、廢彈簧床、廢樹枝等巨大垃圾？"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.chcg.gov.tw/TSO/shengang/07other/main.aspx?main_id=1759"
+title = "彰化縣伸港鄉公所 · 清潔隊資源回收分類表"
+publisher_updated = 2025-04-08
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://cihtong.yunlin.gov.tw/News_Content.aspx?n=9906&s=436303"
+title = "莿桐鄉公所 電線如何回收"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://recycledpt.com/index.php/faq.html"
+title = "屏東縣政府環境保護局｜資源回收網常見問題"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.govserv.org/TW/Taipei/201905149674016/%E5%98%89%E7%BE%A9%E7%B8%A3%E6%96%B0%E6%B8%AF%E9%84%89%E6%B8%85%E6%BD%94%E9%9A%8A#:~:text=2026%2F08%2F26"
+title = "嘉義縣新港鄉清潔隊｜廚餘分對了，環境更美好！（清潔隊公告轉載）"
+publisher_published = 2026-08-26
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.asusfoundation.org/faq.aspx"
+title = "華碩文教基金會 再生電腦數位培育計畫常見問題"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
+
+[[source]]
+url = "https://www.dep.gov.taipei/News_Content.aspx?n=00CB5204D6AA86C0&s=558A0802F34F8F11&sms=1F1277311DE8F7A5"
+title = "垃圾、資源(廚餘)回收限時收受點"
+publisher = "臺北市政府環境保護局"
+publisher_updated = 2026-04-24
+app_updated = 2026-12-03
+app_checked = 2026-12-03

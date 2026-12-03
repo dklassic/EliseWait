@@ -1,0 +1,15 @@
+schema_version = 1
+id = "durian-rind"
+tags = ["food", "food-scrap", "fruit-parts", "fruit-peel", "plant-fiber"]
+
+[names]
+en = "Durian rind"
+zh-Hant-TW = "榴槤殼"
+
+[aliases]
+en = ["durian shell", "durian husk"]
+zh-Hant-TW = ["榴槤皮", "榴蓮殼", "榴蓮皮"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

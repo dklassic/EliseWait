@@ -1,0 +1,15 @@
+schema_version = 1
+id = "plastic-milk-bottle"
+tags = ["bottle", "container", "drink-container", "food-packaging", "packaging", "plastic", "plastic-bottles", "rigid-packaging"]
+
+[names]
+en = "Plastic milk bottle"
+zh-Hant-TW = "塑膠牛奶瓶"
+
+[aliases]
+en = ["plastic milk jug", "milk jug"]
+zh-Hant-TW = ["鮮奶塑膠瓶"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

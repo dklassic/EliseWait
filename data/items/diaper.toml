@@ -1,0 +1,21 @@
+schema_version = 1
+id = "diaper"
+tags = ["hygiene-products", "personal-care"]
+
+[names]
+en = "Disposable diaper"
+zh-Hant-TW = "紙尿褲"
+
+[aliases]
+en = ["nappy", "disposable nappy", "diaper"]
+zh-Hant-TW = ["尿布", "紙尿片"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []
+
+[taiwanese]
+"尿帕仔" = ["jiō-phè-á", "liō-phè-á"]
+
+[hakka]
+"尿布" = ["ngiau55 bu55", "ngiau33 bu11", "ngiau53 bu53", "ngiau24 bu53", "neeu55 bu31"]

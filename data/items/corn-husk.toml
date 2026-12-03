@@ -1,0 +1,15 @@
+schema_version = 1
+id = "corn-husk"
+tags = ["food", "food-scrap", "plant-fiber"]
+
+[names]
+en = "Corn husk"
+zh-Hant-TW = "玉米葉"
+
+[aliases]
+en = ["corn husks", "corn leaves"]
+zh-Hant-TW = ["玉米外葉", "玉米苞葉"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

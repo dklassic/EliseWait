@@ -1,0 +1,15 @@
+schema_version = 1
+id = "paper-cup"
+tags = ["container", "drink-container", "food-packaging", "packaging", "paper", "paper-tableware", "tableware"]
+
+[names]
+en = "Paper cup"
+zh-Hant-TW = "紙杯"
+
+[aliases]
+en = ["paper coffee cup", "paper drink cup"]
+zh-Hant-TW = ["紙飲料杯", "咖啡紙杯"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

@@ -1,0 +1,15 @@
+schema_version = 1
+id = "plastic-straw"
+tags = ["food-utensil", "plastic", "tableware"]
+
+[names]
+en = "Plastic straw"
+zh-Hant-TW = "塑膠吸管"
+
+[aliases]
+en = ["plastic drinking straw", "disposable plastic straw"]
+zh-Hant-TW = ["飲料塑膠吸管", "一次性塑膠吸管"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

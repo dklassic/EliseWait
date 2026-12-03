@@ -1,0 +1,280 @@
+area = "miaoli"
+reviewed = 2026-12-03
+verdicts_from = 2026-12-03
+
+[[choice]]
+id = "paper"
+tags = ["paper"]
+label = { zh-Hant-TW = "紙張、紙板或餐飲紙容器", en = "Paper, cardboard or a paper food container" }
+source_url = "https://law.miaoli.gov.tw/GLRSNEWSOUT/LawContent.aspx?id=FL033541&media=print"
+
+[[choice]]
+id = "plain-paper"
+tags = ["paper", "plain-paper"]
+parent = "paper"
+label = { zh-Hant-TW = "普通紙張或紙板", en = "Plain paper or cardboard" }
+guidance = { zh-Hant-TW = "一般紙張與紙板於所在地資源回收日交清潔隊，鋁箔包及紙容器另按容器類分類。", en = "Separate waste paper and give it to the township recycling truck on a recycling day. Foil-lined cartons and paper containers form a separate material group." }
+source_url = "https://law.miaoli.gov.tw/GLRSNEWSOUT/LawContent.aspx?id=FL033541&media=print"
+action = "trucks"
+stream = "recycling"
+match_tags = ["plain-paper"]
+
+[[choice]]
+id = "paper-container"
+tags = ["paper", "paper-tableware", "food-packaging"]
+parent = "paper"
+label = { zh-Hant-TW = "免洗紙杯、紙碗或紙餐盒", en = "Disposable paper cup, bowl or food box" }
+guidance = { zh-Hant-TW = "清掉剩食、擦淨紙餐具後分類堆疊，再交給所在地清潔隊或回收商。", en = "Remove leftover food, wipe the paper tableware clean and stack it. Hand it to the local cleaning team or a recycler." }
+source_url = "https://www.miaoli.gov.tw/News_Content2.aspx?n=285&s=750360"
+action = "trucks"
+stream = "recycling"
+match_tags = ["paper-tableware", "drink-cartons"]
+
+[[choice]]
+id = "food"
+tags = ["food"]
+label = { zh-Hant-TW = "剩食、果核或硬殼", en = "Leftovers, fruit pits or hard shells" }
+source_url = "https://www.miaoli.gov.tw/News_Content2.aspx?n=285&s=871558"
+
+[[choice]]
+id = "food-scraps"
+tags = ["food", "food-scrap", "vegetable"]
+parent = "food"
+label = { zh-Hant-TW = "蔬菜或煮熟的剩食", en = "Vegetables or cooked leftovers" }
+guidance = { zh-Hant-TW = "未經烹煮的蔬果與軟果皮、茶葉渣及咖啡渣交生廚餘。將西瓜皮、柚子皮與果核取出，這些另外歸一般垃圾。", en = "Use raw food waste for uncooked vegetables, fruit, soft peels and loose tea or coffee grounds. Set watermelon and pomelo rinds and hard pits aside for general garbage." }
+source_url = "https://www.miaoli.gov.tw/News_Content2.aspx?n=285&s=871558"
+action = "trucks"
+stream = "food"
+listed_items = ["tea-leaves", "coffee-grounds", "orange-peel", "pear", "grape"]
+items = ["banana-peel"]
+match_tags = ["soft-fruit", "raw-leaves", "raw-vegetables"]
+
+[[choice]]
+id = "food-excluded"
+tags = ["food", "food-scrap", "fruit-parts", "shells", "bones"]
+parent = "food"
+label = { zh-Hant-TW = "硬殼、果核或骨頭", en = "Hard shells, fruit pits or bones" }
+guidance = { zh-Hant-TW = "縣府分類表將西瓜皮及柚子皮列為硬果皮，與骨頭、海鮮殼、蛋殼、果核、纖維殼葉、蔗渣及茶包袋一同交一般垃圾。", en = "Use general garbage for the county’s listed hard fruit peels, including watermelon and pomelo rind. Bones, seafood shells, eggshells, hard pits, fibrous husks, cane pulp and used tea bags also belong here." }
+source_url = "https://www.miaoli.gov.tw/News_Content2.aspx?n=285&s=871558"
+action = "trucks"
+stream = "general"
+listed_items = ["animal-bones", "clam-shell", "oyster-shell", "shrimp-shell", "crab-shell", "fish-bones", "mango-stone", "watermelon-rind", "pomelo-peel", "coconut-shell", "durian-rind", "corn-cob", "pineapple-crown", "corn-husk", "bamboo-shoot-husk", "sugarcane-pulp", "dumpling-leaf", "tea-bag", "eggshell"]
+items = ["peanut-shell"]
+
+[[choice]]
+id = "packaging"
+tags = ["packaging"]
+label = { zh-Hant-TW = "小型玻璃容器、鐵罐或鋁罐", en = "Small glass containers, iron tins or aluminium cans" }
+guidance = { zh-Hant-TW = "小型玻璃瓶罐、鐵鋁罐按材質分開，在當地回收日交清潔隊，或送至有相應標示的回收站。", en = "Separate small bottles, jars and metal cans and hand them to the township recycling crew on the local recycling day. You can also use an appropriately labelled recycling station." }
+source_url = "https://law.miaoli.gov.tw/GLRSNEWSOUT/LawContent.aspx?id=FL033541&media=print"
+action = "trucks"
+stream = "recycling"
+match_tags = ["food-glass-bottles", "metal-cans"]
+
+[[choice]]
+id = "batteries"
+tags = ["batteries", "energy-storage"]
+label = { zh-Hant-TW = "家用乾電池", en = "Household dry batteries" }
+guidance = { zh-Hant-TW = "廢乾電池分開收集，交鄉鎮市清潔隊或收受廢電池的販售點。", en = "Take used dry cells to the township recycling crew or an appropriate retailer collection point. Keep them separate from the household garbage bag." }
+source_url = "https://law.miaoli.gov.tw/GLRSNEWSOUT/LawContent.aspx?id=FL033541&media=print"
+action = "trucks"
+stream = "recycling"
+match_tags = ["batteries"]
+
+[[choice]]
+id = "appliances"
+tags = ["appliance", "large-appliances"]
+label = { zh-Hant-TW = "家用大型電器", en = "A large domestic appliance" }
+guidance = { zh-Hant-TW = "冰箱、洗衣機、冷暖氣機或電視，先洽所在地清潔隊約定收運後再搬出，也可洽原販賣業者辦理回收。", en = "For a refrigerator, washer, air conditioner or television, ask the local cleaning team to arrange collection before moving it outside. Returning it through the original retailer is another option." }
+source_url = "https://law.miaoli.gov.tw/GLRSNEWSOUT/LawContent.aspx?id=FL033541&media=print"
+action = "bulky"
+stream = "recycling"
+listed_items = ["refrigerator", "washing-machine", "television", "air-conditioner"]
+action_kind = "booking"
+
+[[choice]]
+id = "plastic"
+tags = ["plastic"]
+label = { zh-Hant-TW = "小型塑膠餐飲容器", en = "Small plastic food or drink containers" }
+guidance = { zh-Hant-TW = "寶特瓶、PE 或 PP 的小型塑膠容器可在所在地回收日交清潔隊。不確定材質的複合包裝請先向清潔隊確認。", en = "Give rigid PET drink bottles and PE or PP containers to the township recycling crew on its collection day. For an unlabelled composite package, check the material with the crew." }
+source_url = "https://law.miaoli.gov.tw/GLRSNEWSOUT/LawContent.aspx?id=FL033541&media=print"
+action = "trucks"
+stream = "recycling"
+match_tags = ["plastic-bottles", "plastic-trays"]
+
+[[choice]]
+id = "bulky"
+tags = ["furniture", "home-furnishing"]
+label = { zh-Hant-TW = "大型家戶家具或床墊", en = "Large household furniture or a mattress" }
+guidance = { zh-Hant-TW = "與家具所在地鄉鎮市清潔隊約定清運時間，確認所需準備與放置地點。", en = "Make an appointment with the cleaning team in the township where the furniture is located. Confirm what to prepare and where to place it." }
+source_url = "https://law.miaoli.gov.tw/GLRSNEWSOUT/LawContent.aspx?id=FL033541&media=print"
+action = "bulky"
+stream = "bulky"
+match_tags = ["furniture"]
+action_kind = "booking"
+
+[[choice]]
+id = "cooked-leftovers"
+tags = ["food", "food-scrap"]
+parent = "food"
+label = { zh-Hant-TW = "熟食與豆製品", en = "Cooked leftovers and tofu" }
+guidance = { zh-Hant-TW = "去掉外包裝後，將米飯、麵條、豆腐或煮熟食材交熟廚餘。", en = "Remove packaging and place cooked rice, noodles, tofu and cooked food in the cooked-food stream." }
+source_url = "https://www.miaoli.gov.tw/News_Content2.aspx?n=285&s=871558"
+stream = "food"
+listed_items = ["cooked-rice", "noodles", "tofu"]
+items = []
+
+[[choice]]
+id = "glass-and-metal"
+tags = ["glass", "metal", "metal-wares", "tableware"]
+label = { zh-Hant-TW = "玻璃用品與金屬器具", en = "Glassware and metal utensils" }
+source_url = "https://law.miaoli.gov.tw/GLRSNEWSOUT/LawContent.aspx?id=FL033541"
+
+[[choice]]
+id = "metal-articles"
+tags = ["metal", "metal-wares"]
+parent = "glass-and-metal"
+label = { zh-Hant-TW = "金屬容器及金屬用品", en = "Metal containers and utensils" }
+guidance = { zh-Hant-TW = "清空容器並去除異材質附件，將金屬罐及可回收金屬用品交回收。", en = "Empty containers, separate non-metal fittings and hand the cans and accepted metal articles to recycling." }
+source_url = "https://law.miaoli.gov.tw/GLRSNEWSOUT/LawContent.aspx?id=FL033541&media=print"
+stream = "recycling"
+listed_items = ["steel-food-can", "aluminum-can"]
+match_tags = ["metal-cans"]
+items = ["cast-iron-pan", "aluminum-pot", "aluminum-basin", "steel-food-container", "steel-biscuit-tin", "milk-powder-tin"]
+
+[[choice]]
+id = "electronics-and-media"
+tags = ["electronics", "lighting", "optical-media"]
+label = { zh-Hant-TW = "資訊設備、燈具與光碟", en = "Computers, lamps and optical discs" }
+source_url = "https://law.miaoli.gov.tw/GLRSNEWSOUT/LawContent.aspx?id=FL033541"
+
+[[choice]]
+id = "information-equipment"
+tags = ["electronics", "communication-equipment"]
+parent = "electronics-and-media"
+label = { zh-Hant-TW = "電腦設備、手機及配件", en = "Computers, phones and accessories" }
+guidance = { zh-Hant-TW = "清除個人資料後，將指引收受的設備與配件分開交回收。", en = "Erase personal data and hand the accepted equipment and accessories to recycling separately." }
+source_url = "https://law.miaoli.gov.tw/GLRSNEWSOUT/LawContent.aspx?id=FL033541&media=print"
+stream = "recycling"
+match_tags = ["computers"]
+items = ["mouse"]
+
+[[choice]]
+id = "lighting-media"
+tags = ["electronics", "lighting", "optical-media"]
+parent = "electronics-and-media"
+label = { zh-Hant-TW = "燈管、燈泡與光碟片", en = "Lamps and optical discs" }
+guidance = { zh-Hant-TW = "將光源保護好，與光碟分開交資源回收。", en = "Protect lamps from breakage and hand them over separately from optical discs for recycling." }
+source_url = "https://www.miaoli.gov.tw/News_Content2.aspx?n=285&s=968666"
+stream = "recycling"
+listed_items = ["compact-disc"]
+match_tags = ["lamps"]
+
+[[choice]]
+id = "ordinary-container-glass"
+tags = ["glass", "container"]
+parent = "glass-and-metal"
+label = { zh-Hant-TW = "一般玻璃瓶罐與盛裝容器", en = "Ordinary container glass" }
+guidance = { zh-Hant-TW = "倒空瓶罐、清除殘蠟或食物，拆除塑膠與金屬配件。普通玻璃容器包妥交資源回收車。", en = "Empty the container, remove wax or food and take off non-glass fittings. Wrap ordinary container glass for recycling." }
+source_url = "https://law.miaoli.gov.tw/GLRSNEWSOUT/LawContent.aspx?id=FL033541&media=print"
+stream = "recycling"
+items = ["glass-baby-bottle", "glass-candle-jar", "glass-food-container"]
+
+[[choice]]
+id = "nonpackaging"
+tags = ["plastic", "rubber"]
+label = { zh-Hant-TW = "塑膠、橡膠與複合材質用品", en = "Plastic and rubber goods and mixed materials" }
+source_url = "https://law.miaoli.gov.tw/GLRSNEWSOUT/LawContent.aspx?id=FL033541"
+
+[[choice]]
+id = "resin-plastics"
+tags = ["plastic"]
+parent = "nonpackaging"
+label = { zh-Hant-TW = "單一材質 PE、PP 等塑膠用品", en = "Articles made of one listed plastic" }
+guidance = { zh-Hant-TW = "縣府收 PET、PE、PVC、PP、PS 容器及製品。乾淨且可確認是單一上述材質的袋子、軟管及保護套可依此交回收。", en = "The ordinance includes PET, PE, PVC, PP and PS containers and articles. Recycle clean bags, tubing and protective packaging made solely of one of these plastics." }
+source_url = "https://law.miaoli.gov.tw/GLRSNEWSOUT/LawContent.aspx?id=FL033541&media=print"
+stream = "recycling"
+items = ["bubble-wrap", "fruit-foam-net", "plastic-hose", "plastic-showerhead", "plastic-bag"]
+condition = "single-material"
+condition_names = { zh-Hant-TW = "乾淨、單一且可辨識回收塑膠", en = "Clean and made of one listed resin" }
+
+[[choice]]
+id = "laminate-reject"
+tags = ["plastic", "flexible-packaging", "components"]
+parent = "nonpackaging"
+label = { zh-Hant-TW = "無法分離的混合材質", en = "Inseparable mixed materials" }
+guidance = { zh-Hant-TW = "塑膠項目只列指定材質，附鋁箔的複合包裝、鍍層或無法拆開的混合配件按一般垃圾交付。", en = "The ordinance defines the accepted plastics by resin. Laminated packaging, plated fittings and items with inseparable mixed materials fall under residual household garbage." }
+source_url = "https://law.miaoli.gov.tw/GLRSNEWSOUT/LawContent.aspx?id=FL033541&media=print"
+stream = "general"
+items = ["detergent-refill-pouch", "phone-case", "plastic-showerhead", "plastic-bag"]
+condition = "mixed"
+condition_names = { zh-Hant-TW = "複合材質", en = "Inseparable mixed materials" }
+
+[[choice]]
+id = "rubber-textiles"
+tags = ["clothing", "footwear"]
+parent = "nonpackaging"
+label = { zh-Hant-TW = "橡膠鞋或複合布面雨衣", en = "Rubber boots or laminated rainwear" }
+guidance = { zh-Hant-TW = "法規公開收受的塑膠樹脂未含硫化橡膠，複合布料亦不屬單一可回收塑膠。這些材質的破損雨具交一般垃圾。", en = "The ordinance specifies which plastics are accepted. Unusable vulcanised rubber footwear and inseparable laminated rainwear fall into residual household garbage." }
+source_url = "https://law.miaoli.gov.tw/GLRSNEWSOUT/LawContent.aspx?id=FL033541&media=print"
+stream = "general"
+items = ["rain-boots", "raincoat"]
+condition = "reusable"
+condition_names = { zh-Hant-TW = "橡膠或複合布料", en = "Rubber or laminated textile" }
+
+[[choice]]
+id = "toufen-household"
+tags = ["luggage", "household-equipment"]
+label = { zh-Hant-TW = "頭份市的行李箱與兒童自行車", en = "Suitcases and children’s bicycles in Toufen" }
+source_url = "https://law.miaoli.gov.tw/GLRSNEWSOUT/LawContent.aspx?id=FL033541"
+
+[[choice]]
+id = "toufen-suitcase"
+tags = ["luggage"]
+parent = "toufen-household"
+label = { zh-Hant-TW = "單一行李箱", en = "One suitcase" }
+guidance = { zh-Hant-TW = "頭份市分類表列每只行李箱可交資源回收車，請先清空。", en = "Toufen’s local guide accepts one suitcase on the recycling truck. Empty it before handoff." }
+source_url = "https://webws.miaoli.gov.tw/Download.ashx?n=6IuX5qCX57ij6aCt5Lu95biC6LOH5rqQ5Zue5pS25YiG6aGe5oyH5byVLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDU1L3JlbGZpbGUvMTA0NzUvNzQ2NjQyL2Q5Mjg0YjU2LWJmNDAtNDYxZS04ZmM2LTM4ZjRjOTY1YzE1OC5wZGY%3D#page=7"
+stream = "recycling"
+listed_items = ["suitcase"]
+condition = "one-case"
+condition_names = { zh-Hant-TW = "單一行李箱", en = "One suitcase" }
+district = "頭份市"
+
+[[choice]]
+id = "toufen-child-bike"
+tags = ["household-equipment"]
+parent = "toufen-household"
+label = { zh-Hant-TW = "頭份市二十吋以下兒童自行車", en = "Toufen children’s bicycles up to 20 inches" }
+guidance = { zh-Hant-TW = "頭份市接受二十吋以下（含）的兒童自行車或滑步車，可直接交資源回收車。", en = "Toufen accepts children’s bicycles up to and including 20 inches and balance bikes on the recycling truck." }
+source_url = "https://webws.miaoli.gov.tw/Download.ashx?n=6IuX5qCX57ij6aCt5Lu95biC6LOH5rqQ5Zue5pS25YiG6aGe5oyH5byVLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDU1L3JlbGZpbGUvMTA0NzUvNzQ2NjQyL2Q5Mjg0YjU2LWJmNDAtNDYxZS04ZmM2LTM4ZjRjOTY1YzE1OC5wZGY%3D#page=7"
+stream = "recycling"
+listed_items = ["bicycle"]
+condition = "child"
+condition_names = { zh-Hant-TW = "二十吋以下兒童車", en = "Child bike up to 20 inches" }
+district = "頭份市"
+
+[[choice]]
+id = "cooked-meat"
+tags = ["food", "meat"]
+parent = "food"
+label = { zh-Hant-TW = "已煮熟的肉類", en = "Cooked meat" }
+guidance = { zh-Hant-TW = "苗栗縣家戶表列煮熟的雞、豬、魚肉與肉類加工品為熟廚餘，去掉骨頭再交付。", en = "The county table lists cooked chicken, pork, fish and processed meat as cooked food waste. Remove the bones before handoff." }
+source_url = "https://www.miaoli.gov.tw/News_Content2.aspx?n=285&s=871558"
+stream = "food"
+listed_items = ["meat-scraps"]
+condition = "cooked"
+condition_names = { zh-Hant-TW = "已煮熟的肉類", en = "Cooked meat" }
+
+[[choice]]
+id = "raw-meat"
+tags = ["food", "meat"]
+parent = "food"
+label = { zh-Hant-TW = "生肉或內臟", en = "Uncooked meat or organs" }
+guidance = { zh-Hant-TW = "苗栗的生廚餘只列蔬果、茶渣和咖啡渣，肉類列在煮熟後欄位。生肉先洽所在地清潔隊確認收運。", en = "Miaoli’s raw-food list covers produce and brewing grounds. Its meat entry applies to cooked leftovers. Check raw meat with the township crew." }
+source_url = "https://www.miaoli.gov.tw/News_Content2.aspx?n=285&s=871558"
+stream = "check"
+match_tags = ["meat"]
+action_kind = "consult"
+condition = "raw"
+condition_names = { zh-Hant-TW = "生肉或內臟", en = "Uncooked meat or organs" }

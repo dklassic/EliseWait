@@ -1,0 +1,77 @@
+# Contributing to Elise, Wait!
+
+## Improve a search result
+
+On GitHub, open the item under `data/items/` and use the pencil to propose an edit. In a build linked to its GitHub repository, **改善這筆資料 / Edit this item** opens the same file from the item detail. Keep the filename and `id` stable when changing wording. For a new item, copy an existing TOML file and use a new lowercase, hyphenated English ID. [Editable PET bottle example](data/items/pet-bottle.toml)
+
+| Field | What belongs here |
+| --- | --- |
+| `tags` | Stable material, form or use tags written at the top of the item file. Choose the relevant IDs from the bilingual vocabulary. |
+| `[names]` | The displayed name in Taiwan Traditional Chinese (`zh-Hant-TW`) and English (`en`). Keep material or part in the name when it changes the answer. |
+| `[aliases]` | Other correct names, common plurals and mixed-script forms. The same alias can identify several items. Residents can choose among them. |
+| `[common_typos]` | Attested misspellings per language. These appear as labeled suggestions. Keep both language arrays, including empty ones. |
+| `[zhuyin]` | Optional reviewed pronunciations for a Chinese name or alias. Give one space-separated syllable per character, including tones. A pronunciation for `行動電話` can specify the intended reading of `行`. |
+| `[taiwanese]` / `[hakka]` | Optional dictionary headwords and their reviewed romanizations. For instance, `"菝仔" = ["pua̍t-á", "pa̍t-á"]` belongs under `[taiwanese]` on the guava item. Place accepted spellings such as 拔辣 in the Chinese alias list. [Sources and matching](docs/item-search.md#taiwanese-and-hakka-lookup) |
+
+For example, `寶特瓶` and `PET bottle` are the two displayed names, `PET瓶` is an alias, and `保特瓶` is a recorded typo. The tests hold out `保特平`, `寶特貧` and `臉棚` to exercise the phonetic engine. Supply another real query and the expected item in your pull request. Include a separate example if a similar query should lead to a different item, such as `PET瓶蓋`.
+
+## Add or change local instructions
+
+Edit `data/rules/<area>.toml` for an item-specific ruling. Each dictionary item needs sourced coverage in every municipality. An item can also be covered by a local guide choice or a national reference on a material the local publication leaves unspecified. Cite the municipal page, give the official collection or booking link, and write the preparation steps in both languages. Check exactly which residents, materials and subdivisions the authority covers. Taipei and New Taipei classify bamboo shoot husks differently. [Taipei rules](data/rules/taipei.toml) · [New Taipei rules](data/rules/new-taipei.toml)
+
+Use optional `condition` and bilingual `condition_names` for choices such as clean or soiled plastic. Optional `district` and `village` IDs narrow a row geographically. A village requires its parent district. Set `covers_subareas = true` at file or row level when the publisher extends its guidance to subdivisions. Row-level coverage overrides the file setting. The resolver keeps alternative answers when more location or condition detail is needed.
+
+Use Taiwan local dates (`YYYY-MM-DD`) for `reviewed`, `effective_from` and `effective_to`. Effective dates are inclusive. Explicit collection `days` use 1 for Monday through 7 for Sunday. Leave them unspecified for route-dependent service, booking, or drop-off. Use `action_kind = "dropoff"` for a designated return channel such as manufacturer take-back. Use `data/calendars/` for ordinary schedules and dated changes. Add a bilingual `[[district]]` when local service differs. A named route or stop sample uses `route_dependent = true` and a scope naming that service. Use `partial_week = true` when other weekdays are unverified. Use `[[district.exception]]` for a temporary replacement or suspension and `[[district.event]]` for an additional event alongside regular service. Include the source URL and effective dates for a limited trial. [Calendar examples and official evidence](docs/collection-calendar-survey.md)
+
+Use `data/stop-corrections/` when a newer municipal timetable updates a weekly dataset. Record the original weekdays, address and time, the revised weekdays, publication date and supporting page. The importer checks these against each new release before applying them. Change capability flags in `data/areas.toml` when the area has verified data for the feature.
+
+Describe the change's source, geographic scope and effective date in the pull request. Review both translations and the next action from the resident’s point of view. Language, phonetic and local disposal changes benefit from review by speakers and people familiar with the locality.
+
+For bulky waste pickup, edit the city's or county's file in [data/bulky](data/bulky). Record the review date, official sources and bilingual preparation and pickup instructions. In each `[[channel]]`, use `online` for a service that accepts requests, `phone` for a callable number, `in_person` for an office visit, and `directory` for a reference or contact list. Explain whether a phone line books pickups or gives advice. Set `district` and `district_en` on township-specific contacts, or `exclude_districts` on a service with published exceptions. The app reads these entries locally. A municipal booking link opens only when a resident chooses it. Use shared item types to connect a dictionary entry to the bulky guide and add a local `[[item_rule]]` when the procedure differs by item or township. [Item types](data/bulky-types.toml) · [Examples and official sources](docs/bulky-waste.md)
+
+For guided item lookups and unlisted searches, edit [the municipality’s sorting guide](data/sorting-guides). A `[[choice]]` has a stable `id` and bilingual `label`. Set `parent` to nest a material, condition or locality under another choice. A final choice needs bilingual `guidance` and a `source_url` listed in the source records. Keep the instruction short and name any township restriction. Add `action = "bulky"` or `"trucks"` when that service is the next step. If a booking instruction applies to one township, set `action_district` to the district name from its bulky service contacts. Update the guide’s `reviewed` date when verifying its rules. Keep `verdicts_from` as the start of documented item coverage. Use a dated item rule for a documented change. If a municipality defines its own complete set of condition choices for an item, include its ID in the guide’s `complete_conditions` list.
+
+Every guide choice has `tags` describing its topic. Residents can follow these tags to other items and guide sections in the same jurisdiction. A final choice with a sourced verdict uses `stream`. Add `match_tags` when the publication covers a class of items. For example, a rule with `match_tags = ["soft-fruit", "raw-leaves"]` applies to an item carrying either tag. Adding a fruit to the dictionary then connects it to each jurisdiction’s published rule for soft fruit. Keep tags intrinsic to the object. Record cleanliness, township and effective dates on the rule when they change the answer. [Bilingual tag vocabulary](data/item-tags.toml) · [Guava entry](data/items/guava.toml)
+
+Use `listed_items` for the items explicitly named by the publication. Use `items` for a narrower inference where the evidence supports only specific items. Each such item must share a characteristic with the choice’s `tags` or `match_tags`. Within a locality and condition, a named item takes priority over a narrow inference, which takes priority over a class-wide match. Standalone item rules in `data/rules/` also carry the relevant subset of the item’s tags. Local sources take priority over national guidance. The original bilingual instructions and citations belong on the rule. Use `action_kind = "consult"` when the handoff needs confirmation and a `check` verdict when the collection stream itself depends on local confirmation. [Municipal sorting guides](data/sorting-guides) · [National material guidance](data/national-sorting.toml)
+
+## Run the release checks
+
+The repository pins Rust and its WebAssembly target in `rust-toolchain.toml`. With Rustup available, run the following from the repository root. The validator uses the committed municipal snapshots.
+
+```sh
+cargo run --locked -p trash-data -- validate
+cargo test --locked --workspace
+cargo test --locked -p trash-core --test search -- --nocapture
+```
+
+The third command reports top-three recall with the phonetic matcher enabled and disabled. For the browser run, install Node 24, Chrome or Chromium, Python 3.11 or newer, and the matching Wasm tools.
+
+```sh
+cargo install --locked wasm-bindgen-cli --version "$(python3 scripts/wasm-bindgen-version.py)"
+CARGO_TARGET_WASM32_UNKNOWN_UNKNOWN_RUNNER=wasm-bindgen-test-runner cargo test --locked -p trash-core --target wasm32-unknown-unknown --tests
+./scripts/build-web.sh
+node --test tests/*.test.mjs
+```
+
+Use `CHROME_BIN` for a Chrome executable outside the usual macOS or Linux location. The browser audit starts a temporary local server, loads the release index in both interface languages, checks unfinished and committed IME input, and compares city guidance after the resident selects an item. To explore your edit, serve `dist/` with `python3 -m http.server --directory dist 8000` and open localhost on port 8000.
+
+For a dictionary contribution, include the affected queries, what the current app finds, and the expected result. To compare branches, run the same queries in both local builds and include the observed change in the pull request. Mention another item sharing the same alias so reviewers can verify the chooser.
+
+## Review sources and versions
+
+Edit the authored TOML and keep `schema_version = 1` for compatible changes. The build generates the search index and offline manifest from these files. A change to the wire format needs coordinated updates to the Rust reader and serializer, CLI, browser, fixtures and version checks. The build’s content digest versions the offline assets.
+
+Pronunciation patterns are editable in `data/search/zhuyin.toml`. Each initial or final pair applies in both directions. Cover committed Han, directly typed Zhuyin, competing exact matches and an unrelated query in tests when proposing a change. To replace the pinned CNS character table, record the publisher's version and checksums and regenerate it with the offline converter. [Pronunciation provenance and reproduction](data/search/CNS.md)
+
+Record each official evidence URL once in [data/source-records.toml](data/source-records.toml). The release build checks that the sources used by sorting rules, bulky services, schedules and local directories have records. Use Taiwan civil dates for the following fields.
+
+| Field | What to record |
+| --- | --- |
+| `publisher_published` / `publisher_updated` | Use the article’s stated publication and revision dates, when available. If the publication gives only the year and month, use `publisher_publication_month = "YYYY-MM"`. Omit a date if only a site footer or a retrieval date is available. For a dated file or dataset catalogue, set `date_basis` to `resource` or `catalog` respectively. |
+| `app_updated` | The day the guide adopted the source or last changed its use of the information. Bump it when correcting guidance derived from this source. |
+| `app_checked` | The day someone last reviewed the source for this guide. An unchanged review advances this date alone. |
+
+For an approved snapshot, the build also reads the last import and the most recent successful check from `data/snapshots/`. The source screen identifies the imported file. Editorial pages stay on manual review unless their registry policy permits automated retrieval.
+
+For a municipal feed contribution, update `data/sources.toml` with the publisher, exact resource, evidence for machine access, reuse terms, attribution and allowed hosts. Review the proposed adapter and a representative fixture. The weekly job fetches only eligible registry resources and proposes changed snapshots and successful check times for review. Pull-request checks use local data. Source policy or endpoint changes need maintainer review before they enter the default branch. [Source registry](data/sources.toml) · [Weekly refresh workflow](.github/workflows/weekly.yml)

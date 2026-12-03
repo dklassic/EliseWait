@@ -1,0 +1,15 @@
+schema_version = 1
+id = "metal-hanger"
+tags = ["household-goods", "metal", "metal-wares"]
+
+[names]
+en = "Metal clothes hanger"
+zh-Hant-TW = "金屬衣架"
+
+[aliases]
+en = ["wire hanger"]
+zh-Hant-TW = ["鐵衣架", "鐵絲衣架"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

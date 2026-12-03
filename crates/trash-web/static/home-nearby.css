@@ -1,0 +1,104 @@
+.nearby-visits {
+  list-style: none;
+  padding: 0;
+  margin: .5rem 0;
+}
+.nearby-visits li {
+  display: grid;
+  grid-template-columns: minmax(6.1rem, max-content) minmax(0, 1fr);
+  gap: .8rem;
+  border-top: 1px solid var(--line, #d6dfd6);
+  padding: .7rem 0;
+}
+.nearby-visits small {
+  display: block;
+  color: var(--muted, #48564e);
+}
+.nearby-visits a {
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+.nearby-when { font-variant-numeric: tabular-nums; }
+.nearby-stop > small { margin-top: .25rem; }
+.home-overview .home-nearby { background: #f2f6eb; }
+.home-nearby summary { cursor: pointer; color: var(--green); }
+.home-point-prompt {
+  max-width: 38ch;
+  color: var(--muted);
+  line-height: 1.55;
+  margin: .65rem 0 1rem;
+}
+.home-point-link, #nearby-full {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  margin-top: .8rem;
+  font-size: .9rem;
+  font-weight: 650;
+}
+.home-nearby > .home-point-link:first-child { margin: 0 0 1rem; }
+#home-nearby-results > p, [data-visits] > p {
+  margin-top: .65rem;
+  color: var(--muted);
+  line-height: 1.45;
+}
+#nearby-next { margin: .55rem 0 1rem; }
+#nearby-next > li {
+  display: block;
+  border: 0;
+  padding: 0;
+}
+#nearby-next .nearby-when {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .35rem .8rem;
+  margin-bottom: .55rem;
+}
+#nearby-next .nearby-when strong {
+  font: 700 clamp(1.8rem, 3.6vw, 3rem)/1.1 var(--display);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.035em;
+}
+.nearby-countdown {
+  display: inline-flex;
+  align-items: center;
+  gap: .3em;
+  border-radius: 1em;
+  padding: .25em .65em;
+  background: #dceac8;
+  color: #244c33;
+  font-size: .88rem;
+  font-weight: 650;
+}
+#nearby-next .nearby-stop > a { font-size: 1.1rem; }
+.nearby-alternatives {
+  border-block: 1px solid var(--line);
+  padding-block: .65rem;
+}
+.nearby-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+}
+.nearby-tools details[open] { flex-basis: 100%; }
+.nearby-origin, .nearby-sources { margin-top: .65rem; font-size: .88rem; }
+.nearby-origin small, .nearby-origin button { margin-top: .5rem; }
+.nearby-origin small { display: block; color: var(--muted); }
+.nearby-sources p { margin-block: .4rem; }
+#nearby-distance { width: 8em; }
+@media (max-width: 420px) {
+  .nearby-visits li { grid-template-columns: minmax(0, 1fr); gap: .25rem; }
+}
+.pickup-reminder { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin-top: .5rem; }
+.pickup-reminder label { display: inline-flex; align-items: center; gap: .35rem; }
+.pickup-reminder select { width: auto; }
+.pickup-reminder small:not(:empty) { flex-basis: 100%; }
+.pickup-reminder fieldset, .reminder-advance { flex-basis: 100%; min-width: 0; }
+.reminder-day { display: grid; grid-template-columns: 5.75rem 1fr; gap: .4rem; padding: .3rem 0; }
+.reminder-day label { display: flex; }
+.reminder-day input[type="radio"] { width: auto; flex-shrink: 0; }
+.reminder-advance input[type="number"] { width: 5.5em; }
+.reminder-presets { display: flex; flex-wrap: wrap; gap: .3rem; margin: .4rem 0; }
+.reminder-advance [data-weekly] { width: auto; }
+.reminder-advance label:has([data-weekly]) { display: flex; margin-bottom: .5rem; }

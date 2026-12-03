@@ -1,0 +1,18 @@
+schema_version = 1
+id = "bamboo-shoot-husk"
+tags = ["food", "food-scrap", "plant-fiber"]
+
+[names]
+en = "Bamboo shoot husk"
+zh-Hant-TW = "筍殼"
+
+[aliases]
+en = ["bamboo shoot husks", "bamboo shoot peel"]
+zh-Hant-TW = ["竹筍殼", "筍皮"]
+
+[common_typos]
+en = []
+zh-Hant-TW = ["荀殼"]
+
+[zhuyin]
+"筍殼" = ["ㄙㄨㄣˇ ㄎㄜˊ"]

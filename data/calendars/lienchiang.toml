@@ -1,0 +1,108 @@
+area = "lienchiang"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=ROUTE"
+scope = { zh-Hant-TW = "請選擇鄉鎮市查看已核對的班表，依標示的路線與站點為準。", en = "Choose a township or city. Each timetable identifies the routes or stops it covers." }
+
+[[district]]
+name = "南竿鄉"
+name_en = "Nangan Township"
+weekdays = [1, 2, 3, 4, 5, 6]
+streams = ["garbage", "food", "recycling"]
+partial_week = false
+route_dependent = true
+source_url = "https://www.nankan.gov.tw/chhtml/Detail/2221?mcid=99595"
+scope = { zh-Hant-TW = "晚間垃圾及廚餘週一至六收運。資收週一三五六。例如仁愛村舊市場路口 18:55。", en = "Evening garbage and food pickups run Mon–Sat. Recycling runs Mon/Wed/Fri/Sat. 仁愛村舊市場路口, 18:55." }
+
+[[district.weekday_service]]
+days = [2, 4]
+streams = ["garbage", "food"]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6971441633"
+scope = { zh-Hant-TW = "晚間垃圾及廚餘週一至六收運。資收週一三五六。例如仁愛村舊市場路口 18:55。", en = "Evening garbage and food pickups run Mon–Sat. Recycling runs Mon/Wed/Fri/Sat. 仁愛村舊市場路口, 18:55." }
+
+[[district.event]]
+dates = ["2026-12-10"]
+note = { zh-Hant-TW = "復興站 13:00–14:00 受理已分類的家戶資源回收物，可兌換回收點數。", en = "Fuxing recycling station, 13:00–14:00. Bring sorted household recyclables for the points exchange." }
+source_url = "https://www.matsu-news.gov.tw/news/article/246598"
+
+[[district.event]]
+dates = ["2026-12-10"]
+note = { zh-Hant-TW = "仁愛站 14:30–15:30 受理已分類的家戶資源回收物，可兌換回收點數。", en = "Ren’ai recycling station, 14:30–15:30. Bring sorted household recyclables for the points exchange." }
+source_url = "https://www.matsu-news.gov.tw/news/article/246598"
+
+[[district.event]]
+dates = ["2026-12-12"]
+note = { zh-Hant-TW = "介壽站 13:30–14:30 受理已分類的家戶資源回收物，可兌換回收點數。", en = "Jieshou recycling station, 13:30–14:30. Bring sorted household recyclables for the points exchange." }
+source_url = "https://www.matsu-news.gov.tw/news/article/246598"
+
+[[district.event]]
+dates = ["2026-12-12"]
+note = { zh-Hant-TW = "清水站 15:00–16:30 受理已分類的家戶資源回收物，可兌換回收點數。", en = "Qingshui recycling station, 15:00–16:30. Bring sorted household recyclables for the points exchange." }
+source_url = "https://www.matsu-news.gov.tw/news/article/246598"
+
+[[district]]
+name = "北竿鄉"
+name_en = "Beigan Township"
+weekdays = [1, 2, 4, 5, 6, 7]
+streams = ["garbage", "food", "recycling"]
+partial_week = true
+route_dependent = true
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6471441683"
+scope = { zh-Hant-TW = "Z21020001 班表「塘岐村復興路口」19:24。其他站點請另查。", en = "Route Z21020001 · 塘岐村復興路口, 19:24. Check other stops separately." }
+
+[[district.event]]
+dates = ["2026-12-15"]
+note = { zh-Hant-TW = "北竿資收站 13:30–14:30 受理已分類的家戶資源回收物，可兌換回收點數。", en = "Beigan recycling station, 13:30–14:30. Bring sorted household recyclables for the points exchange." }
+source_url = "https://www.matsu-news.gov.tw/news/article/246598"
+
+[[district]]
+name = "莒光鄉"
+name_en = "Juguang Township"
+weekdays = [1, 2, 3, 4, 6]
+streams = ["garbage", "food", "recycling"]
+partial_week = true
+route_dependent = true
+source_url = "https://www.chukuang.gov.tw/chhtml/Detail/2569?mcid=85846"
+scope = { zh-Hant-TW = "公所公告週五停收、週日收運。東莒路線表卻列週五、未列週日。這兩天請洽公所確認。", en = "The township says Friday off and Sunday on. The Dongju route table shows Friday and omits Sunday. Confirm those days with the township." }
+
+[[district.weekday_service]]
+days = [1, 2, 3, 4, 6]
+streams = ["garbage", "food", "recycling"]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6971441738"
+scope = { zh-Hant-TW = "兩份班表一致。例如東莒藝文廣場 10:43。", en = "Both timetables agree for this day. Dongju · 藝文廣場, 10:43." }
+
+[[district.event]]
+dates = ["2026-12-08"]
+note = { zh-Hant-TW = "東莒資收站 09:00–10:00 受理已分類的家戶資源回收物，可兌換回收點數。", en = "Dongju recycling station, 09:00–10:00. Bring sorted household recyclables for the points exchange." }
+source_url = "https://www.matsu-news.gov.tw/news/article/246598"
+
+[[district.event]]
+dates = ["2026-12-08"]
+note = { zh-Hant-TW = "西莒資收站 12:30–13:30 受理已分類的家戶資源回收物，可兌換回收點數。", en = "Xiju recycling station, 12:30–13:30. Bring sorted household recyclables for the points exchange." }
+source_url = "https://www.matsu-news.gov.tw/news/article/246598"
+
+[[district]]
+name = "東引鄉"
+name_en = "Dongyin Township"
+weekdays = [1, 2, 3, 4, 5, 7]
+streams = ["garbage", "food", "recycling"]
+partial_week = true
+route_dependent = true
+source_url = "https://www.dongyin.gov.tw/chhtml/Detail/2618?mcid=66492"
+scope = { zh-Hant-TW = "郵局廣場 17:50。公所公告與路線表的週六班次不一致，週六請洽公所。", en = "Post office plaza at 17:50. The township notice and route table differ on Saturday. Confirm Saturday service locally." }
+
+[[district.weekday_service]]
+days = [1, 2, 4, 5]
+streams = ["garbage", "food", "recycling"]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6851441740"
+scope = { zh-Hant-TW = "郵局廣場 17:50。公所公告與路線表的週六班次不一致，週六請洽公所。", en = "Post office plaza at 17:50. The township notice and route table differ on Saturday. Confirm Saturday service locally." }
+
+[[district.weekday_service]]
+days = [3]
+streams = ["food", "recycling"]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6851441740"
+scope = { zh-Hant-TW = "郵局廣場 17:50。公所公告與路線表的週六班次不一致，週六請洽公所。", en = "Post office plaza at 17:50. The township notice and route table differ on Saturday. Confirm Saturday service locally." }
+
+[[district.weekday_service]]
+days = [7]
+streams = ["garbage"]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6851441740"
+scope = { zh-Hant-TW = "郵局廣場 17:50。公所公告與路線表的週六班次不一致，週六請洽公所。", en = "Post office plaza at 17:50. The township notice and route table differ on Saturday. Confirm Saturday service locally." }

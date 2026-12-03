@@ -1,0 +1,15 @@
+schema_version = 1
+id = "computer-case"
+tags = ["components", "computer-accessory", "computers", "electronics"]
+
+[names]
+en = "Computer case"
+zh-Hant-TW = "電腦機殼"
+
+[aliases]
+en = ["desktop tower case"]
+zh-Hant-TW = ["桌機機殼"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

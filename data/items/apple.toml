@@ -1,0 +1,23 @@
+schema_version = 1
+id = "apple"
+tags = ["food", "food-scrap", "soft-fruit"]
+
+[names]
+en = "Apple"
+zh-Hant-TW = "蘋果"
+
+[aliases]
+en = ["apple flesh", "apple fruit"]
+zh-Hant-TW = ["蘋果果肉"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []
+
+[taiwanese]
+"蘋果" = ["phông-kó"]
+
+# 客家委員會《基礎級暨初級能力認證基本詞彙・四縣腔》8-23
+# https://elearning.hakka.gov.tw/hakka/files/downloads/508.pdf#page=177
+[hakka]
+"蘋果" = ["lin goˋ"]

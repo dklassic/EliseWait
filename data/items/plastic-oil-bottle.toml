@@ -1,0 +1,15 @@
+schema_version = 1
+id = "plastic-oil-bottle"
+tags = ["bottle", "container", "food-packaging", "packaging", "plastic", "plastic-bottles", "rigid-packaging"]
+
+[names]
+en = "Plastic cooking oil bottle"
+zh-Hant-TW = "塑膠食用油瓶"
+
+[aliases]
+en = ["vegetable oil bottle", "plastic oil bottle"]
+zh-Hant-TW = ["沙拉油瓶", "塑膠油瓶"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

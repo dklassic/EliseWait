@@ -1,0 +1,15 @@
+schema_version = 1
+id = "toothpaste-tube"
+tags = ["container", "flexible-packaging", "packaging", "personal-care"]
+
+[names]
+en = "Toothpaste tube"
+zh-Hant-TW = "牙膏軟管"
+
+[aliases]
+en = ["empty toothpaste tube", "toothpaste packaging"]
+zh-Hant-TW = ["牙膏管", "牙膏包裝"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

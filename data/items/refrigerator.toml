@@ -1,0 +1,23 @@
+schema_version = 1
+id = "refrigerator"
+tags = ["appliance", "household-equipment", "household-goods", "large-appliances"]
+
+[names]
+en = "Refrigerator"
+zh-Hant-TW = "電冰箱"
+
+[aliases]
+en = ["fridge", "household refrigerator"]
+zh-Hant-TW = ["冰箱", "家用冰箱"]
+
+[common_typos]
+en = ["refridgerator"]
+zh-Hant-TW = []
+
+[taiwanese]
+"冰箱" = ["ping-siunn"]
+"電冰箱" = ["tiān-ping-siunn"]
+"冰櫥" = ["ping-tû"]
+
+[hakka]
+"冰箱" = ["ben24 xiong24", "ben53 siong53", "ben33 siong33", "ben11 siong11", "bin11 siong11"]

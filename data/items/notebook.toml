@@ -1,0 +1,18 @@
+schema_version = 1
+id = "notebook"
+tags = ["paper", "plain-paper", "stationery"]
+
+[names]
+en = "Paper notebook"
+zh-Hant-TW = "紙筆記本"
+
+[aliases]
+en = ["writing notebook", "exercise book"]
+zh-Hant-TW = ["筆記本", "作業簿"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []
+
+[taiwanese]
+"簿仔紙" = ["phōo-á-tsuá"]

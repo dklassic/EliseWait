@@ -1,0 +1,15 @@
+schema_version = 1
+id = "tofu"
+tags = ["food", "food-scrap"]
+
+[names]
+en = "Tofu"
+zh-Hant-TW = "豆腐"
+
+[aliases]
+en = ["bean curd", "spoiled tofu"]
+zh-Hant-TW = ["板豆腐", "嫩豆腐"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

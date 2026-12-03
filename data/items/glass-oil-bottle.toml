@@ -1,0 +1,15 @@
+schema_version = 1
+id = "glass-oil-bottle"
+tags = ["bottle", "container", "food-glass-bottles", "food-packaging", "glass", "glass-packaging", "packaging", "rigid-packaging"]
+
+[names]
+en = "Glass cooking oil bottle"
+zh-Hant-TW = "食用油玻璃瓶"
+
+[aliases]
+en = ["glass olive oil bottle"]
+zh-Hant-TW = ["橄欖油玻璃瓶"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

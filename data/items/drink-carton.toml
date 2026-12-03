@@ -1,0 +1,15 @@
+schema_version = 1
+id = "drink-carton"
+tags = ["container", "drink-cartons", "drink-container", "food-packaging", "packaging", "paper"]
+
+[names]
+en = "Drink carton"
+zh-Hant-TW = "鋁箔包"
+
+[aliases]
+en = ["aseptic drink carton", "juice box", "Tetra Pak"]
+zh-Hant-TW = ["利樂包", "飲料鋁箔包"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

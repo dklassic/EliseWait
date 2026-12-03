@@ -1,0 +1,18 @@
+schema_version = 1
+id = "thermal-receipt"
+tags = ["paper", "treated-paper"]
+
+[names]
+en = "Thermal paper receipt"
+zh-Hant-TW = "感熱紙收據"
+
+[aliases]
+en = ["thermal receipt", "printed e-invoice", "till receipt"]
+zh-Hant-TW = ["熱感紙發票", "電子發票證明聯", "紙本電子發票", "感熱紙"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []
+
+[zhuyin]
+"感熱紙收據" = ["ㄍㄢˇ ㄖㄜˋ ㄓˇ ㄕㄡ ㄐㄩˋ"]

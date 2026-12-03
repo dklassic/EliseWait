@@ -1,0 +1,172 @@
+area = "hsinchu-county"
+reviewed = "2026-12-03"
+sources = [
+  "https://www.hsinchu.gov.tw/News_Content.aspx?n=153&s=258925",
+  "https://www.hcepb.gov.tw/convenience/garbase-removal",
+  "https://www.zhubei.gov.tw/iframworkorder.php?menu=&typeid=1307&typeid2=&workordertype_id=49",
+  "https://www.hukou.gov.tw/order/iframworkordertype2_list.php?dir=order2&menu=&typeid=2770&workordertype_id=3",
+]
+prepare = { zh-Hant-TW = "向所在地鄉鎮市公所清潔隊說明要清運的家具與數量。竹北市與湖口鄉各有自己的線上申請。", en = "Tell your township or city cleaning team which items you have and how many. Zhubei and Hukou each offer a local online request." }
+pickup = { zh-Hant-TW = "由當地清潔隊安排收運。竹北市要求在收運日前自行搬至一樓社區垃圾間或門口，保持通行。", en = "Arrange pickup with the local cleaning team. In Zhubei, move items to the ground-floor refuse room or outside your entrance before pickup day and leave traffic clear." }
+eligibility = { zh-Hant-TW = "受理品項、件數與收費依鄉鎮市規定。竹北市的免費條件為符合資格的家戶、三件以內且每件不超過單人沙發大小。", en = "Item, quantity and fee rules depend on the township. In Zhubei, eligible households can have up to three items collected free if each is no larger than a single-seat sofa." }
+
+[[channel]]
+kind = "directory"
+target = "https://www.hcepb.gov.tw/convenience/garbase-removal"
+label = { zh-Hant-TW = "查所在地公所聯絡電話", en = "Look up your township office" }
+detail = { zh-Hant-TW = "從縣環保局聯絡表查公所，再洽所在地清潔隊。", en = "Use the county directory to reach your local office and ask for its cleaning team." }
+source_url = "https://www.hcepb.gov.tw/convenience/garbase-removal"
+
+[[channel]]
+kind = "online"
+target = "https://www.zhubei.gov.tw/iframworkorder.php?menu=&typeid=1307&typeid2=&workordertype_id=49"
+label = { zh-Hant-TW = "竹北市大型廢棄物清運申請", en = "Request bulky pickup in Zhubei" }
+detail = { zh-Hant-TW = "填寫家具名稱、數量與地點，並上傳照片。超出免費額度須繳費。已辦理隨水費徵收垃圾處理費減免的住戶不適用免費額度。", en = "Enter the furniture type, quantity and location, and upload a photo. Charges apply above the free allowance. Households exempt from the waste fee on their water bill are ineligible for the free allowance." }
+source_url = "https://www.zhubei.gov.tw/iframworkorder.php?menu=&typeid=1307&typeid2=&workordertype_id=49"
+district = "竹北市"
+district_en = "Zhubei"
+
+[[channel]]
+kind = "online"
+target = "https://www.hukou.gov.tw/order/iframworkordertype2_list.php?dir=order2&menu=&typeid=2770&workordertype_id=3"
+label = { zh-Hant-TW = "湖口鄉大型傢俱清運申請", en = "Request furniture pickup in Hukou" }
+detail = { zh-Hant-TW = "從床墊、沙發、櫃子、桌子、椅子或其他類別進入表單。", en = "Select a mattress, sofa, cabinet, table, chair or other item to open the request form." }
+source_url = "https://www.hukou.gov.tw/order/iframworkordertype2_list.php?dir=order2&menu=&typeid=2770&workordertype_id=3"
+district = "湖口鄉"
+district_en = "Hukou"
+
+[[channel]]
+kind = "phone"
+target = "tel:+88635515919"
+label = { zh-Hant-TW = "竹北市公所轉接", en = "Zhubei local office" }
+detail = { zh-Hant-TW = "請公所轉接清潔隊，先確認所屬鄉鎮市的清運條件與申請方式。", en = "Ask the office to connect you with the cleaning team for local eligibility and booking arrangements." }
+source_url = "https://www.hcepb.gov.tw/convenience/garbase-removal"
+district = "竹北市"
+district_en = "Zhubei"
+phone_display = "03-551-5919"
+
+[[channel]]
+kind = "phone"
+target = "tel:+88635873180"
+label = { zh-Hant-TW = "關西鎮公所轉接", en = "Guanxi local office" }
+detail = { zh-Hant-TW = "請公所轉接清潔隊，先確認所屬鄉鎮市的清運條件與申請方式。", en = "Ask the office to connect you with the cleaning team for local eligibility and booking arrangements." }
+source_url = "https://www.hcepb.gov.tw/convenience/garbase-removal"
+district = "關西鎮"
+district_en = "Guanxi"
+phone_display = "03-587-3180"
+
+[[channel]]
+kind = "phone"
+target = "tel:+88635881311"
+label = { zh-Hant-TW = "新埔鎮公所轉接", en = "Xinpu local office" }
+detail = { zh-Hant-TW = "請公所轉接清潔隊，先確認所屬鄉鎮市的清運條件與申請方式。", en = "Ask the office to connect you with the cleaning team for local eligibility and booking arrangements." }
+source_url = "https://www.hcepb.gov.tw/convenience/garbase-removal"
+district = "新埔鎮"
+district_en = "Xinpu"
+phone_display = "03-588-1311"
+
+[[channel]]
+kind = "phone"
+target = "tel:+88635591116"
+label = { zh-Hant-TW = "新豐鄉公所轉接", en = "Xinfeng local office" }
+detail = { zh-Hant-TW = "請公所轉接清潔隊，先確認所屬鄉鎮市的清運條件與申請方式。", en = "Ask the office to connect you with the cleaning team for local eligibility and booking arrangements." }
+source_url = "https://www.hcepb.gov.tw/convenience/garbase-removal"
+district = "新豐鄉"
+district_en = "Xinfeng"
+phone_display = "03-559-1116"
+
+[[channel]]
+kind = "phone"
+target = "tel:+88635921135"
+label = { zh-Hant-TW = "芎林鄉公所轉接", en = "Qionglin local office" }
+detail = { zh-Hant-TW = "請公所轉接清潔隊，先確認所屬鄉鎮市的清運條件與申請方式。", en = "Ask the office to connect you with the cleaning team for local eligibility and booking arrangements." }
+source_url = "https://www.hcepb.gov.tw/convenience/garbase-removal"
+district = "芎林鄉"
+district_en = "Qionglin"
+phone_display = "03-592-1135"
+
+[[channel]]
+kind = "phone"
+target = "tel:+88635966177"
+label = { zh-Hant-TW = "竹東鎮公所轉接", en = "Zhudong local office" }
+detail = { zh-Hant-TW = "請公所轉接清潔隊，先確認所屬鄉鎮市的清運條件與申請方式。", en = "Ask the office to connect you with the cleaning team for local eligibility and booking arrangements." }
+source_url = "https://www.hcepb.gov.tw/convenience/garbase-removal"
+district = "竹東鎮"
+district_en = "Zhudong"
+phone_display = "03-596-6177"
+
+[[channel]]
+kind = "phone"
+target = "tel:+88635802204"
+label = { zh-Hant-TW = "北埔鄉公所轉接", en = "Beipu local office" }
+detail = { zh-Hant-TW = "請公所轉接清潔隊，先確認所屬鄉鎮市的清運條件與申請方式。", en = "Ask the office to connect you with the cleaning team for local eligibility and booking arrangements." }
+source_url = "https://www.hcepb.gov.tw/convenience/garbase-removal"
+district = "北埔鄉"
+district_en = "Beipu"
+phone_display = "03-580-2204"
+
+[[channel]]
+kind = "phone"
+target = "tel:+88635932001"
+label = { zh-Hant-TW = "橫山鄉公所轉接", en = "Hengshan local office" }
+detail = { zh-Hant-TW = "請公所轉接清潔隊，先確認所屬鄉鎮市的清運條件與申請方式。", en = "Ask the office to connect you with the cleaning team for local eligibility and booking arrangements." }
+source_url = "https://www.hcepb.gov.tw/convenience/garbase-removal"
+district = "橫山鄉"
+district_en = "Hengshan"
+phone_display = "03-593-2001"
+
+[[channel]]
+kind = "phone"
+target = "tel:+88635800116"
+label = { zh-Hant-TW = "峨眉鄉公所轉接", en = "Emei local office" }
+detail = { zh-Hant-TW = "請公所轉接清潔隊，先確認所屬鄉鎮市的清運條件與申請方式。", en = "Ask the office to connect you with the cleaning team for local eligibility and booking arrangements." }
+source_url = "https://www.hcepb.gov.tw/convenience/garbase-removal"
+district = "峨眉鄉"
+district_en = "Emei"
+phone_display = "03-580-0116"
+
+[[channel]]
+kind = "phone"
+target = "tel:+88635841001"
+label = { zh-Hant-TW = "尖石鄉公所轉接", en = "Jianshi local office" }
+detail = { zh-Hant-TW = "請公所轉接清潔隊，先確認所屬鄉鎮市的清運條件與申請方式。", en = "Ask the office to connect you with the cleaning team for local eligibility and booking arrangements." }
+source_url = "https://www.hcepb.gov.tw/convenience/garbase-removal"
+district = "尖石鄉"
+district_en = "Jianshi"
+phone_display = "03-584-1001"
+
+[[channel]]
+kind = "phone"
+target = "tel:+88635851001"
+label = { zh-Hant-TW = "五峰鄉公所轉接", en = "Wufeng local office" }
+detail = { zh-Hant-TW = "請公所轉接清潔隊，先確認所屬鄉鎮市的清運條件與申請方式。", en = "Ask the office to connect you with the cleaning team for local eligibility and booking arrangements." }
+source_url = "https://www.hcepb.gov.tw/convenience/garbase-removal"
+district = "五峰鄉"
+district_en = "Wufeng"
+phone_display = "03-585-1001"
+
+[[channel]]
+kind = "phone"
+target = "tel:+88635992911;ext=7"
+label = { zh-Hant-TW = "湖口鄉公所轉接", en = "Hukou township office" }
+detail = { zh-Hant-TW = "撥分機 7，洽詢家具清運的當地申請方式。", en = "Use extension 7 for local collection information." }
+source_url = "https://www.hcepb.gov.tw/convenience/garbase-removal"
+district = "湖口鄉"
+district_en = "Hukou"
+phone_display = "03-599-2911 #7"
+
+[[channel]]
+kind = "phone"
+target = "tel:+88635200090;ext=93"
+label = { zh-Hant-TW = "寶山鄉公所轉接", en = "Baoshan township office" }
+detail = { zh-Hant-TW = "撥分機 93，洽詢家具清運的當地申請方式。", en = "Use extension 93 for local collection information." }
+source_url = "https://www.hcepb.gov.tw/convenience/garbase-removal"
+district = "寶山鄉"
+district_en = "Baoshan"
+phone_display = "03-520-0090 #93"
+
+[[item_rule]]
+type = "furniture"
+district = "竹北市"
+guidance = { zh-Hant-TW = "符合資格的家戶，每件不超過單人沙發且合計三件以內可免費清運。超出大小或件數請先洽公所。", en = "Eligible households can request free collection of up to three pieces, each no larger than a single-seat sofa. Ask the city office about larger pieces or quantities." }
+source_url = "https://www.zhubei.gov.tw/iframworkorder.php?menu=&typeid=1307&typeid2=&workordertype_id=49"

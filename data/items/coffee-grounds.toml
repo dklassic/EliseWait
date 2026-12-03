@@ -1,0 +1,15 @@
+schema_version = 1
+id = "coffee-grounds"
+tags = ["brewing", "brewing-grounds", "food", "food-preparation", "food-scrap"]
+
+[names]
+en = "Coffee grounds"
+zh-Hant-TW = "咖啡渣"
+
+[aliases]
+en = ["spent coffee grounds", "used coffee grounds"]
+zh-Hant-TW = ["咖啡粉渣"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

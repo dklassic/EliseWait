@@ -1,0 +1,15 @@
+schema_version = 1
+id = "bleach-bottle"
+tags = ["bottle", "container", "household-cleaning", "packaging", "plastic", "plastic-bottles", "rigid-packaging"]
+
+[names]
+en = "Plastic bleach bottle"
+zh-Hant-TW = "漂白水瓶"
+
+[aliases]
+en = ["empty bleach bottle"]
+zh-Hant-TW = ["漂白水空瓶"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

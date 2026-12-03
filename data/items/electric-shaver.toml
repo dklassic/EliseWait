@@ -1,0 +1,15 @@
+schema_version = 1
+id = "electric-shaver"
+tags = ["appliance", "household-equipment", "household-goods", "personal-care", "small-appliances"]
+
+[names]
+en = "Electric shaver"
+zh-Hant-TW = "電動刮鬍刀"
+
+[aliases]
+en = ["electric razor"]
+zh-Hant-TW = ["電動剃鬚刀", "電動修鬍刀"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

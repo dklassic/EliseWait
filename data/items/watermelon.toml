@@ -1,0 +1,21 @@
+schema_version = 1
+id = "watermelon"
+tags = ["food", "food-scrap", "soft-fruit"]
+
+[names]
+en = "Watermelon"
+zh-Hant-TW = "西瓜"
+
+[aliases]
+en = ["watermelon flesh", "watermelon fruit"]
+zh-Hant-TW = ["西瓜果肉"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []
+
+[taiwanese]
+"西瓜" = ["si-kue"]
+
+[hakka]
+"西瓜" = ["xi24 gua24", "si53 gua53", "si33 gua33", "si11 gua11", "se11 gua11"]

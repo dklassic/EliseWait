@@ -1,0 +1,15 @@
+schema_version = 1
+id = "mango-stone"
+tags = ["food", "food-scrap", "fruit-parts"]
+
+[names]
+en = "Mango stone"
+zh-Hant-TW = "芒果核"
+
+[aliases]
+en = ["mango pit", "mango seed"]
+zh-Hant-TW = ["芒果籽", "芒果種子"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

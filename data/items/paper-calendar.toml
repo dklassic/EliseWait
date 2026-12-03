@@ -1,0 +1,22 @@
+schema_version = 1
+id = "paper-calendar"
+tags = ["paper", "plain-paper", "printed-material", "stationery"]
+
+[names]
+en = "Paper calendar"
+zh-Hant-TW = "紙製日曆"
+
+[aliases]
+en = ["wall calendar", "desk calendar"]
+zh-Hant-TW = ["日曆", "月曆", "紙月曆"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []
+
+[taiwanese]
+"曆日" = ["la̍h-ji̍t", "la̍h-li̍t"]
+
+[hakka]
+"日曆" = ["ngid2 lag5", "ngid5 lag2", "ngid21 lag54", "ngid2 led5", "ngid24 led43"]
+"月曆" = ["ngied5 lag5", "ngied2 lag2", "ngied54 lag54", "ngied5 led5", "ngied43 led43", "ngiad5 lag5"]

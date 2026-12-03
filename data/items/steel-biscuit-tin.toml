@@ -1,0 +1,15 @@
+schema_version = 1
+id = "steel-biscuit-tin"
+tags = ["container", "food-packaging", "metal", "metal-cans", "packaging", "rigid-packaging"]
+
+[names]
+en = "Steel biscuit tin"
+zh-Hant-TW = "鐵製餅乾盒"
+
+[aliases]
+en = ["metal cookie tin", "biscuit tin"]
+zh-Hant-TW = ["餅乾鐵盒"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

@@ -1,0 +1,15 @@
+schema_version = 1
+id = "fluorescent-tube"
+tags = ["household-equipment", "household-goods", "lamps", "lighting"]
+
+[names]
+en = "Fluorescent tube"
+zh-Hant-TW = "日光燈管"
+
+[aliases]
+en = ["fluorescent light tube", "fluorescent tubes"]
+zh-Hant-TW = ["直管日光燈", "螢光燈管"]
+
+[common_typos]
+en = ["flourescent tube"]
+zh-Hant-TW = []

@@ -1,0 +1,15 @@
+schema_version = 1
+id = "barbecue-grate"
+tags = ["cookware", "food-preparation", "household-goods", "metal", "metal-wares"]
+
+[names]
+en = "Metal barbecue grate"
+zh-Hant-TW = "金屬烤網"
+
+[aliases]
+en = ["barbecue grill grate"]
+zh-Hant-TW = ["烤肉網", "烤網"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

@@ -1,0 +1,11 @@
+# Township boundaries
+
+The municipality picker uses the 368 bilingual township names published by Taiwan’s Ministry of the Interior, National Land Surveying and Mapping Center. The browser loads a local copy of the polygons when a resident requests a position lookup. The browser coordinates stay on the device. The source is available under Taiwan’s Open Government Data License, version 1.0. [Official dataset](https://data.gov.tw/dataset/7441) · [License](https://data.gov.tw/license) · [Reviewed release and dates](source.toml)
+
+The checked-in lookup derives from the `TOWN_MOI_1140318` layer in TWD97 longitude and latitude, including offshore polygons and inland holes. The publisher also includes a separate layer for Majia, Pingtung. Where its additional territory overlaps a different township, the lookup offers Pingtung County alone.
+
+The generator dissolves township polygons before simplifying the county outlines. It simplifies both levels to 0.0002 degrees and rounds vertices to five decimal places. For automatic GPS suggestions, a 30-metre margin covers that generalization and coordinate rounding, in addition to the accuracy reported by the device. When a resident confirms a precise home pin, the lookup uses the point itself so streets near a municipal border can be selected. An ambiguous district can still return a confirmed municipality. An ambiguous municipality or a location outside the published polygons yields no suggestion.
+
+From the repository root, run `uv run scripts/build-location-boundaries.py` to download the pinned source and rebuild the two static files. Pass an existing ZIP path to work offline. The script checks the source digest and the count of municipalities and townships. Regular app builds use the checked-in output.
+
+The weekly Rust refresh reads the official metadata for dataset 7441 and compares its revision date, published SHP URL and OGDL v1 license with this reviewed release. A new or ambiguous distribution or changed terms mark the run for review. Successful checks update the guide’s check date. On a changed release, verify the archive and license, update the dated source record and regenerate the lookup. [Government API documentation](https://data.gov.tw/about/doc?chapter=27&doc=8) · [Access registry](../sources.toml)

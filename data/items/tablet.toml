@@ -1,0 +1,15 @@
+schema_version = 1
+id = "tablet"
+tags = ["computers", "electronics"]
+
+[names]
+en = "Tablet computer"
+zh-Hant-TW = "平板電腦"
+
+[aliases]
+en = ["tablet", "iPad", "tablets"]
+zh-Hant-TW = ["平板"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

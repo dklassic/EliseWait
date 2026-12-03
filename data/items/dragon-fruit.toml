@@ -1,0 +1,15 @@
+schema_version = 1
+id = "dragon-fruit"
+tags = ["food", "food-scrap", "soft-fruit"]
+
+[names]
+en = "Dragon fruit"
+zh-Hant-TW = "火龍果"
+
+[aliases]
+en = ["pitaya", "dragonfruit"]
+zh-Hant-TW = ["紅龍果"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

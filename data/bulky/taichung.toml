@@ -1,0 +1,336 @@
+area = "taichung"
+reviewed = "2026-12-03"
+sources = [
+  "https://www.epb.taichung.gov.tw/882640/17181/605251/post",
+  "https://eservices.taichung.gov.tw/AdvSearch/CaseInfo/160/Notices/150010",
+  "https://recycle.epb.taichung.gov.tw/recying/recying_10.asp",
+  "https://recycle.epb.taichung.gov.tw/sweep/sweep.asp",
+]
+prepare = { zh-Hant-TW = "備妥聯絡電話、清運地址、家具種類，以及可核對垃圾處理費的水號或繳費資料。", en = "Have your phone number, pickup address, furniture list and water account number or waste-fee receipt ready." }
+pickup = { zh-Hant-TW = "區清潔隊會來電確認日期。當天請把已登記的家具搬到家門口，備妥水費單或已查驗的水號。三天內未接到電話，請再聯絡區隊。", en = "The district crew calls to confirm the date. Bring the registered furniture to your doorway that day and have your water bill or verified account number ready. Follow up with the crew if it has not called within three days." }
+eligibility = { zh-Hant-TW = "一般家戶汰換的家具可申請免費清運。垃圾處理費通常隨水費徵收。非自來水戶及石岡區等情形可向清潔隊確認繳費資格。", en = "Households replacing furniture can request free collection. The crew verifies the waste fee through the water bill or another payment arrangement, including Shigang’s designated bags." }
+
+[[channel]]
+kind = "online"
+label = { zh-Hant-TW = "線上申請（和平區以外）", en = "Apply online outside Heping" }
+detail = { zh-Hant-TW = "依清運地址選擇區隊，填寫物品及聯絡資料。", en = "Choose the crew for the pickup address and enter the items and contact details." }
+target = "https://eservices.taichung.gov.tw/AdvSearch/CaseInfo/160/Notices/150010"
+exclude_districts = ["和平區"]
+source_url = "https://eservices.taichung.gov.tw/AdvSearch/CaseInfo/160/Notices/150010"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "和平區清潔隊", en = "Heping District cleaning team" }
+detail = { zh-Hant-TW = "和平區直接洽本區清潔隊排定清運。", en = "Call the Heping crew directly to arrange pickup." }
+target = "tel:+886425941741"
+district = "和平區"
+district_en = "Heping District"
+phone_display = "04-2594-1741"
+source_url = "https://eservices.taichung.gov.tw/AdvSearch/CaseInfo/160/Notices/150010"
+
+[[channel]]
+kind = "directory"
+label = { zh-Hant-TW = "查各區清潔隊電話", en = "Find your district’s phone number" }
+detail = { zh-Hant-TW = "依清運地址找到負責的區隊，致電確認家具清運。", en = "Find the team responsible for your address and call about furniture pickup." }
+target = "https://recycle.epb.taichung.gov.tw/sweep/sweep.asp"
+source_url = "https://recycle.epb.taichung.gov.tw/sweep/sweep.asp"
+
+[[channel]]
+kind = "phone"
+district = "中區"
+district_en = "Central District"
+label = { zh-Hant-TW = "中區清潔隊", en = "Central District cleaning team" }
+detail = { zh-Hant-TW = "報清運地址、家具種類與件數，由區隊確認日期。", en = "Give your pickup address, furniture types and quantities. The crew will confirm the date." }
+target = "tel:+886422659048"
+phone_display = "04-2265-9048"
+source_url = "https://www.epb.taichung.gov.tw/882640/17181/605251/post"
+
+[[channel]]
+kind = "phone"
+district = "西區"
+district_en = "West District"
+label = { zh-Hant-TW = "西區清潔隊", en = "West District cleaning team" }
+detail = { zh-Hant-TW = "報清運地址、家具種類與件數，由區隊確認日期。", en = "Give your pickup address, furniture types and quantities. The crew will confirm the date." }
+target = "tel:+886422659048"
+phone_display = "04-2265-9048"
+source_url = "https://www.epb.taichung.gov.tw/882640/17181/605251/post"
+
+[[channel]]
+kind = "phone"
+district = "北區"
+district_en = "North District"
+label = { zh-Hant-TW = "北區清潔隊", en = "North District cleaning team" }
+detail = { zh-Hant-TW = "報清運地址、家具種類與件數，由區隊確認日期。", en = "Give your pickup address, furniture types and quantities. The crew will confirm the date." }
+target = "tel:+886424261446"
+phone_display = "04-2426-1446"
+source_url = "https://www.epb.taichung.gov.tw/882640/17181/605251/post"
+
+[[channel]]
+kind = "phone"
+district = "東區"
+district_en = "East District"
+label = { zh-Hant-TW = "東區清潔隊", en = "East District cleaning team" }
+detail = { zh-Hant-TW = "報清運地址、家具種類與件數，由區隊確認日期。", en = "Give your pickup address, furniture types and quantities. The crew will confirm the date." }
+target = "tel:+886422631385"
+phone_display = "04-2263-1385"
+source_url = "https://www.epb.taichung.gov.tw/882640/17181/605251/post"
+
+[[channel]]
+kind = "phone"
+district = "南區"
+district_en = "South District"
+label = { zh-Hant-TW = "南區清潔隊", en = "South District cleaning team" }
+detail = { zh-Hant-TW = "報清運地址、家具種類與件數，由區隊確認日期。", en = "Give your pickup address, furniture types and quantities. The crew will confirm the date." }
+target = "tel:+886422631385"
+phone_display = "04-2263-1385"
+source_url = "https://www.epb.taichung.gov.tw/882640/17181/605251/post"
+
+[[channel]]
+kind = "phone"
+district = "南屯區"
+district_en = "Nantun District"
+label = { zh-Hant-TW = "南屯區清潔隊", en = "Nantun District cleaning team" }
+detail = { zh-Hant-TW = "報清運地址、家具種類與件數，由區隊確認日期。", en = "Give your pickup address, furniture types and quantities. The crew will confirm the date." }
+target = "tel:+886424711722"
+phone_display = "04-2471-1722"
+source_url = "https://www.epb.taichung.gov.tw/882640/17181/605251/post"
+
+[[channel]]
+kind = "phone"
+district = "西屯區"
+district_en = "Xitun District"
+label = { zh-Hant-TW = "西屯區清潔隊", en = "Xitun District cleaning team" }
+detail = { zh-Hant-TW = "報清運地址、家具種類與件數，由區隊確認日期。", en = "Give your pickup address, furniture types and quantities. The crew will confirm the date." }
+target = "tel:+886424254708"
+phone_display = "04-2425-4708"
+source_url = "https://www.epb.taichung.gov.tw/882640/17181/605251/post"
+
+[[channel]]
+kind = "phone"
+district = "北屯區"
+district_en = "Beitun District"
+label = { zh-Hant-TW = "北屯區清潔隊（第二支電話）", en = "Beitun cleaning team, second line" }
+detail = { zh-Hant-TW = "報清運地址、家具種類與件數，由區隊確認日期。", en = "Give your pickup address, furniture types and quantities. The crew will confirm the date." }
+target = "tel:+886424256083"
+phone_display = "04-2425-6083"
+source_url = "https://www.epb.taichung.gov.tw/882640/17181/605251/post"
+
+[[channel]]
+kind = "phone"
+district = "北屯區"
+district_en = "Beitun District"
+label = { zh-Hant-TW = "北屯區清潔隊（第一支電話）", en = "Beitun cleaning team, first line" }
+detail = { zh-Hant-TW = "報清運地址、家具種類與件數，由區隊確認日期。", en = "Give your pickup address, furniture types and quantities. The crew will confirm the date." }
+target = "tel:+886424264420"
+phone_display = "04-2426-4420"
+source_url = "https://www.epb.taichung.gov.tw/882640/17181/605251/post"
+
+[[channel]]
+kind = "phone"
+district = "石岡區"
+district_en = "Shigang District"
+label = { zh-Hant-TW = "石岡區清潔隊", en = "Shigang District cleaning team" }
+detail = { zh-Hant-TW = "報清運地址、家具種類與件數，由區隊確認日期。", en = "Give your pickup address, furniture types and quantities. The crew will confirm the date." }
+target = "tel:+886425724213"
+phone_display = "04-2572-4213"
+source_url = "https://www.epb.taichung.gov.tw/882640/17181/605251/post"
+
+[[channel]]
+kind = "phone"
+district = "大里區"
+district_en = "Dali District"
+label = { zh-Hant-TW = "大里區清潔隊", en = "Dali District cleaning team" }
+detail = { zh-Hant-TW = "報清運地址、家具種類與件數，由區隊確認日期。", en = "Give your pickup address, furniture types and quantities. The crew will confirm the date." }
+target = "tel:+886424937081"
+phone_display = "04-2493-7081"
+source_url = "https://www.epb.taichung.gov.tw/882640/17181/605251/post"
+
+[[channel]]
+kind = "phone"
+district = "豐原區"
+district_en = "Fengyuan District"
+label = { zh-Hant-TW = "豐原區清潔隊", en = "Fengyuan District cleaning team" }
+detail = { zh-Hant-TW = "報清運地址、家具種類與件數，由區隊確認日期。", en = "Give your pickup address, furniture types and quantities. The crew will confirm the date." }
+target = "tel:+886425236863"
+phone_display = "04-2523-6863"
+source_url = "https://www.epb.taichung.gov.tw/882640/17181/605251/post"
+
+[[channel]]
+kind = "phone"
+district = "潭子區"
+district_en = "Tanzi District"
+label = { zh-Hant-TW = "潭子區清潔隊", en = "Tanzi District cleaning team" }
+detail = { zh-Hant-TW = "報清運地址、家具種類與件數，由區隊確認日期。", en = "Give your pickup address, furniture types and quantities. The crew will confirm the date." }
+target = "tel:+886425363643"
+phone_display = "04-2536-3643"
+source_url = "https://www.epb.taichung.gov.tw/882640/17181/605251/post"
+
+[[channel]]
+kind = "phone"
+district = "太平區"
+district_en = "Taiping District"
+label = { zh-Hant-TW = "太平區清潔隊", en = "Taiping District cleaning team" }
+detail = { zh-Hant-TW = "報清運地址、家具種類與件數，由區隊確認日期。", en = "Give your pickup address, furniture types and quantities. The crew will confirm the date." }
+target = "tel:+886422780937"
+phone_display = "04-2278-0937"
+source_url = "https://www.epb.taichung.gov.tw/882640/17181/605251/post"
+
+[[channel]]
+kind = "phone"
+district = "神岡區"
+district_en = "Shengang District"
+label = { zh-Hant-TW = "神岡區清潔隊", en = "Shengang District cleaning team" }
+detail = { zh-Hant-TW = "報清運地址、家具種類與件數，由區隊確認日期。", en = "Give your pickup address, furniture types and quantities. The crew will confirm the date." }
+target = "tel:+886425620846"
+phone_display = "04-2562-0846"
+source_url = "https://www.epb.taichung.gov.tw/882640/17181/605251/post"
+
+[[channel]]
+kind = "phone"
+district = "大雅區"
+district_en = "Daya District"
+label = { zh-Hant-TW = "大雅區清潔隊", en = "Daya District cleaning team" }
+detail = { zh-Hant-TW = "報清運地址、家具種類與件數，由區隊確認日期。", en = "Give your pickup address, furniture types and quantities. The crew will confirm the date." }
+target = "tel:+886425687864"
+phone_display = "04-2568-7864"
+source_url = "https://www.epb.taichung.gov.tw/882640/17181/605251/post"
+
+[[channel]]
+kind = "phone"
+district = "烏日區"
+district_en = "Wuri District"
+label = { zh-Hant-TW = "烏日區清潔隊", en = "Wuri District cleaning team" }
+detail = { zh-Hant-TW = "報清運地址、家具種類與件數，由區隊確認日期。", en = "Give your pickup address, furniture types and quantities. The crew will confirm the date." }
+target = "tel:+886423357320"
+phone_display = "04-2335-7320"
+source_url = "https://www.epb.taichung.gov.tw/882640/17181/605251/post"
+
+[[channel]]
+kind = "phone"
+district = "霧峰區"
+district_en = "Wufeng District"
+label = { zh-Hant-TW = "霧峰區清潔隊", en = "Wufeng District cleaning team" }
+detail = { zh-Hant-TW = "報清運地址、家具種類與件數，由區隊確認日期。", en = "Give your pickup address, furniture types and quantities. The crew will confirm the date." }
+target = "tel:+886423335092"
+phone_display = "04-2333-5092"
+source_url = "https://www.epb.taichung.gov.tw/882640/17181/605251/post"
+
+[[channel]]
+kind = "phone"
+district = "后里區"
+district_en = "Houli District"
+label = { zh-Hant-TW = "后里區清潔隊", en = "Houli District cleaning team" }
+detail = { zh-Hant-TW = "報清運地址、家具種類與件數，由區隊確認日期。", en = "Give your pickup address, furniture types and quantities. The crew will confirm the date." }
+target = "tel:+886425571966"
+phone_display = "04-2557-1966"
+source_url = "https://www.epb.taichung.gov.tw/882640/17181/605251/post"
+
+[[channel]]
+kind = "phone"
+district = "沙鹿區"
+district_en = "Shalu District"
+label = { zh-Hant-TW = "沙鹿區清潔隊", en = "Shalu District cleaning team" }
+detail = { zh-Hant-TW = "報清運地址、家具種類與件數，由區隊確認日期。", en = "Give your pickup address, furniture types and quantities. The crew will confirm the date." }
+target = "tel:+886426350468"
+phone_display = "04-2635-0468"
+source_url = "https://www.epb.taichung.gov.tw/882640/17181/605251/post"
+
+[[channel]]
+kind = "phone"
+district = "梧棲區"
+district_en = "Wuqi District"
+label = { zh-Hant-TW = "梧棲區清潔隊", en = "Wuqi District cleaning team" }
+detail = { zh-Hant-TW = "報清運地址、家具種類與件數，由區隊確認日期。", en = "Give your pickup address, furniture types and quantities. The crew will confirm the date." }
+target = "tel:+886426595056"
+phone_display = "04-2659-5056"
+source_url = "https://www.epb.taichung.gov.tw/882640/17181/605251/post"
+
+[[channel]]
+kind = "phone"
+district = "清水區"
+district_en = "Qingshui District"
+label = { zh-Hant-TW = "清水區清潔隊", en = "Qingshui District cleaning team" }
+detail = { zh-Hant-TW = "報清運地址、家具種類與件數，由區隊確認日期。", en = "Give your pickup address, furniture types and quantities. The crew will confirm the date." }
+target = "tel:+886426277048"
+phone_display = "04-2627-7048"
+source_url = "https://www.epb.taichung.gov.tw/882640/17181/605251/post"
+
+[[channel]]
+kind = "phone"
+district = "大肚區"
+district_en = "Dadu District"
+label = { zh-Hant-TW = "大肚區清潔隊", en = "Dadu District cleaning team" }
+detail = { zh-Hant-TW = "報清運地址、家具種類與件數，由區隊確認日期。", en = "Give your pickup address, furniture types and quantities. The crew will confirm the date." }
+target = "tel:+886426998757"
+phone_display = "04-2699-8757"
+source_url = "https://www.epb.taichung.gov.tw/882640/17181/605251/post"
+
+[[channel]]
+kind = "phone"
+district = "龍井區"
+district_en = "Longjing District"
+label = { zh-Hant-TW = "龍井區清潔隊", en = "Longjing District cleaning team" }
+detail = { zh-Hant-TW = "報清運地址、家具種類與件數，由區隊確認日期。", en = "Give your pickup address, furniture types and quantities. The crew will confirm the date." }
+target = "tel:+886426363019"
+phone_display = "04-2636-3019"
+source_url = "https://www.epb.taichung.gov.tw/882640/17181/605251/post"
+
+[[channel]]
+kind = "phone"
+district = "外埔區"
+district_en = "Waipu District"
+label = { zh-Hant-TW = "外埔區清潔隊", en = "Waipu District cleaning team" }
+detail = { zh-Hant-TW = "報清運地址、家具種類與件數，由區隊確認日期。", en = "Give your pickup address, furniture types and quantities. The crew will confirm the date." }
+target = "tel:+886426830597"
+phone_display = "04-2683-0597"
+source_url = "https://www.epb.taichung.gov.tw/882640/17181/605251/post"
+
+[[channel]]
+kind = "phone"
+district = "大甲區"
+district_en = "Dajia District"
+label = { zh-Hant-TW = "大甲區清潔隊", en = "Dajia District cleaning team" }
+detail = { zh-Hant-TW = "報清運地址、家具種類與件數，由區隊確認日期。", en = "Give your pickup address, furniture types and quantities. The crew will confirm the date." }
+target = "tel:+886426860516"
+phone_display = "04-2686-0516"
+source_url = "https://www.epb.taichung.gov.tw/882640/17181/605251/post"
+
+[[channel]]
+kind = "phone"
+district = "東勢區"
+district_en = "Dongshi District"
+label = { zh-Hant-TW = "東勢區清潔隊", en = "Dongshi District cleaning team" }
+detail = { zh-Hant-TW = "報清運地址、家具種類與件數，由區隊確認日期。", en = "Give your pickup address, furniture types and quantities. The crew will confirm the date." }
+target = "tel:+886425885792"
+phone_display = "04-2588-5792"
+source_url = "https://www.epb.taichung.gov.tw/882640/17181/605251/post"
+
+[[channel]]
+kind = "phone"
+district = "大安區"
+district_en = "Daan District"
+label = { zh-Hant-TW = "大安區清潔隊", en = "Daan District cleaning team" }
+detail = { zh-Hant-TW = "報清運地址、家具種類與件數，由區隊確認日期。", en = "Give your pickup address, furniture types and quantities. The crew will confirm the date." }
+target = "tel:+886426712849"
+phone_display = "04-2671-2849"
+source_url = "https://www.epb.taichung.gov.tw/882640/17181/605251/post"
+
+[[channel]]
+kind = "phone"
+district = "新社區"
+district_en = "Xinshe District"
+label = { zh-Hant-TW = "新社區清潔隊", en = "Xinshe District cleaning team" }
+detail = { zh-Hant-TW = "報清運地址、家具種類與件數，由區隊確認日期。", en = "Give your pickup address, furniture types and quantities. The crew will confirm the date." }
+target = "tel:+886425821149"
+phone_display = "04-2582-1149"
+source_url = "https://www.epb.taichung.gov.tw/882640/17181/605251/post"
+
+[[item_rule]]
+type = "bicycles"
+guidance = { zh-Hant-TW = "車主或代理人須先填寫自行車車輛權利放棄切結書，再與區隊約定時間到府回收。", en = "The owner or an authorized representative must complete the bicycle ownership waiver before arranging home collection with the district team." }
+source_url = "https://recycle.epb.taichung.gov.tw/qa/qa_02-5.asp"
+
+[[item_rule]]
+type = "reuse"
+guidance = { zh-Hant-TW = "告知區隊家具仍可用或可修復，確認如何交付。區隊回收後，可將適合的家具送往寶之林修復及展售。", en = "Tell the district team if the piece still works or can be repaired. The team can send suitable pieces to Baozhilin for restoration and resale." }
+source_url = "https://www.epb.taichung.gov.tw/2505283/post"

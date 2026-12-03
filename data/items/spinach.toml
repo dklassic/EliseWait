@@ -1,0 +1,24 @@
+schema_version = 1
+id = "spinach"
+tags = ["food", "food-scrap", "raw-leaves", "vegetable"]
+
+[names]
+en = "Spinach"
+zh-Hant-TW = "菠菜"
+
+[aliases]
+en = ["spinach leaves"]
+zh-Hant-TW = []
+
+[common_typos]
+en = []
+zh-Hant-TW = ["波菜"]
+
+[taiwanese]
+"菠薐仔" = ["pue-lîng-á", "pe-lîng-á", "per-lîng-á"]
+"菠薐" = ["pue-lîng", "pe-lîng"]
+"菠薐菜" = ["per-lîng-tshài", "pe-lîng-tshài"]
+
+[hakka]
+"角菜" = ["gog2 coi55", "gog5 coi11", "gog21 coi53", "gog2 coi53"]
+"角子菜" = ["goo24 zu31 coi31"]

@@ -1,0 +1,15 @@
+schema_version = 1
+id = "packing-foam"
+tags = ["foam", "packaging", "plastic", "rigid-packaging"]
+
+[names]
+en = "Foam packaging block"
+zh-Hant-TW = "包裝保麗龍"
+
+[aliases]
+en = ["EPS packaging", "styrofoam packing block", "packing polystyrene"]
+zh-Hant-TW = ["緩衝保麗龍", "發泡包裝材"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

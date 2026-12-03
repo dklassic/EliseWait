@@ -1,0 +1,18 @@
+schema_version = 1
+id = "sticky-note"
+tags = ["adhesive", "paper", "plain-paper", "stationery"]
+
+[names]
+en = "Paper sticky note"
+zh-Hant-TW = "便利貼"
+
+[aliases]
+en = ["paper memo note"]
+zh-Hant-TW = ["便條紙", "便條貼"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []
+
+[taiwanese]
+"便條紙" = ["piān-tiâu-tsuá"]

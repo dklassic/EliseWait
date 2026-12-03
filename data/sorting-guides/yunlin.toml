@@ -1,0 +1,284 @@
+area = "yunlin"
+reviewed = 2026-12-03
+verdicts_from = 2026-12-03
+
+[[choice]]
+id = "food"
+tags = ["food"]
+label = { zh-Hant-TW = "廚餘與硬殼", en = "Food scraps and shells" }
+source_url = "https://www.ylepb.gov.tw/form/index-1.asp?Parser=9,3,24,,,,6697,2269"
+
+[[choice]]
+id = "raw"
+tags = ["food"]
+parent = "food"
+label = { zh-Hant-TW = "有分生熟廚餘桶的路線", en = "Routes with separate raw and cooked food bins" }
+guidance = { zh-Hant-TW = "果蔬、蛋殼、花生殼、茶渣和咖啡渣分入生廚餘。米麵、豆製品、熟肉及生肉內臟分入熟廚餘。先瀝水；口湖鄉可合併收運。", en = "Drain first. Fruit, uncooked greens, eggshells, peanut shells and tea or coffee grounds go in the raw bin. Put rice, noodles, soy products and meat (including raw meat and offal) in the cooked bin. Kouhu collects both together." }
+source_url = "https://www.ylepb.gov.tw/form/index-1.asp?Parser=9,3,24,,,,6697,2269"
+stream = "food"
+listed_items = ["eggshell", "coffee-grounds", "tea-leaves", "peanut-shell", "vegetable-leaves", "noodles", "cooked-rice", "meat-scraps"]
+items = ["tofu"]
+match_tags = ["soft-fruit", "raw-leaves", "raw-vegetables"]
+
+[[choice]]
+id = "kouhu"
+tags = ["food-scrap"]
+parent = "food"
+label = { zh-Hant-TW = "口湖鄉的生熟廚餘", en = "Raw and cooked scraps in Kouhu" }
+guidance = { zh-Hant-TW = "口湖鄉把廚餘交黑水虻處理，生熟廚餘可混合收集。先瀝水，取出塑膠袋、免洗餐具等雜物。", en = "Kouhu uses black soldier fly processing and collects raw and cooked scraps together. Drain the scraps and remove plastic bags and disposable utensils." }
+source_url = "https://kouhu.yunlin.gov.tw/News_Content.aspx?n=22610&s=541955"
+stream = "food"
+items = ["eggshell", "peanut-shell", "meat-scraps", "tofu"]
+match_tags = ["soft-fruit", "raw-leaves", "raw-vegetables", "cooked-food", "brewing-grounds"]
+district = "口湖鄉"
+
+[[choice]]
+id = "hard"
+tags = ["food", "food-scrap", "fruit-parts", "shells", "plant-fiber"]
+parent = "food"
+label = { zh-Hant-TW = "椰子殼、大骨或玉米芯", en = "Coconut shells, large bones or corncobs" }
+guidance = { zh-Hant-TW = "椰子殼、榴槤殼、蟹殼、大骨及硬果核放一般垃圾。硬蛤蜊殼及蚵殼也適用硬殼原則。玉米芯、玉米葉、筍殼、粽葉、甘蔗渣及鳳梨頭也交垃圾車。", en = "The county excludes hard shells such as crab, coconut and durian shells, large bones and hard pits. Hard clam and oyster shells meet that exclusion. Corncobs and husks, bamboo and dumpling leaves, cane pulp and pineapple crowns also go to the garbage truck." }
+source_url = "https://www.ylepb.gov.tw/form/index-1.asp?Parser=9,3,24,,,,6697,2269"
+stream = "general"
+listed_items = ["coconut-shell", "durian-rind", "corn-cob", "mango-stone", "pineapple-crown", "bamboo-shoot-husk", "corn-husk", "dumpling-leaf", "sugarcane-pulp", "crab-shell"]
+items = ["clam-shell", "oyster-shell"]
+
+[[choice]]
+id = "packaging"
+tags = ["packaging"]
+label = { zh-Hant-TW = "餐盒與玻璃", en = "Food boxes and glass" }
+source_url = "https://www.ylepb.gov.tw/df_ufiles/a/1080430%E5%9B%9E%E6%94%B6%E5%88%86%E9%A1%9E%E6%A8%99%E6%BA%96%E5%85%AC%E5%91%8A%E7%89%88.pdf"
+
+[[choice]]
+id = "lunchbox"
+tags = ["paper", "paper-tableware", "drink-cartons", "packaging", "container", "drink-container", "tableware"]
+parent = "packaging"
+label = { zh-Hant-TW = "紙餐盒、杯碗與飲料紙盒", en = "Paper foodware and drink cartons" }
+guidance = { zh-Hant-TW = "餐盒、紙碗及杯子清除殘渣後擦拭或沖洗；鋁箔包與紙盒包倒空壓平，交資源回收。", en = "Wipe or rinse paper dishes. Empty and flatten drink cartons, including foil-lined cartons, for recycling." }
+source_url = "https://www.ylepb.gov.tw/df_ufiles/a/1080430%E5%9B%9E%E6%94%B6%E5%88%86%E9%A1%9E%E6%A8%99%E6%BA%96%E5%85%AC%E5%91%8A%E7%89%88.pdf"
+stream = "recycling"
+listed_items = ["paper-lunch-box", "paper-cup", "paper-bowl", "drink-carton"]
+match_tags = ["drink-cartons"]
+
+[[choice]]
+id = "broken-glass"
+tags = ["container", "glass"]
+parent = "packaging"
+label = { zh-Hant-TW = "破玻璃容器", en = "Broken glass container" }
+guidance = { zh-Hant-TW = "用報紙包好碎片，或裝入堅固容器，交資源回收車時告知清潔隊員。", en = "Wrap the pieces in newspaper or put them in a sturdy container. Hand them to the recycling crew and identify the contents." }
+source_url = "https://www.ylepb.gov.tw/df_ufiles/a/1080430%E5%9B%9E%E6%94%B6%E5%88%86%E9%A1%9E%E6%A8%99%E6%BA%96%E5%85%AC%E5%91%8A%E7%89%88.pdf"
+
+[[choice]]
+id = "clothing"
+tags = ["textile", "clothing"]
+label = { zh-Hant-TW = "舊衣褲或貼身衣物", en = "Used clothing or underwear" }
+guidance = { zh-Hant-TW = "乾淨、乾燥且可穿的衣褲打包後交資源回收車。清潔隊的舊衣回收不收貼身衣物。", en = "Bag clean, dry, wearable clothing for the recycling truck. Keep underwear out of the clothing collection." }
+source_url = "https://www.ylepb.gov.tw/df_ufiles/a/1080430%E5%9B%9E%E6%94%B6%E5%88%86%E9%A1%9E%E6%A8%99%E6%BA%96%E5%85%AC%E5%91%8A%E7%89%88.pdf"
+stream = "recycling"
+listed_items = ["trousers"]
+match_tags = ["wearable-clothes"]
+condition = "wearable"
+condition_names = { zh-Hant-TW = "乾淨可穿", en = "Clean and wearable" }
+
+[[choice]]
+id = "residual"
+tags = ["packaging"]
+label = { zh-Hant-TW = "一般垃圾與複合包材", en = "Residual waste and multilayer packaging" }
+guidance = { zh-Hant-TW = "縣表將尿布、衛生紙、吸管、免洗筷、布偶、複合零食袋、電子發票及魚缸列為一般垃圾。破陶瓷請妥善包好。", en = "The county lists hygiene waste, straws, chopsticks, plush toys, multilayer snack packaging, thermal receipts, aquariums and ceramics with general garbage. Wrap sharp fragments." }
+source_url = "https://www.ylepb.gov.tw/df_ufiles/a/1080430%E5%9B%9E%E6%94%B6%E5%88%86%E9%A1%9E%E6%A8%99%E6%BA%96%E5%85%AC%E5%91%8A%E7%89%88.pdf"
+stream = "general"
+listed_items = ["tissue", "diaper", "snack-wrapper", "plastic-straw", "disposable-chopsticks", "stuffed-toy", "glass-aquarium", "thermal-receipt", "ceramic-shards"]
+
+[[choice]]
+id = "bulky"
+tags = ["furniture", "home-furnishing"]
+label = { zh-Hant-TW = "大型家具", en = "Large furniture" }
+guidance = { zh-Hant-TW = "先洽家具所在地的鄉鎮市公所清潔隊預約，確認清運日期及放置地點。", en = "Arrange collection with the township or city cleaning team where the furniture is located. Confirm the date and placement point." }
+source_url = "https://www.ylepb.gov.tw/faq/index-1.asp?Parser=27,6,63,,,,1716,1105"
+action = "bulky"
+stream = "bulky"
+match_tags = ["furniture"]
+action_kind = "booking"
+
+[[choice]]
+id = "cooked-bones"
+tags = ["food", "bones"]
+parent = "food"
+label = { zh-Hant-TW = "煮熟的小雞骨", en = "Small cooked poultry bones" }
+guidance = { zh-Hant-TW = "煮熟的雞翅骨、雞腿骨可進熟廚餘桶。", en = "The county accepts small cooked wing and leg bones with cooked food scraps." }
+source_url = "https://www.ylepb.gov.tw/form/index-1.asp?Parser=9,3,24,,,,6697,2269"
+stream = "food"
+listed_items = ["animal-bones"]
+condition = "small-cooked"
+condition_names = { zh-Hant-TW = "煮熟的小骨", en = "Small cooked poultry bones" }
+
+[[choice]]
+id = "large-bones"
+tags = ["food", "bones"]
+parent = "food"
+label = { zh-Hant-TW = "豬牛羊大骨", en = "Large livestock bones" }
+guidance = { zh-Hant-TW = "豬、牛或羊的大骨屬縣指引列出的硬質一般垃圾。", en = "The county excludes large pork, beef and lamb bones from food processing. Bag them for the garbage truck." }
+source_url = "https://www.ylepb.gov.tw/form/index-1.asp?Parser=9,3,24,,,,6697,2269"
+stream = "general"
+listed_items = ["animal-bones"]
+condition = "large"
+condition_names = { zh-Hant-TW = "豬、牛、羊大骨", en = "Large pork, beef or lamb bones" }
+
+[[choice]]
+id = "paper-bundles"
+tags = ["paper", "plain-paper"]
+parent = "packaging"
+label = { zh-Hant-TW = "乾淨紙張", en = "Clean paper" }
+guidance = { zh-Hant-TW = "拆掉塑膠封面與膠帶，將純紙漿製品綑紮交回收車。", en = "Remove covers and tape. Bundle clean paper made of paper fibre for recycling." }
+source_url = "https://www.ylepb.gov.tw/df_ufiles/a/1080430%E5%9B%9E%E6%94%B6%E5%88%86%E9%A1%9E%E6%A8%99%E6%BA%96%E5%85%AC%E5%91%8A%E7%89%88.pdf"
+stream = "recycling"
+listed_items = ["magazine", "office-paper"]
+match_tags = ["plain-paper"]
+
+[[choice]]
+id = "glass-packaging"
+tags = ["container", "glass", "tableware"]
+parent = "packaging"
+label = { zh-Hant-TW = "玻璃瓶罐與玻璃杯盤", en = "Glass containers and dishes" }
+guidance = { zh-Hant-TW = "瓶罐去蓋倒空、洗淨瀝乾，玻璃杯盤也可回收。若有碎片，包好並告知隊員。", en = "Empty, rinse and drain glass containers. Glass cups and dishes also qualify. Wrap broken pieces for handover." }
+source_url = "https://www.ylepb.gov.tw/df_ufiles/a/1080430%E5%9B%9E%E6%94%B6%E5%88%86%E9%A1%9E%E6%A8%99%E6%BA%96%E5%85%AC%E5%91%8A%E7%89%88.pdf"
+stream = "recycling"
+listed_items = ["glass-bottle", "glass-tableware"]
+match_tags = ["food-glass-bottles"]
+
+[[choice]]
+id = "plastic-metal"
+tags = ["plastic", "container", "metal"]
+parent = "packaging"
+label = { zh-Hant-TW = "塑膠容器、鐵鋁用品", en = "Plastic containers and iron or aluminium items" }
+guidance = { zh-Hant-TW = "塑膠容器需倒空、拆除包裝，鐵鋁容器與用品清除殘餘物後交回收。", en = "Remove packaging and residues from plastic containers. Empty iron and aluminium containers and clean metal articles for recycling." }
+source_url = "https://www.ylepb.gov.tw/df_ufiles/a/1080430%E5%9B%9E%E6%94%B6%E5%88%86%E9%A1%9E%E6%A8%99%E6%BA%96%E5%85%AC%E5%91%8A%E7%89%88.pdf"
+stream = "recycling"
+items = ["aluminum-pot", "aluminum-basin", "cast-iron-pan", "pudding-cup"]
+match_tags = ["plastic-bottles", "plastic-trays", "metal-cans"]
+
+[[choice]]
+id = "electronics-lighting"
+tags = ["electronics", "lighting", "appliance"]
+label = { zh-Hant-TW = "家電、資訊用品與照明", en = "Electrical equipment, computers and lamps" }
+source_url = "https://www.ylepb.gov.tw/df_ufiles/a/1080430%E5%9B%9E%E6%94%B6%E5%88%86%E9%A1%9E%E6%A8%99%E6%BA%96%E5%85%AC%E5%91%8A%E7%89%88.pdf"
+
+[[choice]]
+id = "batteries-lamps"
+tags = ["lighting", "batteries", "energy-storage"]
+parent = "electronics-lighting"
+label = { zh-Hant-TW = "電池與照明光源", en = "Batteries and lamps" }
+guidance = { zh-Hant-TW = "電池單獨收集。燈具光源保護包裝後交回收人員，破損燈管須裝入堅固容器並標明。", en = "Set batteries aside. Protect discarded lamps in transit and place broken ones in a labelled rigid container for the recycling crew." }
+source_url = "https://www.ylepb.gov.tw/df_ufiles/a/1080430%E5%9B%9E%E6%94%B6%E5%88%86%E9%A1%9E%E6%A8%99%E6%BA%96%E5%85%AC%E5%91%8A%E7%89%88.pdf"
+stream = "recycling"
+match_tags = ["batteries", "lamps"]
+
+[[choice]]
+id = "electronics"
+tags = ["electronics"]
+parent = "electronics-lighting"
+label = { zh-Hant-TW = "電子電器與資訊用品", en = "Electrical and computer equipment" }
+guidance = { zh-Hant-TW = "先聯絡清潔隊約定收運時間，也可交經銷商回收。", en = "Call the crew to arrange electronics collection or return the equipment to a dealer." }
+source_url = "https://www.ylepb.gov.tw/df_ufiles/a/1080430%E5%9B%9E%E6%94%B6%E5%88%86%E9%A1%9E%E6%A8%99%E6%BA%96%E5%85%AC%E5%91%8A%E7%89%88.pdf"
+stream = "recycling"
+match_tags = ["small-appliances", "large-appliances", "computers"]
+action_kind = "booking"
+
+[[choice]]
+id = "fish-bones"
+tags = ["food", "bones"]
+parent = "food"
+label = { zh-Hant-TW = "魚刺與魚骨", en = "Fish bones" }
+guidance = { zh-Hant-TW = "縣分類表指魚刺不收為廚餘，挑出後包妥交垃圾車。", en = "The county sorting table excludes fish bones from food recycling. Remove and wrap them for the garbage truck." }
+source_url = "https://www.ylepb.gov.tw/df_ufiles/a/1080430%E5%9B%9E%E6%94%B6%E5%88%86%E9%A1%9E%E6%A8%99%E6%BA%96%E5%85%AC%E5%91%8A%E7%89%88.pdf"
+stream = "general"
+listed_items = ["fish-bones"]
+
+[[choice]]
+id = "soft-peels"
+tags = ["food", "fruit-parts", "fruit-peel"]
+parent = "food"
+label = { zh-Hant-TW = "一般水果皮", en = "Ordinary fruit peels" }
+guidance = { zh-Hant-TW = "果皮屬生廚餘。一般柚子皮適用果皮類，與縣府另列的椰殼、榴槤殼分開。", en = "The county accepts fruit peel with raw food scraps. Ordinary pomelo peel follows that entry. Separate husks such as coconut or durian, which the county excludes." }
+source_url = "https://www.ylepb.gov.tw/df_ufiles/a/1080430%E5%9B%9E%E6%94%B6%E5%88%86%E9%A1%9E%E6%A8%99%E6%BA%96%E5%85%AC%E5%91%8A%E7%89%88.pdf"
+stream = "food"
+items = ["pomelo-peel"]
+
+[[choice]]
+id = "all-electronics"
+tags = ["electronics", "computer-accessory", "electrical-accessory"]
+parent = "electronics-lighting"
+label = { zh-Hant-TW = "電腦周邊與電源配件", en = "Computer peripherals and electrical accessories" }
+guidance = { zh-Hant-TW = "縣分類表收電子電器及資訊物品，先聯絡清潔隊安排收運或交經銷商。滑鼠屬電腦周邊，延長插座屬電器配件。", en = "The county accepts electrical and computer equipment by arrangement with the crew or through a dealer. A mouse is a computer peripheral and a power strip is an electrical accessory." }
+source_url = "https://www.ylepb.gov.tw/df_ufiles/a/1080430%E5%9B%9E%E6%94%B6%E5%88%86%E9%A1%9E%E6%A8%99%E6%BA%96%E5%85%AC%E5%91%8A%E7%89%88.pdf"
+stream = "recycling"
+items = ["mouse", "power-strip"]
+action_kind = "consult"
+
+[[choice]]
+id = "baozhong-clean-shopping-bags"
+tags = ["plastic", "bags", "flexible-packaging"]
+parent = "packaging"
+label = { zh-Hant-TW = "褒忠鄉的乾淨 PE 或 PP 購物袋", en = "Clean PE or PP shopping bags in Baozhong" }
+guidance = { zh-Hant-TW = "褒忠鄉清潔隊將乾淨的 PE（2、4 號）或 PP（5 號）購物包裝袋列入塑膠袋回收。將袋子清空後交回收。", en = "Baozhong accepts clean shopping bags made of PE (codes 2 and 4) or PP (code 5). Empty the bag before handing it in for recycling." }
+source_url = "https://bjgov.yunlin.gov.tw/News_Content.aspx?n=34628&s=584708"
+district = "褒忠鄉"
+stream = "recycling"
+listed_items = ["plastic-bag"]
+condition = "clean"
+condition_names = { zh-Hant-TW = "乾淨的 2、4 或 5 號塑膠袋", en = "Clean bag made of plastic 2, 4 or 5" }
+
+[[choice]]
+id = "baozhong-other-bags"
+tags = ["plastic", "bags"]
+parent = "packaging"
+label = { zh-Hant-TW = "褒忠鄉其他單一材質或材質不明的乾淨袋", en = "Other or unidentified clean bag material in Baozhong" }
+guidance = { zh-Hant-TW = "鄉公所的回收表列出 PE 及 PP 袋。其他材質或無法確認材質的乾淨袋，請先問褒忠鄉清潔隊是否收受。", en = "The township table lists PE and PP bags. Ask the Baozhong cleaning team whether it accepts a clean bag of another or unknown material." }
+source_url = "https://bjgov.yunlin.gov.tw/News_Content.aspx?n=34628&s=584708"
+district = "褒忠鄉"
+stream = "check"
+items = ["plastic-bag"]
+action_kind = "consult"
+condition = "clean-other-material"
+condition_names = { zh-Hant-TW = "乾淨但材質不明或非 2、4、5 號", en = "Clean but material unknown or outside codes 2, 4 and 5" }
+
+[[choice]]
+id = "linnei-suitcase-assessment"
+tags = ["luggage"]
+label = { zh-Hant-TW = "林內鄉一次處理多只行李箱", en = "Several suitcases together in Linnei" }
+guidance = { zh-Hant-TW = "林內鄉公所答覆一次丟棄多只行李箱的詢問，請居民先致電清潔隊 05-5892001 分機 301 至 306。清潔隊可派員到場評估是否符合大型清運標準，再通知處理方式。", en = "For several suitcases, call the Linnei cleaning team at 05-5892001, extensions 301–306. The team can inspect the items before confirming whether they qualify for bulky collection and how to hand them over." }
+source_url = "https://linnei.yunlin.gov.tw/ForumList1.aspx?n=6001&s=70321&sms=14296"
+district = "林內鄉"
+stream = "check"
+items = ["suitcase"]
+action_kind = "consult"
+condition = "multiple"
+condition_names = { zh-Hant-TW = "多只一起丟棄", en = "Several cases at once" }
+
+[[choice]]
+id = "cihtong-cables"
+tags = ["electronics", "electrical-accessory", "cable"]
+label = { zh-Hant-TW = "莿桐鄉的廢線材", en = "Discarded cables in Cihtong" }
+source_url = "https://cihtong.yunlin.gov.tw/News_Content.aspx?n=9906&s=436303"
+
+[[choice]]
+id = "cihtong-power-cord"
+tags = ["electronics", "electrical-accessory", "cable"]
+parent = "cihtong-cables"
+district = "莿桐鄉"
+stream = "recycling"
+listed_items = ["power-strip", "charging-cable"]
+label = { zh-Hant-TW = "莿桐鄉的延長線或充電線", en = "Power strips and charging cables in Cihtong" }
+guidance = { zh-Hant-TW = "莿桐鄉公所將延長線、充電線與電源線列為回收物，依當地回收方式交付。", en = "Cihtong lists power strips, charging leads and power cables as recyclable. Hand them to the local recycling service." }
+source_url = "https://cihtong.yunlin.gov.tw/News_Content.aspx?n=9906&s=436303"
+
+[[choice]]
+id = "cihtong-network-cable"
+tags = ["electronics", "electrical-accessory", "cable"]
+parent = "cihtong-cables"
+district = "莿桐鄉"
+stream = "general"
+listed_items = ["ethernet-cable"]
+label = { zh-Hant-TW = "莿桐鄉的網路線", en = "Network cable in Cihtong" }
+guidance = { zh-Hant-TW = "莿桐鄉公所將網路線與電話線列在非回收線材，一般家戶廢線交一般垃圾。", en = "Cihtong excludes network and telephone cables from its cable recycling. Use general household waste for a discarded network cable." }
+source_url = "https://cihtong.yunlin.gov.tw/News_Content.aspx?n=9906&s=436303"

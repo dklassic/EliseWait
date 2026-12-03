@@ -1,0 +1,40 @@
+area = "hsinchu-city"
+# City cleaning teams serve the East, North and Xiangshan districts. These are the
+# materials available somewhere in the city; individual stops have fewer dates.
+# The EPB confirms that garbage trucks also collect household food scraps:
+# https://www.hccepb.gov.tw/service-05-detail.php?Qid=14876
+weekdays = [1, 2, 4, 5, 6, 7]
+streams = ["garbage", "food", "recycling"]
+source_url = "https://www.hccepb.gov.tw/business-02.php?Bid=18&id=17"
+route_dependent = true
+scope = { zh-Hant-TW = "各站收運日依路線而異。一般垃圾及廚餘交垃圾車，資源回收車通常分週一、五或週二、四、六兩組，請查自己的站點。", en = "Collection days vary by stop. Garbage trucks take household waste and food scraps. Recycling routes usually run either Monday and Friday or Tuesday, Thursday and Saturday. Check your stop." }
+
+[[weekday_service]]
+days = [7]
+streams = ["garbage", "food"]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6351109394&ddsPageID=LINEINFO"
+scope = { zh-Hant-TW = "週日僅在指定時間及站點收運。環境部班表列有可收一般垃圾及廚餘的週日站點，出門前請查最近的站點及時間。", en = "Sunday service runs at designated stops and times. The published Sunday route lists general waste and food scraps. Check the time and location of your nearest stop." }
+
+[[exception]]
+dates = ["2026-02-15"]
+status = "special"
+source_url = "https://www.hccepb.gov.tw/news-detail.php?Nid=3350"
+note = { zh-Hant-TW = "小年夜改行週一路線，平常的週日定點路線停開。", en = "Collection follows the Monday routes on this date. The usual Sunday fixed-point routes are suspended." }
+
+[[exception]]
+dates = ["2026-02-16"]
+status = "special"
+source_url = "https://www.hccepb.gov.tw/news-detail.php?Nid=3350"
+note = { zh-Hant-TW = "除夕沿線收運提早，下午班改上午、晚班改下午，實際時間依現場調度。", en = "Lunar New Year’s Eve pickups run earlier. Afternoon routes move to the morning and evening routes to the afternoon. Times depend on dispatch." }
+
+[[exception]]
+dates = ["2026-02-17", "2026-02-18", "2026-02-19", "2026-02-20"]
+status = "suspended"
+source_url = "https://www.hccepb.gov.tw/news-detail.php?Nid=3350"
+note = { zh-Hant-TW = "農曆初一至初四停止垃圾清運，2 月 21 日恢復例行收運。", en = "Collection is suspended for the first four days of Lunar New Year. Regular service resumes February 21." }
+
+[[exception]]
+dates = ["2026-09-25"]
+status = "suspended"
+source_url = "https://www.hccepb.gov.tw/news-detail.php?Nid=3470"
+note = { zh-Hant-TW = "中秋節當日全市停收垃圾一天。", en = "The city suspends collection on Mid-Autumn Festival." }

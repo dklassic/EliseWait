@@ -1,0 +1,535 @@
+area = "taichung"
+reviewed = 2026-12-03
+verdicts_from = 2026-12-03
+
+[[choice]]
+id = "paper"
+tags = ["paper"]
+label = { zh-Hant-TW = "廢紙或紙製食品容器", en = "Paper or a food container made of paper" }
+source_url = "https://recycle.epb.taichung.gov.tw/recying/recying_11.asp"
+
+[[choice]]
+id = "plain-paper"
+tags = ["paper", "plain-paper"]
+parent = "paper"
+label = { zh-Hant-TW = "普通紙張和紙箱", en = "Plain paper and cardboard" }
+guidance = { zh-Hant-TW = "廢紙與紙板要和紙容器分開。原市區八區鼓勵依材質分日交付，排出前請查所在地清運路線。", en = "Separate paper and cardboard from paper containers. The original eight urban districts have a recommended collection pattern by material. Check your route before taking it out." }
+source_url = "https://recycle.epb.taichung.gov.tw/recying/recying_11.asp"
+action = "trucks"
+stream = "recycling"
+match_tags = ["plain-paper"]
+listed_items = ["business-card", "tissue-roll-core", "paper-tea-canister", "notebook", "cardboard-box", "phone-book", "newspaper", "magazine", "office-paper", "paper-flyer", "book", "paper-bag", "paper-envelope", "paper-calendar"]
+
+[[choice]]
+id = "paper-container"
+tags = ["paper", "paper-tableware", "food-packaging"]
+parent = "paper"
+label = { zh-Hant-TW = "紙餐盒、紙杯或飲料紙盒", en = "Paper food box, cup or carton" }
+guidance = { zh-Hant-TW = "清空剩食、簡單擦拭或沖洗。紙餐具和飲料紙盒按紙容器交給回收人員。", en = "Empty the container and rinse or wipe off food. Keep paper tableware and drink cartons with containers when handing them to the crew." }
+source_url = "https://recycle.epb.taichung.gov.tw/recying/recying_11.asp"
+action = "trucks"
+stream = "recycling"
+match_tags = ["paper-tableware", "drink-cartons"]
+
+[[choice]]
+id = "treated-paper"
+tags = ["paper", "treated-paper"]
+parent = "paper"
+label = { zh-Hant-TW = "感熱紙收據、蠟紙或貼紙底襯", en = "Thermal receipt, wax paper or sticker liner" }
+guidance = { zh-Hant-TW = "感熱紙、蠟紙及貼紙底襯按一般垃圾交垃圾車。", en = "Put thermal paper, wax paper and used sticker liners in general garbage." }
+source_url = "https://recycle.epb.taichung.gov.tw/recying/recying_11.asp"
+action = "trucks"
+stream = "general"
+listed_items = ["thermal-receipt", "thermal-fax-paper", "waxed-paper", "paper-lined-sticker-backing", "tissue", "diaper", "carbon-paper"]
+items = ["laminated-paper"]
+
+[[choice]]
+id = "glass"
+tags = ["glass", "ceramic"]
+label = { zh-Hant-TW = "玻璃或陶瓷", en = "Glass or ceramics" }
+source_url = "https://recycle.epb.taichung.gov.tw/recying/recying_11.asp"
+
+[[choice]]
+id = "glass-container"
+tags = ["container", "bottle", "glass", "tableware"]
+parent = "glass"
+label = { zh-Hant-TW = "玻璃瓶、碗或杯", en = "Glass bottles, bowls or drinking glasses" }
+guidance = { zh-Hant-TW = "家戶玻璃瓶、碗、杯可回收。已破損的玻璃放入堅固容器、標示內容物，直接交隨車人員。", en = "Give household glass bottles, bowls and cups to the recycling crew. Put fragments in a sturdy labelled container and hand them directly to the crew." }
+source_url = "https://recycle.epb.taichung.gov.tw/recying/recying_11.asp"
+action = "trucks"
+stream = "recycling"
+listed_items = ["glass-tableware", "glass-aquarium"]
+items = ["glass-candle-jar", "glass-baby-bottle", "glass-food-container"]
+match_tags = ["food-glass-bottles", "glass-packaging"]
+
+[[choice]]
+id = "ceramics"
+tags = ["ceramic"]
+parent = "glass"
+label = { zh-Hant-TW = "少量陶瓷碗盤或磁磚", en = "A few ceramic plates, bowls or tiles" }
+guidance = { zh-Hant-TW = "少量家戶陶瓷碗盤、磁磚先分類裝袋，直接交回收車。大量請先與清潔隊約定時間。", en = "Sort and bag a small household quantity and hand it to the recycling truck. Arrange a time with the cleaning team for a large quantity." }
+source_url = "https://recycle.epb.taichung.gov.tw/recying/recying_11.asp"
+action = "trucks"
+stream = "recycling"
+match_tags = ["ceramic"]
+
+[[choice]]
+id = "plastic"
+tags = ["plastic"]
+label = { zh-Hant-TW = "塑膠袋或複合包裝", en = "A flexible bag or a wrapper" }
+guidance = { zh-Hant-TW = "乾淨塑膠袋打結後集中成一包交回收車。髒污袋、內層有鋁箔或紙的複合袋交垃圾車。", en = "Tie clean plastic bags and collect them in one bag for recycling. Give dirty bags and foil- or paper-lined wrappers to the garbage truck." }
+source_url = "https://recycle.epb.taichung.gov.tw/recying/recying_11.asp"
+action = "trucks"
+
+[[choice]]
+id = "batteries"
+tags = ["batteries", "energy-storage"]
+label = { zh-Hant-TW = "家用電池", en = "Household batteries" }
+guidance = { zh-Hant-TW = "廢鈕扣、充電及一般乾電池交回收車人員，也可送到有回收服務的販售點。", en = "Hand spent household batteries, including button and rechargeable cells, to recycling-truck staff or a shop that collects batteries." }
+source_url = "https://recycle.epb.taichung.gov.tw/recying/recying_11.asp"
+action = "trucks"
+stream = "recycling"
+listed_items = ["button-battery", "alkaline-battery", "rechargeable-battery"]
+
+[[choice]]
+id = "food"
+tags = ["food"]
+label = { zh-Hant-TW = "吃剩的飯菜", en = "Food left on a plate" }
+guidance = { zh-Hant-TW = "剩菜飯先瀝乾再倒入熟廚餘桶；生蔬果殘渣另交生廚餘桶。取回容器，筷子、牙籤與衛生紙請勿混入。", en = "Drain cooked leftovers and empty them into the truck’s cooked-food bucket. Raw produce scraps go in the separate raw-food bucket. Take the container away and keep cutlery and tissues out." }
+source_url = "https://recycle.epb.taichung.gov.tw/recying/recying_15.asp"
+action = "trucks"
+stream = "food"
+listed_items = ["cooked-rice", "noodles", "tofu"]
+items = ["milk-powder"]
+
+[[choice]]
+id = "bulky"
+tags = ["furniture", "home-furnishing"]
+label = { zh-Hant-TW = "大型家戶家具或床墊", en = "Large household furniture or a mattress" }
+guidance = { zh-Hant-TW = "大型家戶家具或彈簧床墊，先與所在地區清潔隊約定收運時間及地點。", en = "For bulky household furniture or a spring mattress, contact the district cleaning team to arrange the pickup time and location." }
+source_url = "https://recycle.epb.taichung.gov.tw/recying/recying_10.asp"
+action = "bulky"
+stream = "bulky"
+match_tags = ["furniture"]
+action_kind = "booking"
+
+[[choice]]
+id = "kitchen-scraps"
+tags = ["food", "food-scrap"]
+label = { zh-Hant-TW = "備料剩餘、殼骨與廚房廢料", en = "Kitchen trimmings, shells and cooking waste" }
+source_url = "https://recycle.epb.taichung.gov.tw/recying/resource.asp"
+
+[[choice]]
+id = "raw-produce"
+tags = ["food", "vegetable", "brewing-grounds"]
+parent = "kitchen-scraps"
+label = { zh-Hant-TW = "生蔬果及沖泡殘渣", en = "Uncooked produce and brewing grounds" }
+guidance = { zh-Hant-TW = "將切剩或腐爛的蔬果與軟果皮、去袋茶葉及咖啡渣，瀝乾後交生廚餘桶。", en = "Drain uncooked or spoiled produce, soft peels and loose tea or coffee grounds. Use the raw-food bucket." }
+source_url = "https://recycle.epb.taichung.gov.tw/recying/recying_15.asp"
+stream = "food"
+listed_items = ["tea-leaves", "coffee-grounds"]
+items = ["banana-peel", "orange-peel", "watermelon-rind", "pomelo-peel"]
+match_tags = ["raw-leaves", "soft-fruit", "raw-vegetables"]
+
+[[choice]]
+id = "hard-food-refuse"
+tags = ["food", "food-scrap", "shells", "bones", "plant-fiber"]
+parent = "kitchen-scraps"
+label = { zh-Hant-TW = "蛋殼、骨頭、果核與長纖維殘渣", en = "Eggshells, bones, pits and fibrous scraps" }
+guidance = { zh-Hant-TW = "市府表列硬殼、骨頭、果核、筍殼、玉米芯、鳳梨冠芽、海鮮殼、蔗渣與茶包為一般垃圾。", en = "The city excludes bones, shells, hard pits, fibrous husks, corncobs, pineapple crowns, cane pulp and tea bags from both food buckets. Bag these as general garbage." }
+source_url = "https://recycle.epb.taichung.gov.tw/recying/recying_15.asp"
+stream = "general"
+listed_items = ["animal-bones", "bamboo-shoot-husk", "corn-cob", "pineapple-crown", "eggshell", "coconut-shell", "durian-rind", "sugarcane-pulp", "tea-bag"]
+match_tags = ["shells", "bones"]
+items = ["mango-stone", "corn-husk"]
+
+[[choice]]
+id = "meat-raw"
+tags = ["food", "meat"]
+parent = "kitchen-scraps"
+label = { zh-Hant-TW = "生肉或內臟", en = "Raw meat or organs" }
+guidance = { zh-Hant-TW = "生肉與內臟列為一般垃圾，包好交垃圾車。", en = "The guide excludes raw meat and organs from food waste. Bag them for the garbage truck." }
+source_url = "https://recycle.epb.taichung.gov.tw/recying/recying_15.asp"
+stream = "general"
+listed_items = ["meat-scraps"]
+condition = "raw"
+condition_names = { zh-Hant-TW = "生肉", en = "Uncooked" }
+
+[[choice]]
+id = "meat-cooked"
+tags = ["food", "food-scrap", "meat"]
+parent = "kitchen-scraps"
+label = { zh-Hant-TW = "煮熟的剩肉", en = "Cooked leftover meat" }
+guidance = { zh-Hant-TW = "取出骨頭，將熟肉瀝乾交熟廚餘收集。", en = "Remove bones and drain the cooked meat for cooked-food collection." }
+source_url = "https://recycle.epb.taichung.gov.tw/recying/recying_15.asp"
+stream = "food"
+listed_items = ["meat-scraps"]
+condition = "cooked"
+condition_names = { zh-Hant-TW = "已煮熟", en = "Cooked" }
+
+[[choice]]
+id = "metal-and-bikes"
+tags = ["metal", "household-equipment"]
+label = { zh-Hant-TW = "金屬用品、工具與自行車", en = "Metal goods, tools and bicycles" }
+source_url = "https://recycle.epb.taichung.gov.tw/recying/resource.asp"
+
+[[choice]]
+id = "metal-articles"
+tags = ["metal", "metal-wares"]
+parent = "metal-and-bikes"
+label = { zh-Hant-TW = "金屬容器及金屬用品", en = "Metal containers and utensils" }
+guidance = { zh-Hant-TW = "清空容器並去除異材質附件，將金屬罐及可回收金屬用品交回收。", en = "Empty containers, separate non-metal fittings and hand the cans and accepted metal articles to recycling." }
+source_url = "https://recycle.epb.taichung.gov.tw/recying/recying_11.asp"
+stream = "recycling"
+listed_items = ["aluminum-can", "steel-food-can", "aluminum-pot", "aluminum-basin", "metal-key", "metal-fork", "metal-spoon", "metal-hanger"]
+match_tags = ["metal-cans", "metal-wares"]
+
+[[choice]]
+id = "plastic-materials"
+tags = ["plastic", "container"]
+label = { zh-Hant-TW = "塑膠容器與家用品", en = "Plastic containers and household goods" }
+source_url = "https://recycle.epb.taichung.gov.tw/recying/resource.asp"
+
+[[choice]]
+id = "rigid-containers"
+tags = ["plastic", "rigid-packaging", "container"]
+parent = "plastic-materials"
+label = { zh-Hant-TW = "硬塑膠容器及托盤", en = "Rigid containers and trays" }
+guidance = { zh-Hant-TW = "市府收有回收標誌的塑膠瓶罐及盛裝食品的塑膠托盤。倒空、去除食物並沖洗後回收。", en = "The city accepts marked plastic bottles and plastic trays used for food. Empty and rinse them before collection." }
+source_url = "https://recycle.epb.taichung.gov.tw/recying/recying_11.asp"
+stream = "recycling"
+listed_items = ["plastic-drink-cup", "pudding-cup"]
+match_tags = ["plastic-bottles", "plastic-trays"]
+
+[[choice]]
+id = "plastic-products"
+tags = ["plastic", "rigid-plastic-goods"]
+parent = "plastic-materials"
+label = { zh-Hant-TW = "可回收硬質塑膠用品", en = "Accepted rigid plastic articles" }
+guidance = { zh-Hant-TW = "將圖表列出的硬塑膠用品清空，拆除其他材質附件，再交回收。", en = "Empty the accepted rigid plastic item, remove other materials and give it to the recycling crew." }
+source_url = "https://recycle.epb.taichung.gov.tw/recying/recying_11.asp"
+stream = "recycling"
+listed_items = ["acrylic-sheet", "plastic-hose", "plastic-flowerpot", "plastic-clothes-hanger", "plastic-film-canister", "washbasin", "plastic-laundry-basket", "plastic-food-box", "plastic-bucket"]
+items = ["plastic-storage-box"]
+
+[[choice]]
+id = "excluded-plastics"
+tags = ["plastic", "packaging", "stationery", "hygiene-products"]
+parent = "plastic-materials"
+label = { zh-Hant-TW = "不可回收的複合及小型塑膠品", en = "Excluded mixed and small plastic items" }
+guidance = { zh-Hant-TW = "指引排除這些材質或物品。將其放入一般垃圾，交垃圾車。", en = "The guide excludes these materials or articles from plastics recycling. Bag them for the garbage truck." }
+source_url = "https://recycle.epb.taichung.gov.tw/recying/recying_11.asp"
+stream = "general"
+listed_items = ["raincoat", "plastic-straw", "dental-floss", "toothpick", "disposable-chopsticks", "packing-tape", "snack-wrapper", "rubber-band"]
+items = ["ballpoint-pen-refill", "ballpoint-pen-barrel", "floss-pick"]
+
+[[choice]]
+id = "electrical-equipment"
+tags = ["electronics", "appliance", "lighting"]
+label = { zh-Hant-TW = "電子用品、燈具與家電", en = "Electronics, lamps and appliances" }
+source_url = "https://recycle.epb.taichung.gov.tw/recying/resource.asp"
+
+[[choice]]
+id = "ineligible-cables"
+tags = ["electronics", "computer-accessory", "electrical-accessory", "cable"]
+parent = "electrical-equipment"
+label = { zh-Hant-TW = "網路線或滑鼠", en = "Ethernet cable or computer mouse" }
+guidance = { zh-Hant-TW = "市府分別在金屬與資訊設備清單中排除網路線及滑鼠。報廢時按一般垃圾交付。", en = "The city excludes Ethernet cables from metal recycling and mice from computer recycling. Use general garbage when discarding them." }
+source_url = "https://recycle.epb.taichung.gov.tw/recying/recying_11.asp"
+stream = "general"
+listed_items = ["ethernet-cable", "mouse"]
+
+[[choice]]
+id = "information-equipment"
+tags = ["electronics", "communication-equipment"]
+parent = "electrical-equipment"
+label = { zh-Hant-TW = "電腦設備、手機及配件", en = "Computers, phones and accessories" }
+guidance = { zh-Hant-TW = "清除個人資料後，將指引收受的設備與配件分開交回收。", en = "Erase personal data and hand the accepted equipment and accessories to recycling separately." }
+source_url = "https://recycle.epb.taichung.gov.tw/recying/recying_11.asp"
+stream = "recycling"
+listed_items = ["laptop", "desktop-computer", "computer-motherboard", "hard-drive", "computer-monitor", "printer", "tablet", "keyboard", "power-bank", "mobile-phone", "phone-charger", "compact-disc", "computer-case", "computer-power-supply"]
+
+[[choice]]
+id = "home-appliances"
+tags = ["appliance", "large-appliances"]
+parent = "electrical-equipment"
+label = { zh-Hant-TW = "大型家電", en = "Large household appliances" }
+guidance = { zh-Hant-TW = "更換家電時可請販售業者回收，或先聯絡清潔隊安排交付方式，再搬出。", en = "Arrange take-back with the appliance retailer or ask the cleaning team for collection arrangements before moving it outside." }
+source_url = "https://recycle.epb.taichung.gov.tw/recying/recying_11.asp"
+stream = "recycling"
+listed_items = ["refrigerator", "washing-machine", "air-conditioner", "television"]
+action_kind = "booking"
+
+[[choice]]
+id = "small-electrics"
+tags = ["electronics", "appliance", "small-appliances"]
+parent = "electrical-equipment"
+label = { zh-Hant-TW = "小型家電", en = "Small electrical appliances" }
+guidance = { zh-Hant-TW = "這些家用電器按小家電回收，交資源回收車或指定回收點。", en = "Hand the appliances to the recycling crew or a designated appliance collection point." }
+source_url = "https://recycle.epb.taichung.gov.tw/recying/recying_11.asp"
+stream = "recycling"
+listed_items = ["hot-water-dispenser", "induction-cooker", "rice-cooker", "microwave-oven", "hair-dryer", "electric-fan", "dish-dryer", "coffee-maker", "dvd-player", "electric-heater", "fax-machine"]
+items = ["toaster"]
+
+[[choice]]
+id = "toner-return"
+tags = ["electronics", "computer-accessory"]
+parent = "electrical-equipment"
+label = { zh-Hant-TW = "碳粉匣", en = "Toner cartridge" }
+guidance = { zh-Hant-TW = "洽原製造商或經銷商安排空匣回收。", en = "Contact the manufacturer or distributor for empty-cartridge take-back." }
+source_url = "https://recycle.epb.taichung.gov.tw/recying/recying_11.asp"
+stream = "recycling"
+listed_items = ["toner-cartridge"]
+action_kind = "dropoff"
+
+[[choice]]
+id = "cells-lamps"
+tags = ["lighting", "energy-storage"]
+parent = "electrical-equipment"
+label = { zh-Hant-TW = "電池及照明光源", en = "Batteries and lighting" }
+guidance = { zh-Hant-TW = "將電池與燈具分開，保護燈管避免破裂，單獨交資源回收。", en = "Separate batteries from lamps. Protect lamps against breakage and hand them to the recycling crew separately." }
+source_url = "https://recycle.epb.taichung.gov.tw/recying/recying_11.asp"
+stream = "recycling"
+listed_items = ["fluorescent-tube", "compact-fluorescent"]
+
+[[choice]]
+id = "plastic-packing"
+tags = ["plastic", "foam", "bags", "flexible-packaging"]
+label = { zh-Hant-TW = "塑膠袋、保麗龍與包裝膜", en = "Plastic bags, foam and wrapping" }
+source_url = "https://recycle.epb.taichung.gov.tw/recying/resource.asp"
+
+[[choice]]
+id = "clean-bag"
+tags = ["plastic", "bags", "flexible-packaging"]
+parent = "plastic-packing"
+label = { zh-Hant-TW = "乾淨塑膠袋", en = "Clean plastic bag" }
+guidance = { zh-Hant-TW = "清空單一材質且無油污的袋子，集中交回收車。", en = "Empty clean single-material bags and gather them for the recycling truck." }
+source_url = "https://recycle.epb.taichung.gov.tw/recying/recying_11.asp"
+stream = "recycling"
+listed_items = ["plastic-bag"]
+condition = "clean"
+condition_names = { zh-Hant-TW = "乾淨單一材質", en = "Clean, single material" }
+
+[[choice]]
+id = "dirty-bag"
+tags = ["plastic", "bags", "flexible-packaging"]
+parent = "plastic-packing"
+label = { zh-Hant-TW = "沾油或髒污的塑膠袋", en = "Soiled plastic bag" }
+guidance = { zh-Hant-TW = "曾盛裝油脂、湯汁而仍髒污的袋子放入一般垃圾。", en = "Use general garbage for bags still contaminated with grease, liquid or food." }
+source_url = "https://recycle.epb.taichung.gov.tw/recying/recying_11.asp"
+stream = "general"
+listed_items = ["plastic-bag"]
+condition = "dirty"
+condition_names = { zh-Hant-TW = "髒污或殘留油漬", en = "Dirty or greasy" }
+
+[[choice]]
+id = "foam-packaging"
+tags = ["plastic", "foam", "packaging"]
+parent = "plastic-packing"
+label = { zh-Hant-TW = "乾淨保麗龍包材或餐盤", en = "Clean foam packaging or trays" }
+guidance = { zh-Hant-TW = "去除膠帶、食物和其他黏附物，將乾淨保麗龍交回收。", en = "Remove tape, food and attachments and hand the clean foam to recycling." }
+source_url = "https://recycle.epb.taichung.gov.tw/recying/recying_11.asp"
+stream = "recycling"
+listed_items = ["packing-foam", "foam-food-tray"]
+
+[[choice]]
+id = "clothes-and-luggage"
+tags = ["textile", "clothing", "luggage", "household-textiles"]
+label = { zh-Hant-TW = "衣物、家用織品與行李箱", en = "Clothing, household textiles and luggage" }
+source_url = "https://recycle.epb.taichung.gov.tw/recying/resource.asp"
+
+[[choice]]
+id = "wearable"
+tags = ["textile", "clothing"]
+parent = "clothes-and-luggage"
+label = { zh-Hant-TW = "可穿用的舊衣", en = "Wearable clothes" }
+guidance = { zh-Hant-TW = "洗淨晾乾後，將仍可穿用的衣服交舊衣回收。", en = "Wash and dry wearable clothes and give them to used-clothing collection." }
+source_url = "https://recycle.epb.taichung.gov.tw/recying/recying_11.asp"
+stream = "recycling"
+match_tags = ["wearable-clothes"]
+condition = "wearable"
+condition_names = { zh-Hant-TW = "乾淨且可繼續穿", en = "Clean and wearable" }
+
+[[choice]]
+id = "waste-oil"
+tags = ["oil"]
+parent = "kitchen-scraps"
+label = { zh-Hant-TW = "廢食用油", en = "Used cooking oil" }
+guidance = { zh-Hant-TW = "將油裝入容器並鎖緊瓶蓋，單獨交資源回收。", en = "Seal the oil in a container and hand it over separately for recycling." }
+source_url = "https://recycle.epb.taichung.gov.tw/recying/recying_11.asp"
+stream = "recycling"
+listed_items = ["cooking-oil"]
+
+[[choice]]
+id = "shopping-pouches"
+tags = ["flexible-packaging", "household-cleaning"]
+parent = "plastic-packing"
+label = { zh-Hant-TW = "洗衣精補充袋", en = "Detergent refill pouch" }
+guidance = { zh-Hant-TW = "市府指出補充包為鋁塑複合材質，屬一般垃圾。", en = "The city identifies detergent refill pouches as aluminium-plastic laminates. Give them to the garbage truck." }
+source_url = "https://recycle.epb.taichung.gov.tw/recying/resource.asp?Page=2"
+stream = "general"
+listed_items = ["detergent-refill-pouch"]
+
+[[choice]]
+id = "foam-net"
+tags = ["foam", "packaging"]
+parent = "plastic-packing"
+label = { zh-Hant-TW = "水果網袋", en = "Foam fruit net" }
+guidance = { zh-Hant-TW = "去除異物，將乾淨水果網套集中裝袋交回收車。", en = "Empty the clean fruit nets, gather them in a bag and hand them to the recycling truck." }
+source_url = "https://recycle.epb.taichung.gov.tw/recying/resource.asp?Page=2"
+stream = "recycling"
+listed_items = ["fruit-foam-net"]
+
+[[choice]]
+id = "bubble-wrap"
+tags = ["film", "flexible-packaging"]
+parent = "plastic-packing"
+label = { zh-Hant-TW = "氣泡紙", en = "Bubble wrap" }
+guidance = { zh-Hant-TW = "去除膠帶、紙及髒污，將乾淨的單一塑膠氣泡紙集中成袋交回收。", en = "Remove tape, paper and dirt, then bag the clean single-material bubble wrap for recycling." }
+source_url = "https://recycle.epb.taichung.gov.tw/recying/resource.asp?Page=12"
+stream = "recycling"
+listed_items = ["bubble-wrap"]
+
+[[choice]]
+id = "rain-boots"
+tags = ["footwear"]
+parent = "clothes-and-luggage"
+label = { zh-Hant-TW = "雨鞋", en = "Rain boots" }
+guidance = { zh-Hant-TW = "市府辭典將雨鞋列為不可回收，交垃圾車。", en = "The city dictionary places rain boots in general garbage." }
+source_url = "https://recycle.epb.taichung.gov.tw/recying/resource.asp?Page=13"
+stream = "general"
+listed_items = ["rain-boots"]
+
+[[choice]]
+id = "power-cords"
+tags = ["cable", "electrical-accessory"]
+parent = "electrical-equipment"
+label = { zh-Hant-TW = "電線、充電線及延長線", en = "Electrical cords and power strips" }
+guidance = { zh-Hant-TW = "將有包覆銅線的充電線、電源線或延長線交回收商或資源回收車。", en = "Give insulated copper charging cables, electrical cords and extension leads to a recycler or the recycling truck." }
+source_url = "https://recycle.epb.taichung.gov.tw/recying/resource.asp?Page=17"
+stream = "recycling"
+listed_items = ["charging-cable", "power-strip"]
+
+[[choice]]
+id = "single-shower"
+tags = ["plastic", "household-equipment"]
+parent = "plastic-materials"
+label = { zh-Hant-TW = "硬塑膠本體", en = "Single hard-plastic head" }
+guidance = { zh-Hant-TW = "拆下管線，將單一硬塑膠蓮蓬頭本體交回收車。", en = "Detach the hose. Recycle a shower head made of a single hard plastic." }
+source_url = "https://recycle.epb.taichung.gov.tw/recying/resource.asp?Page=19"
+stream = "recycling"
+listed_items = ["plastic-showerhead"]
+condition = "single-material"
+condition_names = { zh-Hant-TW = "硬塑膠本體", en = "Single hard-plastic head" }
+
+[[choice]]
+id = "mixed-shower"
+tags = ["plastic", "household-equipment"]
+parent = "plastic-materials"
+label = { zh-Hant-TW = "塑膠鍍金屬", en = "Metal-plated plastic" }
+guidance = { zh-Hant-TW = "市府排除塑膠鍍金屬本體及不可分離的複合管線，交垃圾車。", en = "Put a plated head or inseparable composite hose in general garbage." }
+source_url = "https://recycle.epb.taichung.gov.tw/recying/resource.asp?Page=19"
+stream = "general"
+listed_items = ["plastic-showerhead"]
+condition = "mixed"
+condition_names = { zh-Hant-TW = "塑膠鍍金屬", en = "Metal-plated plastic" }
+
+[[choice]]
+id = "luggage-worn"
+tags = ["luggage"]
+parent = "clothes-and-luggage"
+label = { zh-Hant-TW = "破損不堪使用", en = "Damaged or unusable" }
+guidance = { zh-Hant-TW = "破損的旅行箱交垃圾車。", en = "The city directs unusable suitcases to the garbage truck." }
+source_url = "https://recycle.epb.taichung.gov.tw/recying/resource.asp?Page=21"
+stream = "general"
+listed_items = ["suitcase"]
+condition = "damaged"
+condition_names = { zh-Hant-TW = "破損不堪使用", en = "Damaged or unusable" }
+
+[[choice]]
+id = "luggage-usable"
+tags = ["luggage"]
+parent = "clothes-and-luggage"
+label = { zh-Hant-TW = "乾淨且可使用", en = "Clean and functional" }
+guidance = { zh-Hant-TW = "完整可用的行李箱交二手物品展售中心，或申請二手物品到府收運。", en = "Take the clean functional case to the second-hand goods centre or request its home collection service." }
+source_url = "https://recycle.epb.taichung.gov.tw/recying/resource.asp?Page=21"
+stream = "recycling"
+listed_items = ["suitcase"]
+action_kind = "dropoff"
+condition = "usable"
+condition_names = { zh-Hant-TW = "乾淨且可使用", en = "Clean and functional" }
+
+[[choice]]
+id = "bicycle"
+tags = ["household-equipment"]
+parent = "metal-and-bikes"
+label = { zh-Hant-TW = "自行車", en = "Bicycle" }
+guidance = { zh-Hant-TW = "先填自行車輛權利放棄切結書，與區隊預約後搬至收運車可達的地面位置。", en = "Complete the bicycle ownership-release form and book with the district crew. Bring the bicycle to an accessible ground-level point." }
+source_url = "https://recycle.epb.taichung.gov.tw/recying/resource.asp?Page=18"
+stream = "recycling"
+listed_items = ["bicycle"]
+action_kind = "booking"
+
+[[choice]]
+id = "silicone-case"
+tags = ["components"]
+parent = "plastic-materials"
+label = { zh-Hant-TW = "矽膠、橡膠或複合材質手機套", en = "Silicone, rubber or composite phone case" }
+guidance = { zh-Hant-TW = "市府指引將矽膠、橡膠用品及無法分離的複合材質列為一般垃圾。這類手機套交垃圾車。", en = "The city sends silicone, rubber and inseparable composites to general garbage. Apply that rule to a case made of those materials." }
+source_url = "https://recycle.epb.taichung.gov.tw/recying/resource.asp?Page=3"
+stream = "general"
+items = ["phone-case"]
+condition = "mixed"
+condition_names = { zh-Hant-TW = "矽膠、橡膠或無法分離的複合材質", en = "Silicone, rubber or an inseparable composite" }
+
+[[choice]]
+id = "plastic-case"
+tags = ["components"]
+parent = "plastic-materials"
+label = { zh-Hant-TW = "單一硬塑膠手機殼", en = "Single hard-plastic phone case" }
+guidance = { zh-Hant-TW = "若屬市府收受的單一硬塑膠材質且無皮革、磁鐵或金屬夾層，可依硬塑膠用品交回收。", en = "If the case is made of an accepted single rigid plastic, remove fittings and recycle it with rigid plastics. Cases with inseparable leather, magnets or metal need separate handling." }
+source_url = "https://recycle.epb.taichung.gov.tw/recying/recying_11.asp"
+stream = "recycling"
+items = ["phone-case"]
+condition = "single-material"
+condition_names = { zh-Hant-TW = "單一硬塑膠", en = "One accepted rigid plastic" }
+
+[[choice]]
+id = "candle-glass"
+tags = ["glass", "container"]
+parent = "glass"
+label = { zh-Hant-TW = "蠟燭玻璃罐", en = "Glass candle jar" }
+guidance = { zh-Hant-TW = "臺中可原型再利用蠟燭玻璃罐。剩餘蠟可一併交付，與其他回收物分開收集。", en = "Taichung accepts candle jars for reuse with residual wax inside. Hand them over separately from other recyclables." }
+source_url = "https://recycle.epb.taichung.gov.tw/recying/resource.asp?Page=6"
+stream = "recycling"
+listed_items = ["glass-candle-jar"]
+
+[[choice]]
+id = "bleach-container"
+tags = ["plastic", "container", "bottle", "household-cleaning"]
+parent = "plastic-materials"
+label = { zh-Hant-TW = "塑膠漂白水瓶", en = "Plastic bleach bottle" }
+guidance = { zh-Hant-TW = "用完瓶內原液，清空塑膠容器後和其他容器分開，交資源回收車。", en = "Use up the product and empty the plastic bottle before handing it to the recycling truck." }
+source_url = "https://recycle.epb.taichung.gov.tw/recying/resource.asp?Page=7"
+stream = "recycling"
+listed_items = ["bleach-bottle"]
+
+[[choice]]
+id = "sharp-steel"
+tags = ["metal", "metal-wares"]
+parent = "metal-and-bikes"
+label = { zh-Hant-TW = "金屬剪刀", en = "Metal scissors" }
+guidance = { zh-Hant-TW = "包好剪刀刀尖，當面告知回收車人員再交付。", en = "Cover the sharp ends and tell the recycling crew what the package contains when handing it over." }
+source_url = "https://recycle.epb.taichung.gov.tw/recying/resource.asp?Page=11"
+stream = "recycling"
+listed_items = ["metal-scissors"]
+
+[[choice]]
+id = "household-linen"
+tags = ["textile", "bedding", "home-furnishing", "household-textiles"]
+parent = "clothes-and-luggage"
+label = { zh-Hant-TW = "廢棄枕頭與布窗簾", en = "Discarded pillows and curtains" }
+guidance = { zh-Hant-TW = "市府列為一般垃圾，無再使用價值時裝袋交垃圾車。", en = "The city lists discarded pillows and curtains for the garbage truck. Bag items that can no longer be used." }
+source_url = "https://recycle.epb.taichung.gov.tw/recying/resource.asp?Page=9"
+stream = "general"
+listed_items = ["pillow", "curtain"]

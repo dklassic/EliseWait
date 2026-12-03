@@ -1,0 +1,668 @@
+# Sources for materials in the national guide. A local item ruling or local guide choice takes priority.
+area = "national"
+reviewed = 2026-12-03
+verdicts_from = 2026-12-03
+
+[[choice]]
+id = "national-paper"
+tags = ["plain-paper", "paper"]
+stream = "recycling"
+action_kind = "consult"
+match_tags = ["plain-paper"]
+label = { zh-Hant-TW = "乾淨的紙及紙板", en = "Clean paper and cardboard" }
+guidance = { zh-Hant-TW = "拆除塑膠膜、膠帶及其他配件，將紙張或紙板綑好回收。", en = "Remove plastic wrap, tape and fittings. Bundle the clean paper or cardboard for recycling." }
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/pubweb/pubwebCP.aspx?dbid=4852921145&ddsPageID=RESOURCEANDRESOURCES"
+
+[[choice]]
+id = "national-paperware"
+tags = ["paper", "paper-tableware", "drink-cartons"]
+stream = "recycling"
+action_kind = "consult"
+match_tags = ["paper-tableware", "drink-cartons"]
+label = { zh-Hant-TW = "紙餐具與飲料紙盒", en = "Paper foodware and drink cartons" }
+guidance = { zh-Hant-TW = "清除食物和吸管，擦淨或沖洗後與一般廢紙分開回收。", en = "Remove food and straws, wipe or rinse the container and separate it from plain waste paper." }
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/pubweb/pubwebCP.aspx?dbid=4852921145&ddsPageID=RESOURCEANDRESOURCES"
+
+[[choice]]
+id = "national-treated-paper"
+tags = ["paper", "treated-paper", "personal-care", "hygiene-products", "adhesive"]
+stream = "general"
+action_kind = "consult"
+match_tags = ["treated-paper"]
+items = ["adhesive-sticker", "photographic-print", "diaper", "tissue", "oil-blotting-paper"]
+label = { zh-Hant-TW = "加工紙與用過的衛生紙品", en = "Treated paper and used hygiene products" }
+guidance = { zh-Hant-TW = "塗層、膠面、感熱紙與衛生用品會影響再生紙品質，請交一般垃圾。", en = "Coatings, adhesives, thermal treatments and hygiene residues exclude these materials from paper recycling. Use general waste." }
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/pubweb/pubwebCP.aspx?dbid=4852921145&ddsPageID=RESOURCEANDRESOURCES"
+
+[[choice]]
+id = "national-metal"
+tags = ["metal", "metal-cans", "metal-wares"]
+stream = "recycling"
+action_kind = "consult"
+match_tags = ["metal-cans"]
+items = ["aluminum-pot", "aluminum-basin", "cast-iron-pan", "stainless-steel-pot", "steel-food-container", "steel-skimmer", "nonstick-frying-pan", "aluminum-drink-can-lid"]
+label = { zh-Hant-TW = "金屬容器及金屬用品", en = "Metal containers and metal goods" }
+guidance = { zh-Hant-TW = "清空容器、拆除容易分離的非金屬零件後回收。", en = "Empty containers and separate removable non-metal parts before recycling the metal." }
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/pubweb/pubwebCP.aspx?dbid=4852921145&ddsPageID=RESOURCEANDRESOURCES"
+
+[[choice]]
+id = "national-glass"
+tags = ["glass", "glass-packaging"]
+stream = "recycling"
+action_kind = "consult"
+match_tags = ["food-glass-bottles"]
+items = ["perfume-glass-bottle"]
+label = { zh-Hant-TW = "裝商品的玻璃瓶罐", en = "Glass packaging bottles and jars" }
+guidance = { zh-Hant-TW = "清空玻璃容器、取下瓶蓋並沖洗。", en = "Empty and rinse the packaging glass and remove the cap." }
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/pubweb/pubwebCP.aspx?dbid=4852921145&ddsPageID=RESOURCEANDRESOURCES"
+
+[[choice]]
+id = "national-plastic-containers"
+tags = ["plastic", "rigid-packaging", "container"]
+stream = "recycling"
+action_kind = "consult"
+match_tags = ["plastic-bottles", "plastic-trays"]
+items = ["plastic-drink-cup", "pudding-cup", "foam-food-tray", "plastic-blister-shell"]
+label = { zh-Hant-TW = "塑膠瓶、杯與平板包材", en = "Plastic packaging bottles, cups and trays" }
+guidance = { zh-Hant-TW = "清空塑膠容器、去除內容物與異材質配件，清洗後回收。", en = "Empty and rinse the container and remove other packaging materials. Rigid plastic packaging goes to recycling." }
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/pubweb/pubwebCP.aspx?dbid=4852921145&ddsPageID=RESOURCEANDRESOURCES"
+
+[[choice]]
+id = "national-rigid-plastic"
+tags = ["plastic", "rigid-plastic-goods"]
+stream = "recycling"
+action_kind = "consult"
+items = [
+  "bottle-cap", "plastic-bucket", "plastic-clothes-hanger", "plastic-film-canister",
+  "plastic-flowerpot", "plastic-food-box", "plastic-hook", "plastic-laundry-basket",
+  "plastic-storage-box", "plastic-toolbox", "washbasin",
+]
+label = { zh-Hant-TW = "單一材質可回收塑膠製品", en = "Single-material recyclable plastic goods" }
+guidance = { zh-Hant-TW = "確認材質為 PET、PE、PVC、PP 或 PS，去除異材質配件，再交資源回收。混合材質請洽清潔隊。", en = "Check that the item is PET, PE, PVC, PP or PS. Remove other materials and hand it to recycling. Ask the crew about mixed-material versions." }
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/pubweb/pubwebCP.aspx?dbid=4852921145&ddsPageID=RESOURCEANDRESOURCES"
+
+[[choice]]
+id = "national-foam"
+tags = ["plastic", "foam", "packaging"]
+stream = "recycling"
+action_kind = "consult"
+items = ["packing-foam"]
+label = { zh-Hant-TW = "乾淨發泡聚苯乙烯包材", en = "Clean expanded polystyrene packaging" }
+guidance = { zh-Hant-TW = "去除膠帶及附著物後，將乾淨的發泡 PS 包材交付回收。", en = "Remove tape and other attachments before handing over clean expanded polystyrene packaging." }
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/pubweb/pubwebCP.aspx?dbid=4852921145&ddsPageID=RESOURCEANDRESOURCES"
+
+[[choice]]
+id = "national-residual-plastic"
+tags = ["plastic", "film", "flexible-packaging", "packaging", "stationery", "hygiene-products"]
+stream = "general"
+action_kind = "consult"
+items = ["plastic-cling-film", "plastic-cup-sealing-film", "snack-wrapper", "packing-tape", "foam-puzzle-mat", "plastic-straw", "ballpoint-pen-refill", "dental-floss", "floss-pick"]
+label = { zh-Hant-TW = "塑膠薄膜、複合包裝及不可再利用的小物", en = "Plastic films, laminated wrappers and residual plastic goods" }
+guidance = { zh-Hant-TW = "這類薄膜、複合材料或小型塑膠雜物不在一般塑膠容器回收項目內，交一般垃圾。", en = "Use general waste for the film, laminated packaging or small residual plastic article." }
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/pubweb/pubwebCP.aspx?dbid=4852921145&ddsPageID=RESOURCEANDRESOURCES"
+
+[[choice]]
+id = "national-discs"
+tags = ["electronics", "optical-media"]
+stream = "recycling"
+action_kind = "consult"
+match_tags = ["optical-media"]
+label = { zh-Hant-TW = "光碟片", en = "Optical discs" }
+guidance = { zh-Hant-TW = "取下外盒後，將光碟片集中回收。", en = "Remove the case and collect the discs separately for recycling." }
+source_url = "https://oaout.moenv.gov.tw/Law/LawContent.aspx?id=GL006478"
+
+[[choice]]
+id = "national-phones"
+tags = ["electronics", "electrical-accessory", "communication-equipment"]
+stream = "recycling"
+action_kind = "consult"
+items = ["mobile-phone", "phone-charger", "charging-cable"]
+label = { zh-Hant-TW = "手機及充電配件", en = "Mobile phones and charger accessories" }
+guidance = { zh-Hant-TW = "手機請先清除個人資料並取出 SIM 卡；整機、充電器與充電線可交回收。", en = "Erase personal data and remove the SIM card from a phone. Hand the device, charger or charging cable to electronics recycling." }
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/pubweb/pubwebCP.aspx?dbid=4852921145&ddsPageID=RESOURCEANDRESOURCES"
+
+[[choice]]
+id = "national-oil"
+tags = ["oil"]
+stream = "recycling"
+action_kind = "consult"
+match_tags = ["oil"]
+label = { zh-Hant-TW = "家戶廢食用油", en = "Used household cooking oil" }
+guidance = { zh-Hant-TW = "將油倒入可密封的空瓶，蓋好後交清潔隊或當地指定回收點。", en = "Seal the used oil in a bottle for the cleaning team or a designated oil collection point." }
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/pubweb/pubwebCP.aspx?dbid=4852921145&ddsPageID=RESOURCEANDRESOURCES"
+
+[[choice]]
+id = "national-dry-cells"
+tags = ["batteries", "energy-storage"]
+stream = "recycling"
+action_kind = "consult"
+match_tags = ["batteries"]
+label = { zh-Hant-TW = "廢乾電池", en = "Spent portable batteries" }
+guidance = { zh-Hant-TW = "電池需單獨回收，鋰電池外露電極貼絕緣膠帶，再交付回收人員或回收門市。", en = "Collect batteries separately. Insulate exposed lithium battery terminals and hand them to a recycling worker or participating shop." }
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/pubweb/pubwebCP.aspx?dbid=4852921145&ddsPageID=RESOURCEANDRESOURCES"
+
+[[choice]]
+id = "national-power-bank"
+tags = ["electrical-accessory", "energy-storage"]
+stream = "recycling"
+action_kind = "consult"
+items = ["power-bank"]
+label = { zh-Hant-TW = "內建鋰電池的行動電源", en = "Power bank with a lithium battery" }
+guidance = { zh-Hant-TW = "保持機體完整，將外露電極絕緣並單獨交給回收人員。", en = "Keep the unit intact, insulate exposed terminals and hand it separately to the recycling worker." }
+source_url = "https://enews.moenv.gov.tw/moenv-news/zh-tw/News/14477"
+
+[[choice]]
+id = "national-computers"
+tags = ["electronics", "computers"]
+stream = "recycling"
+action_kind = "consult"
+match_tags = ["computers"]
+label = { zh-Hant-TW = "可回收的資訊設備", en = "Recyclable computer equipment" }
+guidance = { zh-Hant-TW = "主機、零組件及表列周邊屬資訊設備回收。交付儲存設備前先清除個資。", en = "Use the electronics recycling channel for covered computers, components and peripherals. Erase personal data from storage devices first." }
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/pubweb/pubwebCP.aspx?dbid=4852921145&ddsPageID=RESOURCEANDRESOURCES"
+
+[[choice]]
+id = "national-lights"
+tags = ["lighting"]
+stream = "recycling"
+action_kind = "consult"
+match_tags = ["lamps"]
+label = { zh-Hant-TW = "廢照明光源", en = "Spent lighting tubes and bulbs" }
+guidance = { zh-Hant-TW = "用原紙套或外盒保護燈管，單獨交回回收點；如已破損，以堅固容器包裝並標明。", en = "Protect the lamp in its original sleeve or box. Contain and label broken pieces and tell the receiver." }
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/pubweb/pubwebCP.aspx?dbid=4852921145&ddsPageID=RESOURCEANDRESOURCES"
+
+[[choice]]
+id = "national-appliances"
+tags = ["electronics", "appliance", "small-appliances"]
+stream = "recycling"
+action_kind = "consult"
+match_tags = ["small-appliances"]
+label = { zh-Hant-TW = "家用小型電子電器", en = "Small household electrical appliances" }
+guidance = { zh-Hant-TW = "以廢電器回收，交付前向當地清潔隊確認收受管道及可收尺寸。", en = "Use electrical appliance recycling. Confirm the handoff and accepted size with the local cleaning team." }
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/pubweb/pubwebCP.aspx?dbid=4852921145&ddsPageID=RESOURCEANDRESOURCES"
+
+[[choice]]
+id = "national-large-appliances"
+tags = ["appliance", "large-appliances"]
+stream = "recycling"
+action_kind = "booking"
+match_tags = ["large-appliances"]
+label = { zh-Hant-TW = "家用四機", en = "Large household appliances" }
+guidance = { zh-Hant-TW = "購買同類新機可請經銷商依規定回收舊機；單獨報廢可與清潔隊約定交付。", en = "Arrange collection of the old appliance through the retailer when replacing it, or contact the cleaning team to arrange handover." }
+source_url = "https://recycle.moenv.gov.tw/Services/QA/7"
+
+[[choice]]
+id = "national-toner"
+tags = ["electronics", "computer-accessory"]
+stream = "recycling"
+action_kind = "dropoff"
+items = ["toner-cartridge"]
+label = { zh-Hant-TW = "廢碳粉匣", en = "Spent toner cartridges" }
+guidance = { zh-Hant-TW = "向生產或經銷廠商辦理回收。", en = "Return the cartridge through its manufacturer or distributor." }
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/pubweb/pubwebCP.aspx?dbid=4852921145&ddsPageID=RESOURCEANDRESOURCES"
+
+[[choice]]
+id = "national-soft-food"
+tags = ["food", "food-scrap", "fruit-peel"]
+stream = "food"
+action_kind = "consult"
+match_tags = ["cooked-food", "soft-fruit", "raw-leaves", "raw-vegetables"]
+items = ["orange-peel", "banana-peel", "watermelon-rind", "tofu"]
+label = { zh-Hant-TW = "去包裝的食物殘渣及柔軟果皮", en = "Unwrapped food scraps and soft fruit peels" }
+guidance = { zh-Hant-TW = "取出包裝，瀝水後將果肉、柔軟果皮或剩食交給收運廚餘的人員。硬殼及果核另外分類。", en = "Remove packaging, drain the food and hand the flesh, soft peel or leftovers to the food-waste crew. Sort hard shells and pits separately." }
+source_url = "https://biomass.moenv.gov.tw/BusinessFoodWasteDisposalView"
+
+[[choice]]
+id = "national-tea"
+tags = ["food", "brewing-grounds"]
+stream = "food"
+action_kind = "consult"
+match_tags = ["brewing-grounds"]
+label = { zh-Hant-TW = "沖泡後的茶葉或咖啡渣", en = "Loose tea or coffee grounds" }
+guidance = { zh-Hant-TW = "取出袋、繩及包裝，茶葉或咖啡渣瀝水後交廚餘回收。", en = "Separate the bag, string and packaging. Drain the loose grounds or leaves for food-waste collection." }
+source_url = "https://enews.moenv.gov.tw/moenv-news/zh-tw/News/14583"
+
+[[choice]]
+id = "national-clothes"
+tags = ["clothing", "textile"]
+stream = "recycling"
+action_kind = "dropoff"
+condition = "wearable"
+condition_names = { zh-Hant-TW = "乾淨可穿", en = "Clean and wearable" }
+match_tags = ["wearable-clothes"]
+label = { zh-Hant-TW = "可再穿著的外衣褲", en = "Wearable outer clothing" }
+guidance = { zh-Hant-TW = "洗淨並保持乾燥，交給許可舊衣箱或收受舊衣的回收管道。", en = "Wash and dry wearable outer clothing. Use a permitted clothing bank or a local clothing collection channel." }
+source_url = "https://recycle.moenv.gov.tw/Services/QA/18"
+
+[[choice]]
+id = "national-damaged-clothing"
+tags = ["clothing", "textile"]
+stream = "general"
+action_kind = "consult"
+condition = "damaged"
+condition_names = { zh-Hant-TW = "髒污或破損", en = "Soiled or damaged" }
+match_tags = ["wearable-clothes"]
+label = { zh-Hant-TW = "髒污或無法再穿的舊衣", en = "Soiled or unwearable clothing" }
+guidance = { zh-Hant-TW = "失去再穿價值的衣物交一般垃圾。", en = "Put soiled, torn or unwearable clothes in general waste." }
+source_url = "https://recycle.moenv.gov.tw/Services/QA/18"
+
+[[choice]]
+id = "national-textiles"
+tags = ["textile", "household-textiles", "clothing", "bedding", "footwear"]
+stream = "general"
+action_kind = "consult"
+match_tags = ["household-textiles"]
+items = ["bra", "clothing-gloves", "pillow", "shoes", "socks", "stuffed-toy"]
+label = { zh-Hant-TW = "舊衣回收排除的紡織品", en = "Textiles excluded from used-clothing collection" }
+guidance = { zh-Hant-TW = "床單、毛巾、鞋襪、內衣與絨毛玩具等不屬舊衣回收。無法再使用時依一般垃圾交付。", en = "These household textiles, intimates, footwear or soft toys fall outside used-clothing collection. Use general waste when they can no longer be reused." }
+source_url = "https://recycle.moenv.gov.tw/Services/QA/18"
+
+[[choice]]
+id = "national-furniture"
+tags = ["bedding", "furniture", "home-furnishing"]
+stream = "bulky"
+action_kind = "booking"
+match_tags = ["furniture"]
+items = ["mattress"]
+label = { zh-Hant-TW = "家戶大型家具及床墊", en = "Bulky household furniture and mattresses" }
+guidance = { zh-Hant-TW = "先告知清潔隊尺寸、數量及地址，確認約定的收運方式。", en = "Contact the local cleaning team with dimensions, quantity and address to arrange the handoff." }
+source_url = "https://oaout.moenv.gov.tw/Law/LawContent.aspx?id=FL015638"
+
+[[choice]]
+id = "national-hard-scraps"
+tags = ["food-scrap", "shells", "bones", "plant-fiber"]
+stream = "check"
+action_kind = "consult"
+match_tags = ["shells", "bones"]
+items = ["bamboo-shoot-husk", "corn-husk", "corn-cob", "durian-rind", "mango-stone", "pineapple-crown", "pomelo-peel", "sugarcane-pulp"]
+label = { zh-Hant-TW = "硬殼、骨頭或粗纖維廚餘", en = "Hard shells, bones or fibrous kitchen scraps" }
+guidance = { zh-Hant-TW = "硬殼、骨頭及纖維會影響廚餘處理。先與清潔隊確認此種殘渣是廚餘、一般垃圾或另行收集，再交付。", en = "Ask whether the local food-waste facility accepts this shell, bone or fibre, or whether the crew wants general waste or a separate handoff. Keep it separate until confirmed." }
+source_url = "https://biomass.moenv.gov.tw/BusinessFoodWasteDisposalView"
+
+[[choice]]
+id = "national-non-food"
+tags = ["food-utensil", "household-goods"]
+stream = "general"
+action_kind = "consult"
+items = ["rubber-band", "toothpick", "disposable-chopsticks"]
+label = { zh-Hant-TW = "餐後混雜的小物", en = "Small residual items from meals" }
+guidance = { zh-Hant-TW = "橡皮筋、牙籤及免洗竹筷應從廚餘分出，作一般垃圾交付。", en = "Separate rubber bands, toothpicks and disposable bamboo chopsticks from food scraps and discard as residual waste." }
+source_url = "https://biomass.moenv.gov.tw/BusinessFoodWasteDisposalView"
+
+[[choice]]
+id = "national-ordinary-glassware"
+tags = ["glass"]
+stream = "recycling"
+action_kind = "consult"
+condition = "ordinary"
+condition_names = { zh-Hant-TW = "確定為普通未強化玻璃", en = "Confirmed ordinary, non-tempered glass" }
+items = ["glass-baby-bottle", "glass-food-container"]
+label = { zh-Hant-TW = "普通家用玻璃器皿", en = "Ordinary household glassware" }
+guidance = { zh-Hant-TW = "普通玻璃的奶瓶或保鮮盒，類似指引列出的玻璃杯碗，屬玻璃製品。取下奶嘴、蓋子和膠圈，確認當地玻璃製品的交付方式。", en = "An ordinary-glass feeding bottle or storage dish fits the guide’s glassware category alongside cups and bowls. Remove the teat, lid and seals and confirm the local glassware handoff." }
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/pubweb/pubwebCP.aspx?dbid=4852921145&ddsPageID=RESOURCEANDRESOURCES"
+
+[[choice]]
+id = "national-ordinary-aquarium"
+tags = ["glass"]
+stream = "recycling"
+action_kind = "consult"
+condition = "ordinary"
+condition_names = { zh-Hant-TW = "確定為普通未強化玻璃", en = "Confirmed ordinary, non-tempered glass" }
+items = ["glass-aquarium"]
+label = { zh-Hant-TW = "普通平板玻璃", en = "Ordinary sheet glass" }
+guidance = { zh-Hant-TW = "普通未強化魚缸使用平板玻璃，屬環境部列出的可回收玻璃製品。先向清潔隊說明尺寸及黏合的外框，安排整缸交付。", en = "An aquarium made of ordinary sheet glass falls under the ministry’s recyclable flat-glass category. Give the crew the dimensions and frame details to arrange handover of the intact tank." }
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/pubweb/pubwebCP.aspx?dbid=4852921145&ddsPageID=RESOURCEANDRESOURCES"
+
+[[choice]]
+id = "national-special-glass"
+tags = ["glass"]
+stream = "check"
+action_kind = "consult"
+condition = "special"
+condition_names = { zh-Hant-TW = "耐熱、強化或材質不明", en = "Heat-resistant, tempered or unidentified glass" }
+items = ["glass-baby-bottle", "glass-food-container", "glass-aquarium"]
+label = { zh-Hant-TW = "耐熱、強化或材質不明的玻璃", en = "Heat-resistant, tempered or unidentified glass" }
+guidance = { zh-Hant-TW = "一般玻璃製品的回收規則無法決定這種玻璃的去向。交付時向清潔隊說明材質、是否破損及尺寸，確認是否另外收運。", en = "The ordinary glassware rule does not settle the destination for this material. Tell the crew its type, size and condition to establish whether there is a separate glass collection or a residual-waste handoff." }
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/pubweb/pubwebCP.aspx?dbid=4852921145&ddsPageID=RESOURCEANDRESOURCES"
+
+[[choice]]
+id = "national-heatproof-glass"
+tags = ["glass", "cookware", "food-preparation"]
+stream = "check"
+action_kind = "consult"
+items = ["glass-cooking-pot"]
+label = { zh-Hant-TW = "耐熱玻璃鍋具", en = "Heat-resistant glass cookware" }
+guidance = { zh-Hant-TW = "耐熱鍋身或強化玻璃蓋的材質與普通瓶罐不同。請向清潔隊說明是鍋身或鍋蓋及是否破損，確認交付方式。", en = "A heat-resistant pot or tempered glass lid differs from ordinary bottle glass. Identify the pot body or lid and whether it is broken so the cleaning team can confirm the correct stream." }
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/pubweb/pubwebCP.aspx?dbid=4852921145&ddsPageID=RESOURCEANDRESOURCES"
+
+[[choice]]
+id = "national-foam-sleeve"
+tags = ["foam", "flexible-packaging"]
+stream = "general"
+items = ["fruit-foam-net"]
+label = { zh-Hant-TW = "柔軟的泡棉網套", en = "Flexible foam netting" }
+guidance = { zh-Hant-TW = "水果網套若為柔軟可彎折的泡棉，符合全國指引排除回收的泡棉類，交一般垃圾。會碎成小顆粒的硬質保麗龍另依發泡 PS 包材規則。", en = "A flexible foam fruit sleeve fits the foam excluded by the national plastics guide. Use general waste. Rigid expanded polystyrene that crumbles into beads follows the separate packing-foam rule." }
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/pubweb/pubwebCP.aspx?dbid=4852921145&ddsPageID=RESOURCEANDRESOURCES"
+
+[[choice]]
+id = "national-bubble-film"
+tags = ["plastic", "film", "flexible-packaging"]
+stream = "check"
+action_kind = "consult"
+condition = "single-material"
+condition_names = { zh-Hant-TW = "乾淨、單一材質氣泡膜", en = "Clean single-material bubble film" }
+items = ["bubble-wrap"]
+label = { zh-Hant-TW = "乾淨單一材質氣泡膜", en = "Clean single-material bubble film" }
+guidance = { zh-Hant-TW = "氣泡膜為緩衝用膜材。各地收受軟膜的規則不同，請確認是否與乾淨單一材質塑膠袋一起回收。", en = "Bubble cushioning is a film. Local acceptance of flexible film varies. Ask whether this clean film goes with single-resin bags." }
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/pubweb/pubwebCP.aspx?dbid=4852921145&ddsPageID=RESOURCEANDRESOURCES"
+
+[[choice]]
+id = "national-mixed-bubble-film"
+tags = ["plastic", "film", "flexible-packaging"]
+stream = "general"
+condition = "mixed"
+condition_names = { zh-Hant-TW = "無法拆開紙鋁內層或有油污", en = "Bonded paper or foil, or greasy film" }
+items = ["bubble-wrap"]
+label = { zh-Hant-TW = "沾污或不可拆的複合氣泡包材", en = "Soiled or inseparable bubble packaging" }
+guidance = { zh-Hant-TW = "紙張、鋁箔與氣泡膜無法分離，或膜已沾滿油污，不符合乾淨單一材質的回收條件，交一般垃圾。", en = "Paper or foil bonded to bubble film, or film contaminated with grease, falls outside clean single-material recycling. Put it in general waste." }
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/pubweb/pubwebCP.aspx?dbid=4852921145&ddsPageID=RESOURCEANDRESOURCES"
+
+[[choice]]
+id = "national-poncho"
+tags = ["clothing"]
+stream = "recycling"
+action_kind = "consult"
+condition = "single-material"
+condition_names = { zh-Hant-TW = "乾淨單一材質的輕便雨衣", en = "Clean disposable single-film poncho" }
+items = ["raincoat"]
+label = { zh-Hant-TW = "單層塑膠膜雨衣", en = "Single-film rain poncho" }
+guidance = { zh-Hant-TW = "環境部將乾淨的拋棄式輕便雨衣列為可與單一材質塑膠袋一起回收。先確認當地收受塑膠膜的地點。", en = "The ministry includes clean lightweight ponchos in single-film plastic recycling. Confirm where the municipality collects this film." }
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/pubweb/pubwebCP.aspx?dbid=4098713924&ddsPageID=RESOURCEANDRESOURCES"
+
+[[choice]]
+id = "national-raincoat"
+tags = ["clothing"]
+stream = "general"
+condition = "reusable"
+condition_names = { zh-Hant-TW = "破損、不堪再用的複合材質雨衣", en = "Worn-out coated or multilayer raincoat" }
+items = ["raincoat"]
+label = { zh-Hant-TW = "不可拆解的複合材質雨衣", en = "Inseparable fabric and film" }
+guidance = { zh-Hant-TW = "無法拆開的塗層與布料不符合單一塑膠膜回收條件。無法再穿的複合材質雨衣交一般垃圾。", en = "A bonded fabric lining or coating excludes the garment from single-film recycling. Put worn-out multilayer rainwear in general waste." }
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/pubweb/pubwebCP.aspx?dbid=4098713924&ddsPageID=RESOURCEANDRESOURCES"
+
+[[choice]]
+id = "national-cables"
+tags = ["cable", "electrical-accessory"]
+stream = "check"
+action_kind = "consult"
+items = ["power-strip", "ethernet-cable"]
+label = { zh-Hant-TW = "延長線或網路線", en = "Power strips and network cables" }
+guidance = { zh-Hant-TW = "確認是延長線還是網路線。向當地清潔隊確認是否接受這種線材，並依指示交付資源回收或一般垃圾。", en = "Identify the lead as a power strip or network cable. Ask the local crew whether it takes that type as insulated wire for recycling or as general waste." }
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/pubweb/pubwebCP.aspx?dbid=4852921145&ddsPageID=RESOURCEANDRESOURCES"
+
+[[choice]]
+id = "national-metal-goods"
+tags = ["metal", "metal-wares"]
+stream = "recycling"
+action_kind = "consult"
+items = [
+  "barbecue-grate", "copper-pot", "metal-fork", "metal-hanger", "metal-key", "metal-scissors",
+  "metal-spoon", "metal-tongs", "stainless-steel-flask", "umbrella-frame",
+]
+label = { zh-Hant-TW = "其他金屬生活用品", en = "Household metal goods" }
+guidance = { zh-Hant-TW = "拆除易分離的非金屬零件，以廢金屬交回收；交付前確認材質與收受方式。", en = "Remove detachable non-metal parts. Use the scrap-metal channel and confirm the alloy and handoff with the receiver." }
+source_url = "https://recycle.moenv.gov.tw/Understanding/KnowLedge"
+
+[[choice]]
+id = "national-other-bulky"
+tags = ["luggage"]
+stream = "check"
+action_kind = "consult"
+items = ["suitcase"]
+label = { zh-Hant-TW = "地方另行收受的物品", en = "Articles subject to local collection arrangements" }
+guidance = { zh-Hant-TW = "請先告知清潔隊品項、材質和大小，確認是另約回收、大型垃圾或一般垃圾。", en = "Tell the cleaning team the item, material and size to establish whether it needs scheduled recycling, bulky collection or general waste." }
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/pubweb/pubwebCP.aspx?dbid=4852921145&ddsPageID=RESOURCEANDRESOURCES"
+
+[[choice]]
+id = "national-wood"
+tags = ["wood", "food-packaging"]
+stream = "general"
+action_kind = "consult"
+items = ["wooden-lunch-box"]
+label = { zh-Hant-TW = "木片餐盒", en = "Wood-veneer food box" }
+guidance = { zh-Hant-TW = "取出剩食。薄木片屬木製餐具，與紙漿製成的紙餐盒分開，交一般垃圾。", en = "Remove food scraps. Wood veneer falls outside the paperboard container category. Use general waste for the wooden box." }
+source_url = "https://recycle.moenv.gov.tw/Services/QA/5"
+
+[[choice]]
+id = "national-leaf-wrap"
+tags = ["plant-fiber"]
+stream = "general"
+action_kind = "consult"
+items = ["dumpling-leaf"]
+label = { zh-Hant-TW = "包粽子的葉片", en = "Leaves used to wrap rice dumplings" }
+guidance = { zh-Hant-TW = "拆下粽葉後，將粽葉交一般垃圾，剩餘食物另分。", en = "Separate the dumpling wrapper from the food. Put the leaf in general waste." }
+source_url = "https://ppg.ly.gov.tw/ppg/SittingAttachment/download/2025052394/PPGB60500_4500_99999_1140623_0009.pdf#page=2"
+
+[[choice]]
+id = "national-tea-filter"
+tags = ["food-preparation", "brewing"]
+stream = "general"
+action_kind = "consult"
+items = ["tea-bag"]
+label = { zh-Hant-TW = "茶包濾袋與繩", en = "Tea filter bag and string" }
+guidance = { zh-Hant-TW = "倒出茶渣，濾袋和線是包材，與茶渣分開後放一般垃圾。", en = "Empty the leaves into food waste. Dispose of the filter and string as residual packaging." }
+source_url = "https://biomass.moenv.gov.tw/BusinessFoodWasteDisposalView"
+
+[[choice]]
+id = "national-plastic-tube"
+tags = ["personal-care", "container"]
+stream = "recycling"
+action_kind = "consult"
+items = ["toothpaste-tube"]
+label = { zh-Hant-TW = "已擠空的塑膠牙膏管", en = "Empty plastic toothpaste tube" }
+guidance = { zh-Hant-TW = "擠空並清除殘餘牙膏後回收。特殊複合材質請先確認收受方式。", en = "Empty the plastic tube and clear out residue for recycling. Check the handoff for laminated tubes." }
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/pubweb/pubwebCP.aspx?dbid=3470362084&ddsPageID=RESOURCEANDRESOURCES"
+
+[[choice]]
+id = "national-acrylic"
+tags = ["plastic"]
+stream = "recycling"
+action_kind = "consult"
+items = ["acrylic-sheet"]
+label = { zh-Hant-TW = "壓克力塑膠製品", en = "Acrylic plastic articles" }
+guidance = { zh-Hant-TW = "分離非塑膠配件，確認當地硬塑膠回收的交付方式。", en = "Separate non-plastic fittings and confirm the local handoff for acrylic in rigid plastics." }
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/pubweb/pubwebCP.aspx?dbid=3470362084&ddsPageID=RESOURCEANDRESOURCES"
+
+[[choice]]
+id = "national-bicycle"
+tags = ["household-equipment"]
+stream = "recycling"
+action_kind = "consult"
+items = ["bicycle"]
+label = { zh-Hant-TW = "整輛廢自行車", en = "End-of-life pedal bicycle" }
+guidance = { zh-Hant-TW = "先聯絡清潔隊確認整車回收安排，取得時間與地點後再交車。", en = "Arrange to hand the whole bicycle to the cleaning team. Confirm the location and timing before setting it out." }
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/pubweb/pubwebCP.aspx?dbid=3470362084&ddsPageID=RESOURCEANDRESOURCES"
+
+[[choice]]
+id = "national-ceramics"
+tags = ["ceramic"]
+stream = "general"
+action_kind = "consult"
+items = ["ceramic-shards"]
+label = { zh-Hant-TW = "少量家用陶瓷碎片", en = "Small broken household ceramics" }
+guidance = { zh-Hant-TW = "陶瓷不是容器玻璃。少量碎片用堅固容器包好並標明，先告知清潔隊員再交付。衛浴、建材另洽清運。", en = "Ceramic cannot be recycled with container glass. Protect and label a small household quantity and tell the cleaning crew before handoff. Fixtures or renovation debris need separate arrangements." }
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/pubweb/pubwebCP.aspx?dbid=4852921145&ddsPageID=RESOURCEANDRESOURCES"
+
+[[choice]]
+id = "national-resin"
+tags = ["plastic", "tableware"]
+stream = "general"
+action_kind = "consult"
+items = ["melamine-tableware"]
+label = { zh-Hant-TW = "熱固性樹脂餐具", en = "Thermoset melamine tableware" }
+guidance = { zh-Hant-TW = "美耐皿是熱固性樹脂，不屬可回收的熱塑性塑膠，交一般垃圾。", en = "Melamine is a thermoset resin. It falls outside the accepted thermoplastics and goes to general waste." }
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/pubweb/pubwebCP.aspx?dbid=4852921145&ddsPageID=RESOURCEANDRESOURCES"
+
+[[choice]]
+id = "national-pen"
+tags = ["stationery", "plastic"]
+stream = "general"
+action_kind = "consult"
+items = ["ballpoint-pen-barrel"]
+label = { zh-Hant-TW = "原子筆零件", en = "Ballpoint pen parts" }
+guidance = { zh-Hant-TW = "一般廢塑膠指引排除原子筆。將無法再使用的筆桿當一般垃圾交付。", en = "The waste-plastics guide excludes pens. Discard the unusable pen barrel as general waste." }
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/pubweb/pubwebCP.aspx?dbid=4852921145&ddsPageID=RESOURCEANDRESOURCES"
+
+[[choice]]
+id = "national-glass-tableware"
+tags = ["glass", "tableware"]
+stream = "recycling"
+action_kind = "consult"
+items = ["glass-tableware"]
+label = { zh-Hant-TW = "普通玻璃餐具", en = "Ordinary glass tableware" }
+guidance = { zh-Hant-TW = "普通玻璃杯碗盤可依玻璃製品交付。請先向清潔隊確認是否另收，耐熱或強化玻璃須說明材質。", en = "The guide includes ordinary glass cups, plates and bowls as glass articles. Confirm the separate handoff and identify any heat-resistant or tempered glass." }
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/pubweb/pubwebCP.aspx?dbid=4852921145&ddsPageID=RESOURCEANDRESOURCES"
+
+[[choice]]
+id = "national-dirty-bag"
+tags = ["plastic", "bags", "flexible-packaging"]
+stream = "general"
+action_kind = "consult"
+condition = "dirty"
+condition_names = { zh-Hant-TW = "髒污或複合材質", en = "Dirty or multilayer" }
+items = ["plastic-bag"]
+label = { zh-Hant-TW = "沾油或混合材質的購物袋", en = "Greasy or multilayer shopping bag" }
+guidance = { zh-Hant-TW = "含油污或複合材質的袋子交一般垃圾。", en = "Use general waste for the contaminated or multilayer bag." }
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/pubweb/pubwebCP.aspx?dbid=4852921145&ddsPageID=RESOURCEANDRESOURCES"
+
+[[choice]]
+id = "national-clean-bag"
+tags = ["plastic", "bags", "flexible-packaging"]
+stream = "check"
+action_kind = "consult"
+condition = "clean"
+condition_names = { zh-Hant-TW = "乾淨單一材質", en = "Clean and single material" }
+items = ["plastic-bag"]
+label = { zh-Hant-TW = "乾淨單一材質購物袋", en = "Clean single-resin shopping bag" }
+guidance = { zh-Hant-TW = "全國指引將塑膠袋列為各縣市自行公告的回收項目。請向所在地清潔隊確認乾淨袋是否另收。", en = "The national guide leaves clean bag collection to the municipality. Check whether the local crew accepts this material separately." }
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/pubweb/pubwebCP.aspx?dbid=4852921145&ddsPageID=RESOURCEANDRESOURCES"
+
+[[choice]]
+id = "national-powder"
+tags = ["food"]
+stream = "food"
+action_kind = "consult"
+items = ["milk-powder"]
+label = { zh-Hant-TW = "已過期的食品內容物", en = "Contents of expired food packaging" }
+guidance = { zh-Hant-TW = "奶粉屬食品。先與罐子、袋子及乾燥劑分開，確認當地廚餘收受粉狀食品的方式。", en = "Milk powder is food. Separate the tin, packet and desiccant and confirm how the local food-waste crew accepts powders." }
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/pubweb/pubwebCP.aspx?dbid=3357912191&ddsPageID=RESOURCEANDRESOURCES"
+
+[[choice]]
+id = "national-gum-wrapper"
+tags = ["flexible-packaging", "food-packaging"]
+stream = "general"
+action_kind = "consult"
+items = ["gum-wrapper"]
+label = { zh-Hant-TW = "小型或複合零食包裝", en = "Small or laminated confectionery wrapper" }
+guidance = { zh-Hant-TW = "小張且含蠟或複合內層的糖果包裝交一般垃圾。外層乾淨純紙可與廢紙另收。", en = "Discard a small waxed or laminated wrapper as general waste. Separate a clean plain-paper outer sleeve for paper recycling." }
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/pubweb/pubwebCP.aspx?dbid=4852921145&ddsPageID=RESOURCEANDRESOURCES"
+
+[[choice]]
+id = "national-ordinary-candle-jar"
+tags = ["glass", "container"]
+stream = "recycling"
+action_kind = "consult"
+items = ["glass-candle-jar"]
+label = { zh-Hant-TW = "已清空的普通玻璃商品罐", en = "Empty ordinary glass packaging jar" }
+guidance = { zh-Hant-TW = "取出殘蠟、燭芯及金屬底座。若為普通包裝玻璃，清潔後交玻璃回收；耐熱器皿請向清潔隊說明材質，另行交付。", en = "Remove wax, wick and metal base. Recycle the clean jar if it is ordinary packaging glass. Identify a heat-resistant holder separately to the crew." }
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/pubweb/pubwebCP.aspx?dbid=4852921145&ddsPageID=RESOURCEANDRESOURCES"
+
+[[choice]]
+id = "national-refill-pouch"
+tags = ["flexible-packaging", "household-cleaning"]
+stream = "general"
+action_kind = "consult"
+items = ["detergent-refill-pouch"]
+label = { zh-Hant-TW = "多層薄膜補充袋", en = "Multilayer refill pouch" }
+guidance = { zh-Hant-TW = "塑膠與鋁膜貼合的補充包屬複合軟包材，倒空後交一般垃圾。若製造商標為單一材質可回收袋，按當地塑膠袋規則交付。", en = "Empty a laminated plastic-and-foil pouch into general waste after using its contents. For a pouch marked as recyclable single-resin film, follow the local clean-bag rule." }
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/pubweb/pubwebCP.aspx?dbid=4852921145&ddsPageID=RESOURCEANDRESOURCES"
+
+[[choice]]
+id = "national-resin-confirmed"
+tags = ["plastic", "components"]
+stream = "recycling"
+action_kind = "consult"
+condition = "single-material"
+condition_names = { zh-Hant-TW = "標示為 PET、PE、PVC、PP 或 PS，且可分離配件", en = "Marked PET, PE, PVC, PP or PS with detachable fittings" }
+items = ["phone-case", "plastic-showerhead", "plastic-hose"]
+label = { zh-Hant-TW = "可分離的單一材質塑膠製品", en = "A single accepted plastic resin" }
+guidance = { zh-Hant-TW = "依材質標示確認為 PET、PE、PVC、PP 或 PS；去除金屬等可拆配件後，按單一材質塑膠交付。", en = "Check the material mark for PET, PE, PVC, PP or PS. Separate removable fittings and use the single-resin plastics channel." }
+source_url = "https://oaout.moenv.gov.tw/Law/LawContent.aspx?id=GL006478"
+
+[[choice]]
+id = "national-composite"
+tags = ["plastic", "components"]
+stream = "general"
+action_kind = "consult"
+condition = "mixed"
+condition_names = { zh-Hant-TW = "矽膠、橡膠或不可分離的複合材質", en = "Silicone, rubber or an inseparable composite" }
+items = ["phone-case", "plastic-showerhead", "plastic-hose"]
+label = { zh-Hant-TW = "不可分離的複合物或矽膠配件", en = "Inseparable composite or silicone accessory" }
+guidance = { zh-Hant-TW = "矽膠、含布編織的軟管與黏合多種材質的配件不符合單一塑膠類別。依一般垃圾交付，特殊回收另依當地規定。", en = "Silicone, fabric-reinforced hose and inseparable bonded parts fall outside the listed plastics. Use general waste unless a local specialty collection accepts the material." }
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/pubweb/pubwebCP.aspx?dbid=4852921145&ddsPageID=RESOURCEANDRESOURCES"
+
+[[choice]]
+id = "national-unmarked"
+tags = ["plastic", "components"]
+stream = "check"
+action_kind = "consult"
+condition = "unknown-material"
+condition_names = { zh-Hant-TW = "找不到材質標示", en = "Material unknown" }
+items = ["phone-case", "plastic-showerhead", "plastic-hose"]
+label = { zh-Hant-TW = "材質不明的塑膠製品", en = "Unidentified plastic material" }
+guidance = { zh-Hant-TW = "物品缺少材質標示，無從判定是否屬可回收塑膠，請出示實物由當地回收人員確認。", en = "Without an identifiable resin it is unclear whether the item fits the accepted plastics. Show it to the local recycling crew for identification." }
+source_url = "https://oaout.moenv.gov.tw/Law/LawContent.aspx?id=GL006478"
+
+[[choice]]
+id = "national-boots"
+tags = ["footwear"]
+stream = "general"
+action_kind = "consult"
+items = ["rain-boots"]
+label = { zh-Hant-TW = "已無法再穿的鞋靴", en = "Worn-out footwear" }
+guidance = { zh-Hant-TW = "雨靴屬鞋類，不能投入舊衣回收箱。無法再使用時交一般垃圾；若當地另設鞋類回收點則依該點收受條件交付。", en = "Worn-out boots fall outside used-clothing collection. Use general waste unless a local shoe collection accepts the pair." }
+source_url = "https://recycle.moenv.gov.tw/Services/QA/18"
+
+[[choice]]
+id = "national-cooked-meat"
+tags = ["food", "meat"]
+stream = "food"
+action_kind = "consult"
+condition = "cooked"
+condition_names = { zh-Hant-TW = "已煮熟", en = "Cooked" }
+match_tags = ["meat"]
+label = { zh-Hant-TW = "瀝乾的熟肉剩食", en = "Drained cooked meat leftovers" }
+guidance = { zh-Hant-TW = "熟肉屬烹調後的食物殘渣，取出骨頭及包材，瀝乾交廚餘回收。", en = "Cooked meat falls under prepared food leftovers. Remove bones and packaging and drain it for the food-scrap bin." }
+source_url = "https://biomass.moenv.gov.tw/BusinessFoodWasteDisposalView"
+
+[[choice]]
+id = "national-raw-meat"
+tags = ["food", "meat"]
+stream = "check"
+action_kind = "consult"
+condition = "raw"
+condition_names = { zh-Hant-TW = "未烹調", en = "Uncooked" }
+match_tags = ["meat"]
+label = { zh-Hant-TW = "未烹調的生肉或內臟", en = "Raw meat or organs" }
+guidance = { zh-Hant-TW = "生肉與熟食的收受規則可能不同。向所在地清潔隊說明生肉或內臟，確認交付生廚餘、混合廚餘或一般垃圾。", en = "Raw meat can follow a different rule from cooked leftovers. Ask the local crew whether it takes raw animal scraps in raw food waste, mixed food waste or general garbage." }
+source_url = "https://biomass.moenv.gov.tw/BusinessFoodWasteDisposalView"
+
+[[choice]]
+id = "national-computer-peripheral"
+tags = ["electronics", "computer-accessory"]
+stream = "recycling"
+action_kind = "dropoff"
+items = ["mouse"]
+label = { zh-Hant-TW = "不限品牌的電腦周邊設備回收", en = "All-brand computer peripheral take-back" }
+guidance = { zh-Hant-TW = "華碩文教基金會的再生電腦計畫接受一般消費者提供各品牌的廢滑鼠，送交整修或回收。先向計畫承辦人確認單件的交付方式。如要交當地回收車，請另外確認收受範圍。", en = "The ASUS Foundation names computer mice of any brand among the peripherals it accepts from consumers for refurbishment or recycling. Contact the program about handing over a single mouse. Check separately for municipal truck collection." }
+source_url = "https://www.asusfoundation.org/faq.aspx"

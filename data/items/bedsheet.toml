@@ -1,0 +1,18 @@
+schema_version = 1
+id = "bedsheet"
+tags = ["bedding", "home-furnishing", "household-goods", "household-textiles", "textile"]
+
+[names]
+en = "Bed sheet"
+zh-Hant-TW = "床單"
+
+[aliases]
+en = ["bedsheet", "fitted sheet", "bed sheets"]
+zh-Hant-TW = ["床包", "床罩"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []
+
+[taiwanese]
+"床巾" = ["tshn̂g-kin", "tshn̂g-kun"]

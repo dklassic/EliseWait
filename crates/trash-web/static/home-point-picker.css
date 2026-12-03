@@ -1,0 +1,38 @@
+.home-point-picker {
+  max-width: 48rem;
+  margin: 1rem auto;
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--white);
+}
+.home-point-picker h2 { margin: 0 0 1rem; font: 750 1.65rem/1.2 var(--display); }
+.home-point-controls, .home-point-actions { display: flex; flex-wrap: wrap; gap: .6rem; align-items: end; }
+.home-point-controls label { flex: 1 1 14rem; display: grid; gap: .3rem; font-weight: 650; font-size: .9rem; }
+.home-point-controls input {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: .45rem .65rem;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  font-size: 1rem;
+}
+.home-point-controls input[aria-invalid=true] { border-color: var(--rust); }
+.home-point-controls button, .home-point-actions button { min-height: 44px; }
+.home-point-actions { margin-top: 1rem; }
+#home-point-remove { margin-inline-start: auto; }
+.home-point-address { margin-top: .8rem; }
+.home-point-address summary { cursor: pointer; color: var(--green); font-weight: 650; }
+.home-point-address[open] summary { margin-bottom: .6rem; }
+#home-point-results { list-style: none; padding: 0; margin: .5rem 0; max-height: 12rem; overflow: auto; }
+#home-point-results button { width: 100%; text-align: start; }
+.home-point-hint, .home-point-storage, #home-point-status { color: var(--muted); font-size: .9rem; margin: .8rem 0 .4rem; }
+#home-point-status:empty { margin: 0; }
+#home-point-map { height: clamp(14rem, 36vh, 22rem); border: 1px solid var(--line); border-radius: 9px; background: #e2e9df; isolation: isolate; }
+.home-point-marker .ico { width: 32px; height: 36px; stroke: white; stroke-width: 1.4; fill: var(--green); filter: drop-shadow(0 1px 2px #324239); }
+.home-point-marker circle { fill: white; }
+@media (max-width: 450px) {
+  .home-point-controls label { flex-basis: 100%; }
+  #home-point-remove { margin-inline-start: 0; }
+}

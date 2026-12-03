@@ -1,0 +1,308 @@
+area = "kinmen"
+reviewed = 2026-12-03
+verdicts_from = 2026-12-03
+complete_conditions = ["raincoat"]
+
+[[choice]]
+id = "paper"
+tags = ["paper"]
+label = { zh-Hant-TW = "紙張或紙容器", en = "Paper or paper foodware" }
+source_url = "https://kepb.kinmen.gov.tw/cp.aspx?n=72B1C2142CAF66CB"
+
+[[choice]]
+id = "foodware"
+tags = ["paper", "paper-tableware"]
+parent = "paper"
+label = { zh-Hant-TW = "紙碗、便當盒或紙杯", en = "Paper bowl, lunch box or cup" }
+guidance = { zh-Hant-TW = "去除非紙附件，將容器稍微沖洗、壓扁，再與普通廢紙分開回收。", en = "Remove other materials, rinse and flatten the food container, then recycle it separately from ordinary paper." }
+source_url = "https://kepb.kinmen.gov.tw/cp.aspx?n=72B1C2142CAF66CB"
+stream = "recycling"
+listed_items = ["paper-bowl", "paper-lunch-box", "paper-cup", "drink-carton"]
+match_tags = ["drink-cartons"]
+
+[[choice]]
+id = "excluded-paper"
+tags = ["paper", "treated-paper", "hygiene-products"]
+parent = "paper"
+label = { zh-Hant-TW = "護貝紙、貼紙底紙或用過的衛生紙", en = "Laminated paper, sticker backing or used tissue" }
+guidance = { zh-Hant-TW = "金門將這些物品排除在廢紙回收之外。請從可回收紙張中挑出，以一般垃圾交付。", en = "Take laminated paper, sticker backing and used tissues out of the wastepaper bundle and put them in general garbage." }
+source_url = "https://kepb.kinmen.gov.tw/cp.aspx?n=72B1C2142CAF66CB"
+stream = "general"
+listed_items = ["laminated-paper", "paper-lined-sticker-backing", "tissue", "diaper", "carbon-paper"]
+
+[[choice]]
+id = "containers"
+tags = ["plastic", "container", "glass"]
+label = { zh-Hant-TW = "塑膠與玻璃容器", en = "Plastic and glass containers" }
+source_url = "https://kepb.kinmen.gov.tw/cp.aspx?n=72B1C2142CAF66CB"
+
+[[choice]]
+id = "pp"
+tags = ["plastic", "container", "food-packaging"]
+parent = "containers"
+label = { zh-Hant-TW = "5號塑膠布丁盒或豆漿瓶", en = "No. 5 plastic pudding cup or soy milk bottle" }
+guidance = { zh-Hant-TW = "辨認瓶底的 PP 或 5 號標示，洗淨內側，交塑膠容器回收。", en = "Check for PP or the number 5, clean the inside and give the bottle or cup to plastic-container recycling." }
+source_url = "https://kepb.kinmen.gov.tw/cp.aspx?n=72B1C2142CAF66CB"
+stream = "recycling"
+listed_items = ["pudding-cup"]
+
+[[choice]]
+id = "glass"
+tags = ["glass"]
+parent = "containers"
+label = { zh-Hant-TW = "玻璃瓶罐", en = "Glass bottle or jar" }
+guidance = { zh-Hant-TW = "清除瓶罐的其他附件。玻璃若破損，用舊報紙包好並標示「內有利器」，再交資源回收車。", en = "Remove attachments from jars and bottles. Wrap broken glass in newspaper and mark the package as sharp before handing it to the recycling truck." }
+source_url = "https://kepb.kinmen.gov.tw/cp.aspx?n=72B1C2142CAF66CB"
+stream = "recycling"
+listed_items = ["glass-bottle", "glass-tableware"]
+items = ["perfume-glass-bottle"]
+match_tags = ["food-glass-bottles"]
+
+[[choice]]
+id = "kitchen"
+tags = ["food", "food-preparation"]
+label = { zh-Hant-TW = "廚餘桶收什麼？", en = "What goes in the food-waste bin?" }
+source_url = "https://kepb.kinmen.gov.tw/cp.aspx?n=C219D4DEF1A9AB4F"
+
+[[choice]]
+id = "food"
+tags = ["food"]
+parent = "kitchen"
+label = { zh-Hant-TW = "菜葉、水果和剩飯菜", en = "Vegetable leaves, fruit and meal leftovers" }
+guidance = { zh-Hant-TW = "生熟固體食物都可交廚餘回收。將菜葉、水果及剩飯菜瀝乾，再倒入廚餘桶。", en = "Drain raw or cooked solid food, including vegetable trimmings, fruit and leftovers, before emptying it into the food-waste bin." }
+source_url = "https://kepb.kinmen.gov.tw/cp.aspx?n=C219D4DEF1A9AB4F"
+stream = "food"
+listed_items = ["vegetable-leaves"]
+items = ["tofu", "banana-peel", "orange-peel", "watermelon-rind"]
+match_tags = ["cooked-food", "soft-fruit", "raw-leaves", "raw-vegetables", "meat"]
+
+[[choice]]
+id = "food-container"
+tags = ["food", "packaging", "food-packaging"]
+parent = "kitchen"
+label = { zh-Hant-TW = "有包裝或餐具的剩食", en = "Leftovers with packaging or utensils" }
+guidance = { zh-Hant-TW = "先拆掉塑膠袋，挑出筷子、湯匙、牙籤，再把食物交廚餘回收。", en = "Remove bags, chopsticks, spoons and toothpicks before handing over the food scraps." }
+source_url = "https://kepb.kinmen.gov.tw/cp.aspx?n=C219D4DEF1A9AB4F"
+
+[[choice]]
+id = "lamps"
+tags = ["lighting"]
+label = { zh-Hant-TW = "日光燈管或水銀體溫計", en = "Fluorescent tube or mercury thermometer" }
+guidance = { zh-Hant-TW = "分開保管，直接交給清潔隊員，不要混進一般垃圾袋。", en = "Keep the item separate and hand it directly to the cleaning crew. Keep it out of the general garbage bag." }
+source_url = "https://kepb.kinmen.gov.tw/cp.aspx?n=C219D4DEF1A9AB4F"
+stream = "recycling"
+listed_items = ["fluorescent-tube"]
+
+[[choice]]
+id = "bulky"
+tags = ["furniture", "home-furnishing"]
+label = { zh-Hant-TW = "大型家具", en = "Large furniture" }
+guidance = { zh-Hant-TW = "依家具所在地向鄉鎮清潔隊預約。縣府列出五鄉鎮專線；烏坵請向烏坵鄉公所確認。", en = "Book with the township crew for the address of the furniture. The county lists five township contacts. In Wuqiu, confirm arrangements with the township office." }
+source_url = "https://kepb.kinmen.gov.tw/News_Content.aspx?n=7B1AF66A63B98AB4&s=6A169E4AFBCC7A80&sms=B675900615BB79BF"
+action = "bulky"
+stream = "bulky"
+match_tags = ["furniture"]
+action_kind = "booking"
+
+[[choice]]
+id = "fibrous-food"
+tags = ["food", "shells", "plant-fiber"]
+parent = "kitchen"
+label = { zh-Hant-TW = "大骨、硬殼與玉米梗", en = "Large bones, shells and corn stalks" }
+guidance = { zh-Hant-TW = "大骨、貝殼、椰子殼、榴槤殼、筍殼、甘蔗皮和玉米殼、梗另外收集，交垃圾車的廚餘回收。", en = "Collect large bones, mollusc shells, coconut and durian husks, bamboo husks, cane skin and corn husks or cobs separately for the truck’s food-waste collection." }
+source_url = "https://kepb.kinmen.gov.tw/News_Content.aspx?n=7D21F5AE88BA5200&s=F207ED5226182CF7&sms=A2C62D68901B977C"
+stream = "food"
+listed_items = ["bamboo-shoot-husk", "coconut-shell", "durian-rind", "corn-husk", "corn-cob"]
+items = ["clam-shell", "oyster-shell", "sugarcane-pulp"]
+
+[[choice]]
+id = "shells-compost"
+tags = ["food", "food-scrap", "shells", "bones", "seafood-shell"]
+parent = "kitchen"
+label = { zh-Hant-TW = "骨頭、蛋殼及蝦蟹殼", en = "Bones, eggshells and crustacean shells" }
+guidance = { zh-Hant-TW = "縣分類表將食用後骨頭、蛋殼、蝦殼和蟹殼列為堆肥廚餘。大骨需另行收集，再交垃圾車廚餘回收。", en = "The county lists bones, eggshells, shrimp shells and crab shells as compostable food waste. Keep large bones separate for the food-waste crew." }
+source_url = "https://ws.kinmen.gov.tw/Download.ashx?n=6LOH5rqQ5Zue5pS25YiG6aGe5oyH5Y2X5bCN54Wn6KGoKDIzMDUwM%2BaUuSkucGRm&u=LzAwMS9VcGxvYWQvMzE3L3JlbGZpbGUvMTE5NTkvNjQyNjIwL2JhZDNlZWQwLTUwOWYtNDk5My04NWY0LTdlMmUxNzZkMWM4NC5wZGY%3D#page=1"
+stream = "food"
+listed_items = ["animal-bones", "eggshell", "shrimp-shell", "crab-shell", "pomelo-peel"]
+match_tags = ["bones"]
+items = ["mango-stone"]
+
+[[choice]]
+id = "dumpling-leaves"
+tags = ["plant-fiber"]
+parent = "kitchen"
+label = { zh-Hant-TW = "粽葉與粽繩", en = "Dumpling leaves and ties" }
+guidance = { zh-Hant-TW = "粽葉、粽繩的長纖維容易纏住處理設備。剝下後裝專用垃圾袋。", en = "Dumpling leaves and ties can tangle in the processing equipment. Remove them and place them in the designated garbage bag." }
+source_url = "https://kepb.kinmen.gov.tw/News_Content.aspx?n=7D21F5AE88BA5200&s=F207ED5226182CF7&sms=A2C62D68901B977C"
+stream = "general"
+listed_items = ["dumpling-leaf"]
+
+[[choice]]
+id = "plain-paper"
+tags = ["paper", "plain-paper"]
+parent = "paper"
+label = { zh-Hant-TW = "廢紙與紙板", en = "Paper and board" }
+guidance = { zh-Hant-TW = "將純紙及紙板成捆，和紙容器分開回收。", en = "Bundle paper and board separately from used paper containers." }
+source_url = "https://kepb.kinmen.gov.tw/cp.aspx?n=72B1C2142CAF66CB"
+stream = "recycling"
+listed_items = ["newspaper", "magazine", "book", "phone-book", "paper-bag", "cardboard-box"]
+match_tags = ["plain-paper"]
+
+[[choice]]
+id = "plastic-pack"
+tags = ["plastic", "rigid-packaging", "container"]
+parent = "containers"
+label = { zh-Hant-TW = "塑膠瓶、托盤、蛋盒與泡殼", en = "Plastic bottles, trays, egg boxes and blister shells" }
+guidance = { zh-Hant-TW = "先倒空洗淨。縣表按材質列出飲料與食用油等容器，也收塑膠托盤、泡殼及緩衝用保麗龍。", en = "Empty and rinse rigid bottles and trays. The county lists beverage and oil bottles, plastic blister packaging, clean foam trays and packing foam." }
+source_url = "https://kepb.kinmen.gov.tw/cp.aspx?n=72B1C2142CAF66CB"
+stream = "recycling"
+listed_items = ["plastic-milk-bottle", "plastic-oil-bottle", "pet-bottle", "probiotic-drink-bottle", "rigid-plastic-food-tray", "plastic-blister-shell", "plastic-egg-carton", "foam-food-tray", "packing-foam"]
+match_tags = ["plastic-bottles"]
+
+[[choice]]
+id = "plastic-articles"
+tags = ["plastic", "bags", "flexible-packaging", "rigid-plastic-goods", "textile", "clothing"]
+parent = "containers"
+label = { zh-Hant-TW = "硬塑膠、雨衣及塑膠袋", en = "Rigid plastics, rainwear and plastic bags" }
+source_url = "https://kepb.kinmen.gov.tw/cp.aspx?n=72B1C2142CAF66CB"
+
+[[choice]]
+id = "plastic-household"
+tags = ["plastic", "rigid-plastic-goods"]
+parent = "plastic-articles"
+label = { zh-Hant-TW = "硬塑膠製品", en = "Rigid plastic articles" }
+guidance = { zh-Hant-TW = "把單一材質製品清空，縣表列出的保鮮盒、臉盆、軟片盒與塑膠水管可回收。", en = "Empty rigid plastic household articles. The county accepts storage containers, basins, film canisters and plastic pipes." }
+source_url = "https://kepb.kinmen.gov.tw/cp.aspx?n=72B1C2142CAF66CB"
+stream = "recycling"
+listed_items = ["plastic-film-canister", "washbasin", "plastic-hose"]
+items = ["plastic-storage-box", "plastic-laundry-basket"]
+
+[[choice]]
+id = "discarded-plastic"
+tags = ["plastic", "film", "flexible-packaging", "rubber", "adhesive"]
+parent = "plastic-articles"
+label = { zh-Hant-TW = "保鮮膜、膠帶、橡膠與壓克力", en = "Cling film, tape, rubber and acrylic" }
+guidance = { zh-Hant-TW = "縣表不收保鮮膜、膠帶、雨鞋、橡膠製品與壓克力，請交一般垃圾。", en = "Kinmen excludes cling film, adhesive tape, rain boots, rubber products and acrylic from its plastic recycling. Use general garbage." }
+source_url = "https://kepb.kinmen.gov.tw/cp.aspx?n=72B1C2142CAF66CB"
+stream = "general"
+listed_items = ["plastic-cling-film", "packing-tape", "rain-boots", "acrylic-sheet"]
+match_tags = ["rubber"]
+
+[[choice]]
+id = "light-poncho"
+tags = ["clothing"]
+parent = "plastic-articles"
+label = { zh-Hant-TW = "輕便雨衣", en = "Lightweight rain poncho" }
+guidance = { zh-Hant-TW = "金門收輕便型塑膠雨衣，非輕便型列為一般垃圾。", en = "The county recycles lightweight plastic ponchos and excludes heavy raincoats from recycling." }
+source_url = "https://kepb.kinmen.gov.tw/cp.aspx?n=72B1C2142CAF66CB"
+stream = "recycling"
+listed_items = ["raincoat"]
+condition = "lightweight"
+condition_names = { zh-Hant-TW = "輕便型", en = "Lightweight disposable poncho" }
+
+[[choice]]
+id = "thick-raincoat"
+tags = ["clothing"]
+parent = "plastic-articles"
+label = { zh-Hant-TW = "厚雨衣", en = "Heavy reusable raincoat" }
+guidance = { zh-Hant-TW = "金門收輕便型塑膠雨衣，非輕便型列為一般垃圾。", en = "The county recycles lightweight plastic ponchos and excludes heavy raincoats from recycling." }
+source_url = "https://kepb.kinmen.gov.tw/cp.aspx?n=72B1C2142CAF66CB"
+stream = "general"
+listed_items = ["raincoat"]
+condition = "reusable"
+condition_names = { zh-Hant-TW = "非輕便型", en = "Heavy or reusable raincoat" }
+
+[[choice]]
+id = "metal-items"
+tags = ["container", "metal"]
+parent = "containers"
+label = { zh-Hant-TW = "金屬罐與器具", en = "Metal cans and articles" }
+guidance = { zh-Hant-TW = "空罐和金屬器具依材質交回收，盡量拆除不同材質配件。", en = "Separate detachable fittings, then recycle empty metal cans and metal household articles by material." }
+source_url = "https://kepb.kinmen.gov.tw/cp.aspx?n=72B1C2142CAF66CB"
+stream = "recycling"
+listed_items = ["aluminum-can"]
+items = ["umbrella-frame", "metal-key"]
+match_tags = ["metal-cans", "metal-wares"]
+
+[[choice]]
+id = "electronics-lighting"
+tags = ["electronics", "lighting", "appliance", "energy-storage"]
+label = { zh-Hant-TW = "電池、電器與燈泡", en = "Batteries, electrical items and light bulbs" }
+source_url = "https://kepb.kinmen.gov.tw/cp.aspx?n=72B1C2142CAF66CB"
+
+[[choice]]
+id = "batteries"
+tags = ["batteries", "electrical-accessory", "energy-storage"]
+parent = "electronics-lighting"
+label = { zh-Hant-TW = "電池與行動電源", en = "Batteries and power banks" }
+guidance = { zh-Hant-TW = "電池分開回收，鋰電池端子貼絕緣膠帶，避免短路。", en = "Separate batteries, including power banks. Tape lithium cell contacts to prevent short circuits." }
+source_url = "https://kepb.kinmen.gov.tw/cp.aspx?n=72B1C2142CAF66CB"
+stream = "recycling"
+listed_items = ["button-battery", "rechargeable-battery", "power-bank"]
+match_tags = ["batteries"]
+
+[[choice]]
+id = "electronics"
+tags = ["electronics"]
+parent = "electronics-lighting"
+label = { zh-Hant-TW = "資訊設備與家電", en = "Computer equipment and appliances" }
+guidance = { zh-Hant-TW = "金門列出電腦周邊、手機和電器供回收，大型設備先向所在地清潔隊確認收運方式。", en = "The county lists computers, peripherals, phones and appliances for recycling. Confirm handover for large equipment with the local crew." }
+source_url = "https://kepb.kinmen.gov.tw/cp.aspx?n=72B1C2142CAF66CB"
+stream = "recycling"
+listed_items = ["desktop-computer", "laptop", "keyboard", "mouse", "printer", "hard-drive", "computer-monitor", "computer-motherboard", "electric-fan", "rice-cooker", "hair-dryer", "mobile-phone"]
+match_tags = ["large-appliances"]
+action_kind = "consult"
+
+[[choice]]
+id = "optical-disc"
+tags = ["electronics", "optical-media"]
+parent = "electronics-lighting"
+label = { zh-Hant-TW = "廢光碟", en = "Optical discs" }
+guidance = { zh-Hant-TW = "取下塑膠外盒和保護套，光碟片集中交回收。", en = "Remove plastic cases and sleeves before handing discs over for recycling." }
+source_url = "https://kepb.kinmen.gov.tw/cp.aspx?n=72B1C2142CAF66CB"
+stream = "recycling"
+listed_items = ["compact-disc"]
+
+[[choice]]
+id = "other-lamps"
+tags = ["lighting"]
+parent = "electronics-lighting"
+label = { zh-Hant-TW = "省電燈泡", en = "Compact fluorescent bulbs" }
+guidance = { zh-Hant-TW = "金門照明光源清單也收螢光燈泡。避免破損，交回收人員。", en = "Kinmen’s lighting list includes compact fluorescent bulbs. Protect them against breakage and hand them to the crew." }
+source_url = "https://kepb.kinmen.gov.tw/cp.aspx?n=72B1C2142CAF66CB"
+stream = "recycling"
+listed_items = ["compact-fluorescent"]
+
+[[choice]]
+id = "wrapped-glass"
+tags = ["glass", "ceramic"]
+parent = "containers"
+label = { zh-Hant-TW = "魚缸及陶瓷碎片", en = "Aquariums and broken ceramics" }
+guidance = { zh-Hant-TW = "魚缸、陶瓷及安全玻璃不可和一般玻璃回收。以舊報紙等妥善包覆，標明內有利器，再親交資源回收車隊員。", en = "The county excludes aquariums, safety glass and ceramics from glass recycling. Wrap them securely, label sharp contents and hand them directly to the recycling-truck crew." }
+source_url = "https://kepb.kinmen.gov.tw/cp.aspx?n=72B1C2142CAF66CB"
+stream = "general"
+listed_items = ["glass-aquarium"]
+match_tags = ["ceramic"]
+action_kind = "consult"
+
+[[choice]]
+id = "cables"
+tags = ["cable", "electrical-accessory"]
+parent = "containers"
+label = { zh-Hant-TW = "廢電線及電纜", en = "Insulated wires and cables" }
+guidance = { zh-Hant-TW = "縣清單收廢電線電纜。網路線及無轉換器的線材符合此類，整條集中交回收。", en = "The county accepts insulated wire and cable. An Ethernet cord or plain charging cable meets that description. Bundle cords for the recycling crew." }
+source_url = "https://kepb.kinmen.gov.tw/cp.aspx?n=72B1C2142CAF66CB"
+stream = "recycling"
+items = ["ethernet-cable", "charging-cable"]
+
+[[choice]]
+id = "clean-bag"
+tags = ["plastic", "bags", "flexible-packaging"]
+parent = "plastic-articles"
+label = { zh-Hant-TW = "乾淨塑膠袋", en = "Clean plastic bags" }
+guidance = { zh-Hant-TW = "縣表列乾淨無髒污塑膠袋為回收項目。清除內容物，再交資源回收車。", en = "Kinmen lists clean plastic bags for recycling. Empty all contents first." }
+source_url = "https://kepb.kinmen.gov.tw/cp.aspx?n=72B1C2142CAF66CB"
+stream = "recycling"
+listed_items = ["plastic-bag"]
+condition = "clean"
+condition_names = { zh-Hant-TW = "乾淨單一材質", en = "Clean and single-material" }

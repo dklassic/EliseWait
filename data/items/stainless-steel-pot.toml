@@ -1,0 +1,15 @@
+schema_version = 1
+id = "stainless-steel-pot"
+tags = ["cookware", "food-preparation", "household-goods", "metal", "metal-wares"]
+
+[names]
+en = "Stainless-steel pot"
+zh-Hant-TW = "不鏽鋼鍋"
+
+[aliases]
+en = ["stainless steel saucepan", "stainless pot"]
+zh-Hant-TW = ["不銹鋼鍋", "不鏽鋼湯鍋", "白鐵鍋"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

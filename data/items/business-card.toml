@@ -1,0 +1,15 @@
+schema_version = 1
+id = "business-card"
+tags = ["paper", "plain-paper", "printed-material", "stationery"]
+
+[names]
+en = "Paper business card"
+zh-Hant-TW = "紙名片"
+
+[aliases]
+en = ["uncoated business card", "paper name card"]
+zh-Hant-TW = ["紙製名片"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

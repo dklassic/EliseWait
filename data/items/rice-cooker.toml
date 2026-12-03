@@ -1,0 +1,22 @@
+schema_version = 1
+id = "rice-cooker"
+tags = ["appliance", "food-preparation", "household-equipment", "household-goods", "small-appliances"]
+
+[names]
+en = "Rice cooker"
+zh-Hant-TW = "電鍋"
+
+[aliases]
+en = ["electric rice cooker", "rice steamer"]
+zh-Hant-TW = ["電子鍋", "大同電鍋", "電飯鍋"]
+
+[common_typos]
+en = ["rice coker"]
+zh-Hant-TW = []
+
+[taiwanese]
+"電鍋" = ["tiān-ko"]
+
+[hakka]
+"電鑊仔" = ["tien55 vog5 e31"]
+"電煲仔" = ["tien55 bo24 e31"]

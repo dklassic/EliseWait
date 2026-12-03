@@ -1,0 +1,108 @@
+area = "tainan"
+route_dependent = true
+partial_week = true
+source_url = "https://data.tainan.gov.tw/DataSet/Detail/57aaa860-bb03-43c2-a797-73971d6cc73d"
+scope = { zh-Hant-TW = "市府開放資料列各站垃圾及回收日。廚餘與龍崎區的資料另依區隊公告，請確認自己的站點。", en = "The city release lists garbage and recycling by stop. See the district notices for food scraps and for Longci routes." }
+
+[[exception]]
+dates = ["2026-02-17", "2026-02-18", "2026-02-19"]
+status = "suspended"
+source_url = "https://web.tainan.gov.tw/epb/news_content.aspx?n=15914&s=8798134&sms=17505"
+note = { zh-Hant-TW = "初一至初三暫停家戶垃圾清運。", en = "Household garbage collection pauses for the first three days of Lunar New Year." }
+
+[[exception]]
+dates = ["2026-02-20"]
+status = "special"
+source_url = "https://web.tainan.gov.tw/epb/news_content.aspx?n=15914&s=8798134&sms=17505"
+note = { zh-Hant-TW = "初四起恢復清運，清潔隊從上午起加班，各區抵達時間可能延後。", en = "Collection resumes with extra morning runs. Arrival times vary by district." }
+
+[[district]]
+name = "中西區"
+name_en = "West Central"
+weekdays = [1, 2, 4, 6]
+streams = ["food"]
+route_dependent = true
+partial_week = true
+source_url = "https://w3fs.tainan.gov.tw/Download.ashx?icon=.pdf&n=5Lit6KW%2F5Y2A5Z6D5Zy%2B6LuK6Lev57eaMTE0LjExLjA3LnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvMTU5L2NrZmlsZS83ZWU1YjdiNC05YWE2LTQ5NjYtOGYxYi1hY2I4OTkyMmRmZTIucGRm#page=3"
+scope = { zh-Hant-TW = "區隊公告的沿線站點，週一、二、四、六將廚餘倒入垃圾車後方的廚餘桶。", en = "At the published curbside stops, use the food-scrap container behind the garbage truck on Monday, Tuesday, Thursday and Saturday." }
+
+[[district]]
+name = "東區"
+name_en = "East"
+weekdays = [1, 2, 4, 6]
+streams = ["food"]
+route_dependent = true
+partial_week = true
+source_url = "https://w3fs.tainan.gov.tw/Download.ashx?icon=.pdf&n=MTEyLTEyLTA3IOaXpemWk%2Ba4hemBi%2Bi3r%2Be3muWFrOWRii5wZGY%3D&u=LzAwMS9VcGxvYWQvMTU5L2NrZmlsZS8zMDU5ZDY3OC0zNWVjLTRmOWYtOGY5Yy0yNDI1YjM4YmRkMTQucGRm#page=2"
+scope = { zh-Hant-TW = "區隊公告的沿線站點，週一、二、四、六將廚餘倒入垃圾車後方的廚餘桶。", en = "At the published curbside stops, use the food-scrap container behind the garbage truck on Monday, Tuesday, Thursday and Saturday." }
+
+[[district]]
+name = "北區"
+name_en = "North"
+weekdays = [1, 2, 4, 6]
+streams = ["food"]
+route_dependent = true
+partial_week = true
+source_url = "https://w3fs.tainan.gov.tw/Download.ashx?icon=.pdf&n=5YyX5Y2A5riF6YGL6Lev57eaMTEy5bm0MeaciOWFrOWRiuadvzIwMjIwMTEyKOaXpemWkykucGRm&u=LzAwMS9VcGxvYWQvMTU5L2NrZmlsZS81MGJkZThmYS01OTU5LTQ1ZjAtODE1My04NWYyMTkyZjhiZjMucGRm#page=3"
+scope = { zh-Hant-TW = "區隊公告的沿線站點，週一、二、四、六將廚餘倒入垃圾車後方的廚餘桶。", en = "At the published curbside stops, use the food-scrap container behind the garbage truck on Monday, Tuesday, Thursday and Saturday." }
+
+[[district]]
+name = "南區"
+name_en = "South"
+weekdays = [1, 2, 4, 6]
+streams = ["food"]
+route_dependent = true
+partial_week = true
+source_url = "https://w3fs.tainan.gov.tw/001/Upload/159/relfile/17515/4025050/a7e65c67-cfe3-4485-bf1d-01b9a42b3026.pdf#page=3"
+scope = { zh-Hant-TW = "區隊公告的沿線站點，週一、二、四、六將廚餘倒入垃圾車後方的廚餘桶。", en = "At the published curbside stops, use the food-scrap container behind the garbage truck on Monday, Tuesday, Thursday and Saturday." }
+
+[[district]]
+name = "安平區"
+name_en = "Anping"
+weekdays = [1, 2, 4, 6]
+streams = ["food"]
+route_dependent = true
+partial_week = true
+source_url = "https://w3fs.tainan.gov.tw/Download.ashx?n=5a6J5bmz5Y2A5aSc6ZaT6Lev57eaMTE1MDIyNi5wZGY%3D&u=LzAwMS9VcGxvYWQvMTU5L3JlbGZpbGUvMTc1MTUvNDAyNTA1MC85YzU4MjRhYi1kODhiLTRiNjItYWZhNC0yNDk0MzY3M2VjMzMucGRm#page=3"
+scope = { zh-Hant-TW = "區隊公告的沿線站點，週一、二、四、六將廚餘倒入垃圾車後方的廚餘桶。", en = "At the published curbside stops, use the food-scrap container behind the garbage truck on Monday, Tuesday, Thursday and Saturday." }
+
+[[district]]
+name = "安南區"
+name_en = "Annan"
+weekdays = [1, 2, 4, 6]
+streams = ["food"]
+route_dependent = true
+partial_week = true
+source_url = "https://w3fs.tainan.gov.tw/001/Upload/159/relfile/17515/4025050/5994213b-ed44-4c26-abc3-466ea164d1da.pdf#page=2"
+scope = { zh-Hant-TW = "區隊公告的沿線站點，週一、二、四、六將廚餘倒入垃圾車後方的廚餘桶。", en = "At the published curbside stops, use the food-scrap container behind the garbage truck on Monday, Tuesday, Thursday and Saturday." }
+
+[[district]]
+name = "龍崎區"
+name_en = "Longci"
+weekdays = [1, 2, 4, 6]
+streams = ["garbage"]
+route_dependent = true
+partial_week = true
+source_url = "https://www.tnepb.gov.tw/mode05_view.aspx?item=20251204085651003"
+scope = { zh-Hant-TW = "市環保局列龍崎沿街、定點夜間垃圾收運為週一、二、四、六。偏遠地區子車另依原班表，請向區隊確認。", en = "The city lists Monday, Tuesday, Thursday and Saturday evenings for Longci curbside and fixed-stop garbage. Remote communal containers follow a separate schedule. Confirm the stop with the district team." }
+
+[stop_notes]
+# Exact municipal address annotations qualify the timetable at this stop.
+source_url = "https://data.tainan.gov.tw/DataSet/Detail/57aaa860-bb03-43c2-a797-73971d6cc73d"
+rules = [
+  { text = ["星期一、五收運", "每一.五收運"], days = [1, 5] },
+  { text = ["只收星期三、星期五"], days = [3, 5] },
+  { text = ["星期一早上"], days = [1] },
+  { text = ["周五"], days = [5] },
+  { text = ["星期三、六路線", "每三.六路線"], days = [3, 6] },
+  { text = ["星期三路線"], days = [3] },
+  { text = ["星期六路線"], days = [6] },
+  { text = ["週1、3、6", "週1.3.6"], days = [1, 3, 6] },
+  { text = ["一、三、五"], days = [1, 3, 5] },
+  { text = ["二、四、六"], days = [2, 4, 6] },
+  { text = ["一、二、四"], days = [1, 2, 4] },
+  { text = ["一、二、四、五、六"], days = [1, 2, 4, 5, 6] },
+  { text = ["一、二、三、四、五、六"], days = [1, 2, 3, 4, 5, 6] },
+  { text = ["一、四"], days = [1, 4] },
+  { text = ["週一、六", "週二、五"], unconfirmed = true },
+]

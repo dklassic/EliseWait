@@ -1,0 +1,21 @@
+schema_version = 1
+id = "electric-fan"
+tags = ["appliance", "household-equipment", "household-goods", "small-appliances"]
+
+[names]
+en = "Electric fan"
+zh-Hant-TW = "電風扇"
+
+[aliases]
+en = ["desk fan", "standing fan", "pedestal fan"]
+zh-Hant-TW = ["電扇", "桌扇", "立扇"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []
+
+[taiwanese]
+"電風" = ["tiān-hong"]
+
+[hakka]
+"電扇" = ["tien55 san55", "tien33 shan11", "tien53 shen53", "tien24 shan53"]

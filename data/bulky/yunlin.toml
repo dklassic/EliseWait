@@ -1,0 +1,244 @@
+area = "yunlin"
+reviewed = "2026-12-03"
+sources = [
+  "https://www.ylepb.gov.tw/faq/index-1.asp?Parser=27,6,63,,,,1716,1105",
+  "https://www.yunlin.gov.tw/cp.aspx?n=14936",
+  "https://clean-dl.yunlin.gov.tw/Message.aspx?n=8694&sms=15585",
+  "https://huwei.yunlin.gov.tw/News_Content.aspx?n=33427&s=552875",
+  "https://eservice.yunlin.gov.tw/ApplyCase/FileAgree/187/201907947/500008",
+  "https://ws.yunlin.gov.tw/001/Upload/400/relpic/8998/5924/c6238f1e-21fe-4b06-b3db-a221ff97640d.jpg",
+  "https://dounan.yunlin.gov.tw/cp.aspx?n=5666",
+]
+prepare = { zh-Hant-TW = "備妥家具名稱、數量、地址及聯絡資料。斗六市網路申請另需電子郵件。自來水戶要申請年度免費額度，請備水費單影本。", en = "List the items and quantities, pickup address and contact details. Douliu’s online form needs an email address. Have a copy of your water bill if claiming its annual free allowance." }
+pickup = { zh-Hant-TW = "向家具所在地的鄉鎮市公所安排清運。斗六由清潔隊排程，虎尾可電話或網路登記。請先確認當地收費和交付時間。", en = "Arrange collection with the office where the furniture is located. Douliu’s crew assigns a date. Huwei accepts phone and online requests. Confirm your local charge and handoff time." }
+
+[[channel]]
+kind = "online"
+label = { zh-Hant-TW = "斗六市大型家具申請表", en = "Douliu City furniture form" }
+detail = { zh-Hant-TW = "填寫各項家具明細，再依確認信完成申請。", en = "Describe each furniture item, submit the form, then confirm through the email sent to you." }
+target = "https://clean-dl.yunlin.gov.tw/Message.aspx?n=8694&sms=15585"
+district = "斗六市"
+district_en = "Douliu City"
+source_url = "https://clean-dl.yunlin.gov.tw/Message.aspx?n=8694&sms=15585"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "斗六市清潔隊洽詢", en = "Douliu City cleaning team enquiries" }
+detail = { zh-Hant-TW = "洽詢清運費或年度一次、一車次的自來水戶免費額度。", en = "Ask about charges or Douliu’s annual allowance of one load for water-account customers." }
+target = "tel:+88655336585"
+district = "斗六市"
+district_en = "Douliu City"
+phone_display = "05-533-6585"
+source_url = "https://clean-dl.yunlin.gov.tw/Message.aspx?n=8694&sms=15585"
+
+[[channel]]
+kind = "online"
+label = { zh-Hant-TW = "虎尾鎮大型傢俱申請表", en = "Huwei Township furniture form" }
+detail = { zh-Hant-TW = "進入雲林縣服務中心的虎尾鎮專用申請。", en = "Use Huwei’s dedicated furniture application on the county service portal." }
+target = "https://eservice.yunlin.gov.tw/ApplyCase/FileAgree/187/201907947/500008"
+district = "虎尾鎮"
+district_en = "Huwei Township"
+source_url = "https://eservice.yunlin.gov.tw/ApplyCase/FileAgree/187/201907947/500008"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "虎尾鎮清潔隊登記", en = "Huwei Township phone registration" }
+detail = { zh-Hant-TW = "致電登記家戶大型家具。", en = "Register bulky household furniture with the township crew." }
+target = "tel:+88656223605"
+district = "虎尾鎮"
+district_en = "Huwei Township"
+phone_display = "05-622-3605"
+source_url = "https://huwei.yunlin.gov.tw/News_Content.aspx?n=33427&s=552875"
+
+[[channel]]
+kind = "directory"
+label = { zh-Hant-TW = "全縣清潔隊聯絡資訊", en = "County cleaning-team directory" }
+detail = { zh-Hant-TW = "開啟縣府垃圾清運頁的清潔隊聯絡資訊，依家具所在地洽詢。", en = "Open the cleaning-team contacts on the county waste collection page and find the office for your address." }
+target = "https://www.yunlin.gov.tw/cp.aspx?n=14936"
+source_url = "https://www.yunlin.gov.tw/cp.aspx?n=14936"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "斗南鎮清潔隊家具登記", en = "Dounan Township furniture pickup" }
+detail = { zh-Hant-TW = "至少在清運前一天下午四點前電話預約，說明各項家具的種類及件數。", en = "Call by 4 pm at least one day before collection and give the type and number of each item." }
+target = "tel:+88655971077"
+district = "斗南鎮"
+district_en = "Dounan Township"
+phone_display = "05-597-1077"
+source_url = "https://dounan.yunlin.gov.tw/cp.aspx?n=5666"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "西螺鎮清潔隊", en = "Xiluo Township cleaning team" }
+detail = { zh-Hant-TW = "向當地清潔隊說明品項與數量，確認申請方式、收費及交付地點。", en = "Tell the local cleaning team which items you have and how many. Ask how to register, what it costs and where to leave them." }
+target = "tel:+88655870671"
+district = "西螺鎮"
+district_en = "Xiluo Township"
+phone_display = "05-587-0671"
+source_url = "https://ws.yunlin.gov.tw/001/Upload/400/relpic/8998/5924/c6238f1e-21fe-4b06-b3db-a221ff97640d.jpg"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "北港鎮清潔隊", en = "Beigang Township cleaning team" }
+detail = { zh-Hant-TW = "向當地清潔隊說明品項與數量，確認申請方式、收費及交付地點。", en = "Tell the local cleaning team which items you have and how many. Ask how to register, what it costs and where to leave them." }
+target = "tel:+88657838400"
+district = "北港鎮"
+district_en = "Beigang Township"
+phone_display = "05-783-8400"
+source_url = "https://ws.yunlin.gov.tw/001/Upload/400/relpic/8998/5924/c6238f1e-21fe-4b06-b3db-a221ff97640d.jpg"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "土庫鎮清潔隊", en = "Tuku Township cleaning team" }
+detail = { zh-Hant-TW = "向當地清潔隊說明品項與數量，確認申請方式、收費及交付地點。", en = "Tell the local cleaning team which items you have and how many. Ask how to register, what it costs and where to leave them." }
+target = "tel:+88656623706"
+district = "土庫鎮"
+district_en = "Tuku Township"
+phone_display = "05-662-3706"
+source_url = "https://ws.yunlin.gov.tw/001/Upload/400/relpic/8998/5924/c6238f1e-21fe-4b06-b3db-a221ff97640d.jpg"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "林內鄉清潔隊", en = "Linnei Township cleaning team" }
+detail = { zh-Hant-TW = "向當地清潔隊說明品項與數量，確認申請方式、收費及交付地點。", en = "Tell the local cleaning team which items you have and how many. Ask how to register, what it costs and where to leave them." }
+target = "tel:+88655892001;ext=301"
+district = "林內鄉"
+district_en = "Linnei Township"
+phone_display = "05-589-2001 #301"
+source_url = "https://ws.yunlin.gov.tw/001/Upload/400/relpic/8998/5924/c6238f1e-21fe-4b06-b3db-a221ff97640d.jpg"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "莿桐鄉清潔隊", en = "Citong Township cleaning team" }
+detail = { zh-Hant-TW = "向當地清潔隊說明品項與數量，確認申請方式、收費及交付地點。", en = "Tell the local cleaning team which items you have and how many. Ask how to register, what it costs and where to leave them." }
+target = "tel:+88655844661;ext=331"
+district = "莿桐鄉"
+district_en = "Citong Township"
+phone_display = "05-584-4661 #331"
+source_url = "https://ws.yunlin.gov.tw/001/Upload/400/relpic/8998/5924/c6238f1e-21fe-4b06-b3db-a221ff97640d.jpg"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "水林鄉清潔隊", en = "Shuilin Township cleaning team" }
+detail = { zh-Hant-TW = "向當地清潔隊說明品項與數量，確認申請方式、收費及交付地點。", en = "Tell the local cleaning team which items you have and how many. Ask how to register, what it costs and where to leave them." }
+target = "tel:+88657851752"
+district = "水林鄉"
+district_en = "Shuilin Township"
+phone_display = "05-785-1752"
+source_url = "https://ws.yunlin.gov.tw/001/Upload/400/relpic/8998/5924/c6238f1e-21fe-4b06-b3db-a221ff97640d.jpg"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "二崙鄉清潔隊", en = "Erlun Township cleaning team" }
+detail = { zh-Hant-TW = "向當地清潔隊說明品項與數量，確認申請方式、收費及交付地點。", en = "Tell the local cleaning team which items you have and how many. Ask how to register, what it costs and where to leave them." }
+target = "tel:+88655982034"
+district = "二崙鄉"
+district_en = "Erlun Township"
+phone_display = "05-598-2034"
+source_url = "https://ws.yunlin.gov.tw/001/Upload/400/relpic/8998/5924/c6238f1e-21fe-4b06-b3db-a221ff97640d.jpg"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "古坑鄉清潔隊", en = "Gukeng Township cleaning team" }
+detail = { zh-Hant-TW = "向當地清潔隊說明品項與數量，確認申請方式、收費及交付地點。", en = "Tell the local cleaning team which items you have and how many. Ask how to register, what it costs and where to leave them." }
+target = "tel:+88655827187"
+district = "古坑鄉"
+district_en = "Gukeng Township"
+phone_display = "05-582-7187"
+source_url = "https://ws.yunlin.gov.tw/001/Upload/400/relpic/8998/5924/c6238f1e-21fe-4b06-b3db-a221ff97640d.jpg"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "臺西鄉清潔隊", en = "Taixi Township cleaning team" }
+detail = { zh-Hant-TW = "向當地清潔隊說明品項與數量，確認申請方式、收費及交付地點。", en = "Tell the local cleaning team which items you have and how many. Ask how to register, what it costs and where to leave them." }
+target = "tel:+88656981781"
+district = "臺西鄉"
+district_en = "Taixi Township"
+phone_display = "05-698-1781"
+source_url = "https://ws.yunlin.gov.tw/001/Upload/400/relpic/8998/5924/c6238f1e-21fe-4b06-b3db-a221ff97640d.jpg"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "麥寮鄉清潔隊", en = "Mailiao Township cleaning team" }
+detail = { zh-Hant-TW = "向當地清潔隊說明品項與數量，確認申請方式、收費及交付地點。", en = "Tell the local cleaning team which items you have and how many. Ask how to register, what it costs and where to leave them." }
+target = "tel:+88656932704"
+district = "麥寮鄉"
+district_en = "Mailiao Township"
+phone_display = "05-693-2704"
+source_url = "https://ws.yunlin.gov.tw/001/Upload/400/relpic/8998/5924/c6238f1e-21fe-4b06-b3db-a221ff97640d.jpg"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "四湖鄉清潔隊", en = "Sihu Township cleaning team" }
+detail = { zh-Hant-TW = "向當地清潔隊說明品項與數量，確認申請方式、收費及交付地點。", en = "Tell the local cleaning team which items you have and how many. Ask how to register, what it costs and where to leave them." }
+target = "tel:+88657875755"
+district = "四湖鄉"
+district_en = "Sihu Township"
+phone_display = "05-787-5755"
+source_url = "https://ws.yunlin.gov.tw/001/Upload/400/relpic/8998/5924/c6238f1e-21fe-4b06-b3db-a221ff97640d.jpg"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "口湖鄉清潔隊", en = "Kouhu Township cleaning team" }
+detail = { zh-Hant-TW = "向當地清潔隊說明品項與數量，確認申請方式、收費及交付地點。", en = "Tell the local cleaning team which items you have and how many. Ask how to register, what it costs and where to leave them." }
+target = "tel:+88657891845"
+district = "口湖鄉"
+district_en = "Kouhu Township"
+phone_display = "05-789-1845"
+source_url = "https://ws.yunlin.gov.tw/001/Upload/400/relpic/8998/5924/c6238f1e-21fe-4b06-b3db-a221ff97640d.jpg"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "崙背鄉清潔隊", en = "Lunbei Township cleaning team" }
+detail = { zh-Hant-TW = "向當地清潔隊說明品項與數量，確認申請方式、收費及交付地點。", en = "Tell the local cleaning team which items you have and how many. Ask how to register, what it costs and where to leave them." }
+target = "tel:+88656967555"
+district = "崙背鄉"
+district_en = "Lunbei Township"
+phone_display = "05-696-7555"
+source_url = "https://ws.yunlin.gov.tw/001/Upload/400/relpic/8998/5924/c6238f1e-21fe-4b06-b3db-a221ff97640d.jpg"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "褒忠鄉清潔隊", en = "Baozhong Township cleaning team" }
+detail = { zh-Hant-TW = "向當地清潔隊說明品項與數量，確認申請方式、收費及交付地點。", en = "Tell the local cleaning team which items you have and how many. Ask how to register, what it costs and where to leave them." }
+target = "tel:+88656974483"
+district = "褒忠鄉"
+district_en = "Baozhong Township"
+phone_display = "05-697-4483"
+source_url = "https://ws.yunlin.gov.tw/001/Upload/400/relpic/8998/5924/c6238f1e-21fe-4b06-b3db-a221ff97640d.jpg"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "東勢鄉清潔隊", en = "Dongshi Township cleaning team" }
+detail = { zh-Hant-TW = "向當地清潔隊說明品項與數量，確認申請方式、收費及交付地點。", en = "Tell the local cleaning team which items you have and how many. Ask how to register, what it costs and where to leave them." }
+target = "tel:+88656991524;ext=52"
+district = "東勢鄉"
+district_en = "Dongshi Township"
+phone_display = "05-699-1524 #52"
+source_url = "https://ws.yunlin.gov.tw/001/Upload/400/relpic/8998/5924/c6238f1e-21fe-4b06-b3db-a221ff97640d.jpg"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "大埤鄉清潔隊", en = "Dapi Township cleaning team" }
+detail = { zh-Hant-TW = "向當地清潔隊說明品項與數量，確認申請方式、收費及交付地點。", en = "Tell the local cleaning team which items you have and how many. Ask how to register, what it costs and where to leave them." }
+target = "tel:+88655914314"
+district = "大埤鄉"
+district_en = "Dapi Township"
+phone_display = "05-591-4314"
+source_url = "https://ws.yunlin.gov.tw/001/Upload/400/relpic/8998/5924/c6238f1e-21fe-4b06-b3db-a221ff97640d.jpg"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "元長鄉清潔隊", en = "Yuanchang Township cleaning team" }
+detail = { zh-Hant-TW = "向當地清潔隊說明品項與數量，確認申請方式、收費及交付地點。", en = "Tell the local cleaning team which items you have and how many. Ask how to register, what it costs and where to leave them." }
+target = "tel:+88657882221;ext=132"
+district = "元長鄉"
+district_en = "Yuanchang Township"
+phone_display = "05-788-2221 #132"
+source_url = "https://ws.yunlin.gov.tw/001/Upload/400/relpic/8998/5924/c6238f1e-21fe-4b06-b3db-a221ff97640d.jpg"
+
+[[item_rule]]
+type = "furniture"
+district = "斗六市"
+guidance = { zh-Hant-TW = "申請時逐項列出家具。斗六市自來水用戶每年可憑水費單影本申請一次、一車次以內的免費巨大垃圾清運。", en = "List each furniture item. Douliu water-account customers can submit a copy of their water bill for one free bulky collection per year, up to one vehicle load." }
+source_url = "https://clean-dl.yunlin.gov.tw/Message.aspx?n=8694&sms=15585"

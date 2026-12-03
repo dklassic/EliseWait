@@ -1,0 +1,15 @@
+schema_version = 1
+id = "t-shirt"
+tags = ["clothing", "textile", "wearable-clothes"]
+
+[names]
+en = "T-shirt"
+zh-Hant-TW = "T恤"
+
+[aliases]
+en = ["tee shirt", "T shirts", "cotton T-shirt"]
+zh-Hant-TW = ["短袖上衣", "T-shirt"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

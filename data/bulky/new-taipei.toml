@@ -1,0 +1,347 @@
+area = "new-taipei"
+reviewed = "2026-12-03"
+sources = [
+  "https://recycle.ntpc.gov.tw/Article/Index/category55",
+  "https://hfas.ntpc.gov.tw/Form/Create",
+  "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpCp.aspx?ddsPageID=CONTACT",
+]
+prepare = { zh-Hant-TW = "準備家具種類、尺寸、數量、地址、聯絡電話和電子郵件。第一次線上申請須驗證信箱。", en = "Have the furniture type, size, quantity, address, phone number and email ready. First-time online applicants verify their email." }
+pickup = { zh-Hant-TW = "線上送件後等候區清潔隊的審核結果通知信，再依信件指定時間和地點搬出。改期或取消請洽區隊。", en = "Wait for the district team’s approval email before putting anything out. Follow its time and location. Contact the team to change or cancel." }
+eligibility = { zh-Hant-TW = "線上申請受理家戶排出的巨大家具。物品是否收運可先問所在區的預約專線。", en = "The online service covers bulky furniture discarded by households. Ask your district booking line about individual items." }
+
+[[channel]]
+kind = "online"
+target = "https://hfas.ntpc.gov.tw/Form/Create"
+label = { zh-Hant-TW = "新北市巨大家具清運申請", en = "Request household furniture pickup" }
+detail = { zh-Hant-TW = "點選「檢查電子信箱」，依畫面提示輸入驗證碼。送出後保存案件編號，可用編號與電子郵件查詢。", en = "Select 檢查電子信箱 to check your email address and enter a verification code if prompted. Keep the case number to track the request with your email address." }
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category55"
+
+[[channel]]
+kind = "phone"
+target = "tel:0800010857"
+phone_display = "0800-010-857"
+label = { zh-Hant-TW = "新北市垃圾清運諮詢", en = "New Taipei collection enquiries" }
+detail = { zh-Hant-TW = "不確定該找哪一隊，可撥免付費諮詢電話。指定家具清運日期請洽所在地的區隊預約專線。", en = "Call this toll-free information line if you need help finding your team. Your district’s booking line handles pickup appointments." }
+source_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpCp.aspx?ddsPageID=CONTACT"
+
+[[channel]]
+kind = "phone"
+target = "tel:+886222591106"
+label = { zh-Hant-TW = "板橋區巨大垃圾預約專線", en = "Banqiao bulky pickup line" }
+detail = { zh-Hant-TW = "向區清潔隊登記清運，或詢問已申請案件。", en = "Call the district team to book a collection or ask about an existing request." }
+source_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpCp.aspx?ddsPageID=CONTACT"
+district = "板橋區"
+district_en = "Banqiao"
+phone_display = "02-2259-1106"
+
+[[channel]]
+kind = "phone"
+target = "tel:+886222683797"
+label = { zh-Hant-TW = "土城區巨大垃圾預約專線", en = "Tucheng bulky pickup line" }
+detail = { zh-Hant-TW = "向區清潔隊登記清運，或詢問已申請案件。", en = "Call the district team to book a collection or ask about an existing request." }
+source_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpCp.aspx?ddsPageID=CONTACT"
+district = "土城區"
+district_en = "Tucheng"
+phone_display = "02-2268-3797"
+
+[[channel]]
+kind = "phone"
+target = "tel:+886222684977"
+label = { zh-Hant-TW = "土城區巨大垃圾預約專線", en = "Tucheng bulky pickup line" }
+detail = { zh-Hant-TW = "向區清潔隊登記清運，或詢問已申請案件。", en = "Call the district team to book a collection or ask about an existing request." }
+source_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpCp.aspx?ddsPageID=CONTACT"
+district = "土城區"
+district_en = "Tucheng"
+phone_display = "02-2268-4977"
+
+[[channel]]
+kind = "phone"
+target = "tel:+886226874446"
+label = { zh-Hant-TW = "樹林區巨大垃圾預約專線", en = "Shulin bulky pickup line" }
+detail = { zh-Hant-TW = "向區清潔隊登記清運，或詢問已申請案件。", en = "Call the district team to book a collection or ask about an existing request." }
+source_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpCp.aspx?ddsPageID=CONTACT"
+district = "樹林區"
+district_en = "Shulin"
+phone_display = "02-2687-4446"
+
+[[channel]]
+kind = "phone"
+target = "tel:+886285122125"
+label = { zh-Hant-TW = "三重區巨大垃圾預約專線", en = "Sanchong bulky pickup line" }
+detail = { zh-Hant-TW = "向區清潔隊登記清運，或詢問已申請案件。", en = "Call the district team to book a collection or ask about an existing request." }
+source_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpCp.aspx?ddsPageID=CONTACT"
+district = "三重區"
+district_en = "Sanchong"
+phone_display = "02-8512-2125"
+
+[[channel]]
+kind = "phone"
+target = "tel:+886282922001"
+label = { zh-Hant-TW = "蘆洲區巨大垃圾預約專線", en = "Luzhou bulky pickup line" }
+detail = { zh-Hant-TW = "向區清潔隊登記清運，或詢問已申請案件。", en = "Call the district team to book a collection or ask about an existing request." }
+source_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpCp.aspx?ddsPageID=CONTACT"
+district = "蘆洲區"
+district_en = "Luzhou"
+phone_display = "02-8292-2001"
+
+[[channel]]
+kind = "phone"
+target = "tel:+886222019811"
+label = { zh-Hant-TW = "新莊區巨大垃圾預約專線", en = "Xinzhuang bulky pickup line" }
+detail = { zh-Hant-TW = "向區清潔隊登記清運，或詢問已申請案件。", en = "Call the district team to book a collection or ask about an existing request." }
+source_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpCp.aspx?ddsPageID=CONTACT"
+district = "新莊區"
+district_en = "Xinzhuang"
+phone_display = "02-2201-9811"
+
+[[channel]]
+kind = "phone"
+target = "tel:+886231517728"
+label = { zh-Hant-TW = "永和區巨大垃圾預約專線", en = "Yonghe bulky pickup line" }
+detail = { zh-Hant-TW = "向區清潔隊登記清運，或詢問已申請案件。", en = "Call the district team to book a collection or ask about an existing request." }
+source_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpCp.aspx?ddsPageID=CONTACT"
+district = "永和區"
+district_en = "Yonghe"
+phone_display = "02-3151-7728"
+
+[[channel]]
+kind = "phone"
+target = "tel:+886226430403"
+label = { zh-Hant-TW = "汐止區巨大垃圾預約專線", en = "Xizhi bulky pickup line" }
+detail = { zh-Hant-TW = "向區清潔隊登記清運，或詢問已申請案件。", en = "Call the district team to book a collection or ask about an existing request." }
+source_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpCp.aspx?ddsPageID=CONTACT"
+district = "汐止區"
+district_en = "Xizhi"
+phone_display = "02-2643-0403"
+
+[[channel]]
+kind = "phone"
+target = "tel:+886222480889"
+label = { zh-Hant-TW = "中和區巨大垃圾預約專線", en = "Zhonghe bulky pickup line" }
+detail = { zh-Hant-TW = "向區清潔隊登記清運，或詢問已申請案件。", en = "Call the district team to book a collection or ask about an existing request." }
+source_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpCp.aspx?ddsPageID=CONTACT"
+district = "中和區"
+district_en = "Zhonghe"
+phone_display = "02-2248-0889"
+
+[[channel]]
+kind = "phone"
+target = "tel:+886222117860"
+label = { zh-Hant-TW = "新店區巨大垃圾預約專線", en = "Xindian bulky pickup line" }
+detail = { zh-Hant-TW = "向區清潔隊登記清運，或詢問已申請案件。", en = "Call the district team to book a collection or ask about an existing request." }
+source_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpCp.aspx?ddsPageID=CONTACT"
+district = "新店區"
+district_en = "Xindian"
+phone_display = "02-2211-7860"
+
+[[channel]]
+kind = "phone"
+target = "tel:+886226780217"
+label = { zh-Hant-TW = "鶯歌區巨大垃圾預約專線", en = "Yingge bulky pickup line" }
+detail = { zh-Hant-TW = "向區清潔隊登記清運，或詢問已申請案件。", en = "Call the district team to book a collection or ask about an existing request." }
+source_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpCp.aspx?ddsPageID=CONTACT"
+district = "鶯歌區"
+district_en = "Yingge"
+phone_display = "02-2678-0217"
+
+[[channel]]
+kind = "phone"
+target = "tel:+886226282616"
+label = { zh-Hant-TW = "淡水區巨大垃圾預約專線", en = "Tamsui bulky pickup line" }
+detail = { zh-Hant-TW = "向區清潔隊登記清運，或詢問已申請案件。", en = "Call the district team to book a collection or ask about an existing request." }
+source_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpCp.aspx?ddsPageID=CONTACT"
+district = "淡水區"
+district_en = "Tamsui"
+phone_display = "02-2628-2616"
+
+[[channel]]
+kind = "phone"
+target = "tel:+886226722143"
+label = { zh-Hant-TW = "三峽區巨大垃圾預約專線", en = "Sanxia bulky pickup line" }
+detail = { zh-Hant-TW = "向區清潔隊登記清運，或詢問已申請案件。", en = "Call the district team to book a collection or ask about an existing request." }
+source_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpCp.aspx?ddsPageID=CONTACT"
+district = "三峽區"
+district_en = "Sanxia"
+phone_display = "02-2672-2143"
+
+[[channel]]
+kind = "phone"
+target = "tel:+886224975611"
+label = { zh-Hant-TW = "瑞芳區巨大垃圾預約專線", en = "Ruifang bulky pickup line" }
+detail = { zh-Hant-TW = "向區清潔隊登記清運，或詢問已申請案件。", en = "Call the district team to book a collection or ask about an existing request." }
+source_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpCp.aspx?ddsPageID=CONTACT"
+district = "瑞芳區"
+district_en = "Ruifang"
+phone_display = "02-2497-5611"
+
+[[channel]]
+kind = "phone"
+target = "tel:+886229870476"
+label = { zh-Hant-TW = "五股區巨大垃圾預約專線", en = "Wugu bulky pickup line" }
+detail = { zh-Hant-TW = "向區清潔隊登記清運，或詢問已申請案件。", en = "Call the district team to book a collection or ask about an existing request." }
+source_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpCp.aspx?ddsPageID=CONTACT"
+district = "五股區"
+district_en = "Wugu"
+phone_display = "02-2987-0476"
+
+[[channel]]
+kind = "phone"
+target = "tel:+886222910304"
+label = { zh-Hant-TW = "五股區巨大垃圾預約專線", en = "Wugu bulky pickup line" }
+detail = { zh-Hant-TW = "向區清潔隊登記清運，或詢問已申請案件。", en = "Call the district team to book a collection or ask about an existing request." }
+source_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpCp.aspx?ddsPageID=CONTACT"
+district = "五股區"
+district_en = "Wugu"
+phone_display = "02-2291-0304"
+
+[[channel]]
+kind = "phone"
+target = "tel:+886226016711"
+label = { zh-Hant-TW = "林口區巨大垃圾預約專線", en = "Linkou bulky pickup line" }
+detail = { zh-Hant-TW = "向區清潔隊登記清運，或詢問已申請案件。", en = "Call the district team to book a collection or ask about an existing request." }
+source_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpCp.aspx?ddsPageID=CONTACT"
+district = "林口區"
+district_en = "Linkou"
+phone_display = "02-2601-6711"
+
+[[channel]]
+kind = "phone"
+target = "tel:+886222977508"
+label = { zh-Hant-TW = "泰山區巨大垃圾預約專線", en = "Taishan bulky pickup line" }
+detail = { zh-Hant-TW = "向區清潔隊登記清運，或詢問已申請案件。", en = "Call the district team to book a collection or ask about an existing request." }
+source_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpCp.aspx?ddsPageID=CONTACT"
+district = "泰山區"
+district_en = "Taishan"
+phone_display = "02-2297-7508"
+
+[[channel]]
+kind = "phone"
+target = "tel:+886226104569"
+label = { zh-Hant-TW = "八里區巨大垃圾預約專線", en = "Bali bulky pickup line" }
+detail = { zh-Hant-TW = "向區清潔隊登記清運，或詢問已申請案件。", en = "Call the district team to book a collection or ask about an existing request." }
+source_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpCp.aspx?ddsPageID=CONTACT"
+district = "八里區"
+district_en = "Bali"
+phone_display = "02-2610-4569"
+
+[[channel]]
+kind = "phone"
+target = "tel:+886226368160"
+label = { zh-Hant-TW = "三芝區巨大垃圾預約專線", en = "Sanzhi bulky pickup line" }
+detail = { zh-Hant-TW = "向區清潔隊登記清運，或詢問已申請案件。", en = "Call the district team to book a collection or ask about an existing request." }
+source_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpCp.aspx?ddsPageID=CONTACT"
+district = "三芝區"
+district_en = "Sanzhi"
+phone_display = "02-2636-8160"
+
+[[channel]]
+kind = "phone"
+target = "tel:+886224082523"
+label = { zh-Hant-TW = "金山區巨大垃圾預約專線", en = "Jinshan bulky pickup line" }
+detail = { zh-Hant-TW = "向區清潔隊登記清運，或詢問已申請案件。", en = "Call the district team to book a collection or ask about an existing request." }
+source_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpCp.aspx?ddsPageID=CONTACT"
+district = "金山區"
+district_en = "Jinshan"
+phone_display = "02-2408-2523"
+
+[[channel]]
+kind = "phone"
+target = "tel:+886226382522"
+label = { zh-Hant-TW = "石門區巨大垃圾預約專線", en = "Shimen bulky pickup line" }
+detail = { zh-Hant-TW = "向區清潔隊登記清運，或詢問已申請案件。", en = "Call the district team to book a collection or ask about an existing request." }
+source_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpCp.aspx?ddsPageID=CONTACT"
+district = "石門區"
+district_en = "Shimen"
+phone_display = "02-2638-2522"
+
+[[channel]]
+kind = "phone"
+target = "tel:+886226657249"
+label = { zh-Hant-TW = "坪林區巨大垃圾預約專線", en = "Pinglin bulky pickup line" }
+detail = { zh-Hant-TW = "向區清潔隊登記清運，或詢問已申請案件。", en = "Call the district team to book a collection or ask about an existing request." }
+source_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpCp.aspx?ddsPageID=CONTACT"
+district = "坪林區"
+district_en = "Pinglin"
+phone_display = "02-2665-7249"
+
+[[channel]]
+kind = "phone"
+target = "tel:+886226633876"
+label = { zh-Hant-TW = "石碇區巨大垃圾預約專線", en = "Shiding bulky pickup line" }
+detail = { zh-Hant-TW = "向區清潔隊登記清運，或詢問已申請案件。", en = "Call the district team to book a collection or ask about an existing request." }
+source_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpCp.aspx?ddsPageID=CONTACT"
+district = "石碇區"
+district_en = "Shiding"
+phone_display = "02-2663-3876"
+
+[[channel]]
+kind = "phone"
+target = "tel:+886226644090"
+label = { zh-Hant-TW = "深坑區巨大垃圾預約專線", en = "Shenkeng bulky pickup line" }
+detail = { zh-Hant-TW = "向區清潔隊登記清運，或詢問已申請案件。", en = "Call the district team to book a collection or ask about an existing request." }
+source_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpCp.aspx?ddsPageID=CONTACT"
+district = "深坑區"
+district_en = "Shenkeng"
+phone_display = "02-2664-4090"
+
+[[channel]]
+kind = "phone"
+target = "tel:+886224951751"
+label = { zh-Hant-TW = "平溪區巨大垃圾預約專線", en = "Pingxi bulky pickup line" }
+detail = { zh-Hant-TW = "向區清潔隊登記清運，或詢問已申請案件。", en = "Call the district team to book a collection or ask about an existing request." }
+source_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpCp.aspx?ddsPageID=CONTACT"
+district = "平溪區"
+district_en = "Pingxi"
+phone_display = "02-2495-1751"
+
+[[channel]]
+kind = "phone"
+target = "tel:+886224931111"
+label = { zh-Hant-TW = "雙溪區巨大垃圾預約專線", en = "Shuangxi bulky pickup line" }
+detail = { zh-Hant-TW = "向區清潔隊登記清運，或詢問已申請案件。", en = "Call the district team to book a collection or ask about an existing request." }
+source_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpCp.aspx?ddsPageID=CONTACT"
+district = "雙溪區"
+district_en = "Shuangxi"
+phone_display = "02-2493-1111"
+
+[[channel]]
+kind = "phone"
+target = "tel:+886224942221"
+label = { zh-Hant-TW = "貢寮區巨大垃圾預約專線", en = "Gongliao bulky pickup line" }
+detail = { zh-Hant-TW = "向區清潔隊登記清運，或詢問已申請案件。", en = "Call the district team to book a collection or ask about an existing request." }
+source_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpCp.aspx?ddsPageID=CONTACT"
+district = "貢寮區"
+district_en = "Gongliao"
+phone_display = "02-2494-2221"
+
+[[channel]]
+kind = "phone"
+target = "tel:+886224921774"
+label = { zh-Hant-TW = "萬里區巨大垃圾預約專線", en = "Wanli bulky pickup line" }
+detail = { zh-Hant-TW = "向區清潔隊登記清運，或詢問已申請案件。", en = "Call the district team to book a collection or ask about an existing request." }
+source_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpCp.aspx?ddsPageID=CONTACT"
+district = "萬里區"
+district_en = "Wanli"
+phone_display = "02-2492-1774"
+
+[[channel]]
+kind = "phone"
+target = "tel:+886226617586"
+label = { zh-Hant-TW = "烏來區巨大垃圾預約專線", en = "Wulai bulky pickup line" }
+detail = { zh-Hant-TW = "向區清潔隊登記清運，或詢問已申請案件。", en = "Call the district team to book a collection or ask about an existing request." }
+source_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpCp.aspx?ddsPageID=CONTACT"
+district = "烏來區"
+district_en = "Wulai"
+phone_display = "02-2661-7586"
+
+[[channel]]
+kind = "directory"
+target = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpCp.aspx?ddsPageID=CONTACT"
+label = { zh-Hant-TW = "各區巨大垃圾預約電話", en = "District bulky pickup directory" }
+detail = { zh-Hant-TW = "查表中「巨大垃圾預約專線」欄位。", en = "Use the bulky pickup number listed under 巨大垃圾預約專線." }
+source_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpCp.aspx?ddsPageID=CONTACT"
+
+[[item_rule]]
+type = "branches"
+guidance = { zh-Hant-TW = "庭院修剪的樹枝可先與所在地清潔隊約定清運地點及時間，再依約排出。非家戶的廢棄物請委託合法業者。", en = "Households can arrange branch collection with the local team and set them out as agreed. For waste from other premises, arrange a licensed collector." }
+source_url = "https://www.epd.ntpc.gov.tw/Faq/faq?PageIndex=6&PageType=1&id=3eb7ef2a-6345-427b-8dff-9defa7a70b8c"

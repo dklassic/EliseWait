@@ -1,0 +1,356 @@
+area = "keelung"
+reviewed = 2026-12-03
+verdicts_from = 2026-12-03
+complete_conditions = ["raincoat"]
+
+[[choice]]
+id = "paper"
+tags = ["paper"]
+label = { zh-Hant-TW = "紙張或免洗紙容器", en = "Paper or a disposable paper container" }
+source_url = "https://exlaw.klcg.gov.tw/LawContent.aspx?id=GL000659"
+
+[[choice]]
+id = "plain-paper"
+tags = ["paper", "plain-paper"]
+parent = "paper"
+label = { zh-Hant-TW = "一般紙張", en = "Ordinary paper" }
+guidance = { zh-Hant-TW = "一般廢紙於當地回收日交回收車。紙便當盒與鋁箔飲料盒另按容器類交付。", en = "Give ordinary waste paper to the recycling crew on the local recycling day. Keep paper meal boxes and foil-lined drink cartons with containers." }
+source_url = "https://exlaw.klcg.gov.tw/LawContent.aspx?id=GL000659"
+action = "trucks"
+stream = "recycling"
+match_tags = ["plain-paper"]
+
+[[choice]]
+id = "paper-container"
+tags = ["paper", "paper-tableware", "food-packaging"]
+parent = "paper"
+label = { zh-Hant-TW = "紙杯、紙碗或紙餐盒", en = "A paper cup, bowl or food box" }
+guidance = { zh-Hant-TW = "清掉殘渣，將紙餐具分類、堆疊，再與普通廢紙分開交回收。", en = "Clean paper tableware, sort and stack it, then give it to recycling separately from plain paper." }
+source_url = "https://www.klepb.klcg.gov.tw/tw/klepb1/3879-261422.html"
+action = "trucks"
+stream = "recycling"
+listed_items = ["paper-lunch-box"]
+items = ["milk-carton", "drink-carton"]
+match_tags = ["paper-tableware"]
+
+[[choice]]
+id = "glass"
+tags = ["glass"]
+label = { zh-Hant-TW = "玻璃瓶罐、鏡子或窗玻璃", en = "Glass: bottle, mirror or window pane" }
+source_url = "https://exlaw.klcg.gov.tw/LawContent.aspx?id=GL000659"
+
+[[choice]]
+id = "glass-container"
+tags = ["container", "bottle", "glass"]
+parent = "glass"
+label = { zh-Hant-TW = "玻璃瓶或罐", en = "A glass bottle or jar" }
+guidance = { zh-Hant-TW = "玻璃瓶罐可於當地資源回收日交回收車，或依回收站標示分類投入。", en = "Give glass containers to the recycling crew on the local recycling day or follow the sorting labels at a collection station." }
+source_url = "https://exlaw.klcg.gov.tw/LawContent.aspx?id=GL000659"
+action = "trucks"
+stream = "recycling"
+match_tags = ["food-glass-bottles"]
+
+[[choice]]
+id = "glass-excluded"
+tags = ["glass"]
+parent = "glass"
+label = { zh-Hant-TW = "鏡子、窗玻璃或強化玻璃", en = "A mirror, window pane or safety glass" }
+guidance = { zh-Hant-TW = "基隆不收這些物品作玻璃容器回收。請分開存放，告知清潔隊種類與尺寸，再確認交付方式。", en = "Keelung excludes these from glass-container recycling. Keep them apart and contact the cleaning team for the handoff that fits the size and glass type." }
+source_url = "https://exlaw.klcg.gov.tw/LawContent.aspx?id=GL000659"
+
+[[choice]]
+id = "plastic"
+tags = ["plastic"]
+label = { zh-Hant-TW = "塑膠袋或保麗龍包材", en = "A plastic bag or foam packaging" }
+guidance = { zh-Hant-TW = "乾淨塑膠袋、包裝用保麗龍可交回收車。保麗龍先去除膠帶與髒污。", en = "Give clean plastic bags and clean packing foam to the recycling crew. Remove tape from packing foam and clear away dirt first." }
+source_url = "https://exlaw.klcg.gov.tw/LawContent.aspx?id=GL000659"
+action = "trucks"
+stream = "recycling"
+listed_items = ["packing-foam"]
+
+[[choice]]
+id = "clothing"
+tags = ["textile", "clothing"]
+label = { zh-Hant-TW = "衣物、寢具或鞋子", en = "Clothing, bedding or shoes" }
+guidance = { zh-Hant-TW = "一般舊外衣可交回收；枕頭、棉被、床單、襪子、鞋及內衣褲不可混入舊衣回收。", en = "Give used outer clothing to textile collection. Keep pillows, quilts, sheets, socks, shoes and underwear out of that collection." }
+source_url = "https://exlaw.klcg.gov.tw/LawContent.aspx?id=GL000659"
+stream = "recycling"
+match_tags = ["wearable-clothes"]
+condition = "wearable"
+condition_names = { zh-Hant-TW = "乾淨且可繼續穿", en = "Clean and wearable" }
+
+[[choice]]
+id = "general"
+tags = ["household-goods"]
+label = { zh-Hant-TW = "已分好的一般垃圾", en = "Already sorted household garbage" }
+guidance = { zh-Hant-TW = "先分出資源回收物與廚餘，一般垃圾用看得出內容物的袋子盛裝，交垃圾車。", en = "After taking out recyclables and food waste, use a bag that lets the crew see the contents and give it to the garbage truck." }
+source_url = "https://www.klnn.klcg.gov.tw/tw/klnn/848-107691.html"
+action = "trucks"
+
+[[choice]]
+id = "bulky"
+tags = ["furniture", "home-furnishing"]
+label = { zh-Hant-TW = "大型家戶家具或床墊", en = "Large household furniture or a mattress" }
+guidance = { zh-Hant-TW = "沙發、床墊等家具先向市府或區隊申請；大型家電另洽資源回收班。", en = "Register furniture such as a sofa or a mattress with the city or district team before setting it out. Large appliances have a separate recycling contact." }
+source_url = "https://www.klcg.gov.tw/tw/klcg1/3168-310472.html"
+action = "bulky"
+stream = "bulky"
+match_tags = ["furniture"]
+action_kind = "booking"
+
+[[choice]]
+id = "other-plastic"
+tags = ["plastic", "packaging"]
+label = { zh-Hant-TW = "其他塑膠製品與包材", en = "Other plastics and packaging" }
+source_url = "https://exlaw.klcg.gov.tw/LawContent.aspx?id=GL000659"
+
+[[choice]]
+id = "plastic-bottles"
+tags = ["plastic", "container", "bottle"]
+parent = "other-plastic"
+label = { zh-Hant-TW = "塑膠瓶與塑膠容器", en = "Plastic bottles and containers" }
+guidance = { zh-Hant-TW = "市府回收 PET、PE、PVC、PP 及 PS 塑膠。清空這些材質的容器交回收。", en = "The city collects PET, PE, PVC, PP and PS plastics. Empty containers of these materials and give them to recycling." }
+source_url = "https://exlaw.klcg.gov.tw/LawContent.aspx?id=GL000659"
+stream = "recycling"
+match_tags = ["plastic-bottles", "plastic-trays"]
+
+[[choice]]
+id = "clean-bag"
+tags = ["plastic", "bags", "flexible-packaging"]
+parent = "other-plastic"
+label = { zh-Hant-TW = "乾淨塑膠袋", en = "Clean plastic bag" }
+guidance = { zh-Hant-TW = "清空單一材質且無油污的袋子，集中交回收車。", en = "Empty clean single-material bags and gather them for the recycling truck." }
+source_url = "https://exlaw.klcg.gov.tw/LawContent.aspx?id=GL000659"
+stream = "recycling"
+listed_items = ["plastic-bag"]
+condition = "clean"
+condition_names = { zh-Hant-TW = "乾淨單一材質", en = "Clean, single material" }
+
+[[choice]]
+id = "dirty-bag"
+tags = ["plastic", "bags", "flexible-packaging"]
+parent = "other-plastic"
+label = { zh-Hant-TW = "沾油或髒污的塑膠袋", en = "Soiled plastic bag" }
+guidance = { zh-Hant-TW = "曾盛裝油脂、湯汁而仍髒污的袋子放入一般垃圾。", en = "Use general garbage for bags still contaminated with grease, liquid or food." }
+source_url = "https://exlaw.klcg.gov.tw/LawContent.aspx?id=GL000659"
+stream = "general"
+listed_items = ["plastic-bag"]
+condition = "dirty"
+condition_names = { zh-Hant-TW = "髒污或殘留油漬", en = "Dirty or greasy" }
+
+[[choice]]
+id = "worn-goods"
+tags = ["textile", "luggage"]
+label = { zh-Hant-TW = "廢織品與行李箱", en = "Worn textiles and luggage" }
+source_url = "https://exlaw.klcg.gov.tw/LawContent.aspx?id=GL000659"
+
+[[choice]]
+id = "excluded-textiles"
+tags = ["textile", "clothing", "bedding", "footwear", "home-furnishing", "household-textiles"]
+parent = "worn-goods"
+label = { zh-Hant-TW = "寢具、襪子及鞋子", en = "Bedding, socks and shoes" }
+guidance = { zh-Hant-TW = "床單、襪子、鞋子及貼身內衣褲列於不得交付舊衣回收的項目。以一般垃圾清運。", en = "Keelung excludes sheets, socks, shoes and underwear from textile recycling. Put them with general garbage." }
+source_url = "https://exlaw.klcg.gov.tw/LawContent.aspx?id=GL000659"
+stream = "general"
+listed_items = ["bedsheet", "socks", "shoes", "bra", "pillow"]
+match_tags = ["footwear"]
+
+[[choice]]
+id = "kitchen-scraps"
+tags = ["food", "food-scrap"]
+label = { zh-Hant-TW = "備料剩餘、殼骨與廚房廢料", en = "Kitchen trimmings, shells and cooking waste" }
+source_url = "https://exlaw.klcg.gov.tw/LawContent.aspx?id=GL000659"
+
+[[choice]]
+id = "raw-food"
+tags = ["food", "food-scrap", "fruit-peel"]
+parent = "kitchen-scraps"
+label = { zh-Hant-TW = "生蔬果、果皮及備料殘渣", en = "Uncooked produce, peel and preparation scraps" }
+guidance = { zh-Hant-TW = "基隆市清除辦法將熟廚餘列為回收項目。生果皮、菜葉及生食材按一般垃圾交付。", en = "Keelung’s collection rules list cooked food waste. Put raw produce, peel and preparation scraps with household garbage." }
+source_url = "https://exlaw.klcg.gov.tw/LawContent.aspx?id=GL000659"
+stream = "general"
+items = ["clam-shell", "oyster-shell", "shrimp-shell", "crab-shell", "fish-bones", "peanut-shell", "eggshell", "animal-bones", "milk-powder"]
+match_tags = ["raw-leaves", "soft-fruit", "raw-vegetables", "plant-fiber", "fruit-parts", "brewing-grounds"]
+
+[[choice]]
+id = "leftovers"
+tags = ["food", "food-scrap"]
+parent = "kitchen-scraps"
+label = { zh-Hant-TW = "煮熟的剩飯麵食", en = "Cooked rice and noodles" }
+guidance = { zh-Hant-TW = "可回收熟廚餘。將剩飯或熟麵瀝乾、取出包裝，再倒進廚餘桶。", en = "Cooked leftovers are accepted. Drain rice or noodles and remove packaging before tipping them into the food-waste bucket." }
+source_url = "https://exlaw.klcg.gov.tw/LawContent.aspx?id=GL000659"
+stream = "food"
+match_tags = ["cooked-food"]
+
+[[choice]]
+id = "meat-raw"
+tags = ["food", "meat"]
+parent = "kitchen-scraps"
+label = { zh-Hant-TW = "生肉或內臟", en = "Raw meat or organs" }
+guidance = { zh-Hant-TW = "生肉與內臟列為一般垃圾，包好交垃圾車。", en = "The guide excludes raw meat and organs from food waste. Bag them for the garbage truck." }
+source_url = "https://exlaw.klcg.gov.tw/LawContent.aspx?id=GL000659"
+stream = "general"
+listed_items = ["meat-scraps"]
+condition = "raw"
+condition_names = { zh-Hant-TW = "生肉", en = "Uncooked" }
+
+[[choice]]
+id = "meat-cooked"
+tags = ["food", "food-scrap", "meat"]
+parent = "kitchen-scraps"
+label = { zh-Hant-TW = "煮熟的剩肉", en = "Cooked leftover meat" }
+guidance = { zh-Hant-TW = "取出骨頭，將熟肉瀝乾交熟廚餘收集。", en = "Remove bones and drain the cooked meat for cooked-food collection." }
+source_url = "https://exlaw.klcg.gov.tw/LawContent.aspx?id=GL000659"
+stream = "food"
+listed_items = ["meat-scraps"]
+condition = "cooked"
+condition_names = { zh-Hant-TW = "已煮熟", en = "Cooked" }
+
+[[choice]]
+id = "metal-articles"
+tags = ["metal", "metal-wares"]
+label = { zh-Hant-TW = "金屬容器及金屬用品", en = "Metal containers and utensils" }
+guidance = { zh-Hant-TW = "清空容器並去除異材質附件，將金屬罐及可回收金屬用品交回收。", en = "Empty containers, separate non-metal fittings and hand the cans and accepted metal articles to recycling." }
+source_url = "https://exlaw.klcg.gov.tw/LawContent.aspx?id=GL000659"
+stream = "recycling"
+listed_items = ["aluminum-can", "steel-food-can"]
+match_tags = ["metal-cans", "metal-wares"]
+
+[[choice]]
+id = "electrical-equipment"
+tags = ["electronics", "appliance", "lighting"]
+label = { zh-Hant-TW = "電子用品、燈具與家電", en = "Electronics, lamps and appliances" }
+source_url = "https://exlaw.klcg.gov.tw/LawContent.aspx?id=GL000659"
+
+[[choice]]
+id = "cells-lamps"
+tags = ["lighting", "batteries", "energy-storage"]
+parent = "electrical-equipment"
+label = { zh-Hant-TW = "電池及照明光源", en = "Batteries and lighting" }
+guidance = { zh-Hant-TW = "將電池與燈具分開，保護燈管避免破裂，單獨交資源回收。", en = "Separate batteries from lamps. Protect lamps against breakage and hand them to the recycling crew separately." }
+source_url = "https://exlaw.klcg.gov.tw/LawContent.aspx?id=GL000659"
+stream = "recycling"
+match_tags = ["lamps", "batteries"]
+
+[[choice]]
+id = "information-equipment"
+tags = ["electronics", "communication-equipment"]
+parent = "electrical-equipment"
+label = { zh-Hant-TW = "電腦設備、手機及配件", en = "Computers, phones and accessories" }
+guidance = { zh-Hant-TW = "清除個人資料後，將指引收受的設備與配件分開交回收。", en = "Erase personal data and hand the accepted equipment and accessories to recycling separately." }
+source_url = "https://exlaw.klcg.gov.tw/LawContent.aspx?id=GL000659"
+stream = "recycling"
+listed_items = ["compact-disc", "mobile-phone", "phone-charger"]
+items = ["charging-cable", "mouse"]
+match_tags = ["computers"]
+
+[[choice]]
+id = "home-appliances"
+tags = ["appliance", "large-appliances"]
+parent = "electrical-equipment"
+label = { zh-Hant-TW = "大型家電", en = "Large household appliances" }
+guidance = { zh-Hant-TW = "更換家電時可請販售業者回收，或先聯絡清潔隊安排交付方式，再搬出。", en = "Arrange take-back with the appliance retailer or ask the cleaning team for collection arrangements before moving it outside." }
+source_url = "https://exlaw.klcg.gov.tw/LawContent.aspx?id=GL000659"
+stream = "recycling"
+listed_items = ["refrigerator", "washing-machine", "air-conditioner", "television"]
+action_kind = "booking"
+
+[[choice]]
+id = "small-electrics"
+tags = ["appliance", "small-appliances"]
+parent = "electrical-equipment"
+label = { zh-Hant-TW = "小型家電", en = "Small electrical appliances" }
+guidance = { zh-Hant-TW = "這些家用電器按小家電回收，交資源回收車或指定回收點。", en = "Hand the appliances to the recycling crew or a designated appliance collection point." }
+source_url = "https://exlaw.klcg.gov.tw/LawContent.aspx?id=GL000659"
+stream = "recycling"
+listed_items = ["electric-fan"]
+
+[[choice]]
+id = "waste-oil"
+tags = ["oil"]
+parent = "kitchen-scraps"
+label = { zh-Hant-TW = "廢食用油", en = "Used cooking oil" }
+guidance = { zh-Hant-TW = "將油裝入容器並鎖緊瓶蓋，單獨交資源回收。", en = "Seal the oil in a container and hand it over separately for recycling." }
+source_url = "https://exlaw.klcg.gov.tw/LawContent.aspx?id=GL000659"
+stream = "recycling"
+listed_items = ["cooking-oil"]
+
+[[choice]]
+id = "ordinary-container-glass"
+tags = ["glass", "container"]
+parent = "glass"
+label = { zh-Hant-TW = "一般玻璃瓶罐與盛裝容器", en = "Ordinary container glass" }
+guidance = { zh-Hant-TW = "倒空瓶罐、清除殘蠟或食物，拆除塑膠與金屬配件。普通玻璃容器包妥交資源回收車。", en = "Empty the container, remove wax or food and take off non-glass fittings. Wrap ordinary container glass for recycling." }
+source_url = "https://exlaw.klcg.gov.tw/LawContent.aspx?id=GL000659"
+stream = "recycling"
+items = ["glass-candle-jar", "glass-baby-bottle", "glass-food-container"]
+
+[[choice]]
+id = "non-container-glass"
+tags = ["glass", "cookware"]
+parent = "glass"
+label = { zh-Hant-TW = "魚缸或玻璃炊具", en = "Aquariums and glass cookware" }
+guidance = { zh-Hant-TW = "基隆的資源項目為玻璃容器，非容器的板材、強化或耐火玻璃排除。包妥易碎物，較大的先洽清潔隊。", en = "Keelung collects glass packaging and excludes flat, safety and fire-resistant glass. Secure the non-container glass and consult the crew about large pieces." }
+source_url = "https://exlaw.klcg.gov.tw/LawContent.aspx?id=GL000659"
+stream = "general"
+items = ["glass-aquarium", "glass-cooking-pot"]
+action_kind = "consult"
+
+[[choice]]
+id = "expanded-packing"
+tags = ["foam", "flexible-packaging"]
+parent = "other-plastic"
+label = { zh-Hant-TW = "發泡塑膠水果網", en = "Expanded-foam fruit net" }
+guidance = { zh-Hant-TW = "乾淨的單一發泡塑膠水果保護網屬包裝緩衝材，除去膠帶和污染物後交回收。", en = "Clean single-material expanded foam used to protect fruit fits the ordinance’s foam packaging category. Remove dirt and tape before recycling." }
+source_url = "https://exlaw.klcg.gov.tw/LawContent.aspx?id=GL000659"
+stream = "recycling"
+items = ["fruit-foam-net"]
+
+[[choice]]
+id = "single-resin"
+tags = ["plastic", "components", "clothing"]
+parent = "other-plastic"
+label = { zh-Hant-TW = "可辨識的單一塑膠製品", en = "Identifiable single-resin plastic articles" }
+guidance = { zh-Hant-TW = "市府收 PET、PE、PVC、PP、PS。包材、管線或硬塑膠本體若只有其中一種材質，拆下金屬、膠帶及異材質後可交回收。", en = "The ordinance collects PET, PE, PVC, PP and PS. A clean wrap, hose or plastic fitting made solely of one listed resin follows this stream after other materials are removed." }
+source_url = "https://exlaw.klcg.gov.tw/LawContent.aspx?id=GL000659"
+stream = "recycling"
+items = ["bubble-wrap", "plastic-hose", "plastic-showerhead", "phone-case", "raincoat"]
+condition = "single-material"
+condition_names = { zh-Hant-TW = "單一可回收塑膠", en = "One listed resin" }
+
+[[choice]]
+id = "mixed-material"
+tags = ["plastic", "flexible-packaging", "components", "clothing"]
+parent = "other-plastic"
+label = { zh-Hant-TW = "多層複合、橡膠及塗層用品", en = "Multilayer, rubber or coated articles" }
+guidance = { zh-Hant-TW = "鋁塑複合包裝、矽膠手機套、複合雨衣或含有不可分離金屬與布料的配件，不在列舉回收材質內，按一般垃圾交付。", en = "Inseparable foil laminates, silicone cases, layered rainwear and fittings bonded to other materials fall outside the ordinance’s listed plastics. Use general garbage." }
+source_url = "https://exlaw.klcg.gov.tw/LawContent.aspx?id=GL000659"
+stream = "general"
+items = ["detergent-refill-pouch", "plastic-hose", "plastic-showerhead", "phone-case", "raincoat"]
+condition = "mixed"
+condition_names = { zh-Hant-TW = "複合材質或矽膠", en = "Composite or silicone" }
+
+[[choice]]
+id = "large-case"
+tags = ["luggage"]
+parent = "worn-goods"
+label = { zh-Hant-TW = "無法由一般垃圾車清運的大件", en = "Too large for normal collection" }
+guidance = { zh-Hant-TW = "基隆區隊收運體積過大的家戶廢棄物前須預約。請報尺寸、件數及地點。", en = "Contact the district team with dimensions, quantity and location to arrange collection when the case is too large for the regular truck." }
+source_url = "https://www.klcg.gov.tw/tw/klcg1/3168-310472.html"
+stream = "bulky"
+items = ["suitcase"]
+action_kind = "booking"
+condition = "oversized"
+condition_names = { zh-Hant-TW = "無法由一般垃圾車清運的大件", en = "Too large for normal collection" }
+
+[[choice]]
+id = "small-case"
+tags = ["luggage"]
+parent = "worn-goods"
+label = { zh-Hant-TW = "可裝袋的破損布箱", en = "Bag-sized damaged fabric case" }
+guidance = { zh-Hant-TW = "破損布箱若可裝袋，且沒有可拆回收部件，按清除辦法的一般垃圾類交垃圾車。", en = "Bag an unusable small fabric case as general garbage after removing recyclable parts. It fits the ordinance’s residual household waste category." }
+source_url = "https://exlaw.klcg.gov.tw/LawContent.aspx?id=GL000659"
+stream = "general"
+items = ["suitcase"]
+condition = "small-fabric"
+condition_names = { zh-Hant-TW = "可裝袋的破損布箱", en = "Bag-sized damaged fabric case" }

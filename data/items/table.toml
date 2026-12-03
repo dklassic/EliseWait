@@ -1,0 +1,15 @@
+schema_version = 1
+id = "table"
+tags = ["furniture", "home-furnishing", "household-goods"]
+
+[names]
+en = "Large table"
+zh-Hant-TW = "大型桌子"
+
+[aliases]
+en = ["dining table", "large desk"]
+zh-Hant-TW = ["餐桌", "大書桌"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

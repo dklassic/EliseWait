@@ -1,0 +1,337 @@
+# Item characteristics used for browsing and guide matching. Each label describes the item itself.
+
+[tags.plain-paper]
+en = "Plain paper and cardboard"
+zh-Hant-TW = "一般紙張與紙板"
+
+[tags.paper-tableware]
+en = "Paper tableware"
+zh-Hant-TW = "紙餐具"
+
+[tags.drink-cartons]
+en = "Beverage cartons"
+zh-Hant-TW = "飲品紙盒與紙盒包"
+
+[tags.treated-paper]
+en = "Treated paper"
+zh-Hant-TW = "特殊加工紙"
+
+[tags.plastic-bottles]
+en = "Plastic packaging bottles"
+zh-Hant-TW = "塑膠包裝瓶"
+
+[tags.plastic-trays]
+en = "Rigid plastic egg cartons and trays"
+zh-Hant-TW = "硬質塑膠蛋盒與托盤"
+
+[tags.food-glass-bottles]
+en = "Glass food and drink bottles and jars"
+zh-Hant-TW = "食品用玻璃瓶罐"
+
+[tags.metal-cans]
+en = "Metal packaging cans and tins"
+zh-Hant-TW = "金屬包裝罐"
+
+[tags.metal-wares]
+en = "Metal utensils and household wares"
+zh-Hant-TW = "金屬器皿與用具"
+
+[tags.batteries]
+en = "Portable cells and rechargeable batteries"
+zh-Hant-TW = "乾電池與充電電池"
+
+[tags.lamps]
+en = "Light bulbs and tubes"
+zh-Hant-TW = "燈泡與燈管"
+
+[tags.computers]
+en = "Computer equipment and components"
+zh-Hant-TW = "電腦設備與零組件"
+
+[tags.small-appliances]
+en = "Small household appliances"
+zh-Hant-TW = "小型家電"
+
+[tags.large-appliances]
+en = "Large household appliances"
+zh-Hant-TW = "大型家電"
+
+[tags.furniture]
+en = "Furniture"
+zh-Hant-TW = "家具"
+
+[tags.wearable-clothes]
+en = "Outer clothing"
+zh-Hant-TW = "外穿衣物"
+
+[tags.soft-fruit]
+en = "Edible fruit flesh"
+zh-Hant-TW = "可食用果肉"
+
+[tags.cooked-food]
+en = "Cooked rice and noodles"
+zh-Hant-TW = "熟飯與麵食"
+
+[tags.raw-leaves]
+en = "Leafy vegetables and vegetable leaves"
+zh-Hant-TW = "菜葉與葉菜"
+
+[tags.raw-vegetables]
+en = "Vegetable fruits and florets"
+zh-Hant-TW = "蔬菜果實與花序"
+
+[tags.vegetable]
+en = "Vegetables"
+zh-Hant-TW = "蔬菜"
+
+[tags.fruit-peel]
+en = "Fruit peels and rinds"
+zh-Hant-TW = "果皮"
+
+[tags.bones]
+en = "Animal and fish bones"
+zh-Hant-TW = "骨頭與魚刺"
+
+[tags.seafood-shell]
+en = "Seafood shells"
+zh-Hant-TW = "水產外殼"
+
+[tags.shells]
+en = "Food shells"
+zh-Hant-TW = "食材外殼"
+
+[tags.plant-fiber]
+en = "Fibrous plant scraps"
+zh-Hant-TW = "纖維質植物殘料"
+
+[tags.fruit-parts]
+en = "Fruit peel, pits and crowns"
+zh-Hant-TW = "果皮、果核與冠芽"
+
+[tags.brewing-grounds]
+en = "Spent tea leaves and coffee grounds"
+zh-Hant-TW = "沖泡後的茶葉與咖啡渣"
+
+[tags.meat]
+en = "Meat"
+zh-Hant-TW = "肉類食材"
+
+[tags.animal-food]
+en = "Animal-derived food and scraps"
+zh-Hant-TW = "動物性食材及其殘料"
+
+[tags.oil]
+en = "Oils"
+zh-Hant-TW = "油脂"
+
+[tags.food-scrap]
+en = "Food remnants"
+zh-Hant-TW = "食材與用餐後的殘料"
+
+[tags.food]
+en = "Food and kitchen ingredients"
+zh-Hant-TW = "食物與廚房食材"
+
+[tags.brewing]
+en = "Brewing supplies and ingredients"
+zh-Hant-TW = "沖泡用品與材料"
+
+[tags.glass-packaging]
+en = "Glass packaging"
+zh-Hant-TW = "玻璃包裝瓶罐"
+
+[tags.glassware]
+en = "Household glassware"
+zh-Hant-TW = "玻璃器皿"
+
+[tags.glass]
+en = "Glass"
+zh-Hant-TW = "玻璃"
+
+[tags.ceramic]
+en = "Ceramic"
+zh-Hant-TW = "陶瓷"
+
+[tags.rigid-plastic-goods]
+en = "Rigid plastic household goods"
+zh-Hant-TW = "硬質塑膠用品"
+
+[tags.foam]
+en = "Foam"
+zh-Hant-TW = "發泡材料"
+
+[tags.film]
+en = "Thin films"
+zh-Hant-TW = "薄膜"
+
+[tags.plastic]
+en = "Plastic"
+zh-Hant-TW = "塑膠"
+
+[tags.wood]
+en = "Wood and bamboo"
+zh-Hant-TW = "木與竹"
+
+[tags.rubber]
+en = "Rubber"
+zh-Hant-TW = "橡膠"
+
+[tags.metal-part]
+en = "Metal parts"
+zh-Hant-TW = "金屬零件"
+
+[tags.metal]
+en = "Metal"
+zh-Hant-TW = "金屬"
+
+[tags.paper]
+en = "Paper and cardboard"
+zh-Hant-TW = "紙與紙板"
+
+[tags.bottle]
+en = "Bottles"
+zh-Hant-TW = "瓶"
+
+[tags.bags]
+en = "Carrier bags"
+zh-Hant-TW = "提袋"
+
+[tags.drink-container]
+en = "Drink containers"
+zh-Hant-TW = "飲料與飲水容器"
+
+[tags.food-packaging]
+en = "Food and beverage packaging"
+zh-Hant-TW = "食品與飲料包裝"
+
+[tags.flexible-packaging]
+en = "Flexible packaging"
+zh-Hant-TW = "可撓包材"
+
+[tags.rigid-packaging]
+en = "Rigid packaging"
+zh-Hant-TW = "硬式包裝"
+
+[tags.packaging]
+en = "Packaging"
+zh-Hant-TW = "包裝與包材"
+
+[tags.container]
+en = "Containers"
+zh-Hant-TW = "容器"
+
+[tags.tableware]
+en = "Tableware"
+zh-Hant-TW = "餐具與食器"
+
+[tags.food-utensil]
+en = "Eating and serving utensils"
+zh-Hant-TW = "飲食與取用食物的用具"
+
+[tags.cookware]
+en = "Cookware"
+zh-Hant-TW = "鍋具與烹調器皿"
+
+[tags.appliance]
+en = "Household appliances"
+zh-Hant-TW = "家電"
+
+[tags.cable]
+en = "Cables and extension leads"
+zh-Hant-TW = "線材與延長線"
+
+[tags.electrical-accessory]
+en = "Power and connection accessories"
+zh-Hant-TW = "供電與連接配件"
+
+[tags.computer-accessory]
+en = "Computer peripherals and accessories"
+zh-Hant-TW = "電腦周邊與配件"
+
+[tags.optical-media]
+en = "Optical media"
+zh-Hant-TW = "光學儲存媒體"
+
+[tags.electronics]
+en = "Electronics and information equipment"
+zh-Hant-TW = "電子與資訊產品"
+
+[tags.lighting]
+en = "Lighting"
+zh-Hant-TW = "照明"
+
+[tags.adhesive]
+en = "Adhesive products"
+zh-Hant-TW = "黏貼用品"
+
+[tags.stationery]
+en = "Stationery and office supplies"
+zh-Hant-TW = "文具與辦公耗材"
+
+[tags.components]
+en = "Parts and replacement accessories"
+zh-Hant-TW = "零件與替換配件"
+
+[tags.clothing]
+en = "Clothing and apparel"
+zh-Hant-TW = "衣著及配件"
+
+[tags.footwear]
+en = "Footwear"
+zh-Hant-TW = "鞋靴"
+
+[tags.bedding]
+en = "Bedding"
+zh-Hant-TW = "寢具"
+
+[tags.household-textiles]
+en = "Household textiles"
+zh-Hant-TW = "家用織品"
+
+[tags.textile]
+en = "Textiles"
+zh-Hant-TW = "紡織品"
+
+[tags.home-furnishing]
+en = "Home furnishings and bedding"
+zh-Hant-TW = "家居陳設與寢具"
+
+[tags.luggage]
+en = "Luggage"
+zh-Hant-TW = "旅行箱包"
+
+[tags.hygiene-products]
+en = "Personal hygiene products"
+zh-Hant-TW = "個人衛生用品"
+
+[tags.personal-care]
+en = "Personal care"
+zh-Hant-TW = "個人清潔與護理"
+
+[tags.household-cleaning]
+en = "Household cleaning and laundry"
+zh-Hant-TW = "居家清潔與洗衣"
+
+[tags.food-preparation]
+en = "Food preparation"
+zh-Hant-TW = "備餐與烹煮"
+
+[tags.household-equipment]
+en = "Household equipment and tools"
+zh-Hant-TW = "家用設備與工具"
+
+[tags.household-goods]
+en = "Household goods"
+zh-Hant-TW = "家居用品"
+
+[tags.energy-storage]
+en = "Energy storage"
+zh-Hant-TW = "儲能電池與裝置"
+
+[tags.communication-equipment]
+en = "Communication equipment"
+zh-Hant-TW = "通訊設備"
+
+[tags.printed-material]
+en = "Printed and photographic material"
+zh-Hant-TW = "印刷品與相片"

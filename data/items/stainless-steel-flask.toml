@@ -1,0 +1,15 @@
+schema_version = 1
+id = "stainless-steel-flask"
+tags = ["bottle", "container", "drink-container", "household-goods", "metal", "metal-wares"]
+
+[names]
+en = "Stainless steel vacuum flask"
+zh-Hant-TW = "不鏽鋼保溫瓶"
+
+[aliases]
+en = ["steel thermos"]
+zh-Hant-TW = ["不銹鋼保溫瓶", "白鐵保溫瓶"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

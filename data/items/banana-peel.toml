@@ -1,0 +1,15 @@
+schema_version = 1
+id = "banana-peel"
+tags = ["food", "food-scrap", "fruit-parts", "fruit-peel"]
+
+[names]
+en = "Banana peel"
+zh-Hant-TW = "香蕉皮"
+
+[aliases]
+en = ["banana skin", "banana peels"]
+zh-Hant-TW = ["蕉皮"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

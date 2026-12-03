@@ -1,0 +1,15 @@
+schema_version = 1
+id = "power-strip"
+tags = ["cable", "components", "electrical-accessory"]
+
+[names]
+en = "Extension cord"
+zh-Hant-TW = "延長線"
+
+[aliases]
+en = ["power strip", "multi-outlet extension"]
+zh-Hant-TW = ["電源延長線", "延長線插座"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

@@ -1,0 +1,18 @@
+schema_version = 1
+id = "copper-pot"
+tags = ["cookware", "food-preparation", "household-goods", "metal", "metal-wares"]
+
+[names]
+en = "Copper pot"
+zh-Hant-TW = "銅鍋"
+
+[aliases]
+en = ["copper saucepan", "copper pan"]
+zh-Hant-TW = ["銅製鍋", "銅製湯鍋"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []
+
+[taiwanese]
+"銅鍋" = ["tâng-ue", "tâng-e"]

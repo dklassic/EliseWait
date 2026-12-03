@@ -1,0 +1,15 @@
+schema_version = 1
+id = "plastic-blister-shell"
+tags = ["packaging", "plastic", "rigid-packaging"]
+
+[names]
+en = "Rigid plastic blister packaging"
+zh-Hant-TW = "商品塑膠泡殼"
+
+[aliases]
+en = ["clear plastic clamshell packaging", "rigid plastic blister shell"]
+zh-Hant-TW = ["塑膠泡殼", "商品透明泡殼"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

@@ -1,0 +1,15 @@
+schema_version = 1
+id = "fish-bones"
+tags = ["animal-food", "bones", "food", "food-scrap"]
+
+[names]
+en = "Fish bones"
+zh-Hant-TW = "魚刺"
+
+[aliases]
+en = ["fish bone", "fish spine"]
+zh-Hant-TW = ["魚骨", "魚骨頭"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

@@ -1,0 +1,21 @@
+schema_version = 1
+id = "wax-apple"
+tags = ["food", "food-scrap", "soft-fruit"]
+
+[names]
+en = "Wax apple"
+zh-Hant-TW = "蓮霧"
+
+[aliases]
+en = ["wax apples", "wax jambu"]
+zh-Hant-TW = ["蓮霧果肉"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []
+
+[taiwanese]
+"蓮霧" = ["lián-bū"]
+
+[hakka]
+"蓮霧" = ["lien11 vu55"]

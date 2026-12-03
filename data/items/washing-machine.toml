@@ -1,0 +1,18 @@
+schema_version = 1
+id = "washing-machine"
+tags = ["appliance", "household-cleaning", "household-equipment", "household-goods", "large-appliances"]
+
+[names]
+en = "Washing machine"
+zh-Hant-TW = "洗衣機"
+
+[aliases]
+en = ["clothes washer", "washer"]
+zh-Hant-TW = ["家用洗衣機", "滾筒洗衣機"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []
+
+[hakka]
+"洗衫機" = ["se31 sam24 gi24", "se24 sam53 gi53", "se31 sam33 gi33", "se53 sam11 gi11", "se31 sam11 gi11"]

@@ -1,0 +1,15 @@
+schema_version = 1
+id = "dish-dryer"
+tags = ["appliance", "household-equipment", "household-goods", "small-appliances"]
+
+[names]
+en = "Dish dryer"
+zh-Hant-TW = "烘碗機"
+
+[aliases]
+en = ["dish drying machine", "electric dish dryer"]
+zh-Hant-TW = ["烘碗器"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

@@ -1,0 +1,15 @@
+schema_version = 1
+id = "phone-charger"
+tags = ["components", "electrical-accessory", "electronics"]
+
+[names]
+en = "Phone charger"
+zh-Hant-TW = "手機充電器"
+
+[aliases]
+en = ["mobile phone charger", "cellphone charger"]
+zh-Hant-TW = ["手機旅充", "手機座充"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

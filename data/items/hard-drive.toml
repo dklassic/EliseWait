@@ -1,0 +1,15 @@
+schema_version = 1
+id = "hard-drive"
+tags = ["components", "computer-accessory", "computers", "electronics"]
+
+[names]
+en = "Computer hard drive"
+zh-Hant-TW = "電腦硬碟"
+
+[aliases]
+en = ["hard disk drive", "HDD"]
+zh-Hant-TW = ["硬碟機", "磁碟機"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

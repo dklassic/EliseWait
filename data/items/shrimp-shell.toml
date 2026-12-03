@@ -1,0 +1,15 @@
+schema_version = 1
+id = "shrimp-shell"
+tags = ["animal-food", "food", "food-scrap", "seafood-shell", "shells"]
+
+[names]
+en = "Shrimp shells"
+zh-Hant-TW = "蝦殼"
+
+[aliases]
+en = ["shrimp heads", "prawn shells"]
+zh-Hant-TW = ["蝦頭", "蝦子殼"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

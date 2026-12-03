@@ -1,0 +1,382 @@
+area = "tainan"
+reviewed = 2026-12-03
+verdicts_from = 2026-12-03
+complete_conditions = ["glass-aquarium", "raincoat"]
+
+[[choice]]
+id = "paper"
+tags = ["paper"]
+label = { zh-Hant-TW = "紙張或紙製餐飲容器", en = "Paper or a paper food container" }
+source_url = "https://w3fs.tainan.gov.tw/Download.ashx?n=6LOH5rqQ5Zue5pS25a6j5bCOLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvMTE3L3JlbGZpbGUvMTI0ODMvMTI3ODg2L2NkN2FlZWMzLTQxY2ItNDA5ZC05YjgxLWZmZWE3YzNjYzUwOC5wZGY%3D"
+
+[[choice]]
+id = "plain-paper"
+tags = ["paper", "plain-paper", "printed-material"]
+parent = "paper"
+label = { zh-Hant-TW = "乾淨紙張、報紙或紙板", en = "Clean writing paper, newspapers or cardboard" }
+guidance = { zh-Hant-TW = "拆掉塑膠封面與膠帶，將乾淨紙張、報紙和紙箱壓平或打包後交回收車。", en = "Remove plastic covers and tape. Flatten or bundle clean sheets and cardboard for paper recycling." }
+source_url = "https://w3fs.tainan.gov.tw/Download.ashx?n=6LOH5rqQ5Zue5pS25a6j5bCOLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvMTE3L3JlbGZpbGUvMTI0ODMvMTI3ODg2L2NkN2FlZWMzLTQxY2ItNDA5ZC05YjgxLWZmZWE3YzNjYzUwOC5wZGY%3D"
+action = "trucks"
+stream = "recycling"
+listed_items = ["cardboard-box", "magazine", "book", "newspaper", "office-paper", "paper-calendar", "paper-bag", "paper-envelope", "phone-book", "paper-flyer", "notebook", "tissue-roll-core", "business-card"]
+match_tags = ["plain-paper"]
+
+[[choice]]
+id = "paper-container"
+tags = ["paper", "paper-tableware", "food-packaging"]
+parent = "paper"
+label = { zh-Hant-TW = "紙杯、紙碗、紙餐盒或飲料紙盒", en = "A paper cup, bowl, lunch box or drink carton" }
+guidance = { zh-Hant-TW = "倒掉飲料或剩菜，將紙餐具略加擦拭或沖洗，按紙容器交回收車。", en = "Empty the cup, bowl or carton and remove leftover food. Wipe or rinse paper tableware and give it to the recycling crew as a paper container." }
+source_url = "https://w3fs.tainan.gov.tw/Download.ashx?n=6LOH5rqQ5Zue5pS25a6j5bCOLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvMTE3L3JlbGZpbGUvMTI0ODMvMTI3ODg2L2NkN2FlZWMzLTQxY2ItNDA5ZC05YjgxLWZmZWE3YzNjYzUwOC5wZGY%3D"
+action = "trucks"
+stream = "recycling"
+listed_items = ["drink-carton", "paper-cup", "paper-bowl", "paper-lunch-box"]
+match_tags = ["drink-cartons"]
+
+[[choice]]
+id = "treated-paper"
+tags = ["treated-paper", "paper", "hygiene-products", "printed-material"]
+parent = "paper"
+label = { zh-Hant-TW = "感熱發票、貼紙底襯或油污紙", en = "A printed thermal invoice, sticker liner or greasy sheet" }
+guidance = { zh-Hant-TW = "感熱發票紙、貼紙底襯及有油污的紙張裝袋交垃圾車。", en = "The city lists thermal invoice slips, sticker backing and greasy paper with household garbage. Bag them for the garbage truck." }
+source_url = "https://w3fs.tainan.gov.tw/Download.ashx?n=6LOH5rqQ5Zue5pS25a6j5bCOLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvMTE3L3JlbGZpbGUvMTI0ODMvMTI3ODg2L2NkN2FlZWMzLTQxY2ItNDA5ZC05YjgxLWZmZWE3YzNjYzUwOC5wZGY%3D"
+action = "trucks"
+stream = "general"
+listed_items = ["thermal-receipt", "paper-lined-sticker-backing", "diaper", "tissue", "waxed-paper", "carbon-paper"]
+items = ["oil-blotting-paper", "laminated-paper"]
+
+[[choice]]
+id = "food"
+tags = ["food"]
+label = { zh-Hant-TW = "還在包裝裡的剩食", en = "Food still inside its package" }
+guidance = { zh-Hant-TW = "過期食品先拆除外包裝，廚餘盡量瀝乾後倒入廚餘桶。塑膠袋、筷子與牙籤請另行處理。", en = "Open expired food and separate the packaging. Drain the food before emptying it into the food-waste bucket. Keep the plastic bag, chopsticks and toothpicks out." }
+source_url = "https://web.tainan.gov.tw/epb/News_Content.aspx?n=15951&s=3736334&sms=17517"
+action = "trucks"
+
+[[choice]]
+id = "packaging"
+tags = ["packaging"]
+label = { zh-Hant-TW = "瓶罐、塑膠袋或包裝用保麗龍", en = "Bottles, bags or protective foam" }
+source_url = "https://web.tainan.gov.tw/epb/News_Content.aspx?n=15951&s=3736370&sms=17517"
+
+[[choice]]
+id = "rigid-container"
+tags = ["plastic", "glass", "metal", "container"]
+parent = "packaging"
+label = { zh-Hant-TW = "塑膠瓶、玻璃瓶或金屬罐", en = "A plastic bottle, glass bottle or metal can" }
+guidance = { zh-Hant-TW = "寶特瓶、玻璃容器與鐵鋁罐分出交回收車，包裝上的回收標誌可協助辨識。", en = "Set PET bottles, glass containers, iron and aluminium cans aside for the recycling crew. Use the packaging’s recycling mark to identify accepted packaging." }
+source_url = "https://web.tainan.gov.tw/epb/News_Content.aspx?n=15951&s=3736370&sms=17517"
+action = "trucks"
+stream = "recycling"
+listed_items = ["pet-bottle", "steel-food-can", "aluminum-can", "glass-bottle"]
+match_tags = ["metal-cans", "food-glass-bottles", "plastic-bottles"]
+
+[[choice]]
+id = "plastic-bag"
+tags = ["plastic", "bags", "flexible-packaging"]
+parent = "packaging"
+label = { zh-Hant-TW = "塑膠袋或有鋁箔內層的袋子", en = "A plastic bag or a foil-lined wrapper" }
+guidance = { zh-Hant-TW = "乾淨塑膠袋清空後攤平或打結，集中成一袋交回收車。內層有鋁箔等複合材質的袋子請勿混入。", en = "Empty clean plastic bags, flatten or tie them, and collect them in one bag for the recycling truck. Keep foil-lined composite wrappers out." }
+source_url = "https://w3fs.tainan.gov.tw/Download.ashx?n=6LOH5rqQ5Zue5pS25a6j5bCOLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvMTE3L3JlbGZpbGUvMTI0ODMvMTI3ODg2L2NkN2FlZWMzLTQxY2ItNDA5ZC05YjgxLWZmZWE3YzNjYzUwOC5wZGY%3D"
+action = "trucks"
+stream = "recycling"
+listed_items = ["plastic-bag"]
+condition = "clean"
+condition_names = { zh-Hant-TW = "乾淨單一材質", en = "Clean and single-material" }
+
+[[choice]]
+id = "packing-foam"
+tags = ["foam", "packaging"]
+parent = "packaging"
+label = { zh-Hant-TW = "包裝電器或食品的保麗龍", en = "Packing foam from an appliance or food box" }
+guidance = { zh-Hant-TW = "先去除膠帶、木料、鐵釘及其他包材，再將乾淨保麗龍交資源回收車。", en = "Remove tape, wood, nails and other packing materials. Give the clean protective foam to the recycling crew." }
+source_url = "https://w3fs.tainan.gov.tw/Download.ashx?n=6LOH5rqQ5Zue5pS25a6j5bCOLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvMTE3L3JlbGZpbGUvMTI0ODMvMTI3ODg2L2NkN2FlZWMzLTQxY2ItNDA5ZC05YjgxLWZmZWE3YzNjYzUwOC5wZGY%3D"
+action = "trucks"
+stream = "recycling"
+listed_items = ["packing-foam"]
+
+[[choice]]
+id = "batteries"
+tags = ["lighting", "batteries", "energy-storage"]
+label = { zh-Hant-TW = "電池或日光燈管", en = "A battery or fluorescent tube" }
+guidance = { zh-Hant-TW = "乾電池、鉛蓄電池與日光燈管分開攜帶，交資源回收人員辨識收取。", en = "Keep dry cells, lead-acid batteries and fluorescent tubes out of household garbage. Present them separately to the recycling crew so they can collect the right material." }
+source_url = "https://web.tainan.gov.tw/epb/News_Content.aspx?n=15951&s=3736370&sms=17517"
+action = "trucks"
+stream = "recycling"
+listed_items = ["fluorescent-tube"]
+match_tags = ["batteries"]
+
+[[choice]]
+id = "bulky"
+tags = ["furniture", "home-furnishing"]
+label = { zh-Hant-TW = "大型家戶家具或床墊", en = "Large household furniture or a mattress" }
+guidance = { zh-Hant-TW = "家用大型家具先登記清運，待區清潔隊確認後，依指示放至約定地點。", en = "Register large household furniture for pickup and follow the district crew’s placement instructions after your request is confirmed." }
+source_url = "https://clean.tnepb.gov.tw/services_6.aspx"
+action = "bulky"
+stream = "bulky"
+match_tags = ["furniture"]
+action_kind = "booking"
+items = ["mattress"]
+
+[[choice]]
+id = "rejected-bags"
+tags = ["plastic", "bags", "flexible-packaging"]
+parent = "packaging"
+label = { zh-Hant-TW = "髒污或複合包裝袋", en = "Soiled or multilayer bags" }
+guidance = { zh-Hant-TW = "油污塑膠袋與鋁箔複合食品袋均排除在塑膠袋回收外，請當一般垃圾。", en = "The recycling chart excludes soiled plastic bags and multilayer snack wrappers. Use general garbage." }
+source_url = "https://w3fs.tainan.gov.tw/Download.ashx?n=6LOH5rqQ5Zue5pS25a6j5bCOLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvMTE3L3JlbGZpbGUvMTI0ODMvMTI3ODg2L2NkN2FlZWMzLTQxY2ItNDA5ZC05YjgxLWZmZWE3YzNjYzUwOC5wZGY%3D"
+stream = "general"
+listed_items = ["plastic-bag"]
+condition = "dirty"
+condition_names = { zh-Hant-TW = "髒污或複合材質", en = "Soiled or mixed-material" }
+
+[[choice]]
+id = "snack-bags"
+tags = ["flexible-packaging", "food-packaging"]
+parent = "packaging"
+label = { zh-Hant-TW = "鋁箔複合食品袋", en = "Foil-lined snack packaging" }
+guidance = { zh-Hant-TW = "內層含鋁箔、外層塑膠的複合包裝不屬單一材質塑膠袋，交一般垃圾。", en = "Put foil-lined snack bags in general garbage because the metal and plastic layers are bonded." }
+source_url = "https://w3fs.tainan.gov.tw/Download.ashx?n=6LOH5rqQ5Zue5pS25a6j5bCOLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvMTE3L3JlbGZpbGUvMTI0ODMvMTI3ODg2L2NkN2FlZWMzLTQxY2ItNDA5ZC05YjgxLWZmZWE3YzNjYzUwOC5wZGY%3D"
+stream = "general"
+listed_items = ["snack-wrapper"]
+
+[[choice]]
+id = "kitchen-scraps"
+tags = ["food", "food-scrap"]
+label = { zh-Hant-TW = "飯菜、果皮、骨頭與殼", en = "Leftovers, fruit peel, bones and shells" }
+source_url = "https://web.tainan.gov.tw/epb/News_Content.aspx?n=15914&s=8806809&sms=17505"
+
+[[choice]]
+id = "fruit-scraps"
+tags = ["food", "vegetable"]
+parent = "kitchen-scraps"
+label = { zh-Hant-TW = "蔬果剩料與薄果殼", en = "Fruit, vegetables and thin shells" }
+guidance = { zh-Hant-TW = "尚未烹調或腐爛的蔬果分入生廚餘。菱角、龍眼與荔枝等薄殼也可收，先拆包瀝乾。", en = "Separate raw or spoiled fruit and vegetables for the raw-food bin. The city also accepts thin water chestnut, longan and lychee shells. Remove packaging and drain." }
+source_url = "https://web.tainan.gov.tw/epb/News_Content.aspx?n=15914&s=8806809&sms=17505"
+stream = "food"
+match_tags = ["soft-fruit", "raw-leaves", "raw-vegetables"]
+
+[[choice]]
+id = "meal-leftovers"
+tags = ["food", "meat"]
+parent = "kitchen-scraps"
+label = { zh-Hant-TW = "剩飯麵、肉類與豆製品", en = "Rice, noodles, meat and soy products" }
+guidance = { zh-Hant-TW = "臺南將吃剩的米麵食品、豆腐、肉類及過期奶粉列入熟廚餘。去除包裝後再交。", en = "Tainan places rice, noodles, tofu, meat and expired milk powder in its cooked-food category. Remove the packaging first." }
+source_url = "https://tnda.tainan.gov.tw/civilbook/page.asp?page=83"
+stream = "food"
+listed_items = ["meat-scraps", "milk-powder", "tofu"]
+match_tags = ["cooked-food"]
+
+[[choice]]
+id = "tea-peels"
+tags = ["food", "food-scrap", "fruit-parts", "fruit-peel", "shells"]
+parent = "kitchen-scraps"
+label = { zh-Hant-TW = "蛋殼、果皮與植物殘渣", en = "Eggshells, fruit peels and grounds" }
+guidance = { zh-Hant-TW = "茶葉渣、咖啡渣、蛋殼、花生殼、柚皮、橘皮及香蕉皮列為生廚餘，瀝水後交付。", en = "Drain tea and coffee grounds, eggshells, peanut shells and banana and citrus peels for the raw-food bin." }
+source_url = "https://tnda.tainan.gov.tw/civilbook/page.asp?page=83"
+stream = "food"
+listed_items = ["eggshell", "peanut-shell", "tea-leaves", "coffee-grounds", "pomelo-peel", "orange-peel", "banana-peel"]
+items = ["watermelon-rind"]
+
+[[choice]]
+id = "hard-scraps"
+tags = ["food", "food-scrap", "bones", "plant-fiber"]
+parent = "kitchen-scraps"
+label = { zh-Hant-TW = "難處理的硬殼、玉米芯與骨頭", en = "Hard husks, corncobs and bones" }
+guidance = { zh-Hant-TW = "筍殼、玉米殼及芯、骨頭、椰殼與榴槤殼難處理，市府列一般垃圾。", en = "The city excludes bones, bamboo shoot husks, corncobs and corn husks, coconut shells and durian husks because of their hardness or fibre." }
+source_url = "https://tnda.tainan.gov.tw/civilbook/page.asp?page=83"
+stream = "general"
+listed_items = ["animal-bones", "bamboo-shoot-husk", "corn-husk", "corn-cob", "coconut-shell", "durian-rind"]
+match_tags = ["bones"]
+
+[[choice]]
+id = "plant-rejects"
+tags = ["plant-fiber", "fruit-parts"]
+parent = "kitchen-scraps"
+label = { zh-Hant-TW = "纖維、鳳梨頭與大果核", en = "Long fibre, pineapple crowns and large fruit pits" }
+guidance = { zh-Hant-TW = "市廚餘廠不收甘蔗渣與鳳梨頭。可收的果核限小型，芒果大核不符此項；這些均裝袋交垃圾車。", en = "The plant excludes cane pulp and pineapple crowns. Its fruit-stone category covers small pits. A large mango stone falls outside that limit. Use general garbage." }
+source_url = "https://w3fs.tainan.gov.tw/Download.ashx?n=5bua6aSY5YiG6aGe6KGoLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvMTU5L3JlbGZpbGUvMTc0NzcvNjAzNC8xNTMyNTIxZi1jNDk0LTQ3YzQtYjFhNy01NTNhYWE3MTg2ZDQucGRm"
+stream = "general"
+listed_items = ["sugarcane-pulp", "pineapple-crown"]
+items = ["mango-stone"]
+
+[[choice]]
+id = "special-glass"
+tags = ["glass"]
+parent = "packaging"
+label = { zh-Hant-TW = "玻璃器皿與平板玻璃", en = "Glassware and flat glass" }
+source_url = "https://w3fs.tainan.gov.tw/Download.ashx?n=6LOH5rqQ5Zue5pS25a6j5bCOLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvMTE3L3JlbGZpbGUvMTI0ODMvMTI3ODg2L2NkN2FlZWMzLTQxY2ItNDA5ZC05YjgxLWZmZWE3YzNjYzUwOC5wZGY%3D"
+
+[[choice]]
+id = "flat-glass"
+tags = ["glass"]
+parent = "special-glass"
+label = { zh-Hant-TW = "非強化玻璃的魚缸", en = "Aquarium made of ordinary glass" }
+guidance = { zh-Hant-TW = "市分類表收非強化玻璃製魚缸。先告知清潔隊尺寸，將玻璃保護妥當並依隊員指定方式交付。", en = "The city table accepts an aquarium made of ordinary untempered glass. Tell the crew its size, protect the glass and confirm the handover." }
+source_url = "https://w3fs.tainan.gov.tw/Download.ashx?n=6LOH5rqQ5Zue5pS25a6j5bCOLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvMTE3L3JlbGZpbGUvMTI0ODMvMTI3ODg2L2NkN2FlZWMzLTQxY2ItNDA5ZC05YjgxLWZmZWE3YzNjYzUwOC5wZGY%3D"
+stream = "recycling"
+listed_items = ["glass-aquarium"]
+action_kind = "consult"
+condition = "ordinary"
+condition_names = { zh-Hant-TW = "非強化玻璃", en = "Ordinary non-tempered glass" }
+
+[[choice]]
+id = "safety-glass"
+tags = ["glass"]
+parent = "special-glass"
+label = { zh-Hant-TW = "強化或安全玻璃魚缸", en = "Tempered or safety-glass aquarium" }
+guidance = { zh-Hant-TW = "強化及安全玻璃不在本市可回收玻璃清單，請告知清潔隊尺寸及材質，依指示另行交付。", en = "Tempered and safety glass are on the non-recyclable list. Tell the cleaning crew what the tank is made of and arrange separate handling." }
+source_url = "https://w3fs.tainan.gov.tw/Download.ashx?n=6LOH5rqQ5Zue5pS25a6j5bCOLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvMTE3L3JlbGZpbGUvMTI0ODMvMTI3ODg2L2NkN2FlZWMzLTQxY2ItNDA5ZC05YjgxLWZmZWE3YzNjYzUwOC5wZGY%3D"
+stream = "general"
+items = ["glass-aquarium"]
+action_kind = "consult"
+condition = "tempered"
+condition_names = { zh-Hant-TW = "強化、安全玻璃", en = "Tempered or safety glass" }
+
+[[choice]]
+id = "ordinary-glassware"
+tags = ["glass", "tableware"]
+parent = "special-glass"
+label = { zh-Hant-TW = "一般玻璃杯盤與燭臺", en = "Ordinary glass dishes and candle holders" }
+guidance = { zh-Hant-TW = "普通玻璃杯盤、碗及玻璃燭臺可回收。清空蠟或食物，拆下非玻璃零件，與特殊玻璃分開。", en = "The table accepts ordinary glass cups, dishes, bowls and candle holders. Remove food or candle wax and non-glass fittings before recycling." }
+source_url = "https://w3fs.tainan.gov.tw/Download.ashx?n=6LOH5rqQ5Zue5pS25a6j5bCOLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvMTE3L3JlbGZpbGUvMTI0ODMvMTI3ODg2L2NkN2FlZWMzLTQxY2ItNDA5ZC05YjgxLWZmZWE3YzNjYzUwOC5wZGY%3D"
+stream = "recycling"
+listed_items = ["glass-tableware"]
+items = ["glass-candle-jar"]
+
+[[choice]]
+id = "rainwear"
+tags = ["clothing"]
+parent = "household-goods"
+label = { zh-Hant-TW = "雨具的材質", en = "Rainwear by material" }
+source_url = "https://w3fs.tainan.gov.tw/Download.ashx?n=6LOH5rqQ5Zue5pS25a6j5bCOLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvMTE3L3JlbGZpbGUvMTI0ODMvMTI3ODg2L2NkN2FlZWMzLTQxY2ItNDA5ZC05YjgxLWZmZWE3YzNjYzUwOC5wZGY%3D"
+
+[[choice]]
+id = "rain-gear"
+tags = ["footwear", "clothing"]
+parent = "rainwear"
+label = { zh-Hant-TW = "單一塑膠材質雨衣與雨鞋", en = "Single-plastic rainwear and boots" }
+guidance = { zh-Hant-TW = "市表列單一材質塑膠雨衣及雨鞋可回收，清潔後交資源回收車。", en = "The city lists single-plastic rainwear and boots for recycling. Clean them before handover." }
+source_url = "https://w3fs.tainan.gov.tw/Download.ashx?n=6LOH5rqQ5Zue5pS25a6j5bCOLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvMTE3L3JlbGZpbGUvMTI0ODMvMTI3ODg2L2NkN2FlZWMzLTQxY2ItNDA5ZC05YjgxLWZmZWE3YzNjYzUwOC5wZGY%3D"
+stream = "recycling"
+listed_items = ["raincoat", "rain-boots"]
+condition = "single"
+condition_names = { zh-Hant-TW = "單一塑膠材質", en = "Single plastic material" }
+
+[[choice]]
+id = "rubber-rain-gear"
+tags = ["footwear", "clothing"]
+parent = "rainwear"
+label = { zh-Hant-TW = "橡膠或複合材質雨衣、雨鞋", en = "Rubber or mixed-material rainwear and boots" }
+guidance = { zh-Hant-TW = "這些不符市表的單一塑膠材質回收條件。橡膠及混材物件依市表交一般垃圾。", en = "The rainwear category requires a single plastic. The city excludes rubber items and mixed-material products from this stream. Bag them with general garbage." }
+source_url = "https://w3fs.tainan.gov.tw/Download.ashx?n=6LOH5rqQ5Zue5pS25a6j5bCOLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvMTE3L3JlbGZpbGUvMTI0ODMvMTI3ODg2L2NkN2FlZWMzLTQxY2ItNDA5ZC05YjgxLWZmZWE3YzNjYzUwOC5wZGY%3D"
+stream = "general"
+items = ["raincoat", "rain-boots"]
+condition = "mixed"
+condition_names = { zh-Hant-TW = "橡膠或複合材質", en = "Rubber or mixed materials" }
+
+[[choice]]
+id = "single-plastic-items"
+tags = ["plastic", "rigid-plastic-goods"]
+parent = "packaging"
+label = { zh-Hant-TW = "塑膠管、臉盆及塑膠花盆", en = "Plastic pipes, basins and plant pots" }
+guidance = { zh-Hant-TW = "市表將塑膠水管、臉盆、花盆與壓克力列為一般塑膠類回收。除去接頭、泥土等雜物。", en = "The city lists plastic pipe, basins, flowerpots and acrylic for plastics recycling. Remove fittings and soil." }
+source_url = "https://w3fs.tainan.gov.tw/Download.ashx?n=6LOH5rqQ5Zue5pS25a6j5bCOLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvMTE3L3JlbGZpbGUvMTI0ODMvMTI3ODg2L2NkN2FlZWMzLTQxY2ItNDA5ZC05YjgxLWZmZWE3YzNjYzUwOC5wZGY%3D"
+stream = "recycling"
+listed_items = ["washbasin", "plastic-flowerpot", "acrylic-sheet"]
+items = ["plastic-hose"]
+
+[[choice]]
+id = "excluded-small-items"
+tags = ["film", "stationery", "rubber", "food-utensil"]
+parent = "packaging"
+label = { zh-Hant-TW = "膠膜、筆、牙籤與橡膠製品", en = "Film, pens, toothpicks and rubber articles" }
+guidance = { zh-Hant-TW = "市表將杯口封膜、保鮮膜、膠帶、原子筆與牙籤列於不可回收項目，橡皮筋亦符合橡膠製品排除條件，交一般垃圾。", en = "The city excludes cup seals, cling film, tape, ballpoint pens, toothpicks and rubber articles. A rubber band meets that last exclusion. Use general garbage." }
+source_url = "https://w3fs.tainan.gov.tw/Download.ashx?n=6LOH5rqQ5Zue5pS25a6j5bCOLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvMTE3L3JlbGZpbGUvMTI0ODMvMTI3ODg2L2NkN2FlZWMzLTQxY2ItNDA5ZC05YjgxLWZmZWE3YzNjYzUwOC5wZGY%3D"
+stream = "general"
+listed_items = ["plastic-cup-sealing-film", "plastic-cling-film", "packing-tape", "toothpick"]
+match_tags = ["rubber"]
+items = ["ballpoint-pen-barrel"]
+
+[[choice]]
+id = "household-goods"
+tags = ["clothing", "luggage", "household-goods"]
+label = { zh-Hant-TW = "衣物、行李與家用品", en = "Clothing, luggage and household items" }
+source_url = "https://w3fs.tainan.gov.tw/Download.ashx?n=6LOH5rqQ5Zue5pS25a6j5bCOLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvMTE3L3JlbGZpbGUvMTI0ODMvMTI3ODg2L2NkN2FlZWMzLTQxY2ItNDA5ZC05YjgxLWZmZWE3YzNjYzUwOC5wZGY%3D"
+
+[[choice]]
+id = "clothing"
+tags = ["textile", "clothing"]
+parent = "household-goods"
+label = { zh-Hant-TW = "乾淨可穿的衣褲", en = "Clean and wearable garments" }
+guidance = { zh-Hant-TW = "市府表列可穿著的上衣、褲子、裙子、洋裝及外套。洗淨保持乾燥，另行打包回收。", en = "The city accepts wearable tops, trousers, skirts, dresses and outerwear. Wash, dry and bag them separately." }
+source_url = "https://w3fs.tainan.gov.tw/Download.ashx?n=6LOH5rqQ5Zue5pS25a6j5bCOLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvMTE3L3JlbGZpbGUvMTI0ODMvMTI3ODg2L2NkN2FlZWMzLTQxY2ItNDA5ZC05YjgxLWZmZWE3YzNjYzUwOC5wZGY%3D"
+stream = "recycling"
+listed_items = ["dress", "trousers", "jacket", "skirt"]
+match_tags = ["wearable-clothes"]
+condition = "wearable"
+condition_names = { zh-Hant-TW = "乾淨可穿", en = "Clean and wearable" }
+
+[[choice]]
+id = "metal-articles"
+tags = ["metal", "metal-wares"]
+parent = "household-goods"
+label = { zh-Hant-TW = "純金屬器具及鐵鋁罐", en = "Metal household articles and cans" }
+guidance = { zh-Hant-TW = "市表收鐵鋁罐、鐵鍋、鋁鍋、鋁盆、不鏽鋼製品、鑰匙及金屬傘架。拆除異材質零件後回收。", en = "The table accepts cans, iron and aluminium pans, aluminium basins, stainless articles, keys and metal umbrella frames. Remove fittings made from another material." }
+source_url = "https://w3fs.tainan.gov.tw/Download.ashx?n=6LOH5rqQ5Zue5pS25a6j5bCOLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvMTE3L3JlbGZpbGUvMTI0ODMvMTI3ODg2L2NkN2FlZWMzLTQxY2ItNDA5ZC05YjgxLWZmZWE3YzNjYzUwOC5wZGY%3D"
+stream = "recycling"
+listed_items = ["umbrella-frame", "metal-key", "aluminum-pot", "aluminum-basin", "steel-biscuit-tin"]
+match_tags = ["metal-wares"]
+
+[[choice]]
+id = "seafood-shells"
+tags = ["tableware", "food", "shells", "seafood-shell"]
+parent = "kitchen-scraps"
+label = { zh-Hant-TW = "海鮮殼、竹籤與免洗筷", en = "Seafood shells, skewers and disposable chopsticks" }
+guidance = { zh-Hant-TW = "市府在中秋分類說明將海鮮殼、竹籤及免洗筷列一般垃圾。蛤蜊、牡蠣、螃蟹與剝下的蝦殼適用海鮮殼項目。包好尖銳碎片。", en = "The city’s barbecue guidance places discarded seafood shells, skewers and disposable chopsticks in general garbage. Clam, oyster, crab and discarded shrimp shells follow the seafood-shell entry. Wrap sharp fragments." }
+source_url = "https://web.tainan.gov.tw/epb/News_Content.aspx?n=15914&s=8771818&sms=17505"
+stream = "general"
+listed_items = ["disposable-chopsticks"]
+match_tags = ["seafood-shell"]
+
+[[choice]]
+id = "luggage"
+tags = ["luggage"]
+parent = "household-goods"
+label = { zh-Hant-TW = "行李箱是軟布或硬殼？", en = "Does the suitcase have a fabric or a rigid shell?" }
+source_url = "https://web.tainan.gov.tw/epb/News_Content.aspx?n=15914&s=8749447"
+
+[[choice]]
+id = "soft-luggage"
+tags = ["luggage"]
+parent = "luggage"
+label = { zh-Hant-TW = "軟殼布面行李箱", en = "Soft fabric suitcase" }
+guidance = { zh-Hant-TW = "市府明列行李箱為一般垃圾。軟殼、布面款請直接交垃圾車。", en = "Tainan specifically classifies suitcases as general garbage. Hand a soft fabric case directly to the ordinary garbage truck." }
+source_url = "https://web.tainan.gov.tw/epb/News_Content.aspx?n=15914&s=8749447"
+stream = "general"
+listed_items = ["suitcase"]
+condition = "soft"
+condition_names = { zh-Hant-TW = "軟殼布面", en = "Soft fabric sides" }
+
+[[choice]]
+id = "hard-luggage"
+tags = ["luggage"]
+parent = "luggage"
+label = { zh-Hant-TW = "硬殼行李箱", en = "Hard-shell suitcase" }
+guidance = { zh-Hant-TW = "硬殼款也屬一般垃圾，但須先電洽各區清潔隊安排專車收運，並依約定地點交付。", en = "Hard-shell luggage is classified as general garbage. Call the district cleaning team to book its dedicated vehicle and agree on the handover point." }
+source_url = "https://web.tainan.gov.tw/epb/News_Content.aspx?n=15914&s=8749447"
+stream = "general"
+listed_items = ["suitcase"]
+action_kind = "booking"
+condition = "hard"
+condition_names = { zh-Hant-TW = "硬殼", en = "Hard shell" }
+
+[[choice]]
+id = "network-cables"
+tags = ["electronics", "electrical-accessory", "cable"]
+parent = "household-goods"
+label = { zh-Hant-TW = "廢網路線與滑鼠", en = "Discarded Ethernet cord or mouse" }
+guidance = { zh-Hant-TW = "市分類表將網路線排除於金屬回收類，滑鼠亦排除於資訊回收類。請按市表一般垃圾方式交付。", en = "Tainan’s sorting table excludes Ethernet cords from metal recycling and mice from its computer equipment collection. Hand them over as general garbage under the city table." }
+source_url = "https://w3fs.tainan.gov.tw/Download.ashx?n=6LOH5rqQ5Zue5pS25a6j5bCOLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvMTE3L3JlbGZpbGUvMTI0ODMvMTI3ODg2L2NkN2FlZWMzLTQxY2ItNDA5ZC05YjgxLWZmZWE3YzNjYzUwOC5wZGY%3D"
+stream = "general"
+listed_items = ["ethernet-cable", "mouse"]

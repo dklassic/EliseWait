@@ -1,0 +1,193 @@
+area = "taitung"
+reviewed = "2026-12-03"
+sources = [
+  "https://eyec.ey.gov.tw/Page/132367994E9F5EC8",
+  "https://www.taitungcity.gov.tw/article/%E5%A4%A7%E5%9E%8B%E5%BB%A2%E6%A3%84%E7%89%A9%E7%94%B3%E8%AB%8B",
+  "https://www.taitungcity.gov.tw/article/%E8%87%BA%E6%9D%B1%E5%B8%82%E5%85%AC%E6%89%80%E4%B8%80%E8%88%AC%28%E4%BA%8B%E6%A5%AD%29%E5%BB%A2%E6%A3%84%E7%89%A9%E4%BB%A3%E6%B8%85%E9%81%8B%E4%BB%A3%E8%99%95%E7%90%86%E6%94%B6%E8%B2%BB%E6%A8%99%E6%BA%96",
+  "https://www.guanshan.gov.tw/service/service2",
+  "https://data.moenv.gov.tw/dataset/detail/WR_S_04",
+]
+prepare = { zh-Hant-TW = "備妥廢家具品項及所在地址，向所屬鄉鎮市清潔隊詢問申請方式及費用。", en = "Have the furniture description and collection address ready. Ask the cleaning team in your township or city how to request collection and what it costs." }
+pickup = { zh-Hant-TW = "依當地清潔隊通知的時間與地點交付。關山鎮清潔隊會在清運前一天通知申請人。", en = "Use the time and place your team gives you. In Guanshan, the team contacts you the day before collection." }
+
+[[channel]]
+kind = "directory"
+label = { zh-Hant-TW = "臺東縣各鄉鎮市公所", en = "Find a Taitung township or city office" }
+detail = { zh-Hant-TW = "選擇所在地公所，詢問清潔隊的聯絡方式。", en = "Select the office for your address and ask for its cleaning team." }
+target = "https://eyec.ey.gov.tw/Page/132367994E9F5EC8"
+source_url = "https://eyec.ey.gov.tw/Page/132367994E9F5EC8"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "臺東市大型廢棄物申請", en = "Request a pickup in Taitung City" }
+detail = { zh-Hant-TW = "致電市公所清潔隊申請，並確認品項與收費。", en = "Call the city cleaning team to request collection and confirm the charge for your item." }
+target = "tel:+88689322593"
+source_url = "https://www.taitungcity.gov.tw/article/%E5%A4%A7%E5%9E%8B%E5%BB%A2%E6%A3%84%E7%89%A9%E7%94%B3%E8%AB%8B"
+district = "臺東市"
+district_en = "Taitung City"
+phone_display = "089-322593"
+
+[[channel]]
+kind = "directory"
+label = { zh-Hant-TW = "臺東市清運收費標準", en = "Taitung City collection charges" }
+detail = { zh-Hant-TW = "查閱市公所的清運及處理費用表。", en = "Read the city office’s published collection and disposal fees." }
+target = "https://www.taitungcity.gov.tw/article/%E8%87%BA%E6%9D%B1%E5%B8%82%E5%85%AC%E6%89%80%E4%B8%80%E8%88%AC%28%E4%BA%8B%E6%A5%AD%29%E5%BB%A2%E6%A3%84%E7%89%A9%E4%BB%A3%E6%B8%85%E9%81%8B%E4%BB%A3%E8%99%95%E7%90%86%E6%94%B6%E8%B2%BB%E6%A8%99%E6%BA%96"
+source_url = "https://www.taitungcity.gov.tw/article/%E8%87%BA%E6%9D%B1%E5%B8%82%E5%85%AC%E6%89%80%E4%B8%80%E8%88%AC%28%E4%BA%8B%E6%A5%AD%29%E5%BB%A2%E6%A3%84%E7%89%A9%E4%BB%A3%E6%B8%85%E9%81%8B%E4%BB%A3%E8%99%95%E7%90%86%E6%94%B6%E8%B2%BB%E6%A8%99%E6%BA%96"
+district = "臺東市"
+district_en = "Taitung City"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "關山鎮廢家具預約", en = "Book furniture collection in Guanshan" }
+detail = { zh-Hant-TW = "值班人員登記清運地點及時間。接獲前一天的通知後，再將家具搬到戶外，清潔隊翌日收運。", en = "The team records the place and date. When staff call the day before, move the furniture outside for collection the following day." }
+target = "tel:+88689810562"
+source_url = "https://www.guanshan.gov.tw/service/service2"
+district = "關山鎮"
+district_en = "Guanshan Township"
+phone_display = "089-810562"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "太麻里鄉清潔隊洽詢", en = "Taimali cleaning team enquiries" }
+detail = { zh-Hant-TW = "向所在地清潔隊詢問該物品的收運方式、費用及可安排的時間。可洽分機 11–13。", en = "Ask your local cleaning team whether it accepts the item, what it costs and when it can collect it. Ask for an extension from 11 to 13." }
+target = "tel:+88689780637;ext=11"
+source_url = "https://data.moenv.gov.tw/dataset/detail/WR_S_04"
+district = "太麻里鄉"
+district_en = "Taimali Township"
+phone_display = "089-780637 #11"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "達仁鄉清潔隊洽詢", en = "Daren cleaning team enquiries" }
+detail = { zh-Hant-TW = "向所在地清潔隊詢問該物品的收運方式、費用及可安排的時間。可洽分機 208、616。", en = "Ask your local cleaning team whether it accepts the item, what it costs and when it can collect it. Ask for extension 208 or 616." }
+target = "tel:+88689702249;ext=208"
+source_url = "https://data.moenv.gov.tw/dataset/detail/WR_S_04"
+district = "達仁鄉"
+district_en = "Daren Township"
+phone_display = "089-702249 #208"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "成功鎮清潔隊洽詢", en = "Chenggong cleaning team enquiries" }
+detail = { zh-Hant-TW = "向所在地清潔隊詢問該物品的收運方式、費用及可安排的時間。", en = "Ask your local cleaning team whether it accepts the item, what it costs and when it can collect it." }
+target = "tel:+88689853922"
+source_url = "https://data.moenv.gov.tw/dataset/detail/WR_S_04"
+district = "成功鎮"
+district_en = "Chenggong Township"
+phone_display = "089-853922"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "卑南鄉清潔隊洽詢", en = "Beinan cleaning team enquiries" }
+detail = { zh-Hant-TW = "向所在地清潔隊詢問該物品的收運方式、費用及可安排的時間。", en = "Ask your local cleaning team whether it accepts the item, what it costs and when it can collect it." }
+target = "tel:+88689385305"
+source_url = "https://data.moenv.gov.tw/dataset/detail/WR_S_04"
+district = "卑南鄉"
+district_en = "Beinan Township"
+phone_display = "089-385305"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "池上鄉清潔隊洽詢", en = "Chishang cleaning team enquiries" }
+detail = { zh-Hant-TW = "向所在地清潔隊詢問該物品的收運方式、費用及可安排的時間。", en = "Ask your local cleaning team whether it accepts the item, what it costs and when it can collect it." }
+target = "tel:+88689862041;ext=126"
+source_url = "https://data.moenv.gov.tw/dataset/detail/WR_S_04"
+district = "池上鄉"
+district_en = "Chishang Township"
+phone_display = "089-862041 #126"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "蘭嶼鄉清潔隊洽詢", en = "Lanyu (Orchid Island) cleaning team enquiries" }
+detail = { zh-Hant-TW = "向所在地清潔隊詢問該物品的收運方式、費用及可安排的時間。", en = "Ask your local cleaning team whether it accepts the item, what it costs and when it can collect it." }
+target = "tel:+88689731669;ext=512"
+source_url = "https://data.moenv.gov.tw/dataset/detail/WR_S_04"
+district = "蘭嶼鄉"
+district_en = "Lanyu (Orchid Island) Township"
+phone_display = "089-731669 #512"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "綠島鄉清潔隊洽詢", en = "Ludao (Green Island) cleaning team enquiries" }
+detail = { zh-Hant-TW = "向所在地清潔隊詢問該物品的收運方式、費用及可安排的時間。", en = "Ask your local cleaning team whether it accepts the item, what it costs and when it can collect it." }
+target = "tel:+88689672510;ext=19"
+source_url = "https://data.moenv.gov.tw/dataset/detail/WR_S_04"
+district = "綠島鄉"
+district_en = "Ludao (Green Island) Township"
+phone_display = "089-672510 #19"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "鹿野鄉清潔隊洽詢", en = "Luye cleaning team enquiries" }
+detail = { zh-Hant-TW = "向所在地清潔隊詢問該物品的收運方式、費用及可安排的時間。", en = "Ask your local cleaning team whether it accepts the item, what it costs and when it can collect it." }
+target = "tel:+88689550466"
+source_url = "https://data.moenv.gov.tw/dataset/detail/WR_S_04"
+district = "鹿野鄉"
+district_en = "Luye Township"
+phone_display = "089-550466"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "海端鄉清潔隊洽詢", en = "Haiduan cleaning team enquiries" }
+detail = { zh-Hant-TW = "向所在地清潔隊詢問該物品的收運方式、費用及可安排的時間。可洽分機 201、208、279。", en = "Ask your local cleaning team whether it accepts the item, what it costs and when it can collect it. Ask for extension 201 or 208 or 279." }
+target = "tel:+88689931370;ext=201"
+source_url = "https://data.moenv.gov.tw/dataset/detail/WR_S_04"
+district = "海端鄉"
+district_en = "Haiduan Township"
+phone_display = "089-931370 #201"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "大武鄉清潔隊洽詢", en = "Dawu cleaning team enquiries" }
+detail = { zh-Hant-TW = "向所在地清潔隊詢問該物品的收運方式、費用及可安排的時間。", en = "Ask your local cleaning team whether it accepts the item, what it costs and when it can collect it." }
+target = "tel:+88689792679"
+source_url = "https://data.moenv.gov.tw/dataset/detail/WR_S_04"
+district = "大武鄉"
+district_en = "Dawu Township"
+phone_display = "089-792679"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "金峰鄉清潔隊洽詢", en = "Jinfeng cleaning team enquiries" }
+detail = { zh-Hant-TW = "向所在地清潔隊詢問該物品的收運方式、費用及可安排的時間。", en = "Ask your local cleaning team whether it accepts the item, what it costs and when it can collect it." }
+target = "tel:+88689751144;ext=131"
+source_url = "https://data.moenv.gov.tw/dataset/detail/WR_S_04"
+district = "金峰鄉"
+district_en = "Jinfeng Township"
+phone_display = "089-751144 #131"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "長濱鄉清潔隊洽詢", en = "Changbin cleaning team enquiries" }
+detail = { zh-Hant-TW = "向所在地清潔隊詢問該物品的收運方式、費用及可安排的時間。可洽分機 203、213。", en = "Ask your local cleaning team whether it accepts the item, what it costs and when it can collect it. Ask for extension 203 or 213." }
+target = "tel:+88689832139;ext=203"
+source_url = "https://data.moenv.gov.tw/dataset/detail/WR_S_04"
+district = "長濱鄉"
+district_en = "Changbin Township"
+phone_display = "089-832139 #203"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "東河鄉清潔隊洽詢", en = "Donghe cleaning team enquiries" }
+detail = { zh-Hant-TW = "向所在地清潔隊詢問該物品的收運方式、費用及可安排的時間。", en = "Ask your local cleaning team whether it accepts the item, what it costs and when it can collect it." }
+target = "tel:+88689896200;ext=802"
+source_url = "https://data.moenv.gov.tw/dataset/detail/WR_S_04"
+district = "東河鄉"
+district_en = "Donghe Township"
+phone_display = "089-896200 #802"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "延平鄉清潔隊洽詢", en = "Yanping cleaning team enquiries" }
+detail = { zh-Hant-TW = "向所在地清潔隊詢問該物品的收運方式、費用及可安排的時間。", en = "Ask your local cleaning team whether it accepts the item, what it costs and when it can collect it." }
+target = "tel:+88689561518"
+source_url = "https://data.moenv.gov.tw/dataset/detail/WR_S_04"
+district = "延平鄉"
+district_en = "Yanping Township"
+phone_display = "089-561518"
+
+[[item_rule]]
+type = "furniture"
+district = "關山鎮"
+guidance = { zh-Hant-TW = "登記廢家具後，清潔隊會在清運前一天通知。接獲通知再把家具搬到戶外，以便隔天載運。", en = "Register the furniture and wait for the team’s call the day before pickup. Then move the furniture outdoors for collection the following day." }
+source_url = "https://www.guanshan.gov.tw/service/service2"

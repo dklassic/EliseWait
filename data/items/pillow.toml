@@ -1,0 +1,21 @@
+schema_version = 1
+id = "pillow"
+tags = ["bedding", "home-furnishing", "household-goods"]
+
+[names]
+en = "Pillow"
+zh-Hant-TW = "枕頭"
+
+[aliases]
+en = ["bed pillow"]
+zh-Hant-TW = ["睡枕"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []
+
+[taiwanese]
+"枕頭" = ["tsím-thâu"]
+
+[hakka]
+"枕頭" = ["ziim31 teu11", "zhim24 teu55", "zhim31 teu113", "zhim53 teu55", "zhim31 teu53"]

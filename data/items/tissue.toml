@@ -1,0 +1,15 @@
+schema_version = 1
+id = "tissue"
+tags = ["hygiene-products", "paper", "personal-care"]
+
+[names]
+en = "Used tissue"
+zh-Hant-TW = "用過的衛生紙"
+
+[aliases]
+en = ["used facial tissue", "used tissues"]
+zh-Hant-TW = ["髒衛生紙", "用過的面紙"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

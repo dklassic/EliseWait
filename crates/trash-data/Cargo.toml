@@ -1,0 +1,19 @@
+[package]
+name = "trash-data"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+anyhow = "1"
+chrono = { version = "0.4", features = ["serde"] }
+csv = "1"
+encoding_rs = "0.8"
+fs2 = "0.4"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["float_roundtrip"] }
+sha2 = "0.10"
+tempfile = "3"
+toml = "0.8"
+trash-core = { path = "../trash-core" }
+ureq = "3"
+url = "2"

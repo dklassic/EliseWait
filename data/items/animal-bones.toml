@@ -1,0 +1,15 @@
+schema_version = 1
+id = "animal-bones"
+tags = ["animal-food", "bones", "food", "food-scrap"]
+
+[names]
+en = "Animal bones"
+zh-Hant-TW = "動物骨頭"
+
+[aliases]
+en = ["chicken bones", "pork bones", "beef bones"]
+zh-Hant-TW = ["雞骨頭", "豬骨", "牛骨", "排骨骨頭"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

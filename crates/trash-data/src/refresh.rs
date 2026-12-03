@@ -1,0 +1,641 @@
+use crate::{
+    adapters::{finish, hash, normalize, Import},
+    registry::{allowed_resource, https, Registry, Source},
+};
+use anyhow::{bail, ensure, Context, Result};
+use chrono::{Datelike, FixedOffset, Utc};
+use fs2::FileExt;
+use serde_json::{json, Value};
+use std::{collections::BTreeMap, fs, io::Write, path::Path, time::Duration};
+
+pub fn write(path: &Path, bytes: &[u8]) -> Result<()> {
+    if fs::read(path).ok().as_deref() == Some(bytes) {
+        return Ok(());
+    }
+    let dir = path
+        .parent()
+        .filter(|p| !p.as_os_str().is_empty())
+        .unwrap_or(Path::new("."));
+    fs::create_dir_all(dir)?;
+    let mut file = tempfile::NamedTempFile::new_in(dir)?;
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::PermissionsExt;
+        file.as_file()
+            .set_permissions(fs::Permissions::from_mode(0o644))?;
+    }
+    file.write_all(bytes)?;
+    file.as_file().sync_all()?;
+    file.persist(path)?;
+    Ok(())
+}
+pub fn json_bytes(data: &Value) -> Result<Vec<u8>> {
+    let mut b = serde_json::to_vec_pretty(data)?;
+    b.push(b'\n');
+    Ok(b)
+}
+
+// One record per line keeps a 26,000-stop data update readable in a pull request.
+fn snapshot_bytes(meta: &Value, records: &[Value]) -> Result<Vec<u8>> {
+    let mut out = serde_json::to_vec_pretty(meta)?;
+    out.truncate(out.len() - 2);
+    out.extend_from_slice(b",\n  \"records\": [\n");
+    for (i, record) in records.iter().enumerate() {
+        if i > 0 {
+            out.extend_from_slice(b",\n");
+        }
+        out.extend_from_slice(b"    ");
+        serde_json::to_writer(&mut out, record)?;
+    }
+    out.extend_from_slice(b"\n  ]\n}\n");
+    Ok(out)
+}
+fn index_records(records: &[Value]) -> Result<BTreeMap<&str, &Value>> {
+    let mut map = BTreeMap::new();
+    for record in records {
+        let id = record["id"].as_str().context("record has no id")?;
+        ensure!(
+            !id.is_empty() && map.insert(id, record).is_none(),
+            "duplicate record ID {id}"
+        );
+    }
+    Ok(map)
+}
+fn snapshot_meta(reg: &Registry, s: &Source) -> Value {
+    let reuse = &reg.reuse[&s.reuse];
+    json!({"schema_version":1,"adapter_version":1,"source_id":s.id,"area":s.area,"publisher":s.publisher,
+        "title":s.title,"catalog":s.catalog,"license":reuse.license,"license_url":reuse.terms,
+        "attribution":reuse.attribution})
+}
+pub fn validate_snapshot(reg: &Registry, s: &Source, snap: &Value) -> Result<()> {
+    let expected = snapshot_meta(reg, s);
+    for (key, val) in expected.as_object().unwrap() {
+        ensure!(
+            snap.get(key) == Some(val),
+            "{}: source metadata changed ({key}); refresh required",
+            s.id
+        );
+    }
+    let rows = snap["records"]
+        .as_array()
+        .context("snapshot is missing records")?;
+    ensure!(!rows.is_empty(), "empty static snapshot");
+    index_records(rows)?;
+    if s.adapter == "tainan_schedule" {
+        let mut verified = rows.clone();
+        crate::stop_updates::apply(
+            &mut verified,
+            Path::new("data/stop-corrections/tainan.toml"),
+        )?;
+        ensure!(
+            verified == *rows,
+            "Tainan stop corrections changed; refresh the snapshot"
+        );
+    }
+    for row in rows {
+        crate::adapters::validate_record(&s.adapter, row)?;
+    }
+    ensure!(
+        snap["release_year"].as_i64().is_some() && snap["retrieved_at"].as_str().is_some(),
+        "missing snapshot provenance"
+    );
+    let parts = snap["resources"]
+        .as_object()
+        .context("missing resource provenance")?;
+    ensure!(parts.len() == s.resources.len(), "resource count changed");
+    for (k, url) in &s.resources {
+        ensure!(
+            parts[k]["url"].as_str() == Some(url)
+                && parts[k]["sha256"].as_str().is_some_and(|s| s.len() == 64),
+            "invalid resource provenance on {}",
+            s.id
+        );
+    }
+    Ok(())
+}
+pub fn catalog(reg: &Registry, dir: &Path) -> Result<Value> {
+    let mut items = vec![];
+    for s in &reg.source {
+        if s.weekly != "snapshot" || !reg.eligible(s) {
+            continue;
+        }
+        let path = format!("{}.json", s.id);
+        let full = dir.join(&path);
+        if !full.exists() {
+            continue;
+        }
+        let snap: Value = serde_json::from_slice(&fs::read(&full)?)?;
+        validate_snapshot(reg, s, &snap)?;
+        let mut meta = snapshot_meta(reg, s);
+        meta["id"] = s.id.clone().into();
+        meta["path"] = path.into();
+        meta["count"] = snap["records"].as_array().unwrap().len().into();
+        meta["release_year"] = snap["release_year"].clone();
+        meta["retrieved_at"] = snap["retrieved_at"].clone();
+        items.push(meta);
+    }
+    items.sort_by(|a, b| a["id"].as_str().cmp(&b["id"].as_str()));
+    Ok(json!({"schema_version":1,"sources":items}))
+}
+
+const MAX_BYTES: u64 = 32 * 1024 * 1024;
+struct Download {
+    bytes: Option<Vec<u8>>,
+    etag: Option<String>,
+    modified: Option<String>,
+}
+fn download(agent: &ureq::Agent, url: &str, previous: &Value) -> Result<Download> {
+    let mut req = agent.get(url);
+    if let Some(tag) = previous.get("etag").and_then(Value::as_str) {
+        req = req.header("If-None-Match", tag);
+    }
+    if let Some(stamp) = previous.get("last_modified").and_then(Value::as_str) {
+        req = req.header("If-Modified-Since", stamp);
+    }
+    let mut response = req.call().context("HTTP download failed")?;
+    let status = response.status().as_u16();
+    if status == 304 {
+        ensure!(
+            previous["sha256"].as_str().is_some(),
+            "unexpected 304 without previous data"
+        );
+        return Ok(Download {
+            bytes: None,
+            etag: None,
+            modified: None,
+        });
+    }
+    ensure!(
+        status == 200,
+        "HTTP {status} for {url} (Retry-After: {})",
+        response
+            .headers()
+            .get("retry-after")
+            .and_then(|v| v.to_str().ok())
+            .unwrap_or("unspecified")
+    );
+    let header = |key: &str| {
+        response
+            .headers()
+            .get(key)
+            .and_then(|v| v.to_str().ok())
+            .map(str::to_owned)
+    };
+    ensure!(
+        !header("content-type")
+            .unwrap_or_default()
+            .to_lowercase()
+            .contains("text/html"),
+        "expected data, received HTML"
+    );
+    let etag = header("etag");
+    let modified = header("last-modified");
+    let bytes = response
+        .body_mut()
+        .with_config()
+        .limit(MAX_BYTES)
+        .read_to_vec()?;
+    Ok(Download {
+        bytes: Some(bytes),
+        etag,
+        modified,
+    })
+}
+
+fn boundary_release(metadata: &[u8], pinned: &str, expected_date: &str) -> Result<Value> {
+    let document: Value =
+        serde_json::from_slice(metadata).context("invalid NLSC catalogue response")?;
+    let entry = &document["result"];
+    ensure!(
+        document["success"] == true && entry["datasetId"] == 7441,
+        "expected NLSC dataset 7441"
+    );
+    let resources = entry["distribution"]
+        .as_array()
+        .context("missing NLSC distributions")?;
+    let mut shapefiles = resources.iter().filter(|r| {
+        r["resourceFormat"]
+            .as_str()
+            .is_some_and(|fmt| fmt.eq_ignore_ascii_case("shp"))
+    });
+    let published = match (shapefiles.next(), shapefiles.next()) {
+        (Some(file), None) => file["resourceDownloadUrl"].as_str(),
+        _ => None,
+    };
+    let matches = published.map(https).transpose()? == Some(https(pinned)?);
+    let revised = entry["modifiedDate"]
+        .as_str()
+        .and_then(|date| date.split_whitespace().next());
+    if !matches || entry["license"] != "1" || revised != Some(expected_date) {
+        return Ok(
+            json!({"status":"review_required","expected_resource":pinned,
+            "published_resource":published,"license":entry["license"],"revised":revised,
+            "action":"Review the boundary release and reuse terms in data/location/source.toml, then regenerate the browser lookup."}),
+        );
+    }
+    Ok(json!({"status":"unchanged","resource":pinned}))
+}
+
+fn import(
+    reg: &Registry,
+    s: &Source,
+    dir: &Path,
+    fetch: &impl Fn(&str, &Value) -> Result<Download>,
+    stamp: &str,
+) -> Result<Value> {
+    if !reg.eligible(s) {
+        return Ok(
+            json!({"status":"skipped","access":reg.access[&s.access].automated,"weekly":s.weekly}),
+        );
+    }
+    if s.weekly == "release_check" {
+        let endpoint = &s.resources["metadata"];
+        allowed_resource(endpoint, &reg.access[&s.access])?;
+        let release_path = dir
+            .parent()
+            .context("missing data directory")?
+            .join("location/source.toml");
+        let release: toml::Value = toml::from_str(&fs::read_to_string(release_path)?)?;
+        let pinned = release
+            .get("resource")
+            .and_then(toml::Value::as_str)
+            .context("missing pinned boundary resource")?;
+        let updated = release
+            .get("publisher_updated")
+            .and_then(toml::Value::as_datetime)
+            .and_then(|value| value.date)
+            .context("missing pinned boundary catalogue date")?;
+        let response = fetch(endpoint, &Value::Null)?;
+        return boundary_release(
+            &response.bytes.context("expected catalogue metadata")?,
+            pinned,
+            &updated.to_string(),
+        );
+    }
+    let path = dir.join(format!("{}.json", s.id));
+    let previous: Value = match fs::read(&path) {
+        Ok(bytes) => serde_json::from_slice(&bytes).context("invalid prior snapshot")?,
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => Value::Null,
+        Err(e) => return Err(e.into()),
+    };
+    let original = previous["records"]
+        .as_array()
+        .map(Vec::as_slice)
+        .unwrap_or(&[]);
+    let mut metas = BTreeMap::new();
+    let mut out = Import::default();
+    for (name, url) in &s.resources {
+        allowed_resource(url, &reg.access[&s.access])?;
+        let prior = &previous["resources"][name];
+        let use_prior = prior["url"].as_str() == Some(url) && previous["adapter_version"] == 1;
+        let dl = fetch(url, if use_prior { prior } else { &Value::Null })?;
+        if let Some(bytes) = dl.bytes {
+            let before = out.records.len();
+            let missing_before = out.missing_coordinates;
+            normalize(&s.adapter, name, &bytes, &mut out)?;
+            let n = out.records.len() - before;
+            if s.weekly == "snapshot" {
+                ensure!(n > 0, "empty static resource {name}");
+                ensure!(
+                    out.missing_coordinates - missing_before <= 1.max(n / 10),
+                    "abnormal loss of usable coordinates in {name}"
+                );
+                if let Some(old) = prior["count"].as_u64() {
+                    ensure!(
+                        (n as u64) * 5 >= old * 4,
+                        "{name} lost over 20% of its rows ({old} → {n}); review source coverage"
+                    );
+                }
+            }
+            let mut m = json!({"url":url,"sha256":hash(&bytes),"count":n});
+            if let Some(v) = dl.etag {
+                m["etag"] = v.into();
+            }
+            if let Some(v) = dl.modified {
+                m["last_modified"] = v.into();
+            }
+            metas.insert(name.clone(), m);
+        } else {
+            // Multi-resource source must retain each unchanged member independently.
+            let unchanged = original.iter().filter(|r| {
+                s.resources.len() == 1
+                    || matches!(
+                        (name.as_str(), r["kind"].as_str()),
+                        ("city", Some("city_bin")) | ("venue", Some("venue_bin"))
+                    )
+            });
+            let n = unchanged.clone().count();
+            ensure!(
+                n > 0 && prior["count"].as_u64() == Some(n as u64),
+                "unusable prior member for 304 response"
+            );
+            out.records.extend(unchanged.cloned());
+            metas.insert(name.clone(), prior.clone());
+        }
+    }
+    if s.weekly == "health_check" {
+        let tz = FixedOffset::east_opt(8 * 3600).unwrap();
+        return Ok(
+            json!({"status":if out.observation_times.is_empty(){"valid_empty"}else{"reporting"},"count":out.observation_times.len(),
+            "newest_observation":out.observation_times.iter().max().and_then(|t|t.and_local_timezone(tz).single()).map(|t|t.to_rfc3339())}),
+        );
+    }
+    if s.adapter == "tainan_schedule" {
+        crate::stop_updates::apply(
+            &mut out.records,
+            Path::new("data/stop-corrections/tainan.toml"),
+        )?;
+    }
+    // Prior records served via 304 already have normalized IDs and ordered visits.
+    finish(&s.adapter, &mut out.records)?;
+    for row in &out.records {
+        crate::adapters::validate_record(&s.adapter, row)?;
+    }
+    let new = index_records(&out.records)?;
+    let old = index_records(original)?;
+    let added = new.keys().filter(|k| !old.contains_key(*k)).count();
+    let removed = old.keys().filter(|k| !new.contains_key(*k)).count();
+    let changed = new
+        .iter()
+        .filter(|(k, v)| old.get(*k).is_some_and(|prev| prev != *v))
+        .count();
+    let mut meta = snapshot_meta(reg, s);
+    let reattributed = meta
+        .as_object()
+        .unwrap()
+        .iter()
+        .any(|(k, v)| previous.get(k) != Some(v))
+        || s.resources
+            .iter()
+            .any(|(k, url)| previous["resources"][k]["url"].as_str() != Some(url));
+    let update = previous.is_null() || added + removed + changed > 0 || reattributed;
+    if update {
+        meta["retrieved_at"] = stamp.into();
+        // Snapshot publication year; quarterly/weekly publisher release dates are not inferred from retrieval.
+        meta["release_year"] = Utc::now()
+            .with_timezone(&FixedOffset::east_opt(8 * 3600).unwrap())
+            .year()
+            .into();
+        meta["resources"] = serde_json::to_value(metas.clone())?;
+        write(&path, &snapshot_bytes(&meta, &out.records)?)?;
+    }
+    Ok(
+        json!({"status":if update{"changed"}else{"unchanged"},"added":added,"removed":removed,"changed":changed,
+        "count":out.records.len(),"resources":metas,"missing_coordinates":out.missing_coordinates,"swapped_coordinates":out.swapped_coordinates}),
+    )
+}
+
+pub fn run(reg: &Registry, dir: &Path, report: &Path) -> Result<()> {
+    fs::create_dir_all("target")?;
+    let guard = fs::OpenOptions::new()
+        .write(true)
+        .create(true)
+        .truncate(false)
+        .open("target/weekly-refresh.lock")?;
+    guard
+        .try_lock_exclusive()
+        .context("another weekly refresh is running")?;
+    let agent: ureq::Agent = ureq::Agent::config_builder()
+        .timeout_global(Some(Duration::from_secs(45)))
+        .max_redirects(0)
+        .http_status_as_error(false)
+        .build()
+        .into();
+    let stamp = Utc::now().to_rfc3339_opts(chrono::SecondsFormat::Secs, true);
+    refresh_sources(
+        reg,
+        dir,
+        report,
+        &|url, prior| download(&agent, url, prior),
+        &stamp,
+    )
+}
+
+fn refresh_sources(
+    reg: &Registry,
+    dir: &Path,
+    report: &Path,
+    fetch: &impl Fn(&str, &Value) -> Result<Download>,
+    stamp: &str,
+) -> Result<()> {
+    // Preserve the last successful check independently of changes to a snapshot.
+    let checks_path = dir.join("checks.json");
+    let mut checks: BTreeMap<String, String> = match fs::read(&checks_path) {
+        Ok(bytes) => serde_json::from_slice(&bytes).context("invalid snapshot check timestamps")?,
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => BTreeMap::new(),
+        Err(e) => return Err(e.into()),
+    };
+    checks.retain(|id, _| {
+        reg.source.iter().any(|s| {
+            s.id == *id
+                && matches!(s.weekly.as_str(), "snapshot" | "release_check")
+                && reg.eligible(s)
+        })
+    });
+    let mut results = BTreeMap::new();
+    let mut failures = 0;
+    for s in &reg.source {
+        let result = match import(reg, s, dir, fetch, stamp) {
+            Ok(v) => v,
+            Err(e) => {
+                failures += 1;
+                eprintln!("{}: {e:#}", s.id);
+                json!({"status":"failed","error":format!("{e:#}")})
+            }
+        };
+        if result["status"] == "review_required" {
+            failures += 1;
+            eprintln!("{}: {}", s.id, result["action"]);
+        }
+        if matches!(s.weekly.as_str(), "snapshot" | "release_check")
+            && matches!(result["status"].as_str(), Some("changed" | "unchanged"))
+        {
+            checks.insert(s.id.clone(), stamp.to_owned());
+        }
+        println!("{}: {}", s.id, result["status"]);
+        results.insert(s.id.clone(), result);
+    }
+    write(
+        report,
+        &json_bytes(&json!({"checked_at":stamp,"sources":results}))?,
+    )?;
+    let listing = catalog(reg, dir)?;
+    write(&dir.join("catalog.json"), &json_bytes(&listing)?)?;
+    write(&checks_path, &json_bytes(&json!(checks))?)?;
+    if failures != 0 {
+        bail!("{failures} source(s) failed; see {}", report.display())
+    }
+    Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::cell::Cell;
+    fn registry() -> Registry {
+        toml::from_str(include_str!("../../../data/sources.toml")).unwrap()
+    }
+    fn sample(value: &str) -> Download {
+        Download {
+            bytes: Some(value.as_bytes().to_vec()),
+            etag: None,
+            modified: None,
+        }
+    }
+    #[test]
+    fn replay_and_failure_keep_atomic_place_snapshot() {
+        let mut reg = registry();
+        reg.source.retain(|s| s.adapter == "taipei_bins");
+        let dir = tempfile::tempdir().unwrap();
+        let s = &reg.source[0];
+        let report = dir.path().join("report.json");
+        let last_check = || {
+            let bytes = fs::read(dir.path().join("checks.json")).unwrap();
+            serde_json::from_slice::<BTreeMap<String, String>>(&bytes).unwrap()[&s.id].clone()
+        };
+        let head = "行政區,地址,經度,緯度,備註,設置單位\n";
+        let city = "士林區,士東路,121.54,25.11,,環境保護局\n";
+        let venue = "中山區,站點,121.47,25.02,三處,場域自行設置\n";
+        let fetch = |url: &str, _: &Value| {
+            Ok(sample(&format!(
+                "{head}{}",
+                if url == s.resources["city"] {
+                    city
+                } else {
+                    venue
+                }
+            )))
+        };
+        let path = dir.path().join(format!("{}.json", s.id));
+        let status = || {
+            serde_json::from_slice::<Value>(&fs::read(&report).unwrap()).unwrap()["sources"][&s.id]
+                .clone()
+        };
+        refresh_sources(&reg, dir.path(), &report, &fetch, "2026-01-01T00:00:00Z").unwrap();
+        assert_eq!(status()["added"], 2);
+        assert_eq!(last_check(), "2026-01-01T00:00:00Z");
+        let original = fs::read(&path).unwrap();
+        refresh_sources(&reg, dir.path(), &report, &fetch, "2026-01-02T00:00:00Z").unwrap();
+        assert_eq!(status()["status"], "unchanged");
+        assert_eq!(last_check(), "2026-01-02T00:00:00Z");
+        assert_eq!(original, fs::read(&path).unwrap());
+        let partial = |url: &str, _: &Value| {
+            if url == s.resources["city"] {
+                Ok(sample(&format!(
+                    "{head}{}",
+                    city.replace("士東路", "市區道路")
+                )))
+            } else {
+                bail!("failed second resource")
+            }
+        };
+        assert!(
+            refresh_sources(&reg, dir.path(), &report, &partial, "2026-01-03T00:00:00Z").is_err()
+        );
+        assert_eq!(last_check(), "2026-01-02T00:00:00Z");
+        assert_eq!(original, fs::read(path).unwrap());
+    }
+    #[test]
+    fn boundary_catalogue_changes_require_review_without_advancing_verification() {
+        let mut reg = registry();
+        reg.source.retain(|s| s.weekly == "release_check");
+        let workspace = tempfile::tempdir().unwrap();
+        let dir = workspace.path().join("snapshots");
+        fs::create_dir(&dir).unwrap();
+        fs::create_dir(workspace.path().join("location")).unwrap();
+        fs::write(
+            workspace.path().join("location/source.toml"),
+            "resource = 'https://www.tgos.tw/%E9%84%89.zip'\npublisher_updated = 2025-12-24",
+        )
+        .unwrap();
+        let report = workspace.path().join("report.json");
+        let test = |url: &str, license: &str, date: &str, stamp: &str| {
+            let response = json!({"success":true,"result":{"datasetId":7441,"license":license,
+                "modifiedDate":date,"distribution":[{"resourceFormat":"SHP","resourceDownloadUrl":url}]}});
+            refresh_sources(
+                &reg,
+                &dir,
+                &report,
+                &|endpoint, _| {
+                    assert_eq!(endpoint, reg.source[0].resources["metadata"]);
+                    Ok(sample(&response.to_string()))
+                },
+                stamp,
+            )
+        };
+        let url = "https://www.tgos.tw/鄉.zip";
+        let current = "2025-12-24 13:40:01";
+        let checked = "2026-12-03T00:00:00Z";
+        test(url, "1", current, checked).unwrap();
+        for (changed, license, date) in [
+            ("https://www.tgos.tw/new.zip", "1", current),
+            (url, "2", current),
+            (url, "1", "2026-12-04 10:00:00"),
+        ] {
+            assert!(test(changed, license, date, "2026-12-10T00:00:00Z").is_err());
+            let status: Value = serde_json::from_slice(&fs::read(&report).unwrap()).unwrap();
+            let checks: Value =
+                serde_json::from_slice(&fs::read(dir.join("checks.json")).unwrap()).unwrap();
+            assert_eq!(
+                status["sources"]["nlsc-township-boundaries"]["status"],
+                "review_required"
+            );
+            assert_eq!(checks["nlsc-township-boundaries"], checked);
+        }
+    }
+
+    #[test]
+    fn disabled_and_withdrawn_do_not_touch_network() {
+        let mut reg = registry();
+        let dir = tempfile::tempdir().unwrap();
+        reg.access.get_mut("taipei_open").unwrap().automated = "withdrawn".into();
+        let calls = Cell::new(0);
+        for s in reg.source.iter().filter(|s| !reg.eligible(s)) {
+            let report = import(
+                &reg,
+                s,
+                dir.path(),
+                &|_, _| {
+                    calls.set(calls.get() + 1);
+                    bail!("unreachable")
+                },
+                "",
+            )
+            .unwrap();
+            assert_eq!(report["status"], "skipped");
+        }
+        assert_eq!(calls.get(), 0);
+        assert_eq!(fs::read_dir(dir).unwrap().count(), 0);
+    }
+    #[test]
+    fn gps_health_contains_no_vehicle_rows() {
+        let reg = registry();
+        let s = reg
+            .source
+            .iter()
+            .find(|s| s.weekly == "health_check")
+            .unwrap();
+        let dir = tempfile::tempdir().unwrap();
+        let header = "lineid,car,time,latitude,longitude\n";
+        for (row, status) in [
+            ("", "valid_empty"),
+            (
+                "123,ABC-1234,2026/12/03 12:35:00,25.01,121.48\n",
+                "reporting",
+            ),
+        ] {
+            let v = import(
+                &reg,
+                s,
+                dir.path(),
+                &|_, _| Ok(sample(&format!("{header}{row}"))),
+                "2026-12-03T04:35:00Z",
+            )
+            .unwrap();
+            assert_eq!(v["status"], status);
+            assert!(!v.to_string().contains("ABC-1234"));
+            assert!(v.get("records").is_none());
+        }
+        assert_eq!(fs::read_dir(dir).unwrap().count(), 0);
+    }
+}

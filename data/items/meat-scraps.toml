@@ -1,0 +1,19 @@
+schema_version = 1
+id = "meat-scraps"
+tags = ["animal-food", "food", "food-scrap", "meat"]
+
+[names]
+en = "Meat scraps"
+zh-Hant-TW = "肉類剩料"
+
+[aliases]
+en = ["raw meat", "cooked meat", "meat trimmings"]
+zh-Hant-TW = ["生肉", "熟肉", "肉屑", "生雞肉", "剩肉"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []
+
+[taiwanese]
+"肉屑" = ["bah-sut"]
+"肉幼仔" = ["bah-iù-á"]

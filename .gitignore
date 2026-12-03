@@ -1,0 +1,9 @@
+/target/
+/dist/
+.DS_Store
+__pycache__/
+/pickup-reminders.sqlite3*
+
+/node_modules/
+/.wrangler/
+/.dev.vars*

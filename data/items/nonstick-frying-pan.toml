@@ -1,0 +1,15 @@
+schema_version = 1
+id = "nonstick-frying-pan"
+tags = ["cookware", "food-preparation", "household-goods", "metal", "metal-wares"]
+
+[names]
+en = "Nonstick frying pan"
+zh-Hant-TW = "不沾鍋"
+
+[aliases]
+en = ["non-stick pan", "nonstick skillet"]
+zh-Hant-TW = ["不沾平底鍋", "不粘鍋", "不黏鍋"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

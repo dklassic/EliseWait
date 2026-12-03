@@ -1,0 +1,99 @@
+name: Validate Elise, Wait!
+on: [pull_request, push, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Test Rust and validate the checked-in catalogue
+        run: |
+          cargo test --locked --workspace --all-features
+          cargo run --locked -p trash-data -- validate
+      - name: Read the locked WebAssembly binding version
+        id: bindings
+        run: |
+          version=$(python3 scripts/wasm-bindgen-version.py)
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      - name: Cache the matching WebAssembly tools
+        id: wasm
+        uses: actions/cache@v4
+        with:
+          path: ~/.cargo/bin/wasm-bindgen*
+          key: wasm-bindgen-tools-ubuntu24-x64-${{ steps.bindings.outputs.version }}
+      - name: Install the WebAssembly test runner and bundler
+        if: steps.wasm.outputs.cache-hit != 'true'
+        run: cargo install --locked wasm-bindgen-cli --version "${{ steps.bindings.outputs.version }}"
+      - name: Run the same search and rule fixtures as WebAssembly in Node
+        env:
+          CARGO_TARGET_WASM32_UNKNOWN_UNKNOWN_RUNNER: wasm-bindgen-test-runner
+        run: cargo test --locked -p trash-core --target wasm32-unknown-unknown --tests
+      - run: npm ci
+      - name: Build the Cloudflare release
+        run: npm run build:cloudflare
+      - name: Test browser journeys and direct GPS lifecycle
+        run: node --test tests/*.test.mjs
+      - name: Exercise the bundled Worker and reminder alarms
+        run: npm run test:cloudflare
+      - uses: actions/upload-artifact@v4
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with:
+          name: verified-site
+          path: dist/
+          retention-days: 1
+          if-no-files-found: error
+
+  deploy:
+    needs: verify
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment: production
+    concurrency:
+      group: cloudflare-production
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with:
+          name: verified-site
+          path: dist/
+      - name: Deploy verified assets and reminder sender
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          VAPID: ${{ secrets.VAPID }}
+        run: |
+          set -euo pipefail
+          current=$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)
+          if [[ "$current" != "$GITHUB_SHA" ]]; then
+            echo "A newer main commit supersedes this release."
+            exit 0
+          fi
+          umask 077
+          secrets_file=$(mktemp --suffix=.json "$RUNNER_TEMP/elise-secrets.XXXXXX")
+          trap 'rm -f "$secrets_file"' EXIT
+          node cloudflare/deploy-secrets.mjs "$secrets_file"
+          export WRANGLER_OUTPUT_FILE_PATH="$RUNNER_TEMP/wrangler-output.ndjson"
+          npm run deploy -- --secrets-file "$secrets_file"
+          site=$(jq -ers '[.[] | select(.type == "deploy") | .targets[] | select(test("^https://[a-z0-9.-]+[.]workers[.]dev$"))] | last' "$WRANGLER_OUTPUT_FILE_PATH")
+          curl -fsS --retry 5 --retry-all-errors "$site/" -o "$RUNNER_TEMP/live-index.html"
+          cmp dist/index.html "$RUNNER_TEMP/live-index.html"
+          curl -fsS --retry 5 --retry-all-errors "$site/api/reminders/key" | jq -e --arg key "$(jq -r .publicKey <<< "$VAPID")" '.key == $key'
+          echo "Deployed and checked [$site]($site)." >> "$GITHUB_STEP_SUMMARY"

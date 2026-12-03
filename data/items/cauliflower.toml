@@ -1,0 +1,23 @@
+schema_version = 1
+id = "cauliflower"
+tags = ["food", "food-scrap", "raw-vegetables", "vegetable"]
+
+[names]
+en = "Cauliflower"
+zh-Hant-TW = "白花椰菜"
+
+[aliases]
+en = ["cauliflower florets"]
+zh-Hant-TW = ["白花菜", "花椰菜"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []
+
+[taiwanese]
+"花仔菜" = ["hue-á-tshài"]
+"花菜" = ["hue-tshài"]
+"菜花" = ["tshài-hue"]
+
+[hakka]
+"花菜" = ["fa24 coi55", "fa53 coi11", "fa33 coi53", "fa11 coi53", "fa11 coi31"]

@@ -1,0 +1,310 @@
+area = "kaohsiung"
+reviewed = 2026-12-03
+verdicts_from = 2026-12-03
+
+[[choice]]
+id = "paper"
+tags = ["paper"]
+label = { zh-Hant-TW = "紙張或淋膜紙容器", en = "Paper or a lined container" }
+source_url = "https://recycle.ksepb.kcg.gov.tw/StaticPage/classify"
+
+[[choice]]
+id = "plain-paper"
+tags = ["paper", "plain-paper", "printed-material"]
+parent = "paper"
+label = { zh-Hant-TW = "報紙、書籍或純紙板", en = "A newspaper, book or plain cardboard" }
+guidance = { zh-Hant-TW = "拆除塑膠套與釘書針，將乾淨廢紙捆好交回收車。油污紙、蠟紙及用過的衛生紙請勿混入。", en = "Remove plastic covers and staples. Bundle clean waste paper and give it to the recycling crew. Keep oily paper, wax paper and used tissues out of the bundle." }
+source_url = "https://recycle.ksepb.kcg.gov.tw/StaticPage/classify"
+action = "trucks"
+stream = "recycling"
+listed_items = ["newspaper", "book"]
+match_tags = ["plain-paper"]
+
+[[choice]]
+id = "paper-container"
+tags = ["paper", "paper-tableware", "food-packaging"]
+parent = "paper"
+label = { zh-Hant-TW = "外帶紙杯或紙餐盒", en = "A takeaway paper cup or food box" }
+guidance = { zh-Hant-TW = "倒清內容物，擦掉或沖掉剩食。淋膜紙杯、紙餐盒與普通廢紙分開，按容器類交回收車。", en = "Empty the contents and wipe or rinse away food. Hand lined cups and food boxes to the crew with containers, keeping plain paper separate." }
+source_url = "https://recycle.ksepb.kcg.gov.tw/StaticPage/classify"
+action = "trucks"
+stream = "recycling"
+listed_items = ["paper-cup", "paper-lunch-box"]
+match_tags = ["paper-tableware", "drink-cartons"]
+
+[[choice]]
+id = "food"
+tags = ["food"]
+label = { zh-Hant-TW = "剩食、骨頭或殼", en = "Leftovers, bones or shells" }
+source_url = "https://ksepb.kcg.gov.tw/staticpage/management07"
+
+[[choice]]
+id = "food-cooked"
+tags = ["food", "meat"]
+parent = "food"
+label = { zh-Hant-TW = "煮熟的飯麵、肉或海鮮", en = "Cooked rice, noodles, meat or seafood" }
+guidance = { zh-Hant-TW = "飯麵、豆腐、奶粉、肉類及蝦殼列於熟廚餘。瀝水並挑出包材、免洗餐具與粽葉。", en = "Put rice, noodles, tofu, milk powder, meat and shrimp shells in the cooked-food bin. Drain and remove wrappers, utensils and dumpling leaves." }
+source_url = "https://ksepb.kcg.gov.tw/staticpage/management07"
+action = "trucks"
+stream = "food"
+listed_items = ["cooked-rice", "noodles", "shrimp-shell", "milk-powder", "tofu"]
+items = ["meat-scraps"]
+
+[[choice]]
+id = "food-raw"
+tags = ["food", "fruit-peel", "shells", "bones", "seafood-shell"]
+parent = "food"
+label = { zh-Hant-TW = "果皮、動物骨頭、蟹殼或蛤殼", en = "Peel, animal bones, crab or clam shells" }
+guidance = { zh-Hant-TW = "依市府生廚餘表，禽畜魚骨、蟹殼、蛤殼、蚵殼、蛋殼、花生殼、筍殼、榴槤殼及椰子殼皆可交生廚餘桶。瀝水後倒入。", en = "Drain bones and shells for the raw-food bin. The city accepts fish and livestock bones, oyster, clam and crab shells, eggshells, peanut shells, bamboo shoot husks, coconut and durian husks." }
+source_url = "https://ksepb.kcg.gov.tw/staticpage/management07"
+action = "trucks"
+stream = "food"
+listed_items = ["animal-bones", "fish-bones", "crab-shell", "clam-shell", "oyster-shell", "eggshell", "bamboo-shoot-husk", "peanut-shell", "coconut-shell", "durian-rind"]
+
+[[choice]]
+id = "plastic"
+tags = ["plastic"]
+label = { zh-Hant-TW = "塑膠瓶、食品包裝或保麗龍容器", en = "Plastic packaging or a foam container" }
+source_url = "https://recycle.ksepb.kcg.gov.tw/StaticPage/classify"
+
+[[choice]]
+id = "plastic-container"
+tags = ["plastic", "rigid-packaging", "container"]
+parent = "plastic"
+label = { zh-Hant-TW = "塑膠瓶罐", en = "A plastic bottle or container" }
+guidance = { zh-Hant-TW = "將塑膠容器與一般垃圾分開，在資源回收日交清潔隊或送到有收受的容器回收點。", en = "Set plastic bottles and containers aside for the cleaning crew on a recycling day, or take them to a collection point accepting containers." }
+source_url = "https://recycle.ksepb.kcg.gov.tw/StaticPage/classify"
+action = "trucks"
+stream = "recycling"
+items = ["pudding-cup"]
+match_tags = ["plastic-bottles", "plastic-trays"]
+
+[[choice]]
+id = "foam-food-tray"
+tags = ["foam", "food-packaging"]
+parent = "plastic"
+label = { zh-Hant-TW = "保麗龍生鮮托盤或餐碗", en = "A foam food tray or bowl" }
+guidance = { zh-Hant-TW = "洗去食物殘渣，將乾淨的保麗龍餐具或生鮮托盤交回收車或有收受的販售點。", en = "Rinse off the food and give the clean foam tray, bowl or takeaway dish to the recycling truck or an accepting shop." }
+source_url = "https://recycle.ksepb.kcg.gov.tw/StaticPage/classify"
+action = "trucks"
+stream = "recycling"
+listed_items = ["foam-food-tray"]
+
+[[choice]]
+id = "batteries"
+tags = ["batteries", "energy-storage"]
+label = { zh-Hant-TW = "家用電池", en = "A household battery" }
+guidance = { zh-Hant-TW = "廢電池交資源回收車，也可投入超商、超市等販售點的廢電池回收筒。", en = "Hand spent cells to the recycling crew or use a battery collection bin in a convenience store, supermarket or participating shop." }
+source_url = "https://recycle.ksepb.kcg.gov.tw/StaticPage/classify"
+action = "trucks"
+stream = "recycling"
+match_tags = ["batteries"]
+
+[[choice]]
+id = "mixed-material"
+tags = ["household-goods"]
+label = { zh-Hant-TW = "由數種材質組成的物品", en = "Something made from several materials" }
+guidance = { zh-Hant-TW = "先分開可拆的零件。例如雨傘拆開傘布與手把後，金屬傘骨可交回收車。", en = "Separate parts that come apart easily. For example, the metal frame of an umbrella can go to the recycling truck once separated from the fabric and handle." }
+source_url = "https://recycle.ksepb.kcg.gov.tw/StaticPage/classify"
+action = "trucks"
+stream = "recycling"
+listed_items = ["umbrella-frame"]
+
+[[choice]]
+id = "bulky"
+tags = ["furniture", "home-furnishing"]
+label = { zh-Hant-TW = "大型家戶家具或床墊", en = "Large household furniture or a mattress" }
+guidance = { zh-Hant-TW = "市府列沙發、床組、桌椅及木櫃為大型物件。床墊屬床組類，先電洽所在地清潔隊說明種類，確認收運地點、時間與費用。", en = "The city lists sofas, bed sets, tables, chairs and cabinets as bulky items. For a mattress, identify the type when calling the district crew and confirm the time, place and any charges." }
+source_url = "https://ksepb.kcg.gov.tw/StaticPage/management06"
+action = "bulky"
+stream = "bulky"
+match_tags = ["furniture"]
+action_kind = "booking"
+items = ["mattress"]
+
+[[choice]]
+id = "fruit-residue"
+tags = ["food", "fruit-parts", "plant-fiber"]
+parent = "food"
+label = { zh-Hant-TW = "水果、果核與植物殘渣", en = "Fruit, pits and plant residues" }
+guidance = { zh-Hant-TW = "柚皮、橘皮、西瓜皮、芒果核、鳳梨冠芽及玉米芯進生廚餘。茶葉、咖啡渣可收，甘蔗渣先剪短。", en = "The raw bin takes fruit peels and pits, pineapple crowns, corncobs and plant trimmings. Empty out tea and coffee grounds. Cut cane pulp short." }
+source_url = "https://ksepb.kcg.gov.tw/staticpage/management07"
+stream = "food"
+listed_items = ["pomelo-peel", "banana-peel", "orange-peel", "watermelon-rind", "mango-stone", "corn-cob", "pineapple-crown", "tea-leaves", "coffee-grounds", "sugarcane-pulp"]
+items = ["corn-husk"]
+match_tags = ["soft-fruit", "raw-leaves"]
+
+[[choice]]
+id = "food-exclusions"
+tags = ["food", "plant-fiber"]
+parent = "food"
+label = { zh-Hant-TW = "粽葉及茶包袋", en = "Dumpling leaves and empty tea bags" }
+guidance = { zh-Hant-TW = "粽葉拆下，茶葉倒出後將茶包袋放一般垃圾。", en = "Remove dumpling leaves. Empty tea leaves into the raw bin and put the bag and dumpling leaves in general garbage." }
+source_url = "https://ksepb.kcg.gov.tw/staticpage/management07"
+stream = "general"
+listed_items = ["dumpling-leaf", "tea-bag"]
+
+[[choice]]
+id = "used-paper"
+tags = ["paper", "personal-care", "hygiene-products"]
+parent = "paper"
+label = { zh-Hant-TW = "不能再生的紙與衛生用品", en = "Non-recyclable paper and hygiene waste" }
+guidance = { zh-Hant-TW = "蠟紙、複寫紙、護膜紙、紙尿片及使用過的衛生紙均不能混入廢紙。放一般垃圾。", en = "Use general garbage for waxed, carbon and plastic-laminated paper, diapers and used tissues. These cannot be pulped with wastepaper." }
+source_url = "https://recycle.ksepb.kcg.gov.tw/StaticPage/classify"
+stream = "general"
+listed_items = ["waxed-paper", "carbon-paper", "diaper", "tissue", "laminated-paper"]
+
+[[choice]]
+id = "metal-glassware"
+tags = ["container", "glass", "metal"]
+label = { zh-Hant-TW = "金屬罐與玻璃製品", en = "Metal cans and glass items" }
+source_url = "https://recycle.ksepb.kcg.gov.tw/StaticPage/classify"
+
+[[choice]]
+id = "metal-and-glass"
+tags = ["container", "bottle", "glass", "metal"]
+parent = "metal-glassware"
+label = { zh-Hant-TW = "玻璃瓶罐與鐵鋁罐", en = "Glass bottles and metal cans" }
+guidance = { zh-Hant-TW = "倒空後依金屬、玻璃容器分類回收。", en = "Empty bottles and cans and sort them according to their glass or metal container material." }
+source_url = "https://recycle.ksepb.kcg.gov.tw/StaticPage/classify"
+stream = "recycling"
+match_tags = ["food-glass-bottles", "metal-cans"]
+
+[[choice]]
+id = "electronics-lighting"
+tags = ["electronics", "lighting", "appliance"]
+label = { zh-Hant-TW = "燈具、家電與資訊用品", en = "Lamps, appliances and computer equipment" }
+source_url = "https://recycle.ksepb.kcg.gov.tw/StaticPage/classify"
+
+[[choice]]
+id = "booked-electronics"
+tags = ["electronics", "appliance"]
+parent = "electronics-lighting"
+label = { zh-Hant-TW = "家電、電腦與印表機", en = "Appliances, computers and printers" }
+guidance = { zh-Hant-TW = "聯絡所在地清潔隊，約定電器或資訊物品的收運時間與地點。", en = "The city offers collection by arrangement for the listed appliances and computer equipment. Agree on the handover time and place with the crew." }
+source_url = "https://recycle.ksepb.kcg.gov.tw/StaticPage/classify"
+stream = "recycling"
+listed_items = ["refrigerator", "washing-machine", "air-conditioner", "television", "electric-fan", "desktop-computer", "laptop", "printer", "keyboard", "computer-monitor"]
+action_kind = "booking"
+
+[[choice]]
+id = "lights"
+tags = ["lighting"]
+parent = "electronics-lighting"
+label = { zh-Hant-TW = "燈管與燈泡", en = "Lamps and tubes" }
+guidance = { zh-Hant-TW = "維持完整、包好防撞，交回收車或販售燈具的回收點。", en = "Protect the lamp from breakage, then give it to the recycling crew or an accepting lighting retailer." }
+source_url = "https://recycle.ksepb.kcg.gov.tw/StaticPage/classify"
+stream = "recycling"
+match_tags = ["lamps"]
+
+[[choice]]
+id = "discs-phones"
+tags = ["electronics", "optical-media", "communication-equipment"]
+parent = "electronics-lighting"
+label = { zh-Hant-TW = "手機與光碟", en = "Mobile phones and optical discs" }
+guidance = { zh-Hant-TW = "市府將光碟片與廢手機列為資收日交回收車的物品。", en = "Give mobile phones and optical discs to the recycling truck on a recycling day." }
+source_url = "https://recycle.ksepb.kcg.gov.tw/StaticPage/classify"
+stream = "recycling"
+listed_items = ["mobile-phone", "compact-disc"]
+
+[[choice]]
+id = "clothes"
+tags = ["clothing", "textile"]
+label = { zh-Hant-TW = "乾淨可穿的衣服", en = "Clean wearable clothes" }
+guidance = { zh-Hant-TW = "洗淨後打包交回收人員或投入核准的舊衣回收箱。", en = "Wash and bag wearable clothes and hand them to the recycling crew or a licensed clothing bin." }
+source_url = "https://recycle.ksepb.kcg.gov.tw/StaticPage/classify"
+stream = "recycling"
+match_tags = ["wearable-clothes"]
+condition = "wearable"
+condition_names = { zh-Hant-TW = "乾淨可穿", en = "Clean and wearable" }
+
+[[choice]]
+id = "excluded-glass"
+tags = ["glass", "ceramic"]
+parent = "metal-glassware"
+label = { zh-Hant-TW = "魚缸、特殊玻璃與陶瓷", en = "Aquariums, special glass and ceramics" }
+guidance = { zh-Hant-TW = "魚缸、安全玻璃與陶瓷屬不可回收物。以報紙或紙板包妥，向資源回收車隊員說明並直接交付。", en = "The city excludes aquariums, safety glass and ceramics from ordinary recycling. Wrap them in paper or cardboard and hand them directly to the recycling-truck crew for separate handling." }
+source_url = "https://recycle.ksepb.kcg.gov.tw/Announcement/bulletin?PageType=1&SiteDirectory=recycle&id=644b2e74-cb2d-47b6-974f-830f04bf2143"
+stream = "general"
+listed_items = ["glass-aquarium"]
+match_tags = ["ceramic"]
+action_kind = "consult"
+
+[[choice]]
+id = "ordinary-glass"
+tags = ["glass", "tableware"]
+parent = "metal-glassware"
+label = { zh-Hant-TW = "一般玻璃杯碗盤", en = "Ordinary glass cups, bowls and plates" }
+guidance = { zh-Hant-TW = "普通玻璃杯、碗、盤列於回收項目。與瓶類分開整理並沖淨，玻璃材質如有特殊加工先告知隊員。", en = "The city lists ordinary glass cups, bowls and plates for recycling. Rinse and keep them separate from bottles. Identify any special glass treatment to the crew." }
+source_url = "https://ksepb.kcg.gov.tw/StaticPage/management06"
+stream = "recycling"
+listed_items = ["glass-tableware"]
+
+[[choice]]
+id = "computer-peripherals"
+tags = ["electronics", "computer-accessory", "electrical-accessory"]
+parent = "electronics-lighting"
+label = { zh-Hant-TW = "電腦周邊與手機充電器", en = "Computer peripherals and phone chargers" }
+guidance = { zh-Hant-TW = "手冊列滑鼠、主機板、硬碟、平板、手機及其充電器為可回收資訊用品。", en = "The city handbook lists mice, motherboards, drives, tablets, phones and phone chargers with recyclable computer equipment." }
+source_url = "https://recycle.ksepb.kcg.gov.tw/Announcement/bulletin?PageType=1&SiteDirectory=recycle&id=644b2e74-cb2d-47b6-974f-830f04bf2143"
+stream = "recycling"
+listed_items = ["mouse", "computer-motherboard", "hard-drive", "tablet", "phone-charger"]
+
+[[choice]]
+id = "plastics-rigid"
+tags = ["plastic"]
+parent = "plastic"
+label = { zh-Hant-TW = "塑膠水管、塑膠花盆與臉盆", en = "Plastic pipe, plant pots and basins" }
+guidance = { zh-Hant-TW = "塑膠管、花盆、臉盆及保鮮盒列於塑膠類。先清空、清潔，管材須去除異材質配件。", en = "The city lists plastic pipe, flowerpots, basins and storage boxes. Empty and clean them and remove fittings made from a different material." }
+source_url = "https://recycle.ksepb.kcg.gov.tw/StaticPage/table?SiteDirectory=recycle"
+stream = "recycling"
+listed_items = ["plastic-flowerpot", "washbasin"]
+items = ["plastic-hose", "plastic-storage-box"]
+
+[[choice]]
+id = "rainwear-and-film"
+tags = ["clothing", "footwear", "film", "rubber"]
+parent = "plastic"
+label = { zh-Hant-TW = "雨衣、雨鞋與薄膜", en = "Rainwear, boots and film" }
+guidance = { zh-Hant-TW = "市回收表排除雨衣、雨鞋、保鮮膜、膠帶及橡膠製品，交一般垃圾。", en = "The city excludes rainwear, rain boots, cling film, tape and rubber articles from plastics recycling. Use general garbage." }
+source_url = "https://recycle.ksepb.kcg.gov.tw/StaticPage/table?SiteDirectory=recycle"
+stream = "general"
+listed_items = ["raincoat", "rain-boots", "plastic-cling-film", "packing-tape"]
+match_tags = ["rubber"]
+items = ["plastic-cup-sealing-film"]
+
+[[choice]]
+id = "clean-bags"
+tags = ["plastic", "bags", "flexible-packaging"]
+parent = "plastic"
+label = { zh-Hant-TW = "乾淨塑膠袋", en = "Clean plastic bags" }
+guidance = { zh-Hant-TW = "可回收的塑膠類包括乾淨塑膠袋，清空單一材質袋再交付。", en = "The city’s plastics list accepts clean bags. Empty a single-material bag before recycling it." }
+source_url = "https://recycle.ksepb.kcg.gov.tw/StaticPage/table?SiteDirectory=recycle"
+stream = "recycling"
+listed_items = ["plastic-bag"]
+condition = "clean"
+condition_names = { zh-Hant-TW = "乾淨單一材質", en = "Clean and single-material" }
+
+[[choice]]
+id = "clean-straw"
+tags = ["plastic", "food-utensil"]
+parent = "plastic"
+label = { zh-Hant-TW = "乾淨塑膠吸管", en = "Clean plastic straws" }
+guidance = { zh-Hant-TW = "市環保局 2026 年 9 月發行的分類手冊將乾淨吸管列入塑膠類回收。先將吸管與飲料杯分開。", en = "The city’s September 2026 handbook includes clean straws in plastic recycling. Remove the straw from its cup before handover." }
+source_url = "https://recycle.ksepb.kcg.gov.tw/Announcement/bulletin?PageType=1&SiteDirectory=recycle&id=644b2e74-cb2d-47b6-974f-830f04bf2143"
+stream = "recycling"
+listed_items = ["plastic-straw"]
+condition = "clean"
+condition_names = { zh-Hant-TW = "乾淨單一材質", en = "Clean and single-material" }
+
+[[choice]]
+id = "dirty-straw"
+tags = ["plastic", "food-utensil"]
+parent = "plastic"
+label = { zh-Hant-TW = "沾污塑膠吸管", en = "Soiled plastic straws" }
+guidance = { zh-Hant-TW = "塑膠回收所列的吸管須乾淨；仍有油污或飲料殘渣的吸管不符條件，交一般垃圾。", en = "The handbook requires a clean straw for recycling. Bag a straw that remains greasy or contains residue with general garbage." }
+source_url = "https://recycle.ksepb.kcg.gov.tw/Announcement/bulletin?PageType=1&SiteDirectory=recycle&id=644b2e74-cb2d-47b6-974f-830f04bf2143"
+stream = "general"
+items = ["plastic-straw"]
+condition = "dirty"
+condition_names = { zh-Hant-TW = "髒污或有殘渣", en = "Soiled or containing residues" }

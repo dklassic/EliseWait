@@ -1,0 +1,22 @@
+schema_version = 1
+id = "sofa"
+tags = ["furniture", "home-furnishing", "household-goods"]
+
+[names]
+en = "Sofa"
+zh-Hant-TW = "沙發"
+
+[aliases]
+en = ["couch", "sofa bed", "sofas"]
+zh-Hant-TW = ["沙發椅"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []
+
+[taiwanese]
+"膨椅" = ["phòng-í"]
+
+[hakka]
+"膨椅" = ["pong31 rhi31"]
+"膨凳" = ["pong55 den55", "pong11 den11", "pong53 den53"]

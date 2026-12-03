@@ -1,0 +1,15 @@
+schema_version = 1
+id = "metal-fork"
+tags = ["food-utensil", "household-goods", "metal", "metal-wares", "tableware"]
+
+[names]
+en = "Metal fork"
+zh-Hant-TW = "金屬叉子"
+
+[aliases]
+en = ["steel fork"]
+zh-Hant-TW = ["鐵叉子", "不鏽鋼叉子"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

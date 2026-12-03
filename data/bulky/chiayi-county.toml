@@ -1,0 +1,202 @@
+area = "chiayi-county"
+reviewed = "2026-12-03"
+sources = [
+  "https://puzi.cyhg.gov.tw/cp.aspx?n=9879",
+  "https://data.moenv.gov.tw/dataset/detail/WR_S_04",
+  "https://oaout.moenv.gov.tw/law/LawContent.aspx?id=FL015638",
+]
+prepare = { zh-Hant-TW = "先列出廢家具等物品的名稱與數量，備妥地址及聯絡方式，再聯絡所在地的鄉鎮市清潔隊。", en = "List the items and quantities and have the pickup address and contact details ready when you call your township or city cleaning team." }
+pickup = { zh-Hant-TW = "向清潔隊確認是否受理、費用、清運時間及放置地點，依約定時間再搬出。", en = "Confirm which items the crew can collect, any fees, the time and the placement location. Put the items out at the agreed time." }
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "朴子市清潔隊", en = "Puzi City cleaning team" }
+detail = { zh-Hant-TW = "朴子市清潔隊辦理家戶巨大垃圾清除，請提供地址及家具清單，詢問清運安排。", en = "Call the Puzi crew, which handles household bulky waste, with your address and furniture list." }
+target = "tel:+88653706495"
+district = "朴子市"
+district_en = "Puzi City"
+phone_display = "05-370-6495"
+source_url = "https://puzi.cyhg.gov.tw/cp.aspx?n=9879"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "太保市清潔隊", en = "Taibao City cleaning team" }
+detail = { zh-Hant-TW = "向所在地清潔隊確認是否收受該物品、費用及清運安排。", en = "Ask the local cleaning team whether it accepts your items, what it charges and how to arrange collection." }
+target = "tel:+88653716000"
+district = "太保市"
+district_en = "Taibao City"
+phone_display = "05-371-6000"
+source_url = "https://data.moenv.gov.tw/dataset/detail/WR_S_04"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "布袋鎮清潔隊", en = "Budai Township cleaning team" }
+detail = { zh-Hant-TW = "向所在地清潔隊確認是否收受該物品、費用及清運安排。", en = "Ask the local cleaning team whether it accepts your items, what it charges and how to arrange collection." }
+target = "tel:+88653477276"
+district = "布袋鎮"
+district_en = "Budai Township"
+phone_display = "05-347-7276"
+source_url = "https://data.moenv.gov.tw/dataset/detail/WR_S_04"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "大林鎮清潔隊", en = "Dalin Township cleaning team" }
+detail = { zh-Hant-TW = "向所在地清潔隊確認是否收受該物品、費用及清運安排。", en = "Ask the local cleaning team whether it accepts your items, what it charges and how to arrange collection." }
+target = "tel:+88652641671"
+district = "大林鎮"
+district_en = "Dalin Township"
+phone_display = "05-264-1671"
+source_url = "https://data.moenv.gov.tw/dataset/detail/WR_S_04"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "民雄鄉清潔隊", en = "Minxiong Township cleaning team" }
+detail = { zh-Hant-TW = "向所在地清潔隊確認是否收受該物品、費用及清運安排。", en = "Ask the local cleaning team whether it accepts your items, what it charges and how to arrange collection." }
+target = "tel:+88652267214"
+district = "民雄鄉"
+district_en = "Minxiong Township"
+phone_display = "05-226-7214"
+source_url = "https://data.moenv.gov.tw/dataset/detail/WR_S_04"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "溪口鄉清潔隊", en = "Xikou Township cleaning team" }
+detail = { zh-Hant-TW = "向所在地清潔隊確認是否收受該物品、費用及清運安排。", en = "Ask the local cleaning team whether it accepts your items, what it charges and how to arrange collection." }
+target = "tel:+88652697607"
+district = "溪口鄉"
+district_en = "Xikou Township"
+phone_display = "05-269-7607"
+source_url = "https://data.moenv.gov.tw/dataset/detail/WR_S_04"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "新港鄉清潔隊", en = "Xingang Township cleaning team" }
+detail = { zh-Hant-TW = "向所在地清潔隊確認是否收受該物品、費用及清運安排。", en = "Ask the local cleaning team whether it accepts your items, what it charges and how to arrange collection." }
+target = "tel:+88653742104;ext=161"
+district = "新港鄉"
+district_en = "Xingang Township"
+phone_display = "05-374-2104 #161"
+source_url = "https://data.moenv.gov.tw/dataset/detail/WR_S_04"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "六腳鄉清潔隊", en = "Liujiao Township cleaning team" }
+detail = { zh-Hant-TW = "向所在地清潔隊確認是否收受該物品、費用及清運安排。", en = "Ask the local cleaning team whether it accepts your items, what it charges and how to arrange collection." }
+target = "tel:+88653709365"
+district = "六腳鄉"
+district_en = "Liujiao Township"
+phone_display = "05-370-9365"
+source_url = "https://data.moenv.gov.tw/dataset/detail/WR_S_04"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "東石鄉清潔隊", en = "Dongshi Township cleaning team" }
+detail = { zh-Hant-TW = "向所在地清潔隊確認是否收受該物品、費用及清運安排。", en = "Ask the local cleaning team whether it accepts your items, what it charges and how to arrange collection." }
+target = "tel:+88653791637"
+district = "東石鄉"
+district_en = "Dongshi Township"
+phone_display = "05-379-1637"
+source_url = "https://data.moenv.gov.tw/dataset/detail/WR_S_04"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "義竹鄉清潔隊", en = "Yizhu Township cleaning team" }
+detail = { zh-Hant-TW = "向所在地清潔隊確認是否收受該物品、費用及清運安排。", en = "Ask the local cleaning team whether it accepts your items, what it charges and how to arrange collection." }
+target = "tel:+88653413512;ext=131"
+district = "義竹鄉"
+district_en = "Yizhu Township"
+phone_display = "05-341-3512 #131"
+source_url = "https://data.moenv.gov.tw/dataset/detail/WR_S_04"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "鹿草鄉清潔隊", en = "Lucao Township cleaning team" }
+detail = { zh-Hant-TW = "向所在地清潔隊確認是否收受該物品、費用及清運安排。", en = "Ask the local cleaning team whether it accepts your items, what it charges and how to arrange collection." }
+target = "tel:+88653752711;ext=31"
+district = "鹿草鄉"
+district_en = "Lucao Township"
+phone_display = "05-375-2711 #31"
+source_url = "https://data.moenv.gov.tw/dataset/detail/WR_S_04"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "水上鄉清潔隊", en = "Shuishang Township cleaning team" }
+detail = { zh-Hant-TW = "向所在地清潔隊確認是否收受該物品、費用及清運安排。", en = "Ask the local cleaning team whether it accepts your items, what it charges and how to arrange collection." }
+target = "tel:+88652680387"
+district = "水上鄉"
+district_en = "Shuishang Township"
+phone_display = "05-268-0387"
+source_url = "https://data.moenv.gov.tw/dataset/detail/WR_S_04"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "中埔鄉清潔隊", en = "Zhongpu Township cleaning team" }
+detail = { zh-Hant-TW = "向所在地清潔隊確認是否收受該物品、費用及清運安排。", en = "Ask the local cleaning team whether it accepts your items, what it charges and how to arrange collection." }
+target = "tel:+88652530353"
+district = "中埔鄉"
+district_en = "Zhongpu Township"
+phone_display = "05-253-0353"
+source_url = "https://data.moenv.gov.tw/dataset/detail/WR_S_04"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "竹崎鄉清潔隊", en = "Zhuqi Township cleaning team" }
+detail = { zh-Hant-TW = "向所在地清潔隊確認是否收受該物品、費用及清運安排。", en = "Ask the local cleaning team whether it accepts your items, what it charges and how to arrange collection." }
+target = "tel:+88652611010;ext=205"
+district = "竹崎鄉"
+district_en = "Zhuqi Township"
+phone_display = "05-261-1010 #205"
+source_url = "https://data.moenv.gov.tw/dataset/detail/WR_S_04"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "梅山鄉清潔隊", en = "Meishan Township cleaning team" }
+detail = { zh-Hant-TW = "向所在地清潔隊確認是否收受該物品、費用及清運安排。", en = "Ask the local cleaning team whether it accepts your items, what it charges and how to arrange collection." }
+target = "tel:+88652620234"
+district = "梅山鄉"
+district_en = "Meishan Township"
+phone_display = "05-262-0234"
+source_url = "https://data.moenv.gov.tw/dataset/detail/WR_S_04"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "番路鄉清潔隊", en = "Fanlu Township cleaning team" }
+detail = { zh-Hant-TW = "向所在地清潔隊確認是否收受該物品、費用及清運安排。", en = "Ask the local cleaning team whether it accepts your items, what it charges and how to arrange collection." }
+target = "tel:+88652591124"
+district = "番路鄉"
+district_en = "Fanlu Township"
+phone_display = "05-259-1124"
+source_url = "https://data.moenv.gov.tw/dataset/detail/WR_S_04"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "大埔鄉清潔隊", en = "Dapu Township cleaning team" }
+detail = { zh-Hant-TW = "向所在地清潔隊確認是否收受該物品、費用及清運安排。", en = "Ask the local cleaning team whether it accepts your items, what it charges and how to arrange collection." }
+target = "tel:+88652521310;ext=43"
+district = "大埔鄉"
+district_en = "Dapu Township"
+phone_display = "05-252-1310 #43"
+source_url = "https://data.moenv.gov.tw/dataset/detail/WR_S_04"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "阿里山鄉清潔隊", en = "Alishan Township cleaning team" }
+detail = { zh-Hant-TW = "向所在地清潔隊確認是否收受該物品、費用及清運安排。", en = "Ask the local cleaning team whether it accepts your items, what it charges and how to arrange collection." }
+target = "tel:+88652562547;ext=160"
+district = "阿里山鄉"
+district_en = "Alishan Township"
+phone_display = "05-256-2547 #160"
+source_url = "https://data.moenv.gov.tw/dataset/detail/WR_S_04"
+
+[[channel]]
+kind = "directory"
+label = { zh-Hant-TW = "查清潔隊聯絡資料", en = "Find a cleaning team" }
+detail = { zh-Hant-TW = "在環境部的資料預覽中依縣市篩選「嘉義縣」，查詢各鄉鎮市的清潔隊。", en = "In the Ministry of Environment directory, filter the county field to 嘉義縣 (Chiayi County) for local cleaning team contacts." }
+target = "https://data.moenv.gov.tw/dataset/detail/WR_S_04"
+source_url = "https://data.moenv.gov.tw/dataset/detail/WR_S_04"
+
+[[item_rule]]
+type = "furniture"
+district = "朴子市"
+guidance = { zh-Hant-TW = "朴子市清潔隊承辦家戶巨大垃圾清除，可提供地址及家具清單，向清潔隊確認受理及時間。", en = "Puzi’s cleaning team handles bulky household items. Give it the address and furniture list to confirm acceptance and collection time." }
+source_url = "https://puzi.cyhg.gov.tw/cp.aspx?n=9879"

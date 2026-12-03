@@ -1,0 +1,291 @@
+area = "changhua"
+reviewed = "2026-12-03"
+sources = [
+  "https://www.changhua.gov.tw/ApplyCleanUp",
+  "https://www.chepb.gov.tw/u4982386534729052667/z4TextList",
+  "https://www.chcg.gov.tw/ch2/print_all.aspx?bull_id=423783",
+]
+prepare = { zh-Hant-TW = "先確認清運地址所屬的鄉鎮市，再列出家具種類、尺寸和數量。彰化市線上表單另須上傳照片。", en = "Identify the city or township that serves the address and list each item, its size and quantity. Changhua City’s form also requires photos." }
+pickup = { zh-Hant-TW = "由所在地公所清潔隊安排。彰化市要先將物品搬到門外、分開資源回收物後再登記，並按通知繳費。其他鄉鎮市請向所屬清潔隊確認排出時間與費用。", en = "The local cleaning team arranges collection. In Changhua City, move items outside the entrance, separate recyclables, then register and pay as instructed. In other townships, confirm placement time and charges with the local team." }
+
+[[channel]]
+kind = "online"
+label = { zh-Hant-TW = "彰化市清運申請表", en = "Changhua City pickup form" }
+detail = { zh-Hant-TW = "填寫地址、照片、品項及數量。費用依品項、尺寸計算。", en = "Enter the address, photos, item types and quantities. The form lists charges by item and size." }
+target = "https://www.changhua.gov.tw/ApplyCleanUp"
+district = "彰化市"
+district_en = "Changhua City"
+source_url = "https://www.changhua.gov.tw/ApplyCleanUp"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "彰化市清潔隊", en = "Changhua City cleaning team" }
+detail = { zh-Hant-TW = "清運登記及繳費問題請撥服務台 9。", en = "Select 9 for pickup registration and payment questions." }
+target = "tel:+88647122288;ext=9"
+district = "彰化市"
+district_en = "Changhua City"
+phone_display = "04-712-2288 轉 9"
+source_url = "https://www.changhua.gov.tw/ApplyCleanUp"
+
+[[channel]]
+kind = "directory"
+label = { zh-Hant-TW = "各鄉鎮市清潔隊電話", en = "Find your local cleaning team" }
+detail = { zh-Hant-TW = "依鄉鎮市查電話，向當地清潔隊預約大型家具清運。", en = "Look up your township and call its crew to arrange bulky furniture pickup." }
+target = "https://www.chepb.gov.tw/u4982386534729052667/z4TextList"
+source_url = "https://www.chepb.gov.tw/u4982386534729052667/z4TextList"
+
+[[channel]]
+kind = "phone"
+district = "芬園鄉"
+district_en = "Fenyuan Township"
+label = { zh-Hant-TW = "芬園鄉清潔隊", en = "Fenyuan cleaning team" }
+detail = { zh-Hant-TW = "說明家具品項與數量，向清潔隊確認受理方式、費用及交付地點。", en = "Describe the furniture and quantity. Ask the team how to register, what it costs and where to leave the items." }
+phone_display = "049-252-7542"
+target = "tel:+886492527542"
+source_url = "https://www.chepb.gov.tw/u4982386534729052667/z4TextList"
+
+[[channel]]
+kind = "phone"
+district = "花壇鄉"
+district_en = "Huatan Township"
+label = { zh-Hant-TW = "花壇鄉清潔隊", en = "Huatan cleaning team" }
+detail = { zh-Hant-TW = "說明家具品項與數量，向清潔隊確認受理方式、費用及交付地點。", en = "Describe the furniture and quantity. Ask the team how to register, what it costs and where to leave the items." }
+phone_display = "04-787-3175"
+target = "tel:+88647873175"
+source_url = "https://www.chepb.gov.tw/u4982386534729052667/z4TextList"
+
+[[channel]]
+kind = "phone"
+district = "秀水鄉"
+district_en = "Xiushui Township"
+label = { zh-Hant-TW = "秀水鄉清潔隊", en = "Xiushui cleaning team" }
+detail = { zh-Hant-TW = "說明家具品項與數量，向清潔隊確認受理方式、費用及交付地點。", en = "Describe the furniture and quantity. Ask the team how to register, what it costs and where to leave the items." }
+phone_display = "04-768-1038"
+target = "tel:+88647681038"
+source_url = "https://www.chepb.gov.tw/u4982386534729052667/z4TextList"
+
+[[channel]]
+kind = "phone"
+district = "鹿港鎮"
+district_en = "Lukang Township"
+label = { zh-Hant-TW = "鹿港鎮清潔隊", en = "Lukang cleaning team" }
+detail = { zh-Hant-TW = "說明家具品項與數量，向清潔隊確認受理方式、費用及交付地點。", en = "Describe the furniture and quantity. Ask the team how to register, what it costs and where to leave the items." }
+phone_display = "04-777-3274"
+target = "tel:+88647773274"
+source_url = "https://www.chepb.gov.tw/u4982386534729052667/z4TextList"
+
+[[channel]]
+kind = "phone"
+district = "福興鄉"
+district_en = "Fuxing Township"
+label = { zh-Hant-TW = "福興鄉清潔隊", en = "Fuxing cleaning team" }
+detail = { zh-Hant-TW = "說明家具品項與數量，向清潔隊確認受理方式、費用及交付地點。", en = "Describe the furniture and quantity. Ask the team how to register, what it costs and where to leave the items." }
+phone_display = "04-770-7030"
+target = "tel:+88647707030"
+source_url = "https://www.chepb.gov.tw/u4982386534729052667/z4TextList"
+
+[[channel]]
+kind = "phone"
+district = "線西鄉"
+district_en = "Xianxi Township"
+label = { zh-Hant-TW = "線西鄉清潔隊", en = "Xianxi cleaning team" }
+detail = { zh-Hant-TW = "說明家具品項與數量，向清潔隊確認受理方式、費用及交付地點。", en = "Describe the furniture and quantity. Ask the team how to register, what it costs and where to leave the items." }
+phone_display = "04-758-0029"
+target = "tel:+88647580029"
+source_url = "https://www.chepb.gov.tw/u4982386534729052667/z4TextList"
+
+[[channel]]
+kind = "phone"
+district = "和美鎮"
+district_en = "Hemei Township"
+label = { zh-Hant-TW = "和美鎮清潔隊", en = "Hemei cleaning team" }
+detail = { zh-Hant-TW = "說明家具品項與數量，向清潔隊確認受理方式、費用及交付地點。", en = "Describe the furniture and quantity. Ask the team how to register, what it costs and where to leave the items." }
+phone_display = "04-735-8519"
+target = "tel:+88647358519"
+source_url = "https://www.chepb.gov.tw/u4982386534729052667/z4TextList"
+
+[[channel]]
+kind = "phone"
+district = "伸港鄉"
+district_en = "Shengang Township"
+label = { zh-Hant-TW = "伸港鄉清潔隊", en = "Shengang cleaning team" }
+detail = { zh-Hant-TW = "說明家具品項與數量，向清潔隊確認受理方式、費用及交付地點。", en = "Describe the furniture and quantity. Ask the team how to register, what it costs and where to leave the items." }
+phone_display = "04-798-0027"
+target = "tel:+88647980027"
+source_url = "https://www.chepb.gov.tw/u4982386534729052667/z4TextList"
+
+[[channel]]
+kind = "phone"
+district = "員林市"
+district_en = "Yuanlin City"
+label = { zh-Hant-TW = "員林市清潔隊", en = "Yuanlin cleaning team" }
+detail = { zh-Hant-TW = "說明家具品項與數量，向清潔隊確認受理方式、費用及交付地點。", en = "Describe the furniture and quantity. Ask the team how to register, what it costs and where to leave the items." }
+phone_display = "04-832-0014"
+target = "tel:+88648320014"
+source_url = "https://www.chepb.gov.tw/u4982386534729052667/z4TextList"
+
+[[channel]]
+kind = "phone"
+district = "社頭鄉"
+district_en = "Shetou Township"
+label = { zh-Hant-TW = "社頭鄉清潔隊", en = "Shetou cleaning team" }
+detail = { zh-Hant-TW = "說明家具品項與數量，向清潔隊確認受理方式、費用及交付地點。", en = "Describe the furniture and quantity. Ask the team how to register, what it costs and where to leave the items." }
+phone_display = "04-872-3220"
+target = "tel:+88648723220"
+source_url = "https://www.chepb.gov.tw/u4982386534729052667/z4TextList?pagen=2"
+
+[[channel]]
+kind = "phone"
+district = "永靖鄉"
+district_en = "Yongjing Township"
+label = { zh-Hant-TW = "永靖鄉清潔隊", en = "Yongjing cleaning team" }
+detail = { zh-Hant-TW = "說明家具品項與數量，向清潔隊確認受理方式、費用及交付地點。", en = "Describe the furniture and quantity. Ask the team how to register, what it costs and where to leave the items." }
+phone_display = "04-824-2339"
+target = "tel:+88648242339"
+source_url = "https://www.chepb.gov.tw/u4982386534729052667/z4TextList?pagen=2"
+
+[[channel]]
+kind = "phone"
+district = "埔心鄉"
+district_en = "Puxin Township"
+label = { zh-Hant-TW = "埔心鄉清潔隊", en = "Puxin cleaning team" }
+detail = { zh-Hant-TW = "說明家具品項與數量，向清潔隊確認受理方式、費用及交付地點。", en = "Describe the furniture and quantity. Ask the team how to register, what it costs and where to leave the items." }
+phone_display = "04-828-0140"
+target = "tel:+88648280140"
+source_url = "https://www.chepb.gov.tw/u4982386534729052667/z4TextList?pagen=2"
+
+[[channel]]
+kind = "phone"
+district = "溪湖鎮"
+district_en = "Xihu Township"
+label = { zh-Hant-TW = "溪湖鎮清潔隊", en = "Xihu cleaning team" }
+detail = { zh-Hant-TW = "說明家具品項與數量，向清潔隊確認受理方式、費用及交付地點。", en = "Describe the furniture and quantity. Ask the team how to register, what it costs and where to leave the items." }
+phone_display = "04-885-2121 #216"
+target = "tel:+88648852121;ext=216"
+source_url = "https://www.chepb.gov.tw/u4982386534729052667/z4TextList?pagen=2"
+
+[[channel]]
+kind = "phone"
+district = "大村鄉"
+district_en = "Dacun Township"
+label = { zh-Hant-TW = "大村鄉清潔隊", en = "Dacun cleaning team" }
+detail = { zh-Hant-TW = "說明家具品項與數量，向清潔隊確認受理方式、費用及交付地點。", en = "Describe the furniture and quantity. Ask the team how to register, what it costs and where to leave the items." }
+phone_display = "04-852-7793"
+target = "tel:+88648527793"
+source_url = "https://www.chepb.gov.tw/u4982386534729052667/z4TextList?pagen=2"
+
+[[channel]]
+kind = "phone"
+district = "埔鹽鄉"
+district_en = "Puyan Township"
+label = { zh-Hant-TW = "埔鹽鄉清潔隊", en = "Puyan cleaning team" }
+detail = { zh-Hant-TW = "說明家具品項與數量，向清潔隊確認受理方式、費用及交付地點。", en = "Describe the furniture and quantity. Ask the team how to register, what it costs and where to leave the items." }
+phone_display = "04-865-2301 #312"
+target = "tel:+88648652301;ext=312"
+source_url = "https://www.chepb.gov.tw/u4982386534729052667/z4TextList?pagen=2"
+
+[[channel]]
+kind = "phone"
+district = "田中鎮"
+district_en = "Tianzhong Township"
+label = { zh-Hant-TW = "田中鎮清潔隊", en = "Tianzhong cleaning team" }
+detail = { zh-Hant-TW = "說明家具品項與數量，向清潔隊確認受理方式、費用及交付地點。", en = "Describe the furniture and quantity. Ask the team how to register, what it costs and where to leave the items." }
+phone_display = "04-876-1417"
+target = "tel:+88648761417"
+source_url = "https://www.chepb.gov.tw/u4982386534729052667/z4TextList?pagen=2"
+
+[[channel]]
+kind = "phone"
+district = "北斗鎮"
+district_en = "Beidou Township"
+label = { zh-Hant-TW = "北斗鎮清潔隊", en = "Beidou cleaning team" }
+detail = { zh-Hant-TW = "說明家具品項與數量，向清潔隊確認受理方式、費用及交付地點。", en = "Describe the furniture and quantity. Ask the team how to register, what it costs and where to leave the items." }
+phone_display = "04-888-6332"
+target = "tel:+88648886332"
+source_url = "https://www.chepb.gov.tw/u4982386534729052667/z4TextList?pagen=2"
+
+[[channel]]
+kind = "phone"
+district = "田尾鄉"
+district_en = "Tianwei Township"
+label = { zh-Hant-TW = "田尾鄉清潔隊", en = "Tianwei cleaning team" }
+detail = { zh-Hant-TW = "說明家具品項與數量，向清潔隊確認受理方式、費用及交付地點。", en = "Describe the furniture and quantity. Ask the team how to register, what it costs and where to leave the items." }
+phone_display = "04-883-2944"
+target = "tel:+88648832944"
+source_url = "https://www.chepb.gov.tw/u4982386534729052667/z4TextList?pagen=2"
+
+[[channel]]
+kind = "phone"
+district = "埤頭鄉"
+district_en = "Pitou Township"
+label = { zh-Hant-TW = "埤頭鄉清潔隊", en = "Pitou cleaning team" }
+detail = { zh-Hant-TW = "說明家具品項與數量，向清潔隊確認受理方式、費用及交付地點。", en = "Describe the furniture and quantity. Ask the team how to register, what it costs and where to leave the items." }
+phone_display = "04-889-8956"
+target = "tel:+88648898956"
+source_url = "https://www.chepb.gov.tw/u4982386534729052667/z4TextList?pagen=2"
+
+[[channel]]
+kind = "phone"
+district = "溪州鄉"
+district_en = "Xizhou Township"
+label = { zh-Hant-TW = "溪州鄉清潔隊", en = "Xizhou cleaning team" }
+detail = { zh-Hant-TW = "說明家具品項與數量，向清潔隊確認受理方式、費用及交付地點。", en = "Describe the furniture and quantity. Ask the team how to register, what it costs and where to leave the items." }
+phone_display = "04-889-9010"
+target = "tel:+88648899010"
+source_url = "https://www.chepb.gov.tw/u4982386534729052667/z4TextList?pagen=3"
+
+[[channel]]
+kind = "phone"
+district = "竹塘鄉"
+district_en = "Zhutang Township"
+label = { zh-Hant-TW = "竹塘鄉清潔隊", en = "Zhutang cleaning team" }
+detail = { zh-Hant-TW = "說明家具品項與數量，向清潔隊確認受理方式、費用及交付地點。", en = "Describe the furniture and quantity. Ask the team how to register, what it costs and where to leave the items." }
+phone_display = "04-897-2001 #113"
+target = "tel:+88648972001;ext=113"
+source_url = "https://www.chepb.gov.tw/u4982386534729052667/z4TextList?pagen=3"
+
+[[channel]]
+kind = "phone"
+district = "二林鎮"
+district_en = "Erlin Township"
+label = { zh-Hant-TW = "二林鎮清潔隊", en = "Erlin cleaning team" }
+detail = { zh-Hant-TW = "說明家具品項與數量，向清潔隊確認受理方式、費用及交付地點。", en = "Describe the furniture and quantity. Ask the team how to register, what it costs and where to leave the items." }
+phone_display = "04-895-2425"
+target = "tel:+88648952425"
+source_url = "https://www.chepb.gov.tw/u4982386534729052667/z4TextList?pagen=3"
+
+[[channel]]
+kind = "phone"
+district = "大城鄉"
+district_en = "Dacheng Township"
+label = { zh-Hant-TW = "大城鄉清潔隊", en = "Dacheng cleaning team" }
+detail = { zh-Hant-TW = "說明家具品項與數量，向清潔隊確認受理方式、費用及交付地點。", en = "Describe the furniture and quantity. Ask the team how to register, what it costs and where to leave the items." }
+phone_display = "04-894-2980"
+target = "tel:+88648942980"
+source_url = "https://www.chepb.gov.tw/u4982386534729052667/z4TextList?pagen=3"
+
+[[channel]]
+kind = "phone"
+district = "芳苑鄉"
+district_en = "Fangyuan Township"
+label = { zh-Hant-TW = "芳苑鄉清潔隊", en = "Fangyuan cleaning team" }
+detail = { zh-Hant-TW = "說明家具品項與數量，向清潔隊確認受理方式、費用及交付地點。", en = "Describe the furniture and quantity. Ask the team how to register, what it costs and where to leave the items." }
+phone_display = "04-898-3589"
+target = "tel:+88648983589"
+source_url = "https://www.chepb.gov.tw/u4982386534729052667/z4TextList?pagen=3"
+
+[[channel]]
+kind = "phone"
+district = "二水鄉"
+district_en = "Ershui Township"
+label = { zh-Hant-TW = "二水鄉清潔隊", en = "Ershui cleaning team" }
+detail = { zh-Hant-TW = "說明家具品項與數量，向清潔隊確認受理方式、費用及交付地點。", en = "Describe the furniture and quantity. Ask the team how to register, what it costs and where to leave the items." }
+phone_display = "04-879-0643"
+target = "tel:+88648790643"
+source_url = "https://www.chepb.gov.tw/u4982386534729052667/z4TextList?pagen=3"
+
+[[item_rule]]
+type = "furniture"
+district = "彰化市"
+guidance = { zh-Hant-TW = "線上登記表依家具尺寸、數量列費用並要求照片。登記待繳費案件須先將家具搬出，再登記繳費。", en = "Check the city form for charges by item and size, and prepare photos. For a fee-paying request, the city asks you to move the furniture out before registering and paying." }
+source_url = "https://www.changhua.gov.tw/ApplyCleanUp"

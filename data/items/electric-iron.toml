@@ -1,0 +1,21 @@
+schema_version = 1
+id = "electric-iron"
+tags = ["appliance", "household-equipment", "household-goods", "small-appliances"]
+
+[names]
+en = "Clothes iron"
+zh-Hant-TW = "電熨斗"
+
+[aliases]
+en = ["electric iron", "steam iron"]
+zh-Hant-TW = ["熨斗", "蒸氣熨斗"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []
+
+[taiwanese]
+"熨斗" = ["ut-táu"]
+
+[hakka]
+"熨斗" = ["iun55 deu31", "rhun11 deu24", "vud21 deu31", "rhiun53 deu53", "vin53 deu53", "bbid24 deu31"]

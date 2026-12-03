@@ -1,0 +1,18 @@
+schema_version = 1
+id = "adhesive-sticker"
+tags = ["adhesive", "stationery"]
+
+[names]
+en = "Adhesive sticker"
+zh-Hant-TW = "貼紙"
+
+[aliases]
+en = ["sticky label", "sticker", "adhesive label"]
+zh-Hant-TW = ["自黏標籤", "標籤貼紙"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []
+
+[taiwanese]
+"貼紙" = ["tah-tsuá"]

@@ -1,0 +1,18 @@
+schema_version = 1
+id = "bubble-wrap"
+tags = ["film", "flexible-packaging", "packaging", "plastic"]
+
+[names]
+en = "Bubble wrap"
+zh-Hant-TW = "氣泡紙"
+
+[aliases]
+en = ["bubble film", "plastic bubble wrap", "bubble pouch"]
+zh-Hant-TW = ["塑膠氣泡紙", "氣泡布", "氣泡袋"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []
+
+[zhuyin]
+"氣泡紙" = ["ㄑㄧˋ ㄆㄠˋ ㄓˇ"]

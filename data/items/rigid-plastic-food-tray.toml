@@ -1,0 +1,15 @@
+schema_version = 1
+id = "rigid-plastic-food-tray"
+tags = ["container", "food-packaging", "packaging", "plastic", "plastic-trays", "rigid-packaging"]
+
+[names]
+en = "Rigid plastic food tray"
+zh-Hant-TW = "硬質塑膠生鮮托盤"
+
+[aliases]
+en = ["rigid supermarket tray", "clear plastic meat tray", "rigid food tray", "plastic food tray"]
+zh-Hant-TW = ["塑膠生鮮托盤", "透明生鮮托盤", "塑膠托盤"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

@@ -1,0 +1,25 @@
+schema_version = 1
+id = "paper-flyer"
+tags = ["paper", "plain-paper", "printed-material"]
+
+[names]
+en = "Paper flyer"
+zh-Hant-TW = "紙本傳單"
+
+[aliases]
+en = ["leaflet", "advertising flyer", "flyer"]
+zh-Hant-TW = ["宣傳單", "廣告單", "傳單"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []
+
+[zhuyin]
+"傳單" = ["ㄔㄨㄢˊ ㄉㄢ"]
+"紙本傳單" = ["ㄓˇ ㄅㄣˇ ㄔㄨㄢˊ ㄉㄢ"]
+
+[taiwanese]
+"傳單" = ["thuân-tuann"]
+
+[hakka]
+"傳單" = ["con11 dan24", "chon55 dan53", "chon113 dan33", "chan55 dan11", "chen53 dan11", "cheen53 dan11"]

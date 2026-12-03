@@ -1,0 +1,609 @@
+area = "changhua"
+reviewed = 2026-12-03
+verdicts_from = 2026-12-03
+
+[[choice]]
+id = "packaging"
+tags = ["packaging"]
+label = { zh-Hant-TW = "餐盒與飲料包裝", en = "Food and drink packaging" }
+source_url = "https://www.chepb.gov.tw/GetFile.ashx?ID=5299769726051902050"
+
+[[choice]]
+id = "paper-cup"
+tags = ["paper", "paper-tableware", "food-packaging"]
+parent = "packaging"
+label = { zh-Hant-TW = "紙杯", en = "Paper cup" }
+guidance = { zh-Hant-TW = "清空、清潔後壓扁，與其他紙容器放一起，和報紙、一般廢紙分開交回收車。", en = "Empty, clean and flatten it. Give it to the recycling truck with paper containers, separate from newspapers and ordinary wastepaper." }
+source_url = "https://www.chepb.gov.tw/GetFile.ashx?ID=5299769726051902050"
+stream = "recycling"
+listed_items = ["paper-cup"]
+match_tags = ["paper-tableware"]
+
+[[choice]]
+id = "egg-carton"
+tags = ["plastic", "packaging", "personal-care"]
+parent = "packaging"
+label = { zh-Hant-TW = "有回收標章的蛋盒、泡殼或牙膏軟管", en = "Marked egg carton, blister pack or toothpaste tube" }
+guidance = { zh-Hant-TW = "辨認蛋盒、泡殼、托盤、杯或牙膏軟管的回收標章。清空後，有標章的上述包裝交資源回收車。", en = "Look for the recycling mark on the carton, blister, tray, cup or tube. Empty marked packages and put them on the recycling truck." }
+source_url = "https://www.chepb.gov.tw/GetFile.ashx?ID=5299769726051902050"
+stream = "recycling"
+listed_items = ["plastic-egg-carton", "plastic-blister-shell", "toothpaste-tube"]
+match_tags = ["plastic-trays"]
+items = ["rigid-plastic-food-tray", "plastic-drink-cup"]
+
+[[choice]]
+id = "fruit-net"
+tags = ["foam", "flexible-packaging"]
+parent = "packaging"
+label = { zh-Hant-TW = "水果網套或氣泡紙", en = "Fruit netting or bubble wrap" }
+guidance = { zh-Hant-TW = "氣泡紙和蔬果網袋交垃圾車。水果外層網套在溪州鄉可交資源回收車。", en = "Use general garbage for bubble wrap and produce mesh. Xizhou collects outer fruit sleeves on its recycling truck." }
+source_url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx?pagen=8"
+stream = "general"
+listed_items = ["fruit-foam-net", "bubble-wrap"]
+
+[[choice]]
+id = "meal"
+tags = ["food", "food-scrap"]
+label = { zh-Hant-TW = "廚餘與餐後垃圾", en = "Food scraps and waste after a meal" }
+source_url = "https://www.chepb.gov.tw/GetFile.ashx?ID=5299769726051902050"
+
+[[choice]]
+id = "produce"
+tags = ["food", "vegetable", "fruit-parts", "fruit-peel", "brewing-grounds"]
+parent = "meal"
+label = { zh-Hant-TW = "菜葉、果皮、茶渣或咖啡渣", en = "Vegetable leaves, fruit peels, tea leaves or coffee grounds" }
+guidance = { zh-Hant-TW = "取出外包裝或濾袋，將菜葉、果皮、茶渣和咖啡渣交廚餘回收。", en = "Remove packaging and filter bags. Give leafy scraps, fruit peels, loose tea and coffee grounds to food-waste collection." }
+source_url = "https://files.chcg.gov.tw/files/51_20240719090117423_%E4%B8%80%E8%88%AC%E6%B0%91%E7%9C%BE%E6%88%96%E5%AE%B6%E6%88%B6%E6%8E%92%E5%87%BA%E7%86%9F%E5%BB%9A%E9%A4%98%E5%8F%8A%E7%94%9F%E5%BB%9A%E9%A4%98-%E6%8C%87%E5%BC%95%E9%A0%85%E7%9B%AE.pdf"
+stream = "food"
+listed_items = ["tea-leaves", "coffee-grounds", "vegetable-leaves", "sugarcane-pulp"]
+items = ["orange-peel", "banana-peel", "watermelon-rind", "pomelo-peel"]
+match_tags = ["soft-fruit", "raw-leaves", "raw-vegetables"]
+
+[[choice]]
+id = "bones"
+tags = ["food", "food-scrap", "shells", "bones", "seafood-shell"]
+parent = "meal"
+label = { zh-Hant-TW = "蛋殼、貝殼、魚刺或骨頭", en = "Eggshells, clam shells, fish bones or other bones" }
+guidance = { zh-Hant-TW = "貝殼、骨頭、玉米芯與一般蛋殼交垃圾車。田尾鄉另收蛋殼作生廚餘。", en = "Give shells, bones and corncobs to the garbage truck. Eggshells also go there outside Tianwei, where the raw-food bucket accepts them." }
+source_url = "https://www.chepb.gov.tw/GetFile.ashx?ID=5299769726051902050"
+stream = "general"
+listed_items = ["eggshell", "oyster-shell", "clam-shell", "animal-bones", "fish-bones", "corn-cob"]
+match_tags = ["seafood-shell"]
+
+[[choice]]
+id = "power"
+tags = ["batteries", "electrical-accessory", "energy-storage"]
+label = { zh-Hant-TW = "充電線、鋰電池或行動電源", en = "Charging cable, lithium battery or power bank" }
+guidance = { zh-Hant-TW = "充電線可交資源回收車。鋰電池和行動電源另行分類打包，交給資源回收車上的隊員。", en = "Give charging cables to the recycling truck. Pack lithium batteries and power banks separately and hand them to the recycling crew." }
+source_url = "https://www.chepb.gov.tw/GetFile.ashx?ID=5299769726051902050"
+stream = "recycling"
+listed_items = ["charging-cable", "power-bank"]
+items = ["rechargeable-battery"]
+
+[[choice]]
+id = "suitcase"
+tags = ["luggage"]
+label = { zh-Hant-TW = "舊行李箱", en = "Old suitcase" }
+source_url = "https://www.chepb.gov.tw/GetFile.ashx?ID=5299769726051902050"
+
+[[choice]]
+id = "suitcase-eight"
+tags = ["luggage"]
+parent = "suitcase"
+label = { zh-Hant-TW = "員林、和美、北斗、二林、埔心、田尾、芳苑、埤頭", en = "Yuanlin, Hemei, Beidou, Erlin, Puxin, Tianwei, Fangyuan or Pitou" }
+guidance = { zh-Hant-TW = "這八個鄉鎮市把行李箱列為資源回收物。將行李箱交當地清潔隊資源回收車。", en = "These eight municipalities accept suitcases on the local recycling truck." }
+source_url = "https://www.chepb.gov.tw/GetFile.ashx?ID=5299769726051902050"
+
+[[choice]]
+id = "suitcase-other"
+tags = ["luggage"]
+parent = "suitcase"
+label = { zh-Hant-TW = "彰化縣其他鄉鎮市", en = "Elsewhere in Changhua County" }
+guidance = { zh-Hant-TW = "縣環保局指引列為交清潔隊垃圾車。行李箱太大時先向所在地清潔隊確認交付方式。", en = "The county guide directs residents to the local garbage truck. Check with the crew before bringing an unusually large case." }
+source_url = "https://www.chepb.gov.tw/GetFile.ashx?ID=5299769726051902050"
+
+[[choice]]
+id = "bulky"
+tags = ["furniture", "home-furnishing"]
+label = { zh-Hant-TW = "家具（彰化市）", en = "Furniture in Changhua City" }
+guidance = { zh-Hant-TW = "彰化市可線上登記，填地址、家具品項與數量，並上傳照片。依表單所列項目及尺寸確認費用。", en = "Use the city form to give the address, items and quantities and upload photos. Check the charge for each item and size." }
+source_url = "https://www.changhua.gov.tw/ApplyCleanUp"
+action = "bulky"
+action_district = "彰化市"
+stream = "bulky"
+match_tags = ["furniture"]
+action_kind = "booking"
+district = "彰化市"
+
+[[choice]]
+id = "food-remains"
+tags = ["food", "food-scrap", "vegetable"]
+parent = "meal"
+label = { zh-Hant-TW = "剩食、蔬菜與水果", en = "Leftovers, fruit and vegetables" }
+source_url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx"
+
+[[choice]]
+id = "edible-leftovers"
+tags = ["food", "food-scrap"]
+parent = "food-remains"
+label = { zh-Hant-TW = "飯麵、豆製品、奶粉與其他熟食", en = "Rice, noodles, tofu, milk powder and leftovers" }
+guidance = { zh-Hant-TW = "去除食物包裝，依縣府表列將可食用的主食、豆腐及食用粉末交廚餘收運。", en = "Remove packaging and give edible starches, tofu and food powders to food-waste collection, as listed in the county table." }
+source_url = "https://www.chepb.gov.tw/GetFile.ashx?ID=5299769726051902050"
+stream = "food"
+listed_items = ["cooked-rice", "noodles", "tofu", "milk-powder"]
+
+[[choice]]
+id = "kitchen-trimmings"
+tags = ["food", "food-scrap", "fruit-parts", "shells", "meat"]
+parent = "meal"
+label = { zh-Hant-TW = "肉類、硬殼與果核", en = "Meat, hard shells and fruit stones" }
+source_url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx"
+
+[[choice]]
+id = "meat-raw"
+tags = ["food", "meat"]
+parent = "kitchen-trimmings"
+label = { zh-Hant-TW = "生肉或內臟", en = "Raw meat or organs" }
+guidance = { zh-Hant-TW = "生肉與內臟列為一般垃圾，包好交垃圾車。", en = "The guide excludes raw meat and organs from food waste. Bag them for the garbage truck." }
+source_url = "https://www.chepb.gov.tw/GetFile.ashx?ID=5299769726051902050"
+stream = "general"
+listed_items = ["meat-scraps"]
+condition = "raw"
+condition_names = { zh-Hant-TW = "生肉", en = "Uncooked" }
+
+[[choice]]
+id = "meat-cooked"
+tags = ["food", "food-scrap", "meat"]
+parent = "kitchen-trimmings"
+label = { zh-Hant-TW = "煮熟的剩肉", en = "Cooked leftover meat" }
+guidance = { zh-Hant-TW = "取出骨頭，將熟肉瀝乾交熟廚餘收集。", en = "Remove bones and drain the cooked meat for cooked-food collection." }
+source_url = "https://www.chepb.gov.tw/GetFile.ashx?ID=5299769726051902050"
+stream = "food"
+listed_items = ["meat-scraps"]
+condition = "cooked"
+condition_names = { zh-Hant-TW = "已煮熟", en = "Cooked" }
+
+[[choice]]
+id = "excluded-husks"
+tags = ["food", "food-scrap", "shells", "plant-fiber"]
+parent = "kitchen-trimmings"
+label = { zh-Hant-TW = "硬果殼、外葉及茶包袋", en = "Hard shells, husks and tea bags" }
+guidance = { zh-Hant-TW = "筍殼、粽葉、玉米外葉、椰子殼及榴槤殼不進廚餘桶。去除茶包袋後才可回收茶葉。", en = "Bag fibrous husks, coconut or durian shells and used tea bags with household garbage. Separate loose tea for food waste." }
+source_url = "https://www.chepb.gov.tw/GetFile.ashx?ID=5299769726051902050"
+stream = "general"
+listed_items = ["corn-husk", "dumpling-leaf", "bamboo-shoot-husk", "coconut-shell", "durian-rind", "tea-bag"]
+
+[[choice]]
+id = "plastic-packing"
+tags = ["plastic", "foam", "bags", "container"]
+parent = "packaging"
+label = { zh-Hant-TW = "塑膠容器、塑膠袋與保麗龍", en = "Plastic containers, bags and foam" }
+source_url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx"
+
+[[choice]]
+id = "excluded-plastics"
+tags = ["plastic", "packaging", "treated-paper"]
+parent = "plastic-packing"
+label = { zh-Hant-TW = "吸管、特殊包裝及其他不可回收物", en = "Straws, special packaging and other excluded materials" }
+guidance = { zh-Hant-TW = "指引排除這些材質或物品。將其放入一般垃圾，交垃圾車。", en = "The guide excludes these materials or articles from plastics recycling. Bag them for the garbage truck." }
+source_url = "https://www.chepb.gov.tw/GetFile.ashx?ID=5299769726051902050"
+stream = "general"
+listed_items = ["plastic-straw", "plastic-cup-sealing-film", "raincoat", "thermal-receipt", "phone-case", "melamine-tableware"]
+items = ["thermal-fax-paper"]
+
+[[choice]]
+id = "food-foam"
+tags = ["foam", "food-packaging"]
+parent = "plastic-packing"
+label = { zh-Hant-TW = "乾淨保麗龍餐具與托盤", en = "Clean foam tableware and trays" }
+guidance = { zh-Hant-TW = "清除食物、異味及殘膠後，乾淨的保麗龍餐盤可交資源回收車。", en = "Remove food and adhesive residue. Clean, odour-free foam trays go on the recycling truck." }
+source_url = "https://www.chepb.gov.tw/GetFile.ashx?ID=5299769726051902050"
+stream = "recycling"
+listed_items = ["foam-food-tray"]
+
+[[choice]]
+id = "county-furniture"
+tags = ["furniture"]
+label = { zh-Hant-TW = "各鄉鎮市大型家具", en = "Large furniture by township" }
+guidance = { zh-Hant-TW = "先聯絡所在地清潔隊，確認品項、收費及清運地點，再搬出。", en = "Ask the township cleaning team to confirm the item, fee and pickup location before moving furniture outside." }
+source_url = "https://www.chcg.gov.tw/ch2/print_all.aspx?bull_id=423783"
+stream = "bulky"
+match_tags = ["furniture"]
+action_kind = "booking"
+
+[[choice]]
+id = "raw-pineapple"
+tags = ["food", "soft-fruit", "fruit-parts"]
+parent = "food-remains"
+label = { zh-Hant-TW = "芭樂、芒果與鳳梨頭", en = "Guava, mango and pineapple crowns" }
+guidance = { zh-Hant-TW = "縣府收整顆芭樂、芒果及鳳梨頭作生廚餘。鳳梨上的塑膠裝飾先去除。", en = "The county accepts guava, whole mango and pineapple crowns in the green raw-food bucket. Remove plastic decorations first." }
+source_url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx?pagen=25"
+stream = "food"
+listed_items = ["guava", "mango", "pineapple-crown"]
+
+[[choice]]
+id = "peanut-shell"
+tags = ["food", "shells"]
+parent = "kitchen-trimmings"
+label = { zh-Hant-TW = "花生殼", en = "Peanut shells" }
+guidance = { zh-Hant-TW = "花生殼交垃圾車綠色生廚餘桶堆肥。", en = "Give peanut shells to the green raw-food bucket for composting." }
+source_url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx?pagen=27"
+stream = "food"
+listed_items = ["peanut-shell"]
+
+[[choice]]
+id = "fruit-stones"
+tags = ["food", "fruit-parts"]
+parent = "kitchen-trimmings"
+label = { zh-Hant-TW = "單獨果核", en = "Separated fruit stones" }
+guidance = { zh-Hant-TW = "與整顆水果分開的芒果籽、荔枝籽及其他硬果核交垃圾車。", en = "The county lists separated mango stones and other hard fruit pits as general garbage." }
+source_url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx?pagen=2"
+stream = "general"
+listed_items = ["mango-stone"]
+
+[[choice]]
+id = "paper-items"
+tags = ["paper", "plain-paper", "treated-paper"]
+label = { zh-Hant-TW = "廢紙、紙製禮盒與特殊加工紙", en = "Wastepaper, gift boxes and treated paper" }
+source_url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx"
+
+[[choice]]
+id = "paper-sheets"
+tags = ["plain-paper", "paper"]
+parent = "paper-items"
+label = { zh-Hant-TW = "乾淨紙張與紙筒", en = "Clean paper and cardboard tubes" }
+guidance = { zh-Hant-TW = "清除非紙附件，將乾淨雜誌、書報、信封和純紙筒打包交回收。", en = "Remove non-paper attachments. Bundle clean publications, envelopes and paper tubes for recycling." }
+source_url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx?pagen=10"
+stream = "recycling"
+listed_items = ["magazine", "book", "newspaper", "paper-envelope", "paper-tea-canister", "tissue-roll-core"]
+match_tags = ["plain-paper"]
+
+[[choice]]
+id = "metal-cans"
+tags = ["metal", "metal-cans"]
+parent = "packaging"
+label = { zh-Hant-TW = "鐵罐與鋁罐", en = "Steel and aluminium cans" }
+guidance = { zh-Hant-TW = "倒空並沖淨鐵鋁罐再交資源回收車。", en = "Empty and rinse metal cans before giving them to the recycling truck." }
+source_url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx?pagen=12"
+stream = "recycling"
+listed_items = ["steel-food-can", "aluminum-can"]
+match_tags = ["metal-cans"]
+
+[[choice]]
+id = "metal-goods"
+tags = ["metal", "metal-wares"]
+label = { zh-Hant-TW = "金屬容器、工具與器具", en = "Metal containers, tools and utensils" }
+source_url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx"
+
+[[choice]]
+id = "metal-cookware"
+tags = ["metal", "metal-wares", "cookware", "food-preparation"]
+parent = "metal-goods"
+label = { zh-Hant-TW = "金屬鍋具", en = "Metal cookware" }
+guidance = { zh-Hant-TW = "將金屬鍋具清空，去除可拆的異材質後交回收車。", en = "Empty the metal cookware and remove detachable non-metal parts before recycling." }
+source_url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx?pagen=18"
+stream = "recycling"
+items = ["aluminum-pot", "cast-iron-pan", "aluminum-basin", "steel-food-container"]
+
+[[choice]]
+id = "jars"
+tags = ["glass", "glass-packaging", "container"]
+parent = "packaging"
+label = { zh-Hant-TW = "玻璃瓶罐", en = "Glass bottles and jars" }
+guidance = { zh-Hant-TW = "倒空內容物並洗淨。玻璃包裝瓶罐及普通玻璃容器交資源回收車。", en = "Empty and rinse the bottles and jars. The county accepts ordinary glass containers for recycling." }
+source_url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx?pagen=12"
+stream = "recycling"
+listed_items = ["glass-bottle", "glass-jar"]
+items = ["glass-candle-jar", "glass-baby-bottle", "glass-food-container"]
+match_tags = ["food-glass-bottles"]
+
+[[choice]]
+id = "plastic-packs"
+tags = ["plastic", "container", "bottle"]
+parent = "plastic-packing"
+label = { zh-Hant-TW = "塑膠瓶罐", en = "Plastic bottles and containers" }
+guidance = { zh-Hant-TW = "確認容器材質為 PET、PS、PVC、PE、PP 等項目，倒空後交資源回收車。", en = "Empty containers made of the listed PET, PS, PVC, PE or PP plastics and give them to the recycling truck." }
+source_url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx?pagen=11"
+stream = "recycling"
+match_tags = ["plastic-bottles", "plastic-trays"]
+
+[[choice]]
+id = "household-items"
+tags = ["clothing", "household-goods"]
+label = { zh-Hant-TW = "衣物與家用品", en = "Clothing and household goods" }
+source_url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx"
+
+[[choice]]
+id = "wearable"
+tags = ["textile", "clothing"]
+parent = "household-items"
+label = { zh-Hant-TW = "可穿用的舊衣", en = "Wearable clothes" }
+guidance = { zh-Hant-TW = "洗淨晾乾後，將仍可穿用的衣服交舊衣回收。", en = "Wash and dry wearable clothes and give them to used-clothing collection." }
+source_url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx?pagen=20"
+stream = "recycling"
+match_tags = ["wearable-clothes"]
+action_kind = "dropoff"
+condition = "wearable"
+condition_names = { zh-Hant-TW = "乾淨且可繼續穿", en = "Clean and wearable" }
+
+[[choice]]
+id = "boxed-drinks"
+tags = ["paper", "drink-cartons", "packaging", "container", "drink-container"]
+parent = "packaging"
+label = { zh-Hant-TW = "牛奶盒及紙盒包", en = "Milk and drink cartons" }
+guidance = { zh-Hant-TW = "清空、簡單沖洗並壓扁紙盒包，與廢紙分開交回收。", en = "Empty, rinse and flatten cartons and keep them separate from ordinary wastepaper." }
+source_url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx?pagen=12"
+stream = "recycling"
+listed_items = ["milk-carton"]
+match_tags = ["drink-cartons"]
+
+[[choice]]
+id = "electrical-equipment"
+tags = ["electronics", "appliance", "lighting"]
+label = { zh-Hant-TW = "電子用品、燈具與家電", en = "Electronics, lamps and appliances" }
+source_url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx"
+
+[[choice]]
+id = "strips"
+tags = ["batteries", "electrical-accessory", "cable", "energy-storage"]
+parent = "electrical-equipment"
+label = { zh-Hant-TW = "延長線與乾電池", en = "Extension leads and dry batteries" }
+guidance = { zh-Hant-TW = "延長線可交回收車。電池另行打包、註明內容後交回收人員。", en = "Give extension leads to the recycling truck. Package batteries separately, identify the contents and hand them to the crew." }
+source_url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx?pagen=11"
+stream = "recycling"
+listed_items = ["power-strip", "button-battery", "alkaline-battery"]
+match_tags = ["batteries"]
+
+[[choice]]
+id = "computer-components"
+tags = ["electronics", "components"]
+parent = "electrical-equipment"
+label = { zh-Hant-TW = "電腦主機及零組件", en = "Computer towers and components" }
+guidance = { zh-Hant-TW = "桌機、主機板、硬碟先向清潔隊確認收運方式。", en = "The county accepts towers, motherboards and hard drives. Confirm handoff arrangements with the cleaning team." }
+source_url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx?pagen=11"
+stream = "recycling"
+listed_items = ["desktop-computer", "computer-motherboard", "hard-drive", "computer-case", "computer-power-supply"]
+action_kind = "consult"
+
+[[choice]]
+id = "computers-phones"
+tags = ["electronics", "communication-equipment"]
+parent = "electrical-equipment"
+label = { zh-Hant-TW = "手機、筆電及螢幕", en = "Phones, laptops and displays" }
+guidance = { zh-Hant-TW = "清除個資後將資訊設備交回收車。", en = "Remove personal data and hand the equipment to the recycling crew." }
+source_url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx?pagen=12"
+stream = "recycling"
+listed_items = ["mobile-phone", "laptop", "tablet", "computer-monitor"]
+
+[[choice]]
+id = "kitchen-appliances"
+tags = ["appliance", "food-preparation"]
+parent = "electrical-equipment"
+label = { zh-Hant-TW = "果汁機或咖啡機", en = "Blenders and coffee makers" }
+guidance = { zh-Hant-TW = "縣府分類表收果汁機及咖啡機。將食物、濾渣清空，交資源回收車。", en = "The county accepts blenders and coffee makers. Remove food and grounds and hand them to the recycling crew." }
+source_url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx?pagen=9"
+stream = "recycling"
+listed_items = ["blender", "coffee-maker"]
+
+[[choice]]
+id = "cells-lamps"
+tags = ["lighting", "energy-storage"]
+parent = "electrical-equipment"
+label = { zh-Hant-TW = "電池及照明光源", en = "Batteries and lighting" }
+guidance = { zh-Hant-TW = "將電池與燈具分開，保護燈管避免破裂，單獨交資源回收。", en = "Separate batteries from lamps. Protect lamps against breakage and hand them to the recycling crew separately." }
+source_url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx?pagen=17"
+stream = "recycling"
+listed_items = ["led-tube", "compact-fluorescent"]
+
+[[choice]]
+id = "account-paper"
+tags = ["paper", "treated-paper", "personal-care", "hygiene-products"]
+parent = "paper-items"
+label = { zh-Hant-TW = "特殊處理紙與衛生用品", en = "Treated paper and hygiene products" }
+guidance = { zh-Hant-TW = "護貝紙、衛生紙、紙尿褲及特殊塗層紙不可當廢紙回收，放一般垃圾。", en = "The county excludes laminated sheets, sanitary paper, diapers and treated papers. Discard them with general garbage." }
+source_url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx?pagen=1"
+stream = "general"
+listed_items = ["tissue", "diaper", "carbon-paper", "laminated-paper", "oil-blotting-paper", "adhesive-sticker"]
+
+[[choice]]
+id = "cleaning-refuse"
+tags = ["film", "flexible-packaging"]
+parent = "household-items"
+label = { zh-Hant-TW = "保鮮膜及美耐皿", en = "Cling film and melamine tableware" }
+guidance = { zh-Hant-TW = "縣府明列保鮮膜與美耐皿為一般垃圾，請交垃圾車。", en = "The county lists cling film and melamine tableware as residual waste. Give them to the garbage truck." }
+source_url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx?pagen=8"
+stream = "general"
+listed_items = ["plastic-cling-film"]
+
+[[choice]]
+id = "household-foam"
+tags = ["foam", "packaging"]
+parent = "plastic-packing"
+label = { zh-Hant-TW = "包裝保麗龍", en = "Foam packaging" }
+guidance = { zh-Hant-TW = "移除膠帶、木材及異材質附件，再將保麗龍交回收。", en = "Remove tape, wood and other attachments. Give the foam packaging to recycling." }
+source_url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx?pagen=19"
+stream = "recycling"
+listed_items = ["packing-foam"]
+
+[[choice]]
+id = "chargers"
+tags = ["electronics", "electrical-accessory"]
+parent = "electrical-equipment"
+label = { zh-Hant-TW = "充電頭與充電器", en = "Phone chargers" }
+guidance = { zh-Hant-TW = "充電器本體交資源回收車。", en = "Give the charger to the recycling crew." }
+source_url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx?pagen=14"
+stream = "recycling"
+listed_items = ["phone-charger"]
+
+[[choice]]
+id = "covered-metal-frame"
+tags = ["metal", "metal-part"]
+parent = "metal-goods"
+label = { zh-Hant-TW = "拆下的金屬傘骨", en = "Separated metal umbrella frame" }
+guidance = { zh-Hant-TW = "拆下傘布交垃圾車，金屬傘架交資源回收車。", en = "Remove the canopy for general garbage. Give the metal frame to recycling." }
+source_url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx?pagen=21"
+stream = "recycling"
+listed_items = ["umbrella-frame"]
+
+[[choice]]
+id = "laminated-pouches"
+tags = ["flexible-packaging"]
+parent = "plastic-packing"
+label = { zh-Hant-TW = "含鋁或多層複合塑膠袋", en = "Foil-lined or laminated pouches" }
+guidance = { zh-Hant-TW = "這類軟袋由不可分離的鋁箔或多層材料製成，屬一般垃圾。", en = "The guide excludes bags laminated with inseparable foil or other materials. Discard them with household garbage." }
+source_url = "https://www.chepb.gov.tw/kID/KID05.aspx"
+stream = "general"
+items = ["detergent-refill-pouch"]
+
+[[choice]]
+id = "clean-bag"
+tags = ["plastic", "bags", "flexible-packaging"]
+parent = "plastic-packing"
+label = { zh-Hant-TW = "乾淨塑膠袋", en = "Clean plastic bag" }
+guidance = { zh-Hant-TW = "清空單一材質且無油污的袋子，集中交回收車。", en = "Empty clean single-material bags and gather them for the recycling truck." }
+source_url = "https://www.chepb.gov.tw/kID/KID05.aspx"
+stream = "recycling"
+listed_items = ["plastic-bag"]
+condition = "clean"
+condition_names = { zh-Hant-TW = "乾淨單一材質", en = "Clean, single material" }
+
+[[choice]]
+id = "dirty-bag"
+tags = ["plastic", "bags", "flexible-packaging"]
+parent = "plastic-packing"
+label = { zh-Hant-TW = "沾油或髒污的塑膠袋", en = "Soiled plastic bag" }
+guidance = { zh-Hant-TW = "曾盛裝油脂、湯汁而仍髒污的袋子放入一般垃圾。", en = "Use general garbage for bags still contaminated with grease, liquid or food." }
+source_url = "https://www.chepb.gov.tw/kID/KID05.aspx"
+stream = "general"
+listed_items = ["plastic-bag"]
+condition = "dirty"
+condition_names = { zh-Hant-TW = "髒污或殘留油漬", en = "Dirty or greasy" }
+
+[[choice]]
+id = "glass-pot-lid"
+tags = ["glass", "cookware"]
+parent = "household-items"
+label = { zh-Hant-TW = "玻璃鍋蓋", en = "Glass pot lid" }
+guidance = { zh-Hant-TW = "除彰化市外，縣府列玻璃鍋蓋可交資源回收車。包妥並告知隊員內有玻璃。", en = "Outside Changhua City, the county table sends glass pot lids to the recycling truck. Wrap the lid and tell the crew it contains glass." }
+source_url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx?pagen=16"
+stream = "recycling"
+listed_items = ["glass-cooking-pot"]
+condition = "lid"
+condition_names = { zh-Hant-TW = "只有玻璃鍋蓋", en = "Lid only" }
+
+[[choice]]
+id = "changhua-glass-lid"
+tags = ["glass", "cookware"]
+parent = "household-items"
+label = { zh-Hant-TW = "只有玻璃鍋蓋", en = "Lid only" }
+guidance = { zh-Hant-TW = "彰化市將玻璃鍋蓋列為垃圾車收運。包妥並單獨交付人員。", en = "In Changhua City, wrap the glass pot lid and hand it separately to the garbage crew." }
+source_url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx?pagen=16"
+stream = "general"
+listed_items = ["glass-cooking-pot"]
+condition = "lid"
+condition_names = { zh-Hant-TW = "只有玻璃鍋蓋", en = "Lid only" }
+district = "彰化市"
+
+[[choice]]
+id = "green-produce"
+tags = ["food", "vegetable"]
+parent = "food-remains"
+label = { zh-Hant-TW = "花椰菜及甜椒", en = "Cauliflower and sweet peppers" }
+guidance = { zh-Hant-TW = "移除包裝後，將未煮熟的花椰菜、青椒或其他甜椒交生廚餘桶。", en = "Remove packaging. The county lists uncooked cauliflower and sweet peppers for the green raw-food bucket." }
+source_url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx?pagen=22"
+stream = "food"
+listed_items = ["cauliflower", "green-bell-pepper"]
+items = ["broccoli"]
+
+[[choice]]
+id = "leafy-greens"
+tags = ["food", "vegetable"]
+parent = "food-remains"
+label = { zh-Hant-TW = "高麗菜及小白菜", en = "Cabbage and bok choy" }
+guidance = { zh-Hant-TW = "高麗菜和小白菜等葉菜屬生廚餘，去除外包裝後瀝乾交付。", en = "The county lists cabbage and bok choy for raw food waste. Remove packaging and drain them." }
+source_url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx?pagen=23"
+stream = "food"
+listed_items = ["cabbage", "bok-choy"]
+
+[[choice]]
+id = "scissors"
+tags = ["metal", "metal-wares"]
+parent = "metal-goods"
+label = { zh-Hant-TW = "金屬剪刀", en = "Metal scissors" }
+guidance = { zh-Hant-TW = "將尖端包妥，加註警語後交資源回收車人員。", en = "Protect the sharp ends, mark the package and give it directly to the recycling crew." }
+source_url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx?pagen=10"
+stream = "recycling"
+listed_items = ["metal-scissors"]
+
+[[choice]]
+id = "steel-flask"
+tags = ["metal", "metal-wares"]
+parent = "metal-goods"
+label = { zh-Hant-TW = "不鏽鋼保溫瓶", en = "Stainless steel vacuum flask" }
+guidance = { zh-Hant-TW = "將保溫瓶清空，交給資源回收車。", en = "Empty the stainless steel flask and give it to the recycling truck." }
+source_url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx?pagen=15"
+stream = "recycling"
+listed_items = ["stainless-steel-flask"]
+
+[[choice]]
+id = "grill-grate"
+tags = ["metal", "metal-wares", "cookware", "food-preparation"]
+parent = "metal-goods"
+label = { zh-Hant-TW = "金屬烤網", en = "Metal barbecue grate" }
+guidance = { zh-Hant-TW = "將金屬烤網的食物殘渣去除，再交資源回收車。", en = "Remove food residue and give the metal grate to recycling." }
+source_url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx?pagen=18"
+stream = "recycling"
+listed_items = ["barbecue-grate"]
+
+[[choice]]
+id = "grill-tongs"
+tags = ["metal", "metal-wares", "food-preparation"]
+parent = "metal-goods"
+label = { zh-Hant-TW = "金屬烤肉夾", en = "Metal barbecue tongs" }
+guidance = { zh-Hant-TW = "將烤肉夾上食物殘渣去除後，交回收車。", en = "Remove food residue and give the metal tongs to the recycling truck." }
+source_url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx?pagen=17"
+stream = "recycling"
+listed_items = ["metal-tongs"]
+
+[[choice]]
+id = "gift-box"
+tags = ["plain-paper", "packaging"]
+parent = "paper-items"
+label = { zh-Hant-TW = "純紙禮盒", en = "Uncoated paper gift boxes" }
+guidance = { zh-Hant-TW = "紙製月餅盒、禮盒先去掉襯墊與其他材質，再交回收。", en = "Separate the inserts and non-paper parts and recycle the paper gift box." }
+source_url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx?pagen=18"
+stream = "recycling"
+listed_items = ["plain-paper-gift-box"]
+
+[[choice]]
+id = "paper-plates"
+tags = ["paper-tableware", "paper"]
+parent = "packaging"
+label = { zh-Hant-TW = "紙餐盤", en = "Paper plates" }
+guidance = { zh-Hant-TW = "去除蛋糕或其他食物後，將乾淨的紙餐盤與其他紙容器放在一起，和廢紙分開交回收車。", en = "Remove the food and recycle the clean paper plate with other food containers, separately from wastepaper." }
+source_url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx?pagen=14"
+stream = "recycling"
+listed_items = ["disposable-paper-plate"]
+
+[[choice]]
+id = "cotton-gloves"
+tags = ["textile", "clothing"]
+parent = "household-items"
+label = { zh-Hant-TW = "棉手套", en = "Cotton gloves" }
+guidance = { zh-Hant-TW = "清潔隊將廢棉手套收作一般垃圾。", en = "The county lists discarded cotton gloves as general garbage." }
+source_url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx?pagen=7"
+stream = "general"
+listed_items = ["clothing-gloves"]
+
+[[choice]]
+id = "shengang-clean-bags"
+tags = ["plastic", "bags", "flexible-packaging"]
+parent = "plastic-packing"
+label = { zh-Hant-TW = "單一材質、乾燥或僅沾清水", en = "Single plastic, dry or wet with clean water" }
+guidance = { zh-Hant-TW = "伸港鄉收乾、濕塑膠袋。僅有清水的普通塑膠袋瀝掉水分即可交回收車。", en = "Shengang accepts ordinary plastic bags whether dry or wet. Drain water from the bag and give it to the recycling crew." }
+source_url = "https://www.chcg.gov.tw/TSO/shengang/07other/main.aspx?main_id=1759"
+stream = "recycling"
+listed_items = ["plastic-bag"]
+condition = "clean"
+condition_names = { zh-Hant-TW = "單一材質、乾燥或僅沾清水", en = "Single plastic, dry or wet with clean water" }
+district = "伸港鄉"

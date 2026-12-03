@@ -1,0 +1,15 @@
+schema_version = 1
+id = "plastic-egg-carton"
+tags = ["container", "food-packaging", "packaging", "plastic", "plastic-trays", "rigid-packaging"]
+
+[names]
+en = "Plastic egg carton"
+zh-Hant-TW = "塑膠蛋盒"
+
+[aliases]
+en = ["plastic egg box", "clear egg carton"]
+zh-Hant-TW = ["透明蛋盒", "雞蛋塑膠盒"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

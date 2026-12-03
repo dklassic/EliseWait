@@ -1,0 +1,15 @@
+schema_version = 1
+id = "wooden-lunch-box"
+tags = ["container", "food-packaging", "packaging", "tableware", "wood"]
+
+[names]
+en = "Wood-veneer lunch box"
+zh-Hant-TW = "木片便當盒"
+
+[aliases]
+en = ["wooden takeaway box", "wood veneer bento box"]
+zh-Hant-TW = ["木片餐盒", "木片便當盒子"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

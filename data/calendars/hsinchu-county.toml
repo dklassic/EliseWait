@@ -1,0 +1,548 @@
+area = "hsinchu-county"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=ROUTE"
+scope = { zh-Hant-TW = "限已公布的沿街路線。當天至少有一站收運所列類別，請確認自己站點的星期與時間。定點服務另查清潔隊。", en = "Published street routes have at least one stop for each listed stream. Check the days and times for your stop. Fixed-point services have separate timetables." }
+weekdays = [1, 2, 3, 4, 5, 6]
+streams = ["garbage", "food", "recycling"]
+route_dependent = true
+partial_week = true
+
+[[exception]]
+dates = ["2026-02-17", "2026-02-18"]
+status = "suspended"
+source_url = "https://www.hsinchu.gov.tw/News_Content.aspx?n=153&s=279533"
+note = { zh-Hant-TW = "農曆初一、初二全縣停止家戶垃圾收運。", en = "All townships suspend household collection on the first two days of Lunar New Year." }
+
+[[district]]
+name = "竹北市"
+name_en = "Zhubei"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6091449926"
+sources = ["https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6091449926", "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6091449821"]
+scope = { zh-Hant-TW = "限已公布的沿街路線。當天至少有一站收運所列類別，請確認自己站點的星期與時間。定點服務另查清潔隊。", en = "Published street routes have at least one stop for each listed stream. Check the days and times for your stop. Fixed-point services have separate timetables." }
+weekdays = [1, 2, 3, 4, 5, 6]
+streams = ["garbage", "food", "recycling"]
+route_dependent = true
+partial_week = true
+
+[[district.exception]]
+dates = ["2026-02-15"]
+status = "suspended"
+source_url = "https://www.hsinchu.gov.tw/News_Content.aspx?n=153&s=279533"
+note = { zh-Hant-TW = "鄉鎮市春節公告停收家戶垃圾。", en = "The local holiday timetable suspends household collection." }
+
+[[district.exception]]
+dates = ["2026-02-19"]
+status = "suspended"
+source_url = "https://www.hsinchu.gov.tw/News_Content.aspx?n=153&s=279533"
+note = { zh-Hant-TW = "鄉鎮市春節公告停收家戶垃圾。", en = "The local holiday timetable suspends household collection." }
+
+[[district.exception]]
+dates = ["2026-02-20"]
+status = "suspended"
+source_url = "https://www.hsinchu.gov.tw/News_Content.aspx?n=153&s=279533"
+note = { zh-Hant-TW = "鄉鎮市春節公告停收家戶垃圾。", en = "The local holiday timetable suspends household collection." }
+
+[[district.exception]]
+dates = ["2026-02-22"]
+status = "suspended"
+source_url = "https://www.hsinchu.gov.tw/News_Content.aspx?n=153&s=279533"
+note = { zh-Hant-TW = "鄉鎮市春節公告停收家戶垃圾。", en = "The local holiday timetable suspends household collection." }
+
+[[district]]
+name = "湖口鄉"
+name_en = "Hukou"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6231450204"
+scope = { zh-Hant-TW = "限已公布的沿街路線。當天至少有一站收運所列類別，請確認自己站點的星期與時間。定點服務另查清潔隊。", en = "Published street routes have at least one stop for each listed stream. Check the days and times for your stop. Fixed-point services have separate timetables." }
+weekdays = [1, 2, 4, 5, 6]
+streams = ["garbage", "food", "recycling"]
+route_dependent = true
+partial_week = true
+
+[[district.exception]]
+dates = ["2026-02-15"]
+status = "special"
+source_url = "https://www.hsinchu.gov.tw/News_Content.aspx?n=153&s=279533"
+note = { zh-Hant-TW = "小年夜加開垃圾收運，請查本地班表。", en = "An extra garbage round operates before Lunar New Year. Check local times." }
+
+[[district.exception]]
+dates = ["2026-02-19"]
+status = "suspended"
+source_url = "https://www.hsinchu.gov.tw/News_Content.aspx?n=153&s=279533"
+note = { zh-Hant-TW = "鄉鎮市春節公告停收家戶垃圾。", en = "The local holiday timetable suspends household collection." }
+
+[[district.exception]]
+dates = ["2026-02-20"]
+status = "suspended"
+source_url = "https://www.hsinchu.gov.tw/News_Content.aspx?n=153&s=279533"
+note = { zh-Hant-TW = "鄉鎮市春節公告停收家戶垃圾。", en = "The local holiday timetable suspends household collection." }
+
+[[district.exception]]
+dates = ["2026-02-22"]
+status = "suspended"
+source_url = "https://www.hsinchu.gov.tw/News_Content.aspx?n=153&s=279533"
+note = { zh-Hant-TW = "鄉鎮市春節公告停收家戶垃圾。", en = "The local holiday timetable suspends household collection." }
+
+[[district]]
+name = "關西鎮"
+name_en = "Guanxi"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6351450597"
+scope = { zh-Hant-TW = "限已公布的沿街路線。當天至少有一站收運所列類別，請確認自己站點的星期與時間。定點服務另查清潔隊。", en = "Published street routes have at least one stop for each listed stream. Check the days and times for your stop. Fixed-point services have separate timetables." }
+weekdays = [1, 2, 3, 5, 6]
+streams = ["garbage", "food", "recycling"]
+route_dependent = true
+partial_week = true
+
+[[district.weekday_service]]
+days = [2, 6]
+streams = ["garbage"]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6351450597"
+scope = { zh-Hant-TW = "部分站點收運所列類別，請依自己的站點班表交付。", en = "These materials are collected at some stops. Check the timetable for your stop." }
+
+[[district.exception]]
+dates = ["2026-02-15"]
+status = "special"
+source_url = "https://www.hsinchu.gov.tw/News_Content.aspx?n=153&s=279533"
+note = { zh-Hant-TW = "小年夜加開垃圾收運，請查本地班表。", en = "An extra garbage round operates before Lunar New Year. Check local times." }
+
+[[district.exception]]
+dates = ["2026-02-19"]
+status = "suspended"
+source_url = "https://www.hsinchu.gov.tw/News_Content.aspx?n=153&s=279533"
+note = { zh-Hant-TW = "鄉鎮市春節公告停收家戶垃圾。", en = "The local holiday timetable suspends household collection." }
+
+[[district.exception]]
+dates = ["2026-02-20"]
+status = "suspended"
+source_url = "https://www.hsinchu.gov.tw/News_Content.aspx?n=153&s=279533"
+note = { zh-Hant-TW = "鄉鎮市春節公告停收家戶垃圾。", en = "The local holiday timetable suspends household collection." }
+
+[[district.exception]]
+dates = ["2026-02-22"]
+status = "suspended"
+source_url = "https://www.hsinchu.gov.tw/News_Content.aspx?n=153&s=279533"
+note = { zh-Hant-TW = "鄉鎮市春節公告停收家戶垃圾。", en = "The local holiday timetable suspends household collection." }
+
+[[district]]
+name = "新埔鎮"
+name_en = "Xinpu"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6611450561"
+sources = ["https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6611450561", "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6851450547"]
+scope = { zh-Hant-TW = "限已公布的沿街路線。當天至少有一站收運所列類別，請確認自己站點的星期與時間。定點服務另查清潔隊。", en = "Published street routes have at least one stop for each listed stream. Check the days and times for your stop. Fixed-point services have separate timetables." }
+weekdays = [1, 2, 3, 5, 6]
+streams = ["garbage", "food", "recycling"]
+route_dependent = true
+partial_week = true
+
+[[district.exception]]
+dates = ["2026-02-15"]
+status = "suspended"
+source_url = "https://www.hsinchu.gov.tw/News_Content.aspx?n=153&s=279533"
+note = { zh-Hant-TW = "鄉鎮市春節公告停收家戶垃圾。", en = "The local holiday timetable suspends household collection." }
+
+[[district.exception]]
+dates = ["2026-02-19"]
+status = "suspended"
+source_url = "https://www.hsinchu.gov.tw/News_Content.aspx?n=153&s=279533"
+note = { zh-Hant-TW = "鄉鎮市春節公告停收家戶垃圾。", en = "The local holiday timetable suspends household collection." }
+
+[[district.exception]]
+dates = ["2026-02-20"]
+status = "suspended"
+source_url = "https://www.hsinchu.gov.tw/News_Content.aspx?n=153&s=279533"
+note = { zh-Hant-TW = "鄉鎮市春節公告停收家戶垃圾。", en = "The local holiday timetable suspends household collection." }
+
+[[district.exception]]
+dates = ["2026-02-22"]
+status = "suspended"
+source_url = "https://www.hsinchu.gov.tw/News_Content.aspx?n=153&s=279533"
+note = { zh-Hant-TW = "鄉鎮市春節公告停收家戶垃圾。", en = "The local holiday timetable suspends household collection." }
+
+[[district]]
+name = "新豐鄉"
+name_en = "Xinfeng"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6471450385"
+scope = { zh-Hant-TW = "限已公布的沿街路線。當天至少有一站收運所列類別，請確認自己站點的星期與時間。定點服務另查清潔隊。", en = "Published street routes have at least one stop for each listed stream. Check the days and times for your stop. Fixed-point services have separate timetables." }
+weekdays = [1, 2, 4, 5, 6]
+streams = ["garbage", "food", "recycling"]
+route_dependent = true
+partial_week = true
+
+[[district.exception]]
+dates = ["2026-02-15"]
+status = "suspended"
+source_url = "https://www.hsinchu.gov.tw/News_Content.aspx?n=153&s=279533"
+note = { zh-Hant-TW = "鄉鎮市春節公告停收家戶垃圾。", en = "The local holiday timetable suspends household collection." }
+
+[[district.exception]]
+dates = ["2026-02-19"]
+status = "suspended"
+source_url = "https://www.hsinchu.gov.tw/News_Content.aspx?n=153&s=279533"
+note = { zh-Hant-TW = "鄉鎮市春節公告停收家戶垃圾。", en = "The local holiday timetable suspends household collection." }
+
+[[district.exception]]
+dates = ["2026-02-20"]
+status = "suspended"
+source_url = "https://www.hsinchu.gov.tw/News_Content.aspx?n=153&s=279533"
+note = { zh-Hant-TW = "鄉鎮市春節公告停收家戶垃圾。", en = "The local holiday timetable suspends household collection." }
+
+[[district.exception]]
+dates = ["2026-02-22"]
+status = "special"
+source_url = "https://www.hsinchu.gov.tw/News_Content.aspx?n=153&s=279533"
+note = { zh-Hant-TW = "新豐鄉下午加班收運垃圾。", en = "Xinfeng adds an afternoon garbage round." }
+
+[[district]]
+name = "芎林鄉"
+name_en = "Qionglin"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6591450678"
+scope = { zh-Hant-TW = "限已公布的沿街路線。當天至少有一站收運所列類別，請確認自己站點的星期與時間。定點服務另查清潔隊。", en = "Published street routes have at least one stop for each listed stream. Check the days and times for your stop. Fixed-point services have separate timetables." }
+weekdays = [1, 2, 4, 5, 6]
+streams = ["garbage", "food", "recycling"]
+route_dependent = true
+partial_week = true
+
+[[district.exception]]
+dates = ["2026-02-15"]
+status = "suspended"
+source_url = "https://www.hsinchu.gov.tw/News_Content.aspx?n=153&s=279533"
+note = { zh-Hant-TW = "鄉鎮市春節公告停收家戶垃圾。", en = "The local holiday timetable suspends household collection." }
+
+[[district.exception]]
+dates = ["2026-02-16", "2026-02-21"]
+status = "special"
+source_url = "https://www.hsinchu.gov.tw/News_Content.aspx?n=153&s=279533"
+note = { zh-Hant-TW = "試辦的日間定時定點班停開，其他班次請查公所公告。", en = "The daytime fixed-point trial is suspended. Check the township notice for other rounds." }
+
+[[district.exception]]
+dates = ["2026-02-19"]
+status = "suspended"
+source_url = "https://www.hsinchu.gov.tw/News_Content.aspx?n=153&s=279533"
+note = { zh-Hant-TW = "鄉鎮市春節公告停收家戶垃圾。", en = "The local holiday timetable suspends household collection." }
+
+[[district.exception]]
+dates = ["2026-02-20"]
+status = "suspended"
+source_url = "https://www.hsinchu.gov.tw/News_Content.aspx?n=153&s=279533"
+note = { zh-Hant-TW = "鄉鎮市春節公告停收家戶垃圾。", en = "The local holiday timetable suspends household collection." }
+
+[[district.exception]]
+dates = ["2026-02-22"]
+status = "suspended"
+source_url = "https://www.hsinchu.gov.tw/News_Content.aspx?n=153&s=279533"
+note = { zh-Hant-TW = "鄉鎮市春節公告停收家戶垃圾。", en = "The local holiday timetable suspends household collection." }
+
+[[district]]
+name = "竹東鎮"
+name_en = "Zhudong"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6351450797"
+sources = ["https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6351450797", "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6351450892"]
+scope = { zh-Hant-TW = "限已公布的沿街路線。當天至少有一站收運所列類別，請確認自己站點的星期與時間。定點服務另查清潔隊。", en = "Published street routes have at least one stop for each listed stream. Check the days and times for your stop. Fixed-point services have separate timetables." }
+weekdays = [1, 2, 3, 4, 5, 6]
+streams = ["garbage", "food", "recycling"]
+route_dependent = true
+partial_week = true
+
+[[district.exception]]
+dates = ["2026-02-15"]
+status = "suspended"
+source_url = "https://www.hsinchu.gov.tw/News_Content.aspx?n=153&s=279533"
+note = { zh-Hant-TW = "鄉鎮市春節公告停收家戶垃圾。", en = "The local holiday timetable suspends household collection." }
+
+[[district.exception]]
+dates = ["2026-02-16"]
+status = "special"
+source_url = "https://www.hsinchu.gov.tw/News_Content.aspx?n=153&s=279533"
+note = { zh-Hant-TW = "員山里、柯湖里停收；其他里依公告收運。", en = "Yuanshan and Kehu villages suspend collection. Check the notice for the other villages." }
+
+[[district.exception]]
+dates = ["2026-02-19"]
+status = "special"
+source_url = "https://www.hsinchu.gov.tw/News_Content.aspx?n=153&s=279533"
+note = { zh-Hant-TW = "僅員山里、柯湖里收運，其他里停收。", en = "Only Yuanshan and Kehu villages have collection." }
+
+[[district.exception]]
+dates = ["2026-02-20"]
+status = "special"
+source_url = "https://www.hsinchu.gov.tw/News_Content.aspx?n=153&s=279533"
+note = { zh-Hant-TW = "僅上坪里、瑞峰里、陸豐里有收運。", en = "Only Shangping, Ruifeng and Lufeng villages have collection." }
+
+[[district.exception]]
+dates = ["2026-02-21"]
+status = "special"
+source_url = "https://www.hsinchu.gov.tw/News_Content.aspx?n=153&s=279533"
+note = { zh-Hant-TW = "上坪里、瑞峰里、陸豐里停收；其他里請查當地班次。", en = "Shangping, Ruifeng and Lufeng suspend collection. Check the timetable for other villages." }
+
+[[district.exception]]
+dates = ["2026-02-22"]
+status = "suspended"
+source_url = "https://www.hsinchu.gov.tw/News_Content.aspx?n=153&s=279533"
+note = { zh-Hant-TW = "鄉鎮市春節公告停收家戶垃圾。", en = "The local holiday timetable suspends household collection." }
+
+[[district]]
+name = "北埔鄉"
+name_en = "Beipu"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6731451159"
+scope = { zh-Hant-TW = "限已公布的沿街路線。當天至少有一站收運所列類別，請確認自己站點的星期與時間。定點服務另查清潔隊。", en = "Published street routes have at least one stop for each listed stream. Check the days and times for your stop. Fixed-point services have separate timetables." }
+weekdays = [1, 2, 4, 5, 6]
+streams = ["garbage", "food", "recycling"]
+route_dependent = true
+partial_week = true
+
+[[district.exception]]
+dates = ["2026-02-15"]
+status = "special"
+source_url = "https://www.hsinchu.gov.tw/News_Content.aspx?n=153&s=279533"
+note = { zh-Hant-TW = "小年夜加開垃圾收運，請查本地班表。", en = "An extra garbage round operates before Lunar New Year. Check local times." }
+
+[[district.exception]]
+dates = ["2026-02-19"]
+status = "suspended"
+source_url = "https://www.hsinchu.gov.tw/News_Content.aspx?n=153&s=279533"
+note = { zh-Hant-TW = "鄉鎮市春節公告停收家戶垃圾。", en = "The local holiday timetable suspends household collection." }
+
+[[district.exception]]
+dates = ["2026-02-20"]
+status = "suspended"
+source_url = "https://www.hsinchu.gov.tw/News_Content.aspx?n=153&s=279533"
+note = { zh-Hant-TW = "鄉鎮市春節公告停收家戶垃圾。", en = "The local holiday timetable suspends household collection." }
+
+[[district.exception]]
+dates = ["2026-02-22"]
+status = "suspended"
+source_url = "https://www.hsinchu.gov.tw/News_Content.aspx?n=153&s=279533"
+note = { zh-Hant-TW = "鄉鎮市春節公告停收家戶垃圾。", en = "The local holiday timetable suspends household collection." }
+
+[[district]]
+name = "橫山鄉"
+name_en = "Hengshan"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6971451030"
+sources = ["https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6971451030", "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6611451066"]
+scope = { zh-Hant-TW = "限已公布的沿街路線。當天至少有一站收運所列類別，請確認自己站點的星期與時間。定點服務另查清潔隊。", en = "Published street routes have at least one stop for each listed stream. Check the days and times for your stop. Fixed-point services have separate timetables." }
+weekdays = [1, 2, 4, 5, 6]
+streams = ["garbage", "food", "recycling"]
+route_dependent = true
+partial_week = true
+
+[[district.weekday_service]]
+days = [1]
+streams = ["garbage", "food"]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6971451030"
+scope = { zh-Hant-TW = "部分站點收運所列類別，請依自己的站點班表交付。", en = "These materials are collected at some stops. Check the timetable for your stop." }
+
+[[district.exception]]
+dates = ["2026-11-28"]
+status = "suspended"
+source_url = "https://www.hcepb.gov.tw/announcement/announcement-news/detail?id=5e5e2558-8111-42e0-ba79-bf08029cbd15"
+note = { zh-Hant-TW = "投票日依縣環保局表列停收垃圾。", en = "The county election-day timetable lists this township as suspended." }
+
+[[district.exception]]
+dates = ["2026-02-15"]
+status = "suspended"
+source_url = "https://www.hsinchu.gov.tw/News_Content.aspx?n=153&s=279533"
+note = { zh-Hant-TW = "鄉鎮市春節公告停收家戶垃圾。", en = "The local holiday timetable suspends household collection." }
+
+[[district.exception]]
+dates = ["2026-02-19"]
+status = "special"
+source_url = "https://www.hsinchu.gov.tw/News_Content.aspx?n=153&s=279533"
+note = { zh-Hant-TW = "初三有垃圾收運，時間請查公所公告。", en = "The county lists collection on this date. Check township times." }
+
+[[district.exception]]
+dates = ["2026-02-20"]
+status = "suspended"
+source_url = "https://www.hsinchu.gov.tw/News_Content.aspx?n=153&s=279533"
+note = { zh-Hant-TW = "鄉鎮市春節公告停收家戶垃圾。", en = "The local holiday timetable suspends household collection." }
+
+[[district.exception]]
+dates = ["2026-02-21"]
+status = "suspended"
+source_url = "https://www.hsinchu.gov.tw/News_Content.aspx?n=153&s=279533"
+note = { zh-Hant-TW = "鄉鎮市春節公告停收家戶垃圾。", en = "The local holiday timetable suspends household collection." }
+
+[[district.exception]]
+dates = ["2026-02-22"]
+status = "suspended"
+source_url = "https://www.hsinchu.gov.tw/News_Content.aspx?n=153&s=279533"
+note = { zh-Hant-TW = "鄉鎮市春節公告停收家戶垃圾。", en = "The local holiday timetable suspends household collection." }
+
+[[district]]
+name = "峨眉鄉"
+name_en = "Emei"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6351451197"
+sources = ["https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6351451197", "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6471451185"]
+scope = { zh-Hant-TW = "環境部兩條路線所列停靠日與每週出車次數不一致，請向清潔隊確認例行日期。", en = "The ministry lists different stop weekdays and weekly route frequencies for Emei’s two routes. Confirm ordinary days with the township team." }
+
+[[district.exception]]
+dates = ["2026-11-28"]
+status = "suspended"
+source_url = "https://www.hcepb.gov.tw/announcement/announcement-news/detail?id=5e5e2558-8111-42e0-ba79-bf08029cbd15"
+note = { zh-Hant-TW = "投票日依縣環保局表列停收垃圾。", en = "The county election-day timetable lists this township as suspended." }
+
+[[district.exception]]
+dates = ["2026-02-15"]
+status = "special"
+source_url = "https://www.hsinchu.gov.tw/News_Content.aspx?n=153&s=279533"
+note = { zh-Hant-TW = "小年夜加開垃圾收運，請查本地班表。", en = "An extra garbage round operates before Lunar New Year. Check local times." }
+
+[[district.exception]]
+dates = ["2026-02-16"]
+status = "suspended"
+source_url = "https://www.hsinchu.gov.tw/News_Content.aspx?n=153&s=279533"
+note = { zh-Hant-TW = "鄉鎮市春節公告停收家戶垃圾。", en = "The local holiday timetable suspends household collection." }
+
+[[district.exception]]
+dates = ["2026-02-19"]
+status = "suspended"
+source_url = "https://www.hsinchu.gov.tw/News_Content.aspx?n=153&s=279533"
+note = { zh-Hant-TW = "鄉鎮市春節公告停收家戶垃圾。", en = "The local holiday timetable suspends household collection." }
+
+[[district.exception]]
+dates = ["2026-02-20"]
+status = "suspended"
+source_url = "https://www.hsinchu.gov.tw/News_Content.aspx?n=153&s=279533"
+note = { zh-Hant-TW = "鄉鎮市春節公告停收家戶垃圾。", en = "The local holiday timetable suspends household collection." }
+
+[[district.exception]]
+dates = ["2026-02-22"]
+status = "suspended"
+source_url = "https://www.hsinchu.gov.tw/News_Content.aspx?n=153&s=279533"
+note = { zh-Hant-TW = "鄉鎮市春節公告停收家戶垃圾。", en = "The local holiday timetable suspends household collection." }
+
+[[district]]
+name = "尖石鄉"
+name_en = "Jianshi"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6231451109"
+sources = ["https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6231451109", "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6111451111", "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6091451123"]
+scope = { zh-Hant-TW = "限已公布的沿街路線。當天至少有一站收運所列類別，請確認自己站點的星期與時間。定點服務另查清潔隊。", en = "Published street routes have at least one stop for each listed stream. Check the days and times for your stop. Fixed-point services have separate timetables." }
+weekdays = [1, 2, 3, 4, 5]
+streams = ["garbage", "food", "recycling"]
+route_dependent = true
+partial_week = true
+
+[[district.exception]]
+dates = ["2026-11-28"]
+status = "suspended"
+source_url = "https://www.hcepb.gov.tw/announcement/announcement-news/detail?id=5e5e2558-8111-42e0-ba79-bf08029cbd15"
+note = { zh-Hant-TW = "投票日依縣環保局表列停收垃圾。", en = "The county election-day timetable lists this township as suspended." }
+
+[[district.exception]]
+dates = ["2026-02-15"]
+status = "special"
+source_url = "https://www.hsinchu.gov.tw/News_Content.aspx?n=153&s=279533"
+note = { zh-Hant-TW = "小年夜加開垃圾收運，請查本地班表。", en = "An extra garbage round operates before Lunar New Year. Check local times." }
+
+[[district.exception]]
+dates = ["2026-02-16"]
+status = "special"
+source_url = "https://www.hsinchu.gov.tw/News_Content.aspx?n=153&s=279533"
+note = { zh-Hant-TW = "春節公告部分山區停收，請核對自己村落的班表。", en = "The holiday notice lists mountain-area suspensions. Check the timetable for your village." }
+
+[[district.exception]]
+dates = ["2026-02-19"]
+status = "suspended"
+source_url = "https://www.hsinchu.gov.tw/News_Content.aspx?n=153&s=279533"
+note = { zh-Hant-TW = "鄉鎮市春節公告停收家戶垃圾。", en = "The local holiday timetable suspends household collection." }
+
+[[district.exception]]
+dates = ["2026-02-20"]
+status = "special"
+source_url = "https://www.hsinchu.gov.tw/News_Content.aspx?n=153&s=279533"
+note = { zh-Hant-TW = "縣府公告恢復垃圾收運，請查當地班次。", en = "The county lists regular garbage collection. Check local times." }
+
+[[district.exception]]
+dates = ["2026-02-21"]
+status = "suspended"
+source_url = "https://www.hsinchu.gov.tw/News_Content.aspx?n=153&s=279533"
+note = { zh-Hant-TW = "鄉鎮市春節公告停收家戶垃圾。", en = "The local holiday timetable suspends household collection." }
+
+[[district.exception]]
+dates = ["2026-02-22"]
+status = "suspended"
+source_url = "https://www.hsinchu.gov.tw/News_Content.aspx?n=153&s=279533"
+note = { zh-Hant-TW = "鄉鎮市春節公告停收家戶垃圾。", en = "The local holiday timetable suspends household collection." }
+
+[[district]]
+name = "五峰鄉"
+name_en = "Wufeng"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6471450985"
+sources = ["https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6471450985", "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6231451004", "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6111451016"]
+scope = { zh-Hant-TW = "限已公布的沿街路線。當天至少有一站收運所列類別，請確認自己站點的星期與時間。定點服務另查清潔隊。", en = "Published street routes have at least one stop for each listed stream. Check the days and times for your stop. Fixed-point services have separate timetables." }
+weekdays = [1, 2, 3, 4, 5]
+streams = ["garbage", "food", "recycling"]
+route_dependent = true
+partial_week = true
+
+[[district.exception]]
+dates = ["2026-11-28"]
+status = "suspended"
+source_url = "https://www.hcepb.gov.tw/announcement/announcement-news/detail?id=5e5e2558-8111-42e0-ba79-bf08029cbd15"
+note = { zh-Hant-TW = "投票日依縣環保局表列停收垃圾。", en = "The county election-day timetable lists this township as suspended." }
+
+[[district.exception]]
+dates = ["2026-02-15"]
+status = "suspended"
+source_url = "https://www.hsinchu.gov.tw/News_Content.aspx?n=153&s=279533"
+note = { zh-Hant-TW = "鄉鎮市春節公告停收家戶垃圾。", en = "The local holiday timetable suspends household collection." }
+
+[[district.exception]]
+dates = ["2026-02-16"]
+status = "special"
+source_url = "https://www.hsinchu.gov.tw/News_Content.aspx?n=153&s=279533"
+note = { zh-Hant-TW = "春節公告部分山區停收，請核對自己村落的班表。", en = "The holiday notice lists mountain-area suspensions. Check the timetable for your village." }
+
+[[district.exception]]
+dates = ["2026-02-19"]
+status = "suspended"
+source_url = "https://www.hsinchu.gov.tw/News_Content.aspx?n=153&s=279533"
+note = { zh-Hant-TW = "鄉鎮市春節公告停收家戶垃圾。", en = "The local holiday timetable suspends household collection." }
+
+[[district.exception]]
+dates = ["2026-02-20"]
+status = "special"
+source_url = "https://www.hsinchu.gov.tw/News_Content.aspx?n=153&s=279533"
+note = { zh-Hant-TW = "縣府公告恢復垃圾收運，請查當地班次。", en = "The county lists regular garbage collection. Check local times." }
+
+[[district.exception]]
+dates = ["2026-02-22"]
+status = "suspended"
+source_url = "https://www.hsinchu.gov.tw/News_Content.aspx?n=153&s=279533"
+note = { zh-Hant-TW = "鄉鎮市春節公告停收家戶垃圾。", en = "The local holiday timetable suspends household collection." }
+
+[[district]]
+name = "寶山鄉"
+name_en = "Baoshan"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6091450723"
+scope = { zh-Hant-TW = "限已公布的沿街路線。當天至少有一站收運所列類別，請確認自己站點的星期與時間。定點服務另查清潔隊。", en = "Published street routes have at least one stop for each listed stream. Check the days and times for your stop. Fixed-point services have separate timetables." }
+weekdays = [1, 2, 4, 5, 6]
+streams = ["garbage", "food", "recycling"]
+route_dependent = true
+partial_week = true
+
+[[district.weekday_service]]
+days = [6]
+streams = ["garbage", "food"]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6091450723"
+scope = { zh-Hant-TW = "部分站點收運所列類別，請依自己的站點班表交付。", en = "These materials are collected at some stops. Check the timetable for your stop." }
+
+[[district.exception]]
+dates = ["2026-02-15"]
+status = "suspended"
+source_url = "https://www.hsinchu.gov.tw/News_Content.aspx?n=153&s=279533"
+note = { zh-Hant-TW = "鄉鎮市春節公告停收家戶垃圾。", en = "The local holiday timetable suspends household collection." }
+
+[[district.exception]]
+dates = ["2026-02-19"]
+status = "suspended"
+source_url = "https://www.hsinchu.gov.tw/News_Content.aspx?n=153&s=279533"
+note = { zh-Hant-TW = "鄉鎮市春節公告停收家戶垃圾。", en = "The local holiday timetable suspends household collection." }
+
+[[district.exception]]
+dates = ["2026-02-20"]
+status = "suspended"
+source_url = "https://www.hsinchu.gov.tw/News_Content.aspx?n=153&s=279533"
+note = { zh-Hant-TW = "鄉鎮市春節公告停收家戶垃圾。", en = "The local holiday timetable suspends household collection." }
+
+[[district.exception]]
+dates = ["2026-02-22"]
+status = "suspended"
+source_url = "https://www.hsinchu.gov.tw/News_Content.aspx?n=153&s=279533"
+note = { zh-Hant-TW = "鄉鎮市春節公告停收家戶垃圾。", en = "The local holiday timetable suspends household collection." }

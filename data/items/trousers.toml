@@ -1,0 +1,23 @@
+schema_version = 1
+id = "trousers"
+tags = ["clothing", "textile", "wearable-clothes"]
+
+[names]
+en = "Trousers"
+zh-Hant-TW = "長褲"
+
+[aliases]
+en = ["pants", "jeans"]
+zh-Hant-TW = ["牛仔褲", "外褲"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []
+
+[taiwanese]
+"長褲" = ["tn̂g-khòo"]
+"牛仔褲" = ["gû-á-khòo"]
+
+[hakka]
+"長褲" = ["cong11 fu55", "chong55 fu11", "chong113 ku53", "chong55 ku53", "chong53 ku31"]
+"牛仔褲" = ["ngiu11 zii31 fu55", "ngiu55 zii24 fu11", "ngiu113 zii31 ku53", "ngiu55 zii53 ku53", "ngiu53 zu31 ku31", "ngiu11 e31 fu55", "ngiu11 zai31 fu55"]

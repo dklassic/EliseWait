@@ -1,0 +1,160 @@
+area = "yilan"
+reviewed = "2026-12-03"
+sources = [
+  "https://www.ilepb.gov.tw/OpenAttch_id.ashx?guid=f0658028-4f92-4df1-b8ff-71535efd930a#page=3",
+  "https://www.ilepb.gov.tw/FAQ/FAQContent.aspx?id=12&p=1",
+  "https://yilan.e-land.gov.tw/News.aspx?n=18707&sms=16138",
+  "https://www.lotong.gov.tw/",
+  "https://www.yuanshan.gov.tw/cp.aspx?n=5794",
+  "https://jiaosi.e-land.gov.tw/cp.aspx?n=7059&s=2764",
+  "https://www.jw.gov.tw/cp.aspx?n=7032",
+]
+prepare = { zh-Hant-TW = "先向住址所在地的鄉鎮市公所清潔隊說明物品與數量，確認申請和繳費方式。宜蘭市須至少提前一週臨櫃。", en = "Contact the cleaning team where you live with your items and quantities. Check how to apply and pay. Yilan City requires an in-person application at least one week ahead." }
+pickup = { zh-Hant-TW = "繳費後由公所指定清運時間及地點。宜蘭市申請人需在現場確認搬運物品，並事先將物品移至車輛可夾運處。", en = "After payment, the local office assigns a time and place. In Yilan City, someone must be present to identify the items, which must be accessible to the collection vehicle." }
+eligibility = { zh-Hant-TW = "家中淘汰的可移動家具可洽公所載運。依 2026 年 7 月 24 日修正收費表，巨大垃圾每車次新臺幣 1,000 元。", en = "The local office can collect freestanding household furniture. The county fee schedule revised July 24, 2026 sets the charge for bulky waste at NT$1,000 per truck trip." }
+
+[[channel]]
+kind = "directory"
+target = "https://www.ilepb.gov.tw/FAQ/FAQContent.aspx?id=12&p=1"
+label = { zh-Hant-TW = "查各鄉鎮市公所電話", en = "Find your township or city office" }
+detail = { zh-Hant-TW = "請公所轉接所在地清潔隊。費用請依 2026 年 7 月修正後的縣府收費表。", en = "Ask the local office for its cleaning team. The July 2026 county fee schedule gives the current charge." }
+source_url = "https://www.ilepb.gov.tw/FAQ/FAQContent.aspx?id=12&p=1"
+
+[[channel]]
+kind = "in_person"
+target = "https://yilan.e-land.gov.tw/News.aspx?n=18707&sms=16138"
+label = { zh-Hant-TW = "宜蘭市清潔隊臨櫃申請", en = "Apply at the Yilan City cleaning team office" }
+detail = { zh-Hant-TW = "宜蘭市中山路二段 430 巷 23 號。提早一週到現場辦理並繳費。", en = "Apply and pay at least one week ahead at 23, Lane 430, Section 2, Zhongshan Road, Yilan City." }
+source_url = "https://yilan.e-land.gov.tw/News.aspx?n=18707&sms=16138"
+district = "宜蘭市"
+district_en = "Yilan City"
+
+[[channel]]
+kind = "phone"
+target = "tel:+88639325164;ext=802"
+label = { zh-Hant-TW = "宜蘭市清潔隊申辦諮詢", en = "Yilan City application enquiries" }
+detail = { zh-Hant-TW = "大宗廢棄物洽分機 802–804。電話可先詢問，申請與繳費需到現場。", en = "Ask for extensions 802–804. Call for information, then apply and pay in person." }
+source_url = "https://yilan.e-land.gov.tw/News.aspx?n=18707&sms=16138"
+district = "宜蘭市"
+district_en = "Yilan City"
+phone_display = "03-932-5164 #802"
+
+[[channel]]
+kind = "phone"
+target = "tel:0800306789"
+label = { zh-Hant-TW = "羅東鎮清潔隊服務電話", en = "Luodong cleaning team" }
+detail = { zh-Hant-TW = "詢問大宗廢棄物登記、物品交付及繳費。", en = "Call the township team about bulky pickup, payment and where to place your items." }
+source_url = "https://www.lotong.gov.tw/"
+district = "羅東鎮"
+district_en = "Luodong"
+phone_display = "0800-306-789"
+
+[[channel]]
+kind = "phone"
+target = "tel:+88639772371"
+label = { zh-Hant-TW = "頭城鎮公所轉接", en = "Toucheng township office" }
+detail = { zh-Hant-TW = "請總機轉接清潔隊，確認大型家具的申請方式與繳費地點。", en = "Ask the office to connect you to the cleaning team for the application procedure and payment location." }
+source_url = "https://www.ilepb.gov.tw/FAQ/FAQContent.aspx?id=12&p=1"
+district = "頭城鎮"
+district_en = "Toucheng"
+phone_display = "03-977-2371"
+
+[[channel]]
+kind = "phone"
+target = "tel:+88639231991;ext=602"
+label = { zh-Hant-TW = "員山鄉清潔隊載運諮詢", en = "Yuanshan cleaning team" }
+detail = { zh-Hant-TW = "先來電確認品項，再到清潔隊填單繳費，清潔隊依收件順序安排車輛。", en = "Call to confirm your items. Apply and pay at the cleaning team office. The team schedules pickups in the order it receives applications." }
+source_url = "https://www.yuanshan.gov.tw/cp.aspx?n=5794"
+district = "員山鄉"
+district_en = "Yuanshan"
+phone_display = "03-923-1991 #602"
+
+[[channel]]
+kind = "phone"
+target = "tel:+88639892018"
+label = { zh-Hant-TW = "三星鄉公所轉接", en = "Sanxing township office" }
+detail = { zh-Hant-TW = "請總機轉接清潔隊，確認大型家具的申請方式與繳費地點。", en = "Ask the office to connect you to the cleaning team for the application procedure and payment location." }
+source_url = "https://www.ilepb.gov.tw/FAQ/FAQContent.aspx?id=12&p=1"
+district = "三星鄉"
+district_en = "Sanxing"
+phone_display = "03-989-2018"
+
+[[channel]]
+kind = "phone"
+target = "tel:+88639591105"
+label = { zh-Hant-TW = "冬山鄉公所轉接", en = "Dongshan township office" }
+detail = { zh-Hant-TW = "請總機轉接清潔隊，確認大型家具的申請方式與繳費地點。", en = "Ask the office to connect you to the cleaning team for the application procedure and payment location." }
+source_url = "https://www.ilepb.gov.tw/FAQ/FAQContent.aspx?id=12&p=1"
+district = "冬山鄉"
+district_en = "Dongshan"
+phone_display = "03-959-1105"
+
+[[channel]]
+kind = "phone"
+target = "tel:+88639973421"
+label = { zh-Hant-TW = "蘇澳鎮公所轉接", en = "Su’ao township office" }
+detail = { zh-Hant-TW = "請總機轉接清潔隊，確認大型家具的申請方式與繳費地點。", en = "Ask the office to connect you to the cleaning team for the application procedure and payment location." }
+source_url = "https://www.ilepb.gov.tw/FAQ/FAQContent.aspx?id=12&p=1"
+district = "蘇澳鎮"
+district_en = "Su’ao"
+phone_display = "03-997-3421"
+
+[[channel]]
+kind = "phone"
+target = "tel:+88639871755;ext=803"
+label = { zh-Hant-TW = "礁溪鄉清潔隊大型家具登記", en = "Jiaoxi furniture pickup desk" }
+detail = { zh-Hant-TW = "清潔隊分機 803 辦理大型家具載運登記。", en = "The cleaning team handles large furniture pickup registration at extension 803." }
+source_url = "https://jiaosi.e-land.gov.tw/cp.aspx?n=7059&s=2764"
+district = "礁溪鄉"
+district_en = "Jiaoxi"
+phone_display = "03-987-1755 #803"
+
+[[channel]]
+kind = "phone"
+target = "tel:+88639388776"
+label = { zh-Hant-TW = "壯圍鄉清潔隊載運諮詢", en = "Zhuangwei cleaning team" }
+detail = { zh-Hant-TW = "先向清潔隊洽詢並到隊部繳費，再等候通知。家具須放在車輛能抵達的空曠處。", en = "Call the team and pay at its office. It will assign a pickup time. Place furniture in an open spot the vehicle can reach." }
+source_url = "https://www.jw.gov.tw/cp.aspx?n=7032"
+district = "壯圍鄉"
+district_en = "Zhuangwei"
+phone_display = "03-938-8776"
+
+[[channel]]
+kind = "phone"
+target = "tel:+88639501115"
+label = { zh-Hant-TW = "五結鄉公所轉接", en = "Wujie township office" }
+detail = { zh-Hant-TW = "請總機轉接清潔隊，確認大型家具的申請方式與繳費地點。", en = "Ask the office to connect you to the cleaning team for the application procedure and payment location." }
+source_url = "https://www.ilepb.gov.tw/FAQ/FAQContent.aspx?id=12&p=1"
+district = "五結鄉"
+district_en = "Wujie"
+phone_display = "03-950-1115"
+
+[[channel]]
+kind = "phone"
+target = "tel:+88639801004"
+label = { zh-Hant-TW = "大同鄉公所轉接", en = "Datong township office" }
+detail = { zh-Hant-TW = "請總機轉接清潔隊，確認大型家具的申請方式與繳費地點。", en = "Ask the office to connect you to the cleaning team for the application procedure and payment location." }
+source_url = "https://www.ilepb.gov.tw/FAQ/FAQContent.aspx?id=12&p=1"
+district = "大同鄉"
+district_en = "Datong"
+phone_display = "03-980-1004"
+
+[[channel]]
+kind = "phone"
+target = "tel:+88639981915"
+label = { zh-Hant-TW = "南澳鄉公所轉接", en = "Nan’ao township office" }
+detail = { zh-Hant-TW = "請總機轉接清潔隊，確認大型家具的申請方式與繳費地點。", en = "Ask the office to connect you to the cleaning team for the application procedure and payment location." }
+source_url = "https://www.ilepb.gov.tw/FAQ/FAQContent.aspx?id=12&p=1"
+district = "南澳鄉"
+district_en = "Nan’ao"
+phone_display = "03-998-1915"
+
+[[item_rule]]
+type = "furniture"
+guidance = { zh-Hant-TW = "縣府把可移動的衣櫃、沙發、床或桌子列為大型家具；連在建築結構上的拆除物請另外安排。", en = "The county includes freestanding wardrobes, sofas, beds and desks as bulky furniture. Arrange separate removal for fixtures taken out of the building." }
+source_url = "https://www.ilepb.gov.tw/FAQ/FAQContent.aspx?id=12&p=1"
+
+[[item_rule]]
+type = "reuse"
+guidance = { zh-Hant-TW = "換購家具時，可詢問店家是否為縣環保局核准代收的家具行。參與店家可免費清運舊家具，適合修復的家具會送交修繕。", en = "When buying replacement furniture, ask whether the store participates in the county’s collection programme. Approved stores can take old furniture away free, and suitable pieces are selected for repair." }
+source_url = "https://www.ilepb.gov.tw/FAQ/FAQContent.aspx?id=12&p=1"

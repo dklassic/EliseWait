@@ -1,0 +1,15 @@
+schema_version = 1
+id = "computer-monitor"
+tags = ["computer-accessory", "computers", "electronics"]
+
+[names]
+en = "Computer monitor"
+zh-Hant-TW = "電腦螢幕"
+
+[aliases]
+en = ["computer screen", "monitor", "display monitor"]
+zh-Hant-TW = ["顯示器", "液晶螢幕"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

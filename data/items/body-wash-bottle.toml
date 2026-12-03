@@ -1,0 +1,15 @@
+schema_version = 1
+id = "body-wash-bottle"
+tags = ["bottle", "container", "packaging", "personal-care", "plastic", "plastic-bottles", "rigid-packaging"]
+
+[names]
+en = "Body wash bottle"
+zh-Hant-TW = "沐浴乳瓶"
+
+[aliases]
+en = ["shower gel bottle", "body wash bottles"]
+zh-Hant-TW = ["沐浴精瓶"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

@@ -1,0 +1,15 @@
+schema_version = 1
+id = "paper-lined-sticker-backing"
+tags = ["paper", "stationery", "treated-paper"]
+
+[names]
+en = "Sticker backing paper"
+zh-Hant-TW = "貼紙底紙"
+
+[aliases]
+en = ["release liner", "adhesive label backing"]
+zh-Hant-TW = ["貼紙底襯", "離型紙"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

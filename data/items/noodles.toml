@@ -1,0 +1,15 @@
+schema_version = 1
+id = "noodles"
+tags = ["cooked-food", "food", "food-scrap"]
+
+[names]
+en = "Leftover noodles"
+zh-Hant-TW = "剩麵條"
+
+[aliases]
+en = ["cooked noodles"]
+zh-Hant-TW = ["剩麵", "煮過的麵條"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

@@ -1,0 +1,15 @@
+schema_version = 1
+id = "glass-jar"
+tags = ["container", "food-glass-bottles", "food-packaging", "glass", "glass-packaging", "packaging", "rigid-packaging"]
+
+[names]
+en = "Glass jar"
+zh-Hant-TW = "玻璃罐"
+
+[aliases]
+en = ["jam jar", "glass food jar"]
+zh-Hant-TW = ["果醬罐", "玻璃食品罐"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

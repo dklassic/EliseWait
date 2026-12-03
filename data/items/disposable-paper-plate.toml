@@ -1,0 +1,15 @@
+schema_version = 1
+id = "disposable-paper-plate"
+tags = ["container", "food-packaging", "packaging", "paper", "paper-tableware", "tableware"]
+
+[names]
+en = "Disposable paper plate"
+zh-Hant-TW = "免洗紙盤"
+
+[aliases]
+en = ["paper plate"]
+zh-Hant-TW = ["紙餐盤", "紙盤"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

@@ -1,0 +1,15 @@
+schema_version = 1
+id = "phone-case"
+tags = ["components", "household-goods"]
+
+[names]
+en = "Phone case"
+zh-Hant-TW = "手機保護殼"
+
+[aliases]
+en = ["phone cover", "cellphone case"]
+zh-Hant-TW = ["手機殼", "保護殼"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

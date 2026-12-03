@@ -1,0 +1,212 @@
+area = "chiayi-county"
+reviewed = 2026-12-03
+verdicts_from = 2026-12-03
+
+[[choice]]
+id = "paper"
+tags = ["paper"]
+label = { zh-Hant-TW = "紙或紙餐具", en = "Paper or paper foodware" }
+source_url = "https://cyepb.cyhg.gov.tw/cp.aspx?n=3992"
+
+[[choice]]
+id = "paper-container"
+tags = ["paper", "paper-tableware", "food-packaging"]
+parent = "paper"
+label = { zh-Hant-TW = "紙餐盒、紙杯或紙碗", en = "Paper takeaway box, cup or bowl" }
+guidance = { zh-Hant-TW = "先把飯菜和其他垃圾分出，擦掉殘渣，將同類紙餐具疊好，和一般廢紙分開回收。", en = "Remove scraps and other waste, wipe the foodware and stack like items together. Give it to recycling separately from ordinary paper." }
+source_url = "https://cyepb.cyhg.gov.tw/cp.aspx?n=3992"
+stream = "recycling"
+listed_items = ["paper-lunch-box", "paper-cup", "paper-bowl"]
+match_tags = ["drink-cartons"]
+
+[[choice]]
+id = "plain-paper"
+tags = ["paper", "plain-paper"]
+parent = "paper"
+label = { zh-Hant-TW = "一般廢紙", en = "Ordinary wastepaper" }
+guidance = { zh-Hant-TW = "一般廢紙和紙製餐具分開整理。請把紙餐盒與飲料紙杯挑出，另交紙容器回收。", en = "Keep ordinary wastepaper in its own bundle. Take out paper food boxes and drink cups and give them to the paper-container collection." }
+source_url = "https://cyepb.cyhg.gov.tw/cp.aspx?n=3992"
+stream = "recycling"
+listed_items = ["cardboard-box", "magazine"]
+match_tags = ["plain-paper"]
+
+[[choice]]
+id = "meal"
+tags = ["food", "food-scrap"]
+label = { zh-Hant-TW = "備餐與吃剩的食物", en = "Food preparation and meal leftovers" }
+source_url = "https://cyepb.cyhg.gov.tw/cp.aspx?n=3992"
+
+[[choice]]
+id = "food"
+tags = ["food"]
+parent = "meal"
+label = { zh-Hant-TW = "剩飯、麵包、菜葉或果皮", en = "Leftover rice, bread, leafy greens or peels" }
+guidance = { zh-Hant-TW = "將吃剩的米飯、麵包、菜葉或香蕉皮分出，交廚餘回收桶。", en = "Separate leftover rice, bread, vegetable leaves and banana peels for the food-waste bin." }
+source_url = "https://cyepb.cyhg.gov.tw/cp.aspx?n=3992"
+stream = "food"
+listed_items = ["vegetable-leaves", "banana-peel", "cooked-rice", "tofu"]
+items = ["orange-peel", "watermelon-rind", "pomelo-peel"]
+match_tags = ["soft-fruit", "cooked-food", "raw-leaves"]
+
+[[choice]]
+id = "hard"
+tags = ["food", "food-scrap", "fruit-parts", "shells", "bones"]
+parent = "meal"
+label = { zh-Hant-TW = "骨頭、蛋殼或硬果核", en = "Bones, eggshells or hard fruit stones" }
+guidance = { zh-Hant-TW = "骨頭、魚刺、蛋殼、硬果核、筍殼及鳳梨頭放一般垃圾，交垃圾車。", en = "Put bones, eggshells, hard fruit stones, bamboo shoot husks and pineapple crowns on the general garbage truck." }
+source_url = "https://cyepb.cyhg.gov.tw/cp.aspx?n=3992"
+stream = "general"
+listed_items = ["animal-bones", "fish-bones", "eggshell", "bamboo-shoot-husk", "pineapple-crown"]
+items = ["mango-stone"]
+
+[[choice]]
+id = "hygiene"
+tags = ["hygiene-products"]
+label = { zh-Hant-TW = "衛生紙、紙尿布或使用過的吸管", en = "Used tissue, diapers or drinking straws" }
+guidance = { zh-Hant-TW = "這些日用品屬一般垃圾，請交垃圾車；塑膠飲料瓶另交回收。", en = "Put these items on the general garbage truck. Separate plastic drink bottles for recycling." }
+source_url = "https://cyepb.cyhg.gov.tw/cp.aspx?n=3992"
+stream = "general"
+listed_items = ["tissue", "diaper", "plastic-straw"]
+
+[[choice]]
+id = "special"
+tags = ["glass", "batteries", "energy-storage"]
+label = { zh-Hant-TW = "玻璃與電池", en = "Glass and batteries" }
+source_url = "https://cyepb.cyhg.gov.tw/cp.aspx?n=3992"
+
+[[choice]]
+id = "glass"
+tags = ["glass"]
+parent = "special"
+label = { zh-Hant-TW = "完整或破碎的玻璃瓶", en = "Intact or broken glass bottle" }
+guidance = { zh-Hant-TW = "清空洗淨，依褐色、綠色、透明分開，妥善包裝後交資源回收車。碎玻璃另包好，直接交給隊員。", en = "Empty and rinse bottles. Separate brown, green and clear glass, then package it for the recycling truck. Wrap broken glass separately and give it directly to the crew." }
+source_url = "https://cyepb.cyhg.gov.tw/cp.aspx?n=3992"
+stream = "recycling"
+listed_items = ["glass-bottle"]
+match_tags = ["food-glass-bottles"]
+
+[[choice]]
+id = "batteries"
+tags = ["batteries", "energy-storage"]
+parent = "special"
+label = { zh-Hant-TW = "乾電池或鋰電池", en = "Dry-cell or lithium battery" }
+guidance = { zh-Hant-TW = "廢電池用塑膠容器盛裝，單獨交給資源回收車。也可送村里資收站或設有回收點的商店。", en = "Keep spent batteries in a plastic container and give them separately to the recycling truck. Village recycling stations and participating shops also collect them." }
+source_url = "https://cyepb.cyhg.gov.tw/cp.aspx?n=3992"
+stream = "recycling"
+listed_items = ["rechargeable-battery", "power-bank"]
+match_tags = ["batteries"]
+
+[[choice]]
+id = "bulky"
+tags = ["furniture", "home-furnishing"]
+label = { zh-Hant-TW = "朴子市的家用大型家具", en = "Household furniture in Puzi City" }
+guidance = { zh-Hant-TW = "朴子市居民可致電清潔隊 05-370-6495，告知住址與家具品項，確認清運安排。其他鄉鎮請找當地公所。", en = "Puzi residents can call the cleaning team on 05-370-6495 with the address and item list. Residents of other townships should contact their own office." }
+source_url = "https://puzi.cyhg.gov.tw/cp.aspx?n=9879"
+action = "bulky"
+action_district = "朴子市"
+stream = "bulky"
+match_tags = ["furniture"]
+action_kind = "booking"
+district = "朴子市"
+
+[[choice]]
+id = "assorted-containers"
+tags = ["plastic", "packaging", "container", "metal"]
+parent = "special"
+label = { zh-Hant-TW = "金屬罐與塑膠盒瓶", en = "Metal cans and plastic packaging" }
+guidance = { zh-Hant-TW = "縣府資源回收圖表列有鐵鋁罐、一般塑膠用品、塑膠瓶和蛋盒。清空後按材質交回收。", en = "The county chart identifies metal cans, rigid plastic articles, bottles and egg cartons for recycling. Empty them and sort by material." }
+source_url = "https://cyepb.cyhg.gov.tw/cp.aspx?n=3992"
+stream = "recycling"
+listed_items = ["aluminum-can", "steel-food-can", "plastic-egg-carton", "plastic-storage-box"]
+items = ["pudding-cup", "washbasin"]
+match_tags = ["metal-cans", "plastic-bottles", "plastic-trays"]
+
+[[choice]]
+id = "foam"
+tags = ["foam", "packaging"]
+parent = "special"
+label = { zh-Hant-TW = "乾淨保麗龍", en = "Clean foam" }
+guidance = { zh-Hant-TW = "縣府將乾淨保麗龍列入回收物。先清除碎屑與雜物，再交回收車。", en = "The county lists clean polystyrene foam for recycling. Remove residues and other packing materials." }
+source_url = "https://cyepb.cyhg.gov.tw/cp.aspx?n=3992"
+stream = "recycling"
+items = ["packing-foam", "foam-food-tray"]
+
+[[choice]]
+id = "lights-computers"
+tags = ["electronics", "lighting", "optical-media"]
+parent = "special"
+label = { zh-Hant-TW = "照明光源、電腦與光碟片", en = "Lamps, computers and optical discs" }
+guidance = { zh-Hant-TW = "縣圖表列出照明光源、電腦設備和光碟片，與一般垃圾分開交回收。燈具妥善保護。", en = "The county lists lamps, computer equipment and optical discs for recycling. Protect lamps and hand these items over separately." }
+source_url = "https://cyepb.cyhg.gov.tw/cp.aspx?n=3992"
+stream = "recycling"
+listed_items = ["compact-disc", "compact-fluorescent", "fluorescent-tube", "desktop-computer", "laptop", "computer-monitor", "keyboard", "tablet", "mobile-phone"]
+match_tags = ["computers"]
+
+[[choice]]
+id = "snacks-and-receipts"
+tags = ["paper", "treated-paper", "flexible-packaging", "food-packaging"]
+parent = "paper"
+label = { zh-Hant-TW = "複合零食袋、電子發票", en = "Multilayer snack bags and thermal receipts" }
+guidance = { zh-Hant-TW = "縣府分類圖將餅乾袋及感熱發票列在一般垃圾欄。", en = "The county sorting chart places snack wrappers and thermal shopping receipts with general garbage." }
+source_url = "https://cyepb.cyhg.gov.tw/cp.aspx?n=3992"
+stream = "general"
+listed_items = ["snack-wrapper", "thermal-receipt"]
+
+[[choice]]
+id = "leftover-meat"
+tags = ["food", "meat"]
+parent = "meal"
+label = { zh-Hant-TW = "吃剩的熟肉", en = "Cooked meat left on the plate" }
+guidance = { zh-Hant-TW = "縣府圖表把沒吃完的食物列為廚餘，並以熟香腸為例。將熟肉從包材和骨頭分出，交廚餘。", en = "The county poster includes leftover food and illustrates cooked sausage. Remove packaging and bones and put cooked meat scraps in food waste." }
+source_url = "https://cyepb.cyhg.gov.tw/cp.aspx?n=3992"
+stream = "food"
+match_tags = ["meat"]
+condition = "cooked"
+condition_names = { zh-Hant-TW = "煮熟的肉", en = "Cooked meat" }
+
+[[choice]]
+id = "uncooked-meat"
+tags = ["food", "meat"]
+parent = "meal"
+label = { zh-Hant-TW = "生肉與內臟", en = "Raw meat or offal" }
+guidance = { zh-Hant-TW = "縣府圖卡以吃剩的熟食為例，生肉和內臟的處理方式未說明；交付前向所在地清潔隊說明品項。", en = "The county’s poster illustrates cooked leftovers but gives no entry for raw meat or offal. Identify the material to the township crew and confirm the handover." }
+source_url = "https://cyepb.cyhg.gov.tw/cp.aspx?n=3992"
+stream = "check"
+match_tags = ["meat"]
+action_kind = "consult"
+condition = "raw"
+condition_names = { zh-Hant-TW = "生肉或內臟", en = "Raw meat or offal" }
+
+[[choice]]
+id = "xingang-shells"
+tags = ["food", "food-scrap", "fruit-parts", "shells", "seafood-shell", "plant-fiber"]
+parent = "meal"
+label = { zh-Hant-TW = "新港鄉的硬貝殼、椰子殼與榴槤殼", en = "Hard shellfish shells, coconut and durian husks in Xingang" }
+guidance = { zh-Hant-TW = "新港鄉清潔隊將蚌殼、蚵殼、椰子殼及榴槤殼列為一般垃圾。將可食的果肉或貝肉分出後，外殼另交垃圾車。", en = "Xingang’s cleaning team lists clam and oyster shells and coconut and durian husks as general waste. Separate any remaining flesh and give the empty shells or husks to the garbage truck." }
+source_url = "https://www.govserv.org/TW/Taipei/201905149674016/%E5%98%89%E7%BE%A9%E7%B8%A3%E6%96%B0%E6%B8%AF%E9%84%89%E6%B8%85%E6%BD%94%E9%9A%8A#:~:text=2026%2F08%2F26"
+stream = "general"
+listed_items = ["clam-shell", "oyster-shell", "coconut-shell", "durian-rind"]
+district = "新港鄉"
+
+[[choice]]
+id = "shells-to-confirm"
+tags = ["food", "fruit-parts", "shells", "seafood-shell", "plant-fiber"]
+parent = "meal"
+label = { zh-Hant-TW = "海鮮殼、堅果殼與厚果殼", en = "Seafood shells, nut shells and tough fruit husks" }
+guidance = { zh-Hant-TW = "縣府圖卡列蛋殼、硬果核及魚骨為一般垃圾，但未說明其他海鮮殼、堅果殼及厚果殼。其他鄉鎮請向所在地清潔隊確認這些外殼的收運方式。", en = "The county poster directs eggshells, hard fruit stones and fish bones to general waste. It gives no countywide instruction for seafood or nut shells or woody fruit husks. Ask the crew serving your address which collection accepts them." }
+source_url = "https://cyepb.cyhg.gov.tw/cp.aspx?n=3992"
+stream = "check"
+match_tags = ["seafood-shell"]
+items = ["coconut-shell", "durian-rind", "peanut-shell"]
+action_kind = "consult"
+
+[[choice]]
+id = "fibres-to-confirm"
+tags = ["food", "food-scrap", "plant-fiber"]
+parent = "meal"
+label = { zh-Hant-TW = "玉米芯、玉米葉、粽葉及甘蔗渣", en = "Corncobs, corn husks, dumpling leaves and sugarcane pulp" }
+guidance = { zh-Hant-TW = "縣府圖卡明列筍殼及鳳梨頭丟一般垃圾，未將所有長纖維列為同類。將玉米芯、玉米葉、粽葉或甘蔗渣另放，先向所在地清潔隊確認。", en = "The county names bamboo shoot husks and pineapple crowns as general waste. Its poster gives no rule for all long fibres. Set corncobs, corn husks, dumpling leaves and cane pulp aside and ask the local crew which collection takes them." }
+source_url = "https://cyepb.cyhg.gov.tw/cp.aspx?n=3992"
+stream = "check"
+items = ["corn-cob", "corn-husk", "dumpling-leaf", "sugarcane-pulp"]
+action_kind = "consult"

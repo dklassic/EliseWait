@@ -1,0 +1,15 @@
+schema_version = 1
+id = "milk-powder-tin"
+tags = ["container", "food-packaging", "metal", "metal-cans", "packaging", "rigid-packaging"]
+
+[names]
+en = "Milk powder tin"
+zh-Hant-TW = "奶粉鐵罐"
+
+[aliases]
+en = ["baby formula tin", "powdered milk can"]
+zh-Hant-TW = ["奶粉罐", "鐵製奶粉罐"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

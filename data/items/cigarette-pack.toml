@@ -1,0 +1,15 @@
+schema_version = 1
+id = "cigarette-pack"
+tags = ["container", "packaging", "paper", "plain-paper"]
+
+[names]
+en = "Cardboard cigarette pack"
+zh-Hant-TW = "香菸紙盒"
+
+[aliases]
+en = ["empty cigarette packet", "cigarette pack"]
+zh-Hant-TW = ["香煙紙盒", "菸盒", "空菸盒"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

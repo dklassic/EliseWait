@@ -1,0 +1,15 @@
+schema_version = 1
+id = "metal-spoon"
+tags = ["food-utensil", "household-goods", "metal", "metal-wares", "tableware"]
+
+[names]
+en = "Metal spoon"
+zh-Hant-TW = "金屬湯匙"
+
+[aliases]
+en = ["steel spoon"]
+zh-Hant-TW = ["鐵湯匙", "不鏽鋼湯匙"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

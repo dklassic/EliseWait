@@ -1,0 +1,15 @@
+schema_version = 1
+id = "perfume-glass-bottle"
+tags = ["bottle", "container", "glass", "glass-packaging", "packaging", "personal-care", "rigid-packaging"]
+
+[names]
+en = "Glass perfume bottle"
+zh-Hant-TW = "玻璃香水瓶"
+
+[aliases]
+en = ["empty perfume bottle", "perfume flacon"]
+zh-Hant-TW = ["香水玻璃瓶", "空香水瓶"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

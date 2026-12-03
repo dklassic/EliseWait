@@ -1,0 +1,15 @@
+schema_version = 1
+id = "plain-paper-gift-box"
+tags = ["container", "packaging", "paper", "plain-paper"]
+
+[names]
+en = "Uncoated paper gift box"
+zh-Hant-TW = "純紙禮盒"
+
+[aliases]
+en = ["cardboard gift box"]
+zh-Hant-TW = ["紙禮盒", "紙製禮盒"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

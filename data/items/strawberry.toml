@@ -1,0 +1,21 @@
+schema_version = 1
+id = "strawberry"
+tags = ["food", "food-scrap", "soft-fruit"]
+
+[names]
+en = "Strawberry"
+zh-Hant-TW = "草莓"
+
+[aliases]
+en = ["strawberries"]
+zh-Hant-TW = ["草莓果肉"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []
+
+[taiwanese]
+"草莓" = ["tsháu-m̂"]
+
+[hakka]
+"草莓" = ["co31 moi11", "co24 moi55", "co31 mui113", "co53 moi55", "coo31 moi53"]

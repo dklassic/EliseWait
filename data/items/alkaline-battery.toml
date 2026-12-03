@@ -1,0 +1,21 @@
+schema_version = 1
+id = "alkaline-battery"
+tags = ["batteries", "energy-storage"]
+
+[names]
+en = "Alkaline battery"
+zh-Hant-TW = "鹼性電池"
+
+[aliases]
+en = ["AA battery", "AAA battery", "dry cell", "battery", "batteries"]
+zh-Hant-TW = ["乾電池", "電池", "三號電池", "四號電池"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []
+
+[taiwanese]
+"電池" = ["tiān-tî"]
+
+[hakka]
+"電池" = ["tien55 cii11", "tien33 chi55", "tien53 chi113", "tien24 chi55"]

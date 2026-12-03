@@ -1,0 +1,15 @@
+schema_version = 1
+id = "glass-baby-bottle"
+tags = ["bottle", "container", "drink-container", "glass", "glassware", "household-goods"]
+
+[names]
+en = "Glass baby bottle"
+zh-Hant-TW = "玻璃奶瓶"
+
+[aliases]
+en = ["glass feeding bottle"]
+zh-Hant-TW = ["玻璃嬰兒奶瓶"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

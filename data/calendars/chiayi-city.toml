@@ -1,0 +1,57 @@
+area = "chiayi-city"
+weekdays = [1, 2, 4, 5, 6]
+streams = ["garbage", "recycling"]
+route_dependent = true
+partial_week = true
+source_url = "https://epb.chiayi.gov.tw/News_Content.aspx?n=4116&s=815020"
+scope = { zh-Hant-TW = "下列星期為湖子內專區43號車定點班表。市府另列20、48、5號車特定路段試辦每週四天回收；其他班次請查站點。", en = "These days apply to the Huzinei fixed-stop service on truck 43. The city also lists four-day recycling trials on parts of routes 20, 48 and 5. Check the timetable for other stops." }
+
+[[weekday_service]]
+days = [6]
+streams = ["garbage"]
+source_url = "https://epb.chiayi.gov.tw/News_Content.aspx?n=4116&s=815020"
+scope = { zh-Hant-TW = "湖子內專區43號車週六收一般垃圾；該專區回收車週一、二、四、五行駛。", en = "Huzinei route 43 takes garbage on Saturday. Its four recycling days are Monday, Tuesday, Thursday and Friday." }
+
+[[district]]
+name = "東區"
+name_en = "East"
+weekdays = [1, 2, 4, 5, 6]
+streams = ["garbage", "food", "recycling"]
+route_dependent = true
+partial_week = true
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6731345156&ddsPageID=LINEINFO"
+scope = { zh-Hant-TW = "限軍輝路489號往東至455號（17:22）。其他站點請查自己的路線。", en = "Applies to the 17:22 eastbound stretch of Junhui Road from No. 489 to No. 455. Check the timetable for other stops." }
+
+[[district.weekday_service]]
+days = [2, 5]
+streams = ["garbage", "food", "recycling"]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6731345156&ddsPageID=LINEINFO"
+scope = { zh-Hant-TW = "限軍輝路489號往東至455號（17:22）。其他站點請查自己的路線。", en = "Applies to the 17:22 eastbound stretch of Junhui Road from No. 489 to No. 455. Check the timetable for other stops." }
+
+[[district.weekday_service]]
+days = [1, 4, 6]
+streams = ["garbage", "food"]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6731345156&ddsPageID=LINEINFO"
+scope = { zh-Hant-TW = "限軍輝路489號往東至455號（17:22）。其他站點請查自己的路線。", en = "Applies to the 17:22 eastbound stretch of Junhui Road from No. 489 to No. 455. Check the timetable for other stops." }
+
+[[district]]
+name = "西區"
+name_en = "West"
+weekdays = [1, 2, 4, 5, 6]
+streams = ["garbage", "food", "recycling"]
+route_dependent = true
+partial_week = true
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6851403047&ddsPageID=LINEINFO"
+scope = { zh-Hant-TW = "限劉富街與博愛路二段路口往劉厝路（16:49）。其他站點請查自己的路線。", en = "Applies to the 16:49 stretch from Liufu Street and Section 2 of Bo’ai Road toward Liucuo Road. Check the timetable for other stops." }
+
+[[district.weekday_service]]
+days = [1, 4]
+streams = ["garbage", "food", "recycling"]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6851403047&ddsPageID=LINEINFO"
+scope = { zh-Hant-TW = "限劉富街與博愛路二段路口往劉厝路（16:49）。其他站點請查自己的路線。", en = "Applies to the 16:49 stretch from Liufu Street and Section 2 of Bo’ai Road toward Liucuo Road. Check the timetable for other stops." }
+
+[[district.weekday_service]]
+days = [2, 5, 6]
+streams = ["garbage", "food"]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6851403047&ddsPageID=LINEINFO"
+scope = { zh-Hant-TW = "限劉富街與博愛路二段路口往劉厝路（16:49）。其他站點請查自己的路線。", en = "Applies to the 16:49 stretch from Liufu Street and Section 2 of Bo’ai Road toward Liucuo Road. Check the timetable for other stops." }

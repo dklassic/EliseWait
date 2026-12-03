@@ -1,0 +1,26 @@
+schema_version = 1
+id = "washbasin"
+tags = ["container", "household-cleaning", "household-goods", "personal-care", "plastic", "rigid-plastic-goods"]
+
+[names]
+en = "Plastic washbasin"
+zh-Hant-TW = "臉盆"
+
+[aliases]
+en = ["plastic wash basin", "plastic basin", "washing-up bowl"]
+zh-Hant-TW = ["塑膠臉盆", "洗臉盆"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []
+
+[zhuyin]
+"臉盆" = ["ㄌㄧㄢˇ ㄆㄣˊ"]
+
+[taiwanese]
+"面桶" = ["bīn-tháng"]
+"面盆" = ["bīn-phûn"]
+
+[hakka]
+"面盆" = ["mien55 pun11", "mien11 pun55", "mien53 pun113", "mien53 pun55", "mien31 pun53"]
+"面盆仔" = ["mien55 pun11 e31"]

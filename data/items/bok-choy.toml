@@ -1,0 +1,21 @@
+schema_version = 1
+id = "bok-choy"
+tags = ["food", "food-scrap", "raw-leaves", "vegetable"]
+
+[names]
+en = "Bok choy"
+zh-Hant-TW = "小白菜"
+
+[aliases]
+en = ["pak choi", "bok choy leaves"]
+zh-Hant-TW = ["不結球白菜"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []
+
+[taiwanese]
+"小白菜" = ["sió-pe̍h-tshài"]
+
+[hakka]
+"白菜" = ["pag5 coi55", "pag2 coi11", "pag54 coi53", "pag5 coi53", "pa55 coi31"]

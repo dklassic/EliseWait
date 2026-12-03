@@ -1,0 +1,15 @@
+schema_version = 1
+id = "coffee-maker"
+tags = ["appliance", "brewing", "food-preparation", "household-equipment", "household-goods", "small-appliances"]
+
+[names]
+en = "Coffee maker"
+zh-Hant-TW = "咖啡機"
+
+[aliases]
+en = ["coffee machine", "coffeemaker"]
+zh-Hant-TW = ["電咖啡壺", "滴漏式咖啡機"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

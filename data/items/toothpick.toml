@@ -1,0 +1,15 @@
+schema_version = 1
+id = "toothpick"
+tags = ["food-utensil", "hygiene-products", "personal-care", "wood"]
+
+[names]
+en = "Wooden toothpick"
+zh-Hant-TW = "牙籤"
+
+[aliases]
+en = ["toothpick", "bamboo toothpick"]
+zh-Hant-TW = ["木牙籤", "竹牙籤"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

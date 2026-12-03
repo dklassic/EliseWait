@@ -1,0 +1,11 @@
+[workspace]
+members = ["crates/trash-core", "crates/trash-data", "crates/trash-web", "crates/trash-api"]
+resolver = "2"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+
+[profile.release]
+lto = "thin"
+strip = true

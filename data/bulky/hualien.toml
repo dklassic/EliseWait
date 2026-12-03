@@ -1,0 +1,153 @@
+area = "hualien"
+reviewed = "2026-12-03"
+sources = [
+  "https://www.hlepb.gov.tw/cht/index.php?article_id=316&code=list&flag=detail&ids=142",
+  "https://www.hl-land.gov.tw/cp.aspx?n=199",
+  "https://ws.hl.gov.tw/Download.ashx?icon=.pdf&n=MTE0MDkwM%2BaXpeW4uOeUn%2Ba0u1%2FmqZ%2Fpl5wucGRm&u=LzAwMS9VcGxvYWQvNTQwL3JlbGZpbGUvMjYxMzIvMTgwMDM3L2Y4YjkxNzM5LWJhMDQtNDI0OC1hMjkxLTA2YjFhYTRiOGFiMi5wZGY%3D",
+  "https://www.shoufeng.gov.tw/News_Content.aspx?n=1385&s=7340",
+  "https://data.moenv.gov.tw/dataset/detail/WR_S_04",
+]
+prepare = { zh-Hant-TW = "向所在地鄉鎮市公所申請，先說明物品並詢問搬運、清除及處理費用。", en = "Contact your township or city office, describe the item and ask about haulage and disposal charges." }
+pickup = { zh-Hant-TW = "住戶須自行把廢家具搬到戶外指定位置。先與公所約定清運時間與地點。", en = "Arrange the pickup time and location with the office. You must move the furniture out of your home to the agreed spot." }
+
+[[channel]]
+kind = "directory"
+label = { zh-Hant-TW = "花蓮縣各鄉鎮市公所", en = "Find a Hualien township or city office" }
+detail = { zh-Hant-TW = "選擇所在地公所，洽清潔隊預約。", en = "Choose your township or city and contact its cleaning team to arrange pickup." }
+target = "https://www.hl-land.gov.tw/cp.aspx?n=199"
+source_url = "https://www.hlepb.gov.tw/cht/index.php?article_id=316&code=list&flag=detail&ids=142"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "花蓮市清潔隊", en = "Hualien City cleaning team" }
+detail = { zh-Hant-TW = "請說明物品與地址，向市清潔隊確認預約及費用。", en = "Give the city team the item description and address to confirm booking and fees." }
+target = "tel:+88638233818"
+source_url = "https://ws.hl.gov.tw/Download.ashx?icon=.pdf&n=MTE0MDkwM%2BaXpeW4uOeUn%2Ba0u1%2FmqZ%2Fpl5wucGRm&u=LzAwMS9VcGxvYWQvNTQwL3JlbGZpbGUvMjYxMzIvMTgwMDM3L2Y4YjkxNzM5LWJhMDQtNDI0OC1hMjkxLTA2YjFhYTRiOGFiMi5wZGY%3D"
+district = "花蓮市"
+district_en = "Hualien City"
+phone_display = "03-823-3818"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "壽豐鄉大型廢棄物預約", en = "Book a bulky pickup in Shoufeng" }
+detail = { zh-Hant-TW = "向鄉清潔隊預約。鄉公所按清運車次及廢棄物重量收費，請先詢價。", en = "Book with the township team. The township charges by vehicle trip and waste weight, so ask for an estimate." }
+target = "tel:+88638653533"
+source_url = "https://www.shoufeng.gov.tw/News_Content.aspx?n=1385&s=7340"
+district = "壽豐鄉"
+district_en = "Shoufeng Township"
+phone_display = "03-865-3533"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "新城鄉清潔隊洽詢", en = "Xincheng cleaning team enquiries" }
+detail = { zh-Hant-TW = "向所在地清潔隊詢問該物品的收運方式、費用及可安排的時間。", en = "Ask your local cleaning team whether it accepts the item, what it costs and when it can collect it." }
+target = "tel:+88638260850"
+source_url = "https://data.moenv.gov.tw/dataset/detail/WR_S_04"
+district = "新城鄉"
+district_en = "Xincheng Township"
+phone_display = "03-8260850"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "豐濱鄉清潔隊洽詢", en = "Fengbin cleaning team enquiries" }
+detail = { zh-Hant-TW = "向所在地清潔隊詢問該物品的收運方式、費用及可安排的時間。可洽分機 107、112、163。", en = "Ask your local cleaning team whether it accepts the item, what it costs and when it can collect it. Ask for extension 107 or 112 or 163." }
+target = "tel:+88638791350;ext=107"
+source_url = "https://data.moenv.gov.tw/dataset/detail/WR_S_04"
+district = "豐濱鄉"
+district_en = "Fengbin Township"
+phone_display = "03-8791350 #107"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "瑞穗鄉清潔隊洽詢", en = "Ruisui cleaning team enquiries" }
+detail = { zh-Hant-TW = "向所在地清潔隊詢問該物品的收運方式、費用及可安排的時間。", en = "Ask your local cleaning team whether it accepts the item, what it costs and when it can collect it." }
+target = "tel:+88638872222;ext=121"
+source_url = "https://data.moenv.gov.tw/dataset/detail/WR_S_04"
+district = "瑞穗鄉"
+district_en = "Ruisui Township"
+phone_display = "03-8872222 #121"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "吉安鄉清潔隊洽詢", en = "Ji'an cleaning team enquiries" }
+detail = { zh-Hant-TW = "向所在地清潔隊詢問該物品的收運方式、費用及可安排的時間。", en = "Ask your local cleaning team whether it accepts the item, what it costs and when it can collect it." }
+target = "tel:+88638538522"
+source_url = "https://data.moenv.gov.tw/dataset/detail/WR_S_04"
+district = "吉安鄉"
+district_en = "Ji'an Township"
+phone_display = "03-8538522"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "富里鄉清潔隊洽詢", en = "Fuli cleaning team enquiries" }
+detail = { zh-Hant-TW = "向所在地清潔隊詢問該物品的收運方式、費用及可安排的時間。", en = "Ask your local cleaning team whether it accepts the item, what it costs and when it can collect it." }
+target = "tel:+88638821763"
+source_url = "https://data.moenv.gov.tw/dataset/detail/WR_S_04"
+district = "富里鄉"
+district_en = "Fuli Township"
+phone_display = "03-8821763"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "萬榮鄉清潔隊洽詢", en = "Wanrong cleaning team enquiries" }
+detail = { zh-Hant-TW = "向所在地清潔隊詢問該物品的收運方式、費用及可安排的時間。可洽分機 143–144。", en = "Ask your local cleaning team whether it accepts the item, what it costs and when it can collect it. Ask for an extension from 143 to 144." }
+target = "tel:+88638751321;ext=143"
+source_url = "https://data.moenv.gov.tw/dataset/detail/WR_S_04"
+district = "萬榮鄉"
+district_en = "Wanrong Township"
+phone_display = "03-8751321 #143"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "光復鄉清潔隊洽詢", en = "Guangfu cleaning team enquiries" }
+detail = { zh-Hant-TW = "向所在地清潔隊詢問該物品的收運方式、費用及可安排的時間。", en = "Ask your local cleaning team whether it accepts the item, what it costs and when it can collect it." }
+target = "tel:+88638702148"
+source_url = "https://ws.hl.gov.tw/Download.ashx?icon=.pdf&n=MTE0MDkwM%2BaXpeW4uOeUn%2Ba0u1%2FmqZ%2Fpl5wucGRm&u=LzAwMS9VcGxvYWQvNTQwL3JlbGZpbGUvMjYxMzIvMTgwMDM3L2Y4YjkxNzM5LWJhMDQtNDI0OC1hMjkxLTA2YjFhYTRiOGFiMi5wZGY%3D"
+district = "光復鄉"
+district_en = "Guangfu Township"
+phone_display = "03-8702148"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "卓溪鄉清潔隊洽詢", en = "Zhuoxi cleaning team enquiries" }
+detail = { zh-Hant-TW = "向所在地清潔隊詢問該物品的收運方式、費用及可安排的時間。", en = "Ask your local cleaning team whether it accepts the item, what it costs and when it can collect it." }
+target = "tel:+88638980258"
+source_url = "https://data.moenv.gov.tw/dataset/detail/WR_S_04"
+district = "卓溪鄉"
+district_en = "Zhuoxi Township"
+phone_display = "03-8980258"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "玉里鎮清潔隊洽詢", en = "Yuli cleaning team enquiries" }
+detail = { zh-Hant-TW = "向所在地清潔隊詢問該物品的收運方式、費用及可安排的時間。", en = "Ask your local cleaning team whether it accepts the item, what it costs and when it can collect it." }
+target = "tel:+88638883166;ext=603"
+source_url = "https://data.moenv.gov.tw/dataset/detail/WR_S_04"
+district = "玉里鎮"
+district_en = "Yuli Township"
+phone_display = "03-8883166 #603"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "鳳林鎮清潔隊洽詢", en = "Fenglin cleaning team enquiries" }
+detail = { zh-Hant-TW = "向所在地清潔隊詢問該物品的收運方式、費用及可安排的時間。", en = "Ask your local cleaning team whether it accepts the item, what it costs and when it can collect it." }
+target = "tel:+88638760256"
+source_url = "https://ws.hl.gov.tw/Download.ashx?icon=.pdf&n=MTE0MDkwM%2BaXpeW4uOeUn%2Ba0u1%2FmqZ%2Fpl5wucGRm&u=LzAwMS9VcGxvYWQvNTQwL3JlbGZpbGUvMjYxMzIvMTgwMDM3L2Y4YjkxNzM5LWJhMDQtNDI0OC1hMjkxLTA2YjFhYTRiOGFiMi5wZGY%3D"
+district = "鳳林鎮"
+district_en = "Fenglin Township"
+phone_display = "03-8760256"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "秀林鄉清潔隊洽詢", en = "Xiulin cleaning team enquiries" }
+detail = { zh-Hant-TW = "向所在地清潔隊詢問該物品的收運方式、費用及可安排的時間。", en = "Ask your local cleaning team whether it accepts the item, what it costs and when it can collect it." }
+target = "tel:+88638610207"
+source_url = "https://ws.hl.gov.tw/Download.ashx?icon=.pdf&n=MTE0MDkwM%2BaXpeW4uOeUn%2Ba0u1%2FmqZ%2Fpl5wucGRm&u=LzAwMS9VcGxvYWQvNTQwL3JlbGZpbGUvMjYxMzIvMTgwMDM3L2Y4YjkxNzM5LWJhMDQtNDI0OC1hMjkxLTA2YjFhYTRiOGFiMi5wZGY%3D"
+district = "秀林鄉"
+district_en = "Xiulin Township"
+phone_display = "03-8610207"
+
+[[item_rule]]
+type = "renovation"
+guidance = { zh-Hant-TW = "拆下的馬桶、浴缸、流理台、磁磚、磚瓦、鋼筋混凝土及建築木料，請洽施工廠商或合格清除業者處理。", en = "For removed toilets, tubs, sink units, tiles, masonry, reinforced concrete or construction wood, contact the contractor or a licensed waste collector." }
+source_url = "https://www.hlepb.gov.tw/cht/index.php?article_id=115&code=list&flag=detail&ids=142"

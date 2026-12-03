@@ -1,0 +1,15 @@
+schema_version = 1
+id = "oil-blotting-paper"
+tags = ["hygiene-products", "paper", "personal-care"]
+
+[names]
+en = "Facial oil-blotting paper"
+zh-Hant-TW = "吸油面紙"
+
+[aliases]
+en = ["facial blotting sheet", "blotting paper"]
+zh-Hant-TW = ["臉部吸油紙", "吸油面紙巾"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

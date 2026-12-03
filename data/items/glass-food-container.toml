@@ -1,0 +1,15 @@
+schema_version = 1
+id = "glass-food-container"
+tags = ["container", "glass", "glassware", "household-goods"]
+
+[names]
+en = "Glass food container"
+zh-Hant-TW = "玻璃保鮮盒"
+
+[aliases]
+en = ["glass storage dish", "glass lunch container"]
+zh-Hant-TW = ["玻璃便當盒", "玻璃食物盒"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

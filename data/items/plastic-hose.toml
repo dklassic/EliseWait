@@ -1,0 +1,15 @@
+schema_version = 1
+id = "plastic-hose"
+tags = ["household-equipment", "household-goods", "plastic"]
+
+[names]
+en = "Plastic hose"
+zh-Hant-TW = "塑膠軟管"
+
+[aliases]
+en = ["flexible plastic tubing", "plastic garden hose"]
+zh-Hant-TW = ["塑膠水管軟管", "軟式塑膠管"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

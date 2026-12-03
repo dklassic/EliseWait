@@ -1,0 +1,21 @@
+schema_version = 1
+id = "metal-key"
+tags = ["household-goods", "metal"]
+
+[names]
+en = "Metal key"
+zh-Hant-TW = "金屬鑰匙"
+
+[aliases]
+en = ["old key", "house key"]
+zh-Hant-TW = ["鑰匙", "舊鑰匙"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []
+
+[taiwanese]
+"鎖匙" = ["só-sî"]
+
+[hakka]
+"鎖匙" = ["so31 sii31", "so24 shi55", "so31 shi113", "so53 shi55", "soo31 shi53", "so31 sii11"]

@@ -1,0 +1,15 @@
+schema_version = 1
+id = "dehumidifier"
+tags = ["appliance", "household-equipment", "household-goods", "small-appliances"]
+
+[names]
+en = "Dehumidifier"
+zh-Hant-TW = "除濕機"
+
+[aliases]
+en = ["dehumidifiers"]
+zh-Hant-TW = ["抽濕機", "除溼機"]
+
+[common_typos]
+en = ["dehumidifer"]
+zh-Hant-TW = []

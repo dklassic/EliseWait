@@ -1,0 +1,15 @@
+schema_version = 1
+id = "juicer"
+tags = ["appliance", "food-preparation", "household-equipment", "household-goods", "small-appliances"]
+
+[names]
+en = "Juice extractor"
+zh-Hant-TW = "榨汁機"
+
+[aliases]
+en = ["juicer", "slow juicer"]
+zh-Hant-TW = ["慢磨機"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

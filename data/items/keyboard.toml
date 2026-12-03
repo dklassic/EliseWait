@@ -1,0 +1,18 @@
+schema_version = 1
+id = "keyboard"
+tags = ["computer-accessory", "computers", "electronics"]
+
+[names]
+en = "Computer keyboard"
+zh-Hant-TW = "電腦鍵盤"
+
+[aliases]
+en = ["keyboard", "PC keyboard"]
+zh-Hant-TW = ["鍵盤"]
+
+[common_typos]
+en = ["keybaord"]
+zh-Hant-TW = []
+
+[hakka]
+"鍵盤" = ["kien55 pan11", "kien33 pan55", "kien53 pan113", "kien24 pan55", "kien55 pan53", "kian55 pan11"]

@@ -1,0 +1,15 @@
+schema_version = 1
+id = "crab-shell"
+tags = ["animal-food", "food", "food-scrap", "seafood-shell", "shells"]
+
+[names]
+en = "Crab shell"
+zh-Hant-TW = "螃蟹殼"
+
+[aliases]
+en = ["crab shells", "crab carapace"]
+zh-Hant-TW = ["蟹殼", "螃蟹外殼"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

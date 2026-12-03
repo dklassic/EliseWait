@@ -1,0 +1,15 @@
+schema_version = 1
+id = "tea-bag"
+tags = ["brewing", "food-preparation"]
+
+[names]
+en = "Tea bag"
+zh-Hant-TW = "茶包袋"
+
+[aliases]
+en = ["used tea bag", "teabag"]
+zh-Hant-TW = ["茶葉包", "茶包"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

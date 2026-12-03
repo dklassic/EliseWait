@@ -1,0 +1,15 @@
+schema_version = 1
+id = "steel-food-can"
+tags = ["container", "food-packaging", "metal", "metal-cans", "packaging", "rigid-packaging"]
+
+[names]
+en = "Steel food can"
+zh-Hant-TW = "鐵罐頭罐"
+
+[aliases]
+en = ["tin can", "food can", "steel can"]
+zh-Hant-TW = ["鐵罐", "罐頭鐵罐"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

@@ -1,0 +1,15 @@
+schema_version = 1
+id = "floss-pick"
+tags = ["hygiene-products", "personal-care"]
+
+[names]
+en = "Floss pick"
+zh-Hant-TW = "牙線棒"
+
+[aliases]
+en = ["dental floss pick", "floss stick"]
+zh-Hant-TW = ["牙線籤", "牙線叉"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

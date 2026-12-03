@@ -1,0 +1,426 @@
+area = "lienchiang"
+reviewed = 2026-12-03
+verdicts_from = 2026-12-03
+
+[[choice]]
+id = "food"
+tags = ["food"]
+label = { zh-Hant-TW = "備料與餐後剩餘物", en = "Kitchen scraps and leftovers" }
+source_url = "https://www.matsu-news.gov.tw/news/article/245380"
+
+[[choice]]
+id = "shells"
+tags = ["food", "food-scrap", "shells", "bones", "seafood-shell"]
+parent = "food"
+label = { zh-Hant-TW = "蛋殼、蝦蟹殼、貝殼或動物骨頭", en = "Eggshells, seafood shells or animal bones" }
+guidance = { zh-Hant-TW = "連江縣已修訂分類。蛋殼、蝦蟹殼、貝殼與動物骨頭都交一般垃圾車。", en = "Under the county’s revised guide, eggshells, shrimp and crab shells, mollusc shells and animal bones go on the general garbage truck." }
+source_url = "https://www.matsu-news.gov.tw/news/article/245380"
+stream = "general"
+listed_items = ["eggshell", "shrimp-shell", "crab-shell", "animal-bones"]
+match_tags = ["seafood-shell", "bones"]
+
+[[choice]]
+id = "soft"
+tags = ["food", "food-scrap"]
+parent = "food"
+label = { zh-Hant-TW = "果皮、菜葉、茶葉渣或咖啡渣", en = "Fruit peels, leafy scraps, tea leaves or coffee grounds" }
+guidance = { zh-Hant-TW = "把果皮、菜葉、茶渣與咖啡渣分出，交廚餘回收。", en = "Separate fruit peels, leafy vegetables, loose tea leaves and coffee grounds for food-waste collection." }
+source_url = "https://www.matsu-news.gov.tw/news/article/245380"
+stream = "food"
+listed_items = ["vegetable-leaves", "tea-leaves", "coffee-grounds"]
+items = ["orange-peel", "pomelo-peel", "banana-peel", "watermelon-rind"]
+match_tags = ["soft-fruit", "cooked-food", "raw-leaves"]
+
+[[choice]]
+id = "containers"
+tags = ["paper", "packaging", "food-packaging"]
+label = { zh-Hant-TW = "喝完的飲料與餐盒", en = "Empty cartons and takeaway boxes" }
+source_url = "https://www.matsuerb.gov.tw/upload/pdf-20250610140208.pdf#page=1"
+
+[[choice]]
+id = "carton"
+tags = ["paper", "drink-cartons", "packaging", "container", "drink-container"]
+parent = "containers"
+label = { zh-Hant-TW = "飲料鋁箔包", en = "Foil-lined drink carton" }
+guidance = { zh-Hant-TW = "抽出吸管，倒空，沖洗、瀝乾後壓扁交回收。", en = "Remove the straw, empty the carton and rinse it. Drain and flatten it for recycling." }
+source_url = "https://www.matsuerb.gov.tw/upload/pdf-20250610140208.pdf#page=1"
+stream = "recycling"
+listed_items = ["drink-carton", "milk-carton"]
+
+[[choice]]
+id = "lunchbox"
+tags = ["paper", "paper-tableware"]
+parent = "containers"
+label = { zh-Hant-TW = "用過的便當盒或紙碗", en = "Used paper lunch box or bowl" }
+guidance = { zh-Hant-TW = "先取出竹筷、湯匙和牙籤。清掉飯菜，用餐巾擦拭後壓扁回收。", en = "Remove chopsticks, utensils and toothpicks. Scrape out food, wipe the container and flatten it for recycling." }
+source_url = "https://www.matsuerb.gov.tw/upload/pdf-20250610140208.pdf#page=1"
+stream = "recycling"
+listed_items = ["paper-bowl", "paper-cup", "paper-lunch-box"]
+
+[[choice]]
+id = "papers"
+tags = ["paper", "plain-paper", "packaging", "personal-care", "hygiene-products", "printed-material"]
+label = { zh-Hant-TW = "報紙、紙箱或衛生用品", en = "Newspapers, cardboard or hygiene waste" }
+source_url = "https://www.matsuerb.gov.tw/upload/pdf-20250610140208.pdf#page=1"
+
+[[choice]]
+id = "cardboard"
+tags = ["paper", "plain-paper", "packaging", "printed-material"]
+parent = "papers"
+label = { zh-Hant-TW = "報紙、書籍或瓦楞紙箱", en = "Newspapers, books or corrugated cardboard" }
+guidance = { zh-Hant-TW = "去除膠帶、線圈等非紙附件，裝箱或綑好交資源回收。", en = "Remove tape and bindings, then box or bundle newspapers, books and cardboard for recycling." }
+source_url = "https://www.matsuerb.gov.tw/upload/pdf-20250610140208.pdf#page=1"
+stream = "recycling"
+listed_items = ["cardboard-box", "newspaper", "book", "magazine", "office-paper", "paper-calendar", "paper-bag", "paper-envelope", "notebook"]
+match_tags = ["plain-paper"]
+
+[[choice]]
+id = "hygiene"
+tags = ["hygiene-products"]
+parent = "papers"
+label = { zh-Hant-TW = "衛生紙、尿布或沾油的紙", en = "Used tissue, diapers or greasy paper" }
+guidance = { zh-Hant-TW = "使用過的衛生紙、紙尿布與吸了油脂的紙張放一般垃圾，交垃圾車。", en = "Put used tissues, diapers and grease-soaked paper on the general garbage truck." }
+source_url = "https://www.matsuerb.gov.tw/upload/pdf-20250610140208.pdf#page=1"
+stream = "general"
+listed_items = ["tissue", "diaper"]
+items = ["oil-blotting-paper"]
+
+[[choice]]
+id = "bottles"
+tags = ["container", "bottle", "glass"]
+label = { zh-Hant-TW = "玻璃瓶或瓶罐碎片", en = "Glass bottles or broken jars" }
+guidance = { zh-Hant-TW = "瓶罐去蓋、倒空並洗淨瀝乾後回收。碎瓶用報紙包妥，標示廢玻璃，直接提醒清潔隊員。", en = "Remove caps, empty and rinse bottles, then drain them for recycling. Wrap broken glass in newspaper, label it as glass and alert the crew." }
+source_url = "https://www.matsuerb.gov.tw/upload/pdf-20250610140208.pdf#page=1"
+stream = "recycling"
+listed_items = ["glass-bottle", "glass-jar"]
+match_tags = ["food-glass-bottles"]
+
+[[choice]]
+id = "bulky"
+tags = ["furniture", "home-furnishing"]
+label = { zh-Hant-TW = "大型家具", en = "Large furniture" }
+guidance = { zh-Hant-TW = "大型家具先向縣環境資源局洽詢 0836-26520 分機 160，約妥可收品項、日期與地點後再搬出。", en = "For large furniture call the county environmental bureau on 0836-26520 extension 160. Confirm which items it accepts and agree on the date and handover point before moving them outside." }
+source_url = "https://www.matsuerb.gov.tw/chhtml/newsdet/4?mcid=255"
+action = "bulky"
+stream = "bulky"
+match_tags = ["furniture"]
+action_kind = "booking"
+items = ["mattress"]
+
+[[choice]]
+id = "unusable-paper"
+tags = ["paper", "treated-paper"]
+parent = "papers"
+label = { zh-Hant-TW = "複寫紙、蠟紙與貼紙底襯", en = "Carbon, waxed and release-coated paper" }
+guidance = { zh-Hant-TW = "塗層影響回收，縣表將複寫紙、蠟紙、感熱傳真紙與貼紙底紙列一般垃圾。", en = "Coatings prevent normal paper recycling. Bag carbon and waxed paper, thermal fax sheets and sticker backing as general garbage." }
+source_url = "https://www.matsuerb.gov.tw/upload/pdf-20250610140208.pdf#page=1"
+stream = "general"
+listed_items = ["carbon-paper", "waxed-paper", "paper-lined-sticker-backing", "thermal-fax-paper", "gum-wrapper"]
+items = ["thermal-receipt"]
+
+[[choice]]
+id = "metal-articles"
+tags = ["metal", "metal-wares"]
+parent = "containers"
+label = { zh-Hant-TW = "金屬罐、鋁鍋與金屬傘骨", en = "Metal cans, cookware and umbrella frames" }
+guidance = { zh-Hant-TW = "先倒空金屬罐，家用金屬器具拆掉非金屬零件。縣表也收鋁盆及鐵傘骨。", en = "Empty cans and remove nonmetal fittings from household metal articles. The county accepts aluminium basins and metal umbrella frames." }
+source_url = "https://www.matsuerb.gov.tw/upload/pdf-20250610140208.pdf#page=1"
+stream = "recycling"
+listed_items = ["steel-food-can", "aluminum-can", "aluminum-pot", "aluminum-basin", "umbrella-frame"]
+match_tags = ["metal-cans", "metal-wares"]
+
+[[choice]]
+id = "rigid-materials"
+tags = ["plastic", "rigid-plastic-goods", "ceramic"]
+parent = "containers"
+label = { zh-Hant-TW = "硬塑膠、壓克力與陶瓷", en = "Rigid plastic, acrylic and ceramic items" }
+source_url = "https://www.matsuerb.gov.tw/upload/pdf-20250610140208.pdf#page=2"
+
+[[choice]]
+id = "rigid-plastics"
+tags = ["plastic", "rigid-plastic-goods"]
+parent = "rigid-materials"
+label = { zh-Hant-TW = "塑膠容器與硬塑膠日用品", en = "Plastic containers and rigid household articles" }
+guidance = { zh-Hant-TW = "容器先清空、洗淨瀝乾。縣表也列塑膠管、臉盆、衣架、整理盒與軟片盒。", en = "Empty and rinse containers. The county lists plastic pipes, washbasins, hangers, storage boxes and film canisters for recycling." }
+source_url = "https://www.matsuerb.gov.tw/upload/pdf-20250610140208.pdf#page=2"
+stream = "recycling"
+listed_items = ["plastic-milk-bottle", "plastic-oil-bottle", "body-wash-bottle", "plastic-drink-cup", "plastic-hose", "plastic-clothes-hanger", "plastic-film-canister", "washbasin", "toothpaste-tube"]
+items = ["plastic-storage-box", "plastic-laundry-basket", "pudding-cup"]
+match_tags = ["plastic-bottles", "plastic-trays"]
+
+[[choice]]
+id = "plastic-rejects"
+tags = ["clothing", "adhesive"]
+parent = "rigid-materials"
+label = { zh-Hant-TW = "塑膠膜、吸管、膠帶與雨衣", en = "Film, straws, tape and rainwear" }
+guidance = { zh-Hant-TW = "塑膠杯封膜先撕下。杯封膜、保鮮膜、吸管、膠帶、雨衣及塑膠花盆列一般垃圾。", en = "Peel off the cup seal. The county excludes cup sealing film, cling film, straws, tape, rainwear and plastic plant pots from recycling." }
+source_url = "https://www.matsuerb.gov.tw/upload/pdf-20250610140208.pdf#page=2"
+stream = "general"
+listed_items = ["plastic-cup-sealing-film", "plastic-cling-film", "plastic-straw", "packing-tape", "raincoat", "plastic-flowerpot"]
+
+[[choice]]
+id = "foam-net"
+tags = ["foam", "packaging"]
+parent = "containers"
+label = { zh-Hant-TW = "保麗龍與水果網套", en = "Foam packaging and fruit nets" }
+guidance = { zh-Hant-TW = "縣表收乾淨的包裝保麗龍及水果網套。清除膠帶、食物或異物後再回收。", en = "Remove tape and residues. The county accepts clean protective foam, foam food trays and foam fruit nets." }
+source_url = "https://www.matsuerb.gov.tw/upload/pdf-20250610140208.pdf#page=3"
+stream = "recycling"
+listed_items = ["fruit-foam-net", "packing-foam", "foam-food-tray"]
+
+[[choice]]
+id = "glass-exclusions"
+tags = ["glass"]
+parent = "containers"
+label = { zh-Hant-TW = "魚缸、門窗玻璃與鏡子", en = "Aquariums, window glass and mirrors" }
+guidance = { zh-Hant-TW = "縣表不收魚缸、強化玻璃、門窗玻璃與鏡子。尖銳碎片應包妥交清潔隊。", en = "The county excludes aquariums, tempered glass, windowpanes and mirrors from container recycling. Wrap sharp fragments for the crew." }
+source_url = "https://www.matsuerb.gov.tw/upload/pdf-20250610140208.pdf#page=2"
+stream = "general"
+listed_items = ["glass-aquarium"]
+
+[[choice]]
+id = "electrical-goods"
+tags = ["electronics", "appliance", "batteries", "energy-storage"]
+label = { zh-Hant-TW = "家電、資訊用品與電池", en = "Appliances, electronics and batteries" }
+source_url = "https://www.matsuerb.gov.tw/upload/pdf-20250610140208.pdf#page=3"
+
+[[choice]]
+id = "small-appliances"
+tags = ["electronics", "appliance", "small-appliances"]
+parent = "electrical-goods"
+label = { zh-Hant-TW = "小型電器", en = "Small electrical appliances" }
+guidance = { zh-Hant-TW = "電鍋、電磁爐、微波爐、吹風機與其他小家電依小家電類在資收日交回收車。", en = "Hand small electrical appliances such as rice cookers, induction hobs, microwaves and hair dryers to the recycling truck on recycling day." }
+source_url = "https://www.matsuerb.gov.tw/upload/pdf-20250610140208.pdf#page=3"
+stream = "recycling"
+listed_items = ["hot-water-dispenser", "induction-cooker", "rice-cooker", "microwave-oven", "hair-dryer", "electric-fan", "dish-dryer", "coffee-maker", "dvd-player", "bug-zapper"]
+match_tags = ["small-appliances"]
+
+[[choice]]
+id = "computer-pickup"
+tags = ["electronics", "appliance", "large-appliances"]
+parent = "electrical-goods"
+label = { zh-Hant-TW = "電腦、大型家電預約收運", en = "Computer and large-appliance pickup" }
+guidance = { zh-Hant-TW = "聯絡所在地回收人員預約筆電、主機、螢幕、印表機或大型家電，電腦設備也可交回經銷商。", en = "Call the local crew for computer or large-appliance pickup. A dealer can also accept the listed computer equipment." }
+source_url = "https://www.matsuerb.gov.tw/upload/pdf-20250610140208.pdf#page=3"
+stream = "recycling"
+listed_items = ["desktop-computer", "hard-drive", "laptop", "printer", "computer-monitor", "air-conditioner", "television", "refrigerator", "washing-machine"]
+match_tags = ["large-appliances"]
+action_kind = "booking"
+
+[[choice]]
+id = "electronics"
+tags = ["electronics", "communication-equipment"]
+parent = "electrical-goods"
+label = { zh-Hant-TW = "手機、光碟及碳粉匣", en = "Phones, discs and toner cartridges" }
+guidance = { zh-Hant-TW = "手機與充電器保持完整。光碟及碳粉匣裝箱或裝袋，分項交回收。", en = "Keep phones and chargers intact. Box or bag discs and toner cartridges separately for recycling." }
+source_url = "https://www.matsuerb.gov.tw/upload/pdf-20250610140208.pdf#page=3"
+stream = "recycling"
+listed_items = ["mobile-phone", "phone-charger", "compact-disc", "toner-cartridge"]
+
+[[choice]]
+id = "batteries-and-tubes"
+tags = ["lighting", "batteries", "energy-storage"]
+parent = "electrical-goods"
+label = { zh-Hant-TW = "電池與直管日光燈", en = "Batteries and straight fluorescent tubes" }
+guidance = { zh-Hant-TW = "電池保持乾燥，分開交回收。日光燈直管套上紙套，避免碰撞。", en = "Keep batteries dry and separate. Protect straight fluorescent tubes in sleeves when handing them over." }
+source_url = "https://www.matsuerb.gov.tw/upload/pdf-20250610140208.pdf#page=2"
+stream = "recycling"
+listed_items = ["fluorescent-tube"]
+match_tags = ["batteries"]
+
+[[choice]]
+id = "clothes-linen"
+tags = ["textile", "clothing", "footwear", "household-textiles"]
+label = { zh-Hant-TW = "衣物、家用布品及鞋靴", en = "Clothing, household textiles and footwear" }
+source_url = "https://www.matsuerb.gov.tw/upload/pdf-20250610140208.pdf#page=4"
+
+[[choice]]
+id = "textiles"
+tags = ["textile", "household-textiles"]
+parent = "clothes-linen"
+label = { zh-Hant-TW = "可用衣褲、床單與毛巾", en = "Usable garments, sheets and towels" }
+guidance = { zh-Hant-TW = "縣表收床單、毛巾及可用布料。洗淨後當作布料另行裝箱、綑紮或打包，再交回收。", en = "The county lists sheets, towels and reusable fabric. Wash the material and box, bundle or bag it separately for textile collection." }
+source_url = "https://www.matsuerb.gov.tw/upload/pdf-20250610140208.pdf#page=4"
+stream = "recycling"
+listed_items = ["towel", "bedsheet"]
+condition = "usable"
+condition_names = { zh-Hant-TW = "清潔可當衣料再利用", en = "Clean enough to reuse as fabric" }
+
+[[choice]]
+id = "clothes"
+tags = ["clothing", "textile"]
+parent = "clothes-linen"
+label = { zh-Hant-TW = "可穿衣褲", en = "Wearable clothes" }
+guidance = { zh-Hant-TW = "洗淨打包衣褲，依舊衣類交回收。", en = "Wash and bag wearable clothing for textile recycling." }
+source_url = "https://www.matsuerb.gov.tw/upload/pdf-20250610140208.pdf#page=4"
+stream = "recycling"
+listed_items = ["trousers", "dress", "jacket", "skirt"]
+match_tags = ["wearable-clothes"]
+condition = "wearable"
+condition_names = { zh-Hant-TW = "乾淨可穿", en = "Clean and wearable" }
+
+[[choice]]
+id = "textile-exclusions"
+tags = ["textile", "clothing", "footwear"]
+parent = "clothes-linen"
+label = { zh-Hant-TW = "鞋襪、玩偶與內衣", en = "Shoes, socks, toys and underwear" }
+guidance = { zh-Hant-TW = "縣分類表不收鞋、襪、布偶及內衣褲，放一般垃圾。", en = "The county excludes shoes, socks, plush toys and underwear from used-clothing collection. Bag these as general garbage." }
+source_url = "https://www.matsuerb.gov.tw/upload/pdf-20250610140208.pdf#page=4"
+stream = "general"
+listed_items = ["shoes", "socks", "stuffed-toy", "bra"]
+
+[[choice]]
+id = "leftover-oil"
+tags = ["oil"]
+parent = "food"
+label = { zh-Hant-TW = "家戶廢食用油", en = "Used cooking oil" }
+guidance = { zh-Hant-TW = "將廢油與廚餘殘渣分開，盛回原油罐，交廚餘車或指定專車。", en = "Strain out food particles and collect used oil in its original container. Hand it to the food-waste vehicle or special crew." }
+source_url = "https://www.matsuerb.gov.tw/upload/pdf-20250610140208.pdf#page=5"
+stream = "recycling"
+listed_items = ["cooking-oil"]
+
+[[choice]]
+id = "fruit-stones"
+tags = ["food", "food-scrap", "fruit-parts", "plant-fiber"]
+parent = "food"
+label = { zh-Hant-TW = "椰殼、榴槤殼、蔗渣與果核", en = "Coconut and durian husks, cane pulp and fruit pits" }
+guidance = { zh-Hant-TW = "縣表將椰子及榴槤殼列為水果類、甘蔗渣列為殘渣類、果核列於生廚餘。芒果硬核亦適用果核項目。瀝乾後交付。", en = "The county’s food list includes coconut and durian husks, cane pulp and fruit stones. A mango pit follows the fruit-stone entry. Drain before handing these to the crew." }
+source_url = "https://www.matsuerb.gov.tw/upload/pdf-20250610140208.pdf#page=5"
+stream = "food"
+listed_items = ["coconut-shell", "durian-rind", "sugarcane-pulp"]
+items = ["mango-stone"]
+
+[[choice]]
+id = "meat-and-powder"
+tags = ["food", "meat"]
+parent = "food"
+label = { zh-Hant-TW = "肉類與可食用粉末", en = "Meat and edible powders" }
+guidance = { zh-Hant-TW = "縣表將生肉、內臟與熟肉都列作廚餘；奶粉同屬表列的可食用粉末。拆去包裝。", en = "The county lists raw meat and offal, cooked meat and edible powders such as milk powder as food waste. Remove the packaging." }
+source_url = "https://www.matsuerb.gov.tw/upload/pdf-20250610140208.pdf#page=5"
+stream = "food"
+listed_items = ["meat-scraps", "milk-powder"]
+
+[[choice]]
+id = "clean-bag-nangan"
+tags = ["plastic", "bags", "flexible-packaging"]
+parent = "containers"
+label = { zh-Hant-TW = "南竿乾淨塑膠袋", en = "Clean bags in Nangan" }
+guidance = { zh-Hant-TW = "縣表列乾淨塑膠袋由南竿先行回收。小袋集中裝入大袋，隨回收車交付。", en = "The county table specifies a Nangan collection for clean plastic bags. Place small bags in one larger bag and hand them to the recycling truck." }
+source_url = "https://www.matsuerb.gov.tw/upload/pdf-20250610140208.pdf#page=2"
+stream = "recycling"
+listed_items = ["plastic-bag"]
+condition = "clean"
+condition_names = { zh-Hant-TW = "乾淨單一材質", en = "Clean and single-material" }
+district = "南竿鄉"
+
+[[choice]]
+id = "ceramics"
+tags = ["ceramic", "rubber"]
+parent = "rigid-materials"
+label = { zh-Hant-TW = "陶瓷與橡膠日用品", en = "Ceramics and household rubber" }
+guidance = { zh-Hant-TW = "縣表不收陶瓷與一般橡膠製品。橡皮筋、橡膠雨靴依材質交一般垃圾。尖銳瓷片需保護包裝。", en = "The county excludes ceramics and household rubber. Wrap ceramic shards and discard them with general garbage. Ordinary rubber bands and rubber boots fall under the rubber rule." }
+source_url = "https://www.matsuerb.gov.tw/upload/pdf-20250610140208.pdf#page=4"
+stream = "general"
+match_tags = ["ceramic", "rubber"]
+
+[[choice]]
+id = "rubber-boots"
+tags = ["footwear"]
+parent = "clothes-linen"
+label = { zh-Hant-TW = "橡膠雨靴", en = "Rubber rain boots" }
+guidance = { zh-Hant-TW = "縣府排除輪胎以外的橡膠製品；橡膠製雨鞋適用此項，交一般垃圾。", en = "The county excludes rubber articles other than tyres. Rubber rain boots meet that exclusion and go in general garbage." }
+source_url = "https://www.matsuerb.gov.tw/upload/pdf-20250610140208.pdf#page=4"
+stream = "general"
+items = ["rain-boots"]
+condition = "rubber"
+condition_names = { zh-Hant-TW = "橡膠製", en = "Rubber boots" }
+
+[[choice]]
+id = "uncoloured-acrylic"
+tags = ["plastic"]
+parent = "rigid-materials"
+label = { zh-Hant-TW = "透明純壓克力", en = "Clear pure acrylic" }
+guidance = { zh-Hant-TW = "透明且不含複合材料的純壓克力板依縣表交回收，先拆掉配件。", en = "The county accepts clear pure acrylic sheets. Remove all fittings before recycling." }
+source_url = "https://www.matsuerb.gov.tw/upload/pdf-20250610140208.pdf#page=4"
+stream = "recycling"
+listed_items = ["acrylic-sheet"]
+condition = "clear"
+condition_names = { zh-Hant-TW = "透明單一材質", en = "Clear and single-material" }
+
+[[choice]]
+id = "decorated-acrylic"
+tags = ["plastic"]
+parent = "rigid-materials"
+label = { zh-Hant-TW = "非透明或複合壓克力", en = "Opaque or composite acrylic" }
+guidance = { zh-Hant-TW = "不透明或帶有其他複合材料的壓克力板不符合純透明壓克力回收條件，交一般垃圾。", en = "Opaque acrylic and sheets bonded to other materials fall outside the county’s clear single-material category. Use general garbage." }
+source_url = "https://www.matsuerb.gov.tw/upload/pdf-20250610140208.pdf#page=4"
+stream = "general"
+items = ["acrylic-sheet"]
+condition = "mixed"
+condition_names = { zh-Hant-TW = "非透明或複合材質", en = "Opaque or composite" }
+
+[[choice]]
+id = "luggage-transport"
+tags = ["luggage", "household-equipment"]
+label = { zh-Hant-TW = "行李箱與自行車", en = "Luggage and bicycles" }
+source_url = "https://www.matsuerb.gov.tw/upload/pdf-20250610140208.pdf#page=6"
+
+[[choice]]
+id = "whole-bicycle"
+tags = ["household-equipment"]
+parent = "luggage-transport"
+label = { zh-Hant-TW = "腳踏車", en = "Bicycle" }
+guidance = { zh-Hant-TW = "縣表列腳踏車為大型可再利用物，先聯絡轄區回收人員約定時間。", en = "The county lists bicycles with large reusable items. Arrange a time with the local recovery crew." }
+source_url = "https://www.matsuerb.gov.tw/upload/pdf-20250610140208.pdf#page=6"
+stream = "bulky"
+listed_items = ["bicycle"]
+action_kind = "booking"
+
+[[choice]]
+id = "soiled-textiles"
+tags = ["textile", "household-textiles"]
+parent = "clothes-linen"
+label = { zh-Hant-TW = "無法洗淨的床單或毛巾", en = "Sheets or towels that cannot be cleaned" }
+guidance = { zh-Hant-TW = "縣府布料回收要求清洗乾淨，抹布明列不收。已作髒抹布或髒污無法洗除的床單、毛巾依此交一般垃圾。", en = "The county requires clean fabric and excludes used cleaning rags. A towel or sheet used as a dirty rag or soiled beyond cleaning goes in general garbage." }
+source_url = "https://www.matsuerb.gov.tw/upload/pdf-20250610140208.pdf#page=4"
+stream = "general"
+items = ["towel", "bedsheet"]
+condition = "unusable"
+condition_names = { zh-Hant-TW = "已作髒抹布或無法洗淨", en = "Used as a dirty rag or cannot be cleaned" }
+
+[[choice]]
+id = "other-rain-boots"
+tags = ["footwear"]
+parent = "clothes-linen"
+label = { zh-Hant-TW = "非橡膠製的雨靴", en = "Rain boots made of other materials" }
+guidance = { zh-Hant-TW = "縣表將鞋類排除於舊衣回收。其他材質的雨鞋屬鞋類，交一般垃圾。", en = "The county excludes footwear from textile recovery. A rain boot made from another material falls under the footwear exclusion and goes in general garbage." }
+source_url = "https://www.matsuerb.gov.tw/upload/pdf-20250610140208.pdf#page=4"
+stream = "general"
+items = ["rain-boots"]
+condition = "other-material"
+condition_names = { zh-Hant-TW = "非橡膠製", en = "Other materials" }
+
+[[choice]]
+id = "mixed-plastic-luggage"
+tags = ["luggage"]
+parent = "luggage-transport"
+label = { zh-Hant-TW = "複合材質塑膠行李箱", en = "Mixed-material plastic luggage" }
+guidance = { zh-Hant-TW = "縣環資局指明常見塑膠行李箱由不同材料構成，無法回收，交一般垃圾車。", en = "The county identifies mixed-material plastic suitcases as unsuitable for recycling. Hand them to the ordinary garbage truck." }
+source_url = "https://www.matsu-news.gov.tw/news/article/212545"
+stream = "general"
+listed_items = ["suitcase"]
+condition = "mixed-plastic"
+condition_names = { zh-Hant-TW = "複合材質塑膠行李箱", en = "Mixed-material plastic case" }
+
+[[choice]]
+id = "other-luggage"
+tags = ["luggage"]
+parent = "luggage-transport"
+label = { zh-Hant-TW = "金屬、布面或其他材質行李箱", en = "Metal, fabric or other luggage" }
+guidance = { zh-Hant-TW = "縣環資局說明針對複合材質塑膠行李箱。全金屬或布面款請向所在地清潔隊說明材質和大小，確認清運方式。", en = "The county notice addresses mixed-material plastic cases. For a metal, fabric or other case, tell the local crew its material and size to confirm collection." }
+source_url = "https://www.matsu-news.gov.tw/news/article/212545"
+stream = "check"
+items = ["suitcase"]
+action_kind = "consult"
+condition = "other-material"
+condition_names = { zh-Hant-TW = "全金屬、布面或其他材質", en = "Metal, fabric or other material" }

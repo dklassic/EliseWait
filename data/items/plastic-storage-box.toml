@@ -1,0 +1,15 @@
+schema_version = 1
+id = "plastic-storage-box"
+tags = ["container", "household-goods", "plastic", "rigid-plastic-goods"]
+
+[names]
+en = "Plastic storage box"
+zh-Hant-TW = "塑膠收納箱"
+
+[aliases]
+en = ["rigid plastic storage bin", "plastic storage tub", "plastic storage container"]
+zh-Hant-TW = ["塑膠整理箱", "塑膠收納盒", "硬塑膠盒", "硬質塑膠盒"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

@@ -1,0 +1,21 @@
+schema_version = 1
+id = "milk-powder"
+tags = ["animal-food", "food", "food-scrap"]
+
+[names]
+en = "Milk powder"
+zh-Hant-TW = "奶粉"
+
+[aliases]
+en = ["powdered milk", "dried milk"]
+zh-Hant-TW = ["過期奶粉", "乳粉"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []
+
+[taiwanese]
+"奶粉" = ["ling-hún", "ni-hún"]
+
+[hakka]
+"乳粉" = ["nen55 fun31", "nen11 fun24", "nen53 fun31", "nen53 fun53", "neen11 fun31"]

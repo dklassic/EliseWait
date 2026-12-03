@@ -1,0 +1,18 @@
+schema_version = 1
+id = "cooked-rice"
+tags = ["cooked-food", "food", "food-scrap"]
+
+[names]
+en = "Leftover cooked rice"
+zh-Hant-TW = "剩飯"
+
+[aliases]
+en = ["leftover rice", "cooked rice"]
+zh-Hant-TW = ["剩白飯", "白飯"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []
+
+[taiwanese]
+"白飯" = ["pe̍h-pn̄g"]

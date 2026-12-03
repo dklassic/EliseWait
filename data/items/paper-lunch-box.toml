@@ -1,0 +1,15 @@
+schema_version = 1
+id = "paper-lunch-box"
+tags = ["container", "food-packaging", "packaging", "paper", "paper-tableware", "tableware"]
+
+[names]
+en = "Paper lunch box"
+zh-Hant-TW = "紙餐盒"
+
+[aliases]
+en = ["paper takeaway box", "paper bento box"]
+zh-Hant-TW = ["紙便當盒", "紙製餐盒"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

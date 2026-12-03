@@ -1,0 +1,15 @@
+schema_version = 1
+id = "clam-shell"
+tags = ["animal-food", "food", "food-scrap", "seafood-shell", "shells"]
+
+[names]
+en = "Clam shells"
+zh-Hant-TW = "蛤蜊殼"
+
+[aliases]
+en = ["clam shell", "hard clam shell"]
+zh-Hant-TW = ["文蛤殼", "花蛤殼"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

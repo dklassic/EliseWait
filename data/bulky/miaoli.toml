@@ -1,0 +1,212 @@
+area = "miaoli"
+reviewed = "2026-12-03"
+sources = [
+  "https://happy-resources.mlepb-aetc.tw/page/about/index.aspx?kind=1363&lang=TW",
+  "https://www.mlcg.gov.tw/News_Content.aspx?n=2568&s=114978",
+  "https://www.yuanli.gov.tw/Message.aspx?n=7623&sms=13823",
+]
+prepare = { zh-Hant-TW = "先列出家具種類、數量、收運地址、聯絡電話及物件現況。", en = "List the furniture, quantity, pickup address, contact number and condition." }
+pickup = { zh-Hant-TW = "向家具所在地的鄉鎮市清潔隊登記，確認受理品項、收費和交付地點，再依約定排出。苑裡有專用線上表單，苗栗市以電話登記。", en = "Register with the crew for the township where the furniture is located. Confirm acceptance, charges and the handoff point before moving the items. Yuanli offers a web form and Miaoli City takes phone registrations." }
+eligibility = { zh-Hant-TW = "苗栗市受理家戶汰換家具等物品，事業、裝潢及火災廢棄物須另委託合法清除機構。其他鄉鎮市由當地清潔隊確認資格。", en = "Miaoli City accepts household items such as replaced furniture. Businesses, renovation projects and fire-damaged waste use a licensed hauler. Other townships confirm their own eligibility." }
+
+[[channel]]
+kind = "online"
+label = { zh-Hant-TW = "苑裡鎮大型傢俱登記", en = "Yuanli Township furniture form" }
+detail = { zh-Hant-TW = "填寫聯絡方式、地址、件數及物件現況。", en = "Give your contact details, the location, number of pieces and condition." }
+target = "https://www.yuanli.gov.tw/Message.aspx?n=7623&sms=13823"
+district = "苑裡鎮"
+district_en = "Yuanli Township"
+source_url = "https://www.yuanli.gov.tw/Message.aspx?n=7623&sms=13823"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "苗栗市清潔隊", en = "Miaoli City cleaning team" }
+detail = { zh-Hant-TW = "電話登記家具或大型家電，並確認是否符合免費清運條件。", en = "Call to register furniture or large appliances and check whether they qualify for free collection." }
+target = "tel:+88637331917"
+district = "苗栗市"
+district_en = "Miaoli City"
+phone_display = "037-331-917"
+source_url = "https://www.mlcg.gov.tw/News_Content.aspx?n=2568&s=114978"
+
+[[channel]]
+kind = "directory"
+label = { zh-Hant-TW = "查各鄉鎮市清運方式", en = "Find township pickup instructions" }
+detail = { zh-Hant-TW = "縣環保局列有各隊電話及大型家具交付或登記方式。", en = "The county environmental bureau lists local crew numbers and furniture handoff or registration instructions." }
+target = "https://happy-resources.mlepb-aetc.tw/page/about/index.aspx?kind=1363&lang=TW"
+source_url = "https://happy-resources.mlepb-aetc.tw/page/about/index.aspx?kind=1363&lang=TW"
+
+[[channel]]
+kind = "phone"
+district = "苑裡鎮"
+district_en = "Yuanli Township"
+label = { zh-Hant-TW = "苑裡鎮清潔隊", en = "Yuanli cleaning team" }
+detail = { zh-Hant-TW = "說明家具品項與數量，向清潔隊確認受理方式、費用及交付地點。", en = "Describe the furniture and quantity. Ask the team how to register, what it costs and where to leave the items." }
+phone_display = "037-869699"
+target = "tel:+88637869699"
+source_url = "https://happy-resources.mlepb-aetc.tw/page/about/index.aspx?kind=1363&lang=TW"
+
+[[channel]]
+kind = "phone"
+district = "通霄鎮"
+district_en = "Tongxiao Township"
+label = { zh-Hant-TW = "通霄鎮清潔隊", en = "Tongxiao cleaning team" }
+detail = { zh-Hant-TW = "說明家具品項與數量，向清潔隊確認受理方式、費用及交付地點。", en = "Describe the furniture and quantity. Ask the team how to register, what it costs and where to leave the items." }
+phone_display = "037-750965"
+target = "tel:+88637750965"
+source_url = "https://happy-resources.mlepb-aetc.tw/page/about/index.aspx?kind=1363&lang=TW"
+
+[[channel]]
+kind = "phone"
+district = "頭份市"
+district_en = "Toufen City"
+label = { zh-Hant-TW = "頭份市清潔隊", en = "Toufen cleaning team" }
+detail = { zh-Hant-TW = "說明家具品項與數量，向清潔隊確認受理方式、費用及交付地點。", en = "Describe the furniture and quantity. Ask the team how to register, what it costs and where to leave the items." }
+phone_display = "037-663038 #3105"
+target = "tel:+88637663038;ext=3105"
+source_url = "https://happy-resources.mlepb-aetc.tw/page/about/index.aspx?kind=1363&lang=TW"
+
+[[channel]]
+kind = "phone"
+district = "竹南鎮"
+district_en = "Zhunan Township"
+label = { zh-Hant-TW = "竹南鎮清潔隊", en = "Zhunan cleaning team" }
+detail = { zh-Hant-TW = "說明家具品項與數量，向清潔隊確認受理方式、費用及交付地點。", en = "Describe the furniture and quantity. Ask the team how to register, what it costs and where to leave the items." }
+phone_display = "037-462101 #121"
+target = "tel:+88637462101;ext=121"
+source_url = "https://happy-resources.mlepb-aetc.tw/page/about/index.aspx?kind=1363&lang=TW"
+
+[[channel]]
+kind = "phone"
+district = "後龍鎮"
+district_en = "Houlong Township"
+label = { zh-Hant-TW = "後龍鎮清潔隊", en = "Houlong cleaning team" }
+detail = { zh-Hant-TW = "說明家具品項與數量，向清潔隊確認受理方式、費用及交付地點。", en = "Describe the furniture and quantity. Ask the team how to register, what it costs and where to leave the items." }
+phone_display = "037-731974"
+target = "tel:+88637731974"
+source_url = "https://happy-resources.mlepb-aetc.tw/page/about/index.aspx?kind=1363&lang=TW"
+
+[[channel]]
+kind = "phone"
+district = "公館鄉"
+district_en = "Gongguan Township"
+label = { zh-Hant-TW = "公館鄉清潔隊", en = "Gongguan cleaning team" }
+detail = { zh-Hant-TW = "說明家具品項與數量，向清潔隊確認受理方式、費用及交付地點。", en = "Describe the furniture and quantity. Ask the team how to register, what it costs and where to leave the items." }
+phone_display = "037-230585"
+target = "tel:+88637230585"
+source_url = "https://happy-resources.mlepb-aetc.tw/page/about/index.aspx?kind=1363&lang=TW"
+
+[[channel]]
+kind = "phone"
+district = "銅鑼鄉"
+district_en = "Tongluo Township"
+label = { zh-Hant-TW = "銅鑼鄉清潔隊", en = "Tongluo cleaning team" }
+detail = { zh-Hant-TW = "說明家具品項與數量，向清潔隊確認受理方式、費用及交付地點。", en = "Describe the furniture and quantity. Ask the team how to register, what it costs and where to leave the items." }
+phone_display = "037-980860"
+target = "tel:+88637980860"
+source_url = "https://happy-resources.mlepb-aetc.tw/page/about/index.aspx?kind=1363&lang=TW"
+
+[[channel]]
+kind = "phone"
+district = "頭屋鄉"
+district_en = "Touwu Township"
+label = { zh-Hant-TW = "頭屋鄉清潔隊", en = "Touwu cleaning team" }
+detail = { zh-Hant-TW = "說明家具品項與數量，向清潔隊確認受理方式、費用及交付地點。", en = "Describe the furniture and quantity. Ask the team how to register, what it costs and where to leave the items." }
+phone_display = "037-251582 #12"
+target = "tel:+88637251582;ext=12"
+source_url = "https://happy-resources.mlepb-aetc.tw/page/about/index.aspx?kind=1363&lang=TW"
+
+[[channel]]
+kind = "phone"
+district = "造橋鄉"
+district_en = "Zaoqiao Township"
+label = { zh-Hant-TW = "造橋鄉清潔隊", en = "Zaoqiao cleaning team" }
+detail = { zh-Hant-TW = "說明家具品項與數量，向清潔隊確認受理方式、費用及交付地點。", en = "Describe the furniture and quantity. Ask the team how to register, what it costs and where to leave the items." }
+phone_display = "037-542255 #119"
+target = "tel:+88637542255;ext=119"
+source_url = "https://happy-resources.mlepb-aetc.tw/page/about/index.aspx?kind=1363&lang=TW"
+
+[[channel]]
+kind = "phone"
+district = "獅潭鄉"
+district_en = "Shitan Township"
+label = { zh-Hant-TW = "獅潭鄉清潔隊", en = "Shitan cleaning team" }
+detail = { zh-Hant-TW = "說明家具品項與數量，向清潔隊確認受理方式、費用及交付地點。", en = "Describe the furniture and quantity. Ask the team how to register, what it costs and where to leave the items." }
+phone_display = "037-931896"
+target = "tel:+88637931896"
+source_url = "https://happy-resources.mlepb-aetc.tw/page/about/index.aspx?kind=1363&lang=TW"
+
+[[channel]]
+kind = "phone"
+district = "卓蘭鎮"
+district_en = "Zhuolan Township"
+label = { zh-Hant-TW = "卓蘭鎮清潔隊", en = "Zhuolan cleaning team" }
+detail = { zh-Hant-TW = "說明家具品項與數量，向清潔隊確認受理方式、費用及交付地點。", en = "Describe the furniture and quantity. Ask the team how to register, what it costs and where to leave the items." }
+phone_display = "04-25892101 #311"
+target = "tel:+886425892101;ext=311"
+source_url = "https://happy-resources.mlepb-aetc.tw/page/about/index.aspx?kind=1363&lang=TW"
+
+[[channel]]
+kind = "phone"
+district = "大湖鄉"
+district_en = "Dahu Township"
+label = { zh-Hant-TW = "大湖鄉清潔隊", en = "Dahu cleaning team" }
+detail = { zh-Hant-TW = "說明家具品項與數量，向清潔隊確認受理方式、費用及交付地點。", en = "Describe the furniture and quantity. Ask the team how to register, what it costs and where to leave the items." }
+phone_display = "037-994598"
+target = "tel:+88637994598"
+source_url = "https://happy-resources.mlepb-aetc.tw/page/about/index.aspx?kind=1363&lang=TW"
+
+[[channel]]
+kind = "phone"
+district = "南庄鄉"
+district_en = "Nanzhuang Township"
+label = { zh-Hant-TW = "南庄鄉清潔隊", en = "Nanzhuang cleaning team" }
+detail = { zh-Hant-TW = "說明家具品項與數量，向清潔隊確認受理方式、費用及交付地點。", en = "Describe the furniture and quantity. Ask the team how to register, what it costs and where to leave the items." }
+phone_display = "037-825097"
+target = "tel:+88637825097"
+source_url = "https://happy-resources.mlepb-aetc.tw/page/about/index.aspx?kind=1363&lang=TW"
+
+[[channel]]
+kind = "phone"
+district = "三義鄉"
+district_en = "Sanyi Township"
+label = { zh-Hant-TW = "三義鄉清潔隊", en = "Sanyi cleaning team" }
+detail = { zh-Hant-TW = "說明家具品項與數量，向清潔隊確認受理方式、費用及交付地點。", en = "Describe the furniture and quantity. Ask the team how to register, what it costs and where to leave the items." }
+phone_display = "037-878457"
+target = "tel:+88637878457"
+source_url = "https://happy-resources.mlepb-aetc.tw/page/about/index.aspx?kind=1363&lang=TW"
+
+[[channel]]
+kind = "phone"
+district = "西湖鄉"
+district_en = "Xihu Township"
+label = { zh-Hant-TW = "西湖鄉清潔隊", en = "Xihu cleaning team" }
+detail = { zh-Hant-TW = "說明家具品項與數量，向清潔隊確認受理方式、費用及交付地點。", en = "Describe the furniture and quantity. Ask the team how to register, what it costs and where to leave the items." }
+phone_display = "037-921515 #181"
+target = "tel:+88637921515;ext=181"
+source_url = "https://happy-resources.mlepb-aetc.tw/page/about/index.aspx?kind=1363&lang=TW"
+
+[[channel]]
+kind = "phone"
+district = "三灣鄉"
+district_en = "Sanwan Township"
+label = { zh-Hant-TW = "三灣鄉清潔隊", en = "Sanwan cleaning team" }
+detail = { zh-Hant-TW = "說明家具品項與數量，向清潔隊確認受理方式、費用及交付地點。", en = "Describe the furniture and quantity. Ask the team how to register, what it costs and where to leave the items." }
+phone_display = "037-831001 #1300"
+target = "tel:+88637831001;ext=1300"
+source_url = "https://happy-resources.mlepb-aetc.tw/page/about/index.aspx?kind=1363&lang=TW"
+
+[[channel]]
+kind = "phone"
+district = "泰安鄉"
+district_en = "Taian Township"
+label = { zh-Hant-TW = "泰安鄉清潔隊", en = "Taian cleaning team" }
+detail = { zh-Hant-TW = "說明家具品項與數量，向清潔隊確認受理方式、費用及交付地點。", en = "Describe the furniture and quantity. Ask the team how to register, what it costs and where to leave the items." }
+phone_display = "037-941614"
+target = "tel:+88637941614"
+source_url = "https://happy-resources.mlepb-aetc.tw/page/about/index.aspx?kind=1363&lang=TW"
+
+[[item_rule]]
+type = "renovation"
+district = "苗栗市"
+guidance = { zh-Hant-TW = "苗栗市清潔隊的家戶大型清運登記不受理裝潢修繕廢料，也不受理事業或火災清理廢棄物，請委託合格業者。", en = "For renovation debris, business waste or fire cleanup in Miaoli City, arrange a licensed hauler. Its household furniture registration covers other items." }
+source_url = "https://www.mlcg.gov.tw/News_Content.aspx?n=2568&s=114978"

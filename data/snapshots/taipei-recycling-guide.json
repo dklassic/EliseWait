@@ -1,0 +1,34 @@
+{
+  "adapter_version": 1,
+  "area": "臺北市",
+  "attribution": "Credit the providing agency, dataset name, release year/version, and license with its link. Obtain dataset-specific license evidence from the catalog entry.",
+  "catalog": "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7",
+  "license": "Taiwan Open Government Data License 1.0",
+  "license_url": "https://data.gov.tw/license",
+  "publisher": "臺北市政府環境保護局",
+  "release_year": 2026,
+  "resources": {
+    "categories": {
+      "count": 11,
+      "sha256": "71d2a7bc17d71d2611a1274656f3bbb5a96339bb4b697ccfc8eddee06d850c04",
+      "url": "https://data.taipei/api/frontstage/tpeod/dataset/resource.download?rid=a4693269-1a96-4914-9c4d-cd7cfb3f3bce"
+    }
+  },
+  "retrieved_at": "2026-12-03T03:51:49Z",
+  "schema_version": 1,
+  "source_id": "taipei-recycling-guide",
+  "title": "臺北市資源回收分類方式",
+  "records": [
+    {"category":"立體類","collection":"星期二、四、六回收","description":"各類瓶罐、容器、餐盒、手機、吹風機、檯燈、電話、傳真機、錄放影機、隨身碟、吸塵器、手提式收錄音機、捕蚊燈、電蚊拍、電子遊樂器、塑膠外殼燈具、電腦主機、螢幕、滑鼠、鍵盤、印表機、掃描機、平板電腦、外接硬碟、廢塑膠、廢金屬、壓克力、塑膠軟管、馬桶蓋、廢輪胎、錄音(影)帶(請抽除磁帶)。","id":"1","subcategory":"一般類資源物"},
+    {"category":"其他類","collection":"星期一、二、四、五、六回收","description":"果皮、食材外殼、果核、花材、樹葉、茶渣、咖啡渣、肉類、內臟、蔬菜、水果、冷凍食品及調味料。備註：椰子殼、榴槤殼請勿混在廚餘內，另收集後交回收車。","id":"10","subcategory":"廚餘類"},
+    {"category":"大型家具、家電暨四機類","collection":"星期一、二、四、五、六回收","description":"抽油煙機、彈簧床墊、床組、手推車、腳踏車、電風扇、瓦斯爐、大型飲水機、沙發、桌椅、櫥櫃、電視機、電冰箱、洗衣機、冷氣機。","id":"11","subcategory":"大型家具、家電暨四機類"},
+    {"category":"立體類","collection":"星期二、四、六回收","description":"保麗龍餐具類、工業用保麗龍(緩衝材)、包水果的網狀塑膠材質。","id":"2","subcategory":"乾淨保麗龍類"},
+    {"category":"立體類","collection":"不可回收","description":"布偶、絨毛玩具、腳踏墊、泡棉(填充材質、海棉)、各種鞋類、白板、各種球類、木片餐盒、輪胎內胎、機車車殼及座墊。","id":"3","subcategory":"不可回收"},
+    {"category":"平面類","collection":"星期一、五回收","description":"各種乾淨舊衣類(含乾淨且彈性完整的女性內衣)。","id":"4","subcategory":"乾淨舊衣類"},
+    {"category":"平面類","collection":"星期一、五回收","description":"各種可攤平之純紙漿成品，如報紙、影印紙、雜誌、紙袋、再生紙等。","id":"5","subcategory":"廢紙類"},
+    {"category":"平面類","collection":"星期一、五回收","description":"乾淨塑膠袋(不含油漬、湯汁、血水等)。","id":"6","subcategory":"塑膠袋類"},
+    {"category":"平面類","collection":"星期一、五回收","description":"與其它廢紙分開包紮後攜出；200本以上與各區清潔隊約定時間收受。","id":"7","subcategory":"舊書"},
+    {"category":"平面類","collection":"不可回收","description":"地毯、踏墊、浴巾、毛巾、帽子、棉被、枕頭、床單、床罩、內褲、布料(含碎布)、襪子、窗簾、桌布、圍裙及泡水、髒污、破舊、發臭等不具回收價值之舊衣。塑膠光面廢紙(上膜)、複寫紙、護具及離心紙(貼紙底襯)、衛生紙(棉)、紙尿褲(片)、照片紙。沾油漬、湯汁、血水等塑膠袋、複合材質塑膠袋(餅乾、零食之包裝袋)。","id":"8","subcategory":"不可回收"},
+    {"category":"其他類","collection":"星期一、二、四、五、六回收","description":"各式燈管(冷陰極燈、感應式螢光燈、其他含汞燈)，各式燈泡、HID燈、乾電池、行動電源、環境衛生用藥廢容器、光碟片、水銀體溫計、潤滑油、食用油。*請確實包裝並分開攜出。","id":"9","subcategory":"照明燈管、電池、廢油類"}
+  ]
+}

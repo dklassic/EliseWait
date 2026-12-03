@@ -1,0 +1,23 @@
+schema_version = 1
+id = "raincoat"
+tags = ["clothing", "household-goods"]
+
+[names]
+en = "Raincoat"
+zh-Hant-TW = "雨衣"
+
+[aliases]
+en = ["reusable raincoat", "reusable rain jacket", "disposable rain poncho", "lightweight raincoat", "poncho"]
+zh-Hant-TW = ["厚雨衣", "一般雨衣", "輕便雨衣", "一次性雨衣", "拋棄式雨衣"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []
+
+[taiwanese]
+"雨衣" = ["hōo-i"]
+"雨衫" = ["hōo-sann"]
+
+[hakka]
+"雨衫" = ["bbu31 sam11"]
+"水衣" = ["sui31 i24", "shui24 rhi53", "shui31 rhi33", "fi53 rhi11"]

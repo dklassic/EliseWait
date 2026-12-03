@@ -1,0 +1,15 @@
+schema_version = 1
+id = "ballpoint-pen-refill"
+tags = ["components", "stationery"]
+
+[names]
+en = "Ballpoint pen refill"
+zh-Hant-TW = "原子筆筆芯"
+
+[aliases]
+en = ["used ballpoint refill", "ballpoint ink cartridge"]
+zh-Hant-TW = ["原子筆芯", "原子筆替芯", "原子筆筆心"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

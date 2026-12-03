@@ -1,0 +1,21 @@
+schema_version = 1
+id = "papaya"
+tags = ["food", "food-scrap", "soft-fruit"]
+
+[names]
+en = "Papaya"
+zh-Hant-TW = "木瓜"
+
+[aliases]
+en = ["papaya flesh", "papaya fruit"]
+zh-Hant-TW = ["木瓜果肉"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []
+
+[taiwanese]
+"木瓜" = ["bo̍k-kue"]
+
+[hakka]
+"木瓜" = ["mug2 gua24", "mug5 gua53", "mug21 gua33", "mug2 gua11", "hm24 gua11"]

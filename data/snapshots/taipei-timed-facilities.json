@@ -1,0 +1,53 @@
+{
+  "adapter_version": 1,
+  "area": "臺北市",
+  "attribution": "Credit the providing agency, dataset name, release year/version, and license with its link. Obtain dataset-specific license evidence from the catalog entry.",
+  "catalog": "https://data.taipei/dataset/detail?id=1acf38f3-1509-4cb1-898a-9b1d4f31a3af",
+  "license": "Taiwan Open Government Data License 1.0",
+  "license_url": "https://data.gov.tw/license",
+  "publisher": "臺北市政府環境保護局",
+  "release_year": 2026,
+  "resources": {
+    "facilities": {
+      "count": 30,
+      "sha256": "501a2132e5dda48dc7cfb6fc1d4bbc791a31f4394337bd321d3f914ad3aa2719",
+      "url": "https://data.taipei/api/frontstage/tpeod/dataset/resource.download?rid=0263f0ce-403a-45ed-a407-c69285b6cad2"
+    }
+  },
+  "retrieved_at": "2026-12-03T03:51:49Z",
+  "schema_version": 1,
+  "source_id": "taipei-timed-facilities",
+  "title": "臺北市垃圾資源回收、廚餘回收限時收受點",
+  "records": [
+    {"addr":"臺北市北投區承德路7段393巷200號","district":"北投區","id":"042fe7ac381ee6256f10","kind":"timed_facility","lat":25.11205,"lon":121.49836,"note":"開放時間為周一至周六06：00~23：00","operator":"石牌","phone":"(02)28235650"},
+    {"addr":"臺北市內湖區舊宗路2段臨158號","district":"內湖區","id":"0d65ce2f37d84ea57091","kind":"timed_facility","lat":25.07005,"lon":121.57479,"note":"開放時間06：00~23：00","operator":"內湖\r\n停車場","phone":"(02)87912409"},
+    {"addr":"臺北市文山區萬美街1段47號","district":"文山區","id":"19bd14aeab18db2fbddc","kind":"timed_facility","lat":25.00229,"lon":121.56851,"note":"開放時間08：00~08：30(每周三、日、颱風天、停班日暫停開放)","operator":"博嘉","phone":"(02)22397182"},
+    {"addr":"臺北市大安區建國南路1段臨173號","district":"大安區","id":"2bc9542389eadc592247","kind":"timed_facility","lat":25.03986,"lon":121.53785,"note":"開放時間06：00~23：00","operator":"新生","phone":"(02)27529383"},
+    {"addr":"臺北市大同區承德路3段303號之1","district":"大同區","id":"2c5f2c4a25b18609d8d7","kind":"timed_facility","lat":25.076,"lon":121.52059,"note":"開放時間06：00~11：00、14：00~21：00","operator":"大龍","phone":"(02)25860781"},
+    {"addr":"臺北市南港區松河街699號","district":"南港區","id":"2e0370a68941ccfb9a45","kind":"timed_facility","lat":25.06107,"lon":121.61112,"note":"開放時間06：00~23：00","operator":"南港","phone":"(02)27837522"},
+    {"addr":"臺北市中正區師大路臨241號","district":"中正區","id":"304560bd3e6f88ec1a54","kind":"timed_facility","lat":25.02094,"lon":121.52533,"note":"開放時間06：00~17：00","operator":"師大路\r\n停車場","phone":"(02)23654040"},
+    {"addr":"臺北市大安區辛亥路1段臨143號","district":"大安區","id":"345009bb43f19556c1eb","kind":"timed_facility","lat":25.0223,"lon":121.5328,"note":"開放時間06：00~16：00、20：00~22：00","operator":"和平","phone":"(02)23625869"},
+    {"addr":"臺北市大安區辛亥路1段臨138號","district":"大安區","id":"3bb59761a0439579ad4f","kind":"timed_facility","lat":25.02242,"lon":121.53528,"note":"開放時間06：00~23：00","operator":"臺大","phone":"(02)23633215"},
+    {"addr":"臺北市大同區民權西路臨194之1號","district":"大同區","id":"43486a5cdf8b2800c204","kind":"timed_facility","lat":25.06284,"lon":121.51439,"note":"開放時間06：00~16：30加油站旁","operator":"建成","phone":"(02)25535107"},
+    {"addr":"臺北市大安區建國南路2段臨263號","district":"大安區","id":"46eb51f7305852322716","kind":"timed_facility","lat":25.02495,"lon":121.53778,"note":"開放時間06：00~23：00","operator":"瑞安","phone":"(02)23634850"},
+    {"addr":"臺北市文山區景豐街臨82號對面(垃圾車駐點)","district":"文山區","id":"48da595a809524635639","kind":"timed_facility","lat":25.00126,"lon":121.54512,"note":"收受時間為每周一、二、四、五、六上午07：00~08：00，僅收受專用垃圾袋之一般垃圾","operator":"興隆","phone":"(02)89315653"},
+    {"addr":"臺北市松山區南京東路5段356號對面橋下","district":"松山區","id":"4effb302d60d1c68b9c0","kind":"timed_facility","lat":25.05127,"lon":121.56934,"note":"開放時間為週三、周日06：00~16：30","operator":"松山","phone":"(02)27678552"},
+    {"addr":"臺北市大同區環河北路1段63號之1","district":"大同區","id":"4fcd5e23654f8f61c3b0","kind":"timed_facility","lat":25.0525,"lon":121.5072,"note":"其他開放時間06：00~19：00","operator":"延平","phone":"(02)25521952"},
+    {"addr":"臺北市文山區溪洲街臨220號","district":"文山區","id":"55b3f368f642faaaf17f","kind":"timed_facility","lat":25.00245,"lon":121.5356,"note":"週三、周日開放時間為06：00~15：00，其餘開放時間為06：00~22：00，僅收受使用專用垃圾袋之一般垃圾及資源回收物(不含廚餘)","operator":"景美","phone":"(02)29305836"},
+    {"addr":"臺北市北投區紗帽路141巷23號","district":"北投區","id":"57bd8a58886a55573d40","kind":"timed_facility","lat":25.15127,"lon":121.54636,"note":"開放時間06：00~23：00","operator":"陽明一班","phone":"(02)28617757"},
+    {"addr":"臺北市中山區建國北路1段臨5-1號","district":"中山區","id":"5c104dd287d913063d5a","kind":"timed_facility","lat":25.04628,"lon":121.53685,"note":"開放時間06：00~11：00、13：30~16：30，僅收受使用專用垃圾袋之一般垃圾及資源回收物(不含廚餘)","operator":"長安","phone":"(02)27775545"},
+    {"addr":"臺北市南港區南深路37-1號","district":"南港區","id":"6012d84818b2732ab55e","kind":"timed_facility","lat":25.02897,"lon":121.62225,"note":"開放時間06：00~23：00","operator":"南港\r\n停車場","phone":"(02)27835658"},
+    {"addr":"臺北市士林區文昌路211之3號","district":"士林區","id":"62acba7ede955ac33b77","kind":"timed_facility","lat":25.09997,"lon":121.52006,"note":"周三、周日開放時間為06：00~16：00，其餘開放時間為06：00~22：00","operator":"蘭雅","phone":"(02)28311586"},
+    {"addr":"臺北市士林區中正路臨692號對面","district":"士林區","id":"795548a7bbcae94449d6","kind":"timed_facility","lat":25.08603,"lon":121.50647,"note":"開放時間06：00~23：00","operator":"社子","phone":"(02)28136658"},
+    {"addr":"臺北市大安區忠孝東路3段臨31號","district":"大安區","id":"80a134252557229946ce","kind":"timed_facility","lat":25.04182,"lon":121.53707,"note":"開放時間06：00~23：00","operator":"敦化","phone":"(02)27786724"},
+    {"addr":"臺北市大安區建國南路2段臨149號","district":"大安區","id":"a8eb52145b0da2ee635b","kind":"timed_facility","lat":25.02882,"lon":121.53785,"note":"開放時間06：00~23：00，僅收受使用專用垃圾袋之一般垃圾","operator":"建南\r\n停車場","phone":"(02)27000962"},
+    {"addr":"臺北市中山區長春路350號","district":"中山區","id":"aa1944df7edb35bea4ff","kind":"timed_facility","lat":25.05456,"lon":121.54174,"note":"開放時間：06：00～11：00、13：30～16：30 \r\n其他：開放時間 06：00～11：00、13：30～16：30，僅收受使用專用垃圾袋之一般垃圾及資源回收物(不含廚餘)","operator":"南京","phone":"(02)27132687"},
+    {"addr":"臺北市大安區基隆路3段臨24號","district":"大安區","id":"b445be59c232b3b301b4","kind":"timed_facility","lat":25.01937,"lon":121.54693,"note":"開放時間06：00~17：00","operator":"臥龍","phone":"(02)23785530"},
+    {"addr":"臺北市萬華區鄭州路及環河北路1段交口","district":"萬華區","id":"b686f5779287d43b3546","kind":"timed_facility","lat":25.05034,"lon":121.50975,"note":"開放時間06：00~23：00，淡3號疏散門外","operator":"萬華\r\n停車場","phone":"(02)25521063"},
+    {"addr":"臺北市士林區中山北路6段763巷臨2號對面(垃圾車駐點)","district":"士林區","id":"b7f944f256b48ffa88c9","kind":"timed_facility","lat":25.11576,"lon":121.52771,"note":"開放時間07：00~10：00、14：00 ~17：00、20：00 ~ 22：00","operator":"天母","phone":"(02)28742048"},
+    {"addr":"臺北市中山區新生北路2段臨30-1號","district":"中山區","id":"c88e7c73f643cab00870","kind":"timed_facility","lat":25.05412,"lon":121.52748,"note":"開放時間06：00~16：00","operator":"中山","phone":"(02)25110958"},
+    {"addr":"臺北市萬華區長順街臨131號","district":"萬華區","id":"df248ca20b0d16033c41","kind":"timed_facility","lat":25.03295,"lon":121.489,"note":"周三、周日開放時間為06：00~16：30，其餘時間正常開放(06：00~23：00)","operator":"大理","phone":"(02)23068781"},
+    {"addr":"臺北市中山區濱江街301巷內","district":"中山區","id":"f2ad9307d1adb0b35b74","kind":"timed_facility","lat":25.07292,"lon":121.54577,"note":"開放時間06：00~23：00","operator":"大直\r\n停車場","phone":"(02)25057649"},
+    {"addr":"臺北市北投區大度路3段臨250號","district":"北投區","id":"f56b6c0a83be5a726df2","kind":"timed_facility","lat":25.12311,"lon":121.46703,"note":"開放時間06：00~23：00","operator":"關渡","phone":"(02)28950256"}
+  ]
+}

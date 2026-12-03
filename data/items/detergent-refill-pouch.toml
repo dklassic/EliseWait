@@ -1,0 +1,15 @@
+schema_version = 1
+id = "detergent-refill-pouch"
+tags = ["film", "flexible-packaging", "household-cleaning", "packaging", "plastic"]
+
+[names]
+en = "Laundry detergent refill pouch"
+zh-Hant-TW = "洗衣精補充包"
+
+[aliases]
+en = ["detergent refill bag", "laundry liquid refill pouch"]
+zh-Hant-TW = ["洗衣液補充袋", "洗衣精補充袋"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

@@ -1,0 +1,21 @@
+schema_version = 1
+id = "mango"
+tags = ["food", "food-scrap", "soft-fruit"]
+
+[names]
+en = "Mango"
+zh-Hant-TW = "芒果"
+
+[aliases]
+en = ["mango flesh", "ripe mango"]
+zh-Hant-TW = ["芒果果肉"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []
+
+[taiwanese]
+"檨仔" = ["suāinn-á"]
+
+[hakka]
+"番檨" = ["fan24 son55"]

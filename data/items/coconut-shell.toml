@@ -1,0 +1,15 @@
+schema_version = 1
+id = "coconut-shell"
+tags = ["food", "food-scrap", "fruit-parts", "plant-fiber", "shells"]
+
+[names]
+en = "Coconut shell"
+zh-Hant-TW = "椰子殼"
+
+[aliases]
+en = ["coconut shells"]
+zh-Hant-TW = ["椰殼"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

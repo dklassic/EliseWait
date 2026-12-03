@@ -1,0 +1,151 @@
+area = "nantou"
+reviewed = "2026-12-03"
+sources = [
+  "https://www.ntepb.gov.tw/Sub/content_type/List.aspx?Parser=15,19,367,324,,,,105",
+  "https://www.ntepb.gov.tw/df_ufiles/sub4/%E5%8D%97%E6%8A%95%E7%B8%A3%E5%90%84%E9%84%89%E9%8E%AE%E5%B8%82%E5%B7%A8%E5%A4%A7%E5%BB%A2%E6%A3%84%E7%89%A9%E5%9B%9E%E6%94%B6%E6%B8%85%E9%81%8B%E8%81%AF%E7%B5%A1%E9%9B%BB%E8%A9%B1.pdf",
+  "https://www.ntepb.gov.tw/faq/Details.aspx?Parser=27,9,66,,,,2479",
+]
+prepare = { zh-Hant-TW = "列出家具品項及數量，向所在地清潔隊預約並確認收費。", en = "List your furniture and quantities, then call the cleaning team where the items are located to arrange pickup and confirm the charge." }
+pickup = { zh-Hant-TW = "由清潔隊依來電排定日期。確認交付地點後，自行將家具搬到地面樓層。", en = "The cleaning team schedules a date by phone. Confirm where to leave the furniture and move it to ground level for collection." }
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "南投市清潔隊", en = "Nantou City cleaning team" }
+detail = { zh-Hant-TW = "電話登記家戶巨大廢棄物，確認排定的清運日期。", en = "Call to register bulky household waste and confirm your assigned pickup date." }
+target = "tel:+886492233374"
+district = "南投市"
+district_en = "Nantou City"
+phone_display = "049-223-3374"
+source_url = "https://www.ntepb.gov.tw/df_ufiles/sub4/%E5%8D%97%E6%8A%95%E7%B8%A3%E5%90%84%E9%84%89%E9%8E%AE%E5%B8%82%E5%B7%A8%E5%A4%A7%E5%BB%A2%E6%A3%84%E7%89%A9%E5%9B%9E%E6%94%B6%E6%B8%85%E9%81%8B%E8%81%AF%E7%B5%A1%E9%9B%BB%E8%A9%B1.pdf"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "埔里鎮清潔隊", en = "Puli Township cleaning team" }
+detail = { zh-Hant-TW = "先致電安排日期並確認每車費用。", en = "Call to arrange a date and confirm the charge per load." }
+target = "tel:+886492910242"
+district = "埔里鎮"
+district_en = "Puli Township"
+phone_display = "049-291-0242"
+source_url = "https://www.ntepb.gov.tw/df_ufiles/sub4/%E5%8D%97%E6%8A%95%E7%B8%A3%E5%90%84%E9%84%89%E9%8E%AE%E5%B8%82%E5%B7%A8%E5%A4%A7%E5%BB%A2%E6%A3%84%E7%89%A9%E5%9B%9E%E6%94%B6%E6%B8%85%E9%81%8B%E8%81%AF%E7%B5%A1%E9%9B%BB%E8%A9%B1.pdf"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "竹山鎮清潔隊", en = "Zhushan Township cleaning team" }
+detail = { zh-Hant-TW = "先致電清潔隊，確認可安排的日期及交付地點。", en = "Call the team to confirm the available date and where to place your items." }
+target = "tel:+886492649375"
+district = "竹山鎮"
+district_en = "Zhushan Township"
+phone_display = "049-264-9375"
+source_url = "https://www.ntepb.gov.tw/df_ufiles/sub4/%E5%8D%97%E6%8A%95%E7%B8%A3%E5%90%84%E9%84%89%E9%8E%AE%E5%B8%82%E5%B7%A8%E5%A4%A7%E5%BB%A2%E6%A3%84%E7%89%A9%E5%9B%9E%E6%94%B6%E6%B8%85%E9%81%8B%E8%81%AF%E7%B5%A1%E9%9B%BB%E8%A9%B1.pdf"
+
+[[channel]]
+kind = "directory"
+label = { zh-Hant-TW = "查全縣家具清運電話（PDF）", en = "Township furniture pickup contacts (PDF)" }
+detail = { zh-Hant-TW = "查全縣 13 個鄉鎮市的家具清運登記電話。", en = "Find all 13 local phone numbers for arranging bulky waste collection." }
+target = "https://www.ntepb.gov.tw/df_ufiles/sub4/%E5%8D%97%E6%8A%95%E7%B8%A3%E5%90%84%E9%84%89%E9%8E%AE%E5%B8%82%E5%B7%A8%E5%A4%A7%E5%BB%A2%E6%A3%84%E7%89%A9%E5%9B%9E%E6%94%B6%E6%B8%85%E9%81%8B%E8%81%AF%E7%B5%A1%E9%9B%BB%E8%A9%B1.pdf"
+source_url = "https://www.ntepb.gov.tw/Sub/content_type/List.aspx?Parser=15,19,367,324,,,,105"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "草屯鎮清潔隊家具登記", en = "Caotun Township furniture pickup" }
+detail = { zh-Hant-TW = "打電話登記大型家具，向清潔隊確認日期、交付位置及費用。", en = "Call to register large furniture and confirm the pickup date, location and charge." }
+target = "tel:+886492567907"
+district = "草屯鎮"
+district_en = "Caotun Township"
+phone_display = "049-256-7907"
+source_url = "https://www.ntepb.gov.tw/df_ufiles/sub4/%E5%8D%97%E6%8A%95%E7%B8%A3%E5%90%84%E9%84%89%E9%8E%AE%E5%B8%82%E5%B7%A8%E5%A4%A7%E5%BB%A2%E6%A3%84%E7%89%A9%E5%9B%9E%E6%94%B6%E6%B8%85%E9%81%8B%E8%81%AF%E7%B5%A1%E9%9B%BB%E8%A9%B1.pdf"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "集集鎮清潔隊家具登記", en = "Jiji Township furniture pickup" }
+detail = { zh-Hant-TW = "打電話登記大型家具，向清潔隊確認日期、交付位置及費用。", en = "Call to register large furniture and confirm the pickup date, location and charge." }
+target = "tel:+886492762034"
+district = "集集鎮"
+district_en = "Jiji Township"
+phone_display = "049-276-2034"
+source_url = "https://www.ntepb.gov.tw/df_ufiles/sub4/%E5%8D%97%E6%8A%95%E7%B8%A3%E5%90%84%E9%84%89%E9%8E%AE%E5%B8%82%E5%B7%A8%E5%A4%A7%E5%BB%A2%E6%A3%84%E7%89%A9%E5%9B%9E%E6%94%B6%E6%B8%85%E9%81%8B%E8%81%AF%E7%B5%A1%E9%9B%BB%E8%A9%B1.pdf"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "名間鄉清潔隊家具登記", en = "Mingjian Township furniture pickup" }
+detail = { zh-Hant-TW = "打電話登記大型家具，向清潔隊確認日期、交付位置及費用。", en = "Call to register large furniture and confirm the pickup date, location and charge." }
+target = "tel:+886492732452"
+district = "名間鄉"
+district_en = "Mingjian Township"
+phone_display = "049-273-2452"
+source_url = "https://www.ntepb.gov.tw/df_ufiles/sub4/%E5%8D%97%E6%8A%95%E7%B8%A3%E5%90%84%E9%84%89%E9%8E%AE%E5%B8%82%E5%B7%A8%E5%A4%A7%E5%BB%A2%E6%A3%84%E7%89%A9%E5%9B%9E%E6%94%B6%E6%B8%85%E9%81%8B%E8%81%AF%E7%B5%A1%E9%9B%BB%E8%A9%B1.pdf"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "鹿谷鄉清潔隊家具登記", en = "Lugu Township furniture pickup" }
+detail = { zh-Hant-TW = "打電話登記大型家具，向清潔隊確認日期、交付位置及費用。", en = "Call to register large furniture and confirm the pickup date, location and charge." }
+target = "tel:+886492755720"
+district = "鹿谷鄉"
+district_en = "Lugu Township"
+phone_display = "049-275-5720"
+source_url = "https://www.ntepb.gov.tw/df_ufiles/sub4/%E5%8D%97%E6%8A%95%E7%B8%A3%E5%90%84%E9%84%89%E9%8E%AE%E5%B8%82%E5%B7%A8%E5%A4%A7%E5%BB%A2%E6%A3%84%E7%89%A9%E5%9B%9E%E6%94%B6%E6%B8%85%E9%81%8B%E8%81%AF%E7%B5%A1%E9%9B%BB%E8%A9%B1.pdf"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "中寮鄉清潔隊家具登記", en = "Zhongliao Township furniture pickup" }
+detail = { zh-Hant-TW = "打電話登記大型家具，向清潔隊確認日期、交付位置及費用。", en = "Call to register large furniture and confirm the pickup date, location and charge." }
+target = "tel:+886492691682"
+district = "中寮鄉"
+district_en = "Zhongliao Township"
+phone_display = "049-269-1682"
+source_url = "https://www.ntepb.gov.tw/df_ufiles/sub4/%E5%8D%97%E6%8A%95%E7%B8%A3%E5%90%84%E9%84%89%E9%8E%AE%E5%B8%82%E5%B7%A8%E5%A4%A7%E5%BB%A2%E6%A3%84%E7%89%A9%E5%9B%9E%E6%94%B6%E6%B8%85%E9%81%8B%E8%81%AF%E7%B5%A1%E9%9B%BB%E8%A9%B1.pdf"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "魚池鄉清潔隊家具登記", en = "Yuchi Township furniture pickup" }
+detail = { zh-Hant-TW = "打電話登記大型家具，向清潔隊確認日期、交付位置及費用。", en = "Call to register large furniture and confirm the pickup date, location and charge." }
+target = "tel:+886492895371"
+district = "魚池鄉"
+district_en = "Yuchi Township"
+phone_display = "049-289-5371"
+source_url = "https://www.ntepb.gov.tw/df_ufiles/sub4/%E5%8D%97%E6%8A%95%E7%B8%A3%E5%90%84%E9%84%89%E9%8E%AE%E5%B8%82%E5%B7%A8%E5%A4%A7%E5%BB%A2%E6%A3%84%E7%89%A9%E5%9B%9E%E6%94%B6%E6%B8%85%E9%81%8B%E8%81%AF%E7%B5%A1%E9%9B%BB%E8%A9%B1.pdf"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "國姓鄉清潔隊家具登記", en = "Guoxing Township furniture pickup" }
+detail = { zh-Hant-TW = "打電話登記大型家具，向清潔隊確認日期、交付位置及費用。", en = "Call to register large furniture and confirm the pickup date, location and charge." }
+target = "tel:+886492721002"
+district = "國姓鄉"
+district_en = "Guoxing Township"
+phone_display = "049-272-1002"
+source_url = "https://www.ntepb.gov.tw/df_ufiles/sub4/%E5%8D%97%E6%8A%95%E7%B8%A3%E5%90%84%E9%84%89%E9%8E%AE%E5%B8%82%E5%B7%A8%E5%A4%A7%E5%BB%A2%E6%A3%84%E7%89%A9%E5%9B%9E%E6%94%B6%E6%B8%85%E9%81%8B%E8%81%AF%E7%B5%A1%E9%9B%BB%E8%A9%B1.pdf"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "水里鄉清潔隊家具登記", en = "Shuili Township furniture pickup" }
+detail = { zh-Hant-TW = "打電話登記大型家具，向清潔隊確認日期、交付位置及費用。", en = "Call to register large furniture and confirm the pickup date, location and charge." }
+target = "tel:+886492771640"
+district = "水里鄉"
+district_en = "Shuili Township"
+phone_display = "049-277-1640"
+source_url = "https://www.ntepb.gov.tw/df_ufiles/sub4/%E5%8D%97%E6%8A%95%E7%B8%A3%E5%90%84%E9%84%89%E9%8E%AE%E5%B8%82%E5%B7%A8%E5%A4%A7%E5%BB%A2%E6%A3%84%E7%89%A9%E5%9B%9E%E6%94%B6%E6%B8%85%E9%81%8B%E8%81%AF%E7%B5%A1%E9%9B%BB%E8%A9%B1.pdf"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "信義鄉清潔隊家具登記", en = "Xinyi Township furniture pickup" }
+detail = { zh-Hant-TW = "打電話登記大型家具，向清潔隊確認日期、交付位置及費用。", en = "Call to register large furniture and confirm the pickup date, location and charge." }
+target = "tel:+886492791860"
+district = "信義鄉"
+district_en = "Xinyi Township"
+phone_display = "049-279-1860"
+source_url = "https://www.ntepb.gov.tw/df_ufiles/sub4/%E5%8D%97%E6%8A%95%E7%B8%A3%E5%90%84%E9%84%89%E9%8E%AE%E5%B8%82%E5%B7%A8%E5%A4%A7%E5%BB%A2%E6%A3%84%E7%89%A9%E5%9B%9E%E6%94%B6%E6%B8%85%E9%81%8B%E8%81%AF%E7%B5%A1%E9%9B%BB%E8%A9%B1.pdf"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "仁愛鄉清潔隊家具登記", en = "Ren’ai Township furniture pickup" }
+detail = { zh-Hant-TW = "打電話登記大型家具，向清潔隊確認日期、交付位置及費用。", en = "Call to register large furniture and confirm the pickup date, location and charge." }
+target = "tel:+886492802534"
+district = "仁愛鄉"
+district_en = "Ren’ai Township"
+phone_display = "049-280-2534"
+source_url = "https://www.ntepb.gov.tw/df_ufiles/sub4/%E5%8D%97%E6%8A%95%E7%B8%A3%E5%90%84%E9%84%89%E9%8E%AE%E5%B8%82%E5%B7%A8%E5%A4%A7%E5%BB%A2%E6%A3%84%E7%89%A9%E5%9B%9E%E6%94%B6%E6%B8%85%E9%81%8B%E8%81%AF%E7%B5%A1%E9%9B%BB%E8%A9%B1.pdf"
+
+[[item_rule]]
+type = "renovation"
+guidance = { zh-Hant-TW = "少量家戶自行修繕的木料等非石材碎片，可先分類、綑好後依縣府說明交垃圾車或回收車。大量或不適合焚化的材料請委託合法業者。", en = "For small quantities of non-stone offcuts from your own repairs, sort and bundle them for the garbage or recycling truck. Use a licensed collector for large quantities or material unsuitable for incineration." }
+source_url = "https://www.ntepb.gov.tw/sub/faq/Details.aspx?Parser=27%2C19%2C325%2C%2C%2C%2C2479%2C111"

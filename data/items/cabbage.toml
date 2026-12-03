@@ -1,0 +1,22 @@
+schema_version = 1
+id = "cabbage"
+tags = ["food", "food-scrap", "raw-leaves", "vegetable"]
+
+[names]
+en = "Cabbage"
+zh-Hant-TW = "高麗菜"
+
+[aliases]
+en = ["cabbage leaves"]
+zh-Hant-TW = ["甘藍", "包心菜"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []
+
+[taiwanese]
+"高麗菜" = ["ko-lê-tshài"]
+
+[hakka]
+"菠麗菜" = ["bo24 li11 coi55", "bo53 li55 coi11", "bo33 li113 coi53"]
+"高麗菜" = ["go53 li55 coi11", "go33 le113 coi53", "go11 li55 coi53", "goo11 li53 coi31", "go24 li55 coi55"]

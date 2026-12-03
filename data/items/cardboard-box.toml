@@ -1,0 +1,21 @@
+schema_version = 1
+id = "cardboard-box"
+tags = ["container", "packaging", "paper", "plain-paper"]
+
+[names]
+en = "Cardboard box"
+zh-Hant-TW = "紙箱"
+
+[aliases]
+en = ["corrugated box", "shipping box", "cardboard boxes", "paperboard box"]
+zh-Hant-TW = ["瓦楞紙箱", "紙板箱", "紙盒"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []
+
+[taiwanese]
+"紙盒" = ["tsuá-a̍p"]
+
+[hakka]
+"紙箱" = ["zhi24 siong53", "zhi31 siong33", "zhi53 siong11", "zhi31 siong11"]

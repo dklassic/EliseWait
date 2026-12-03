@@ -1,0 +1,21 @@
+schema_version = 1
+id = "banana"
+tags = ["food", "food-scrap", "soft-fruit"]
+
+[names]
+en = "Banana"
+zh-Hant-TW = "香蕉"
+
+[aliases]
+en = ["banana flesh", "overripe banana"]
+zh-Hant-TW = ["香蕉果肉"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []
+
+[taiwanese]
+"弓蕉" = ["king-tsio"]
+
+[hakka]
+"弓蕉" = ["giung24 zeu24", "giung53 ziau53", "giung33 ziau33", "giung11 ziau11", "giung11 zioo11"]

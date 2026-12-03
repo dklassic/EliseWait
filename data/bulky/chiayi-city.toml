@@ -1,0 +1,36 @@
+area = "chiayi-city"
+reviewed = "2026-12-03"
+sources = [
+  "https://cleaner.web.cycepb.gov.tw/application.html",
+  "https://cleaner.web.cycepb.gov.tw/biggarbage_0.aspx",
+]
+prepare = { zh-Hant-TW = "備妥聯絡資料，依清運清單選擇物品。彈簧床歸資源回收類，乳膠或其他無彈簧床墊選家具類的「床墊（無彈簧）」。", en = "Have your contact details ready. Select spring mattresses under recycling and latex or other springless mattresses under the furniture category." }
+pickup = { zh-Hant-TW = "依受理後約定的時間與地點交付。若巷道無法通車，先與清潔隊確認車輛可達且不妨礙交通的位置。", en = "Use the agreed pickup time and place. For a narrow lane, agree on a spot the truck can reach while keeping the road clear." }
+eligibility = { zh-Hant-TW = "本服務供嘉義市家戶使用。先以官方清單核對家具或床墊的收運資格。", en = "For households in Chiayi City. Check furniture or mattress eligibility against the official item list." }
+
+[[channel]]
+kind = "online"
+label = { zh-Hant-TW = "填寫市環保局清運申請", en = "Apply through the city’s pickup form" }
+detail = { zh-Hant-TW = "核對收運清單、閱讀個資說明後填表。", en = "Review the accepted items and privacy notice, then continue to the form." }
+target = "https://cleaner.web.cycepb.gov.tw/biggarbage_0.aspx"
+source_url = "https://cleaner.web.cycepb.gov.tw/application.html"
+
+[[channel]]
+kind = "phone"
+label = { zh-Hant-TW = "嘉義市大型廢棄物清運專線", en = "Chiayi City bulky-waste line" }
+detail = { zh-Hant-TW = "致電登記並確認交付地點。", en = "Call to register the items and confirm their handoff point." }
+target = "tel:+88652251775"
+phone_display = "05-225-1775"
+source_url = "https://cleaner.web.cycepb.gov.tw/application.html"
+
+[[item_rule]]
+type = "mattress"
+guidance = { zh-Hant-TW = "市府申請表中，有彈簧的選資源回收類「彈簧床」。乳膠或其他無彈簧床墊，選大型家具類「床墊（無彈簧）」。", en = "On the city form, use the recycling option for a spring mattress. For a latex or other springless mattress, choose the springless mattress option under bulky furniture." }
+source_url = "https://cleaner.web.cycepb.gov.tw/biggarbage_0.aspx"
+action_url = "https://cleaner.web.cycepb.gov.tw/biggarbage_0.aspx"
+action_label = { zh-Hant-TW = "開啟市府清運表單", en = "Open the city collection form" }
+
+[[item_rule]]
+type = "appliances"
+guidance = { zh-Hant-TW = "電器用品須保持未拆解；填表時選資源回收類的「電器用品」，並分開擺放以利搬運。", en = "Keep the appliance intact. On the city form choose electrical appliances under recycling and separate items for collection." }
+source_url = "https://cleaner.web.cycepb.gov.tw/biggarbage_0.aspx"

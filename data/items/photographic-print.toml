@@ -1,0 +1,21 @@
+schema_version = 1
+id = "photographic-print"
+tags = ["paper", "printed-material"]
+
+[names]
+en = "Photographic paper"
+zh-Hant-TW = "相片紙"
+
+[aliases]
+en = ["photo print", "photographic print"]
+zh-Hant-TW = ["照片紙", "洗出來的照片"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []
+
+[taiwanese]
+"相片" = ["siòng-phìnn"]
+
+[hakka]
+"相片" = ["xiong55 pien31", "siong11 pien24", "siong53 pien31", "siong53 pien53", "siong31 peen31"]

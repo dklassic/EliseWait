@@ -1,0 +1,15 @@
+schema_version = 1
+id = "paper-tea-canister"
+tags = ["container", "food-packaging", "packaging", "paper", "plain-paper"]
+
+[names]
+en = "Paperboard tea canister"
+zh-Hant-TW = "紙製茶葉罐"
+
+[aliases]
+en = ["cardboard tea tube", "paper tea tin"]
+zh-Hant-TW = ["茶葉紙罐", "紙茶罐"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

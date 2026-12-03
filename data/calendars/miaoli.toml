@@ -1,0 +1,370 @@
+area = "miaoli"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=ROUTE"
+scope = { zh-Hant-TW = "限已公布的沿街路線。當天至少有一站收運所列類別，請確認自己站點的星期與時間。定點服務另查清潔隊。", en = "Published street routes have at least one stop for each listed stream. Check the days and times for your stop. Fixed-point services have separate timetables." }
+weekdays = [1, 2, 3, 4, 5, 6, 7]
+streams = ["garbage", "food", "recycling"]
+route_dependent = true
+partial_week = true
+
+[[weekday_service]]
+days = [7]
+streams = ["garbage"]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=ROUTE"
+scope = { zh-Hant-TW = "部分站點收運所列類別，請依自己的站點班表交付。", en = "These materials are collected at some stops. Check the timetable for your stop." }
+
+[[exception]]
+dates = ["2026-02-17", "2026-02-18"]
+status = "suspended"
+source_url = "https://www.miaoli.gov.tw/News_Content2.aspx?n=285&s=927573"
+note = { zh-Hant-TW = "農曆初一、初二全縣停止家戶垃圾收運。", en = "All townships suspend household collection on the first two days of Lunar New Year." }
+
+[[district]]
+name = "苑裡鎮"
+name_en = "Yuanli Township"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6091454723"
+scope = { zh-Hant-TW = "限已公布的沿街路線。當天至少有一站收運所列類別，請確認自己站點的星期與時間。定點服務另查清潔隊。", en = "Published street routes have at least one stop for each listed stream. Check the days and times for your stop. Fixed-point services have separate timetables." }
+weekdays = [1, 2, 4, 5, 6]
+streams = ["garbage", "food", "recycling"]
+route_dependent = true
+partial_week = true
+
+[[district.exception]]
+dates = ["2026-02-19"]
+status = "suspended"
+source_url = "https://www.miaoli.gov.tw/News_Content2.aspx?n=285&s=927573"
+note = { zh-Hant-TW = "鄉鎮市春節公告停收家戶垃圾。", en = "The local holiday timetable suspends household collection." }
+
+[[district]]
+name = "苗栗市"
+name_en = "Miaoli City"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6091454923"
+sources = ["https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6091454923", "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6591454973"]
+scope = { zh-Hant-TW = "限已公布的沿街路線。當天至少有一站收運所列類別，請確認自己站點的星期與時間。定點服務另查清潔隊。", en = "Published street routes have at least one stop for each listed stream. Check the days and times for your stop. Fixed-point services have separate timetables." }
+weekdays = [1, 2, 4, 5, 6]
+streams = ["garbage", "food", "recycling"]
+route_dependent = true
+partial_week = true
+
+[[district.exception]]
+dates = ["2026-02-19", "2026-02-20", "2026-02-21"]
+status = "suspended"
+source_url = "https://www.miaoli.gov.tw/News_Content2.aspx?n=285&s=927573"
+note = { zh-Hant-TW = "鄉鎮市春節公告停收家戶垃圾。", en = "The local holiday timetable suspends household collection." }
+
+[[district]]
+name = "通霄鎮"
+name_en = "Tongxiao Township"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6591454678"
+scope = { zh-Hant-TW = "限已公布的沿街路線。當天至少有一站收運所列類別，請確認自己站點的星期與時間。定點服務另查清潔隊。", en = "Published street routes have at least one stop for each listed stream. Check the days and times for your stop. Fixed-point services have separate timetables." }
+weekdays = [1, 2, 4, 5, 6]
+streams = ["garbage", "food", "recycling"]
+route_dependent = true
+partial_week = true
+
+[[district.exception]]
+dates = ["2026-02-19"]
+status = "suspended"
+source_url = "https://www.miaoli.gov.tw/News_Content2.aspx?n=285&s=927573"
+note = { zh-Hant-TW = "鄉鎮市春節公告停收家戶垃圾。", en = "The local holiday timetable suspends household collection." }
+
+[[district]]
+name = "頭份市"
+name_en = "Toufen City"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6591454078"
+sources = ["https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6591454078", "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6111454311"]
+scope = { zh-Hant-TW = "限已公布的沿街路線。當天至少有一站收運所列類別，請確認自己站點的星期與時間。定點服務另查清潔隊。", en = "Published street routes have at least one stop for each listed stream. Check the days and times for your stop. Fixed-point services have separate timetables." }
+weekdays = [1, 2, 3, 4, 5, 6]
+streams = ["garbage", "food", "recycling"]
+route_dependent = true
+partial_week = true
+
+[[district.exception]]
+dates = ["2026-02-19", "2026-02-20"]
+status = "suspended"
+source_url = "https://www.miaoli.gov.tw/News_Content2.aspx?n=285&s=927573"
+note = { zh-Hant-TW = "鄉鎮市春節公告停收家戶垃圾。", en = "The local holiday timetable suspends household collection." }
+
+[[district]]
+name = "竹南鎮"
+name_en = "Zhunan Township"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6471453880"
+sources = ["https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6471453880", "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6971454030"]
+scope = { zh-Hant-TW = "限已公布的沿街路線。當天至少有一站收運所列類別，請確認自己站點的星期與時間。定點服務另查清潔隊。", en = "Published street routes have at least one stop for each listed stream. Check the days and times for your stop. Fixed-point services have separate timetables." }
+weekdays = [1, 2, 3, 4, 5, 6]
+streams = ["garbage", "food", "recycling"]
+route_dependent = true
+partial_week = true
+
+[[district.exception]]
+dates = ["2026-02-19", "2026-02-20"]
+status = "suspended"
+source_url = "https://www.miaoli.gov.tw/News_Content2.aspx?n=285&s=927573"
+note = { zh-Hant-TW = "鄉鎮市春節公告停收家戶垃圾。", en = "The local holiday timetable suspends household collection." }
+
+[[district]]
+name = "後龍鎮"
+name_en = "Houlong Township"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6591454573"
+scope = { zh-Hant-TW = "限已公布的沿街路線。當天至少有一站收運所列類別，請確認自己站點的星期與時間。定點服務另查清潔隊。", en = "Published street routes have at least one stop for each listed stream. Check the days and times for your stop. Fixed-point services have separate timetables." }
+weekdays = [1, 2, 4, 5, 6]
+streams = ["garbage", "food", "recycling"]
+route_dependent = true
+partial_week = true
+
+[[district.exception]]
+dates = ["2026-02-19"]
+status = "suspended"
+source_url = "https://www.miaoli.gov.tw/News_Content2.aspx?n=285&s=927573"
+note = { zh-Hant-TW = "鄉鎮市春節公告停收家戶垃圾。", en = "The local holiday timetable suspends household collection." }
+
+[[district]]
+name = "公館鄉"
+name_en = "Gongguan Township"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6091455123"
+scope = { zh-Hant-TW = "限已公布的沿街路線。當天至少有一站收運所列類別，請確認自己站點的星期與時間。定點服務另查清潔隊。", en = "Published street routes have at least one stop for each listed stream. Check the days and times for your stop. Fixed-point services have separate timetables." }
+weekdays = [1, 2, 4, 5, 6]
+streams = ["garbage", "food"]
+route_dependent = true
+partial_week = true
+
+[[district.weekday_service]]
+days = [5]
+streams = ["food", "recycling"]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6091455123"
+scope = { zh-Hant-TW = "部分站點收運所列類別，請依自己的站點班表交付。", en = "These materials are collected at some stops. Check the timetable for your stop." }
+
+[[district.exception]]
+dates = ["2026-02-19", "2026-02-22"]
+status = "suspended"
+source_url = "https://www.miaoli.gov.tw/News_Content2.aspx?n=285&s=927573"
+note = { zh-Hant-TW = "鄉鎮市春節公告停收家戶垃圾。", en = "The local holiday timetable suspends household collection." }
+
+[[district]]
+name = "銅鑼鄉"
+name_en = "Tongluo Township"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6591455278"
+sources = ["https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6591455278", "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6231455309", "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6971455335"]
+scope = { zh-Hant-TW = "限已公布的沿街路線。當天至少有一站收運所列類別，請確認自己站點的星期與時間。定點服務另查清潔隊。", en = "Published street routes have at least one stop for each listed stream. Check the days and times for your stop. Fixed-point services have separate timetables." }
+weekdays = [1, 2, 3, 4, 5, 6]
+streams = ["garbage", "food", "recycling"]
+route_dependent = true
+partial_week = true
+
+[[district.weekday_service]]
+days = [6]
+streams = ["garbage", "food"]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6591455278"
+scope = { zh-Hant-TW = "部分站點收運所列類別，請依自己的站點班表交付。", en = "These materials are collected at some stops. Check the timetable for your stop." }
+
+[[district.exception]]
+dates = ["2026-02-19", "2026-02-20"]
+status = "suspended"
+source_url = "https://www.miaoli.gov.tw/News_Content2.aspx?n=285&s=927573"
+note = { zh-Hant-TW = "鄉鎮市春節公告停收家戶垃圾。", en = "The local holiday timetable suspends household collection." }
+
+[[district]]
+name = "頭屋鄉"
+name_en = "Touwu Township"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6111455111"
+sources = ["https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6111455111", "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6231455109"]
+scope = { zh-Hant-TW = "限已公布的沿街路線。當天至少有一站收運所列類別，請確認自己站點的星期與時間。定點服務另查清潔隊。", en = "Published street routes have at least one stop for each listed stream. Check the days and times for your stop. Fixed-point services have separate timetables." }
+weekdays = [1, 2, 4, 5, 6]
+streams = ["garbage", "food", "recycling"]
+route_dependent = true
+partial_week = true
+
+[[district.exception]]
+dates = ["2026-02-19"]
+status = "suspended"
+source_url = "https://www.miaoli.gov.tw/News_Content2.aspx?n=285&s=927573"
+note = { zh-Hant-TW = "鄉鎮市春節公告停收家戶垃圾。", en = "The local holiday timetable suspends household collection." }
+
+[[district]]
+name = "造橋鄉"
+name_en = "Zaoqiao Township"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6851455042"
+sources = ["https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6851455042", "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6731455054", "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6611455066"]
+scope = { zh-Hant-TW = "限已公布的沿街路線。當天至少有一站收運所列類別，請確認自己站點的星期與時間。定點服務另查清潔隊。", en = "Published street routes have at least one stop for each listed stream. Check the days and times for your stop. Fixed-point services have separate timetables." }
+weekdays = [1, 2, 4, 5, 6]
+streams = ["garbage", "food", "recycling"]
+route_dependent = true
+partial_week = true
+
+[[district.weekday_service]]
+days = [1, 5]
+streams = ["garbage", "food"]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6851455042"
+scope = { zh-Hant-TW = "部分站點收運所列類別，請依自己的站點班表交付。", en = "These materials are collected at some stops. Check the timetable for your stop." }
+
+[[district.exception]]
+dates = ["2026-02-19"]
+status = "suspended"
+source_url = "https://www.miaoli.gov.tw/News_Content2.aspx?n=285&s=927573"
+note = { zh-Hant-TW = "鄉鎮市春節公告停收家戶垃圾。", en = "The local holiday timetable suspends household collection." }
+
+[[district]]
+name = "獅潭鄉"
+name_en = "Shitan Township"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6851454547"
+scope = { zh-Hant-TW = "限已公布的沿街路線。當天至少有一站收運所列類別，請確認自己站點的星期與時間。定點服務另查清潔隊。", en = "Published street routes have at least one stop for each listed stream. Check the days and times for your stop. Fixed-point services have separate timetables." }
+weekdays = [1, 2, 3, 4, 5, 6]
+streams = ["garbage", "food", "recycling"]
+route_dependent = true
+partial_week = true
+
+[[district.weekday_service]]
+days = [3]
+streams = ["recycling"]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6851454547"
+scope = { zh-Hant-TW = "部分站點收運所列類別，請依自己的站點班表交付。", en = "These materials are collected at some stops. Check the timetable for your stop." }
+
+[[district.exception]]
+dates = ["2026-02-19", "2026-02-20"]
+status = "suspended"
+source_url = "https://www.miaoli.gov.tw/News_Content2.aspx?n=285&s=927573"
+note = { zh-Hant-TW = "鄉鎮市春節公告停收家戶垃圾。", en = "The local holiday timetable suspends household collection." }
+
+[[district]]
+name = "卓蘭鎮"
+name_en = "Zhuolan Township"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6971455430"
+sources = ["https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6971455430", "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6731455454", "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6851455442"]
+scope = { zh-Hant-TW = "限已公布的沿街路線。當天至少有一站收運所列類別，請確認自己站點的星期與時間。定點服務另查清潔隊。", en = "Published street routes have at least one stop for each listed stream. Check the days and times for your stop. Fixed-point services have separate timetables." }
+weekdays = [1, 2, 4, 5, 6]
+streams = ["garbage", "food", "recycling"]
+route_dependent = true
+partial_week = true
+
+[[district.exception]]
+dates = ["2026-02-19", "2026-02-20"]
+status = "suspended"
+source_url = "https://www.miaoli.gov.tw/News_Content2.aspx?n=285&s=927573"
+note = { zh-Hant-TW = "鄉鎮市春節公告停收家戶垃圾。", en = "The local holiday timetable suspends household collection." }
+
+[[district]]
+name = "大湖鄉"
+name_en = "Dahu Township"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6351455197"
+scope = { zh-Hant-TW = "限已公布的沿街路線。當天至少有一站收運所列類別，請確認自己站點的星期與時間。定點服務另查清潔隊。", en = "Published street routes have at least one stop for each listed stream. Check the days and times for your stop. Fixed-point services have separate timetables." }
+weekdays = [1, 2, 3, 4, 5, 7]
+streams = ["garbage", "food", "recycling"]
+route_dependent = true
+partial_week = true
+
+[[district.weekday_service]]
+days = [2, 4]
+streams = ["garbage", "recycling"]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6351455197"
+scope = { zh-Hant-TW = "部分站點收運所列類別，請依自己的站點班表交付。", en = "These materials are collected at some stops. Check the timetable for your stop." }
+
+[[district.weekday_service]]
+days = [7]
+streams = ["garbage"]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6351455197"
+scope = { zh-Hant-TW = "部分站點收運所列類別，請依自己的站點班表交付。", en = "These materials are collected at some stops. Check the timetable for your stop." }
+
+[[district.exception]]
+dates = ["2026-02-19", "2026-02-22"]
+status = "suspended"
+source_url = "https://www.miaoli.gov.tw/News_Content2.aspx?n=285&s=927573"
+note = { zh-Hant-TW = "鄉鎮市春節公告停收家戶垃圾。", en = "The local holiday timetable suspends household collection." }
+
+[[district]]
+name = "南庄鄉"
+name_en = "Nanzhuang Township"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6471454480"
+scope = { zh-Hant-TW = "限已公布的沿街路線。當天至少有一站收運所列類別，請確認自己站點的星期與時間。定點服務另查清潔隊。", en = "Published street routes have at least one stop for each listed stream. Check the days and times for your stop. Fixed-point services have separate timetables." }
+weekdays = [1, 2, 3, 5, 6]
+streams = ["garbage", "food", "recycling"]
+route_dependent = true
+partial_week = true
+
+[[district.exception]]
+dates = ["2026-02-20"]
+status = "suspended"
+source_url = "https://www.miaoli.gov.tw/News_Content2.aspx?n=285&s=927573"
+note = { zh-Hant-TW = "鄉鎮市春節公告停收家戶垃圾。", en = "The local holiday timetable suspends household collection." }
+
+[[district]]
+name = "三義鄉"
+name_en = "Sanyi Township"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6731455359"
+sources = ["https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6731455359", "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6351455397", "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6611455361"]
+scope = { zh-Hant-TW = "限已公布的沿街路線。當天至少有一站收運所列類別，請確認自己站點的星期與時間。定點服務另查清潔隊。", en = "Published street routes have at least one stop for each listed stream. Check the days and times for your stop. Fixed-point services have separate timetables." }
+weekdays = [1, 2, 3, 4, 5, 6]
+streams = ["garbage", "food", "recycling"]
+route_dependent = true
+partial_week = true
+
+[[district.weekday_service]]
+days = [6]
+streams = ["garbage", "food"]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6351455397"
+scope = { zh-Hant-TW = "部分站點收運所列類別，請依自己的站點班表交付。", en = "These materials are collected at some stops. Check the timetable for your stop." }
+
+[[district.exception]]
+dates = ["2026-02-19", "2026-02-20", "2026-02-22"]
+status = "suspended"
+source_url = "https://www.miaoli.gov.tw/News_Content2.aspx?n=285&s=927573"
+note = { zh-Hant-TW = "鄉鎮市春節公告停收家戶垃圾。", en = "The local holiday timetable suspends household collection." }
+
+[[district]]
+name = "西湖鄉"
+name_en = "Xihu Township"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6091455428"
+scope = { zh-Hant-TW = "限已公布的沿街路線。當天至少有一站收運所列類別，請確認自己站點的星期與時間。定點服務另查清潔隊。", en = "Published street routes have at least one stop for each listed stream. Check the days and times for your stop. Fixed-point services have separate timetables." }
+weekdays = [1, 2, 4, 5, 6]
+streams = ["garbage", "food", "recycling"]
+route_dependent = true
+partial_week = true
+
+[[district.weekday_service]]
+days = [2, 6]
+streams = ["garbage", "food"]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6091455428"
+scope = { zh-Hant-TW = "部分站點收運所列類別，請依自己的站點班表交付。", en = "These materials are collected at some stops. Check the timetable for your stop." }
+
+[[district.exception]]
+dates = ["2026-02-19"]
+status = "suspended"
+source_url = "https://www.miaoli.gov.tw/News_Content2.aspx?n=285&s=927573"
+note = { zh-Hant-TW = "鄉鎮市春節公告停收家戶垃圾。", en = "The local holiday timetable suspends household collection." }
+
+[[district]]
+name = "三灣鄉"
+name_en = "Sanwan Township"
+source_url = "https://www.sanwan.gov.tw/News_Content.aspx?n=3789&s=738078"
+sources = ["https://www.sanwan.gov.tw/News_Content.aspx?n=3789&s=738078", "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6731454454"]
+scope = { zh-Hant-TW = "限已公布的沿街路線。當天至少有一站收運所列類別，請確認自己站點的星期與時間。定點服務另查清潔隊。", en = "Published street routes have at least one stop for each listed stream. Check the days and times for your stop. Fixed-point services have separate timetables." }
+weekdays = [1, 2, 3, 4, 5]
+streams = ["garbage", "food", "recycling"]
+route_dependent = true
+partial_week = true
+
+[[district.weekday_service]]
+days = [2, 4]
+streams = ["garbage"]
+source_url = "https://www.sanwan.gov.tw/News_Content.aspx?n=3789&s=738078"
+scope = { zh-Hant-TW = "部分站點收運所列類別，請依自己的站點班表交付。", en = "These materials are collected at some stops. Check the timetable for your stop." }
+
+[[district.exception]]
+dates = ["2026-02-19"]
+status = "suspended"
+source_url = "https://www.miaoli.gov.tw/News_Content2.aspx?n=285&s=927573"
+note = { zh-Hant-TW = "鄉鎮市春節公告停收家戶垃圾。", en = "The local holiday timetable suspends household collection." }
+
+[[district]]
+name = "泰安鄉"
+name_en = "Taian Township"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6731455254"
+scope = { zh-Hant-TW = "限已公布的沿街路線。當天至少有一站收運所列類別，請確認自己站點的星期與時間。定點服務另查清潔隊。", en = "Published street routes have at least one stop for each listed stream. Check the days and times for your stop. Fixed-point services have separate timetables." }
+weekdays = [1, 4, 6]
+streams = ["garbage", "food", "recycling"]
+route_dependent = true
+partial_week = true
+
+[[district.exception]]
+dates = ["2026-02-19", "2026-02-22"]
+status = "suspended"
+source_url = "https://www.miaoli.gov.tw/News_Content2.aspx?n=285&s=927573"
+note = { zh-Hant-TW = "鄉鎮市春節公告停收家戶垃圾。", en = "The local holiday timetable suspends household collection." }

@@ -1,0 +1,233 @@
+area = "taipei"
+# ISO weekdays. Each recycling group lists the city's regular sorting days.
+weekdays = [1, 2, 4, 5, 6]
+streams = ["garbage", "recycling", "food"]
+source_url = "https://www.dep.gov.taipei/News_Content.aspx?n=ACEFA960B5A4ACD7&s=A00A0483EDD01410"
+
+[[recycling_group]]
+days = [1, 5]
+name = { en = "Flat recyclables", zh-Hant-TW = "平面類" }
+examples = { en = "Plain paper, books, clean wearable clothing and clean plastic shopping bags.", zh-Hant-TW = "廢紙、舊書、乾淨可穿的舊衣、乾淨塑膠購物袋。" }
+source_url = "https://www.dep.gov.taipei/News_Content.aspx?n=B18D1A1E2787E330&s=97012D996F76C178&sms=305AECD29BED80F5"
+
+[[recycling_group]]
+days = [2, 4, 6]
+name = { en = "Three-dimensional recyclables", zh-Hant-TW = "立體類" }
+examples = { en = "Bottles, cans, paper food containers, small appliances and clean polystyrene packaging.", zh-Hant-TW = "瓶罐、紙餐盒、小家電、乾淨的包裝用保麗龍。" }
+source_url = "https://www.dep.gov.taipei/News_Content.aspx?n=B18D1A1E2787E330&s=97012D996F76C178&sms=305AECD29BED80F5"
+
+[[recycling_group]]
+days = [1, 2, 4, 5, 6]
+name = { en = "Other recyclables", zh-Hant-TW = "其他類" }
+examples = { en = "Dry-cell batteries, power banks, fluorescent tubes, discs and used cooking oil. Package each type separately.", zh-Hant-TW = "乾電池、行動電源、日光燈管、光碟片、廢食用油。各類分開包裝交付。" }
+source_url = "https://www.dep.gov.taipei/News_Content.aspx?n=B18D1A1E2787E330&s=97012D996F76C178&sms=305AECD29BED80F5"
+
+[[exception]]
+dates = ["2026-02-17", "2026-02-18", "2026-02-19", "2026-02-22"]
+status = "suspended"
+source_url = "https://www.dep.gov.taipei/News_Content.aspx?n=CB6D5C560DE4D2DD&s=3E218D1354177F57&sms=72544237BBE4C5F6"
+[exception.note]
+en = "Lunar New Year suspension of curbside collection."
+zh-Hant-TW = "春節期間暫停沿線收運。"
+
+[[exception]]
+dates = ["2026-02-15", "2026-02-16", "2026-02-20"]
+status = "special"
+source_url = "https://www.dep.gov.taipei/News_Content.aspx?n=CB6D5C560DE4D2DD&s=2601924A016A39F6&sms=72544237BBE4C5F6"
+[exception.note]
+en = "Special Lunar New Year hours. Check the city's announcement for the collection time."
+zh-Hant-TW = "春節加班或提早收運，請查閱當日公告確認班次。"
+
+[[exception]]
+dates = ["2026-10-23"]
+status = "suspended"
+source_url = "https://eoc.gov.taipei/News/Detail/1591?MenuId=51"
+note = { zh-Hant-TW = "因颱風停收垃圾、廚餘及回收物，30處限時收受點也暫停開放。", en = "The typhoon suspends garbage, food scrap and recycling collection. All 30 timed drop-off sites also close." }
+
+[[exception]]
+dates = ["2026-10-24"]
+status = "special"
+source_url = "https://eoc.gov.taipei/News/Detail/1606"
+note = { zh-Hant-TW = "晚間恢復平常時段沿線收運，30處限時收受點也恢復開放。", en = "Street collection resumes at the usual evening times. The 30 timed drop-off sites also reopen." }
+
+[facility_hours]
+# Match the operator and municipal note so new sites or changed hours need review.
+source_url = "https://www.dep.gov.taipei/News_Content.aspx?n=00CB5204D6AA86C0&s=558A0802F34F8F11&sms=1F1277311DE8F7A5"
+effective_from = "2026-04-23"
+scope = { zh-Hant-TW = "限無法配合垃圾車時間者。一般垃圾須用臺北市專用垃圾袋。", en = "For households unable to meet the truck. Use Taipei City bags for general waste." }
+
+[[facility_hours.rule]]
+operators = ["石牌"]
+note = "開放時間為周一至周六06：00~23：00"
+streams = ["garbage", "recycling", "food"]
+[[facility_hours.rule.period]]
+days = [1, 2, 3, 4, 5, 6]
+windows = ["06:00–23:00"]
+
+[[facility_hours.rule]]
+operators = ["內湖停車場", "南港", "南港停車場", "大直停車場", "敦化", "新生", "瑞安", "社子", "臺大", "關渡", "陽明一班"]
+note = "開放時間06：00~23：00"
+streams = ["garbage", "recycling", "food"]
+[[facility_hours.rule.period]]
+days = [1, 2, 3, 4, 5, 6, 7]
+windows = ["06:00–23:00"]
+
+[[facility_hours.rule]]
+operators = ["博嘉"]
+note = "開放時間08：00~08：30(每周三、日、颱風天、停班日暫停開放)"
+streams = ["garbage", "recycling", "food"]
+[[facility_hours.rule.period]]
+days = [1, 2, 4, 5, 6]
+windows = ["08:00–08:30"]
+
+[[facility_hours.rule]]
+operators = ["大龍"]
+note = "開放時間06：00~11：00、14：00~21：00"
+streams = ["garbage", "recycling", "food"]
+[[facility_hours.rule.period]]
+days = [1, 2, 3, 4, 5, 6, 7]
+windows = ["06:00–11:00", "14:00–21:00"]
+
+[[facility_hours.rule]]
+operators = ["師大路停車場", "臥龍"]
+note = "開放時間06：00~17：00"
+streams = ["garbage", "recycling", "food"]
+[[facility_hours.rule.period]]
+days = [1, 2, 3, 4, 5, 6, 7]
+windows = ["06:00–17:00"]
+
+[[facility_hours.rule]]
+operators = ["和平"]
+note = "開放時間06：00~16：00、20：00~22：00"
+streams = ["garbage", "recycling", "food"]
+[[facility_hours.rule.period]]
+days = [1, 2, 3, 4, 5, 6, 7]
+windows = ["06:00–16:00", "20:00–22:00"]
+
+[[facility_hours.rule]]
+operators = ["建成"]
+note = "開放時間06：00~16：30加油站旁"
+streams = ["garbage", "recycling", "food"]
+[[facility_hours.rule.period]]
+days = [1, 2, 3, 4, 5, 6, 7]
+windows = ["06:00–16:30"]
+
+[[facility_hours.rule]]
+operators = ["興隆"]
+note = "收受時間為每周一、二、四、五、六上午07：00~08：00，僅收受專用垃圾袋之一般垃圾"
+streams = ["garbage"]
+[[facility_hours.rule.period]]
+days = [1, 2, 4, 5, 6]
+windows = ["07:00–08:00"]
+
+[[facility_hours.rule]]
+operators = ["松山"]
+note = "開放時間為週三、周日06：00~16：30"
+streams = ["garbage", "recycling", "food"]
+[[facility_hours.rule.period]]
+days = [3, 7]
+windows = ["06:00–16:30"]
+
+[[facility_hours.rule]]
+operators = ["延平"]
+note = "其他開放時間06：00~19：00"
+streams = ["garbage", "recycling", "food"]
+[[facility_hours.rule.period]]
+days = [1, 2, 3, 4, 5, 6, 7]
+windows = ["06:00–19:00"]
+
+[[facility_hours.rule]]
+operators = ["景美"]
+note = "週三、周日開放時間為06：00~15：00，其餘開放時間為06：00~22：00，僅收受使用專用垃圾袋之一般垃圾及資源回收物(不含廚餘)"
+streams = ["garbage", "recycling"]
+[[facility_hours.rule.period]]
+days = [3, 7]
+windows = ["06:00–15:00"]
+[[facility_hours.rule.period]]
+days = [1, 2, 4, 5, 6]
+windows = ["06:00–22:00"]
+
+[[facility_hours.rule]]
+operators = ["長安"]
+note = "開放時間06：00~11：00、13：30~16：30，僅收受使用專用垃圾袋之一般垃圾及資源回收物(不含廚餘)"
+streams = ["garbage", "recycling"]
+[[facility_hours.rule.period]]
+days = [1, 2, 3, 4, 5, 6, 7]
+windows = ["06:00–11:00", "13:30–16:30"]
+
+[[facility_hours.rule]]
+operators = ["蘭雅"]
+note = "周三、周日開放時間為06：00~16：00，其餘開放時間為06：00~22：00"
+streams = ["garbage", "recycling", "food"]
+[[facility_hours.rule.period]]
+days = [3, 7]
+windows = ["06:00–16:00"]
+[[facility_hours.rule.period]]
+days = [1, 2, 4, 5, 6]
+windows = ["06:00–22:00"]
+
+[[facility_hours.rule]]
+operators = ["建南停車場"]
+note = "開放時間06：00~23：00，僅收受使用專用垃圾袋之一般垃圾"
+streams = ["garbage"]
+[[facility_hours.rule.period]]
+days = [1, 2, 3, 4, 5, 6, 7]
+windows = ["06:00–23:00"]
+
+[[facility_hours.rule]]
+operators = ["南京"]
+note = "開放時間：06：00～11：00、13：30～16：30 \r\n其他：開放時間 06：00～11：00、13：30～16：30，僅收受使用專用垃圾袋之一般垃圾及資源回收物(不含廚餘)"
+streams = ["garbage", "recycling"]
+[[facility_hours.rule.period]]
+days = [1, 2, 3, 4, 5, 6, 7]
+windows = ["06:00–11:00", "13:30–16:30"]
+
+[[facility_hours.rule]]
+operators = ["萬華停車場"]
+note = "開放時間06：00~23：00，淡3號疏散門外"
+streams = ["garbage", "recycling", "food"]
+[[facility_hours.rule.period]]
+days = [1, 2, 3, 4, 5, 6, 7]
+windows = ["06:00–23:00"]
+
+[[facility_hours.rule]]
+operators = ["天母"]
+note = "開放時間07：00~10：00、14：00 ~17：00、20：00 ~ 22：00"
+streams = ["garbage", "recycling", "food"]
+[[facility_hours.rule.period]]
+days = [1, 2, 3, 4, 5, 6, 7]
+windows = ["07:00–10:00", "14:00–17:00", "20:00–22:00"]
+
+[[facility_hours.rule]]
+operators = ["中山"]
+note = "開放時間06：00~16：00"
+streams = ["garbage", "recycling", "food"]
+[[facility_hours.rule.period]]
+days = [1, 2, 3, 4, 5, 6, 7]
+windows = ["06:00–16:00"]
+
+[[facility_hours.rule]]
+operators = ["大理"]
+note = "周三、周日開放時間為06：00~16：30，其餘時間正常開放(06：00~23：00)"
+streams = ["garbage", "recycling", "food"]
+[[facility_hours.rule.period]]
+days = [3, 7]
+windows = ["06:00–16:30"]
+[[facility_hours.rule.period]]
+days = [1, 2, 4, 5, 6]
+windows = ["06:00–23:00"]
+
+[stop_notes]
+# Exact municipal address annotations qualify the timetable at this stop.
+source_url = "https://data.taipei/dataset/detail?id=6bb3304b-4f46-4bb0-8cd1-60c66dcd1cae"
+rules = [
+  { text = ["週一、週四收運", "每星期一、四收運"], days = [1, 4] },
+  { text = ["週一、週五收運"], days = [1, 5] },
+  { text = ["週二、週六收運"], days = [2, 6] },
+  { text = ["週一、週四、週六收運，採沿途沿線播放音樂方式收運"], days = [1, 4, 6] },
+  { text = ["週二、週五無收運"], except_days = [2, 5] },
+  { text = ["星期二.星期五"], days = [2, 5] },
+  { text = ["每週二,五回收車", "每週二、五回收車"], days = [2, 5], unknown_materials = true },
+  { text = ["回收車", "回收車收運", "由回收車收運"], unknown_materials = true },
+  { text = ["一,五收代清業者垃圾"], unconfirmed = true },
+]

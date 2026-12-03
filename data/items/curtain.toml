@@ -1,0 +1,18 @@
+schema_version = 1
+id = "curtain"
+tags = ["home-furnishing", "household-goods", "household-textiles", "textile"]
+
+[names]
+en = "Fabric curtain"
+zh-Hant-TW = "布窗簾"
+
+[aliases]
+en = ["curtain fabric"]
+zh-Hant-TW = ["窗簾布", "窗簾"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []
+
+[taiwanese]
+"窗仔簾" = ["thang-á-lî"]

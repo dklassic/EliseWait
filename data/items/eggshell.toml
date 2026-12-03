@@ -1,0 +1,21 @@
+schema_version = 1
+id = "eggshell"
+tags = ["animal-food", "food", "food-scrap", "shells"]
+
+[names]
+en = "Eggshell"
+zh-Hant-TW = "蛋殼"
+
+[aliases]
+en = ["egg shell", "eggshells"]
+zh-Hant-TW = ["雞蛋殼", "鴨蛋殼"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []
+
+[taiwanese]
+"卵殼" = ["nn̄g-khak"]
+
+[hakka]
+"卵殼" = ["lon31 hog2", "lon24 hog5", "lon31 kog21", "lon53 kog2", "lon53 hog2", "lon31 koo24"]

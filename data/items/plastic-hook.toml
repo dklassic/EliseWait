@@ -1,0 +1,15 @@
+schema_version = 1
+id = "plastic-hook"
+tags = ["household-goods", "plastic", "rigid-plastic-goods"]
+
+[names]
+en = "Plastic hook"
+zh-Hant-TW = "塑膠掛鉤"
+
+[aliases]
+en = ["all-plastic hanging hook", "plastic wall hook"]
+zh-Hant-TW = ["塑膠掛勾", "塑膠衣鉤"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

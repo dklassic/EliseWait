@@ -1,0 +1,18 @@
+schema_version = 1
+id = "printer"
+tags = ["computer-accessory", "computers", "electronics"]
+
+[names]
+en = "Printer"
+zh-Hant-TW = "印表機"
+
+[aliases]
+en = ["computer printer", "printers"]
+zh-Hant-TW = ["列印機"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []
+
+[hakka]
+"印表機" = ["in55 beu31 gi24", "rhin11 biau24 gi53", "rhin53 biau31 gi33", "rhin53 biau53 gi11", "rhin31 bioo31 gi11"]

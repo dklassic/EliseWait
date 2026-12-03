@@ -1,0 +1,115 @@
+name: Weekly municipal data refresh
+on:
+  schedule:
+    - cron: '17 19 * * 0'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: municipal-weekly
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      changed: ${{ steps.diff.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Use stable Rust
+        run: rustup default stable
+      - name: Refresh each approved source
+        id: refresh
+        continue-on-error: true
+        run: cargo run --locked -p trash-data -- refresh --weekly
+      - name: Validate local snapshots and dictionary
+        run: cargo run --locked -p trash-data -- validate
+      - name: Summarize source changes
+        id: diff
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          report = json.loads(Path("target/weekly-report.json").read_text())
+          lines = ["## Municipal sources", "", "|Source|Result|Added|Changed|Removed|", "|---|---|---:|---:|---:|"]
+          for source, result in report["sources"].items():
+              counts = [str(result.get(c, "")) for c in ("added", "changed", "removed")]
+              lines.append("|" + "|".join([source, result["status"], *counts]) + "|")
+          lines += ["", "Successful snapshot checks are recorded in checks.json. Each changed snapshot carries publisher attribution, source URLs, resource hashes and license links."]
+          body = "\n".join(lines) + "\n"
+          Path("target/weekly-summary.md").write_text(body)
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
+              summary.write(body)
+          PY
+          git add -N -- data/snapshots
+          if git diff --quiet -- data/snapshots; then
+            echo 'changed=false' >> "$GITHUB_OUTPUT"
+          else
+            echo 'changed=true' >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: municipal-health
+          path: |
+            target/weekly-report.json
+            target/weekly-summary.md
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@v4
+        if: steps.diff.outputs.changed == 'true'
+        with:
+          name: proposed-snapshots
+          path: data/snapshots
+      - name: Signal partial failure after preserving validated results
+        if: steps.refresh.outcome == 'failure'
+        run: exit 1
+
+  propose:
+    needs: refresh
+    if: always() && needs.refresh.outputs.changed == 'true' && !cancelled()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: proposed-snapshots
+          path: data/snapshots
+      - uses: actions/download-artifact@v4
+        with:
+          name: municipal-health
+          path: target
+      - name: Propose snapshots for review
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          set -euo pipefail
+          branch=codex/weekly-data-refresh
+          git fetch origin "$DEFAULT_BRANCH"
+          if [ "$(git rev-parse FETCH_HEAD)" != "$GITHUB_SHA" ]; then
+            echo 'Default branch changed during refresh. Rerun against its new registry.'
+            exit 1
+          fi
+          old=$(git ls-remote --heads origin "refs/heads/$branch" | cut -f1)
+          git switch -c "$branch"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- data/snapshots
+          git commit -m "Refresh municipal data snapshots"
+          git push --force-with-lease="refs/heads/$branch:$old" origin "HEAD:refs/heads/$branch"
+          pr=$(gh pr list --head "$branch" --base "$DEFAULT_BRANCH" --state open --json number --jq '.[0].number // empty')
+          if [ -n "$pr" ]; then
+            gh pr edit "$pr" --body-file target/weekly-summary.md
+          else
+            gh pr create --head "$branch" --base "$DEFAULT_BRANCH" --title 'Refresh municipal data snapshots' --body-file target/weekly-summary.md
+          fi

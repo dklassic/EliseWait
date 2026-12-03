@@ -1,0 +1,15 @@
+schema_version = 1
+id = "ballpoint-pen-barrel"
+tags = ["components", "household-goods", "plastic", "rigid-plastic-goods", "stationery"]
+
+[names]
+en = "Plastic ballpoint pen barrel"
+zh-Hant-TW = "原子筆塑膠筆桿"
+
+[aliases]
+en = ["empty ballpoint pen barrel", "plastic pen casing"]
+zh-Hant-TW = ["原子筆外殼", "原子筆筆桿"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

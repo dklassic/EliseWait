@@ -1,0 +1,15 @@
+schema_version = 1
+id = "oyster-shell"
+tags = ["animal-food", "food", "food-scrap", "seafood-shell", "shells"]
+
+[names]
+en = "Oyster shells"
+zh-Hant-TW = "牡蠣殼"
+
+[aliases]
+en = ["oyster shell"]
+zh-Hant-TW = ["蚵殼", "蚵仔殼"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

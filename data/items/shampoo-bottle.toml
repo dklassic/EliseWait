@@ -1,0 +1,15 @@
+schema_version = 1
+id = "shampoo-bottle"
+tags = ["bottle", "container", "packaging", "personal-care", "plastic", "plastic-bottles", "rigid-packaging"]
+
+[names]
+en = "Shampoo bottle"
+zh-Hant-TW = "洗髮精瓶"
+
+[aliases]
+en = ["shampoo bottles", "empty shampoo bottle"]
+zh-Hant-TW = ["洗髮乳瓶", "洗頭水瓶"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

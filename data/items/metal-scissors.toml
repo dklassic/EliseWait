@@ -1,0 +1,23 @@
+schema_version = 1
+id = "metal-scissors"
+tags = ["household-equipment", "household-goods", "metal", "metal-wares"]
+
+[names]
+en = "Metal scissors"
+zh-Hant-TW = "金屬剪刀"
+
+[aliases]
+en = ["steel scissors"]
+zh-Hant-TW = ["全金屬剪刀"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []
+
+[taiwanese]
+"鉸刀" = ["ka-to", "ka-tor"]
+"鉸剪" = ["ka-tsián"]
+
+[hakka]
+"鉸刀" = ["gau55 do24", "gau11 do53", "gau53 do33", "gau53 do11"]
+"剪刀" = ["jien31 do24", "zien24 do53", "zien31 do33", "zien53 do11", "zien31 doo11"]

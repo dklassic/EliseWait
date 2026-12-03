@@ -1,0 +1,15 @@
+schema_version = 1
+id = "compact-fluorescent"
+tags = ["household-equipment", "household-goods", "lamps", "lighting"]
+
+[names]
+en = "Compact fluorescent bulb"
+zh-Hant-TW = "省電燈泡"
+
+[aliases]
+en = ["CFL bulb", "compact fluorescent lamp"]
+zh-Hant-TW = ["螺旋省電燈泡", "省電螢光燈泡"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

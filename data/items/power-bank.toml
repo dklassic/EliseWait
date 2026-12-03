@@ -1,0 +1,18 @@
+schema_version = 1
+id = "power-bank"
+tags = ["electrical-accessory", "electronics", "energy-storage"]
+
+[names]
+en = "Power bank"
+zh-Hant-TW = "行動電源"
+
+[aliases]
+en = ["portable charger", "powerbank", "battery pack"]
+zh-Hant-TW = ["行充", "行動充電器"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []
+
+[zhuyin]
+"行動電源" = ["ㄒㄧㄥˊ ㄉㄨㄥˋ ㄉㄧㄢˋ ㄩㄢˊ"]

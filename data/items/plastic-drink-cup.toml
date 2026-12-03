@@ -1,0 +1,15 @@
+schema_version = 1
+id = "plastic-drink-cup"
+tags = ["container", "drink-container", "food-packaging", "packaging", "plastic", "tableware"]
+
+[names]
+en = "Plastic drink cup"
+zh-Hant-TW = "塑膠飲料杯"
+
+[aliases]
+en = ["plastic bubble tea cup", "plastic takeaway cup", "plastic cup"]
+zh-Hant-TW = ["塑膠手搖杯", "手搖飲料塑膠杯", "塑膠杯", "塑膠杯子"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []

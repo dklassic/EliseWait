@@ -1,0 +1,21 @@
+schema_version = 1
+id = "dumpling-leaf"
+tags = ["food", "food-scrap", "plant-fiber"]
+
+[names]
+en = "Rice dumpling wrapper leaf"
+zh-Hant-TW = "粽葉"
+
+[aliases]
+en = ["zongzi leaf", "bamboo rice dumpling leaf"]
+zh-Hant-TW = ["包粽葉", "粽子葉"]
+
+[common_typos]
+en = []
+zh-Hant-TW = []
+
+[taiwanese]
+"粽箬" = ["tsàng-ha̍h"]
+
+[hakka]
+"粽葉" = ["zung55 iab5", "zung11 rhab2", "zung53 rhab54", "zung53 rhiab5", "zung31 rhiab43"]

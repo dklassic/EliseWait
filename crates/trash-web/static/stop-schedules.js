@@ -1,0 +1,85 @@
+import { exception, json, weekday } from "./common.js";
+import { dayPlan, districtCalendar } from "./collection-days.js";
+
+const loaded = new Map();
+
+export function loadPlaceSnapshot(id) {
+  if (!loaded.has(id))
+    loaded.set(
+      id,
+      json("./data/snapshots/" + id + ".json").catch((e) => {
+        loaded.delete(id);
+        throw e;
+      }),
+    );
+  return loaded.get(id);
+}
+
+export function distance(a, b, lat, lon) {
+  if (![a, b, lat, lon].every(Number.isFinite)) return Infinity;
+  const rad = Math.PI / 180;
+  const h =
+    Math.sin(((lat - a) * rad) / 2) ** 2 +
+    Math.cos(a * rad) *
+      Math.cos(lat * rad) *
+      Math.sin(((lon - b) * rad) / 2) ** 2;
+  return 12742000 * Math.asin(Math.min(1, Math.sqrt(h)));
+}
+
+const annotationTables = new WeakMap();
+const unknownAnnotation = {unconfirmed: true};
+const hasTiming = /星期|禮拜|[週周][一二三四五六日天1-7]|[每隔逢][月週周]|[單雙奇偶][月週周日]|第[一二三四五1-5]+(?:個)?[週周]|[寒暑]假|^[一二三四五六日](?:[、,.][一二三四五六日])+(?:$|收|行)|代清業者/;
+
+// Dates and collection conditions sometimes appear in the municipal address field.
+// Read complete reviewed notes. Unknown or conflicting qualifications need local confirmation.
+export function stopAnnotation(row, calendar) {
+  const config = calendar?.stop_notes;
+  if (!config || !row.addr) return;
+  let table = annotationTables.get(config);
+  if (!table) {
+    const notes = new Map(config.rules.flatMap(rule => rule.text.map(text => [text.normalize("NFKC"), rule])));
+    table = {notes, rows: new WeakMap()};
+    annotationTables.set(config, table);
+  }
+  if (table.rows.has(row)) return table.rows.get(row);
+  const address = row.addr.normalize("NFKC");
+  const notes = [...address.matchAll(/[(【]([^()【】]+)[)】]/g)].map(match => match[1].trim());
+  // Some sources append “星期四收” or “週一.四.六” outside their parentheses.
+  const tail = address.match(/[)】\s]+([^()【】\s]+)$/)?.[1];
+  if (tail && (table.notes.has(tail) || hasTiming.test(tail))) notes.push(tail);
+  let found;
+  for (const text of notes) {
+    const rule = table.notes.get(text) || (hasTiming.test(text) && unknownAnnotation);
+    if (rule && found && found !== rule) {
+      found = unknownAnnotation;
+      break;
+    }
+    if (rule) found = rule;
+  }
+  table.rows.set(row, found);
+  return found;
+}
+
+export function eligible(r, date, stream, itemDays, cal, reportedStreams) {
+  if (exception(districtCalendar(cal, r.district), date) || exception(cal, date)) return false;
+  const day = weekday(date);
+  if (itemDays.length && !itemDays.includes(day)) return false;
+  const key = stream === "general" ? "garbage" : stream;
+  const note = stopAnnotation(r, cal);
+  if (note?.unconfirmed || (note?.days && !note.days.includes(day)) ||
+      note?.except_days?.includes(day) || (key && note?.unknown_materials)) return false;
+  if (!key && note?.extra_days?.includes(day)) return true;
+  if (!key && r.service_days?.includes(day)) return true;
+  if (r.days) {
+    const streams = key ? [key] : Object.keys(r.days);
+    return streams.some(material => {
+      const correction = r.days_correction?.[material];
+      const days = correction && date < correction.published ? correction.original_days : r.days[material];
+      return days?.includes(day);
+    });
+  }
+  if (r.service_days || reportedStreams) return false;
+  // Municipality-level unions cannot supply a weekday for an individual stop.
+  const plan = dayPlan(cal, undefined, r.district || "", date);
+  return plan.status === "scheduled" && !plan.routeBased && (!key || plan.streams.includes(key));
+}

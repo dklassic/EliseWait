@@ -1,0 +1,14 @@
+publisher = "內政部國土測繪中心 / National Land Surveying and Mapping Center, Ministry of the Interior"
+title = "鄉鎮市區界線(TWD97經緯度)"
+catalog = "https://data.gov.tw/dataset/7441"
+resource = "https://www.tgos.tw/tgos/VirtualDir/Product/3fe61d4a-ca23-4f45-8aca-4a536f40f290/%E9%84%89(%E9%8E%AE%E3%80%81%E5%B8%82%E3%80%81%E5%8D%80)%E7%95%8C%E7%B7%9A1140318.zip"
+license = "Open Government Data License, version 1.0"
+license_url = "https://data.gov.tw/license"
+layer = "TOWN_MOI_1140318"
+supplementary_layer = "Town_Majia_Sanhe"
+sha256 = "c5dc6c0f9a8cc1aad6758a0a6fb81b203718b37f42c5aa8e684262ca24a7d9dd"
+publisher_published = 2015-10-07
+publisher_updated = 2025-12-24
+date_basis = "catalog"
+app_updated = 2026-12-03
+app_checked = 2026-12-03
