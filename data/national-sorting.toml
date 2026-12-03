@@ -175,10 +175,10 @@ source_url = "https://hwms.moenv.gov.tw/dispPageBox/pubweb/pubwebCP.aspx?dbid=48
 id = "national-appliances"
 tags = ["electronics", "appliance", "small-appliances"]
 stream = "recycling"
-action_kind = "consult"
+action_kind = "pickup"
 match_tags = ["small-appliances"]
 label = { zh-Hant-TW = "家用小型電子電器", en = "Small household electrical appliances" }
-guidance = { zh-Hant-TW = "以廢電器回收，交付前向當地清潔隊確認收受管道及可收尺寸。", en = "Use electrical appliance recycling. Confirm the handoff and accepted size with the local cleaning team." }
+guidance = { zh-Hant-TW = "吹風機、電鍋等小家電可直接交給資源回收車。若家電體積較大、搬運不便，可先聯絡當地清潔隊安排收運。", en = "Take small appliances such as hair dryers and rice cookers directly to the recycling truck. If an appliance is bulky and hard to move, contact your local cleaning team to arrange collection." }
 source_url = "https://hwms.moenv.gov.tw/dispPageBox/pubweb/pubwebCP.aspx?dbid=4852921145&ddsPageID=RESOURCEANDRESOURCES"
 
 [[choice]]
