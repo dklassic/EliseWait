@@ -77,8 +77,8 @@ clothing_bins_source = "new-taipei-clothing-bins"
 clothing_bins_url = "https://recycle.ntpc.gov.tw/Home/ClothesRecyclingBank"
 schedule_source = "new-taipei-stop-schedule"
 live_source = "new-taipei-truck-positions"
-# Exact line IDs from three municipal fleet review windows on 2026-12-04. See docs/new-taipei-route-review.md.
-route_relay = { routes = ["220013", "220014", "220016", "220022", "220029", "220034", "220039", "220040", "220043", "220107", "220108", "231001", "231005", "231012", "231013", "234015", "234025", "234036", "234040", "234048", "234066", "234068", "234078", "235009", "236029", "236074", "241015", "241018", "247001"], reviewed_weekday = 5, status = "verified", min_interval_seconds = 300, verified_origin = "https://elise-wait.chosenconcept.workers.dev", allow_loopback = true }
+# Exact line IDs from four municipal fleet review windows on 2026-12-04. See docs/new-taipei-route-review.md.
+route_relay = { routes = ["208001", "208002", "220013", "220014", "220016", "220022", "220029", "220034", "220039", "220040", "220043", "220107", "220108", "222002", "231001", "231005", "231012", "231013", "231049", "231055", "234015", "234025", "234036", "234040", "234048", "234061", "234066", "234068", "234078", "235009", "236029", "236074", "241015", "241018", "243010", "243012", "243016", "247001", "248010"], reviewed_weekday = 5, status = "verified", min_interval_seconds = 300, verified_origin = "https://elise-wait.chosenconcept.workers.dev", allow_loopback = true }
 name_en = "New Taipei City"
 name_zh = "新北市"
 guide_url = "https://recycle.ntpc.gov.tw/Article/Index/category16"

@@ -1,6 +1,6 @@
 # New Taipei garbage-route review, 4 December 2026
 
-Three Friday reviews qualified **29 garbage routes in 7 districts**, covering 1,609 scheduled Friday visits. A different weekday is eligible when its complete general-waste stop order matches the reviewed run. [Release registry](../data/areas.toml)
+Four Friday reviews qualified **39 garbage routes in 11 districts**, covering 2,044 scheduled Friday visits. A different weekday is eligible when its complete general-waste stop order matches the reviewed run. [Release registry](../data/areas.toml)
 
 ## Initial afternoon review
 
@@ -119,3 +119,28 @@ A Chromium replay opened stop 11 on line 241015 and stop 14 on line 241018. On e
 | 2026-12-04T09:09:09.997+00:00 | `f9888691603d13c488a09e40aecccbf97293d8a90a08d3693979d8c8c1f0e23b` |
 | 2026-12-04T09:14:11.298+00:00 | `704a589b1397a337f8932e5e8a3f7190489551b5380676196a3d8234cd0705eb` |
 | 2026-12-04T09:19:12.611+00:00 | `9d783f26df10d58247dcc58ab50af24e94ab47ed0c564dd9304e0dc08ac3a7e8` |
+
+## Late evening collection
+
+The municipality supplied 261, 270, 271 vehicle records at 18:57:54, 19:02:55, 19:07:56 Taiwan time. In the evening sample, 47 routes showed forward progress under the criteria above. After checking all twelve receipts from the day, 10 additional routes qualified for 435 scheduled Friday visits. A change between the afternoon and evening receipts was too far apart in time to count as an advance. [City GPS exchange](https://data.gov.tw/dataset/122972) · [City stop order](https://data.gov.tw/dataset/125664)
+
+| District and line | First receipt | Second receipt | Third receipt |
+| --- | --- | --- | --- |
+| 金山區 208001 | — | #19 · 19:01:31 · 26 m | #23 · 19:07:11 · 9 m |
+| 金山區 208002 | #37 · 18:56:55 · 32 m | #39 · 19:01:35 · 5 m | — |
+| 深坑區 222002 | #13 · 18:57:14 · 27 m | #14 · 19:01:34 · 19 m | — |
+| 新店區 231049 | #1 · 18:57:13 · 25 m | #5 · 19:01:41 · 26 m | #8 · 19:07:13 · 29 m |
+| 新店區 231055 | #9 · 18:57:14 · 30 m | #10 · 19:01:32 · 28 m | — |
+| 永和區 234061 | #1 · 18:57:18 · 29 m | #1 · 19:01:37 · 20 m | #5 · 19:06:58 · 5 m |
+| 泰山區 243010 | #1 · 18:57:04 · 1 m | #3 · 19:01:44 · 9 m | #5 · 19:07:08 · 19 m |
+| 泰山區 243012 | #1 · 18:56:59 · 16 m | #2 · 19:01:39 · 13 m | #4 · 19:07:01 · 24 m |
+| 泰山區 243016 | #1 · 18:57:14 · 9 m | #2 · 19:01:38 · 22 m | #5 · 19:07:14 · 27 m |
+| 五股區 248010 | #26 · 18:57:03 · 25 m | #28 · 19:01:43 · 29 m | #28 · 19:07:03 · 29 m |
+
+37 other evening lines had conflicting evidence in the cumulative replay. Their route maps show the city’s reported vehicles while their individual pickup previews retain the timetable.
+
+| Receipt (UTC) | Original city CSV SHA-256 |
+| --- | --- |
+| 2026-12-04T10:57:54.297+00:00 | `8c08496f2d6b8915923e37ef6f0f87f88cf3f10134b6eec5e5a33cdc1c94e7c9` |
+| 2026-12-04T11:02:55.508+00:00 | `c89873ff0a193c4c028725969d5b3f3a156289d44c30a90af8f3b93e044504ed` |
+| 2026-12-04T11:07:56.740+00:00 | `af642b308b6520efaa13a80aa68b470a94e9a63cc63ab5122eee58377a1ff2b7` |
