@@ -79,12 +79,14 @@ test("deployed Worker authorizes the city asset and shares the same five-minute 
     policy = {source:"chiayi-city-truck-positions",url:CHIAYI_FEED,status:"test_origin_only"};
     const [a,b] = await Promise.all([mf.dispatchFetch(url),mf.dispatchFetch(url)]);
     assert.equal(a.status,200); assert.equal(a.headers.get("cache-control"),"no-store");
-    assert.deepEqual((await a.json()).vehicles.map(v=>v.id),["KEH-0912"]);
     assert.equal(b.status,200); assert.equal(calls,1);
+    const [first, shared] = await Promise.all([a.json(), b.json()]);
+    assert.deepEqual(first.vehicles.map(v=>v.id),["KEH-0912"]);
+    assert.deepEqual(shared,first);
     await mf.unsafeEvictDurableObject("chiayi-fleet-test","ChiayiFleet",{name:"municipal-fleet"});
     const restored = await mf.dispatchFetch(url);
     assert.equal(restored.status,200);
-    assert.deepEqual(await restored.json(),await b.json());
+    assert.deepEqual(await restored.json(),shared);
     assert.equal(calls,1);
   } finally { await mf.dispose(); }
 });
