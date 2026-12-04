@@ -718,7 +718,9 @@ async function boot() {
     $("content").focus();
   };
   window.addEventListener("storage", event => {
-    if ((event.key === "tw-guide-home-point" || event.key === null) && state.view === "home" && !disposePicker)
+    if (state.view !== "home" || disposePicker) return;
+    if (event.key === "tw-guide-home-point" || event.key === null ||
+        (event.key === "tw-guide-stops" && !$("nearby-back")))
       showDatedView();
   });
   document.addEventListener("visibilitychange", checkServiceDate);

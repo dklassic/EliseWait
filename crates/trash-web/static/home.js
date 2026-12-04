@@ -16,6 +16,7 @@ import { bindWeeklyList } from "./pickup-reminders.js";
 import { renderHomeNearby } from "./home-nearby.js";
 import { savedHomePoint } from "./home-location.js";
 import { dayPlan } from "./collection-days.js";
+import { readSavedStops } from "./stop-schedules.js";
 
 export function districtSelector(names, id) {
   if (!Object.keys(names).length) return "";
@@ -117,6 +118,7 @@ function dailySummary(guide, area, date) {
 
 export function renderHome(guide, area, date) {
   const point = savedHomePoint(area.id);
+  const showPickups = point || area.schedule_source || area.facilities_source || readSavedStops().size > 0;
   const full = Boolean(point && readRoute().params.get("pickups") === "all");
   const dayText = new Intl.DateTimeFormat(state.lang, {timeZone: "Asia/Taipei", dateStyle: "full"})
     .format(new Date(date + "T12:00:00+08:00"));
@@ -124,8 +126,8 @@ export function renderHome(guide, area, date) {
   const pointLink = `<a id="home-point-open" class="${point ? "home-point-link" : "button primary"}" href="${esc(route("home", {...context, location: "pin", pickups: full ? "all" : ""}))}">
     ${icon("pin")}${point ? t("變更住家位置", "Change home location") : t("設定住家位置", "Set home location")}</a>`;
   const nearby = `<div class="home-nearby">
-    ${full ? pointLink : `<h2 id="home-nearby-heading" tabindex="-1">${point ? t("下一個收運站點", "Next pickup stop") : t("住家附近的收運站點", "Pickups near home")}</h2>`}
-    <div id="home-nearby-results" aria-live="polite">${point ? "" :
+    ${full ? pointLink : `<h2 id="home-nearby-heading" tabindex="-1">${showPickups ? t("下一個收運站點", "Next pickup stop") : t("住家附近的收運站點", "Pickups near home")}</h2>`}
+    <div id="home-nearby-results" aria-live="polite">${showPickups ? "" :
       `<p class="home-point-prompt">${t("標記住家位置，即可查看下一班的時間、站點及步行距離。", "Set your home location to see the next stop, pickup time and walking distance.")}</p>`}</div>
     ${full ? "" : pointLink}</div>`;
   const summary = full ? "" : dailySummary(guide, area, date);
@@ -138,11 +140,11 @@ export function renderHome(guide, area, date) {
        <h1 id="home-title">${full ? t("今日全部收運站點", "All pickup stops today") : t("今日收運", "Today’s collection")}</h1></div>
        ${navigation}
      </div>
-     ${full ? nearby : `<div class="home-overview">${point ? nearby + summary : summary + nearby}</div>`}
+     ${full ? nearby : `<div class="home-overview">${showPickups ? nearby + summary : summary + nearby}</div>`}
      </section>
      <section id="home-weekly-reminders" hidden></section>
      <nav class="home-links" aria-label="${t("清運服務", "Local services")}">
        <div id="home-services">${serviceCards(date)}</div></nav>`;
   bindWeeklyList($("home-weekly-reminders"), () => renderHome(guide, area, date));
-  if (point) renderHomeNearby($("home-nearby-results"), guide, area, date, point, full);
+  if (showPickups) renderHomeNearby($("home-nearby-results"), guide, area, date, point, full);
 }

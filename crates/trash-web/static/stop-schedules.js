@@ -1,7 +1,34 @@
-import { exception, json, weekday } from "./common.js";
+import { exception, json, readLocal, saveLocal, weekday } from "./common.js";
 import { dayPlan, districtCalendar } from "./collection-days.js";
 
 const loaded = new Map();
+
+// Existing browser favorites use one "area|stop" key per scheduled stop.
+export function readSavedStops() {
+  const byArea = new Map();
+  for (const [key, saved] of Object.entries(readLocal("stops", {}))) {
+    const separator = key.indexOf("|");
+    if (!saved || separator < 1 || separator === key.length - 1) continue;
+    const areaId = key.slice(0, separator);
+    if (!byArea.has(areaId)) byArea.set(areaId, new Set());
+    byArea.get(areaId).add(key.slice(separator + 1));
+  }
+  return byArea;
+}
+
+export function setStopSaved(areaId, stopId, saved) {
+  const entries = {...readLocal("stops", {})};
+  const key = areaId + "|" + stopId;
+  if (saved) entries[key] = true;
+  else delete entries[key];
+  saveLocal("stops", entries);
+}
+
+export function walkingDirections(row) {
+  const destination = Number.isFinite(row.lat) && Number.isFinite(row.lon)
+    ? row.lat + "," + row.lon : row.addr;
+  return "https://www.google.com/maps/dir/?api=1&travelmode=walking&destination=" + encodeURIComponent(destination);
+}
 
 export function loadPlaceSnapshot(id) {
   if (!loaded.has(id))

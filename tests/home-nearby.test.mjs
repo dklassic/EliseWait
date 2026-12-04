@@ -42,19 +42,41 @@ test("the countdown rolls over and outer rings fill only vacant spots", () => {
   assert.deepEqual(selectUpcoming(visits, 500).others, []);
 });
 
-test("the overview keeps all distinct alternatives within 50 m and fills three beyond a remote featured stop", () => {
+test("the overview shows up to three distinct alternatives for a local or remote featured stop", () => {
   const preview = distances => {
     const rows = distances.map((m, i) => row(String(i), m, "09:00"));
     return selectUpcoming(nearbyVisits({}, [feed(rows)], date, home, Infinity).visits, 480);
   };
   const local = preview([0, 10, 20, 30, 50, 50, 51]);
-  assert.deepEqual(local.others.map(v => v.row.id), ["1", "2", "3", "4"]);
+  assert.deepEqual(local.others.map(v => v.row.id), ["1", "2", "3"]);
   assert.equal(local.radius, 50);
   const remote = preview([60, 75, 100, 201, 205]);
   assert.equal(remote.next.row.id, "0");
   assert.deepEqual(remote.others.map(v => v.row.id), ["1", "2", "3"]);
   assert.equal(remote.radius, 400);
   assert.equal(preview([60, 75]).others.length, 1);
+});
+
+test("a favorite takes priority over an earlier visit to the same site, with ordinary stops filling in their usual order", () => {
+  const rows = [row("past-favorite", 1, "07:59"), row("same-site", 15, "08:01"),
+    row("favorite", 15, "09:15"), row("first-local", 40, "08:00"),
+    row("nearest", 10, "09:05"), row("next-nearest", 20, "08:45"), row("extra", 30, "08:25")];
+  const {visits} = nearbyVisits({}, [feed(rows)], date, home, Infinity);
+  for (const v of visits) v.saved = v.row.id === "favorite" || v.row.id === "past-favorite";
+  const {next, others} = selectUpcoming(visits, 480);
+  assert.equal(next.row.id, "favorite");
+  assert.deepEqual(others.map(v => v.row.id), ["first-local", "nearest", "next-nearest"]);
+});
+
+test("up to four distinct favorite sites appear by earliest saved pickup, breaking ties by distance", () => {
+  const rows = [row("ordinary", 0, "08:00"), row("first-run", 130, "08:01"),
+    row("later-run-at-first-site", 130, "08:02"), row("next-site", 45, "08:04"),
+    row("tied-nearer", 15, "08:30"), row("tied-farther", 65, "08:30"), row("last", 5, "09:00")];
+  const {visits} = nearbyVisits({}, [feed(rows)], date, home, Infinity);
+  for (const v of visits) v.saved = v.row.id !== "ordinary";
+  const {next, others} = selectUpcoming(visits, 480);
+  assert.equal(next.row.id, "first-run");
+  assert.deepEqual(others.map(v => v.row.id), ["next-site", "tied-nearer", "tied-farther"]);
 });
 
 test("carry-over periods are clipped to the civil day and follow the previous service day's flags and notices", () => {

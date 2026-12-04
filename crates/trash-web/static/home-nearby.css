@@ -21,6 +21,16 @@
 }
 .nearby-when { font-variant-numeric: tabular-nums; }
 .nearby-stop > small { margin-top: .25rem; }
+.nearby-saved {
+  display: inline-flex;
+  align-items: center;
+  gap: .2em;
+  margin-inline-start: .4em;
+  color: var(--green);
+  font-size: .8rem;
+  font-weight: 650;
+}
+.nearby-saved .ico { width: 1em; height: 1em; }
 .home-overview .home-nearby { background: #f2f6eb; }
 .home-nearby summary { cursor: pointer; color: var(--green); }
 .home-point-prompt {

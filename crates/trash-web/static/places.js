@@ -20,7 +20,7 @@ import { sourceDates } from "./provenance.js";
 import * as gps from "./gps.js";
 import { districtCalendar } from "./collection-days.js";
 import { trackedLayer } from "./truck-map.js";
-import { distance, eligible, loadPlaceSnapshot } from "./stop-schedules.js";
+import { distance, eligible, loadPlaceSnapshot, readSavedStops, setStopSaved, walkingDirections } from "./stop-schedules.js";
 import { districtsForArea } from "./location-boundaries.js";
 import { clothingBinListRow, clothingBinMarkers } from "./clothing-bins.js";
 
@@ -366,8 +366,7 @@ function stopEvidence(row) {
   return Object.values(row.days_correction || {}).map(c => `<p><a href="${url(c.source_url)}">${t("更新班表", "Revised timetable")} · ${esc(c.published)}</a></p>`).join("");
 }
 function walkLink(r) {
-  const destination = coordinates(r) ? r.lat + "," + r.lon : r.addr;
-  return `<a class="button" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=walking&amp;destination=${encodeURIComponent(destination)}">${t("步行路線 ↗", "Walk here ↗")}</a>`;
+  return `<a class="button" href="${url(walkingDirections(r))}">${t("步行路線 ↗", "Walk here ↗")}</a>`;
 }
 function mapPopup(p, row, kind) {
   const el = document.createElement("div");
@@ -382,7 +381,7 @@ function mapPopup(p, row, kind) {
        <p>${isStop ? `${esc(row.time)}${row.end_time ? "–" + esc(row.end_time) : ""} · ${wasteText(row.route)} ${esc(row.run || "")}` : esc(row.operator)}</p>
        ${stopEvidence(row)}
        ${row.note ? `<p>${wasteText(row.note)}</p>` : ""}
-       <div class="actions">${isStop ? stopActions(row, readLocal("stops", {})[p.area.id + "|" + row.id], !p.allDates) : ""}${walkLink(row)}</div><small data-popup-feedback role="status"></small>`;
+       <div class="actions">${isStop ? stopActions(row, readSavedStops().get(p.area.id)?.has(row.id), !p.allDates) : ""}${walkLink(row)}</div><small data-popup-feedback role="status"></small>`;
     el.addEventListener("click", (event) => {
       if (event.target.closest("button")) {
         event.stopPropagation();
@@ -512,7 +511,7 @@ function updateList(fit = true) {
     .normalize("NFKC")
     .toLowerCase()
     .replaceAll("台", "臺");
-  const saved = readLocal("stops", {}),
+  const saved = readSavedStops().get(p.area.id),
     ex = exception(districtCalendar(p.cal, p.district), p.date) || exception(p.cal, p.date);
   const englishDistricts = p.isClothing ? districtsForArea(p.area.id) : {};
   const matching = p.snap.records.filter(
@@ -520,7 +519,7 @@ function updateList(fit = true) {
       (!p.district || r.district === p.district) &&
       (!p.village || r.village === p.village) &&
       (!p.kind || r.kind === p.kind) &&
-      (!p.onlySaved || saved[p.area.id + "|" + r.id]) &&
+      (!p.onlySaved || saved?.has(r.id)) &&
       (!query ||
         [r.addr, r.route, r.route_id, r.operator, r.village, r.district, r.permit, englishDistricts[r.district]]
           .join(" ")
@@ -591,7 +590,7 @@ function updateList(fit = true) {
         return (
           `<article class="place-row"><div><strong>${wasteText(r.addr)}</strong><p>${esc(r.district)} ${r.village ? esc(r.village) : ""}${dist !== null ? " · " + (dist >= 1000 ? (dist / 1000).toFixed(1) + " km" : dist + " m") : ""}</p><p>${note}</p>${r.note && r.kind !== "timed_facility" ? `<p>${wasteText(r.note)}</p>` : ""}</div><div class="actions">` +
           (p.mode === "stops"
-            ? stopEvidence(r) + stopActions(r, saved[p.area.id + "|" + r.id], !p.allDates)
+            ? stopEvidence(r) + stopActions(r, saved?.has(r.id), !p.allDates)
             : "") +
           walkLink(r) +
           "</div></article>"
@@ -646,16 +645,13 @@ function clickPlace(e, p) {
     updateList();
   }
   if (d.save) {
-    const key = p.area.id + "|" + d.save;
-    const saved = readLocal("stops", {});
-    if (saved[key]) delete saved[key];
-    else saved[key] = true;
-    saveLocal("stops", saved);
-    node.setAttribute("aria-pressed", !!saved[key]);
+    const saved = node.getAttribute("aria-pressed") !== "true";
+    setStopSaved(p.area.id, d.save, saved);
+    node.setAttribute("aria-pressed", saved);
     node.innerHTML =
       icon("star") +
       " " +
-      (saved[key] ? t("已儲存", "Saved") : t("儲存", "Save"));
+      (saved ? t("已儲存", "Saved") : t("儲存", "Save"));
     updateList(false);
   }
   if (d.route) {
