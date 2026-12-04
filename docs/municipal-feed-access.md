@@ -122,3 +122,24 @@ The city publishes a credentialless JSON endpoint for vehicle positions. On 3 De
 | Kaohsiung | Residents can browse 14,175 scheduled records across all 38 districts. Shanlin, Taoyuan, Namasia and Maolin contribute 196 address, locality or seasonal route records from separately reviewed timetables. The 36 city district releases provide the remaining 13,979. [Four district timetables](kaohsiung-township-timetables.md) · [Qianjin city release](https://data.gov.tw/dataset/107033) |
 
 Where a local timetable is pending, residents can also search the Ministry of Environment’s route directory by county or city and township or district. [National route directory](https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=ROUTE)
+
+### Taoyuan published street paths
+
+The Environmental Management Office publishes pickup points and a separate street path in the resident tracker. Choose 路線查詢, then the district, route and 一般垃圾. On 4 December 2026, the city and Ministry timetables agreed on every stop name, sequence and scheduled minute for two routes. The city map supplies the 36 pickup pins. The operator’s line vertices remain in their original order and retain the break between the two parts of the Bade route. Every pin and vertex passed the app’s district-boundary check. The nearest published vertex to each stop was within one metre and appeared in stop order. [City route map](https://route.tyoem.gov.tw/) · [Taoyuan government website reuse declaration](https://webopenapi.tycg.gov.tw/cp.aspx?n=3423)
+
+| District and route | Ministry route | Pins | Published path | Garbage service days shown with path |
+| --- | --- | ---: | --- | --- |
+| 八德區 · 第1條路線 | [H33420001](https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6611453161&ddsPageID=LINEINFO) | 15 | Two parts, 207 and 114 vertices | Monday, Tuesday, Thursday, Friday and Saturday |
+| 復興區 · 羅浮線 | [H33620005](https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6731453559&ddsPageID=LINEINFO) | 21 | One part, 1,579 vertices | Monday, when the timetable serves every visit |
+
+The city’s general-route line can include stops it skips on other weekdays. The preview shows a solid line only on days when the entire route serves garbage. The review applies from 4 December 2026 through 3 January 2027. The end date is the app’s recheck deadline. The data supplies a scheduled route and pickup pins. A resident can open the operator’s tracker to see positions; this import supplies no vehicle position or prediction. [Public map](https://route.tyoem.gov.tw/) · [Reviewed stop register and original response digests](../data/stop-locations/taoyuan.json)
+
+The other eleven Ministry routes remain outside the shape scope. Ten had a counterpart with a changed visit name, order, count or time. For example, downtown 市中心區第二區 had 13 city stops against 15 Ministry visits and started at 09:15 in the city timetable and 09:30 in the Ministry table. Guanyin 草漯線’s third city stop says 忠孝路890巷口, while the Ministry lists 忠孝路(移民新村)890巷28號. Guishan’s previously registered route name had no exact current counterpart. Use the city timetable for a current departure on these routes. [City timetable selector](https://route.tyoem.gov.tw/) · [Existing Ministry registrations](../data/sources.toml)
+
+The city GIS manual describes a layer catalogue and map-sharing controls. Public ArcGIS timepoint demonstrations found during the review date from 2016. Their item metadata supplies no publisher reuse statement or current schedule revision. The published route-selector responses provided the geometry used here. [City GIS manual](https://gis.tycg.gov.tw/taoyuanMIS/Content/Doc/MisManual.pdf) · [ArcGIS item metadata](https://www.arcgis.com/sharing/rest/content/items/fdd727a3ab3f486eb2b60cd3ea0528d4?f=pjson)
+
+To repeat the review, save the native route selector’s two district route lists, garbage timetables and paths, preserving the JSON response bodies. The filenames pair the result name with the city district or versioned route ID. For example, Bade uses `public-lagifQueryRouteByTown-lagi2-002.json`, `public-lagifQueryTimeTableDetailByRoute-lagi2-002_1_1-lagi.json` and `public-lagifQueryTraceByRoute-lagi2-002_1_1.json`. Fuxing uses `lagi2-013` and `lagi2-013_1_5`. The offline importer checks the original Ministry timetable, stop membership, city service times and days, and the position of every stop along the operator's path. Its draft shape cites the digest of the exact input schedule. After refreshing the points in the Ministry snapshot, rerun the importer on that final file before reviewing the drafts for release. [Importer](../scripts/taoyuan_route_maps.py)
+
+```sh
+python3 scripts/taoyuan_route_maps.py SAVED_RESPONSES --reviewed 2026-12-04 --review-through 2027-01-03 --output REVIEW_DIRECTORY
+```

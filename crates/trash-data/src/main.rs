@@ -11,6 +11,7 @@ mod registry;
 mod stop_updates;
 mod taichung_stops;
 mod tainan_clothing;
+mod taoyuan_stops;
 mod yilan_stops;
 
 use anyhow::{bail, ensure, Context, Result};

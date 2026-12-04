@@ -132,6 +132,11 @@ def build_snapshot(source, policy, folder, stamp):
     if source["id"] == "chiayi-city-reviewed-stop-schedule":
         from chiayi_timetables import apply as apply_chiayi
         city_register = json.loads((ROOT / "data/stop-locations/chiayi-city.json").read_text())
+    if source["id"] == "taoyuan-reviewed-stop-schedule":
+        from taoyuan_route_maps import apply_points
+        taoyuan_points = json.loads((ROOT / "data/stop-locations/taoyuan.json").read_text())
+    else:
+        taoyuan_points = None
     for code, url in sorted(source["resources"].items()):
         content = (folder / (code + ".html")).read_bytes()
         rows, pages, complete = reviewed_page(source, code, url, content, 1)
@@ -160,6 +165,8 @@ def build_snapshot(source, policy, folder, stamp):
             before = {row["sequence"] for row in rows}
             rows = apply_chiayi(rows, code, city_register)
             complete = complete and before == {row["sequence"] for row in rows}
+        if taoyuan_points is not None:
+            apply_points(rows, code, taoyuan_points)
         if not rows:
             raise ValueError(f"No eligible stop visits in {code}")
         sequence = {row["sequence"] for row in rows}

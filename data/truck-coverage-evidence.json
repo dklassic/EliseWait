@@ -20,7 +20,7 @@
     "taoyuan": {
       "name": "桃園市政府環境保護局",
       "url": "https://tydep.tycg.gov.tw/",
-      "next_input": "Obtain the replacement stop register and active assignments. Compare downtown and Fuxing mountain runs."
+      "next_input": "Reconcile the changing city timetable for ten more reviewed routes. Verify active run-to-vehicle assignments and timestamped city GPS."
     },
     "hsinchu-city": {
       "name": "新竹市環境保護局",
@@ -749,6 +749,44 @@
         "newest_observed_at": "2026-12-04T14:49:54+08:00",
         "source": "https://cleaner.web.cycepb.gov.tw/Car.ashx?SAVE=Y",
         "reference": "https://elise-wait.chosenconcept.workers.dev/api/trucks/chiayi-city"
+      }
+    ],
+    "taoyuan": [
+      {
+        "date": "2026-12-04",
+        "kind": "published_city_pickup_points_and_route_paths",
+        "source": "https://route.tyoem.gov.tw/",
+        "license_url": "https://webopenapi.tycg.gov.tw/cp.aspx?n=3423",
+        "reference": "docs/municipal-feed-access.md#taoyuan-published-street-paths",
+        "scopes": [
+          {
+            "route": "H33420001",
+            "city_route": "lagi2-002_1_1",
+            "matched_pickup_points": 15,
+            "path_vertices_per_part": [
+              207,
+              114
+            ],
+            "garbage_shape_weekdays": [
+              1,
+              2,
+              4,
+              5,
+              6
+            ]
+          },
+          {
+            "route": "H33620005",
+            "city_route": "lagi2-013_1_5",
+            "matched_pickup_points": 21,
+            "path_vertices_per_part": [
+              1579
+            ],
+            "garbage_shape_weekdays": [
+              1
+            ]
+          }
+        ]
       }
     ]
   },

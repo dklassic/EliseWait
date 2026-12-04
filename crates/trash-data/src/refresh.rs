@@ -84,6 +84,7 @@ fn boundary_area(s: &Source) -> Result<Option<&str>> {
         "ministry_reviewed_schedule" if s.id == "chiayi-city-reviewed-stop-schedule" => {
             Some("chiayi-city")
         }
+        "ministry_reviewed_schedule" if s.id == "taoyuan-reviewed-stop-schedule" => Some("taoyuan"),
         "taichung_schedule" => Some("taichung"),
         _ => None,
     })
@@ -219,6 +220,10 @@ pub fn validate_snapshot(reg: &Registry, s: &Source, snap: &Value) -> Result<()>
         crate::kaohsiung_stops::validate_townships(snap, rows)?;
     }
     if s.weekly == "manual_snapshot" {
+        let taoyuan = s.id == "taoyuan-reviewed-stop-schedule";
+        if taoyuan {
+            crate::taoyuan_stops::validate(rows)?;
+        }
         let mut visits = BTreeSet::new();
         let mut counts = BTreeMap::new();
         for row in rows {
@@ -250,8 +255,8 @@ pub fn validate_snapshot(reg: &Registry, s: &Source, snap: &Value) -> Result<()>
                 "incorrect source page or duplicate sequence for Ministry route {route}"
             );
             ensure!(
-                has_house_numbers(s) || (row["lat"].is_null() && row["lon"].is_null()),
-                "coordinates on a reviewed stop require a verified house-number index"
+                taoyuan || has_house_numbers(s) || (row["lat"].is_null() && row["lon"].is_null()),
+                "coordinates on a reviewed stop require a verified location register"
             );
             if let Some(end) = row.get("end_time") {
                 crate::adapters::time(end.as_str().context("invalid end time")?)?;

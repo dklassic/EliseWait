@@ -227,7 +227,8 @@ export function showStopPreview(container, guide, area, selection) {
     const options = choices.map(key => `<a class="button" href="${esc(pickupUrl(area.id, row, date, key, days))}" ${key === stream ? 'aria-current="true"' : ""}>${wasteLabel(key)}</a>`).join("");
     const sources = new Map([[snapshot.catalog, snapshot.title || t("站點班表", "Stop timetable")]]);
     if (chiayi) sources.set(chiayi.stop.source_url, t("市府路段門牌資料", "City house numbers on this street"));
-    if (row.point_source_url) sources.set(row.point_source_url, t("市府門牌坐標", "City house-number coordinates"));
+    if (row.point_source_url) sources.set(row.point_source_url, row.point_basis === "operator_stop"
+      ? t("市府清運點地圖", "City pickup point map") : t("市府門牌坐標", "City house-number coordinates"));
     if (row.window_source_url) sources.set(row.window_source_url, t("清潔隊收運時段", "Local collection team’s pickup window"));
     if (row.window_dataset_url) sources.set(row.window_dataset_url, t("縣府收運開放資料", "County open timetable data"));
     if (row.source_url) sources.set(row.source_url, t("官方路線班表", "Official route timetable"));
