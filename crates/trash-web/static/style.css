@@ -360,15 +360,16 @@ h2 {
   font-size: 23px;
 }
 .item {
+  justify-content: space-between;
+  min-height: 44px;
   padding: 17px 20px;
-}
-.item span:first-child {
-  flex: 1;
+  overflow-wrap: anywhere;
 }
 .item small {
-  display: block;
+  flex: 0 0 auto;
+  max-width: 50%;
+  text-align: end;
   color: var(--muted);
-  margin-top: 3px;
   line-height: 1.45;
 }
 .item-grid {
@@ -633,6 +634,9 @@ section[hidden] {
   }
 }
 @media (max-width: 520px) {
+  .item-grid {
+    grid-template-columns: 1fr;
+  }
   .bar {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
@@ -660,9 +664,6 @@ section[hidden] {
   }
   .bar nav a {
     font-size: 13px;
-  }
-  .item-grid {
-    grid-template-columns: 1fr;
   }
   .brand {
     gap: 6px;

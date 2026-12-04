@@ -1,6 +1,6 @@
 import { pickupServiceLabel, wasteLabel } from "./waste-types.js";
 import { dayPlan, calendarRange, districtCalendar, weeklyPlan } from "./collection-days.js";
-import { esc, offsetDate, t, weekday } from "./common.js";
+import { esc, icon, offsetDate, streamName, t, weekday } from "./common.js";
 
 const isoDays = [1, 2, 3, 4, 5, 6, 7];
 
@@ -84,6 +84,38 @@ function handoffPlan(rule, { date, calendar, routes, district, village, nextRule
     serviceScope: routeBased ? timetable?.scope : undefined, partial: !!timetable?.partial_week };
 }
 
+function disposalLabelForRule(rule) {
+  switch (rule.action_kind) {
+    case "booking":
+      return icon("calendar") + " " + t("預約清運", "Book a pickup");
+    case "dropoff":
+      return icon("pin") + " " + t("送至指定回收點", "Use a designated drop-off");
+    case "components":
+      return icon("guide") + " " + t("分開處理各部件", "Separate the parts for disposal");
+    case "pickup": {
+      const service = pickupService(rule);
+      if (service) return pickupServiceLabel(service);
+      break;
+    }
+    case "consult":
+      if (rule.catalog) return icon("guide") + " " + t("查看當地交付方式", "See local handoff instructions");
+      break;
+  }
+  return rule.stream === "check"
+    ? icon("unconfirmed") + " " + esc(streamName("check"))
+    : wasteLabel(rule.stream);
+}
+
+export function itemDisposalLabel({ records, plan }) {
+  if (plan.kind === "location") return icon("pin") + " " + t("選擇所在地", "Choose your locality");
+  const labels = new Set(records.map(disposalLabelForRule));
+  // A single conditional rule only covers its named condition. Multiple variants can share a handoff.
+  if (plan.kind === "condition" && (records.length === 1 || labels.size > 1)) {
+    return icon("guide") + " " + t("選擇物品狀況", "Choose the item’s condition");
+  }
+  return labels.size === 1 ? [...labels][0] : icon("unconfirmed") + " " + esc(streamName("check"));
+}
+
 function weekdayList(days) {
   if (days.length === 7) return t("每天", "every day");
   const names = t(
@@ -93,7 +125,6 @@ function weekdayList(days) {
   return days.map((d) => names[d - 1]).join(t("、", ", "));
 }
 
-// The same wording is used on the search result and after the resident selects it.
 export function itemPickupSummary(plan) {
   const messages = {
     components: t("各部分請分別交付", "Follow the handoff instructions for each part."),

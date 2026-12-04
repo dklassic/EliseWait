@@ -30,7 +30,7 @@ import { matchedItemTags, municipalRules } from "./guide-rules.js";
 import { clothingBinLink, isClothingBinQuery, sortingGuide, tagLinks, wearableClothingRule } from "./sorting-guide.js";
 import { renderSchedule } from "./schedule.js";
 import { showBulky } from "./bulky.js";
-import { itemPickupPlan, itemPickupSummary, pickupService } from "./item-days.js";
+import { itemDisposalLabel, itemPickupPlan, itemPickupSummary, pickupService } from "./item-days.js";
 import { showPlaces, stopPlaces } from "./places.js";
 import { showStopPreview } from "./stop-preview.js";
 
@@ -377,26 +377,10 @@ function guidePickupLookup(file) {
     return result;
   };
 }
-function listItem(item, pickup, hint = "", condition) {
-  const { records, plan } = pickup(item, condition);
-  const types = [...new Set(records.map(r => r.stream))];
-  let verdict = types.length === 1 && plan.kind !== "scheduled" ? `<small>${wasteLabel(types[0])}</small>` : "";
-  if (records.length === 1 && (records[0].official_status || records[0].official_category || records[0].pickup_stream))
-    verdict = `<small>${ruleVerdict(records[0])}</small>`;
-  const crossLanguage = state.lang === "en" ? /[\p{Script=Han}\p{Script=Bopomofo}]/u.test(state.query) : /[a-z]/i.test(state.query);
-  return `<button class="item" data-item="${esc(item.id)}"${condition ? ` data-item-condition="${esc(condition)}"` : ""}><span><strong>${wasteText(local(item.names))}</strong>${crossLanguage ? `<small>${wasteText(item.names[t("en", zh)])}</small>` : ""}${hint ? `<small>${wasteText(hint)}</small>` : ""}${verdict}<small class="item-pickup" data-pickup-kind="${esc(plan.kind)}">${itemPickupSummary(plan)}</small></span>${icon("next")}</button>`;
-}
-function matchedPronunciation(item, term) {
-  for (const [words, language] of [
-    [item.taiwanese, t("台語", "Taiwanese")], [item.hakka, t("客語", "Hakka")],
-  ]) {
-    for (const [headword, readings] of Object.entries(words || {})) {
-      if (readings.includes(term) || term === headword) {
-        return language + " · " + headword + " · " + (term === headword ? readings[0] : term);
-      }
-    }
-  }
-  return "";
+function listItem(item, pickup, condition) {
+  const label = itemDisposalLabel(pickup(item, condition));
+  return `<button class="item" data-item="${esc(item.id)}"${condition ? ` data-item-condition="${esc(condition)}"` : ""}>
+    <strong>${esc(local(item.names))}</strong> <small>${label}</small></button>`;
 }
 function helpLink() {
   return (
@@ -500,13 +484,11 @@ function renderGuide() {
     const typedName = state.query.normalize("NFKC").toLowerCase();
     const cards = results.map(hit => {
       const item = itemMap.get(hit.id);
-      const hints = [hit.suggestion && !allSuggestions && t("近似詞", "Possible match"),
-        matchedPronunciation(item, hit.term)];
       // A full publisher name can identify which variant the resident already chose.
       const exactRows = pickup(item).candidates.filter(row => row.catalog && row.condition &&
         [row.source_name, row.condition_names?.en].some(label => label?.normalize("NFKC").toLowerCase() === typedName));
       const condition = exactRows.length === 1 ? exactRows[0].condition : undefined;
-      return listItem(item, pickup, hints.filter(Boolean).join(" · "), condition);
+      return listItem(item, pickup, condition);
     }).join("");
     const shortcut = clothesSearch ? clothingBinLink() : "";
     const grid = shortcut + (cards ? `<div class="item-grid">${cards}</div>` : "");
