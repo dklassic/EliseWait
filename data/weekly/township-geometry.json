@@ -1,0 +1,24 @@
+{
+  "archive_sha256": "c5dc6c0f9a8cc1aad6758a0a6fb81b203718b37f42c5aa8e684262ca24a7d9dd",
+  "assets": {
+    "location-boundaries.json": "1c7f66fc04fb6c6fb3f5f77c7e4d10c844f5b9190b70b698b4fc5398b949d6da",
+    "location-districts.js": "de4ab1cbcfd38d43358f07c64f50310f5eec666014ddbc4b07ee56e6f360aff3"
+  },
+  "catalogue": {
+    "id": 7441,
+    "licence": "1",
+    "modified": "2025-12-24 13:40:01",
+    "publisher_oid": "2.16.886.101.20003.20001.20053",
+    "shp": "https://www.tgos.tw/tgos/VirtualDir/Product/3fe61d4a-ca23-4f45-8aca-4a536f40f290/%E9%84%89(%E9%8E%AE%E3%80%81%E5%B8%82%E3%80%81%E5%8D%80)%E7%95%8C%E7%B7%9A1140318.zip"
+  },
+  "generator_sha256": "ba440fcabd843d50435b2bec0ca03cecdd57ac0a9018cc3a8ee1a98d2e9794e8",
+  "geometry_requirements": [
+    "pyshp==2.3.1",
+    "shapely==2.1.2"
+  ],
+  "layer": "TOWN_MOI_1140318",
+  "municipality_names_sha256": "f8eb73dcbe635b744b498e5327f7eb665628e30b664bb8d7dc889274622b9ec0",
+  "source_catalogue": "https://data.gov.tw/dataset/7441",
+  "source_licence": "https://data.gov.tw/license",
+  "supplementary_layer": "Town_Majia_Sanhe"
+}

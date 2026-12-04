@@ -3316,6 +3316,7 @@ app_checked = 2026-12-04
 
 [[source]]
 url = "https://data.gov.tw/dataset/171571"
+weekly_reference = "kinmen-address-register"
 title = "金門縣政府民政處 · 金門縣門牌位置數值資料"
 app_updated = 2026-12-04
 app_checked = 2026-12-04

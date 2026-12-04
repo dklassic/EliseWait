@@ -400,5 +400,17 @@
         "pickup_side": "in_front"
       }
     }
-  }
+  },
+  "town_counts": {
+    "0902001": 9558,
+    "0902002": 4575,
+    "0902003": 8181,
+    "0902004": 8850,
+    "0902005": 1997,
+    "0902006": 8
+  },
+  "rows_sha256": "946420f3154db3f319aa16b06a217342c037b69d9ab1a2206c3afd9b074c8c51",
+  "catalogue_revision": "2026-12-01T16:12:43",
+  "retrieved_from": "https://ws.kinmen.gov.tw/001/Upload/0/relfile/0/0/aa363159-f5a2-44b1-aa05-8bcc834e63fe.json",
+  "observed_at": "2026-12-04T17:34:48"
 }

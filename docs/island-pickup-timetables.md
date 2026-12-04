@@ -29,7 +29,9 @@ In April 2026 the county newspaper reported Beigan Township’s revised **depart
 
 Store each reviewed Ministry page listed in the two source registries as `ROUTE.html`, and additional pages as `ROUTE-2.html`, in a local directory. The importer checks the expected county, township, route, edition and pagination, and records each route’s source digest. Its explicit island crosswalk identifies excluded stops, localities, segments, superseded times and material-day corrections. [Registry](../data/sources.toml) · [Island crosswalk](../scripts/island_timetables.py)
 
-Download the house-number JSON listed in the county catalogue. The coordinate builder checks its published release digest, and reads the Kinmen stop labels from the local snapshot. When revising the route edition, first import the reviewed pages, rebuild the point index against those stop labels, then import again. Use the timestamp of the actual review for a new edition.
+The weekly address job checks Kinmen Civil Affairs’ JSON house-number register and rebuilds the exact township/address matches against the local snapshot. If the county download is unavailable, it checks the national quality service’s copy of the same JSON distribution. The point index records the transport, raw and content hashes, catalogue revision and six township counts. The importer preserves reviewed visit identities and citations and flags a lost or ambiguous existing address for review. [County register](https://data.gov.tw/dataset/171571)
+
+To reproduce accepted pins offline, download the house-number JSON listed in the county catalogue. The coordinate builder verifies it against the accepted release and reads stop labels from the local snapshot. When revising the route edition, first import the reviewed pages, rebuild the point index against those stop labels, then import again. Use the timestamp of the actual review for a new edition.
 
 ```sh
 uv run --python 3.12 --script scripts/build-kinmen-stop-locations.py /path/to/kinmen-house-numbers.json

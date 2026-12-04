@@ -325,8 +325,17 @@ struct Download {
     etag: Option<String>,
     modified: Option<String>,
 }
-fn download(agent: &ureq::Agent, url: &str, previous: &Value) -> Result<Download> {
-    let mut req = agent.get(url);
+fn download(
+    agent: &ureq::Agent,
+    url: &str,
+    previous: &Value,
+    timeout: Duration,
+) -> Result<Download> {
+    let mut req = agent
+        .get(url)
+        .config()
+        .timeout_global(Some(timeout))
+        .build();
     if let Some(tag) = previous.get("etag").and_then(Value::as_str) {
         req = req.header("If-None-Match", tag);
     }
@@ -385,6 +394,25 @@ fn download(agent: &ureq::Agent, url: &str, previous: &Value) -> Result<Download
         etag,
         modified,
     })
+}
+
+// Taichung's citywide timetable can take longer than the normal deadline on hosted runners.
+fn timed_download(
+    taichung_schedule: bool,
+    mut get: impl FnMut(Duration) -> Result<Download>,
+) -> Result<Download> {
+    match get(Duration::from_secs(45)) {
+        Err(error)
+            if taichung_schedule
+                && matches!(
+                    error.downcast_ref::<ureq::Error>(),
+                    Some(ureq::Error::Timeout(_))
+                ) =>
+        {
+            get(Duration::from_secs(90)).context("Taichung timetable retry after a timeout")
+        }
+        result => result,
+    }
 }
 
 // Use the city publisher by default. One unreachable Kaohsiung host covers all 36
@@ -810,13 +838,13 @@ pub fn write_catalog(reg: &Registry, dir: &Path) -> Result<()> {
 pub fn run(reg: &Registry, dir: &Path, report: &Path, only: Option<&str>) -> Result<()> {
     let _guard = refresh_lock()?;
     let agent: ureq::Agent = ureq::Agent::config_builder()
-        .timeout_global(Some(Duration::from_secs(45)))
         .max_redirects(0)
         .http_status_as_error(false)
         .build()
         .into();
     let stamp = Utc::now().to_rfc3339_opts(chrono::SecondsFormat::Secs, true);
     let mut targets = BTreeMap::new();
+    let mut taichung_schedule = None;
     for source in reg
         .source
         .iter()
@@ -824,6 +852,10 @@ pub fn run(reg: &Registry, dir: &Path, report: &Path, only: Option<&str>) -> Res
     {
         for (part, url) in &source.resources {
             let dataset = match source.id.as_str() {
+                "taichung-stop-schedule" if part == "stops" => {
+                    taichung_schedule = Some(url.as_str());
+                    None
+                }
                 "kaohsiung-gushan-stop-schedule" => part.split_once('-').map(|(id, _)| id),
                 "tainan-clothing-bins" if part == "permits" => Some("7003"),
                 _ => None,
@@ -843,7 +875,11 @@ pub fn run(reg: &Registry, dir: &Path, report: &Path, only: Option<&str>) -> Res
                 url,
                 &targets,
                 &kaohsiung_unreachable,
-                || download(&agent, url, prior),
+                || {
+                    timed_download(taichung_schedule == Some(url), |timeout| {
+                        download(&agent, url, prior, timeout)
+                    })
+                },
                 published_csv,
             )
         },
@@ -930,6 +966,43 @@ mod tests {
             modified: None,
         }
     }
+
+    #[test]
+    fn only_a_taichung_timeout_gets_one_longer_attempt() {
+        let timeout = || {
+            anyhow::Error::new(ureq::Error::Timeout(ureq::Timeout::Global))
+                .context("HTTP download failed")
+        };
+        let mut deadlines = Vec::new();
+        let recovered = timed_download(true, |deadline| {
+            deadlines.push(deadline.as_secs());
+            if deadlines.len() == 1 {
+                Err(timeout())
+            } else {
+                Ok(sample("timetable"))
+            }
+        })
+        .unwrap();
+        assert_eq!(deadlines, [45, 90]);
+        assert_eq!(recovered.bytes.unwrap(), b"timetable");
+
+        for (eligible, first_error, expected_attempts) in [
+            (true, timeout(), 2),
+            (false, timeout(), 1),
+            (true, anyhow::anyhow!("HTTP 403"), 1),
+            (true, anyhow::anyhow!("expected data, received HTML"), 1),
+        ] {
+            let mut errors = [first_error, timeout()].into_iter();
+            let mut attempts = 0;
+            assert!(timed_download(eligible, |_| {
+                attempts += 1;
+                Err(errors.next().unwrap())
+            })
+            .is_err());
+            assert_eq!(attempts, expected_attempts);
+        }
+    }
+
     #[test]
     fn only_static_resources_use_alternate_transports_after_connection_failure() {
         let targets = BTreeMap::from([

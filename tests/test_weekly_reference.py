@@ -1,6 +1,6 @@
 """Offline release acceptance for language, geometry, catalogue metadata and review deadlines."""
 from contextlib import ExitStack, redirect_stdout
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from io import BytesIO, StringIO
 import json
 from pathlib import Path
@@ -10,6 +10,7 @@ import tempfile
 import tomllib
 import unittest
 from unittest.mock import patch
+from urllib.error import HTTPError
 from zipfile import ZipFile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
@@ -49,7 +50,9 @@ access = "cns_download"
 reuse = "cns_ogdl"
 resources = { unicode = "https://data.cns11643.gov.tw/opendata/MapingTables.zip", zhuyin = "https://data.cns11643.gov.tw/opendata/Properties.zip" }
 """
-        self.boundary_spec = """resource = "https://www.tgos.tw/older.zip"
+        self.boundary_spec = """catalog = "https://data.gov.tw/dataset/7441"
+license_url = "https://data.gov.tw/license"
+resource = "https://www.tgos.tw/older.zip"
 layer = "TOWN_MOI_1140101"
 supplementary_layer = "Town_Majia_Sanhe"
 sha256 = "old"
@@ -58,6 +61,7 @@ app_updated = 2025-12-25
 app_checked = 2025-12-25
 """
         (self.data / "sources.toml").write_text(self.registry)
+        (self.data / "areas.toml").write_text('[[area]]\nname_zh="臺北市"\nid="taipei"\n')
 
     def scratch(self):
         return Path(self.context.enter_context(tempfile.TemporaryDirectory(dir=self.root)))
@@ -117,7 +121,7 @@ app_checked = 2025-12-25
         assets = ["location-boundaries.json", "location-districts.js"]
         for name in assets:
             (self.static / name).write_text("previous " + name)
-        meta = {"license": "1", "modifiedDate": "2026-01-01", "distribution": [
+        meta = {"datasetId": 7441, "publisherOID": reference.NLSC_OID, "license": "1", "modifiedDate": "2026-01-01", "distribution": [
             {"resourceFormat": "SHP", "resourceDownloadUrl": "https://www.tgos.tw/release.zip"}]}
         scratch = self.scratch()
 
@@ -142,7 +146,7 @@ app_checked = 2025-12-25
         spec = (reference.ROOT / "data/location/source.toml").read_text()
         (self.data / "location/source.toml").write_text(spec)
         url = tomllib.loads(spec)["resource"]
-        meta = {"license": "1", "modifiedDate": "2025-12-24 13:40:01", "distribution": [
+        meta = {"datasetId": 7441, "publisherOID": reference.NLSC_OID, "license": "1", "modifiedDate": "2025-12-24 13:40:01", "distribution": [
             {"resourceFormat": "SHP", "resourceDownloadUrl": url}]}
         with patch.object(reference, "catalogue", return_value=meta), \
                 patch.object(reference, "download", side_effect=[TimeoutError(), b"different bytes"]) as get:
@@ -152,16 +156,83 @@ app_checked = 2025-12-25
         meta["modifiedDate"] = "2025-12-24 16:00:00"
         with patch.object(reference, "catalogue", return_value=meta), \
                 patch.object(reference, "download", side_effect=TimeoutError()) as get:
-            with self.assertRaisesRegex(ValueError, "verify its current"):
+            with self.assertRaisesRegex(ValueError, "matching verified edition"):
                 reference.boundaries(self.scratch())
             get.assert_called_once()
+
+    def test_retention_only_matches_a_fully_regenerated_edition_and_inputs(self):
+        source = self.data / "location/source.toml"
+        source.write_text(self.boundary_spec)
+        proof = self.data / "weekly/township-geometry.json"
+        meta = {"datasetId": 7441, "publisherOID": reference.NLSC_OID, "license": "1",
+                "modifiedDate": "2026-01-01 12:00:00", "distribution": [
+                    {"resourceFormat": "SHP", "resourceDownloadUrl": "https://www.tgos.tw/new.zip"}]}
+        scratch = self.scratch()
+        def build(*args, **kwargs):
+            if args[0] != "cargo":
+                for name in reference.BOUNDARY_ASSETS:
+                    (scratch / name).write_text("regenerated " + name)
+        with patch.object(reference, "catalogue", return_value=meta), patch.object(reference, "run", side_effect=build), \
+                patch.object(reference, "download", return_value=archive("TOWN_MOI_1150101.shp", "shape")):
+            self.assertEqual(reference.boundaries(scratch)["status"], "changed")
+            self.assertEqual(reference.boundaries(scratch)["status"], "unchanged")
+        ledger = self.data / "weekly/reference-checks.json"
+        ledger.write_text('{"township-geometry":{"checked":"2026-01-02"}}')
+        originals = {p: p.read_bytes() for p in [source, proof, ledger, *(self.static / n for n in reference.BOUNDARY_ASSETS)]}
+        with patch.object(reference, "catalogue", return_value=meta), patch.object(reference, "download", side_effect=TimeoutError()):
+            kept = reference.boundaries(scratch)
+            self.assertEqual((kept["status"], kept["archive_verified_on"]), ("retained_verified_edition", "2026-01-02"))
+            self.assertEqual({p: p.read_bytes() for p in originals}, originals)
+            for p in [*(self.static / n for n in reference.BOUNDARY_ASSETS), self.data / "areas.toml"]:
+                old = p.read_bytes()
+                p.write_bytes((old.replace(b"taipei", b"new-id")) if p.suffix == ".toml" else b"modified")
+                with self.subTest(path=p), self.assertRaisesRegex(ValueError, "matching verified edition"):
+                    reference.boundaries(scratch)
+                p.write_bytes(old)
+            release = meta["modifiedDate"]
+            meta["modifiedDate"] = "2026-01-01 13:00:00"
+            with self.assertRaisesRegex(ValueError, "matching verified edition"):
+                reference.boundaries(scratch)
+            meta["modifiedDate"] = release
+            proof.unlink()
+            with self.assertRaisesRegex(ValueError, "matching verified edition"):
+                reference.boundaries(scratch)
+            proof.write_bytes(originals[proof])
+        with patch.object(reference, "catalogue", return_value=meta), \
+                patch.object(reference, "download", side_effect=HTTPError("url", 404, "gone", {}, None)):
+            with self.assertRaises(HTTPError):
+                reference.boundaries(scratch)
+        with patch.object(reference, "catalogue", return_value=meta), patch.object(reference, "download", return_value=b"altered"):
+            with self.assertRaisesRegex(ValueError, "digest changed"):
+                reference.boundaries(scratch)
+
+    def test_retention_keeps_archive_date_when_catalogue_is_checked(self):
+        url = "https://data.gov.tw/dataset/7441"
+        ledger = self.data / "weekly/reference-checks.json"
+        ledger.write_text('{"township-geometry":{"checked":"2026-01-02"}}')
+        before = ledger.read_bytes()
+        args = ["weekly_reference", "--phase", "references", "--report", str(self.root / "report.json")]
+        with patch.object(sys, "argv", args), patch.object(reference, "cns", return_value={"status": "skipped"}), \
+                patch.object(reference, "regional", return_value={"status": "skipped"}), redirect_stdout(StringIO()), \
+                patch.object(reference, "boundaries", return_value={"status": "retained_verified_edition"}):
+            self.assertEqual(reference.main(), 0)
+        self.assertEqual(ledger.read_bytes(), before)
+        (self.data / "location/source.toml").write_text((reference.ROOT / "data/location/source.toml").read_text()
+            .replace('app_updated = 2026-12-03', 'app_updated = 2025-12-25')
+            .replace('app_checked = 2026-12-03', 'app_checked = 2025-12-25'))
+        (self.data / "source-records.toml").write_text("source=[]")
+        (self.data / "weekly/catalog.json").write_text('{"7441":{"checked":"2026-01-09","revised":"2025-12-24"}}')
+        with patch.object(provenance, "source_uses", return_value={}):
+            records = provenance.source_records(self.data, {"sources": []}, {"nlsc-township-boundaries": "2026-01-09T08:00:00Z"})
+        self.assertEqual(records[url]["app_checked"], date(2026, 1, 2))
+        self.assertEqual(records[url]["publisher_date_checked"], date(2026, 1, 9))
 
     def test_boundary_prevents_stale_and_future_editions(self):
         path = self.data / "location/source.toml"
         path.write_text(self.boundary_spec)
         original = path.read_bytes()
         for revised in ("2010-01-01", "2999-12-31"):
-            meta = {"license": "1", "modifiedDate": revised, "distribution": [
+            meta = {"datasetId": 7441, "publisherOID": reference.NLSC_OID, "license": "1", "modifiedDate": revised, "distribution": [
                 {"resourceFormat": "SHP", "resourceDownloadUrl": "https://www.tgos.tw/release.zip"}]}
             with self.subTest(revised=revised), patch.object(reference, "catalogue", return_value=meta), \
                     patch.object(reference, "download", return_value=archive("TOWN_MOI_1150101.shp", "polygon")), \
@@ -333,6 +404,43 @@ review_until = 2027-01-09
         notices = catalog.review_deadlines(self.data, date(2026, 12, 4))
         self.assertEqual(set(notices), {"example-assignment-expired", "example-assignment-due", "due-calendar", "empty-calendar"})
         self.assertIn("2026-12-10", notices["due-calendar"]["detail"])
+
+    def test_taoyuan_picker_and_shape_share_one_notice_per_route_and_deadline(self):
+        published = catalog.ROOT / "data"
+        areas = (published / "areas.toml").read_bytes()
+        (self.data / "areas.toml").write_bytes(areas)
+        taoyuan = next(a for a in tomllib.loads(areas.decode())["area"] if a["id"] == "taoyuan")
+        shapes = self.data / "street-shapes"
+        shapes.mkdir()
+        self.assertTrue({"H33420001", "H33620005"} <= {p["route"] for p in taoyuan["official_stop_pickers"]})
+        for picker in taoyuan["official_stop_pickers"]:
+            route = picker["route"]
+            path = shapes / f"taoyuan-{route}-{picker['stream']}.json"
+            shape = json.loads((published / "street-shapes" / path.name).read_bytes())
+            path.write_text(json.dumps(shape))
+            shape_date = date.fromisoformat(shape["valid_through"])
+            shape_notice = catalog.review_deadlines(self.data, shape_date)[f"taoyuan-route-{route}-{shape_date}"]
+            self.assertIn("street shape", shape_notice["detail"])
+
+            # Exercise both joint and independent renewals even after their published dates diverge.
+            deadline = date.fromisoformat(picker["review_through"])
+            shape["valid_through"] = str(deadline)
+            path.write_text(json.dumps(shape))
+            key = f"taoyuan-route-{route}-{deadline}"
+            first_notice = deadline - timedelta(days=35)
+            self.assertNotIn(key, catalog.review_deadlines(self.data, first_notice - timedelta(days=1)))
+            notice = catalog.review_deadlines(self.data, first_notice)[key]
+            self.assertEqual(notice["status"], "review_required")
+            self.assertIn("official stop picker and street shape", notice["detail"])
+            self.assertEqual(notice["sources"], [taoyuan["tracker_url"]])
+
+            # Renew only the shape. The picker still needs its own check this week.
+            shape["valid_through"] = str(deadline + timedelta(days=7))
+            path.write_text(json.dumps(shape))
+            due = catalog.review_deadlines(self.data, first_notice)
+            self.assertIn("official stop picker", due[key]["detail"])
+            self.assertNotIn("street shape", due[key]["detail"])
+            self.assertEqual([k for k in due if k.startswith(f"taoyuan-route-{route}-")], [key])
 
 
 if __name__ == "__main__":
