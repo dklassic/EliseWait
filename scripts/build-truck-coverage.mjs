@@ -263,6 +263,8 @@ export async function buildTruckCoverage(stage, asOf) {
       reviewed_bindings:reviewedBindings(area,models,obs), field_evidence:obs,
       interface_replays:metadata.replays[area.id] || [],
       official_lookup:{url:area.tracker_url,source:area.evidence_url,checked:sources[area.tracker_url]?.app_checked},
+      ...(area.cleanbus_routes ? {cleanbus_route_status_pages:area.cleanbus_routes.map(page =>
+        ({route:page.route,provider_route:page.label,visits:page.visits.length,stream:"garbage",url:page.url}))} : {}),
       ...(area.official_status_routes ? {official_route_status_pages:area.official_status_routes.map(service =>
         ({route:service.route, url:service.url, timetable:service.source_url, stream:"garbage",
           ...(area.id === "yilan" ? {picker_district:service.district, picker_label:service.label} : {}),

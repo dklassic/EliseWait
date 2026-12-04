@@ -39,6 +39,8 @@ def source_uses(data, catalog):
     for area_id in vehicle_map["districts"]:
         add(vehicle_map["url"], area_id, "directory")
     cleanbus = registry["cleanbus"]
+    for route in json.loads((data / "vehicle-reviews/cleanbus-route-pages.json").read_text())["routes"]:
+        add(route["url"], route["area"], "directory")
     for area_id in cleanbus["map_districts"]:
         add(cleanbus["map_url"], area_id, "directory")
         add(cleanbus["android_url"], area_id, "directory")

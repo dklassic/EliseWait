@@ -5010,6 +5010,66 @@ app_updated = 2026-12-04
 app_checked = 2026-12-04
 
 [[source]]
+url = "https://www.bstruck.hinet.net/Page/prediction_timeWin.aspx?run_id=224&cid=15"
+title = "清運e點通｜草屯鎮第1線各站狀態"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://www.bstruck.hinet.net/Page/prediction_timeWin.aspx?run_id=465&cid=21"
+title = "清運e點通｜集集鎮1東線各站狀態"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://www.bstruck.hinet.net/Page/prediction_timeWin.aspx?run_id=1282&cid=28"
+title = "清運e點通｜馬公市路線1各站狀態"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://www.bstruck.hinet.net/Page/prediction_timeWin.aspx?run_id=1285&cid=28"
+title = "清運e點通｜馬公市路線2各站狀態"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://www.bstruck.hinet.net/Page/prediction_timeWin.aspx?run_id=1283&cid=28"
+title = "清運e點通｜馬公市路線3各站狀態"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://www.bstruck.hinet.net/Page/prediction_timeWin.aspx?run_id=1286&cid=28"
+title = "清運e點通｜馬公市路線4各站狀態"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://www.bstruck.hinet.net/Page/prediction_timeWin.aspx?run_id=1287&cid=28"
+title = "清運e點通｜馬公市路線5各站狀態"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://www.bstruck.hinet.net/Page/prediction_timeWin.aspx?run_id=1288&cid=28"
+title = "清運e點通｜馬公市路線6各站狀態"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://www.bstruck.hinet.net/Page/prediction_timeWin.aspx?run_id=1284&cid=28"
+title = "清運e點通｜馬公市路線7各站狀態"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://www.bstruck.hinet.net/Page/prediction_timeWin.aspx?run_id=470&cid=20"
+title = "清運e點通｜芬園鄉舊社楓坑線各站狀態"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
 url = "https://www.bstruck.hinet.net/PAGE/CarSearch.aspx"
 title = "清運e點通清潔車位置查詢及行政區域選單"
 publisher = "中華電信"

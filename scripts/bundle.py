@@ -14,6 +14,7 @@ import tomllib
 from urllib.parse import parse_qs, urlsplit
 
 from bulky_updates import SOURCES as BULKY_FEEDS, merge_channels
+from cleanbus_routes import route_pages
 from bundle_validation import bilingual_text, https_link, validate_calendar
 from source_records import source_records
 from street_shapes import bundle_shapes
@@ -241,6 +242,7 @@ daily_routes = {}
 nearby_bounds = {}
 vehicle_map = area_registry["resident_vehicle_map"]
 cleanbus = area_registry["cleanbus"]
+cleanbus_review = json.loads(Path("data/vehicle-reviews/cleanbus-route-pages.json").read_text())
 if (not all(https_link(cleanbus[key]) for key in ("map_url", "android_url", "ios_url")) or
         not (set(cleanbus["map_districts"]) | {r["area"] for r in cleanbus["app_regions"]}) <= area_ids):
     raise ValueError("Invalid 清運e點通 service")
@@ -309,6 +311,8 @@ for area in areas:
         if "street_shapes" in snapshot or "street_shape_schedule_sha256" in snapshot:
             raise ValueError("Street route references must come from reviewed shape publications")
         attach_cards(area, route_directory["areas"][area["id"]], snapshot["records"], card_edition["routes"])
+        if pages := route_pages(cleanbus_review, area["id"], snapshot["records"]):
+            area["cleanbus_routes"] = pages
         for service in area.get("official_status_routes", []):
             if area["id"] == "yilan":
                 if area["tracker_url"] != "https://clean.ilepb.gov.tw/garbageMap/":

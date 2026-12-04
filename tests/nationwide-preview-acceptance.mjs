@@ -102,14 +102,20 @@ async function audit() {
       providerTowns++;
     }
     if (area.id === "penghu") {
-      const stop = snapshot.records.find(r => r.district === "馬公市" && r.days?.garbage?.includes(5));
+      const provider = area.cleanbus_routes.find(r => r.route === "X88020001");
+      const stop = snapshot.records.find(r => r.id === provider.visits[0]);
       const selected = await openVisit(area, stop, "2026-12-04");
-      checkCleanbus(selected, area, stop.district);
+      const external = selected.querySelector("[data-cleanbus-route]");
+      check(external?.querySelector("a").href === provider.url && external.textContent.includes(stop.addr) &&
+        external.textContent.includes("stop 1"), "Magong route and numbered pickup link");
+      check(!selected.querySelector("[data-cleanbus-map]"), "Repeated generic picker");
+      const other = snapshot.records.find(r => r.route_id === provider.route && !provider.visits.includes(r.id));
+      checkCleanbus(await openVisit(area,other,"2026-12-04"), area, other.district);
       check(!selected.querySelector(".app-estimate, .city-estimate"), "Magong tracker created a local estimate");
       check([...selected.querySelectorAll(".source-line a")].some(a => a.href === area.operator_services[0].url),
         "Magong municipal lookup missing from selected stop");
       const future = await openVisit(area, stop, "2026-12-11");
-      check(!future.querySelector("[data-cleanbus-map]"), "Live map offered for a future visit");
+      check(!future.querySelector("[data-cleanbus-map], [data-cleanbus-route]"), "Live map offered for a future visit");
       state.lang = "zh-Hant-TW";
       template.innerHTML = pickupServices(guide, area, stop.district);
       check(template.querySelector("[data-cleanbus-map]")?.textContent.includes("輸入附近路名後查詢"), "Chinese tracker instructions");
