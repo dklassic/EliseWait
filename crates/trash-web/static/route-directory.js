@@ -1,3 +1,4 @@
+import {ministryVisitUrl} from "./ministry-stop.js";
 import {esc, t} from "./common.js";
 import {districtNames} from "./collection-days.js";
 import {loadPlaceSnapshot, pickupUrl, timetableQualifier} from "./stop-schedules.js";
@@ -10,6 +11,12 @@ const methods = {
 };
 const fold = text => text.normalize("NFKC").replaceAll("台", "臺").toLowerCase().trim();
 const pageSize = 25;
+function cardList(cards, diagram, district, context) {
+  return cards.map(([sequence, address, , id]) => {
+    const href = ministryVisitUrl(context.area.id, diagram, id, context.date, context.stream, context.days.join(","), district);
+    return `<li value="${sequence}"><a data-ministry-visit="${id}" data-diagram="${diagram}" data-district="${esc(district)}" href="${esc(href)}">${esc(address)}</a></li>`;
+  }).join("");
+}
 
 async function openLocalVisits(details, sources, context) {
   const body = details.querySelector("div");
@@ -48,7 +55,7 @@ function showRoutes(container, rows, names, context) {
   const options = groups.map(group => `<option value="${esc(group)}"${group === selected ? " selected" : ""}>${esc(label(group))}</option>`);
   container.innerHTML = `<div class="filters">
     ${cityIndex ? "" : `<label>${t("行政區", "District")}<select data-directory-district><option value="">${t("全部行政區", "All districts")}</option>${options.join("")}</select></label>`}
-    <label>${t("搜尋路線名稱、編號或鄉鎮市區", "Search by route name, code or district")}<input type="search" data-directory-query></label></div>
+    <label>${t("搜尋路線、編號、鄉鎮市區或已收錄的站名", "Search by route, code, district or indexed stop")}<input type="search" data-directory-query></label></div>
     <p class="meta" data-directory-count role="status"></p><ul data-directory-list></ul>
     <button type="button" data-directory-more hidden>${t("顯示更多路線", "Show more routes")}</button>`;
   const district = container.querySelector("select"), query = container.querySelector("input");
@@ -58,10 +65,17 @@ function showRoutes(container, rows, names, context) {
 
   function showNext() {
     const page = matches.slice(displayed, displayed + pageSize);
-    list.insertAdjacentHTML("beforeend", page.map(([group, method, code, name, id, sources]) => {
+    list.insertAdjacentHTML("beforeend", page.map(([group, method, code, name, id, sources, cards]) => {
       const href = "https://hwms.moenv.gov.tw/dispPageBox/trans.aspx?ddsPageID=LINEINFO&amp;dbid=" + encodeURIComponent(id);
       const local = sources ? `<details data-local-route="${esc(id)}"><summary>${t("在本站預覽站點", "Preview stops in this app")}</summary><div></div></details>` : "";
-      return `<li><a href="${href}">${esc(name || code)}</a> · ${esc([label(group), ...(name ? [code] : []), t(method, methods[method] || method)].join(" · "))}${local}</li>`;
+      const picker = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEPIC&amp;dbid=" + id;
+      const terms = fold(query.value).split(/\s+/).filter(Boolean);
+      const routeText = fold([group, label(group), method, code, name].join(" "));
+      const stopTerms = terms.filter(word => !routeText.includes(word));
+      const selected = stopTerms.length && cards ? cards.filter(card => stopTerms.every(word => fold(card[1]).includes(word))) : cards;
+      const stopLinks = cards?.length ? `<details data-ministry-cards ${stopTerms.length ? "open" : ""}><summary>${t("依站點查官方分類班表", "Official times by stop and material")}</summary><ol>${cardList(selected, id, group, context)}</ol></details>` :
+        `<a href="${picker}">${t("在環境部路線圖選擇站點", "Choose a stop on the Ministry route diagram")} ↗</a>`;
+      return `<li><a href="${href}">${esc(name || code)}</a> · ${esc([label(group), ...(name ? [code] : []), t(method, methods[method] || method)].join(" · "))}${local}<div>${stopLinks}</div></li>`;
     }).join(""));
     displayed += page.length;
     count.textContent = matches.length ? t(`已顯示 ${displayed} / ${matches.length} 筆官方路線`, `Showing ${displayed} of ${matches.length} official route entries`)
@@ -70,10 +84,11 @@ function showRoutes(container, rows, names, context) {
   }
   function filter() {
     const words = fold(query.value).split(/\s+/).filter(Boolean);
-    matches = rows.filter(([group, method, code, name]) => {
+    matches = rows.filter(([group, method, code, name, , , cards]) => {
       if (district?.value && group !== district.value) return false;
       const text = fold([group, label(group), method, code, name].join(" "));
-      return words.every(word => text.includes(word));
+      const stopWords = words.filter(word => !text.includes(word));
+      return !stopWords.length || cards?.some(card => stopWords.every(word => fold(card[1]).includes(word)));
     });
     displayed = 0;
     list.replaceChildren();
@@ -82,7 +97,11 @@ function showRoutes(container, rows, names, context) {
   const localRoutes = new Map(rows.filter(row => row[5]).map(row => [row[4], row[5]]));
   context.refreshDirectoryVisits = () => {
     const current = JSON.stringify([context.date, context.stream, context.days]);
-    for (const item of list.querySelectorAll("details[open]")) {
+    for (const link of list.querySelectorAll("a[data-ministry-visit]")) {
+      const {diagram, ministryVisit, district} = link.dataset;
+      link.href = ministryVisitUrl(context.area.id, diagram, ministryVisit, context.date, context.stream, context.days.join(","), district);
+    }
+    for (const item of list.querySelectorAll("[data-local-route][open]")) {
       if (item.querySelector("div").dataset.selection !== current) {
         void openLocalVisits(item, localRoutes.get(item.dataset.localRoute), context);
       }

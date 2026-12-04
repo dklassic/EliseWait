@@ -17,3 +17,7 @@
 .pickup-order time {font-variant-numeric: tabular-nums;}
 .pickup-preview .pickup-map {height: clamp(14rem, 35vh, 23rem);}
 .pickup-order [data-observed-stop] {display: inline-block; margin-inline-start: .5rem; padding: .12rem .4rem; color: #173f52; background: #dceef3; font-size: .85rem; font-weight: 600;}
+
+[data-published-materials] {border-collapse: collapse; width: 100%; text-align: start;}
+[data-published-materials] th, [data-published-materials] td {padding: .45rem; border-bottom: 1px solid #ccd5cd; text-align: start; vertical-align: top; overflow-wrap: anywhere;}
+[data-ministry-cards] ol {max-height: 18rem; overflow-y: auto;}

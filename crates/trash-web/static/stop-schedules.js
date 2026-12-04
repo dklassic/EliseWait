@@ -27,6 +27,20 @@ export function pickupUrl(area, row, date, stream = "", days = "") {
     seq: row.sequence, at: row.time, addr: row.addr, stream: stream === "garbage" ? "general" : stream, days});
 }
 
+export function bindPickupShare(panel, pickup) {
+  panel.querySelector("[data-copy-pickup]").onclick = async () => {
+    const feedback = panel.querySelector("[data-share-feedback]");
+    const href = new URL(pickup, location.href).href;
+    try {
+      await navigator.clipboard.writeText(href);
+      feedback.textContent = t("已複製班次連結。", "Pickup link copied.");
+    } catch {
+      feedback.innerHTML = `<label>${t("複製此連結", "Copy this link")}<input type="text" readonly value="${esc(href)}"></label>`;
+      feedback.querySelector("input").select();
+    }
+  };
+}
+
 export function trackPickupLink(area, row, date, stream, days) {
   return `<a class="button" data-track-pickup href="${esc(pickupUrl(area, row, date, stream, days))}">${t("追蹤這班車", "Track this pickup")}</a>`;
 }
