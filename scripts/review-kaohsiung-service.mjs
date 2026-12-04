@@ -62,20 +62,26 @@ function cityPublication(read, city, stops, previous) {
 }
 
 function describeFix(fix, stops, now) {
-  const near = stops.map(stop => ({sequence: stop.sequence,
-    meters: distance(fix.lat, fix.lon, stop.lat, stop.lon)})).sort((a, b) => a.meters - b.meters)[0];
-  return {plate: fix.id, device_time: local(fix.when), route: fix.route, lat: fix.lat, lon: fix.lon,
+  const byDistance = stops.map(stop => ({sequence: stop.sequence,
+    meters: distance(fix.lat, fix.lon, stop.lat, stop.lon)})).sort((a, b) => a.meters - b.meters);
+  const near = byDistance[0];
+  return {plate: fix.id, device_time: local(fix.when), route: fix.route, address: fix.address, lat: fix.lat, lon: fix.lon,
     fresh_at_receipt: fix.when <= now && freshObservation(fix, gps.min_interval_seconds, now),
-    nearest_sequence: near.sequence, nearest_meters: Math.round(near.meters)};
+    nearest_sequence: near.sequence, nearest_meters: Math.round(near.meters),
+    stops_within_45m: byDistance.filter(stop => stop.meters <= 45)
+      .map(stop => ({sequence: stop.sequence, meters: Math.round(stop.meters)}))};
 }
 
-function reviewStream(tracked, city, fleet, now, finished) {
+function reviewStream(tracked, city, fleet, now, finished, previouslyAssigned) {
   const windows = [], pins = new Map(), progress = new Map(), predictions = [];
   const lastAssigned = new Set(), allStops = tracked[0].selection.routeStops;
   for (const item of tracked) {
     const selection = item.selection;
     const plate = reportedGushanVisit(selection.stop, selection.stream, city.rows)?.plate;
-    if (plate) lastAssigned.add(plate);
+    if (plate) {
+      lastAssigned.add(plate);
+      if (day(now) === selection.date && city.status === "ok") previouslyAssigned.add(plate);
+    }
     let trail = [];
     if (inGushanPreviewPeriod(selection, now)) trail = item.observe(selection, city, fleet, now);
     else item.observe = gushanObservationHistory();
@@ -83,7 +89,9 @@ function reviewStream(tracked, city, fleet, now, finished) {
     const view = gushanView(selection, city, fleet, trail, now);
     const seq = selection.stop.sequence;
     if (view.estimate) windows.push(seq);
-    if (view.vehicle) pins.set(view.vehicle.id, describeFix(view.vehicle, allStops, now));
+    if (view.vehicle) pins.set(view.vehicle.id, {...describeFix(view.vehicle, allStops, now),
+      basis: view.previousStop ? "street_after_observed_stop" : "unique_stop",
+      ...(view.previousStop ? {previous_stop: view.previousStop} : {})});
     if (view.progress) {
       const confirmed = view.progress.sequence;
       if (!progress.has(confirmed)) progress.set(confirmed, []);
@@ -92,9 +100,12 @@ function reviewStream(tracked, city, fleet, now, finished) {
     if (view.prediction) predictions.push(seq);
   }
   if (!finished) return;
-  const published = fleet.status === "ok" ? (fleet.rows || []).filter(fix => lastAssigned.has(fix.id)) : [];
+  const fleetRows = fleet.status === "ok" ? fleet.rows : [];
+  const published = fleetRows.filter(fix => lastAssigned.has(fix.id));
+  const withdrawn = fleetRows.filter(fix => previouslyAssigned.has(fix.id) && !lastAssigned.has(fix.id));
   return {last_city_assignments: [...lastAssigned].sort(),
     matching_fleet_fixes: published.map(fix => describeFix(fix, allStops, now)),
+    previously_assigned_fleet_fixes: withdrawn.map(fix => describeFix(fix, allStops, now)),
     displayed_city_window_sequences: windows, displayed_truck_pins: [...pins.values()],
     confirmed_progress: [...progress].map(([sequence, targets]) => ({sequence, targets})),
     app_prediction_sequences: predictions};
@@ -103,6 +114,12 @@ function reviewStream(tracked, city, fleet, now, finished) {
 function summarize(receipts, stream) {
   const fleet = receipts.filter(row => row.source === "observations" && !row.error);
   const pins = new Map(), advances = new Map(), windows = new Set();
+  const deviceTimes = new Set();
+  for (const row of fleet) {
+    const seen = row[stream];
+    for (const fix of [...seen.matching_fleet_fixes, ...seen.previously_assigned_fleet_fixes])
+      deviceTimes.add(fix.plate + "/" + fix.device_time);
+  }
   for (const row of receipts) {
     const result = row[stream];
     for (const sequence of result.displayed_city_window_sequences) windows.add(sequence);
@@ -110,15 +127,23 @@ function summarize(receipts, stream) {
       const id = pin.plate + "/" + pin.device_time;
       if (!pins.has(id)) pins.set(id, {...pin, first_shown: row.time});
       for (const progress of result.confirmed_progress.filter(item => item.sequence === pin.nearest_sequence)) {
-        if (!advances.has(id)) advances.set(id, {plate: pin.plate, device_time: pin.device_time,
+        // Later fixes at the same visit can retain its count without establishing another advance.
+        const advance = pin.plate + "/" + progress.sequence;
+        if (!advances.has(advance)) advances.set(advance, {plate: pin.plate, device_time: pin.device_time,
           first_shown: row.time, ...progress});
       }
     }
   }
+  const uniquePins = [...pins.values()];
+  const anchored = uniquePins.filter(fix => fix.basis === "unique_stop");
   return {fleet_receipts: fleet.length,
     fleet_receipts_with_last_city_assigned_plate: fleet.filter(row => row[stream].matching_fleet_fixes.length).length,
+    fleet_receipts_with_withdrawn_plate: fleet.filter(row => row[stream].previously_assigned_fleet_fixes.length).length,
+    distinct_device_fixes_seen: deviceTimes.size, distinct_displayed_device_fixes: uniquePins.length,
+    distinct_fixes_at_unique_stops: anchored.length, distinct_fixes_on_street_after_an_observed_stop: uniquePins.length - anchored.length,
+    unique_stop_sequences: [...new Set(anchored.map(fix => fix.nearest_sequence))].sort((a, b) => a - b),
     sequences_with_displayed_city_window: [...windows].sort((a, b) => a - b),
-    unique_displayed_fixes: [...pins.values()], confirmed_progress: [...advances.values()]};
+    unique_displayed_fixes: uniquePins, confirmed_progress: [...advances.values()]};
 }
 
 export function reviewService(stops, reads, date) {
@@ -138,6 +163,7 @@ export function reviewService(stops, reads, date) {
     return read.error ? [first] : [first, {time: read.received, kind: "receipt", read}];
   }).sort((a, b) => a.time - b.time);
   const state = {estimates: {}, observations: {}};
+  const previouslyAssigned = streams.map(() => new Set());
   const city_publications = [], receipts = [];
   for (const {time, kind, read} of events) {
     const {source} = read;
@@ -153,7 +179,7 @@ export function reviewService(stops, reads, date) {
     }
     const finished = kind !== "start";
     const result = Object.fromEntries(streams.map((stream, i) => [stream,
-      reviewStream(tracked[i], state.estimates, state.observations, time, finished)]));
+      reviewStream(tracked[i], state.estimates, state.observations, time, finished, previouslyAssigned[i])]));
     if (finished) receipts.push({source, time: local(time), request_started: local(read.started),
       file: read.file, sha256: read.sha256, raw_count: read.payload?.data.length,
       server_date: read.server_date, last_modified: read.last_modified,
