@@ -28,6 +28,7 @@ async function audit() {
   const recycling = garbage.map(r => ({...r, task: "資收", car_licence: "KEH-6336", estime_s: r.caption === stops[2].addr ? "16:14" : r.estime_s}));
   const reply = data => Response.json({success: true, errorCode: 0, data});
   let gpsReads = 0, estimateReads = 0, cityRows = [...garbage, ...recycling], fleetPlate = "KEF-5687";
+  let streetReport;
   window.fetch = async (url, options) => {
     if (url === guide.live[area.arrivals_source].url) {
       estimateReads++;
@@ -35,7 +36,7 @@ async function audit() {
     }
     if (url === guide.live[area.live_source].url) {
       const r = stops[gpsReads++];
-      return reply([{car: fleetPlate, linid: "garbage-unit", x: r.lon, y: r.lat, time: new clock(now).toISOString()}]);
+      return reply([{car: fleetPlate, linid: "garbage-unit", x: r.lon, y: r.lat, ...streetReport, time: new clock(now).toISOString()}]);
     }
     return realFetch(url, options);
   };
@@ -78,6 +79,7 @@ async function audit() {
     "Qianjin map or district source missing");
   check(!one(".city-estimate") && !one(".pickup-map .tracker-vehicle") &&
     one(".pickup-order [aria-current] a")?.hash.includes("stop=" + qianjin.id), "Outside-pilot route/link contaminated");
+  const mockedFeeds = window.fetch;
   window.fetch = realFetch;
   location.hash = "trucks?" + new URLSearchParams({area:area.id, date:"2026-12-11", stream:"general", lang:"en"});
   await waitFor(() => one("#district option[value='鼓山區']"), "district selector startup");
@@ -104,6 +106,25 @@ async function audit() {
   check(one(".pickup-time span")?.textContent === "Full route, November–March" &&
     one(".pickup-time strong")?.textContent === "15:00–18:00" &&
     !one(".pickup-order,.tracker-vehicle,.city-estimate") && one(".pickup-map").hidden, "Maolin window scope");
+  // Replay the observed stop-to-street transition on a separate Friday so the previous
+  // visit’s cache cannot supply the assignment or the pin.
+  const friday = "2026-12-11";
+  window.fetch = mockedFeeds;
+  now = clock.parse(friday + "T16:07:00+08:00");
+  fleetPlate = "KEF-5687";
+  streetReport = {x:120.27913, y:22.65797, location:"光榮里 九如四路1400號前"};
+  location.hash = pickupUrl(area.id, stops[8], friday, "general");
+  await waitFor(() => one(".pickup-map .tracker-vehicle") && one("[data-preview-live]").textContent.includes("16:07:00"), "first stop GPS observation");
+  const firstMarker = one(".tracker-vehicle").style.transform;
+  now += 60000;
+  streetReport = {x:120.27907, y:22.65845, location:"高雄市鼓山區 九如四路"};
+  document.dispatchEvent(new Event("visibilitychange"));
+  await waitFor(() => one("[data-preview-live]")?.textContent.includes("previously reported this truck near " + stops[0].addr), "fresh city street reading");
+  check(one(".tracker-vehicle")?.style.transform !== firstMarker && one(".tracker-vehicle") &&
+    one("[data-preview-live]").textContent.includes("16:08:00") && one("[data-recent-positions]").textContent.includes(streetReport.location),
+    "Raw street location did not move the pin or preserve the report");
+  check(!one("[data-observed-stop],.app-estimate") && !one("[data-preview-live]").textContent.includes("stops remaining"),
+    "An intermediate position established a pickup or stop count");
   return {gpsReads, estimateReads};
 }
 try {

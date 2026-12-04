@@ -70,14 +70,39 @@ function allowedDay(stop, date, stream) {
   return Array.isArray(days) && days.includes(weekday(date));
 }
 
+export function scopedCityEstimate(scopes, stop, date, stream) {
+  const material = stream === "general" ? "garbage" : stream;
+  return scopes?.find(scope => scope.route === stop.route_id && scope.stream === material &&
+    (!scope.reviewed_on || date >= scope.reviewed_on) && scope.weekday === weekday(date) &&
+    allowedDay(stop, date, material) && scope.visits.includes(stop.id));
+}
+
+// A reviewed city window can be displayed independently of vehicle tracking.
+// Keep the entire forecast inside one citywide assignment for the reviewed plate.
+export function exclusiveCityWindow(stop, stream, city, plate) {
+  const target = reportedGushanVisit(stop, stream, city);
+  if (!plate || target?.plate !== plate || !target.validEstimate) return false;
+  const start = clock(target.start), end = clock(target.end);
+  if (start < clock(stop.time) - 60 || end > clock(stop.end_time) + 60) return false;
+  return soleCityAssignmentDuring(stop, stream, city, plate, start, end);
+}
+
+export function soleCityAssignmentDuring(stop, stream, city, plate, start, end) {
+  const run = runKey(stop, stream), spans = city.assignments.get(plate);
+  const own = spans?.get(run);
+  return !!own && start >= own.start && end < own.end + 1 &&
+    [...spans].every(([id, other]) => id === run || end < other.start - 2 || start > other.end + 2);
+}
+
 function previewPeriod(selection) {
   const {stop, date, routeStops, stream, allowedRoutes} = selection;
   if (!stop || !allowedRoutes?.includes(stop.route_id) ||
       !(selection.allowedStreams || ["garbage", "recycling"]).includes(stream) ||
       !allowedDay(stop, date, stream)) return false;
   if (!routeStops.length || !routeStops.some(row => row.id === stop.id)) return false;
+  if (selection.estimateScope && !scopedCityEstimate([selection.estimateScope], stop, date, stream)) return false;
   // A register without published sequence only supports the selected stop’s service period.
-  const ordered = stop.route_order_known !== false && stop.route_complete !== false;
+  const ordered = !selection.estimateScope && stop.route_order_known !== false && stop.route_complete !== false;
   const first = ordered ? routeStops[0] : stop, last = ordered ? routeStops.at(-1) : stop;
   return [timeOn(date, first.time) - 60 * minute, timeOn(date, last.end_time) + 30 * minute];
 }
@@ -123,6 +148,7 @@ function orderedVisits(stops, matches, plate, stream, date) {
 function anchor(fix, ordered, visits, date) {
   // Looping streets and close/repeated coordinates can put a fix beside more than one visit.
   const near = ordered.filter(row => distance(row.lat, row.lon, fix.lat, fix.lon) <= 45);
+  if (!near.length) return undefined; // Outside all stop radii. An ambiguous or out-of-window stop returns null.
   if (near.length !== 1) return null;
   const row = near[0], reported = visits.get(staticKey(row));
   const first = reported.validEstimate ? reported.start : row.time;
@@ -157,6 +183,37 @@ function atSelectedStop(selection, city, run, visits, target, fix, now) {
   return nearby.length === 1 && nearby[0].id === stop.id ? fix : null;
 }
 
+// The garbage pilot's public GPS sometimes names the street between two stops.
+// Use that statement and the measured coordinates only. Never generate a vehicle position.
+function recentDeparture(fixes, ordered, anchorAt, assignedAt, interval) {
+  const last = fixes.at(-1);
+  let start = fixes.length - 1;
+  while (start > 0 && anchorAt(fixes[start]) === undefined) {
+    const before = fixes[start - 1];
+    if (last.when - before.when > 3 * minute || !assignedAt(before.when) ||
+        !consecutiveFixes(before, fixes[start], interval)) return null;
+    start--;
+  }
+  const from = anchorAt(fixes[start]), to = from && ordered[ordered.indexOf(from) + 1];
+  if (!to || start === fixes.length - 1) return null;
+  const reportedStop = fixes[start].address?.trim();
+  if (reportedStop !== from.addr && reportedStop !== from.village + " " + from.addr) return null;
+  const span = distance(from.lat, from.lon, to.lat, to.lon);
+  if (span > 1000) return null;
+  const meters = (stop, fix) => distance(stop.lat, stop.lon, fix.lat, fix.lon);
+  let away = meters(from, fixes[start]), remaining = meters(to, fixes[start]);
+  for (const fix of fixes.slice(start + 1)) {
+    const street = fix.address?.trim().match(/^高雄市鼓山區\s+([\p{Script=Han}]{1,12}(?:路|街|大道))$/u)?.[1];
+    if (!street || !from.addr.startsWith(street) || !to.addr.startsWith(street)) return null;
+    const nextAway = meters(from, fix), nextRemaining = meters(to, fix);
+    // A 15 m gain at both ends excludes jitter/reversals. The 30 m excess rejects detours.
+    if (nextAway - away < 15 || remaining - nextRemaining < 15 || nextAway + nextRemaining > span + 30) return null;
+    away = nextAway;
+    remaining = nextRemaining;
+  }
+  return {stop: from, index: start};
+}
+
 function progressFromTrail(selection, city, run, visits, target, history, now) {
   const {routeStops, stream, date, stop, gps} = selection;
   const ordered = orderedVisits(routeStops, visits, target.plate, stream, date);
@@ -168,27 +225,35 @@ function progressFromTrail(selection, city, run, visits, target, history, now) {
   if (targetIndex < 0) return null;
   const assignedAt = when => assignedAtTime(city, target.plate, run, date, when);
   if (!assignedAt(last.when)) return null;
-  const at = anchor(last, ordered, visits, date);
+  const anchorAt = fix => anchor(fix, ordered, visits, date);
+  const latestStop = anchorAt(last);
+  // Other ordered runs and streams need their own field evidence.
+  const departure = latestStop === undefined && last.route && fixes.length === history.length &&
+    stop.route_id === "鼓山區-三-1" && stream === "garbage"
+    ? recentDeparture(fixes, ordered, anchorAt, assignedAt, gps.min_interval_seconds) : null;
+  const at = latestStop || departure?.stop;
   if (!at) return null;
   const located = {vehicle: last, progress: null};
+  if (departure) located.previousStop = at.addr;
   // Require an uninterrupted forward pair of fixes on distinct stops. Later
   // observations at the same stop may keep that already established progress.
-  let newer = last;
-  let firstNear = last;
+  const anchorIndex = departure?.index ?? fixes.length - 1;
+  let newer = fixes[anchorIndex];
+  let firstNear = newer;
   let stationary = true;
-  for (let i = fixes.length - 2; i >= 0; i--) {
+  for (let i = anchorIndex - 1; i >= 0; i--) {
     const prior = fixes[i];
     // The current fix already matches the assigned run at one stop. An earlier
     // fix outside that assignment cannot establish direction across its boundary.
     if (!assignedAt(prior.when)) return located;
     if (!consecutiveFixes(prior, newer, gps.min_interval_seconds) ||
         last.when - prior.when > 6 * minute) return null;
-    const prev = anchor(prior, ordered, visits, date);
+    const prev = anchorAt(prior);
     if (!prev) return located;
     if (prev.sequence > at.sequence) return null;
     if (prev.sequence < at.sequence) {
       const index = ordered.indexOf(at);
-      if (ordered.indexOf(prev) + 1 !== index) return located;
+      if (departure || ordered.indexOf(prev) + 1 !== index) return located;
       const result = {vehicle: last, progress: {stopId: at.id, sequence: at.sequence,
         remaining: Math.max(0, targetIndex - index), passed: index > targetIndex}};
       // A pair of near points only confirms direction. A dwell following entry
@@ -221,11 +286,14 @@ export function gushanView(selection, estimates, vehicles, trail, now, models = 
   if (target === null || selection.routeStops.filter(row => staticKey(row) === staticKey(stop)).length !== 1)
     return noLive("ambiguous");
   if (!target?.plate) return noLive("unassigned");
+  if (selection.estimateScope && !exclusiveCityWindow(stop, stream, city, selection.estimateScope.plate))
+    return noLive("scheduled");
   const result = noLive("ok");
   const start = timeOn(date, target.start), end = timeOn(date, target.end);
   if (target.validEstimate && start >= timeOn(date, stop.time) - 60 * minute &&
       end <= timeOn(date, stop.end_time) + 60 * minute && end + minute > now)
     result.estimate = {start: target.start, end: target.end, received: estimates.received, undated: true};
+  if (selection.estimateScope) return result.estimate ? result : noLive("scheduled");
   if (["ok", "loading"].includes(vehicles.status) && vehicles.rows?.some(fix => fix.id === target.plate)) {
     const ordered = stop.route_order_known !== false && stop.route_complete !== false;
     if (!ordered)
@@ -234,6 +302,7 @@ export function gushanView(selection, estimates, vehicles, trail, now, models = 
     if (progress) {
       result.vehicle = progress.vehicle;
       result.progress = progress.progress;
+      if (progress.previousStop) result.previousStop = progress.previousStop;
       if (!result.estimate && progress.dwell && models.length)
         result.prediction = arrivalPrediction(models, {...selection, area: "kaohsiung"},
           progress.dwell.stop, progress.dwell.observed, now);
@@ -261,7 +330,8 @@ export function gushanObservationHistory() {
       if (!newest || newest.id !== fix.id || fix.when > newest.when) {
         newest = fix;
         trail.push(fix);
-      } else if (fix.when < newest.when || fix.lon !== newest.lon || fix.lat !== newest.lat || fix.route !== newest.route)
+      } else if (fix.when < newest.when || fix.lon !== newest.lon || fix.lat !== newest.lat ||
+          fix.route !== newest.route || fix.address !== newest.address)
         trail = [];
     }
     return trail;
@@ -281,7 +351,7 @@ export function watchGushanVisit(options, onUpdate) {
     return () => {};
   }
   // The city returns the entire 5.5 MB arrival file even for one selected stop.
-  arrivalPoller ??= createPoller(window, {decode: payload => indexGushanEstimates(payload, selection.allowedRoutes),
+  arrivalPoller ??= createPoller(window, {decode: payload => indexGushanEstimates(payload, selection.cityRoutes || selection.allowedRoutes),
     supported: estimateAdapters, timeoutMs:60_000});
   let estimates = {}, vehicles = {}, trail = [], observe = gushanObservationHistory();
   let subscribed = false, closed = false, timer;
@@ -289,11 +359,11 @@ export function watchGushanVisit(options, onUpdate) {
     if (!closed) onUpdate(gushanView(selection, estimates, vehicles, trail, Date.now()));
   }
   function update() {
-    trail = observe(selection, estimates, vehicles, Date.now());
+    if (!selection.estimateScope) trail = observe(selection, estimates, vehicles, Date.now());
     render();
   }
   function unsubscribe() {
-    if (subscribed) { arrivalPoller.pause(); if (gps?.adapter === "kaohsiung_positions") pause(); }
+    if (subscribed) { arrivalPoller.pause(); if (!selection.estimateScope && gps?.adapter === "kaohsiung_positions") pause(); }
     subscribed = false;
     trail = [];
     observe = gushanObservationHistory();
@@ -308,7 +378,7 @@ export function watchGushanVisit(options, onUpdate) {
       if (!subscribed) {
         subscribed = true;
         arrivalPoller.attach(arrivals, next => { estimates = next; update(); });
-        if (gps?.adapter === "kaohsiung_positions") attach(gps, next => { vehicles = next; update(); });
+        if (!selection.estimateScope && gps?.adapter === "kaohsiung_positions") attach(gps, next => { vehicles = next; update(); });
       }
       render();
     } else {

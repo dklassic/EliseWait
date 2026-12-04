@@ -5,7 +5,7 @@ import { eligible, houseReferenceNote, loadPlaceSnapshot, mappedStopSegments, pi
 import { recentPositions } from "./run-observations.js";
 import { wasteLabel } from "./waste-types.js";
 import { chiayiVisit, watchChiayiVisit } from "./chiayi-live.js";
-import { watchGushanVisit } from "./gushan-live.js";
+import { scopedCityEstimate, watchGushanVisit } from "./gushan-live.js";
 import { watchNewTaipeiVisit } from "./new-taipei-live.js";
 import { taichungVisit, watchTaichungVisit } from "./taichung-live.js";
 import { tainanTrip, watchTainanVisit } from "./tainan-live.js";
@@ -178,10 +178,11 @@ export function showStopPreview(container, guide, area, selection) {
     const reported = guide.daily_routes?.[area.id]?.reported_streams;
     const itemDays = (days || "").split(",").filter(Boolean).map(Number);
     const matches = (r, stream) => eligible(r, date, stream, itemDays, calendar, reported);
-    const pilot = area.arrival_routes?.includes(row.route_id) && !!area.arrivals_source;
     const serviceDay = weekday(date);
     const choices = materials.filter(key => matches(row, key));
     const stream = selection.stream === "garbage" ? "general" : selection.stream || choices[0] || "";
+    const estimateScope = scopedCityEstimate(area.city_estimate_scopes, row, date, stream);
+    const pilot = (estimateScope || area.arrival_routes?.includes(row.route_id)) && !!area.arrivals_source;
     const scheduled = matches(row, stream);
     const chiayi = chiayiVisit(area, row, date, stream);
     const allStops = snapshot.records.filter(r => r.route_id === row.route_id && r.run === row.run)
@@ -312,7 +313,7 @@ export function showStopPreview(container, guide, area, selection) {
     let observedRow, history = noReports, displayed = noReports;
     function refresh(info) {
       if (disposed) return;
-      const {estimate, vehicle, progress, prediction, addressDistance, nearStreet} = info || {};
+      const {estimate, vehicle, progress, prediction, addressDistance, nearStreet, previousStop} = info || {};
       // The relay's last report can expire while its scheduled refresh is in flight.
       // Hide expired positions during the request and join only a consecutive new fix.
       if (!history.length && vehicle && info.previousVehicle) history = recentPositions(history, info.previousVehicle, cadence);
@@ -339,7 +340,8 @@ export function showStopPreview(container, guide, area, selection) {
       const cityTime = estimate ? `<div class="pickup-time city-estimate"><span>${t("市府預估抵達", "City arrival estimate")}</span><strong>${esc(windowOf(estimate.start, estimate.end))}</strong>${relativeClock(estimate.start, estimate.end, "city")}<small>${t("擷取時間", "Retrieved")} ${esc(localTime(estimate.received))} · <a href="${url(guide.live[area.arrivals_source]?.catalog)}">${t("市府預估資料", "City estimate source")}</a></small><small>${t("市府資料未附預估發布時間或班次日期。", "The city omits the prediction issue time and service date.")}</small></div>` : "";
       const gpsTime = vehicle ? `<p>${icon("truck")} ${esc(vehicle.id)} · ${t("觀測時間", "GPS observation")} ${esc(localTime(vehicle.when))} · <a href="${url(guide.live[area.live_source || area.fallback_live_source]?.catalog)}">${t("市府車輛位置", "City GPS source")}</a></p>` : "";
       const predicted = prediction ? `<div class="pickup-time app-estimate"><span>${t("本站預估抵達", "App-estimated arrival")}</span><strong>${esc(windowOf(prediction.start, prediction.end))}</strong>${relativeClock(prediction.start, prediction.end, "prediction")}<small>${t("依據車輛定位時間", "Based on GPS observation at")} ${esc(localTime(prediction.observed))}</small></div>` : "";
-      const position = nearStreet ? `<p>${t(`垃圾車最近回報的位置在 ${esc(nearStreet)} 附近。`,
+      const position = previousStop ? `<p>${t(`市府先前曾回報這輛車位於「${esc(previousStop)}」附近。`,
+        `The city previously reported this truck near ${esc(previousStop)}.`)}</p>` : nearStreet ? `<p>${t(`垃圾車最近回報的位置在 ${esc(nearStreet)} 附近。`,
         `The garbage truck was last reported near ${esc(nearStreet)}.`)}</p>` : Number.isFinite(addressDistance) ? `<p>${t(
         `此班表所列車輛最近一次定位距門牌位置約 ${addressDistance} 公尺。`,
         `The scheduled truck was last observed about ${addressDistance} m from the listed house number.`)}</p>` : progress ? `<p>${progress.passed ? t("最近位置已在所選站點之後。", "The most recent position is beyond this stop.") :
@@ -359,7 +361,9 @@ export function showStopPreview(container, guide, area, selection) {
     }
     refresh();
     if (onlinePilot) stopLive = watchGushanVisit({stop: row, routeStops: allStops, date, stream,
-      allowedRoutes: area.arrival_routes, allowedStreams: area.arrival_streams?.[row.route_id],
+      allowedRoutes: [...new Set([...(area.arrival_routes || []), ...(area.city_estimate_scopes || []).map(s => s.route)])],
+      cityRoutes: [...new Set([...(area.arrival_routes || []), ...(area.city_estimate_scopes || []).map(s => s.source_route)])],
+      allowedStreams: estimateScope ? [estimateScope.stream] : area.arrival_streams?.[row.route_id], estimateScope,
       gps: guide.live[area.live_source], arrivals: guide.live[area.arrivals_source]}, refresh);
     else if (chiayi && date === today() && scheduled && !notice)
       stopLive = watchChiayiVisit(chiayi, guide.live[area.live_source], refresh);

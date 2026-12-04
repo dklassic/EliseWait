@@ -7,6 +7,7 @@ import {eligible} from "../crates/trash-web/static/stop-schedules.js";
 import {newTaipeiOrderedRun, sameReviewedNewTaipeiRun} from "../crates/trash-web/static/new-taipei-live.js";
 import {tainanTrip, tainanAssignments} from "../crates/trash-web/static/tainan-live.js";
 import {taichungVisit} from "../crates/trash-web/static/taichung-live.js";
+import {scopedCityEstimate} from "../crates/trash-web/static/gushan-live.js";
 import {routeSignature} from "../crates/trash-web/static/arrival-estimator.js";
 
 const read = async path => JSON.parse(await readFile(path, "utf8"));
@@ -94,6 +95,11 @@ async function releasedScopes(guide, area, stops, dates, models) {
     }
   }
   if (area.id === "kaohsiung" && approved(guide, area.arrivals_source)) {
+    for (const scope of area.city_estimate_scopes || []) {
+      const rows = routes.get(scope.route) || [];
+      for (const date of dates) add("city_estimate", scope.route, scope.stream,
+        rows.filter(r => allowed(r,date,scope.stream) && scopedCityEstimate([scope],r,date,scope.stream)),date);
+    }
     for (const route of area.arrival_routes) {
       const rows = [...(routes.get(route) || [])].sort((a,b) => a.sequence-b.sequence);
       const key = row => JSON.stringify([row.village, row.addr, row.time, row.end_time]);
@@ -151,6 +157,10 @@ function reviewedBindings(area, models, samples) {
       sources:[trip.source_url,...(trip.sources || [])]});
   }
   if (area.arrival_routes) {
+    for (const scope of area.city_estimate_scopes || []) {
+      reviews.push({mode:"city_estimate_only",route:scope.route,stream:scope.stream,visits:scope.visits.length,
+        weekday:scope.weekday,reviewed_on:scope.reviewed_on,plate:scope.plate});
+    }
     for (const route of area.arrival_routes) {
       const sample = samples.find(s => s.route === route);
       reviews.push({mode:"city_window_match",route,streams:area.arrival_streams[route],
