@@ -49,6 +49,7 @@ if Path("data/stop-estimate-reviews/kaohsiung.json").read_text() != "compatible\
 
     def test_updated_estimates_are_validated_alongside_original_patch(self):
         for name in ("data/stop-estimate-reviews/kaohsiung.json", "docs/kaohsiung-city-estimate-review.md",
+                     "data/truck-coverage-evidence.json", "scripts/review-kaohsiung-service.mjs",
                      "scripts/review-kaohsiung-city-estimates.mjs", "tests/kaohsiung-city-estimate-review.test.mjs"):
             self.write(name, "compatible\n")
         head = self.commit()

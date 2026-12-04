@@ -10,8 +10,9 @@ def unrelated(path):
     return (
         path in {
             "README.md", "README-full.md", "CONTRIBUTING.md",
-            "data/stop-estimate-reviews/kaohsiung.json",
-            "scripts/review-kaohsiung-city-estimates.mjs",
+            "data/stop-estimate-reviews/kaohsiung.json", "data/truck-coverage-evidence.json",
+            "scripts/review-kaohsiung-city-estimates.mjs", "scripts/review-kaohsiung-service.mjs",
+            "scripts/review-kaohsiung-weekdays.py",
         }
         or (path.startswith("docs/") and path.endswith(".md"))
         or (path.startswith("tests/") and (
