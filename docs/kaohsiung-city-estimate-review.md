@@ -8,12 +8,28 @@ The city GPS placed KEH-6238 26.5 m from 青海路、美術南二路口(青海�
 
 The 16:03 archive contained 21,181 city rows after 24,022 at 15:53. It withdrew every Gushan and Qianjin recycling row. Neither district gained recycling estimates in this review. The published files omit the service date and prediction issue time. The stop preview shows the current receipt time, requires a new same-day city file at its normal cadence, checks the selected stop and Friday weekday, and suppresses an expired window or a changed, missing, duplicate or conflicting assignment. The six visits have no vehicle marker, ordered progress or app-generated ETA.
 
+## Lingya 一, trip 1, Friday general waste
+
+The Ministry names the regular vehicle KEM3012 and explicitly assigns general waste on Fridays to each of the 13 accepted stops. In the Ministry's 47-row table every printed clock is 16:15. The city's first trip lists 18 different pickup times beginning at the same 16:15 intersection, 成功一路與光明街口. Each approved address appears exactly once in the Ministry table and once in the city trip, at the same numbered position when the 18 city rows are sorted by their pickup times. The city's full forecast key includes its own scheduled start and end. The Ministry clock supplies no downstream pickup-time information. The mismatched intersection, missing Ministry sequence, ranges and all other unconfirmed visits remain outside this scope. [Ministry route E80220001](https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6091471327&ddsPageID=LINEINFO) · [Lingya stop register](https://data.gov.tw/dataset/107034)
+
+At 16:15:43 and 16:16:43 city GPS placed the assigned truck within 29 m of 成功一路與光明街口 during its printed 16:15–16:17 pickup. The evidence includes the exact distance and city window reported for each fix. [Dated evidence](../data/stop-estimate-reviews/kaohsiung.json)
+
+## North Fengshan 十四, trip 1, Friday recycling
+
+Only 黃埔路與鎮東街口 passed the complete city-key and weekday check on this trip. The municipal stop register explicitly lists Tuesday and Friday recycling. Plate KEM-2103 was 11.7 m from the point at both 16:21:47 and 16:22:47 during the printed 16:20–16:23 service. The city changed its forecast from 16:15–16:18 in the 16:13 download to 16:20–16:23 in the 16:23:20 download. Both fixes corroborate the run. The source uses 鳳山區 for the native city district, while the municipal register names 北鳳山區 in its route ID. Matching includes all static visits sharing the city's district, responsibility and trip. [Fengshan stop register](https://data.gov.tw/dataset/107046) · [Dated city and GPS evidence](../data/stop-estimate-reviews/kaohsiung.json)
+
+## Qianzhen 一, trip 1, Friday general waste
+
+Nine named visits match the Ministry's full address, printed pickup minute and Friday general-waste column. The Ministry lists regular plate 942N6. All five full city files assigned 942-N6 to each accepted visit. At 16:23:58 the city GPS reported the vehicle at a distance of 7 m from 二聖二路223號旁巷口, inside its scheduled and forecast 16:23–16:24 window. The preceding 16:22:58 observation fell before the scheduled window. [Ministry route E80620001](https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6091471727&ddsPageID=LINEINFO) · [Qianzhen stop register](https://data.gov.tw/dataset/107866)
+
 ## Reproducing the offline review
 
-The checked-in evidence lists the exact approved IDs, four forecast windows per visit in city-file order, file SHA-256 digests, named GPS anchors and Ministry source rows. Gzip archive digests in the collector index refer to the uncompressed response bytes. To review a separately held complete archive using the checked-in timetable, run the command below with local paths. It reads no network resources. Previously approved pilots may also satisfy this audit. [Dated evidence](../data/stop-estimate-reviews/kaohsiung.json)
+The checked-in evidence lists the exact approved IDs, forecast windows per visit in city-file order, file SHA-256 digests, named GPS anchors and Ministry source rows. Gzip archive digests in the collector index refer to the uncompressed response bytes. To review a separately held complete archive using the checked-in timetable, run the command below with local paths. It reads no network resources. Previously approved pilots may also satisfy this audit. [Dated evidence](../data/stop-estimate-reviews/kaohsiung.json)
 
 ```sh
 node scripts/review-kaohsiung-city-estimates.mjs \
   "$BASELINE_JSON" 2026-12-04T14:23:13+08:00 "$OBSERVATIONS_ARCHIVE" \
-  2026-12-04T16:13:20.085+08:00
+  2026-12-04T16:24:42.879+08:00
 ```
+
+The independent Ministry weekday crosswalk can be checked against the saved HTML pages with `python3 scripts/review-kaohsiung-weekdays.py "$MINISTRY_HTML_ARCHIVE"`. It checks the original file digests, printed plate, published weekday column, source sequence and city stop identity.
