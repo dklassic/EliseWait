@@ -4816,6 +4816,28 @@ app_updated = 2026-12-04
 app_checked = 2026-12-04
 
 [[source]]
+url = "https://www.bstruck.hinet.net/PAGE/CarSearch.aspx"
+title = "清運e點通清潔車位置查詢及行政區域選單"
+publisher = "中華電信"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://play.google.com/store/apps/details?id=com.cht.cleanbuspublic&hl=zh_TW"
+title = "清運e點通 Android 版服務範圍"
+publisher = "中華電信"
+publisher_updated = 2026-07-16
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://apps.apple.com/tw/app/id901259634"
+title = "清運e點通 iOS 版服務範圍"
+publisher = "中華電信"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
 url = "https://www.zhubei.gov.tw/iframcirculatedview.php?circulated_id=7158&menu=28&typeid=815"
 title = "竹北市清潔車時刻表及大型家具清運"
 publisher = "新竹縣竹北市公所"

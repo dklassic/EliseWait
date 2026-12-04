@@ -3,7 +3,7 @@ import {districtNames} from "./collection-days.js";
 
 // The provider opens at its area picker. Copy its visible labels so the
 // resident can find the township even when its spelling differs from ours.
-export function residentVehicleMap(guide, area, district, existingLink) {
+function residentVehicleMap(guide, area, district, existingLink) {
   const map = guide.resident_vehicle_map;
   if (!district || !map?.districts[area.id]?.includes(district)) return "";
   const countyMenu = map.menu_names[area.name_zh] || area.name_zh;
@@ -12,6 +12,29 @@ export function residentVehicleMap(guide, area, district, existingLink) {
     `In ${map.name}, choose ${countyMenu} → ${townMenu} under 區域設定 (region settings), then press the search icon to see vehicles and stops.`));
   const link = existingLink === map.url ? "" : `<a class="button" href="${url(map.url)}">${esc(t(`開啟${map.name}車輛地圖`, `Open the ${map.name} vehicle map`))} ↗</a>`;
   return `<div data-resident-vehicle-map>${link}<p class="meta">${instructions}</p></div>`;
+}
+
+function cleanbusLinks(provider, area, district) {
+  if (!provider) return "";
+  if (provider.map_districts[area.id]?.includes(district)) {
+    const region = area.name_zh + district;
+    return `<div data-cleanbus-map><a class="button" href="${url(provider.map_url)}">${t("開啟清運e點通車輛地圖", "Open the 清運e點通 vehicle map")} ↗</a>
+      <p class="meta">${esc(t(`在「請點選行政區域」選擇「${region}」，輸入附近路名後查詢。`,
+        `Under 請點選行政區域 (region), choose ${region}, enter a nearby street name, and search.`))}</p></div>`;
+  }
+  const app = provider.app_regions.find(r => r.area === area.id && (r.region === area.name_zh || r.region === district));
+  if (!app) return "";
+  const stores = app.stores.map(store => {
+    const name = store === "android" ? "Google Play" : "App Store";
+    return `<a class="button" href="${url(provider[store + "_url"])}">清運e點通 · ${name} ↗</a>`;
+  });
+  return `<div data-cleanbus-app>${stores.join(" ")}<p class="meta">${esc(t(
+    `清運e點通行動版列有${app.region}。請在 App 選取服務區域後查詢清運點。`,
+    `The 清運e點通 mobile app lists ${app.region}. Select the service area in the app to look up pickup stops.`))}</p></div>`;
+}
+
+export function pickupTrackerLinks(guide, area, district, existingLink) {
+  return residentVehicleMap(guide, area, district, existingLink) + cleanbusLinks(guide.cleanbus, area, district);
 }
 
 export function pickupServices(guide, area, district = "") {
@@ -47,7 +70,7 @@ export function pickupServices(guide, area, district = "") {
     <h2>${esc(place)} · ${t("清運查詢", "Pickup services")}</h2>
     ${message ? `<p>${esc(message)}</p>` : ""}
     <a class="button" href="${url(lookup)}">${esc(label)} ↗</a>
-    ${residentVehicleMap(guide, area, district, lookup)}
+    ${pickupTrackerLinks(guide, area, district, lookup)}
     ${links.size ? `<ul>${[...links].map(([href, title]) => `<li><a href="${url(href)}">${esc(title)}</a></li>`).join("")}</ul>` : ""}
     ${towns}</section>`;
 }

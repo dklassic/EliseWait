@@ -36,6 +36,24 @@ lienchiang = ["南竿鄉", "北竿鄉", "莒光鄉", "東引鄉"]
 "臺東縣" = "台東縣"
 "臺西鄉" = "台西鄉"
 
+# Intersection of the provider's July 2026 Android listing and the public
+# vehicle map's region picker. Mobile-only links follow each store's list.
+[cleanbus]
+map_url = "https://www.bstruck.hinet.net/PAGE/CarSearch.aspx"
+android_url = "https://play.google.com/store/apps/details?id=com.cht.cleanbuspublic&hl=zh_TW"
+ios_url = "https://apps.apple.com/tw/app/id901259634"
+checked = 2026-12-04
+app_regions = [
+  { area = "keelung", region = "基隆市", stores = ["android"] },
+  { area = "nantou", region = "仁愛鄉", stores = ["android", "ios"] }
+]
+
+[cleanbus.map_districts]
+changhua = ["彰化市", "二水鄉", "田中鎮", "伸港鄉", "秀水鄉", "芬園鄉", "溪州鄉"]
+nantou = ["草屯鎮", "集集鎮"]
+taitung = ["臺東市"]
+penghu = ["馬公市"]
+
 [[area]]
 id = "taipei"
 schedule_source = "taipei-stop-schedule"

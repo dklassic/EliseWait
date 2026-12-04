@@ -1,5 +1,5 @@
 import { areaName, esc, exception, icon, local, route, t, today, url, weekday, weekdayLabel } from "./common.js";
-import { residentVehicleMap } from "./pickup-services.js";
+import { pickupTrackerLinks } from "./pickup-services.js";
 import { districtCalendar } from "./collection-days.js";
 import { eligible, loadPlaceSnapshot, mappedStopSegments, pickupUrl } from "./stop-schedules.js";
 import { recentPositions } from "./run-observations.js";
@@ -195,7 +195,7 @@ export function showStopPreview(container, guide, area, selection) {
       <div class="pickup-filters"><label>${t("收運日期（臺灣時間）", "Service date (Taiwan time)")}<input data-preview-date type="date" value="${esc(date)}"></label><span>${weekdayLabel(serviceDay)}</span></div>
       ${options || stream ? `<div class="pickup-materials" aria-label="${t("收運類型", "Collection type")}">${options}${stream && !choices.includes(stream) ? wasteLabel(stream) : ""}</div>` : ""}
       ${timetable}${segment ? `<p class="meta">${t("班表僅列行經這段路線的時間，各地點的抵達時間待確認。", "The published time applies to the whole segment. Arrival times at individual landmarks are unconfirmed.")}</p>` : ""}<p data-preview-elapsed class="meta" hidden></p><div data-preview-live role="status"></div>
-      ${date === today() && !notice ? residentVehicleMap(guide, area, row.district) : ""}
+      ${date === today() && !notice ? pickupTrackerLinks(guide, area, row.district) : ""}
       <section>${ordered ? `<h2>${routeHeading}</h2>` : ""}
       <div class="map pickup-map" aria-label="${t("路線站點與選取站點", "Route stops and selected stop")}"></div>
       <p class="meta">${shownStops.some(hasPoint) ? mapLegend :

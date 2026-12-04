@@ -38,6 +38,13 @@ def source_uses(data, catalog):
     vehicle_map = registry["resident_vehicle_map"]
     for area_id in vehicle_map["districts"]:
         add(vehicle_map["url"], area_id, "directory")
+    cleanbus = registry["cleanbus"]
+    for area_id in cleanbus["map_districts"]:
+        add(cleanbus["map_url"], area_id, "directory")
+        add(cleanbus["android_url"], area_id, "directory")
+    for region in cleanbus["app_regions"]:
+        for store in region["stores"]:
+            add(cleanbus[store + "_url"], region["area"], "directory")
     areas = registry["area"]
     area_ids = {area["name_zh"]: area["id"] for area in areas}
     for area in areas:

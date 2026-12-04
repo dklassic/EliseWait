@@ -249,7 +249,7 @@ export async function buildTruckCoverage(stage, asOf) {
       release_maintainer:"Review held-out model results and enable or withdraw each route and stream."},
     missing_input_definitions:Object.fromEntries(Object.entries(labels).map(([id, action]) => [id, {action,
       review_roles:id === "app_estimate" ? ["data_reviewer","release_maintainer"] : ["operator_liaison","data_reviewer"]}])),
-    resident_vehicle_map:{name:map.name,url:map.url,checked:map.checked},totals,areas};
+    resident_vehicle_map:{name:map.name,url:map.url,checked:map.checked},cleanbus:guide.cleanbus,totals,areas};
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const [stage, providedDate] = process.argv.slice(2);

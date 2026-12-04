@@ -1,8 +1,27 @@
 import {pickupUrl} from "/stop-schedules.js";
 import {pickupServices} from "/pickup-services.js";
+import {state} from "/common.js";
 
 const guide = await (await fetch("/data/guide.json")).json();
 const check = (condition, message) => { if (!condition) throw Error(message); };
+const cleanbusWeb = {
+  changhua: ["彰化市", "二水鄉", "田中鎮", "伸港鄉", "秀水鄉", "芬園鄉", "溪州鄉"],
+  nantou: ["草屯鎮", "集集鎮"], taitung: ["臺東市"], penghu: ["馬公市"],
+};
+function checkCleanbus(template, area, district) {
+  const web = template.querySelector("[data-cleanbus-map]");
+  const mobile = template.querySelector("[data-cleanbus-app]");
+  const expectedWeb = cleanbusWeb[area.id]?.includes(district) || false;
+  const expectedApp = area.id === "keelung" || (area.id === "nantou" && district === "仁愛鄉");
+  check(!!web === expectedWeb && !!mobile === expectedApp, "Wrong 清運e點通 service for " + area.id + district);
+  if (web) check(web.textContent.includes(area.name_zh + district) && web.querySelector("a").href === guide.cleanbus.map_url,
+    "Missing browser region or link for " + district);
+  if (mobile) {
+    const links = [...mobile.querySelectorAll("a")].map(a => a.href);
+    check(links.includes(guide.cleanbus.android_url) && links.includes(guide.cleanbus.ios_url) === (district === "仁愛鄉"),
+      "Wrong 清運e點通 mobile platform for " + area.id + district);
+  }
+}
 async function openVisit(area, row, date) {
   location.hash = pickupUrl(area.id, row, date);
   const deadline = performance.now() + 5000;
@@ -23,7 +42,12 @@ async function audit() {
     if (performance.now() > startup) throw Error("English app did not finish initialization");
     await new Promise(resolve => setTimeout(resolve, 15));
   }
-  let visited = 0, scoped = 0, operators = 0, providerTowns = 0;
+  const clock = Date, now = clock.parse("2026-12-04T15:30:00+08:00");
+  window.Date = class extends clock {
+    constructor(...args) { super(...(args.length ? args : [now])); }
+    static now() { return now; }
+  };
+  let visited = 0, scoped = 0, operators = 0, providerTowns = 0, cleanbusTowns = 0;
   for (const area of guide.areas) {
     check(area.schedule && area.schedule_source, "Missing timetable for " + area.id);
     const snapshot = await (await fetch("/data/snapshots/" + area.schedule_source + ".json")).json();
@@ -37,6 +61,7 @@ async function audit() {
     check(sourceLinks.includes(row.source_url || snapshot.catalog), area.id + " timetable citation missing");
     const template = document.createElement("div");
     template.innerHTML = pickupServices(guide, area);
+    checkCleanbus(template, area, "");
     check(template.querySelector(".pickup-services a.button").href === area.tracker_url, area.id + " wrong official lookup");
     if (area.id === "chiayi-city") {
       for (const district of ["", "東區", "西區"]) {
@@ -64,6 +89,8 @@ async function audit() {
     const supported = map.districts[area.id] || [];
     for (const town of guide.calendars[area.id]?.district || []) {
       template.innerHTML = pickupServices(guide, area, town.name);
+      checkCleanbus(template, area, town.name);
+      if (template.querySelector("[data-cleanbus-map]")) cleanbusTowns++;
       const handoff = template.querySelector("[data-resident-vehicle-map]");
       check(!!handoff === supported.includes(town.name), area.id + " wrong external coverage for " + town.name);
       if (!handoff) continue;
@@ -74,9 +101,23 @@ async function audit() {
         "Expected a single provider link for " + name);
       providerTowns++;
     }
+    if (area.id === "penghu") {
+      const stop = snapshot.records.find(r => r.district === "馬公市" && r.days?.garbage?.includes(5));
+      const selected = await openVisit(area, stop, "2026-12-04");
+      checkCleanbus(selected, area, stop.district);
+      check(!selected.querySelector(".app-estimate, .city-estimate"), "Magong tracker created a local estimate");
+      check([...selected.querySelectorAll(".source-line a")].some(a => a.href === area.operator_services[0].url),
+        "Magong municipal lookup missing from selected stop");
+      const future = await openVisit(area, stop, "2026-12-11");
+      check(!future.querySelector("[data-cleanbus-map]"), "Live map offered for a future visit");
+      state.lang = "zh-Hant-TW";
+      template.innerHTML = pickupServices(guide, area, stop.district);
+      check(template.querySelector("[data-cleanbus-map]")?.textContent.includes("輸入附近路名後查詢"), "Chinese tracker instructions");
+      state.lang = "en";
+    }
     visited++;
   }
-  return {visited, scoped, operators, providerTowns};
+  return {visited, scoped, operators, providerTowns, cleanbusTowns};
 }
 try { await fetch("/__result", {method: "POST", body: JSON.stringify(await audit())}); }
 catch (error) { await fetch("/__result", {method: "POST", body: JSON.stringify({error: String(error)})}); }

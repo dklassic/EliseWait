@@ -30,6 +30,7 @@ test("published report covers all municipal authorities and agrees with release 
     }
   }
   assert.equal(period.totals.resident_vehicle_map_districts,Object.values(guide.resident_vehicle_map.districts).flat().length);
+  assert.deepEqual(period.cleanbus, guide.cleanbus);
   assert.equal(period.totals.scheduled_visits,period.areas.reduce((n,a)=>n+a.schedule.visits,0));
 });
 test("source windows, qualified route patterns, fleet samples and independent observations have distinct units", () => {

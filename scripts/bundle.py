@@ -215,6 +215,10 @@ def place_bounds(snapshot):
 daily_routes = {}
 nearby_bounds = {}
 vehicle_map = area_registry["resident_vehicle_map"]
+cleanbus = area_registry["cleanbus"]
+if (not all(https_link(cleanbus[key]) for key in ("map_url", "android_url", "ios_url")) or
+        not (set(cleanbus["map_districts"]) | {r["area"] for r in cleanbus["app_regions"]}) <= area_ids):
+    raise ValueError("Invalid 清運e點通 service")
 if (not https_link(vehicle_map["url"]) or not set(vehicle_map["districts"]) <= area_ids
         or not vehicle_map["name"].strip()):
     raise ValueError("Invalid resident vehicle map")
@@ -223,6 +227,13 @@ for area in areas:
     mapped_towns = vehicle_map["districts"].get(area["id"], [])
     if len(set(mapped_towns)) != len(mapped_towns) or not set(mapped_towns) <= districts:
         raise ValueError(f"Unrecognized or duplicate vehicle-map district in {area['id']}")
+    web_regions = cleanbus["map_districts"].get(area["id"], [])
+    app_regions = [r for r in cleanbus["app_regions"] if r["area"] == area["id"]]
+    regions = web_regions + [r["region"] for r in app_regions]
+    if (len(regions) != len(set(regions)) or not set(web_regions) <= districts or
+            any(r["region"] not in districts | {area["name_zh"]} or not r["stores"] or
+                not set(r["stores"]) <= {"android", "ios"} for r in app_regions)):
+        raise ValueError(f"Invalid 清運e點通 coverage in {area['id']}")
     for operator in area.get("operator_services", []):
         if (not operator["districts"] or not set(operator["districts"]) <= districts or
                 not https_link(operator["url"]) or not operator["en"].strip() or not operator["zh"].strip()):
@@ -338,6 +349,7 @@ write(stage / "data/guide.json", {
     "sorting_help": sorting_help,
     "clothing_bins": area_registry["clothing_bins"],
     "resident_vehicle_map": area_registry["resident_vehicle_map"],
+    "cleanbus": cleanbus,
     "tags": read("data/item-tags.toml")["tags"],
     "sorting_guides": sorting_guides,
     "national_verdicts_from": national_guide["verdicts_from"],
