@@ -52,3 +52,35 @@ class ClothingChecks(unittest.TestCase):
         self.assertEqual(state, {"bad": {"count": 25}, "ok": {"count": 1}})
         self.assertEqual(report["bad"]["status"], "failed")
         self.assertEqual(report["ok"]["status"], "changed")
+
+
+class MunicipalReview(unittest.TestCase):
+    def test_every_manual_inventory_has_an_actionable_review_entry(self):
+        rows = clothing.manual_inventories()
+        registry = clothing.tomllib.loads((clothing.ROOT / "data/sources.toml").read_text())
+        expected = {s["id"] for s in registry["source"] if s["weekly"] == "manual"}
+        self.assertEqual(set(rows), expected)
+        for key, status in rows.items():
+            snap = clothing.read_json(clothing.ROOT / "data/snapshots" / (key + ".json"))
+            self.assertEqual(status["published"], len(snap["records"]))
+        self.assertTrue(all(r["source_urls"] and r["published_scope"] for r in rows.values()))
+
+    def test_offline_cross_check_retains_conflicts_and_marks_missing_districts(self):
+        from tempfile import TemporaryDirectory
+        from new_taipei_clothing import compare
+        source = {"records": [{"id": "ntpc-1", "permit": "1", "district":"新店區", "addr":"安康路1號", "lat":24.9, "lon":121.5},
+                              {"id":"ntpc-2","permit":"2","district":"板橋區","addr":"民生路2號","lat":None,"lon":None}]}
+        html = '<table><tr><td class="table_info"><div>設置地址：新店區安康路1號<br>核准編號：1<br>核准年限：114-117年</div><a class="map" href="https://www.google.com/maps/search/24.9,121.5">地圖</a></td></tr></table>'
+        with TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            (folder/"map.html").write_text(html)
+            roster = folder/"新店區.txt"
+            roster.write_text("1  1  新店區 安康里安康路1號    社團法人當地協會")
+            result = compare(folder/"map.html", folder, source)
+            self.assertEqual(result["corroborated"], 1)
+            self.assertEqual(result["missing_published_districts"], ["板橋區"])
+            self.assertEqual(set(result["review_published"]), {"2"})
+            roster.write_text("1  1  新店區 安康里安康路2號    社團法人當地協會")
+            result = compare(folder/"map.html", folder, source)
+            self.assertEqual(result["corroborated"], 0)
+            self.assertEqual(result["review_published"]["1"]["roster"], ["新店區安康路2號"])

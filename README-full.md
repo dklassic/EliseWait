@@ -75,10 +75,12 @@ Each item has its own TOML file with a stable ID, both ground-truth names, alias
 cargo test --workspace --locked
 cargo run --locked -p trash-data -- validate
 cargo run --locked -p trash-data -- build-index target/search-index.json
-cargo run --locked -p trash-data -- refresh --weekly --report target/weekly-report.json
+python3.12 -m venv target/weekly-python
+target/weekly-python/bin/pip install -r scripts/weekly-requirements.txt
+target/weekly-python/bin/python scripts/weekly_update.py
 ```
 
-The GitHub workflow schedules a Monday 03:17 Asia/Taipei refresh. The registry names the allowed host, resource, machine-access evidence, reuse terms, and weekly mode. Only approved static sources produce snapshots. A weekly GPS health sample produces diagnostics only. The workflow proposes updated snapshots and successful check times for review. An unchanged snapshot keeps its original import time. Scheduling takes effect when the workflow is enabled on a GitHub default branch. The repository’s Actions settings must allow the workflow to create pull requests. [GitHub repository settings](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository) [Weekly workflow](.github/workflows/weekly.yml) · [Source registry](data/sources.toml)
+The weekly workflow runs Monday at **17:17 Asia/Taipei**, during municipal collection hours. It checks the registered municipal snapshots, six live truck feeds, bulky-booking contacts, reusable clothing sources, published Penghu timetables, public notices, government catalogue editions, township boundaries, municipal address registers and offline pronunciation tables. Successful data changes go to a review PR. The job retains the last accepted edition when a source fails and lists conflicts and expiring reviews in the report. The live feed checks store aggregate diagnostics. Read the source-by-source results in the `municipal-health` artifact or `target/weekly-report.json` after a local run. [Weekly workflow](.github/workflows/weekly.yml) · [Source coverage and publication](docs/implementation.md#weekly-refresh-and-publication)
 
 The project license for original code and community entries is undecided. Imported data and vendored software retain their respective terms. The sources screen credits the municipal publishers, CNS11643, Leaflet, and OpenStreetMap.
 

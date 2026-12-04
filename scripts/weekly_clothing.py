@@ -1,9 +1,11 @@
 """Compare public clothing rosters and candidate data with the separately reviewed inventories."""
 import argparse
 import csv
+import json
 import io
 from pathlib import Path
 import unicodedata
+import tomllib
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 from weekly_io import ROOT, catalogue, checked_url, digest, distributions, download, json_bytes, read_json, stamp, write
@@ -108,6 +110,7 @@ def kaohsiung():
 
 def yunlin():
     # The county's catalogue links this durable download alias. The national mirror has linked an obsolete filename.
+    resource(41862)  # Verify the licence and published format before fetching the county alias.
     rows = csv_rows(download(YUNLIN_INDEX, {"opendata.yunlin.gov.tw", "ws.yunlin.gov.tw"}), ["標題", "網址"])
     if not rows:
         raise ValueError("Empty Yunlin publication index")
@@ -130,21 +133,70 @@ def yunlin():
                               "publications": len(files)}
 
 
-SOURCES = {"chiayi-city-clothing-roster": (52385, chiayi), "national-clothing-candidates": (163144, national),
-           "kaohsiung-clothing-open-roster": (86419, kaohsiung), "yunlin-clothing-publications": (41862, yunlin)}
+NEW_TAIPEI_CATALOG = "https://data.ntpc.gov.tw/api/datasets/info/json"
+
+
+def new_taipei_catalog():
+    rows = json.loads(download(NEW_TAIPEI_CATALOG, {"data.ntpc.gov.tw"}))
+    if not isinstance(rows, list) or not rows:
+        raise ValueError("Empty New Taipei open data catalogue")
+    candidates = {}
+    for row in rows:
+        title, description = row["資料集名稱"], row["資料說明"]
+        if any(term in title + (description or "") for term in ("舊衣", "衣物回收", "衣服回收", "衣物再利用")):
+            candidates[row["識別碼"]] = {"title": title, "url": checked_url(row["資料集網址"], {"data.ntpc.gov.tw"})}
+    return {"register_rows": len(rows), "candidates": candidates}, {
+        "detail": "City open-data catalogue searched for clothing placement datasets.",
+        "catalog_entries": len(rows), "candidate_count": len(candidates), "candidate_datasets": candidates}
+
+
+SOURCES = {
+    "chiayi-city-clothing-roster": (52385, chiayi),
+    "national-clothing-candidates": (163144, national),
+    "kaohsiung-clothing-open-roster": (86419, kaohsiung),
+    "yunlin-clothing-publications": (41862, yunlin),
+    "new-taipei-clothing-feed-discovery": ("https://data.ntpc.gov.tw/datasets/info", new_taipei_catalog),
+}
+
+
+def manual_inventories():
+    registry = tomllib.loads((ROOT / "data/sources.toml").read_text())
+    result = {}
+    for source in registry["source"]:
+        if source["weekly"] != "manual" or source.get("adapter") != "reviewed_clothing_bins":
+            continue
+        key = source["id"]
+        snap = read_json(ROOT / "data/snapshots" / (key + ".json"))
+        reason = "Public access, current placements and district-level coordinates require corroboration of the municipal publications and Ministry map."
+        if key.startswith(("hsinchu-city-", "hualien-", "taitung-")):
+            reason = "Operator evidence establishes an in-store container, floors or acceptance conditions. A public placement feed for these facts has not been verified."
+        elif key == "new-taipei-clothing-bins":
+            reason = "The city permit table and district PDFs disagree on placements. The city catalogue is monitored for a supported feed. Editors can compare saved copies with --new-taipei-map and --new-taipei-rosters."
+        elif key == "chiayi-city-clothing-bins":
+            reason = "The weekly city CSV comparison checks street addresses. New sites, moved sites and coordinates need corroboration."
+        elif key == "kaohsiung-clothing-bins":
+            reason = "The dated bureau PDF supersedes the older machine-readable roster. A weekly check monitors changes in that open file."
+        elif key == "yunlin-clothing-bins":
+            reason = "The monitored county CSV points to dated operator permits. Current township placements need corroboration."
+        result[key] = {"status": "manual_review", "published": len(snap["records"]),
+                       "mapped": sum(r["lat"] is not None for r in snap["records"]),
+                       "last_inventory_update": snap["retrieved_at"], "catalog": source["catalog"],
+                       "source_urls": [s["url"] for s in snap["source_urls"]], "published_scope": snap["coverage"]["en"], "detail": reason}
+    return result
 
 
 def update(state, sources=SOURCES):
     reports = {}
     failed = False
     for key, (number, fetch) in sources.items():
+        catalog_url = number if isinstance(number, str) else f"https://data.gov.tw/dataset/{number}"
         try:
             baseline = state.get(key)
             edition, details = fetch()
             changed = baseline != edition
-            if key == "national-clothing-candidates" and baseline and edition["register_rows"] < baseline["register_rows"] * 0.8:
-                raise ValueError("Ministry register lost over 20% of its rows; verify the release")
-            result = {"status": "changed" if changed else "unchanged", "catalog": f"https://data.gov.tw/dataset/{number}", **details}
+            if baseline and "register_rows" in baseline and edition["register_rows"] < baseline["register_rows"] * 0.8:
+                raise ValueError("Register lost over 20% of its rows; verify the release")
+            result = {"status": "changed" if changed else "unchanged", "catalog": catalog_url, **details}
             for member in ("roster", "candidates"):
                 if baseline and member in edition:
                     before, after = baseline[member], edition[member]
@@ -158,7 +210,7 @@ def update(state, sources=SOURCES):
         except Exception as exc:
             # The Ministry distribution is published with a portal-issued download key. Avoid exposing query strings.
             detail = str(exc).split("?")[0]
-            reports[key] = {"status": "failed", "catalog": f"https://data.gov.tw/dataset/{number}", "detail": detail}
+            reports[key] = {"status": "failed", "catalog": catalog_url, "detail": detail}
             failed = True
     return reports, failed
 
@@ -166,10 +218,26 @@ def update(state, sources=SOURCES):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--report", type=Path, default=ROOT / "target/weekly-clothing-report.json")
+    parser.add_argument("--new-taipei-map", type=Path, help="Saved complete city permit table HTML")
+    parser.add_argument("--new-taipei-rosters", type=Path, help="Directory of district PDFs or layout-preserving text")
     args = parser.parse_args()
+    if bool(args.new_taipei_map) != bool(args.new_taipei_rosters):
+        parser.error("Supply the New Taipei map and roster directory together")
     path = ROOT / "data/weekly/clothing.json"
     state = read_json(path, {})
     reports, failed = update(state)
+    reports.update({key + "-review": info for key, info in manual_inventories().items()})
+    if args.new_taipei_map:
+        from new_taipei_clothing import compare
+        key = "new-taipei-clothing-offline-comparison"
+        try:
+            comparison = compare(args.new_taipei_map, args.new_taipei_rosters,
+                                 read_json(ROOT / "data/snapshots/new-taipei-clothing-bins.json"))
+            reports[key] = {"status": "review_required", "detail": "Saved city permit table compared with district rosters.",
+                            **comparison}
+        except (ValueError, OSError) as exc:
+            reports[key] = {"status": "failed", "detail": str(exc)}
+            failed = True
     write(path, json_bytes(state))
     write(args.report, json_bytes({"checked_at": stamp(), "sources": reports}))
     for key, result in reports.items():

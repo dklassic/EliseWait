@@ -21,8 +21,10 @@ def public_url(url):
     return urlunsplit(parsed._replace(query=urlencode(params)))
 
 
-def edition(meta):
+def edition(meta, today):
     revised = date.fromisoformat(meta["modifiedDate"][:10])
+    if revised > today:
+        raise ValueError("Future catalogue revision date")
     resources = sorted({(d["resourceFormat"], public_url(d["resourceDownloadUrl"])) for d in meta["distribution"]})
     if not resources or not meta["license"] or not meta["title"].strip():
         raise ValueError("Incomplete catalogue metadata")
@@ -45,7 +47,7 @@ def verify_sources(data, today, fetch=catalogue):
         if url in retired:
             return key, None, {"status": "withdrawn", "detail": "Publisher withdrew this source."}
         try:
-            item = edition(fetch(key))
+            item = edition(fetch(key), today)
         except Exception as e:
             return key, None, {"status": "failed", "detail": str(e)}
         last = previous.get(key, {})

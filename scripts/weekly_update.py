@@ -16,7 +16,8 @@ TARGET = ROOT / "target"
 CARGO = ["cargo", "run", "--quiet", "--locked", "-p", "trash-data", "--"]
 # Only release data travels from the read-only refresh job into the PR job.
 PROPOSAL = ["data/snapshots", "data/weekly", "data/service-updates", "data/stop-locations",
-            "data/stop-windows/penghu-county", "data/search/cns-readings.bin",
+            "data/stop-windows/penghu-county", "data/reviewed-stops/kaohsiung.json",
+            "data/search/cns-readings.bin",
             "data/search/regional-characters.tsv", "data/location/source.toml",
             "crates/trash-web/static/location-boundaries.json", "crates/trash-web/static/location-districts.js"]
 
@@ -73,7 +74,11 @@ def summary(sections, problems):
     text = "\n".join(lines)
     if len(text.encode()) > 55000:
         text = text.encode()[:55000].decode(errors="ignore").rsplit("\n", 1)[0] + "\n…"
-    return text + "\n\nThe municipal-health artifact contains every source result and field-level changes.\n"
+    artifact = "municipal-health artifact"
+    if os.getenv("GITHUB_REPOSITORY") and os.getenv("GITHUB_RUN_ID"):
+        run_url = f"https://github.com/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{os.environ['GITHUB_RUN_ID']}"
+        artifact = f"[municipal-health artifact]({run_url}#artifacts)"
+    return f"{text}\n\nThe {artifact} contains every source result and field-level changes.\n"
 
 
 def run():

@@ -74,13 +74,16 @@ jobs:
         with:
           name: municipal-health
           path: target
-      - name: Propose snapshots for review
+      - name: Propose validated data for review
         env:
           GH_TOKEN: ${{ github.token }}
           DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
         run: |
           set -euo pipefail
           branch=codex/weekly-data-refresh
+          if ! jq -e '.failed_steps == []' target/weekly-report.json >/dev/null; then
+            branch="codex/weekly-partial-$GITHUB_RUN_ID"
+          fi
           git fetch origin "$DEFAULT_BRANCH"
           if [ "$(git rev-parse FETCH_HEAD)" != "$GITHUB_SHA" ]; then
             echo 'Default branch changed during refresh. Rerun against its new registry.'

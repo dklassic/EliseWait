@@ -112,13 +112,15 @@ def source_records(data, catalog, checks):
     records = {}
     boundary = read_toml(data / "location/source.toml")
     rows = read_toml(data / "source-records.toml")["source"]
+    reference_path = data / "weekly/reference-checks.json"
+    reference_checks = json.loads(reference_path.read_text()) if reference_path.exists() else {}
     for path in sorted((data / "service-updates").glob("*-bulky.json")):
         snapshot = json.loads(path.read_text())
         rows.append({"url": snapshot["source_url"], "title": snapshot["title"], "publisher": snapshot["publisher"],
                      "license": snapshot["license"], "license_url": snapshot["license_url"],
                      "app_updated": date.fromisoformat(snapshot["app_updated"]),
                      "app_checked": date.fromisoformat(snapshot["app_checked"])})
-    rows.append({"url": boundary["catalog"], **{
+    rows.append({"url": boundary["catalog"], "weekly_reference": "township-geometry", **{
         key: boundary[key] for key in ("title", "publisher", "publisher_published", "publisher_updated",
                                        "date_basis", "app_updated", "app_checked", "layer", "license", "license_url")
     }})
@@ -143,6 +145,21 @@ def source_records(data, catalog, checks):
             raise ValueError(f"Unknown publisher date basis for {url}")
         if not row["title"].strip():
             raise ValueError(f"Missing source title for {url}")
+        reference = row.pop("weekly_reference", None)
+        if reference:
+            # An explicit weekly reference can supply the national language tables
+            # independently of the sources used for local guidance.
+            uses.setdefault(url, {"areas": ["national"], "topics": ["dataset"]})
+            if reference in reference_checks:
+                verification = reference_checks[reference]
+                last_check = date.fromisoformat(verification["checked"])
+                last_change = date.fromisoformat(verification["updated"]) if "updated" in verification else None
+                if last_change and last_change > last_check:
+                    raise ValueError(f"Reference changed after its last successful check: {url}")
+                row["publisher_date_checked"] = checked
+                row["app_checked"] = max(checked, last_check)
+                if last_change:
+                    row["app_updated"] = max(updated, last_change)
         records[url] = {k: v for k, v in row.items() if k != "url"}
     missing = uses.keys() - records.keys()
     if missing:

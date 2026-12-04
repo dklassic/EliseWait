@@ -172,6 +172,7 @@ app_checked = 2026-12-03
 
 [[source]]
 url = "https://data.gov.tw/dataset/5961"
+weekly_reference = "cns-character-readings"
 title = "CNS11643中文標準交換碼全字庫"
 publisher_updated = 2026-11-16
 date_basis = "catalog"
@@ -4577,6 +4578,7 @@ app_checked = 2026-12-04
 
 [[source]]
 url = "https://data.gov.tw/dataset/179401"
+weekly_reference = "chiayi-city-address-register"
 title = "嘉義市門牌位置"
 publisher = "嘉義市政府"
 publisher_published = 2026-12-01
@@ -5238,6 +5240,7 @@ app_checked = 2026-12-04
 
 [[source]]
 url = "https://data.gov.tw/dataset/177460"
+weekly_reference = "taichung-address-register"
 title = "臺中市115年1月至各月份GIS門牌資料"
 publisher = "臺中市政府數位發展局"
 publisher_updated = 2026-11-04
@@ -5246,6 +5249,7 @@ app_checked = 2026-12-04
 
 [[source]]
 url = "https://data.gov.tw/dataset/157547"
+weekly_reference = "hsinchu-city-address-register"
 title = "新竹市門牌坐標資料－僅供參考"
 publisher = "新竹市政府民政處"
 publisher_published = 2022-08-24
@@ -5623,4 +5627,25 @@ title = "桃源區清潔隊垃圾車、資源回收車清運時間表"
 publisher = "高雄市桃源區公所清潔隊"
 publisher_updated = 2025-11-11
 app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+
+[[source]]
+url = "https://sutian.moe.edu.tw/zh-hant/siongkuantsuguan/"
+weekly_reference = "regional-readings/Taiwanese.ods"
+title = "教育部臺灣台語常用詞辭典文字資料"
+publisher = "教育部"
+license = "CC BY-ND 3.0 TW"
+license_url = "https://creativecommons.org/licenses/by-nd/3.0/tw/"
+app_updated = 2026-12-03
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://hakkadict.moe.edu.tw/resource_download/"
+weekly_reference = "regional-readings/Sixian.ods"
+title = "教育部臺灣客語辭典四縣腔詞條詞目文字資料"
+publisher = "教育部"
+license = "CC BY-ND 3.0 TW"
+license_url = "https://creativecommons.org/licenses/by-nd/3.0/tw/"
+app_updated = 2026-12-03
 app_checked = 2026-12-04

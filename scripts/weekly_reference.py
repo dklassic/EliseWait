@@ -44,8 +44,6 @@ def language_tables(tmp, key, releases, output, build):
         files[label] = {"url": url, "sha256": digest(body)}
     provenance = DATA / "weekly" / (key + ".json")
     last = read_json(provenance, {})
-    if files == last.get("resources") and digest(output.read_bytes()) == last.get("sha256"):
-        return {"status": "unchanged", "detail": "Both publisher files match the imported edition."}
     result, count, old_count = build(tmp, output)
     keep_coverage(old_count, count, key)
     changed = output.read_bytes() != result
@@ -124,12 +122,13 @@ def boundaries(tmp):
     url = checked_url(resource, hosts)
     archive = download(url, hosts, 96 << 20)
     revised = date.fromisoformat(meta["modifiedDate"][:10])
+    if revised > datetime.now(TAIWAN).date():
+        raise ValueError("Future boundary catalogue revision")
     if revised < source["publisher_updated"]:
         raise ValueError("Boundary catalogue predates the checked-in release")
     checksum = digest(archive)
-    if (unquote(source["resource"]) == unquote(url) and source["sha256"] == checksum
-            and source["publisher_updated"] == revised):
-        return {"status": "unchanged", "detail": "Licence, archive digest and release match."}
+    same_edition = (unquote(source["resource"]) == unquote(url) and source["sha256"] == checksum
+                    and source["publisher_updated"] == revised)
     with ZipFile(io.BytesIO(archive)) as z:
         layer = single([n[:-4] for n in z.namelist() if re.fullmatch(r"TOWN_MOI_\d+\.shp", n, re.I)],
                        "main township layer")
@@ -148,6 +147,9 @@ def boundaries(tmp):
     run(sys.executable, ROOT / "scripts/build-location-boundaries.py", tmp / "source.zip",
         "--source", tmp / "source.toml", "--output", tmp)
     generated = ["location-boundaries.json", "location-districts.js"]
+    if same_edition and all((STATIC / name).is_file() and (STATIC / name).read_bytes() == (tmp / name).read_bytes()
+                            for name in generated):
+        return {"status": "unchanged", "detail": "Verified the archive, licence and both generated boundary files."}
     with preserve_on_error([path] + [STATIC / name for name in generated]):
         for name in generated:
             write(STATIC / name, (tmp / name).read_bytes())
@@ -194,6 +196,8 @@ def address_register(tmp, area):
                     raise ValueError("Duplicate Taichung address edition")
                 editions[month] = row["地圖網址"]
             latest = max(editions)
+            if latest > datetime.now(TAIWAN).date().isoformat()[:7]:
+                raise ValueError("Future Taichung address edition")
             if latest < read_json(index)["edition"]:
                 raise ValueError("Latest address edition predates bundled register")
             resource = checked_url(editions[latest], {"drive.google.com"})
@@ -220,6 +224,8 @@ def address_register(tmp, area):
 
 
 def main():
+    import fcntl
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--report", type=Path, required=True)
     parser.add_argument("--phase", choices=["references", "addresses"], required=True)
@@ -229,13 +235,39 @@ def main():
             if args.phase == "references" else
             {area+"-address-register":(lambda tmp, a=area: address_register(tmp, a))
              for area in ("hsinchu-city", "chiayi-city", "taichung")})
+    successful = {}
     for source, task in jobs.items():
         try:
+            if source == "regional-readings":
+                editions_path = DATA / "weekly/regional-readings.json"
+                old_resources = read_json(editions_path, {}).get("resources", {})
             with tempfile.TemporaryDirectory() as tmp:
                 sources[source] = task(Path(tmp))
+            status = sources[source]["status"]
+            if status in {"changed", "unchanged"}:
+                if source == "regional-readings":
+                    for filename, edition in read_json(editions_path)["resources"].items():
+                        successful[f"{source}/{filename}"] = status == "changed" and old_resources.get(filename) != edition
+                else:
+                    successful[source] = status == "changed"
         except Exception as exc:
             sources[source] = {"status":"failed", "detail":str(exc)}
         print(f"{source}: {sources[source]}", flush=True)
+    if successful:
+        # The two CLI phases share the register. Merge only this phase's successful reads.
+        lock_path = DATA.parent / "target/reference-checks.lock"
+        lock_path.parent.mkdir(parents=True, exist_ok=True)
+        with lock_path.open("a") as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            path = DATA / "weekly/reference-checks.json"
+            checks = read_json(path, {})
+            today = datetime.now(TAIWAN).date().isoformat()
+            for key, adopted in successful.items():
+                entry = checks.setdefault(key, {})
+                entry["checked"] = max(today, entry.get("checked", today))
+                if adopted:
+                    entry["updated"] = max(today, entry.get("updated", today))
+            write(path, json_bytes(checks))
     write(args.report, json_bytes({"sources": sources, "checked_at":stamp()}))
     return int(any(entry["status"] == "failed" for entry in sources.values()))
 

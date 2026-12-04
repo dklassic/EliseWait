@@ -50,6 +50,12 @@ The map labels rows with 15 district names. Its sole **萬里區** row illustrat
 
 **The release uses a manually reviewed inventory.** The site declaration permits attributed reuse of covered city-owned material. A search of all 1,768 entries in the city open-data catalog found no dedicated bin feed. For recurring updates, the bureau lists 循環資源科 at **02-2953-2111 ext. 4016**. Ask for the maintained CSV or GeoJSON behind the public table, a stable placement ID, corrections and closures, the publisher’s revision date and supported download frequency. A review can also compare new city files with the saved records when a revised roster appears. [City reuse declaration](https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpCp.aspx?ddsPageID=POLICY) · [City data catalog](https://data.ntpc.gov.tw/datasets/info) · [Bureau contact](https://www.epd.ntpc.gov.tw/StaticPage/recycling-office1)
 
+The weekly job searches the city’s full machine-readable catalogue for new clothing datasets. Editors can run the placement comparison offline after saving the unfiltered city map and district rosters. Supply one PDF per district with the optional Python package `pypdf` installed, or UTF-8 layout-preserving `.txt` exports. The report identifies conflicting street text, permit numbers with multiple placements, missing districts, unparsed lines and pin differences. It preserves the reviewed inventory until editors resolve those changes. [Published New Taipei catalogue formats](https://data.ntpc.gov.tw/datasets/info)
+
+```sh
+python3 scripts/new_taipei_clothing.py permit-map.html district-rosters --report target/new-taipei-clothing-review.json
+```
+
 ## What can be collected nationally
 
 The Resource Circulation Administration’s public map has a dedicated **舊衣回收箱** category. Its station list contained 13,572 records when checked. Filtering on the category the map uses (`sclass = 8`) yielded 7,025 bin records in 20 jurisdictions, including Taipei. **Outside Taipei, there were 5,818 records in 19 jurisdictions. Hualien and Taitung counties had zero records in this category.** The map supplies a record ID, a placement description, municipality, district and, for most rows, coordinates. This gives local authorities a concrete list to reconcile. [Ministry map with clothing bins selected](https://recycle.moenv.gov.tw/utmap/stations?class=8) · [Public station list used by the map](https://recycle.moenv.gov.tw/utmap/api/Store/IndexList) · [Government guidance for residents](https://www.gov.tw/News_Content_26_656571)

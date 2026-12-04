@@ -39,7 +39,7 @@ The Sources & licenses page lists the items with verified whole-word readings fo
 
 Some modern product names, including LED tubes and toner cartridges, have no verified whole-word entry in the dictionaries reviewed here. Their search suggestions use character readings of written names such as 發光二極體燈管. The Ministry of Environment uses 發光二極體 for LED. The Food and Drug Administration records 白鐵 as a common name for stainless steel, which also allows searches for household items such as 白鐵鍋. [LED terminology](https://recycle1.moenv.gov.tw/sys/Business/ebook/led.aspx) · [Stainless steel terminology](https://www.fda.gov.tw/TC/siteListContent.aspx?id=51204&sid=13694)
 
-To reproduce the table from the downloads reviewed on 2026-12-03, use Python 3.11 or later. The SHA-256 digests are `7f4755f85511d5121b4697307d9624d488e8fa6497122f938b6744793a101a10` for kautian.ods and `0bd70cc35775fada60c2ec134b3179917728e77567af181a22f29347f26083bd` for 四縣腔詞條詞目文字.ods.
+The [weekly edition record](../data/weekly/regional-readings.json) lists both current publisher downloads, their checksums and the digest of the generated character keys. To reproduce that edition locally, download the two files and run the converter with Python 3.11 or later.
 
 ```sh
 python3 scripts/import-regional-readings.py kautian.ods 四縣腔詞條詞目文字.ods > data/search/regional-characters.tsv

@@ -308,6 +308,7 @@ pub fn catalog(reg: &Registry, dir: &Path) -> Result<Value> {
 
 const MAX_BYTES: u64 = 32 * 1024 * 1024;
 struct Download {
+    received_at: Option<String>,
     bytes: Option<Vec<u8>>,
     etag: Option<String>,
     modified: Option<String>,
@@ -328,6 +329,7 @@ fn download(agent: &ureq::Agent, url: &str, previous: &Value) -> Result<Download
             "unexpected 304 without previous data"
         );
         return Ok(Download {
+            received_at: None,
             bytes: None,
             etag: None,
             modified: None,
@@ -364,6 +366,7 @@ fn download(agent: &ureq::Agent, url: &str, previous: &Value) -> Result<Download
         .limit(MAX_BYTES)
         .read_to_vec()?;
     Ok(Download {
+        received_at: Some(Utc::now().to_rfc3339_opts(chrono::SecondsFormat::Secs, true)),
         bytes: Some(bytes),
         etag,
         modified,
@@ -493,15 +496,17 @@ fn import(
             .context("missing live feed policy")?;
         let url = &s.resources[&feed.resource];
         allowed_resource(url, &reg.access[&s.access])?;
-        let bytes = fetch(url, &Value::Null)?
-            .bytes
-            .context("expected a live response")?;
-        return live_health(
+        let response = fetch(url, &Value::Null)?;
+        let bytes = response.bytes.context("expected a live response")?;
+        let checked = response.received_at.as_deref().unwrap_or(stamp);
+        let mut report = live_health(
             &s.adapter,
             &bytes,
-            stamp,
+            checked,
             feed.min_interval_seconds.context("missing feed interval")?,
-        );
+        )?;
+        report["checked_at"] = checked.into();
+        return Ok(report);
     }
     let path = dir.join(format!("{}.json", s.id));
     let previous: Value = match fs::read(&path) {
@@ -783,6 +788,7 @@ mod tests {
     }
     fn sample(value: &str) -> Download {
         Download {
+            received_at: None,
             bytes: Some(value.as_bytes().to_vec()),
             etag: None,
             modified: None,
@@ -852,6 +858,7 @@ mod tests {
                 dir.path(),
                 &|_, _| {
                     Ok(Download {
+                        received_at: None,
                         bytes: Some(encoded.to_vec()),
                         etag: None,
                         modified: None,
@@ -1031,6 +1038,24 @@ mod tests {
         }
         assert_eq!(calls.get(), 0);
         assert_eq!(fs::read_dir(dir).unwrap().count(), 0);
+    }
+    #[test]
+    fn live_health_distinguishes_stale_gps_and_undated_estimates() {
+        let stamp = "2026-12-04T09:00:00Z";
+        let csv =
+            b"lineid,car,time,latitude,longitude\n123,VEHICLE,2026/12/04 08:00:00,25.01,121.48\n";
+        let result = live_health("new_taipei_positions", csv, stamp, 300).unwrap();
+        assert_eq!(result["status"], "no_fresh_observations");
+        assert_eq!(result["fresh"], 0);
+        let position = br#"{"success":true,"data":[{"car":"VEHICLE","linid":"1","time":"2026-12-04 17:00:00","x":120.3,"y":22.9}]}"#;
+        let result = live_health("tainan_positions", position, stamp, 300).unwrap();
+        assert_eq!(result["fresh"], 1);
+        assert!(!result.to_string().contains("VEHICLE"));
+        let empty = br#"{"success":true,"errorCode":0,"data":[]}"#;
+        let result = live_health("kaohsiung_estimates", empty, stamp, 600).unwrap();
+        assert_eq!(result["status"], "valid_empty");
+        assert!(result.get("newest_observation").is_none());
+        assert!(live_health("kaohsiung_estimates", b"{}", stamp, 600).is_err());
     }
     #[test]
     fn gps_health_contains_no_vehicle_rows() {
