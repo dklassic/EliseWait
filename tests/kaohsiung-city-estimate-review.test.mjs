@@ -26,3 +26,10 @@ test("a unique in-service field fix corroborates the same plate and matched visi
     {publication:"15:59:00"}, {stops:[{...stop,days:{recycling:[2]}}]},
   ]) assert.deepEqual(review(change),[]);
 });
+
+test("a printed street segment or multi-lane range cannot anchor or acquire a single-stop estimate", () => {
+  for (const addr of ["測試一至二巷口", "測試路1～7號", "測試路沿線"]) {
+    const segment = {...row, caption:addr};
+    assert.deepEqual(review({stops:[{...stop,addr}],previous:[segment],current:[segment]}),[]);
+  }
+});

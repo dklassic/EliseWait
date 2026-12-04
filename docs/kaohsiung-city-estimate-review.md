@@ -22,6 +22,10 @@ Only 黃埔路與鎮東街口 passed the complete city-key and weekday check on 
 
 Nine named visits match the Ministry's full address, printed pickup minute and Friday general-waste column. The Ministry lists regular plate 942N6. All five full city files assigned 942-N6 to each accepted visit. At 16:23:58 the city GPS reported the vehicle at a distance of 7 m from 二聖二路223號旁巷口, inside its scheduled and forecast 16:23–16:24 window. The preceding 16:22:58 observation fell before the scheduled window. [Ministry route E80620001](https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6091471727&ddsPageID=LINEINFO) · [Qianzhen stop register](https://data.gov.tw/dataset/107866)
 
+## North Fengshan 二, trip 1, Friday recycling
+
+Twelve individually matched visits held the same KEM-1581 assignment in the six complete city files through 16:33:23. The municipal register explicitly lists Friday recycling at each approved stop. At 16:30:51 the GPS placed KEM-1581 10.1 m from 建國路二段51巷口 within its printed 16:30–16:32 service window. A 16:29:51 observation near the same point preceded that window. The subsequent intersection and house-number approvals are limited to their enumerated city forecast keys. [Fengshan stop register](https://data.gov.tw/dataset/107046) · [Dated city and GPS evidence](../data/stop-estimate-reviews/kaohsiung.json)
+
 ## Reproducing the offline review
 
 The checked-in evidence lists the exact approved IDs, forecast windows per visit in city-file order, file SHA-256 digests, named GPS anchors and Ministry source rows. Gzip archive digests in the collector index refer to the uncompressed response bytes. To review a separately held complete archive using the checked-in timetable, run the command below with local paths. It reads no network resources. Previously approved pilots may also satisfy this audit. [Dated evidence](../data/stop-estimate-reviews/kaohsiung.json)
@@ -29,7 +33,7 @@ The checked-in evidence lists the exact approved IDs, forecast windows per visit
 ```sh
 node scripts/review-kaohsiung-city-estimates.mjs \
   "$BASELINE_JSON" 2026-12-04T14:23:13+08:00 "$OBSERVATIONS_ARCHIVE" \
-  2026-12-04T16:24:42.879+08:00
+  2026-12-04T16:33:43.389+08:00
 ```
 
 The independent Ministry weekday crosswalk can be checked against the saved HTML pages with `python3 scripts/review-kaohsiung-weekdays.py "$MINISTRY_HTML_ARCHIVE"`. It checks the original file digests, printed plate, published weekday column, source sequence and city stop identity.

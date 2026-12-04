@@ -46,7 +46,7 @@ export function reviewCityEstimates(stops, baseline, archive, date, through) {
       const service = rows.filter(r => r.days?.[stream]?.includes(weekdayNumber));
       const validated = service.filter(r => {
         if (!r.addr || !r.village || !r.time || !r.end_time || duplicates.get(key(r)).length !== 1 ||
-            r.visit_kind === "segment" || /沿線|沿路收|→|～/.test(r.addr)) return false;
+            r.visit_kind === "segment" || /沿線|沿路收|→|[～~]|[一二三四五六七八九十百千0-9]至[一二三四五六七八九十百千0-9]/.test(r.addr)) return false;
         const plate = reportedGushanVisit(r, stream, cities[0].index)?.plate;
         return !!plate && cities.every(c => exclusiveCityWindow(r, stream, c.index, plate));
       });
