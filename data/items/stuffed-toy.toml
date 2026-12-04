@@ -13,3 +13,7 @@ zh-Hant-TW = ["布偶", "填充玩具", "玩偶"]
 [common_typos]
 en = []
 zh-Hant-TW = []
+
+[taiwanese]
+# Regional vocabulary review · https://tggl.naer.edu.tw/chinese_taiwanese_words?type=word&text=填充玩具
+"窒綿尪仔" = ["that-mî-ang-á"]

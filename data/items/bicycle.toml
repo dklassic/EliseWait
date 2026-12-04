@@ -17,6 +17,14 @@ zh-Hant-TW = []
 [taiwanese]
 "跤踏車" = ["kha-ta̍h-tshia"]
 "鐵馬" = ["thih-bé"]
+# Regional vocabulary review · https://tggl.naer.edu.tw/chinese_taiwanese_words?type=word&text=腳踏車
+"動輪車" = ["tōng-lián-tshia"]
+# Regional vocabulary review · https://sutian.moe.edu.tw/zh-hant/su/967/
+"孔明車" = ["khóng-bîng-tshia"]
+# Regional vocabulary review · https://tggl.naer.edu.tw/chinese_taiwanese_words?type=word&text=腳踏車
+"自輪車" = ["tsū-lián-tshia"]
+# Regional vocabulary review · https://sutian.moe.edu.tw/zh-hant/su/2813/
+"自轉車" = ["tsū-tsuán-tshia"]
 
 [hakka]
 "鐵馬" = ["teed24 ma11"]

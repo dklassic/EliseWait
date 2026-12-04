@@ -15,10 +15,12 @@ en = []
 zh-Hant-TW = []
 
 [taiwanese]
-"襪仔" = ["bue̍h-á"]
+# Regional vocabulary review · https://tggl.naer.edu.tw/chinese_taiwanese_words?type=word&text=襪子
+"襪仔" = ["bue̍h-á", "be̍h-á"]
 
 # 教育部臺灣客語辭典，附錄「服飾部位名稱表」
 # https://hakkadict.moe.edu.tw/appendix/服飾部位名稱表/
+
 [hakka]
 "襪仔" = ["mad2 e31", "mad5 er55"]
 "襪" = ["mad21", "mad2", "mad24"]

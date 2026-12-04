@@ -47,6 +47,8 @@ jobs:
       - run: npm ci
       - name: Build the Cloudflare release
         run: npm run build:cloudflare
+      - name: Verify shared item history and municipal exceptions
+        run: python3 scripts/weekly_update.py validate
       - name: Test browser journeys and direct GPS lifecycle
         run: node --test tests/*.test.mjs
       - name: Exercise the bundled Worker and reminder alarms

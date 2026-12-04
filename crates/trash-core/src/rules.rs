@@ -2,7 +2,7 @@
 use crate::Localized;
 use chrono::NaiveDate;
 use serde::{Deserialize, Serialize};
-use std::{fmt, str::FromStr};
+use std::{borrow::Cow, fmt, str::FromStr};
 
 /// A civil date without a clock or time zone. The browser supplies the date in Taiwan.
 #[derive(Clone, Copy, Debug, Eq, Ord, PartialEq, PartialOrd, Deserialize, Serialize)]
@@ -82,6 +82,16 @@ pub struct Rule {
     pub listed: bool,
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub catalog: bool,
+    /// True only for a reviewed non-truck or mixed handoff represented by "consult".
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub published_handoff: bool,
+    /// The source requires a specialist or prior arrangement for all or a stated
+    /// subset of this item. An ordinary municipal truck handoff alone would fail.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub restricts_pickup: bool,
+    /// Material-only projection, used to compare named municipal records.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub comparison_only: bool,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub district: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -176,6 +186,38 @@ fn bilingual(text: &Localized<String>) -> bool {
     !text.en.trim().is_empty() && !text.zh.trim().is_empty()
 }
 
+#[derive(Clone, Copy, Debug, Eq, Ord, PartialEq, PartialOrd, Serialize)]
+#[serde(rename_all = "kebab-case")]
+pub enum CatalogRelation {
+    Agreement,
+    Exception,
+    LocalOnly,
+    EvidenceOnly,
+}
+
+#[derive(Serialize)]
+pub struct ResolvedRule<'a> {
+    #[serde(flatten)]
+    pub rule: Cow<'a, Rule>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub catalog_relation: Option<CatalogRelation>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub catalog_evidence: Option<&'a Rule>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub item_evidence: Option<&'a Rule>,
+}
+
+impl<'a> ResolvedRule<'a> {
+    fn plain(rule: &'a Rule) -> Self {
+        Self {
+            rule: Cow::Borrowed(rule),
+            catalog_relation: None,
+            catalog_evidence: None,
+            item_evidence: None,
+        }
+    }
+}
+
 impl RuleFile {
     pub fn validate(&self) -> Result<(), String> {
         if self.schema_version != 1 || self.area.trim().is_empty() || self.rule.is_empty() {
@@ -214,6 +256,9 @@ impl RuleFile {
                 || !rule.source_url.starts_with("https://")
             {
                 return Err(invalid("invalid stream, handoff or source"));
+            }
+            if rule.restricts_pickup && (!rule.published_handoff || rule.action_kind != "consult") {
+                return Err(invalid("pickup restriction requires a qualified handoff"));
             }
             if (rule.catalog && rule.action_kind == "pickup" && rule.pickup_stream.is_none())
                 || rule
@@ -285,6 +330,100 @@ impl RuleFile {
         Ok(())
     }
 
+    /// Resolve the published records in scope, then compare each surviving catalog
+    /// variant against the answer its own material, locality and date would receive.
+    pub fn resolve_guidance(&self, query: RuleQuery<'_>) -> Result<Vec<ResolvedRule<'_>>, String> {
+        Ok(self
+            .resolve(query)?
+            .into_iter()
+            .map(|record| {
+                if !record.is_named() {
+                    return ResolvedRule::plain(record);
+                }
+                let scope = RuleQuery {
+                    district: record.district.as_deref().or(query.district),
+                    village: record.village.as_deref().or(query.village),
+                    condition: record.condition.as_deref().or(query.condition),
+                    ..query
+                };
+                let tag = self.material_rule(scope);
+                let local = record
+                    .catalog
+                    .then(|| self.baseline(scope, |r| !r.catalog && !r.comparison_only))
+                    .flatten();
+                if let Some(prior) = local.filter(|r| r.is_named()) {
+                    let against_prior = record.relation(Some(prior));
+                    if matches!(
+                        against_prior,
+                        CatalogRelation::Agreement | CatalogRelation::EvidenceOnly
+                    ) {
+                        let inherited = prior.relation(tag);
+                        let mut result = if matches!(
+                            inherited,
+                            CatalogRelation::Agreement | CatalogRelation::EvidenceOnly
+                        ) {
+                            record.with_evidence(tag.unwrap_or(prior), against_prior)
+                        } else {
+                            // A source adding no new handoff cannot erase an applicable
+                            // local exception, such as a narrower set of collection days.
+                            record.with_evidence(prior, inherited)
+                        };
+                        result.item_evidence = Some(prior);
+                        return result;
+                    }
+                }
+                let baseline = tag.or(local);
+                let relation = record.relation(baseline);
+                if let Some(base) = baseline.filter(|_| {
+                    matches!(
+                        relation,
+                        CatalogRelation::Agreement | CatalogRelation::EvidenceOnly
+                    )
+                }) {
+                    return record.with_evidence(base, relation);
+                }
+                ResolvedRule {
+                    catalog_relation: Some(relation),
+                    ..ResolvedRule::plain(record)
+                }
+            })
+            .collect())
+    }
+
+    /// Applicable material-only answer for a specified source scope and date.
+    pub fn material_rule(&self, query: RuleQuery<'_>) -> Option<&Rule> {
+        self.baseline(query, |r| r.comparison_only)
+    }
+
+    fn baseline(&self, scope: RuleQuery<'_>, choose: impl Fn(&Rule) -> bool) -> Option<&Rule> {
+        let matching: Vec<_> = self
+            .rule
+            .iter()
+            .filter(|rule| {
+                choose(rule)
+                    && rule.applies(scope, self.covers_subareas)
+                    && rule
+                        .district
+                        .as_deref()
+                        .is_none_or(|s| Some(s) == scope.district)
+                    && rule
+                        .village
+                        .as_deref()
+                        .is_none_or(|s| Some(s) == scope.village)
+                    && rule
+                        .condition
+                        .as_deref()
+                        .is_none_or(|s| Some(s) == scope.condition)
+            })
+            .collect();
+        let mut best = matching
+            .iter()
+            .copied()
+            .filter(|candidate| !matching.iter().any(|r| r.supersedes(candidate, scope)));
+        let first = best.next();
+        first.filter(|_| best.next().is_none())
+    }
+
     /// Return all viable answers in publisher order. An unknown condition or subdivision
     /// can leave several candidates; the client can ask for the missing detail.
     pub fn resolve(&self, query: RuleQuery<'_>) -> Result<Vec<&Rule>, String> {
@@ -297,7 +436,7 @@ impl RuleFile {
         let candidates: Vec<_> = self
             .rule
             .iter()
-            .filter(|rule| rule.applies(query, self.covers_subareas))
+            .filter(|rule| !rule.comparison_only && rule.applies(query, self.covers_subareas))
             .collect();
         Ok(candidates
             .iter()
@@ -308,6 +447,150 @@ impl RuleFile {
 }
 
 impl Rule {
+    pub fn is_named(&self) -> bool {
+        !self.comparison_only
+            && (self.catalog
+                || self.guide_choice.is_none()
+                || self.listed
+                    && !self
+                        .guide_choice
+                        .as_deref()
+                        .unwrap_or("")
+                        .starts_with("national-"))
+    }
+
+    fn relation(&self, baseline: Option<&Rule>) -> CatalogRelation {
+        use CatalogRelation::{Agreement, EvidenceOnly, Exception, LocalOnly};
+
+        let classified = self.stream != "check";
+        let handoff = self.action_kind != "consult";
+        let excludes_recycling = self.official_status.as_deref() == Some("不可回收");
+        if !(classified || handoff || self.published_handoff || excludes_recycling) {
+            return EvidenceOnly;
+        }
+        let Some(base) = baseline else {
+            return LocalOnly;
+        };
+        let base_classified = base.stream != "check";
+        let base_handoff = base.action_kind != "consult";
+        let base_excludes_recycling = base.official_status.as_deref() == Some("不可回收");
+        if classified && base_classified && self.stream != base.stream
+            || excludes_recycling && base.stream == "recycling"
+            || base_excludes_recycling && self.stream == "recycling"
+        {
+            return Exception;
+        }
+        if self.restricts_pickup && base.action_kind == "pickup"
+            || base.restricts_pickup && self.action_kind == "pickup"
+        {
+            return Exception;
+        }
+        let pickup = |rule: &Rule| {
+            rule.pickup_stream
+                .as_ref()
+                .unwrap_or(&rule.stream)
+                .to_owned()
+        };
+        if handoff && base_handoff {
+            if self.action_kind == "components" && base.action_kind == "pickup" {
+                // Separating parts only changes a known truck assignment when a part
+                // must use a different service.
+                let truck = pickup(base);
+                if self.steps.iter().any(|step| {
+                    step.action_kind != "consult"
+                        && (step.action_kind != "pickup"
+                            || step.pickup_stream.as_deref() != Some(&truck))
+                }) {
+                    return Exception;
+                }
+            } else if self.action_kind != base.action_kind
+                || self.action_kind == "pickup" && pickup(self) != pickup(base)
+            {
+                return Exception;
+            }
+        }
+        let mut adds_steps = false;
+        if self.action_kind == "components" && base.action_kind == "components" {
+            for step in &self.steps {
+                let same_part = base
+                    .steps
+                    .iter()
+                    .find(|prior| prior.label.zh == step.label.zh);
+                if same_part.is_some_and(|prior| {
+                    step.action_kind != "consult"
+                        && prior.action_kind != "consult"
+                        && (step.action_kind != prior.action_kind
+                            || step.action_kind == "pickup"
+                                && step.pickup_stream != prior.pickup_stream)
+                }) {
+                    return Exception;
+                }
+                adds_steps |= same_part.is_none()
+                    || same_part.is_some_and(|prior| {
+                        step.action_kind != "consult" && prior.action_kind == "consult"
+                    });
+            }
+        }
+        if self.action_kind == "pickup"
+            && base.action_kind == "pickup"
+            && !self.days.is_empty()
+            && base.days.iter().any(|day| !self.days.contains(day))
+        {
+            // Following a weekday offered by the guide would miss the local service.
+            return Exception;
+        }
+        let adds_days =
+            !self.days.is_empty() && self.days.iter().any(|day| !base.days.contains(day));
+        let adds_link = !matches!(self.action_kind.as_str(), "pickup" | "components")
+            && self.action_url != self.source_url
+            && self.action_url != base.action_url;
+        if classified && !base_classified
+            || excludes_recycling && !base_classified && !base_excludes_recycling
+            || handoff && !base_handoff
+            || self.published_handoff && !base_handoff && !base.published_handoff
+            || self.restricts_pickup && !base.restricts_pickup && !base_handoff
+            || self.action_kind == "components" && base.action_kind != "components"
+            || adds_steps
+            || adds_days
+            || adds_link && !base_handoff
+        {
+            // The municipality fills an open question or supplies a further option.
+            // Wording and publication URLs do not establish incompatible handoffs.
+            LocalOnly
+        } else if !classified && !handoff && !excludes_recycling && base_handoff {
+            EvidenceOnly
+        } else {
+            Agreement
+        }
+    }
+
+    fn with_evidence<'a>(&'a self, base: &Rule, relation: CatalogRelation) -> ResolvedRule<'a> {
+        let mut rule = base.clone();
+        rule.comparison_only = false;
+        rule.catalog = self.catalog;
+        rule.source_name.clone_from(&self.source_name);
+        if self.condition.is_some() {
+            rule.condition.clone_from(&self.condition);
+            rule.condition_names.clone_from(&self.condition_names);
+        }
+        if self.district.is_some() {
+            rule.district.clone_from(&self.district);
+        }
+        if self.village.is_some() {
+            rule.village.clone_from(&self.village);
+        }
+        rule.effective_from = rule.effective_from.max(self.effective_from);
+        if let Some(end) = self.effective_to {
+            rule.effective_to = Some(rule.effective_to.map_or(end, |base_end| base_end.min(end)));
+        }
+        ResolvedRule {
+            rule: Cow::Owned(rule),
+            catalog_relation: Some(relation),
+            catalog_evidence: Some(self),
+            item_evidence: None,
+        }
+    }
+
     fn applies(&self, query: RuleQuery<'_>, parent_coverage: bool) -> bool {
         let matches =
             |scope: Option<&str>, asked: Option<&str>| scope.zip(asked).is_none_or(|(a, b)| a == b);
@@ -336,6 +619,20 @@ impl Rule {
             return false;
         }
         let narrower_scope = self.district != broader.district || self.village != broader.village;
+        // A confirmation link supplies no disposal verdict and cannot replace
+        // existing publisher instructions simply because its guide date changed.
+        if broader.guide_choice.as_deref() == Some("local-confirmation")
+            && self.catalog
+            && self.condition == broader.condition
+        {
+            return true;
+        }
+        if self.guide_choice.as_deref() == Some("local-confirmation")
+            && broader.catalog
+            && self.condition == broader.condition
+        {
+            return false;
+        }
         // A dated city catalog replaces the old citywide answer only in the
         // same scope. Other conditions stay available until the resident chooses.
         if !narrower_scope && self.catalog != broader.catalog {

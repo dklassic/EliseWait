@@ -305,7 +305,7 @@ label = { zh-Hant-TW = "塑膠瓶罐", en = "Plastic bottles and containers" }
 guidance = { zh-Hant-TW = "確認容器材質為 PET、PS、PVC、PE、PP 等項目，倒空後交資源回收車。", en = "Empty containers made of the listed PET, PS, PVC, PE or PP plastics and give them to the recycling truck." }
 source_url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx?pagen=11"
 stream = "recycling"
-match_tags = ["plastic-bottles", "plastic-trays"]
+match_tags = ["plastic-bottles"]
 
 [[choice]]
 id = "household-items"

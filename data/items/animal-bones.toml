@@ -13,3 +13,11 @@ zh-Hant-TW = ["雞骨頭", "豬骨", "牛骨", "排骨骨頭"]
 [common_typos]
 en = []
 zh-Hant-TW = []
+
+[taiwanese]
+# Regional vocabulary review · https://sutian.moe.edu.tw/zh-hant/su/2712/
+"肉骨" = ["bah-kut"]
+
+[hakka]
+# Regional vocabulary review · https://hakkadict.moe.edu.tw/resource_download/
+"豬骨頭" = ["zu24 gud2 teu11", "zhu53 gud5 teu55", "zhu33 gud21 teu113", "zhu11 gud2 teu55", "zhi11 gud24 teu53"]

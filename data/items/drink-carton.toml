@@ -13,3 +13,7 @@ zh-Hant-TW = ["利樂包", "飲料鋁箔包"]
 [common_typos]
 en = []
 zh-Hant-TW = []
+
+[hakka]
+# Regional vocabulary review · https://elearning.hakka.gov.tw/hakka/mooc/new_vocabulary.php?type=8&word=鋁箔包
+"阿路米包" = ["aˊ lu miˋ bauˊ", "a+ lu+ miˊ bauˋ", "a+ luˋ mi^ bau+", "aˇ luˊ miˋ bauˇ", "aˇ lu mi^ bauˇ"]

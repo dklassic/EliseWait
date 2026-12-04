@@ -16,3 +16,9 @@ zh-Hant-TW = []
 
 [taiwanese]
 "白飯" = ["pe̍h-pn̄g"]
+# Regional vocabulary review · https://sutian.moe.edu.tw/zh-hant/su/5760/
+"凊飯" = ["tshìn-pn̄g"]
+
+[hakka]
+# Regional vocabulary review · https://hakkadict.moe.edu.tw/resource_download/
+"冷飯" = ["lang24 fan55", "lang53 pon33", "len33 pon53", "len11 pon24", "len11 pon55"]

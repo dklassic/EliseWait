@@ -13,3 +13,13 @@ zh-Hant-TW = ["蔬菜葉", "菜根"]
 [common_typos]
 en = []
 zh-Hant-TW = []
+
+[taiwanese]
+# Regional vocabulary review · https://sutian.moe.edu.tw/zh-hant/su/13802/
+"菜葉仔" = ["tshài-hio̍h-á"]
+# Regional vocabulary review · https://sutian.moe.edu.tw/zh-hant/su/1847/
+"菜甲" = ["tshài-kah"]
+
+[hakka]
+# Regional vocabulary review · https://hakkadict.moe.edu.tw/resource_download/
+"菜蓋" = ["coi55 hab2", "coi11 hab5", "coi53 hab21", "coi53 hab2", "coi31 hab24"]

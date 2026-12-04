@@ -55,6 +55,12 @@ class ProposalTest(unittest.TestCase):
         with patch.object(weekly, 'steps', return_value=jobs), patch.object(weekly, 'validate') as validate, redirect_stdout(io.StringIO()):
             if fails_validation:
                 validate.side_effect = ValueError('Broken snapshot')
+            else:
+                validate.return_value = {
+                    'sources': 22, 'total': 300, 'taiwanese': 80, 'hakka': 60,
+                    'local_evidence': {'exception': 1},
+                    'changes': {'added': ['new-item'], 'changed': [], 'retained_after_withdrawal': []},
+                }
             self.assertEqual(weekly.run(), 1)
         return json.loads((self.target / 'weekly-report.json').read_bytes())
 
@@ -62,6 +68,7 @@ class ProposalTest(unittest.TestCase):
         report = self.run_sources()
         self.assertTrue(report['validated'])
         self.assertEqual(report['failed_steps'], ['Source unavailable'])
+        self.assertEqual(report['sections']['Shared item catalog']['all municipalities']['added'], 1)
         self.assertEqual(report['sections']['Source unavailable']['importer']['status'], 'failed')
         self.assertEqual(report['sections']['Validated source']['good']['status'], 'changed')
         self.excluded.write_text('local-only edit\n')

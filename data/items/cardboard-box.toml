@@ -16,6 +16,10 @@ zh-Hant-TW = []
 
 [taiwanese]
 "紙盒" = ["tsuá-a̍p"]
+# Regional vocabulary review · https://sutian.moe.edu.tw/zh-hant/su/6502/
+"紙箱仔" = ["tsuá-siunn-á"]
 
 [hakka]
 "紙箱" = ["zhi24 siong53", "zhi31 siong33", "zhi53 siong11", "zhi31 siong11"]
+# Regional vocabulary review · https://hakkadict.moe.edu.tw/resource_download/
+"紙箱仔" = ["zii31 xiong24 e31"]

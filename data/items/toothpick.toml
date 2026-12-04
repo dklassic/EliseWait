@@ -13,3 +13,15 @@ zh-Hant-TW = ["木牙籤", "竹牙籤"]
 [common_typos]
 en = []
 zh-Hant-TW = []
+
+[taiwanese]
+# Regional vocabulary review · https://sutian.moe.edu.tw/zh-hant/su/11589/
+"齒戳仔" = ["khí-thok-á"]
+
+[hakka]
+# Regional vocabulary review · https://hakkadict.moe.edu.tw/resource_download/
+"牙籤" = ["nga53 ciam11"]
+# Regional vocabulary review · https://hakkadict.moe.edu.tw/resource_download/
+"牙刺仔" = ["nga11 qiug2 e31", "nga55 ciug5 er55", "nga55 ciug2 er53"]
+# Regional vocabulary review · https://hakkadict.moe.edu.tw/resource_download/
+"牙刺" = ["nga113 ciug21"]

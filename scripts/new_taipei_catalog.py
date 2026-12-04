@@ -18,6 +18,49 @@ def read_json(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def preserve_bag_condition(rule):
+    # This physical identity includes dirty shopping bags. Both directory
+    # headwords expressly describe only clean bags.
+    if rule["item"] == "plastic-bag" and not rule.get("condition") and rule["source_name"] in {
+        "乾淨塑膠袋", "乾淨塑膠袋、乾淨黑色塑膠袋",
+    }:
+        rule.update(condition="clean", condition_names=bilingual(rule["source_name"], "Clean plastic bags"))
+
+
+# These publisher directions require special handling even though their directory
+# action is "consult". An optional dealer or recycling-centre return is compatible
+# with a material rule that already specifies municipal pickup.
+SPECIALIST_DIRECTIONS = {
+    "為事業廢棄物，請自行委託合法的清除處理業者清運處理。",
+    "為裝潢廢棄物，應由施工廠商或合格的清除業者進行清除。",
+    "玻璃水晶燈(Glass crystal chandeliers)為裝潢廢棄物，應由施工廠商或合格的清除業者進行清除。",
+    "委託合法公民營廢棄物清除處理業者收運。",
+    "請交由生產或販賣業者逆向回收。",
+    "為逆向回收物，非公告應回收物，請交由生產或販賣業者逆向回收。",
+    "為逆向回收物，非公告應回收物，請交由生產或販賣業者逆向回收，或是二手再利用。",
+    "為逆向回收物，非公告應回收物，請洽詢領取砂包之原單位進行回收處理。",
+    "非公告應回收物，請交由生產或販賣業者逆向回收。",
+    "非公告應回收物，請交由生產或販賣業者逆向回收，或是二手再利用。",
+    "為逆向回收物，請交由生產或販賣業者逆向回收。易自燃，請與其他物品、資收物分開儲放，以免引起火災。",
+    "交原販賣業者逆向回收。若業者拒收，可洽消防器材商家。",
+    "胰島素針具交回原醫療院所，減害計畫針具交指定藥局或衛生所。大量醫療廢棄物交清除機構，清潔隊不代收。",
+    "為不可回收物品亦無法焚化，請優先二手再利用、二手家具拍賣或洽詢本局幸福小站是否有媒合需求。如無法再利用，請自行委託合格的清除業者清運處理。",
+}
+
+
+def restricts_pickup(directions, district=None):
+    text = directions.strip()
+    if text in SPECIALIST_DIRECTIONS:
+        return True
+    if any(phrase in text for phrase in ("大型電器請事先預約收運", "若體積較大，請於丟出前先與清潔隊約定時間收運",
+                                         "若體積較大，請於丟出前與清潔隊約定時間收運")):
+        return True
+    # Changhua's county row names both accepting and declining towns. Only a
+    # selected district within the explicitly declining group has this restriction.
+    excluded, sep, _ = text.partition("不收運。")
+    return bool(district and sep and district in excluded.split("、"))
+
+
 def review_digest(row):
     """A change to the city's meaning or linked directions requires bilingual review."""
     fields = [row[k] for k in ("classification", "recycling_status", "disposal_guidance")]
@@ -150,6 +193,12 @@ def build_overlay(root, base_items, area):
         rule.update(stream=stream, action_kind=kind, action_url=action_url, instructions=bilingual(zh_text, en_text),
                     official_status=row["recycling_status"], official_category=row["classification"],
                     official_category_en=classes[row["classification"]])
+        if kind == "consult":
+            # The reviewed guidance or reminder explicitly gives alternative or
+            # specialist handling. A withdrawn/unreviewed row above has no such claim.
+            rule["published_handoff"] = True
+            if restricts_pickup(advice) or restricts_pickup(reminder):
+                rule["restricts_pickup"] = True
         for key in ("pickup_stream", "steps"):
             if reviewed_action.get(key):
                 rule[key] = reviewed_action[key]
@@ -168,6 +217,7 @@ def build_overlay(root, base_items, area):
             if counts[item_id] > 1:
                 key = hashlib.sha256(name.encode()).hexdigest()[:12]
                 variant.update(condition="source-" + key, condition_names=bilingual(name, bindings[name]["en"]))
+            preserve_bag_condition(variant)
             expanded.append(variant)
     return {"area": area["id"], "reviewed": max(r["effective_from"] for r in rules),
             "items": list(items.values()), "rules": expanded, "coverage": coverage}

@@ -16,3 +16,21 @@ zh-Hant-TW = []
 
 [taiwanese]
 "奶帕仔" = ["ling-phè-á", "ni-phè-á"]
+
+[hakka]
+# Regional vocabulary review · https://hakkadict.moe.edu.tw/resource_download/
+"奶袢仔" = ["nen55 pan55 e31", "nen53 pan53 er53"]
+# Regional vocabulary review · https://hakkadict.moe.edu.tw/resource_download/
+"奶褡仔" = ["nen55 dab2 e31", "nen53 dab2 er53"]
+# Regional vocabulary review · https://hakkadict.moe.edu.tw/resource_download/
+"奶裌仔" = ["nen55 gab2 e31", "nen11 gab5 er55", "nen53 gab2 er53", "neen11 gab24 a53"]
+# Regional vocabulary review · https://hakkadict.moe.edu.tw/resource_download/
+"奶袢" = ["nen53 pan53"]
+# Regional vocabulary review · https://hakkadict.moe.edu.tw/resource_download/
+"奶姑帕" = ["nen53 gu33 pa53"]
+# Regional vocabulary review · https://hakkadict.moe.edu.tw/resource_download/
+"奶裌" = ["nen53 gab21"]
+# Regional vocabulary review · https://hakkadict.moe.edu.tw/resource_download/
+"奶帕" = ["neen11 pa31"]
+# Regional vocabulary review · https://hakkadict.moe.edu.tw/resource_download/
+"肚幧" = ["du31 ceu11"]

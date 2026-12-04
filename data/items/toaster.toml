@@ -13,3 +13,7 @@ zh-Hant-TW = ["烤吐司機", "烤土司機"]
 [common_typos]
 en = []
 zh-Hant-TW = []
+
+[taiwanese]
+# Regional vocabulary review · https://tggl.naer.edu.tw/chinese_taiwanese_words?type=word&text=烤麵包機
+"烘麭機" = ["hang-pháng-ki"]

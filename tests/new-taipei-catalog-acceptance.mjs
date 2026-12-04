@@ -17,22 +17,22 @@ function search(value) {
 try {
   const catalog = await (await fetch("/data/new-taipei-items.json")).json();
   const baseline = await (await fetch("/data/search.json")).json();
-  const merged = new Map([...baseline.items, ...catalog.items].map(item => [item.id,item]));
+  const merged = new Map(baseline.items.map(item => [item.id,item]));
   const fold = value => value.normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]+/gu," ").trim();
   const terms = new Map([...merged].map(([id,item]) =>
     [id,new Set([item.names["zh-Hant-TW"], ...item.aliases["zh-Hant-TW"]].map(fold))]));
   const guide = await (await fetch("/data/guide.json")).json();
   const city = guide.areas.find(area => area.id === "new-taipei");
-  const {file} = municipalRules(guide, city, catalog.rules);
+  const {file} = municipalRules(guide, city, catalog.evidence);
   const byItem = Map.groupBy(file.rule, rule => rule.item);
   const reached = new Set();
   await init();
-  for (const rule of catalog.rules) {
+  for (const rule of catalog.evidence) {
     assert(merged.has(rule.item), "Unknown catalog item " + rule.item);
     if (!terms.get(rule.item).has(fold(rule.source_name))) continue;
     const selected = JSON.parse(resolve_rules(JSON.stringify({...file,rule:byItem.get(rule.item)}),
       city.id, rule.item, rule.effective_from, undefined, undefined, rule.condition));
-    if (selected.some(r => r.catalog && r.source_name === rule.source_name)) reached.add(rule.source_name);
+    if (selected.some(r => (r.catalog_evidence || (r.catalog && r))?.source_name === rule.source_name)) reached.add(rule.source_name);
   }
   for (const name of catalog.coverage.published) assert(reached.has(name), "Unreachable source row " + name);
   await until(() => $("#matches [data-item]")?.dataset.item === "ntpc-desk-lamp", "Exact ordinary desk lamp");
@@ -54,7 +54,7 @@ try {
     await $("#answer img").decode();
     assert($("#answer img").naturalWidth > 0 && $("#answer a[href*='/Upload/']"), "Source link and decoded thumbnail");
   }
-  const multi = catalog.rules.find(rule => rule.photos?.length === 3);
+  const multi = catalog.evidence.find(rule => rule.photos?.length === 3);
   assert(multi, "Multi-photo item missing");
   location.hash = "#guide?area=new-taipei&item=" + multi.item + (multi.condition ? "&condition=" + multi.condition : "");
   await until(() => $("#answer").querySelectorAll("a[href*='/Upload/']").length === 3, "All three original photo links");
@@ -64,11 +64,17 @@ try {
   await until(() => $("#query").value === "LED檯燈" && !$("#answer h2"), "Taipei lookup");
   assert($("#matches [data-item='ntpc-led-desk-lamp']"), "Taipei LED lamp source match");
   location.hash = "#guide?area=keelung&lang=en&item=ntpc-led-desk-lamp";
-  await until(() => $("#answer a[href*='area=new-taipei']") && !$("#answer .badge"), "Out-of-area deep link");
+  await until(() => $("#answer h2")?.textContent === "LED desk lamp" && $("#answer .badge"), "Shared lamp in Keelung");
+  assert(!$("#answer a[href*='recycle.ntpc.gov.tw']"), "New Taipei disposal rule leaked into Keelung");
+  location.hash = "#guide?area=keelung&lang=en&query=LED檯燈";
+  await until(() => $("#matches [data-item='ntpc-led-desk-lamp']") && !$("#answer h2"), "Shared lamp search in Keelung");
+  location.hash = "#guide?area=keelung&lang=en&item=ntpc-trousers";
+  await until(() => new URLSearchParams(location.hash.split("?")[1]).get("item") === "trousers"
+    && $("#answer h2")?.textContent === merged.get("trousers").names.en, "An old New Taipei bookmark opens the shared item");
   await navigator.serviceWorker.ready;
   await until(() => navigator.serviceWorker.controller, "Service worker control");
   assert(await caches.match("/data/new-taipei-items.json"), "Text guide missing from installation cache");
-  const thumb = catalog.rules.find(rule => rule.item === "ntpc-led-desk-lamp").photos[0].thumbnail;
+  const thumb = catalog.evidence.find(rule => rule.item === "ntpc-led-desk-lamp").photos[0].thumbnail;
   assert(!(await caches.match(thumb)), "Reference image was cached at installation");
   await fetch("/__offline", {method:"POST"});
   const frame = document.createElement("iframe");

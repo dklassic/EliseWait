@@ -13,3 +13,7 @@ zh-Hant-TW = ["塑膠保鮮膜", "食物保鮮膜"]
 [common_typos]
 en = []
 zh-Hant-TW = []
+
+[taiwanese]
+# Regional vocabulary review · https://www.taigitv.org.tw/taigi-words/820
+"保鮮膜" = ["pó-sian-mo̍oh"]

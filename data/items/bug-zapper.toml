@@ -13,3 +13,7 @@ zh-Hant-TW = ["滅蚊燈", "電蚊燈"]
 [common_typos]
 en = []
 zh-Hant-TW = []
+
+[hakka]
+# Regional vocabulary review · https://elearning.hakka.gov.tw/hakka/mooc/new_vocabulary.php?type=8&word=捕蚊燈
+"電蚊燈" = ["tien munˊ denˊ", "tien+ munˋ denˋ", "tienˋ mun+ den+", "tienˊ munˇ denˇ", "teen munˇ denˇ"]

@@ -9,28 +9,46 @@ const assert = {
 };
 
 let guide, items;
-function municipality(areaId) {
-  const { file, choices } = municipalRules(guide, guide.areas.find(a => a.id === areaId));
+const municipalities = new Map();
+const municipality = id => municipalities.get(id);
+
+async function loadMunicipality(area) {
+  const catalog = await (await fetch("/" + area.item_catalog)).json();
+  assert.equal(catalog.area, area.id);
+  assert.ok(catalog.evidence.length, area.id + " has no published item evidence");
+  const { file, choices } = municipalRules(guide, area, catalog.evidence);
+  const publication = [file.reviewed, catalog.reviewed].sort().at(-1);
   const rows = Map.groupBy(file.rule, row => row.item);
-  return { choices, resolve(item, district, condition, date = "2026-12-03") {
-    const subset = { ...file, rule: rows.get(item) };
-    return JSON.parse(resolve_rules(JSON.stringify(subset), areaId, item, date, district, undefined, condition));
-  } };
+  const citySources = new Set(catalog.evidence.map(row => row.source_url));
+  municipalities.set(area.id, { choices, citySources, resolve(item, district, condition, date = publication) {
+    const subset = { ...file, rule: rows.get(item) || [] };
+    return JSON.parse(resolve_rules(JSON.stringify(subset), area.id, item, date, district, undefined, condition));
+  } });
 }
 
 function auditCatalog() {
   assert.equal(guide.areas.length, 22);
   const coverage = {};
   for (const area of guide.areas) {
-    const evidence = { named: 0, inferred: 0, national: 0, confirmationOnly: [], conditional: 0 };
+    const evidence = { named: 0, inferred: 0, national: 0, confirmation: 0, conditional: 0 };
     coverage[area.id] = evidence;
-    const { resolve, choices } = municipality(area.id);
+    const { resolve, choices, citySources } = municipality(area.id);
     for (const item of items) {
       const label = area.id + "/" + item.id;
       const matches = resolve(item.id);
       assert.ok(matches.length, label);
       for (const row of matches) {
-        assert.ok(guide.source_records[row.source_url], label + " source");
+        assert.ok(guide.source_records[row.source_url] || citySources.has(row.source_url), label + " source");
+        if (row.catalog) {
+          const publisher = row.catalog_evidence || row;
+          assert.ok(citySources.has(publisher.source_url), label + " used evidence from another catalog");
+        }
+        for (const source of [row.catalog_evidence, row.item_evidence].filter(Boolean)) {
+          assert.ok(citySources.has(source.source_url) || guide.source_records[source.source_url], label + " evidence");
+        }
+        if (row.catalog_relation === "agreement" || row.catalog_relation === "evidence-only" && row.guide_choice) {
+          assert.ok(row.catalog_evidence, label + " missing supporting record");
+        }
         assert.ok(row.instructions.en && row.instructions["zh-Hant-TW"], label);
         if (row.guide_choice) {
           assert.equal(row.source_url, choices.get(row.guide_choice).source_url, label);
@@ -39,10 +57,10 @@ function auditCatalog() {
         }
       }
       const local = matches.filter(row => !row.guide_choice?.startsWith("national-"));
-      if (local.some(row => !row.guide_choice || row.listed)) evidence.named++;
+      if (matches.every(row => row.guide_choice === "local-confirmation")) evidence.confirmation++;
+      else if (matches.some(row => row.catalog_relation || row.listed)) evidence.named++;
       else if (local.length) evidence.inferred++;
       else evidence.national++;
-      if (matches.every(row => row.stream === "check")) evidence.confirmationOnly.push(item.id);
       if (matches.some(row => row.condition || row.district || row.village)) evidence.conditional++;
       const districts = matches.some(row => row.district) ? Object.keys(districtsForArea(area.id)) : [undefined];
       for (const district of districts) {
@@ -68,7 +86,8 @@ function auditExceptions() {
   assert.ok(keelung.guide_choice && !keelung.listed);
   const hualien = municipality("hualien").resolve("guava")[0];
   assert.equal(hualien.stream, "food");
-  assert.ok(hualien.listed);
+  assert.equal(hualien.catalog_relation, "agreement");
+  assert.ok(hualien.guide_choice && hualien.catalog_evidence.listed, "Hualien guava needs both its material rule and the named city record");
   const changhua = municipality("changhua");
   assert.deepEqual(changhua.resolve("suitcase", "員林市").map(r => r.stream), ["recycling"]);
   assert.deepEqual(changhua.resolve("suitcase", "彰化市").map(r => r.stream), ["general"]);
@@ -78,6 +97,10 @@ function auditExceptions() {
   const taoyuan = municipality("taoyuan");
   assert.deepEqual(taoyuan.resolve("plastic-bag").map(r => r.condition).sort(), ["clean", "dirty"]);
   assert.equal(taoyuan.resolve("plastic-bag", undefined, "dirty")[0].stream, "general");
+  const ntpc = municipality("new-taipei");
+  const clean = ntpc.resolve("plastic-bag", undefined, "clean");
+  assert.ok(clean.some(r => r.source_name === "乾淨塑膠袋、乾淨黑色塑膠袋" && r.stream === "recycling"));
+  assert.ok(ntpc.resolve("plastic-bag", undefined, "dirty").every(r => r.source_name !== "乾淨塑膠袋、乾淨黑色塑膠袋"));
   const taipei = municipality("taipei");
   assert.equal(taipei.resolve("bamboo-shoot-husk")[0].guide_choice, undefined);
   assert.deepEqual(taipei.resolve("bamboo-shoot-husk", undefined, undefined, "2025-12-31"), []);
@@ -158,8 +181,7 @@ async function auditTagBrowsing(until) {
   get('#browse [data-item="guava"]').click();
   await until(() => get("#answer .badge")?.textContent === "Food scraps", "Hualien listed verdict");
   assert.ok(get('#answer [data-tags="guide"] a'));
-  assert.ok(!get('#answer [data-tags="matched"]'), "listed verdict was attributed to tag inference");
-  assert.ok(!get('#answer [data-tags="shared"]'), "listed verdict was attributed to a shared characteristic");
+  assert.ok(get('#answer [data-tags="matched"]'), "Hualien's listed guava confirms the tag-driven produce rule");
   location.hash = shared.hash;
   await until(() => get('#browse [data-item="guava"]') && get("#browse-tag")?.value === tag, "reopened filtered link");
   get("#browse .tag-related summary").click();
@@ -183,6 +205,7 @@ try {
   await init();
   guide = await (await fetch("/data/guide.json")).json();
   ({ items } = await (await fetch("/data/search.json")).json());
+  await Promise.all(guide.areas.map(loadMunicipality));
   const coverage = auditCatalog();
   auditExceptions();
   await auditInterface();

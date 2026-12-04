@@ -4,9 +4,10 @@ from copy import deepcopy
 from datetime import date
 from hashlib import sha256
 import json
+import re
 from urllib.parse import quote, unquote, urlsplit
 
-from new_taipei_catalog import LANG, bilingual, item_aliases, search_key
+from new_taipei_catalog import LANG, bilingual, item_aliases, preserve_bag_condition, restricts_pickup, search_key
 from municipal_catalog_photos import HOSTS, INLINE
 
 FIRST_REVIEW = "2026-12-04"
@@ -175,6 +176,19 @@ def municipal_variants(groups):
     return result
 
 
+def qualified_handoff(instructions):
+    # Some directories give multiple destinations or require a special service.
+    # This only recognizes a constraint: never guess a single truck from that prose.
+    if re.search(r"(?:請|須|應|需|建議)(?:優先|自行|先行|先|另行|另外|直接)?"
+                 r"(?:委託|預約|交由(?:原|販賣|銷售|經銷|合法|專業)|逆向回收|送交(?:醫療|藥局))"
+                 r"|(?:洽|聯絡|聯繫)[^。，；]{0,24}(?:預約|約定|安排清運|辦理回收)"
+                 r"|(?:由專車收運|經現場人員判定|依法委託|交由[^。，；]{0,12}逆向回收|交回原廠)",
+                 instructions):
+        return True
+    destinations = re.findall(r"(?:交付|交給|交由|交)(?:給)?(?:清潔隊)?(垃圾車|資源回收車|回收車|資收車)", instructions)
+    return "垃圾車" in destinations and any(d != "垃圾車" for d in destinations)
+
+
 def build_municipal_overlay(root, area, known, names, dates, inline_checks):
     code = area["id"]
     data = root / "data"
@@ -256,6 +270,12 @@ def build_municipal_overlay(root, area, known, names, dates, inline_checks):
                         "instructions": bilingual(advice, english)}
                 if not scope.get("instructions_en") or advice != scope["instructions"] and not row.get("channels_en"):
                     rule["source_language_note"] = True
+                if action == "consult" and (qualified_handoff(scope["instructions"])
+                                            or (scope is row and row.get("district_rules"))):
+                    rule["published_handoff"] = True
+                if action == "consult" and restricts_pickup(scope["instructions"], district):
+                    rule["published_handoff"] = True
+                    rule["restricts_pickup"] = True
                 if action == "pickup":
                     rule["pickup_stream"] = handoff
                 if district:
@@ -267,5 +287,7 @@ def build_municipal_overlay(root, area, known, names, dates, inline_checks):
                     add(branch, district)
             groups[ident].append((variant_rules, row))
     rules = municipal_variants(groups)
+    for rule in rules:
+        preserve_bag_condition(rule)
     return {"area": code, "reviewed": max(r["effective_from"] for r in rules),
             "items": list(items.values()), "rules": rules, "source_count": len(rows)}

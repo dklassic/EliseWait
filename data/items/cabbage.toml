@@ -16,6 +16,8 @@ zh-Hant-TW = []
 
 [taiwanese]
 "高麗菜" = ["ko-lê-tshài"]
+# Regional vocabulary review · https://sutian.moe.edu.tw/zh-hant/su/18012/
+"包心菜" = ["pau-sim-tshài"]
 
 [hakka]
 "菠麗菜" = ["bo24 li11 coi55", "bo53 li55 coi11", "bo33 li113 coi53"]

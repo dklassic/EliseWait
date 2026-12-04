@@ -16,6 +16,8 @@ zh-Hant-TW = []
 
 [taiwanese]
 "梨仔" = ["lâi-á"]
+# Regional vocabulary review · https://sutian.moe.edu.tw/zh-hant/su/1050/
+"水梨仔" = ["tsuí-lâi-á"]
 
 [hakka]
 "梨仔" = ["li11 e31", "li55 er55", "li55 er53"]

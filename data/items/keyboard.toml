@@ -16,3 +16,11 @@ zh-Hant-TW = []
 
 [hakka]
 "鍵盤" = ["kien55 pan11", "kien33 pan55", "kien53 pan113", "kien24 pan55", "kien55 pan53", "kian55 pan11"]
+
+[taiwanese]
+# Regional vocabulary review · https://tggl.naer.edu.tw/chinese_taiwanese_words?type=word&text=鍵盤
+"拍字盤" = ["phah-jī-puânn", "phah-lī-puânn"]
+# Regional vocabulary review · https://tggl.naer.edu.tw/chinese_taiwanese_words?type=word&text=鍵盤
+"鍵盤" = ["kiān-puânn"]
+# Regional vocabulary review · https://tggl.naer.edu.tw/chinese_taiwanese_words?type=word&text=鍵盤
+"齒盤" = ["khí-puânn"]

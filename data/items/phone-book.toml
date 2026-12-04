@@ -13,3 +13,7 @@ zh-Hant-TW = ["電話號碼簿", "黃頁"]
 [common_typos]
 en = []
 zh-Hant-TW = []
+
+[taiwanese]
+# Regional vocabulary review · https://tggl.naer.edu.tw/chinese_taiwanese_words?type=word&text=電話簿
+"電話簿" = ["tiān-uē-phōo"]

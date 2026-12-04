@@ -13,3 +13,7 @@ zh-Hant-TW = ["雨傘骨", "傘骨"]
 [common_typos]
 en = []
 zh-Hant-TW = []
+
+[taiwanese]
+# Regional vocabulary review · https://tggl.naer.edu.tw/chinese_taiwanese_words?type=word&text=傘骨
+"雨傘骨" = ["hōo-suànn-kut"]

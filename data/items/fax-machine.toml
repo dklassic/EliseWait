@@ -13,3 +13,7 @@ zh-Hant-TW = ["家用傳真機"]
 [common_typos]
 en = []
 zh-Hant-TW = []
+
+[taiwanese]
+# Regional vocabulary review · https://tggl.naer.edu.tw/chinese_taiwanese_words?type=word&text=傳真機
+"傳真機" = ["thuân-tsin-ki"]

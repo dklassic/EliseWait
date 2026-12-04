@@ -3,7 +3,7 @@ import {readFile} from "node:fs/promises";
 import assert from "node:assert/strict";
 import {runBrowserAudit} from "./browser-harness.mjs";
 
-test("New Taipei's merged catalog ranks local items, preserves city scope and works offline", async () => {
+test("New Taipei entries are searchable nationwide with the selected city's instructions online and offline", async () => {
   let offline = false;
   const report = await runBrowserAudit("new-taipei-catalog-acceptance.mjs",
     "#guide?area=new-taipei&lang=zh-Hant-TW&query=檯燈", (_req, res, path) => {

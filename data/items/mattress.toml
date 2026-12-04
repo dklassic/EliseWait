@@ -20,6 +20,8 @@ zh-Hant-TW = []
 
 [taiwanese]
 "膨床" = ["phòng-tshn̂g"]
+# Regional vocabulary review · https://tggl.naer.edu.tw/chinese_taiwanese_words?type=word&text=床墊
+"眠床苴" = ["bîn-tshn̂g-tsū", "mn̂g-tshn̂g-tsū"]
 
 [hakka]
 "膨床" = ["pong55 cong11", "pong11 cong55", "pong53 cong113", "pong53 cong55", "pong31 song53"]

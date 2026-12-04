@@ -15,8 +15,13 @@ en = ["rice coker"]
 zh-Hant-TW = []
 
 [taiwanese]
-"電鍋" = ["tiān-ko"]
+# Regional vocabulary review · https://tggl.naer.edu.tw/chinese_taiwanese_words?type=word&text=電鍋
+"電鍋" = ["tiān-ko", "tiān-ue"]
+# Regional vocabulary review · https://tggl.naer.edu.tw/chinese_taiwanese_words?type=word&text=電子鍋
+"電子鍋" = ["tiān-tsú-ko", "tiān-tsú-ue"]
 
 [hakka]
 "電鑊仔" = ["tien55 vog5 e31"]
 "電煲仔" = ["tien55 bo24 e31"]
+# Regional vocabulary review · https://hakkadict.moe.edu.tw/resource_download/
+"電鑊" = ["tien33 vog2", "tien53 vog54", "tien24 vog5", "teen55 bboo55"]

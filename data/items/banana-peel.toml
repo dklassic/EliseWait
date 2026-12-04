@@ -13,3 +13,7 @@ zh-Hant-TW = ["蕉皮"]
 [common_typos]
 en = []
 zh-Hant-TW = []
+
+[taiwanese]
+# Regional vocabulary review · https://tggl.naer.edu.tw/corpora?type=kanji&text=弓蕉皮
+"弓蕉皮" = ["kin-tsio-phuê", "king-tsio-phuê"]

@@ -16,3 +16,7 @@ zh-Hant-TW = ["荀殼"]
 
 [zhuyin]
 "筍殼" = ["ㄙㄨㄣˇ ㄎㄜˊ"]
+
+[taiwanese]
+# Regional vocabulary review · https://sutian.moe.edu.tw/zh-hant/su/5722/
+"筍仔殼" = ["sún-á khak"]

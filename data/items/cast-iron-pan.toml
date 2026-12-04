@@ -13,3 +13,7 @@ zh-Hant-TW = ["生鐵鍋", "鑄鐵平底鍋"]
 [common_typos]
 en = []
 zh-Hant-TW = []
+
+[taiwanese]
+# Regional vocabulary review · https://sutian.moe.edu.tw/zh-hant/su/2021/
+"生鍋" = ["senn-ue", "sinn-e"]

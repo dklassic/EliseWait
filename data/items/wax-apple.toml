@@ -18,4 +18,5 @@ zh-Hant-TW = []
 "蓮霧" = ["lián-bū"]
 
 [hakka]
-"蓮霧" = ["lien11 vu55"]
+# Regional vocabulary review · https://hakkadict.moe.edu.tw/resource_download/
+"蓮霧" = ["lien11 vu55", "lien55 vu55", "lien55 vu33", "lien53 vu33", "lien55 vu24", "lien53 bbu55", "lun24 lu11"]

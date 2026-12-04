@@ -16,3 +16,7 @@ zh-Hant-TW = []
 
 [taiwanese]
 "甘蔗粕" = ["kam-tsià-phoh"]
+
+[hakka]
+# Regional vocabulary review · https://hakkadict.moe.edu.tw/resource_download/
+"蔗粕" = ["za55 pog2", "zha11 pog5", "zha53 pog21", "zha53 pog2", "zha31 poo24"]

@@ -2,6 +2,8 @@
 
 Surveyed on 4 December 2026. Of the 21 cities and counties outside New Taipei, four have public directories that we retrieved end to end. Taipei, Taoyuan, Taichung and Changhua together publish **1,821 item records**. Hsinchu County advertises an even larger keyword lookup in LINE. Other municipalities publish useful rules in tables, handbooks and dated notices. The counts below refer to the publishers’ records. An earlier survey measures how much local evidence the app already has for its 246 nationwide items. [Municipal sorting survey](municipal-sorting-survey.md)
 
+All 22 municipalities use the same search dictionary. Directory listings contribute physical items and aliases. When a publisher groups examples under a sorting heading, only the reviewed physical objects enter shared search. The heading and its instructions stay with the municipality that published them. The weekly report identifies additions, merges and withdrawn source rows and checks item-specific instructions against the municipality’s tag rules. [Shared catalog build](../scripts/compile_item_catalog.py) · [Weekly workflow](../.github/workflows/weekly.yml)
+
 ## Four directories we could retrieve in full
 
 | Municipality | Retrieval verified | What residents can learn |

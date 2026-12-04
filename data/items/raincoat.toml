@@ -17,6 +17,8 @@ zh-Hant-TW = []
 [taiwanese]
 "雨衣" = ["hōo-i"]
 "雨衫" = ["hōo-sann"]
+# Regional vocabulary review · https://sutian.moe.edu.tw/zh-hant/su/4631/
+"雨幔" = ["hōo-mua"]
 
 [hakka]
 "雨衫" = ["bbu31 sam11"]

@@ -86,12 +86,33 @@ pub struct Matches<'a> {
 }
 
 impl<'a> Matches<'a> {
+    pub fn add_tags(
+        &mut self,
+        id: &'a str,
+        rule: &'a Classification,
+        index: &'a SearchIndex,
+        local: bool,
+    ) -> Result<()> {
+        self.add_members(id, rule, index, local, false)
+    }
+
     pub fn add(
         &mut self,
         id: &'a str,
         rule: &'a Classification,
         index: &'a SearchIndex,
         local: bool,
+    ) -> Result<()> {
+        self.add_members(id, rule, index, local, true)
+    }
+
+    fn add_members(
+        &mut self,
+        id: &'a str,
+        rule: &'a Classification,
+        index: &'a SearchIndex,
+        local: bool,
+        include_named: bool,
     ) -> Result<()> {
         let mut members = BTreeMap::new();
         if !rule.match_tags.is_empty() {
@@ -101,21 +122,23 @@ impl<'a> Matches<'a> {
                 }
             }
         }
-        for member in &rule.items {
-            let item = index
-                .item(member)
-                .with_context(|| format!("unknown item {member} on guide choice {id}"))?;
-            ensure!(
-                rule.tags
-                    .iter()
-                    .chain(&rule.match_tags)
-                    .any(|tag| item.tags.contains(tag)),
-                "no shared item or guide tag explains the inference for {member} on {id}"
-            );
-            members.insert(member.as_str(), 1);
-        }
-        for member in &rule.listed_items {
-            members.insert(member.as_str(), 2);
+        if include_named {
+            for member in &rule.items {
+                let item = index
+                    .item(member)
+                    .with_context(|| format!("unknown item {member} on guide choice {id}"))?;
+                ensure!(
+                    rule.tags
+                        .iter()
+                        .chain(&rule.match_tags)
+                        .any(|tag| item.tags.contains(tag)),
+                    "no shared item or guide tag explains the inference for {member} on {id}"
+                );
+                members.insert(member.as_str(), 1);
+            }
+            for member in &rule.listed_items {
+                members.insert(member.as_str(), 2);
+            }
         }
         for (member, specificity) in members {
             ensure!(
@@ -142,8 +165,10 @@ impl<'a> Matches<'a> {
         explicit: &ExplicitItems,
         complete_conditions: &[String],
         index: &SearchIndex,
+        allow_confirmation: &BTreeSet<String>,
     ) -> Result<Vec<Binding>> {
         let mut assigned: BTreeSet<_> = explicit.keys().cloned().collect();
+        let mut citywide = assigned.clone();
         let mut by_choice: BTreeMap<&str, Binding> = BTreeMap::new();
         let local: BTreeSet<_> = self
             .slots
@@ -186,6 +211,9 @@ impl<'a> Matches<'a> {
                 continue;
             }
             assigned.insert(item.to_string());
+            if district.is_none() {
+                citywide.insert(item.to_string());
+            }
             let binding = by_choice.entry(choice).or_insert_with(|| Binding {
                 choice: choice.to_owned(),
                 listed: vec![],
@@ -203,7 +231,7 @@ impl<'a> Matches<'a> {
         let missing: Vec<_> = index
             .items()
             .iter()
-            .filter(|i| !assigned.contains(&i.id))
+            .filter(|i| !assigned.contains(&i.id) && !allow_confirmation.contains(&i.id))
             .map(|i| i.id.as_str())
             .collect();
         ensure!(
@@ -211,6 +239,20 @@ impl<'a> Matches<'a> {
             "missing item verdicts: {}",
             missing.join(", ")
         );
+        // A directory can identify an object without establishing a handoff in
+        // every city. A district-specific ruling still needs a citywide fallback.
+        let unmatched: Vec<_> = allow_confirmation.difference(&citywide).cloned().collect();
+        if !unmatched.is_empty() {
+            by_choice.insert(
+                "local-confirmation",
+                Binding {
+                    choice: "local-confirmation".into(),
+                    matched: unmatched,
+                    listed: vec![],
+                    otherwise: vec![],
+                },
+            );
+        }
         Ok(by_choice.into_values().collect())
     }
 }
@@ -260,7 +302,7 @@ mod tests {
             .add("local-exception", &named, &index, true)
             .unwrap();
         let by_choice: BTreeMap<_, _> = matches
-            .finish(&ExplicitItems::new(), &[], &index)
+            .finish(&ExplicitItems::new(), &[], &index, &BTreeSet::new())
             .unwrap()
             .into_iter()
             .map(|row| (row.choice.clone(), row))

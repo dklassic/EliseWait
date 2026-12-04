@@ -13,3 +13,9 @@ zh-Hant-TW = ["筆電", "手提電腦"]
 [common_typos]
 en = ["laptpo"]
 zh-Hant-TW = []
+
+[taiwanese]
+# Regional vocabulary review · https://tggl.naer.edu.tw/chinese_taiwanese_words?type=word&text=筆記型電腦
+"筆記型電腦" = ["pit-kì-hîng tiān-náu"]
+# Regional vocabulary review · https://tggl.naer.edu.tw/chinese_taiwanese_words?type=word&text=筆記型電腦
+"筆電" = ["pit-tiān"]

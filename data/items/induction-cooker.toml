@@ -13,3 +13,7 @@ zh-Hant-TW = ["電磁調理爐", "IH爐"]
 [common_typos]
 en = []
 zh-Hant-TW = ["電磁盧"]
+
+[taiwanese]
+# Regional vocabulary review · https://tggl.naer.edu.tw/chinese_taiwanese_words?type=word&text=電磁爐
+"電磁爐" = ["tiān-tsû-lôo"]

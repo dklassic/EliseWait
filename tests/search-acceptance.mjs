@@ -48,11 +48,16 @@ async function checkRegionalCoverage(dictionary, items) {
         const [character, taiwanese, hakka] = row.split("\t");
         return [character, [taiwanese, hakka]];
     }));
+    const guide = await (await fetch("/data/guide.json")).json();
+    const curated = new Set(guide.authored_item_ids);
     const counts = {};
     for (const [column, language] of ["taiwanese", "hakka"].entries()) {
         counts[language] = 0;
         for (const item of items) {
             const readings = Object.values(item[language] || {}).flat();
+            // Curated items guarantee at least one search key per language, including
+            // inferred readings. Directory imports guarantee only attested additions.
+            if (!curated.has(item.id) && !readings.length) continue;
             for (const name of [item.names["zh-Hant-TW"], ...item.aliases["zh-Hant-TW"]]) {
                 const parts = Array.from(name, character => characters.get(character)?.[column]);
                 if (parts.length >= 2 && parts.every(part => part && part !== "-"))
@@ -111,9 +116,9 @@ async function checkPickupDays() {
         const currentConditions = [...get("answer").querySelectorAll("[data-condition]")].map(b => b.dataset.condition).sort();
         require(currentConditions.join(",") === "clean,soiled", "clean bag evidence must not apply to an unspecified or soiled bag");
         get("answer").querySelector("[data-condition=clean]").click();
-        await waitFor(() => get("answer").querySelector(".source-line a")?.hostname === "dep-recycle.gov.taipei", "clean bag municipal source");
+        await waitFor(() => get("answer").querySelector('a[href*="dep-recycle.gov.taipei/"]'), "clean bag municipal source");
         await inspect("taipei", "pet-bottle", "PET bottle", "2026-12-04", lang);
-        require(get("answer").querySelector(".source-line a")?.hostname === "dep-recycle.gov.taipei"
+        require(get("answer").querySelector('a[href*="dep-recycle.gov.taipei/"]')
             && !get("answer").querySelector("[data-condition]"), "generic PET link must open the matching city headword");
         const sofa = await inspect("taipei", "sofa", "sofa", "2026-12-03", lang);
         checkResultCard("sofa", en ? "Sofa" : "沙發", en ? "Book a pickup" : "預約清運");
@@ -189,6 +194,9 @@ async function audit() {
     ]));
     for (const [q] of phonetic) require(!forms.has(q), "held-out query entered the dictionary: " + q);
     const dictionary = new Dictionary(JSON.stringify(index));
+    const normalized = s => s.normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+    const names = Map.groupBy(index.items.flatMap(item =>
+        [...new Set(Object.values(item.names).map(normalized))].map(name => ({name, id:item.id}))), row => row.name);
     const regional = await checkRegionalCoverage(dictionary, index.items);
     const ablate = (q, limit) => JSON.parse(dictionary.find_with_phonetics(q, limit, false)).map(h => h.id);
     const locales = [];
@@ -200,8 +208,9 @@ async function audit() {
             phoneticQueries: phonetic.length, unrelatedQueries: unknown.length, falseSuggestions: 0, withoutPhoneticsFalseSuggestions: 0};
         for (const item of index.items) {
             for (const name of Object.values(item.names)) {
-                const hits = JSON.parse(dictionary.find(name, 1));
-                require(hits[0]?.id === item.id, "canonical " + name + " did not rank first");
+                const matches = names.get(normalized(name));
+                const hits = JSON.parse(dictionary.find(name, matches.length));
+                require(hits.some(hit => hit.id === item.id), "canonical " + name + " missing from exact matches");
                 report.canonicalNames++;
             }
         }

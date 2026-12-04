@@ -1,0 +1,107 @@
+import json
+from pathlib import Path
+import sys
+from tempfile import TemporaryDirectory
+import tomllib
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+from municipal_item_catalog import build_municipal_overlay, item_id, name_index
+from new_taipei_catalog import LANG, build_overlay
+from shared_items import build_shared_items, digest_row, identity, pending_id
+
+
+def write_json(root, name, value):
+    path = root / "data" / name
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(value, ensure_ascii=False))
+
+
+class SharedItemsTests(unittest.TestCase):
+    def test_group_evidence_is_reviewed_for_one_source_edition_and_city(self):
+        source = {"key": "feed-10", "name": "塑膠容器（可以回收的）", "category": "塑膠",
+                  "instructions": "鮮奶等飲品之塑膠瓶", "classification": "recycling",
+                  "url": "https://example.gov.tw/items"}
+        group = identity("local-group", source["name"], "Accepted plastic containers")
+        group["aliases"][LANG] = ["鮮奶"]
+        milk = identity("bottle", "塑膠牛奶瓶", "Plastic milk bottle")
+        rule = {"item": "local-group", "source_name": source["name"], "published_handoff": True}
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            write_json(root, "municipal-items/yilan.json", [source])
+            (root / "data/shared-guide-members.toml").write_text(
+                f'[yilan.feed-10]\ndigest = "{digest_row(source)}"\nitems = ["bottle"]\n')
+            for revision, expected in ((source, True), ({**source, "classification": "other"}, False)):
+                write_json(root, "municipal-items/yilan.json", [revision])
+                areas = [{"area": "yilan", "rules": [rule.copy()], "items": [group]},
+                         {"area": "taipei", "rules": [], "items": []}]
+                items, _ = build_shared_items(root, [milk], areas)
+                self.assertEqual([item["id"] for item in items], ["bottle"])
+                self.assertEqual(areas[0]["local_groups"], [group])
+                self.assertNotIn("鮮奶", items[0]["aliases"][LANG])
+                projected = [r for r in areas[0]["rules"] if r["item"] == "bottle"]
+                self.assertEqual(bool(projected), expected)
+                if projected:
+                    self.assertNotIn("published_handoff", projected[0])
+                self.assertEqual(areas[1]["rules"], [])
+
+    def test_pending_source_names_do_not_publish_local_instructions_before_review(self):
+        name = "未審物品"
+        provisional = pending_id(name)
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            write_json(root, "snapshots/new-taipei-recycling-items.json", {"records": [
+                {"name": name, "classification": "廢紙", "instructions": "僅新北的指示"}]})
+            (root / "data/shared-item-tags.toml").write_text('[category_tags]\n"廢紙" = ["paper"]\n')
+            area = {"area": "new-taipei", "coverage": {"pending": [name]}, "items": [], "rules": []}
+            items, _ = build_shared_items(root, [], [area])
+            self.assertEqual([(i["id"], i["tags"]) for i in items], [(provisional, ["paper"])])
+            self.assertEqual(area["rules"], [])
+            first = identity("reviewed", "審訂物品", "Reviewed object")
+            secondary = identity("conditional", "另一適用物品", "Other applicable object")
+            write_json(root, "new-taipei-items/items.json", {name: {"id": "reviewed", "also_ids": ["conditional"]}})
+            area = {"area": "new-taipei", "items": [first, secondary],
+                    "rules": [{"item": i["id"], "source_name": name} for i in [first, secondary]]}
+            _, links = build_shared_items(root, [], [area])
+            self.assertEqual(links[provisional], "reviewed")
+
+    def test_new_exact_primary_spelling_preserves_old_municipal_bookmark(self):
+        name = "獨特物品"
+        old = item_id({"name": name}, {})
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            write_json(root, "shared-item-identities.json", {"items": {old: {"names": {LANG: name}}}})
+            first = identity("new", name, "An object")
+            items, links = build_shared_items(root, [first], [])
+            self.assertEqual(links, {old: "new"})
+            self.assertEqual(len(items), 1)
+            _, links = build_shared_items(root, [first, identity("another", name, "Another object")], [])
+            self.assertEqual(links, {})
+
+    def test_current_catalog_materials_local_groups_and_reviewed_merges(self):
+        areas = tomllib.loads((ROOT / "data/areas.toml").read_text())["area"]
+        base = [tomllib.loads(path.read_text()) for path in sorted((ROOT / "data/items").glob("*.toml"))]
+        ntpc = build_overlay(ROOT, base, next(a for a in areas if a["id"] == "new-taipei"))
+        known = {i["id"]: i for i in [*base, *ntpc["items"]]}
+        names = name_index(known.values())
+        overlays = [ntpc] + [build_municipal_overlay(ROOT, a, known, names, {}, {})
+                             for a in areas if a["id"] != "new-taipei"]
+        items, links = build_shared_items(ROOT, base, overlays)
+        shared = {i["id"]: i for i in items}
+        self.assertEqual(shared["mattress"]["names"]["en"], "Mattress")
+        self.assertEqual(links["municipal-c6a5d050f13ec65b4da5"], "mattress")
+        self.assertEqual(links["ntpc-trousers"], "trousers")
+        self.assertIn("ntpc-led-desk-lamp", shared)
+        self.assertIn("ntpc-desk-lamp", shared)
+        self.assertIn("坐墊", shared["ntpc-seat-pad"]["aliases"][LANG])
+        tags = tomllib.loads((ROOT / "data/item-tags.toml").read_text())["tags"]
+        self.assertTrue(all(i["tags"] and set(i["tags"]) <= tags.keys() for i in items))
+        self.assertTrue(all("chemical-products" not in i["tags"] for i in items if "塑膠水管" in i["names"][LANG]))
+        tainan = next(a for a in overlays if a["area"] == "tainan")
+        group = next(i for i in tainan["local_groups"] if "智慧回收機" in i["names"][LANG])
+        self.assertNotIn(group["id"], shared)
+        machine = [r for r in tainan["rules"] if r["source_name"] == group["names"][LANG]]
+        self.assertEqual({r["item"] for r in machine}, {group["id"]})
+        self.assertTrue(any(i["names"][LANG] == "PP 手搖杯" for i in items))
+        self.assertNotIn("鮮奶", shared["plastic-milk-bottle"]["aliases"][LANG])

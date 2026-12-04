@@ -98,6 +98,7 @@ pub struct SearchIndex {
     config: ZhuyinConfig,
     phrases: Phrases,
     terms: Vec<ItemTerms>,
+    exact_names: BTreeMap<String, Vec<SearchHit>>,
 }
 
 #[derive(Deserialize)]
@@ -303,11 +304,29 @@ impl SearchIndex {
                 Ok::<_, String>(ItemTerms { words, readings })
             })
             .collect::<Result<_, _>>()?;
+        // Exact names are the highest ranking tier. Keep their deterministic
+        // order so a complete name lookup need not scan the nationwide catalog.
+        let mut exact_names: BTreeMap<String, Vec<SearchHit>> = BTreeMap::new();
+        for item in &items {
+            let mut names = [&item.names.zh, &item.names.en];
+            names.sort();
+            for name in names {
+                let hits = exact_names.entry(normalize(name)).or_default();
+                if hits.last().is_none_or(|hit| hit.item_id != item.id) {
+                    hits.push(SearchHit {
+                        item_id: item.id.clone(),
+                        kind: MatchKind::ExactName,
+                        matched_term: name.clone(),
+                    });
+                }
+            }
+        }
         Ok(Self {
             items,
             config,
             phrases,
             terms,
+            exact_names,
         })
     }
 
@@ -338,6 +357,11 @@ impl SearchIndex {
         let normalized = normalize(query);
         if normalized.is_empty() {
             return Vec::new();
+        }
+        if let Some(exact) = self.exact_names.get(&normalized) {
+            if exact.len() >= limit {
+                return exact[..limit].to_vec();
+            }
         }
         let chars: Vec<_> = normalized.chars().collect();
         let readings = if use_phonetics {

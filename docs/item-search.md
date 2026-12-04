@@ -2,9 +2,9 @@
 
 In *Elise, Wait!* the first feature to validate is item lookup. A resident should be able to type `手機`, `行動電話`, `cellphone`, or `mobile phone` in either interface language, select the same item, and read the instructions for their location. Taichung’s Environmental Protection Bureau publishes all four names in a single entry. Its local disposal instructions belong to that entry’s Taichung rule. [Taichung item 229](https://recycle.epb.taichung.gov.tw/recying/resource.asp?Page=23)
 
-## Proposed search behavior
+## Search behavior
 
-1. **Index names once per item.** Store one human-readable TOML file per stable item ID. Record ground-truth names for `zh-Hant-TW` and `en`, accepted aliases, and a distinct list of common typos in each language. Aliases include local terms, English plurals, and mixed-script names such as `PET瓶`. Permit one alias to identify several items. Keep material, part, and condition explicit so that a phone, phone case, and phone battery can lead to different instructions. [Editable dictionary entry](../data/items/pet-bottle.toml)
+1. **Index names once per item.** Build one nationwide index from the curated TOML entries, municipal directories and shared identity history. Record ground-truth names for `zh-Hant-TW` and `en`, accepted aliases, and a distinct list of common typos in each language. Aliases include local terms, English plurals, and mixed-script names such as `PET瓶`. Permit one alias to identify several items. Keep material, part, and condition explicit so that a phone, phone case, and phone battery can lead to different instructions. [Editable dictionary entry](../data/items/pet-bottle.toml)
 2. **Rank familiar names first.** For the 50-item pilot, search a small versioned dictionary on the device. Parse direct Zhuyin spans before normalizing surrounding text with Unicode NFKC. Fold Latin case and normalize spacing and separators. Keep the original display text. Search both languages regardless of the UI setting. Rank exact labels and exact aliases first, then prefix and substring matches. Compare whole Han names without requiring spaces. Match meaningful English words in any order, keeping qualifiers such as “cap” in the query. Deduplicate candidates by item ID. [Unicode normalization](https://www.unicode.org/reports/tr15/)
 3. **Offer spelling suggestions.** Start with a one-character insertion, deletion, substitution, or adjacent transposition for English words of four or more letters and Han terms of three or more characters. Compare against individual aliases. Keep one- and two-character Han queries available for exact and partial matches. Offer recorded typos after exact names and aliases. For committed Han, also compare Taiwanese Mandarin syllables so previously unseen homophones and near-homophones can match. Put inferred corrections below meaningful literal matches and label them **你是不是想找… / Did you mean…**. Wait for Chinese IME composition to finish before replacing the suggestions. Tune the thresholds against resident queries. [Rust phonetic matching and tests](implementation.md#zhuyin-matching-in-rust)
 4. **Resolve the local answer after selection.** If a term identifies several items, offer choices with the distinguishing material or part visible in both languages. For an unknown query, offer category browsing and the local cleaning team. Once someone chooses an item, use the selected area, date, and item condition to retrieve the rule. Translate the approved instructions, preparation, waste category, and pickup or booking action together. Preserve the municipal source link and original Chinese wording. Changing UI language retains the selection. Changing area recomputes the answer.
@@ -44,3 +44,26 @@ The [weekly edition record](../data/weekly/regional-readings.json) lists both cu
 ```sh
 python3 scripts/import-regional-readings.py kautian.ods 四縣腔詞條詞目文字.ods > data/search/regional-characters.tsv
 ```
+
+### Regional vocabulary survey
+
+On 4 December 2026 we checked the nationwide inventory, including items contributed by all 22 municipal directories. We compared complete Chinese item names and reviewed alternative names against the dictionaries, their Mandarin glosses, and published examples with romanization. A blank language field means the survey has yet to verify a complete name for that item. The character-based search suggestions remain available independently.
+
+| Catalog | Items | Taiwanese | Hakka | Both | Either |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Core dictionary | 246 | 118 | 77 | 74 | 121 |
+| Additional shared items | 1,664 | 207 | 99 | 92 | 214 |
+| Total | 1,910 | 325 | 176 | 166 | 335 |
+
+A reading must name the object a resident will discard. For example, Taiwanese *ham-á-khak* identifies a clam shell and *ô-á-khak* identifies an oyster shell. In Hakka, *za55 pog2* identifies the pulp left after sugarcane is pressed. Component and material words alone give insufficient evidence for entries such as a PET bottle cap. Search 塑膠罐仔 for the PET bottle and 電蚊燈 for the electric insect trap. [MOE examples for 殼](https://sutian.moe.edu.tw/zh-hant/su/8522/) · [MOE Hakka dictionary editions](https://hakkadict.moe.edu.tw/resource_download/) · [Hakka Affairs Council entry for 寶特瓶](https://elearning.hakka.gov.tw/hakka/mooc/new_vocabulary.php?type=8&word=寶特瓶)
+
+Core item files cite sources next to new readings. Entries in the municipal vocabulary file carry a source for each word and its spellings. Hakka tone numbers follow the relevant Ministry dictionary edition and Hakka tone marks follow the cited Council or school publication. The Sources & licenses screen lists the verified names. Export every item, including those with open gaps, from a built index with the following command. [Core items](../data/items/) · [Municipal vocabulary](../data/search/item-readings.toml)
+
+```sh
+python3 scripts/regional_item_readings.py dist/data/search.json > regional-vocabulary.tsv
+```
+
+- 盧廣誠’s 《華台對照詞典》 and the National Academy for Educational Research corpus provide item names and romanized examples. The corpus attests 弓蕉皮 and the dictionary illustrates 塗豆殼. [NAER source guide](https://tggl.naer.edu.tw/instructions) · [Banana peel](https://tggl.naer.edu.tw/corpora?type=kanji&text=弓蕉皮) · [Peanut shell](https://tggl.naer.edu.tw/chinese_taiwanese_words?type=word&text=花生殼)
+- The Hakka Affairs Council’s teaching materials and vocabulary exchange cover common objects and newer terms, including 阿路米包 for a foil-lined drink carton. [Council vocabulary](https://elearning.hakka.gov.tw/hakka/download-files) · [Drink carton](https://elearning.hakka.gov.tw/hakka/mooc/new_vocabulary.php?type=8&word=鋁箔包)
+- Public Television Service’s Taiwanese vocabulary covers dragon fruit and plastic wrap. The Ministry of Agriculture and Miaoli County Wenshan Elementary School document the Taiwanese and Hakka names for broccoli. [PTS dragon fruit](https://taigiwords.taigitv.org.tw/zh_tw/dic/-54149142) · [PTS plastic wrap](https://www.taigitv.org.tw/taigi-words/820) · [Ministry of Agriculture](https://fae.moa.gov.tw/map/food_item.php?id=277&type=AS08) · [Wenshan lesson, page 25](https://www.inarts.world/wp-content/uploads/2022/03/苗栗縣文山國小─文山好食多.pdf#page=25)
+- 《台文華文線頂辭典》 supplies further Taiwanese headwords and Ministry romanizations. 鄭良偉 provided the original data, and 楊允言 and volunteer editors and proofreaders developed the edition distributed by ChhoeTaigi. The entries drawn from this source are shared under CC BY-SA 4.0. [Edition and attribution](https://github.com/ChhoeTaigi/ChhoeTaigiDatabase#1-2002-台華線頂對照典) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)

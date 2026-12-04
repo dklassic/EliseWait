@@ -15,22 +15,44 @@ from weekly_io import ROOT, json_bytes, stamp, write
 TARGET = ROOT / "target"
 CARGO = ["cargo", "run", "--quiet", "--locked", "-p", "trash-data", "--"]
 # Only release data travels from the read-only refresh job into the PR job.
-PROPOSAL = ["data/municipal-items", "data/snapshots", "data/weekly", "data/service-updates", "data/stop-locations",
+PROPOSAL = ["data/shared-item-identities.json", "data/municipal-items", "data/snapshots", "data/weekly", "data/service-updates", "data/stop-locations",
             "data/stop-windows/penghu-county", "data/reviewed-stops/kaohsiung.json",
             "data/search/cns-readings.bin",
             "data/search/regional-characters.tsv", "data/location/source.toml",
             "crates/trash-web/static/location-boundaries.json", "crates/trash-web/static/location-districts.js"]
 
 
-def validate():
+def validate(refresh_identities=False):
     subprocess.run(CARGO + ["build-catalog"], cwd=ROOT, check=True)
     with tempfile.TemporaryDirectory(dir=TARGET) as directory:
         stage = Path(directory)
         shutil.copytree(ROOT / "crates/trash-web/static", stage, dirs_exist_ok=True)
         (stage / "data").mkdir(exist_ok=True)
-        subprocess.run(CARGO + ["validate", stage / "data/guide-bindings.json"], cwd=ROOT, check=True)
-        subprocess.run(CARGO + ["build-index", stage / "data/search.json"], cwd=ROOT, check=True)
-        subprocess.run([sys.executable, "scripts/bundle.py", stage, "--check-data"], cwd=ROOT, check=True)
+        subprocess.run(CARGO + ["validate"], cwd=ROOT, check=True)
+        audit_dir = stage / "audit"
+        audit_dir.mkdir()
+        subprocess.run([sys.executable, "scripts/bundle.py", stage, "--check-data",
+                        "--shared-report-dir", audit_dir], cwd=ROOT, check=True)
+        history_path = ROOT / "data/shared-item-identities.json"
+        history = json.loads((audit_dir / "shared-identities.json").read_bytes())
+        if refresh_identities:
+            write(history_path, identity_bytes(history))
+        elif json.loads(history_path.read_bytes()) != history:
+            raise ValueError("Shared item history needs refreshing: python3 scripts/weekly_update.py shared-items")
+        details = TARGET / "weekly-details"
+        details.mkdir(exist_ok=True)
+        for name in ("shared-items.json", "shared-rules.json"):
+            write(details / name, (audit_dir / name).read_bytes())
+        return json.loads((audit_dir / "shared-items.json").read_bytes())
+
+
+def identity_bytes(history):
+    # One row per item keeps even a large weekly proposal readable in review.
+    rows = [json.dumps(key, ensure_ascii=False) + ":" + json.dumps(item, ensure_ascii=False,
+            sort_keys=True, separators=(",", ":")) for key, item in sorted(history["items"].items())]
+    redirects = json.dumps(history["redirects"], ensure_ascii=False, sort_keys=True, indent=2)
+    return ('{\n"schema_version":1,\n"items":{\n' + ',\n'.join(rows)
+            + '\n},\n"redirects":' + redirects + '\n}\n').encode()
 
 
 def steps():
@@ -105,7 +127,17 @@ def run():
             problems.append(title)
     validated = False
     try:
-        validate()
+        shared = validate(refresh_identities=True)
+        changes = shared["changes"]
+        sections["Shared item catalog"] = {"all municipalities": {
+            "status": "validated", "count": shared["total"],
+            "added": len(changes["added"]), "changed": len(changes["changed"]),
+            "detail": f'{shared["sources"]} city and county directories; '
+                      f'{len(changes["retained_after_withdrawal"])} retained identities; '
+                      f'{shared["taiwanese"]} Taiwanese and {shared["hakka"]} Hakka items. '
+                      f'{shared["local_evidence"]["exception"]} explicit exceptions. '
+                      'See shared-items.json and shared-rules.json for identities and local exceptions.',
+        }}
         validated = True
     except Exception as exc:
         problems.append("Release validation")
@@ -134,11 +166,13 @@ def proposal():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", nargs="?", choices=["run", "validate", "proposal"], default="run")
+    parser.add_argument("action", nargs="?", choices=["run", "validate", "shared-items", "proposal"], default="run")
     args = parser.parse_args()
     TARGET.mkdir(exist_ok=True)
     if args.action == "validate":
         validate()
+    elif args.action == "shared-items":
+        validate(refresh_identities=True)
     elif args.action == "proposal":
         proposal()
     else:

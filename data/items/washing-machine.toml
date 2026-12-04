@@ -16,3 +16,9 @@ zh-Hant-TW = []
 
 [hakka]
 "洗衫機" = ["se31 sam24 gi24", "se24 sam53 gi53", "se31 sam33 gi33", "se53 sam11 gi11", "se31 sam11 gi11"]
+
+[taiwanese]
+# Regional vocabulary review · https://tggl.naer.edu.tw/chinese_taiwanese_words?type=word&text=洗衣機
+"洗衣機" = ["sé-i-ki", "sué-i-ki"]
+# Regional vocabulary review · https://tggl.naer.edu.tw/chinese_taiwanese_words?type=word&text=洗衣機
+"洗衫機" = ["sé-sann-ki", "sué-sann-ki"]

@@ -21,3 +21,5 @@ zh-Hant-TW = []
 [hakka]
 "面帕" = ["mien55 pa55", "mien11 pa11", "mien53 pa53", "mien31 pa31"]
 "毛巾" = ["mo24 gin24", "mo53 gin53", "mo33 gin33", "mo11 gin11"]
+# Regional vocabulary review · https://hakkadict.moe.edu.tw/resource_download/
+"手巾仔" = ["su31 gin24 e31", "shiu24 gin53 er55", "shiu53 gin11 er53"]

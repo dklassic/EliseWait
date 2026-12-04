@@ -13,3 +13,7 @@ zh-Hant-TW = ["桌機", "電腦主機", "桌上電腦"]
 [common_typos]
 en = []
 zh-Hant-TW = []
+
+[taiwanese]
+# Regional vocabulary review · https://tggl.naer.edu.tw/chinese_taiwanese_words?type=word&text=桌上型電腦
+"桌頂型電腦" = ["toh-tíng-hîng tiān-náu"]

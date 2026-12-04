@@ -24,6 +24,8 @@ pub fn resolve_rules(
         village: village.as_deref().filter(|v| !v.is_empty()),
         condition: condition.as_deref().filter(|v| !v.is_empty()),
     };
-    let candidates = rules.resolve(selected).map_err(|e| JsError::new(&e))?;
+    let candidates = rules
+        .resolve_guidance(selected)
+        .map_err(|e| JsError::new(&e))?;
     Ok(serde_json::to_string(&candidates)?)
 }

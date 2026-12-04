@@ -13,3 +13,11 @@ zh-Hant-TW = ["魚骨", "魚骨頭"]
 [common_typos]
 en = []
 zh-Hant-TW = []
+
+[taiwanese]
+# Regional vocabulary review · https://sutian.moe.edu.tw/zh-hant/su/8107/
+"魚刺" = ["hî-tshì", "hû-tshì"]
+
+[hakka]
+# Regional vocabulary review · https://hakkadict.moe.edu.tw/resource_download/
+"幼骨" = ["rhiu53 gud21", "rhiu53 gud2"]

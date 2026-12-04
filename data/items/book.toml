@@ -17,6 +17,8 @@ zh-Hant-TW = []
 [taiwanese]
 "課本" = ["khò-pún"]
 "冊" = ["tsheh"]
+# Regional vocabulary review · https://tggl.naer.edu.tw/chinese_taiwanese_words?type=word&text=書本
+"書" = ["tsu"]
 
 [hakka]
 "課本" = ["ko55 bun31", "ko11 bun24", "ko53 bun31", "ko53 bun53", "koo31 bun31"]

@@ -13,3 +13,9 @@ zh-Hant-TW = ["塑膠袋", "塑膠提袋"]
 [common_typos]
 en = []
 zh-Hant-TW = []
+
+[taiwanese]
+# Regional vocabulary review · https://sutian.moe.edu.tw/zh-hant/su/9401/
+"塑膠袋仔" = ["sok-ka-tē-á"]
+# Regional vocabulary review · https://sutian.moe.edu.tw/zh-hant/su/27340/
+"塑膠橐仔" = ["sok-ka-lok-á"]

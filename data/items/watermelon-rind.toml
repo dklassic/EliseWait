@@ -13,3 +13,7 @@ zh-Hant-TW = ["西瓜外皮"]
 [common_typos]
 en = []
 zh-Hant-TW = []
+
+[taiwanese]
+# Regional vocabulary review · https://tggl.naer.edu.tw/corpora?type=kanji&text=西瓜皮
+"西瓜皮" = ["si-kue-phuê"]

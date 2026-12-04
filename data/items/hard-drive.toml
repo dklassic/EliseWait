@@ -13,3 +13,9 @@ zh-Hant-TW = ["硬碟機", "磁碟機"]
 [common_typos]
 en = []
 zh-Hant-TW = []
+
+[taiwanese]
+# Regional vocabulary review · https://sutian.moe.edu.tw/zh-hant/su/22288/
+"硬碟" = ["ngē-tia̍p", "ngī-tia̍p"]
+# Regional vocabulary review · https://tggl.naer.edu.tw/chinese_taiwanese_words?type=word&text=硬碟機
+"硬碟機" = ["ngē-tia̍p-ki", "ngī-tia̍p-ki"]

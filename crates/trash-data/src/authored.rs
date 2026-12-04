@@ -44,7 +44,7 @@ impl TagCatalog {
         Ok(catalog)
     }
 
-    fn check(&self, tags: &[String]) -> Result<()> {
+    pub fn check(&self, tags: &[String]) -> Result<()> {
         ensure!(!tags.is_empty(), "expected at least one tag");
         let mut seen = BTreeSet::new();
         for tag in tags {
@@ -195,11 +195,18 @@ fn validate_choices(guide: &SortingGuide, catalog: &TagCatalog) -> Result<()> {
     Ok(())
 }
 
+#[derive(serde::Serialize)]
+pub struct GuideBindings {
+    pub items: Bindings,
+    pub tags: Bindings,
+}
+
 pub fn validate_rules(
     reg: &Registry,
     index: &SearchIndex,
     catalog: &TagCatalog,
-) -> Result<Bindings> {
+    allow_confirmation: &BTreeSet<String>,
+) -> Result<GuideBindings> {
     let areas: Areas = read(Path::new("data/areas.toml"))?;
     ensure!(
         areas.schema_version == 1 && !areas.area.is_empty(),
@@ -321,7 +328,11 @@ pub fn validate_rules(
         shared.choice.iter().all(|c| c.id.starts_with("national-")),
         "invalid national choice ID"
     );
-    let mut bindings = Bindings::new();
+    let mut bindings = GuideBindings {
+        items: Bindings::new(),
+        tags: Bindings::new(),
+    };
+    let all_ids: BTreeSet<_> = index.items().iter().map(|item| item.id.clone()).collect();
     for p in tomls(Path::new("data/sorting-guides"))? {
         let guide: SortingGuide = read(&p)?;
         ensure!(
@@ -332,8 +343,10 @@ pub fn validate_rules(
         );
         validate_choices(&guide, catalog).with_context(|| p.display().to_string())?;
         let mut matches = Matches::default();
+        let mut tag_matches = Matches::default();
         for choice in &shared.choice {
             matches.add(&choice.id, &choice.classification, index, false)?;
+            tag_matches.add_tags(&choice.id, &choice.classification, index, false)?;
         }
         for choice in &guide.choice {
             ensure!(
@@ -344,19 +357,23 @@ pub fn validate_rules(
             matches
                 .add(&choice.id, &choice.classification, index, true)
                 .with_context(|| format!("guide for {}", guide.area))?;
+            tag_matches.add_tags(&choice.id, &choice.classification, index, true)?;
         }
         let linked = matches
             .finish(
                 explicit.entry(guide.area.clone()).or_default(),
                 &guide.complete_conditions,
                 index,
+                allow_confirmation,
             )
             .with_context(|| format!("guide for {}", guide.area))?;
-        bindings.insert(guide.area, linked);
+        let tag_only = tag_matches.finish(&ExplicitItems::new(), &[], index, &all_ids)?;
+        bindings.tags.insert(guide.area.clone(), tag_only);
+        bindings.items.insert(guide.area, linked);
     }
     for (id, supported) in area_ids {
         ensure!(
-            supported && bindings.contains_key(id),
+            supported && bindings.items.contains_key(id),
             "missing municipal guide or coverage flag for {id}"
         );
     }

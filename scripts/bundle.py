@@ -18,8 +18,8 @@ from cleanbus_routes import route_pages
 from tainan_stop_pages import tainan_stop_pages
 from bundle_validation import bilingual_text, https_link, validate_calendar
 from source_records import source_records, taiwan_date
-from new_taipei_catalog import build_overlay
-from municipal_item_catalog import build_municipal_overlay, load, name_index, safe_source
+from compile_item_catalog import compile_catalog
+from municipal_item_catalog import load
 from street_shapes import bundle_shapes
 from ministry_stop_cards import attach_cards, load_card_edition
 from ministry_route_weekdays import attach_weekdays, load_weekday_tables
@@ -546,7 +546,6 @@ if repository and not all(part.replace("-", "").replace("_", "").replace(".", ""
     raise SystemExit("Invalid GITHUB_REPOSITORY")
 head = subprocess.check_output(["git", "rev-parse", "--short", "HEAD"], text=True).strip()
 dirty = bool(subprocess.check_output(["git", "status", "--porcelain", "--untracked-files=normal"]))
-index_hash = hashlib.sha256((stage / "data/search.json").read_bytes()).hexdigest()
 national_guide = read("data/national-sorting.toml")
 def public_choices(guide):
     # Compiled bindings carry item membership, including overrides and exceptions.
@@ -563,43 +562,32 @@ records = source_records(Path("data"), catalog, checks)
 for source in sources["source"]:
     records[source["catalog"]].setdefault("publisher", source["publisher"])
 ntpc_area = next(area for area in areas if area["id"] == "new-taipei")
-ntpc_area["item_catalog"] = "data/new-taipei-items.json"
-base_items = json.loads((stage / "data/search.json").read_text())["items"]
-municipal_items = build_overlay(Path("."), base_items, ntpc_area)
-write(stage / ntpc_area["item_catalog"], municipal_items)
+search_path = stage / "data/search.json"
+index, overlays, history, changes = compile_catalog(Path("."), areas)
+shared = index["items"]
 item_source = records[ntpc_area["guide_url"]]
 photo_state = json.loads(Path("data/weekly/new-taipei-recycling-photos.json").read_text())
-item_source["app_updated"] = max(item_source["app_updated"], date.fromisoformat(municipal_items["reviewed"]))
+item_source["app_updated"] = max(item_source["app_updated"], date.fromisoformat(overlays[0]["reviewed"]))
 item_source["app_checked"] = max(item_source["app_checked"], item_source["app_updated"],
                                  taiwan_date(photo_state["catalog_last_ok"]) if photo_state.get("catalog_last_ok") else date.min)
 item_source["license"] = sources["reuse"]["new_taipei_editorial"]["license"]
 item_source["license_url"] = sources["reuse"]["new_taipei_editorial"]["terms"]
-subprocess.run(["cargo", "run", "--quiet", "--locked", "-p", "trash-data", "--", "validate-city-items",
-                stage / "data/search.json", stage / ntpc_area["item_catalog"]], check=True)
-known_items = {item["id"]: item for item in [*base_items, *municipal_items["items"]]}
-known_names = name_index(known_items.values())
-municipal_dates = load(Path("data/weekly/municipal-item-dates.json"), {})
-inline_checks = load(Path("data/weekly/municipal-photo-display.json"), {})
-area_by_id = {area["id"]: area for area in areas}
+write(search_path, index)
+index_hash = hashlib.sha256(search_path.read_bytes()).hexdigest()
+cargo = ["cargo", "run", "--quiet", "--locked", "-p", "trash-data", "--"]
+bindings_path = stage / "data/guide-bindings.json"
+subprocess.run([*cargo, "validate-shared-index", search_path, bindings_path], check=True)
 catalog_paths = []
-for code, area in sorted(area_by_id.items()):
-    if code == "new-taipei":
-        continue
-    source_data = load(Path("data/municipal-items") / (code + ".json"))
-    if isinstance(source_data, dict) and source_data.get("lookup_url"):
-        if not safe_source(source_data["lookup_url"]):
-            raise ValueError(f"Invalid official item lookup for {code}")
-        area["item_lookup_url"] = source_data["lookup_url"]
-    overlay = build_municipal_overlay(Path("."), area, known_items, known_names, municipal_dates, inline_checks)
-    area["item_catalog"] = f"data/{area['id']}-items.json"
-    path = stage / area["item_catalog"]
+for overlay in overlays:
+    path = stage / "data" / (overlay["area"] + "-items.json")
     write(path, overlay)
     catalog_paths.append(path)
-if catalog_paths:
-    subprocess.run(["cargo", "run", "--quiet", "--locked", "-p", "trash-data", "--", "validate-city-items",
-                    stage / "data/search.json", *catalog_paths], check=True)
+subprocess.run([*cargo, "validate-city-items", search_path, *catalog_paths], check=True)
+bindings = load(bindings_path)
 write(stage / "data/guide.json", {
     "areas": areas,
+    "item_redirects": history["redirects"],
+    "authored_item_ids": sorted(p.stem for p in Path("data/items").glob("*.toml")),
     "source_records": records,
     "sorting_help": sorting_help,
     "clothing_bins": area_registry["clothing_bins"],
@@ -612,7 +600,8 @@ write(stage / "data/guide.json", {
     "national_verdicts_from": national_guide["verdicts_from"],
     "guide_dates": {area: {k: guide[k] for k in ("reviewed", "verdicts_from")} for area, guide in guide_files.items()},
     "national_choices": public_choices(national_guide),
-    "guide_bindings": json.loads((stage / "data/guide-bindings.json").read_text()),
+    "guide_bindings": bindings["items"],
+    "tag_bindings": bindings["tags"],
     "rules": {entry["area"]: entry for entry in rules},
     "calendars": {entry["area"]: entry for entry in calendars},
     "daily_routes": daily_routes,
@@ -623,7 +612,22 @@ write(stage / "data/guide.json", {
 })
 (stage / "data/guide-bindings.json").unlink()
 subprocess.run(["node", "scripts/build-truck-coverage.mjs", str(stage)], check=True)
-if sys.argv[2:] == ["--check-data"]:
+if "--check-data" in sys.argv[2:]:
+    if "--shared-report-dir" in sys.argv[2:]:
+        output = Path(sys.argv[sys.argv.index("--shared-report-dir") + 1])
+        # Keep the proposed identity history outside the public bundle. The
+        # weekly runner publishes it only after the local-rule audit succeeds.
+        subprocess.run(["node", "scripts/audit-catalog-rules.mjs", stage, output / "shared-rules.json"], check=True)
+        audit = load(output / "shared-rules.json")
+        counts = Counter()
+        for result in audit["areas"].values():
+            counts.update(result["counts"])
+        write(output / "shared-identities.json", history)
+        write(output / "shared-items.json", {
+            "total": len(shared), "sources": len(overlays), "changes": changes, "local_evidence": counts,
+            "taiwanese": sum(bool(item.get("taiwanese")) for item in shared),
+            "hakka": sum(bool(item.get("hakka")) for item in shared),
+        })
     sys.exit(0)
 # Cache the dictionary and shell together. Geographic snapshots are cached on first use.
 files = [p for p in sorted(stage.rglob("*")) if p.is_file() and

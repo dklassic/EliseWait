@@ -13,3 +13,7 @@ zh-Hant-TW = ["橘皮", "柳丁皮"]
 [common_typos]
 en = []
 zh-Hant-TW = []
+
+[taiwanese]
+# Regional vocabulary review · https://tggl.naer.edu.tw/corpora?type=kanji&text=柑皮
+"柑皮" = ["kam-phuê"]

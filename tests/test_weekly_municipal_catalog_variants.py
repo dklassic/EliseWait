@@ -5,7 +5,7 @@ import tempfile
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from municipal_item_catalog import build_municipal_overlay
+from municipal_item_catalog import build_municipal_overlay, qualified_handoff
 
 AREA = {"id": "taoyuan", "tracker_url": "https://example.org/trucks"}
 HOST = "https://recycle.tyoem.gov.tw"
@@ -55,6 +55,28 @@ class MunicipalVariantTests(unittest.TestCase):
         regional, = [r for r in rules if r.get("district")]
         self.assertEqual(regional["district"], "中壢區")
         self.assertEqual(regional["condition"], general[2]["condition"])
+
+    def test_only_explicit_handoff_constraints_qualify(self):
+        for text in ("詳情請洽詢清潔隊。", "垃圾車、資源回收車路線查詢。", "請將紙箱壓平。"):
+            self.assertFalse(qualified_handoff(text), text)
+        for text in ("家戶玻璃請先聯絡清潔隊，由專車收運。", "應自行委託合格清除業者。",
+                     "外殼交付給清潔隊回收車，膠捲交給垃圾車。"):
+            self.assertTrue(qualified_handoff(text), text)
+
+    def test_required_specialist_and_refusal_stay_in_their_source_scope(self):
+        rows = [
+            self.row("specialist", name="擋風玻璃", handoff=None,
+                     instructions="為事業廢棄物，請自行委託合法的清除處理業者清運處理。"),
+            self.row("optional", name="大型家電", handoff=None,
+                     instructions="為大型電子電器，優先交由經銷商逆向回收，或可洽清潔隊約定收運。"),
+            self.row("district", name="滅火器", handoff=None,
+                     instructions="花壇鄉、芬園鄉不收運，其餘鄉鎮市民眾請電洽清潔隊詢問。",
+                     district_rules=[{"districts": ["花壇鄉", "芬園鄉"], "classification": "recycling",
+                                      "instructions": "花壇鄉、芬園鄉不收運。請優先交由生產或販賣業者逆向回收。"}])]
+        rules = self.build(rows)["rules"]
+        self.assertEqual({(r["source_name"], r.get("district")) for r in rules if r.get("restricts_pickup")},
+                         {("擋風玻璃", None), ("滅火器", "花壇鄉"), ("滅火器", "芬園鄉")})
+        self.assertTrue(next(r for r in rules if r["source_name"] == "大型家電")["published_handoff"])
 
     def test_real_mixer_and_different_range_hood_entries(self):
         root = Path(__file__).resolve().parents[1]

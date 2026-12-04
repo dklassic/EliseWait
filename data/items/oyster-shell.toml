@@ -13,3 +13,9 @@ zh-Hant-TW = ["蚵殼", "蚵仔殼"]
 [common_typos]
 en = []
 zh-Hant-TW = []
+
+[taiwanese]
+# Regional vocabulary review · https://sutian.moe.edu.tw/zh-hant/su/8522/
+"蚵仔殼" = ["ô-á-khak"]
+# Regional vocabulary review · https://tggl.naer.edu.tw/corpora?type=kanji&text=蚵殼
+"蚵殼" = ["ô-khak"]

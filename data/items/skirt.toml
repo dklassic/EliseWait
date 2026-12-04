@@ -16,3 +16,9 @@ zh-Hant-TW = []
 
 [taiwanese]
 "長裙" = ["tn̂g-kûn"]
+# Regional vocabulary review · https://sutian.moe.edu.tw/zh-hant/su/9993/
+"裙" = ["kûn"]
+
+[hakka]
+# Regional vocabulary review · https://hakkadict.moe.edu.tw/resource_download/
+"裙" = ["kiun11", "kiun55", "kiun113", "kun53"]

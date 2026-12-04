@@ -1,0 +1,1705 @@
+# Sourced whole-object names for items contributed by municipal directories.
+# The section key is the shared dictionary ID. Each source attests the word and the listed readings.
+
+# 筆
+[municipal-026b934b12a5db3bb7f7]
+taiwanese = [
+  { word = "筆", readings = ["pit"], source = "https://sutian.moe.edu.tw/zh-hant/su/8816/" },
+]
+hakka = [
+  { word = "筆", readings = ["bid2", "bid5", "bid21", "bid24"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+]
+
+# 鐵條
+[municipal-058a65293ef77139cbee]
+taiwanese = [
+  { word = "鐵枝", readings = ["thih-ki"], source = "https://sutian.moe.edu.tw/zh-hant/su/13144/" },
+  { word = "鐵條", readings = ["thih-tiâu"], source = "https://chhoe.taigi.info/TaihoaSoanntengSutian/79292" },
+]
+
+# 鐵鉤
+[municipal-0cd0baf89cdb2872b9bc]
+taiwanese = [
+  { word = "鐵鉤", readings = ["thih-kau"], source = "https://chhoe.taigi.info/TaihoaSoanntengSutian/79173" },
+]
+
+# 鐵板
+[municipal-112bbccde6f1df833003]
+taiwanese = [
+  { word = "鐵板", readings = ["thih-pán"], source = "https://chhoe.taigi.info/TaihoaSoanntengSutian/79229" },
+]
+
+# 鐵窗
+[municipal-163e83fffb9b50c0a664]
+taiwanese = [
+  { word = "鐵窗", readings = ["thih-thang"], source = "https://sutian.moe.edu.tw/zh-hant/su/28908/" },
+]
+
+# 錄影帶
+[municipal-1758475dfac6ee7ff2cc]
+taiwanese = [
+  { word = "錄影帶", readings = ["lio̍k-iánn-tuà"], source = "https://chhoe.taigi.info/TaihoaSoanntengSutian/50101" },
+  { word = "錄影帶", readings = ["lo̍k-iánn-tuà"], source = "https://sutian.moe.edu.tw/zh-hant/su/30068/" },
+]
+hakka = [
+  { word = "錄影帶", readings = ["liug5 iang31 dai55", "liug2 rhang24 dai11", "liug54 rhang31 dai53", "liug5 rhiang53 dai53", "liu55 rhiang31 dai31"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+]
+
+# 口香糖
+[municipal-1d3fb481063472784e30]
+taiwanese = [
+  { word = "樹奶糖", readings = ["tshiū-ling-thn̂g", "tshiū-ni-thn̂g"], source = "https://sutian.moe.edu.tw/zh-hant/su/11709/" },
+]
+
+# 廢紙
+[municipal-1dfc607f8ef9e6ff3efc]
+taiwanese = [
+  { word = "字紙", readings = ["jī-tsuá", "lī-tsuá"], source = "https://sutian.moe.edu.tw/zh-hant/su/2353/" },
+]
+hakka = [
+  { word = "廢紙", readings = ["fi55 zii31", "fui11 zhi24", "fui53 zhi31", "fui53 zhi53", "fui31 zhi31"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+]
+
+# 免洗筷
+[municipal-220f6617ef66729d484e]
+taiwanese = [
+  { word = "衛生箸", readings = ["uē-sing-tī", "uē-sing-tū"], source = "https://sutian.moe.edu.tw/zh-hant/su/13822/" },
+]
+
+# 釘書機
+[municipal-23bef434b6664115efc7]
+hakka = [
+  { word = "釘書機", readings = ["dang55 su24 gi24", "dang11 shu53 gi53", "den33 shu33 gi33", "den11 shu11 gi11", "den11 shi11 gi11", "dang24 su24 gi24"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+]
+
+# 鋁門窗
+[municipal-287f906aea99eada74ba]
+taiwanese = [
+  { word = "鋁門窗", readings = ["lū-mn̂g-thang", "lī-mn̂g-thang"], source = "https://tggl.naer.edu.tw/chinese_taiwanese_words?type=word&text=鋁門窗" },
+]
+hakka = [
+  { word = "鋁門窗", readings = ["li24 mun11 cung24", "li53 mun55 cung53", "li33 mun113 cung33", "li11 mun55 cung11", "li31 mun53 cung11"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+]
+
+# 內褲
+[municipal-37c0ce8f8199a33b412c]
+taiwanese = [
+  { word = "內褲", readings = ["lāi-khòo"], source = "https://sutian.moe.edu.tw/zh-hant/su/26014/" },
+]
+hakka = [
+  { word = "內底褲", readings = ["nui55 de31 ku31"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+  { word = "內褲", readings = ["nui53 ku53", "nui55 ku31"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+  { word = "底褲", readings = ["dai24 fu11", "de31 ku53", "de53 ku53"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+  { word = "底褲仔", readings = ["dai31 fu55 e31", "dai24 fu11 er55", "de53 ku53 er53"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+]
+
+# 筷子
+[municipal-399893f69b9b91c914e0]
+taiwanese = [
+  { word = "箸", readings = ["tī", "tū"], source = "https://sutian.moe.edu.tw/zh-hant/su/10689/" },
+]
+hakka = [
+  { word = "筷仔", readings = ["kuai55 e31", "kuai11 er55"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+  { word = "箸", readings = ["chu33", "chu53", "chu24", "chi55"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+]
+
+# 機車
+[municipal-4012de0ee50c48628d8f]
+taiwanese = [
+  { word = "機車", readings = ["ki-tshia"], source = "https://sutian.moe.edu.tw/zh-hant/su/23102/" },
+]
+hakka = [
+  { word = "機車", readings = ["gi24 ca24", "gi53 cha53", "gi33 cha33", "gi11 cha11"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+]
+
+# 火柴
+[municipal-4182ebf0d03e049b2c78]
+taiwanese = [
+  { word = "番仔火", readings = ["huan-á-hué", "huan-á-hé"], source = "https://sutian.moe.edu.tw/zh-hant/su/8700/" },
+]
+hakka = [
+  { word = "捽仔火", readings = ["cud5 e31 fo31"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+  { word = "捽來火", readings = ["cud5 loi11 fo31", "cud5 loi55 fo53"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+  { word = "番仔火", readings = ["fan24 e31 fo31", "fan53 er55 fo24", "fan11 er53 fo53"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+  { word = "自來火", readings = ["cii55 loi11 fo31", "cii33 loi55 fo24"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+]
+
+# 旅行袋
+[municipal-43b484fef04de888f70d]
+taiwanese = [
+  { word = "旅行袋", readings = ["lí-hîng-tē"], source = "https://chhoe.taigi.info/TaihoaSoanntengSutian/48470" },
+]
+
+# 保麗龍
+[municipal-4bf4c4477b4829185949]
+taiwanese = [
+  { word = "保麗龍", readings = ["pó-lê-liông"], source = "https://chhoe.taigi.info/TaihoaSoanntengSutian/63091" },
+]
+
+# 鐵架
+[municipal-4da97cf3ec1583101ba7]
+taiwanese = [
+  { word = "鐵架", readings = ["thih-kè"], source = "https://chhoe.taigi.info/TaihoaSoanntengSutian/79175" },
+]
+
+# 電話
+[municipal-5154b7cf78edfe9c3375]
+taiwanese = [
+  { word = "電話", readings = ["tiān-uē"], source = "https://sutian.moe.edu.tw/zh-hant/su/10333/" },
+]
+hakka = [
+  { word = "電話", readings = ["tien55 fa55", "tien33 fa11", "tien53 fa53", "tien24 fa53", "teen55 bba55"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+]
+
+# 冰袋
+[municipal-52d442fa32475de41845]
+taiwanese = [
+  { word = "冰袋", readings = ["ping-tē"], source = "https://chhoe.taigi.info/TaihoaSoanntengSutian/58892" },
+]
+
+# 菜瓜布
+[municipal-5521ffc4c8226f520d6c]
+taiwanese = [
+  { word = "菜瓜布", readings = ["tshài-kue-pòo"], source = "https://sutian.moe.edu.tw/zh-hant/su/8941/" },
+  { word = "菜瓜蒲", readings = ["tshài-kue-pôo"], source = "https://sutian.moe.edu.tw/zh-hant/su/8943/" },
+]
+
+# 瓦楞紙
+[municipal-5a3c369e7f8f8ee4abe6]
+taiwanese = [
+  { word = "厚紙枋", readings = ["kāu-tsuá-pang"], source = "https://sutian.moe.edu.tw/zh-hant/su/18567/" },
+]
+
+# 磁磚
+[municipal-5b9e91ef10145a05d415]
+taiwanese = [
+  { word = "磁仔磚", readings = ["huî-á-tsng"], source = "https://chhoe.taigi.info/TaihoaSoanntengSutian/27704" },
+  { word = "磁磚", readings = ["huî-tsng"], source = "https://chhoe.taigi.info/TaihoaSoanntengSutian/27714" },
+]
+
+# 原子筆
+[municipal-5cbd622e7b3e914d8ede]
+taiwanese = [
+  { word = "原子筆", readings = ["guân-tsú-pit"], source = "https://sutian.moe.edu.tw/zh-hant/su/5807/" },
+]
+hakka = [
+  { word = "原子筆", readings = ["ngien11 zii31 bid2", "ngien55 zii24 bid5", "ngien113 zii31 bid21", "ngien55 zii53 bid2", "ngien53 zu31 bid24", "ngien53 zi31 bid24", "ngian11 zii31 bid2"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+]
+
+# 鬧鐘
+[municipal-60143d60a9d51b029e2f]
+taiwanese = [
+  { word = "亂鐘", readings = ["luān-tsing"], source = "https://chhoe.taigi.info/TaihoaSoanntengSutian/50872" },
+  { word = "亂鐘仔", readings = ["luān-tsing-á"], source = "https://sutian.moe.edu.tw/zh-hant/su/9347/" },
+  { word = "叫鐘", readings = ["kiò-tsing"], source = "https://chhoe.taigi.info/TaihoaSoanntengSutian/42037" },
+  { word = "鬧鐘", readings = ["nāu-tsing"], source = "https://chhoe.taigi.info/TaihoaSoanntengSutian/53442" },
+]
+hakka = [
+  { word = "鬧鐘", readings = ["nau33 zhung53", "nau53 zhung33", "non53 zhung33", "nau24 zhung11", "nau55 zhung11", "nau55 zung24"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+]
+
+# 開心果
+[municipal-6033b338c6cd2da279d7]
+taiwanese = [
+  { word = "開喙果", readings = ["khui-tshuì-kó"], source = "https://tggl.naer.edu.tw/chinese_taiwanese_words?type=word&text=開心果" },
+]
+
+# 舊衣
+[municipal-633ff88a51ebfd08da4a]
+taiwanese = [
+  { word = "舊衫", readings = ["kū-sann"], source = "https://chhoe.taigi.info/TaihoaSoanntengSutian/45169" },
+]
+
+# 鐵絲
+[municipal-66ea51113202939e75c4]
+taiwanese = [
+  { word = "鉛線", readings = ["iân-suànn"], source = "https://sutian.moe.edu.tw/zh-hant/su/10278/" },
+  { word = "鐵線", readings = ["thih-suànn"], source = "https://chhoe.taigi.info/TaihoaSoanntengSutian/79261" },
+]
+hakka = [
+  { word = "鉛線", readings = ["rhen113 sien53", "rhen53 sien31", "rheen53 sien31", "ian11 xien55"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+  { word = "鉛線仔", readings = ["ien11 xien55 e31", "rhan55 sien11 er55"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+]
+
+# 包裝紙
+[municipal-6be928e9ce831efe8bb8]
+taiwanese = [
+  { word = "包裝紙", readings = ["pau-tsong-tsuá"], source = "https://chhoe.taigi.info/TaihoaSoanntengSutian/57746" },
+]
+
+# 火種
+[municipal-735024e01855289049ee]
+taiwanese = [
+  { word = "火種", readings = ["hué-tsíng", "hé-tsíng"], source = "https://sutian.moe.edu.tw/zh-hant/su/1271/" },
+]
+
+# 迴紋針
+[municipal-7752beb26029bdc3a0dc]
+taiwanese = [
+  { word = "迴紋針", readings = ["huê-bûn-tsiam"], source = "https://tggl.naer.edu.tw/chinese_taiwanese_words?type=word&text=迴紋針" },
+]
+
+# 瓶蓋
+[municipal-78711a00459ebc18360f]
+taiwanese = [
+  { word = "矸仔蓋", readings = ["kan-á-kuà"], source = "https://chhoe.taigi.info/TaihoaSoanntengSutian/32775" },
+]
+
+# 菜刀
+[municipal-7a3a25167cc4a4d51e05]
+taiwanese = [
+  { word = "菜刀", readings = ["tshài-to"], source = "https://sutian.moe.edu.tw/zh-hant/su/8932/" },
+]
+hakka = [
+  { word = "菜刀", readings = ["coi55 do24", "coi11 do53", "coi53 do33", "coi53 do11", "coi31 doo11"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+]
+
+# 蓮蓬頭
+[municipal-7ab908076685be792a5d]
+taiwanese = [
+  { word = "水漩仔頭", readings = ["tsuí-suān-á-thâu"], source = "https://tggl.naer.edu.tw/chinese_taiwanese_words?type=word&text=蓮蓬頭" },
+  { word = "蓮花頭", readings = ["liân-hue-thâu"], source = "https://sutian.moe.edu.tw/zh-hant/su/14462/" },
+  { word = "蓮苞頭", readings = ["liân-pôo-thâu"], source = "https://sutian.moe.edu.tw/zh-hant/su/20235/" },
+]
+
+# 果皮
+[municipal-8015fbbbd5ad8192bb4f]
+taiwanese = [
+  { word = "果子皮", readings = ["kué-tsí-phuê", "ké-tsí-phê"], source = "https://tggl.naer.edu.tw/chinese_taiwanese_words?type=word&text=果皮" },
+]
+
+# 肉類
+[municipal-8330c0952e8bb022f42a]
+taiwanese = [
+  { word = "肉類", readings = ["bah-luī"], source = "https://sutian.moe.edu.tw/zh-hant/su/26128/" },
+]
+
+# 月餅
+[municipal-86e5b8ef7c01551bc1ab]
+taiwanese = [
+  { word = "中秋餅", readings = ["Tiong-tshiu-piánn"], source = "https://sutian.moe.edu.tw/zh-hant/su/685/" },
+  { word = "月餅", readings = ["gue̍h-piánn", "ge̍h-piánn"], source = "https://sutian.moe.edu.tw/zh-hant/su/1142/" },
+]
+hakka = [
+  { word = "月餅", readings = ["ngied5 biang31", "ngied2 biang24", "ngied5 biang53", "ngied43 biang31", "ngiad5 biang31"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+]
+
+# 鐵桶
+[municipal-878c31690d0189c04656]
+taiwanese = [
+  { word = "鐵桶", readings = ["thih-tháng"], source = "https://sutian.moe.edu.tw/zh-hant/su/13151/" },
+]
+
+# 茄子
+[municipal-8ac7c1f48e3134b0a57c]
+taiwanese = [
+  { word = "紅茄", readings = ["âng-kiô"], source = "https://tggl.naer.edu.tw/chinese_taiwanese_words?type=word&text=茄子" },
+  { word = "茄", readings = ["kiô"], source = "https://sutian.moe.edu.tw/zh-hant/su/5455/" },
+  { word = "茄仔", readings = ["kiô-á"], source = "https://tggl.naer.edu.tw/chinese_taiwanese_words?type=word&text=茄子" },
+]
+hakka = [
+  { word = "吊菜仔", readings = ["diau55 coi55 e31", "diau11 coi11 er55"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+  { word = "茄仔", readings = ["kio55 er55"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+]
+
+# 防腐劑
+[municipal-8ed94702a193a5698351]
+taiwanese = [
+  { word = "防腐劑", readings = ["hông-hú-tse"], source = "https://sutian.moe.edu.tw/zh-hant/su/3491/" },
+]
+hakka = [
+  { word = "防腐劑", readings = ["fong11 fu31 ji55", "fong55 fu24 zi11", "fong113 fu31 zi53", "fong55 fu53 zi53", "fong53 fu31 ze31"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+]
+
+# 帆布
+[municipal-9b2058268309dc9477ac]
+taiwanese = [
+  { word = "帆布", readings = ["phâng-pòo"], source = "https://sutian.moe.edu.tw/zh-hant/su/2309/" },
+]
+hakka = [
+  { word = "帆布", readings = ["fam11 bu55", "pung11 bu55", "fam55 bu11", "pung55 bu11", "pung113 bu53", "fam113 bu53", "fam55 bu53", "pung55 bu53", "fan53 bu31"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+]
+
+# 影印機
+[municipal-9b5f89d5484c4c664717]
+taiwanese = [
+  { word = "影印機", readings = ["iánn-ìn-ki"], source = "https://chhoe.taigi.info/TaihoaSoanntengSutian/28781" },
+]
+
+# 桌椅
+[municipal-a0fbe01263f42b362829]
+taiwanese = [
+  { word = "桌椅", readings = ["toh-í"], source = "https://chhoe.taigi.info/TaihoaSoanntengSutian/85385" },
+  { word = "椅桌", readings = ["í-toh"], source = "https://sutian.moe.edu.tw/zh-hant/su/8500/" },
+]
+hakka = [
+  { word = "桌凳", readings = ["zog2 den55", "zog5 den11", "zog21 den53", "zog2 den53", "zoo24 den31"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+]
+
+# 櫥櫃
+[municipal-a3a00c05aeefe1b58f6e]
+taiwanese = [
+  { word = "櫥仔", readings = ["tû-á"], source = "https://sutian.moe.edu.tw/zh-hant/su/12778/" },
+]
+
+# 鐵門
+[municipal-a79901f156b2a266e243]
+taiwanese = [
+  { word = "鐵門", readings = ["thih-mn̂g"], source = "https://sutian.moe.edu.tw/zh-hant/su/26770/" },
+]
+
+# 樹脂
+[municipal-ab3c37242f64a7aab9b4]
+taiwanese = [
+  { word = "樹脂", readings = ["tshiū-tsi"], source = "https://chhoe.taigi.info/TaihoaSoanntengSutian/10984" },
+  { word = "樹脂", readings = ["tshiū-tsí"], source = "https://chhoe.taigi.info/TaihoaSoanntengSutian/10987" },
+]
+
+# 麻袋
+[municipal-b524164d63aa70b5d44e]
+taiwanese = [
+  { word = "麻袋", readings = ["muâ-tē"], source = "https://sutian.moe.edu.tw/zh-hant/su/8122/" },
+]
+
+# 鋼筋
+[municipal-b7232e56fb0a6c74e068]
+taiwanese = [
+  { word = "鋼筋", readings = ["kǹg-kin", "kǹg-kun"], source = "https://sutian.moe.edu.tw/zh-hant/su/26692/" },
+]
+hakka = [
+  { word = "鋼筋", readings = ["gong55 gin24", "gong11 gin53", "gong53 gin33", "gong31 gun11"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+  { word = "鋼精", readings = ["gong55 jin24"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+  { word = "鐵精", readings = ["tied2 jin24", "tied5 zin53", "tied21 zin33", "tied2 zin11", "teed24 zin11"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+]
+
+# 鐵鍊
+[municipal-b9b7f2f1f18795d88025]
+taiwanese = [
+  { word = "鐵鍊", readings = ["thih-liān"], source = "https://chhoe.taigi.info/TaihoaSoanntengSutian/79220" },
+]
+
+# 鐵釘
+[municipal-baaa9fb7b550ce0584cd]
+taiwanese = [
+  { word = "鐵釘", readings = ["thih-ting"], source = "https://sutian.moe.edu.tw/zh-hant/su/13147/" },
+]
+hakka = [
+  { word = "鐵釘", readings = ["tied21 den33", "tied2 den11", "teed24 den11"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+]
+
+# 錄音帶
+[municipal-be5dc844d347e45d5eea]
+taiwanese = [
+  { word = "錄音帶", readings = ["lo̍k-im-tuà"], source = "https://sutian.moe.edu.tw/zh-hant/su/22474/" },
+]
+hakka = [
+  { word = "錄音帶", readings = ["liug5 im24 dai55", "liug2 rhim53 dai11", "liug54 rhim33 dai53", "liug5 rhim11 dai53", "liu55 rhim11 dai31"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+]
+
+# 蘆筍
+[municipal-c248ea1af98074f1edc8]
+taiwanese = [
+  { word = "蘆筍", readings = ["lôo-sún"], source = "https://sutian.moe.edu.tw/zh-hant/su/12999/" },
+]
+hakka = [
+  { word = "蘆筍", readings = ["lu11 sun31", "lu55 sun24", "lu113 sun31", "lu55 sun53", "lu53 sun31"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+]
+
+# 叉子
+[municipal-c2d259d7c66746ff3b9d]
+taiwanese = [
+  { word = "攕仔", readings = ["tshiám-á"], source = "https://sutian.moe.edu.tw/zh-hant/su/12975/" },
+]
+hakka = [
+  { word = "插仔", readings = ["cab2 e31", "cab2 er53"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+]
+
+# 螢幕
+[municipal-c42bc6ae3b0258f98889]
+taiwanese = [
+  { word = "螢幕", readings = ["îng-bōo"], source = "https://sutian.moe.edu.tw/zh-hant/su/22387/" },
+]
+
+# 輪胎
+[municipal-c4927d73c7126af529a4]
+taiwanese = [
+  { word = "輪胎", readings = ["lián-thai"], source = "https://tggl.naer.edu.tw/chinese_taiwanese_words?type=word&text=輪胎" },
+]
+
+# 燈具
+[municipal-c49fae2bc04a6a131eb2]
+taiwanese = [
+  { word = "燈具", readings = ["ting-kū"], source = "https://sutian.moe.edu.tw/zh-hant/su/26681/" },
+]
+
+# 掃把
+[municipal-ce13c4c851e8cdf8f5e8]
+taiwanese = [
+  { word = "掃帚", readings = ["sàu-tshiú"], source = "https://sutian.moe.edu.tw/zh-hant/su/7350/" },
+  { word = "掃帚", readings = ["sàu-tsiú"], source = "https://tggl.naer.edu.tw/chinese_taiwanese_words?type=word&text=掃把" },
+  { word = "掃梳", readings = ["sàu-se", "sàu-sue"], source = "https://sutian.moe.edu.tw/zh-hant/su/7364/" },
+]
+hakka = [
+  { word = "掃把", readings = ["so55 ba31", "so11 ba24", "so53 ba31", "so53 ba53", "soo31 ba31"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+]
+
+# 內胎
+[municipal-d05c7ace1d7c71800fd7]
+taiwanese = [
+  { word = "內奶", readings = ["lāi-ling", "lāi-ni"], source = "https://sutian.moe.edu.tw/zh-hant/su/634/" },
+]
+
+# 圖釘
+[municipal-d08c1aa7a8de3f61da30]
+taiwanese = [
+  { word = "圖畫釘", readings = ["tôo-uī-ting"], source = "https://chhoe.taigi.info/TaihoaSoanntengSutian/86070" },
+  { word = "圖釘", readings = ["tôo-ting"], source = "https://chhoe.taigi.info/TaihoaSoanntengSutian/86064" },
+]
+hakka = [
+  { word = "圖釘", readings = ["tu11 dang24", "tu55 dang53", "tu113 den33", "tu55 den11", "tu53 den11"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+]
+
+# 漁網
+[municipal-d6e3edd537a716633041]
+taiwanese = [
+  { word = "漁網", readings = ["hî-bāng", "hû-bāng"], source = "https://sutian.moe.edu.tw/zh-hant/su/23180/" },
+]
+
+# 唱片
+[municipal-da7efa96d4ffeaf896ac]
+taiwanese = [
+  { word = "唱片", readings = ["tshiònn-phìnn"], source = "https://chhoe.taigi.info/TaihoaSoanntengSutian/10549" },
+  { word = "唱片", readings = ["tshiùnn-phìnn"], source = "https://sutian.moe.edu.tw/zh-hant/su/22407/" },
+]
+hakka = [
+  { word = "唱片", readings = ["cong55 pien31", "chong11 pien24", "chong53 pien31", "chong53 pien53", "chong31 peen31"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+]
+
+# 音響
+[municipal-dbad2090ff4a54d1fe1a]
+taiwanese = [
+  { word = "音響", readings = ["im-hiáng"], source = "https://chhoe.taigi.info/TaihoaSoanntengSutian/29397" },
+  { word = "音響", readings = ["im-hióng"], source = "https://sutian.moe.edu.tw/zh-hant/su/22480/" },
+]
+hakka = [
+  { word = "音響", readings = ["im24 hiong31", "rhim53 hiong24", "rhim33 hiong31", "rhim11 hiong53", "rhim11 hiong31"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+]
+
+# 雨刷
+[municipal-e3653cfb94534ddb6ec8]
+taiwanese = [
+  { word = "雨撇仔", readings = ["hōo-phiat-á"], source = "https://sutian.moe.edu.tw/zh-hant/su/13678/" },
+]
+
+# 拖把
+[municipal-e6496838fd1eac32030a]
+taiwanese = [
+  { word = "布攄仔", readings = ["pòo-lu-á"], source = "https://sutian.moe.edu.tw/zh-hant/su/13972/" },
+]
+
+# 保險箱
+[municipal-e6d9ee15660e16f89af5]
+taiwanese = [
+  { word = "保險箱", readings = ["pó-hiám-siunn"], source = "https://tggl.naer.edu.tw/chinese_taiwanese_words?type=word&text=保險箱" },
+]
+
+# 殺蟲劑
+[municipal-e8e151f9db1621b30413]
+taiwanese = [
+  { word = "殺蟲劑", readings = ["sat-thâng-tse"], source = "https://tggl.naer.edu.tw/chinese_taiwanese_words?type=word&text=殺蟲劑" },
+  { word = "蠓仔水", readings = ["báng-á-tsuí"], source = "https://sutian.moe.edu.tw/zh-hant/su/13014/" },
+]
+
+# 花瓶
+[municipal-e9396280b8174c0b3a6c]
+taiwanese = [
+  { word = "花瓶", readings = ["hue-pân"], source = "https://sutian.moe.edu.tw/zh-hant/su/4459/" },
+  { word = "花矸", readings = ["hue-kan"], source = "https://sutian.moe.edu.tw/zh-hant/su/4445/" },
+]
+hakka = [
+  { word = "花盎", readings = ["fa53 ang53", "fa33 ang33", "fa11 ang11", "fa24 ang24"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+  { word = "花盎仔", readings = ["fa24 ang24 e31"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+]
+
+# 上衣
+[municipal-f0ed5fbca3799767f950]
+taiwanese = [
+  { word = "衫", readings = ["sann"], source = "https://sutian.moe.edu.tw/zh-hant/su/5490/" },
+]
+hakka = [
+  { word = "衫", readings = ["sam24", "sam53", "sam33", "sam11"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+]
+
+# 百香果
+[municipal-f358a95d074b9a2ee51e]
+taiwanese = [
+  { word = "時計果", readings = ["sî-kè-kó"], source = "https://sutian.moe.edu.tw/zh-hant/su/14205/" },
+]
+
+# 變壓器
+[municipal-f757bc14f5db2d518253]
+taiwanese = [
+  { word = "變壓器", readings = ["piàn-ap-khì"], source = "https://chhoe.taigi.info/TaihoaSoanntengSutian/62125" },
+]
+
+# 水管
+[municipal-fdd8a64bc538c45ced3a]
+taiwanese = [
+  { word = "水管", readings = ["tsuí-kóng"], source = "https://sutian.moe.edu.tw/zh-hant/su/1134/" },
+]
+hakka = [
+  { word = "水管", readings = ["sui31 gon31", "shui24 gon24", "shui31 guan31", "fi53 guan53"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+]
+
+# 活性碳
+[ntpc-activated-carbon]
+taiwanese = [
+  { word = "活性碳", readings = ["ua̍h-sìng-thuànn"], source = "https://tggl.naer.edu.tw/chinese_taiwanese_words?type=word&text=活性碳" },
+]
+
+# 膠帶
+[ntpc-adhesive-tape]
+taiwanese = [
+  { word = "黏布", readings = ["liâm-pòo"], source = "https://tggl.naer.edu.tw/chinese_taiwanese_words?type=word&text=膠帶" },
+]
+
+# 鬧鐘、時鐘
+[ntpc-alarm-clock-or-clock]
+taiwanese = [
+  { word = "亂鐘仔", readings = ["luān-tsing-á"], source = "https://sutian.moe.edu.tw/zh-hant/su/9347/" },
+  { word = "時鐘", readings = ["sî-tsing"], source = "https://sutian.moe.edu.tw/zh-hant/su/6073/" },
+]
+hakka = [
+  { word = "時鐘", readings = ["shi55 zhung53", "shi113 zhung33", "shi55 zhung11", "shi53 zhung11", "sii11 zung24"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+  { word = "時鐘仔", readings = ["sii11 zung24 e31"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+  { word = "鬧鐘", readings = ["nau33 zhung53", "nau53 zhung33", "non53 zhung33", "nau24 zhung11", "nau55 zhung11", "nau55 zung24"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+]
+
+# 圍裙
+[ntpc-apron]
+taiwanese = [
+  { word = "圍裙", readings = ["uî-kûn"], source = "https://tggl.naer.edu.tw/chinese_taiwanese_words?type=word&text=圍裙" },
+  { word = "圍軀裙", readings = ["uî-su-kûn"], source = "https://sutian.moe.edu.tw/zh-hant/su/8282/" },
+  { word = "煮食裙仔", readings = ["tsú-tsia̍h-kûn-á"], source = "https://sutian.moe.edu.tw/zh-hant/su/8625/" },
+]
+hakka = [
+  { word = "圍裙", readings = ["bbi53 kun53"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+  { word = "圍身裙", readings = ["vi11 siin24 kiun11", "vui55 shin53 kiun55", "vui113 shin33 kiun113", "vui55 shin11 kiun55", "bbi53 shin11 kun53"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+]
+
+# 兒童推車、嬰兒推車、娃娃車、嬰兒車
+[ntpc-baby-stroller-or-pram]
+taiwanese = [
+  { word = "奶母車", readings = ["ling-bú-tshia", "ni-bú-tshia"], source = "https://sutian.moe.edu.tw/zh-hant/su/1694/" },
+]
+
+# 小朋友螃蟹車、學步車
+[ntpc-baby-walker]
+taiwanese = [
+  { word = "毛蟹椅", readings = ["môo-hē-í"], source = "https://chhoe.taigi.info/TaihoaSoanntengSutian/53045" },
+  { word = "螂蜈椅", readings = ["nâ-giâ-í"], source = "https://chhoe.taigi.info/TaihoaSoanntengSutian/53307" },
+]
+
+# 竹籃
+[ntpc-bamboo-basket]
+taiwanese = [
+  { word = "竹籃", readings = ["tik-nâ"], source = "https://chhoe.taigi.info/TaihoaSoanntengSutian/76432" },
+]
+
+# 浴巾
+[ntpc-bath-towel]
+taiwanese = [
+  { word = "大毛巾", readings = ["tuā-môo-kin", "tuā-môo-kun"], source = "https://tggl.naer.edu.tw/chinese_taiwanese_words?type=word&text=浴巾" },
+]
+hakka = [
+  { word = "洗身帕", readings = ["se31 siin24 pa55", "se24 shin53 pa11", "se31 shin33 pa53"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+]
+
+# 浴缸
+[ntpc-bathtub]
+taiwanese = [
+  { word = "洗浴槽", readings = ["sé-i̍k-tsô", "sué-i̍k-tsô"], source = "https://tggl.naer.edu.tw/chinese_taiwanese_words?type=word&text=浴缸" },
+  { word = "浴桶", readings = ["i̍k-tháng"], source = "https://sutian.moe.edu.tw/zh-hant/su/6196/" },
+]
+
+# 書套
+[ntpc-book-cover]
+taiwanese = [
+  { word = "冊囊", readings = ["tsheh-lông"], source = "https://chhoe.taigi.info/TaihoaSoanntengSutian/8523" },
+  { word = "冊橐仔", readings = ["tsheh-lok-á"], source = "https://chhoe.taigi.info/TaihoaSoanntengSutian/8522" },
+]
+
+# 保齡球
+[ntpc-bowling-ball]
+taiwanese = [
+  { word = "保齡球", readings = ["pó-lîng-kiû"], source = "https://sutian.moe.edu.tw/zh-hant/su/23017/" },
+]
+hakka = [
+  { word = "保齡球", readings = ["bo31 lin11 kiu11", "bo24 lin55 kiu55", "bo31 lin113 kiu113", "bo53 lin55 kiu55", "boo31 len53 kiu53"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+]
+
+# 磚頭
+[ntpc-brick]
+taiwanese = [
+  { word = "磚仔", readings = ["tsng-á"], source = "https://sutian.moe.edu.tw/zh-hant/su/11815/" },
+]
+
+# 刷子
+[ntpc-brush]
+taiwanese = [
+  { word = "抿仔", readings = ["bín-á"], source = "https://sutian.moe.edu.tw/zh-hant/su/3990/" },
+  { word = "鑢仔", readings = ["lù-á"], source = "https://sutian.moe.edu.tw/zh-hant/su/13287/" },
+]
+hakka = [
+  { word = "刷仔", readings = ["sod2 e31", "sod5 er55"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+]
+
+# 計算機
+[ntpc-calculator]
+taiwanese = [
+  { word = "計算機", readings = ["kè-sǹg-ki"], source = "https://tggl.naer.edu.tw/chinese_taiwanese_words?type=word&text=計算機" },
+]
+hakka = [
+  { word = "計算機", readings = ["gie55 son55 gi24", "gie11 son11 gi53", "gie53 son53 gi33", "gie53 son53 gi11", "ge31 son31 gi11", "gi55 son55 gi24"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+]
+
+# 宣紙
+[ntpc-calligraphy-paper]
+taiwanese = [
+  { word = "宣紙", readings = ["suan-tsuá"], source = "https://tggl.naer.edu.tw/chinese_taiwanese_words?type=word&text=宣紙" },
+]
+
+# 相機
+[ntpc-camera]
+taiwanese = [
+  { word = "相機", readings = ["siòng-ki"], source = "https://tggl.naer.edu.tw/chinese_taiwanese_words?type=word&text=相機" },
+  { word = "翕相機", readings = ["hip-siòng-ki"], source = "https://sutian.moe.edu.tw/zh-hant/su/8914/" },
+]
+
+# 相機腳架
+[ntpc-camera-tripod]
+hakka = [
+  { word = "三腳架", readings = ["samˊ giogˋ ga", "samˋ giog gaˇ", "sam+ giog^ gaˋ", "samˇ giogˋ gaˋ", "samˇ giooˊ ga^"], source = "https://elearning.hakka.gov.tw/hakka/mooc/new_vocabulary.php?type=8&word=三腳架" },
+]
+
+# 蠟燭
+[ntpc-candle]
+taiwanese = [
+  { word = "蠟條", readings = ["la̍h-tiâu"], source = "https://sutian.moe.edu.tw/zh-hant/su/13123/" },
+  { word = "蠟燭", readings = ["la̍h-tsik"], source = "https://sutian.moe.edu.tw/zh-hant/su/13128/" },
+]
+hakka = [
+  { word = "蠟燭", readings = ["lab5 zug2", "lab2 zhug5", "lab54 zhug21", "lab5 zhug2", "lab43 zhu24"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+]
+
+# 汽車
+[ntpc-car]
+taiwanese = [
+  { word = "汽車", readings = ["khì-tshia"], source = "https://sutian.moe.edu.tw/zh-hant/su/22244/" },
+  { word = "自動車", readings = ["tsū-tōng-tshia"], source = "https://sutian.moe.edu.tw/zh-hant/su/2718/" },
+]
+hakka = [
+  { word = "汽車", readings = ["hiˇ chaˋ"], source = "https://elearning.hakka.gov.tw/hakka/files/downloads/767.ods" },
+  { word = "汽車", readings = ["kiˋ cha+"], source = "https://elearning.hakka.gov.tw/hakka/files/downloads/773.ods" },
+  { word = "汽車", readings = ["ki^ chaˇ"], source = "https://elearning.hakka.gov.tw/hakka/files/downloads/785.ods" },
+]
+
+# 地毯
+[ntpc-carpet]
+taiwanese = [
+  { word = "地毯", readings = ["tē-thán", "tuē-thán"], source = "https://sutian.moe.edu.tw/zh-hant/su/2374/" },
+]
+hakka = [
+  { word = "地毯", readings = ["ti55 tan31", "ti33 tan24", "ti53 tan31", "ti24 tan53"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+]
+
+# 貓毛
+[ntpc-cat-fur]
+taiwanese = [
+  { word = "貓毛", readings = ["niau-mn̂g"], source = "https://sutian.moe.edu.tw/zh-hant/su/28185/" },
+]
+
+# 吊扇
+[ntpc-ceiling-fan]
+taiwanese = [
+  { word = "吊扇", readings = ["tiàu-sìnn"], source = "https://chhoe.taigi.info/TaihoaSoanntengSutian/82293" },
+]
+
+# 板擦
+[ntpc-chalkboard-eraser]
+taiwanese = [
+  { word = "烏枋拊仔", readings = ["oo-pang-hú-á"], source = "https://tggl.naer.edu.tw/chinese_taiwanese_words?type=word&text=板擦" },
+  { word = "烏枋拭仔", readings = ["oo-pang-tshit-á"], source = "https://sutian.moe.edu.tw/zh-hant/su/6261/" },
+]
+hakka = [
+  { word = "烏枋捽", readings = ["bbu11 biong11 cud43"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+  { word = "粉捽", readings = ["fun31 cud54"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+  { word = "粉捽仔", readings = ["fun31 cud5 e31", "fun24 cud2 er55", "fun53 cud5 er53"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+  { word = "粉牌捽仔", readings = ["fun31 pai11 cud5 e31"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+]
+
+# 木炭
+[ntpc-charcoal]
+taiwanese = [
+  { word = "火炭", readings = ["hué-thuànn", "hé-thuànn"], source = "https://sutian.moe.edu.tw/zh-hant/su/1253/" },
+]
+hakka = [
+  { word = "火炭", readings = ["fo31 tan55", "fo24 tan11", "fo31 tan53", "fo53 tan53", "foo31 tan31"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+]
+
+# 抹布
+[ntpc-cleaning-rag]
+taiwanese = [
+  { word = "桌布", readings = ["toh-pòo"], source = "https://sutian.moe.edu.tw/zh-hant/su/6103/" },
+]
+hakka = [
+  { word = "桌布", readings = ["zog2 bu55", "zog5 bu11", "zog21 bu53", "zog2 bu53", "zoo24 bu31"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+  { word = "桌帕", readings = ["zoo24 pa31"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+]
+
+# 隱形眼鏡
+[ntpc-contact-lens]
+taiwanese = [
+  { word = "隱形目鏡", readings = ["ún-hîng ba̍k-kiànn"], source = "https://tggl.naer.edu.tw/chinese_taiwanese_words?type=word&text=隱形眼鏡" },
+]
+
+# 棉線
+[ntpc-cotton-thread]
+taiwanese = [
+  { word = "棉紗線", readings = ["mî-se-suànn"], source = "https://chhoe.taigi.info/TaihoaSoanntengSutian/52555" },
+]
+hakka = [
+  { word = "棉線", readings = ["mien11 xien55", "mien55 sien11", "mien113 sien53", "mien55 sien53", "mien53 sien31"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+]
+
+# 信用卡
+[ntpc-credit-card]
+taiwanese = [
+  { word = "信用卡", readings = ["sìn-iōng-khah"], source = "https://tggl.naer.edu.tw/chinese_taiwanese_words?type=word&text=信用卡" },
+]
+hakka = [
+  { word = "信用卡", readings = ["xin55 iung55 ka11", "sin11 rhung33 ka24", "sin11 rhung33 ka55", "sin53 rhung53 ka31", "sin53 rhiung24 ka53", "sin31 rhung55 ka31", "xin55 iung55 ka31"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+]
+
+# 乾燥劑
+[ntpc-desiccant]
+taiwanese = [
+  { word = "焦燥劑", readings = ["ta-sò-tse"], source = "https://tggl.naer.edu.tw/chinese_taiwanese_words?type=word&text=乾燥劑" },
+]
+
+# 檯燈
+[ntpc-desk-lamp]
+taiwanese = [
+  { word = "桌頭燈", readings = ["toh-thâu-ting"], source = "https://tggl.naer.edu.tw/chinese_taiwanese_words?type=word&text=檯燈" },
+  { word = "檯燈", readings = ["tâi-ting"], source = "https://tggl.naer.edu.tw/chinese_taiwanese_words?type=word&text=檯燈" },
+]
+
+# 暖暖包
+[ntpc-disposable-hand-warmer]
+taiwanese = [
+  { word = "焐燒包", readings = ["ù-sio-pau"], source = "https://tggl.naer.edu.tw/chinese_taiwanese_words?type=word&text=暖暖包" },
+]
+hakka = [
+  { word = "燒暖包", readings = ["seuˊ nonˊ bauˊ", "shauˋ nonˋ bauˋ", "sheu+ non+ bau+", "shauˇ nonˇ bauˇ", "shiooˇ nonˇ bauˇ"], source = "https://elearning.hakka.gov.tw/hakka/mooc/new_vocabulary.php?type=8&word=暖暖包" },
+]
+
+# 口罩、布口罩
+[ntpc-disposable-or-cloth-face-mask]
+taiwanese = [
+  { word = "喙罨", readings = ["tshuì-am"], source = "https://sutian.moe.edu.tw/zh-hant/su/8231/" },
+]
+hakka = [
+  { word = "嘴揞", readings = ["zhoi53 em33", "zhe31 em11"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+  { word = "嘴揞仔", readings = ["zoi55 em24 e31", "zhoi11 em53 er55", "zhe53 em11 er53"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+]
+
+# 門鎖
+[ntpc-door-lock]
+hakka = [
+  { word = "門鎖", readings = ["mun11 so31", "mun55 so24", "mun113 so31", "mun55 so53", "mun53 soo31"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+]
+
+# 門板
+[ntpc-door-panel]
+taiwanese = [
+  { word = "門扇", readings = ["mn̂g-sìnn"], source = "https://sutian.moe.edu.tw/zh-hant/su/4583/" },
+  { word = "門扇枋", readings = ["mn̂g-sìnn-pang"], source = "https://tggl.naer.edu.tw/chinese_taiwanese_words?type=word&text=門板" },
+]
+
+# 吸管
+[ntpc-drinking-straw]
+taiwanese = [
+  { word = "欶管", readings = ["suh-kóng"], source = "https://sutian.moe.edu.tw/zh-hant/su/7502/" },
+  { word = "欶管", readings = ["soh-kóng"], source = "https://tggl.naer.edu.tw/chinese_taiwanese_words?type=word&text=吸管" },
+]
+
+# 乾電池
+[ntpc-dry-cell-battery]
+taiwanese = [
+  { word = "乾電池", readings = ["kan-tiān-tî"], source = "https://chhoe.taigi.info/TaihoaSoanntengSutian/33214" },
+]
+
+# 啞鈴
+[ntpc-dumbbell]
+taiwanese = [
+  { word = "啞口鈴", readings = ["é-káu-lîng"], source = "https://tggl.naer.edu.tw/chinese_taiwanese_words?type=word&text=啞鈴" },
+]
+
+# 陶鍋、砂鍋
+[ntpc-earthenware-or-clay-pot]
+taiwanese = [
+  { word = "坩仔", readings = ["khann-á"], source = "https://sutian.moe.edu.tw/zh-hant/su/3705/" },
+]
+
+# 電毯
+[ntpc-electric-blanket]
+taiwanese = [
+  { word = "電毯", readings = ["tiān-thán"], source = "https://chhoe.taigi.info/TaihoaSoanntengSutian/82070" },
+]
+
+# 電蚊拍
+[ntpc-electric-mosquito-racket]
+hakka = [
+  { word = "電蚊噼", readings = ["tienˋ mun+ biagˋ", "teen munˇ piagˋ"], source = "https://elearning.hakka.gov.tw/hakka/mooc/new_vocabulary.php?type=8&word=電蚊拍" },
+  { word = "電蚊噼仔", readings = ["tien munˊbiag eˋ", "tien+ munˋpiagˋ er"], source = "https://elearning.hakka.gov.tw/hakka/mooc/new_vocabulary.php?type=8&word=電蚊拍" },
+]
+
+# 電子琴
+[ntpc-electronic-musical-keyboard]
+hakka = [
+  { word = "電子琴", readings = ["tien55 zii31 kim11", "tien33 zii24 kim55", "tien53 zii31 kim113", "tien24 zii53 kim55", "teen55 zu31 kim53", "teen55 zi31 kim53", "teen55 zii31 kim53"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+]
+
+# 橡皮擦
+[ntpc-eraser]
+taiwanese = [
+  { word = "拊仔", readings = ["hú-á"], source = "https://sutian.moe.edu.tw/zh-hant/su/13671/" },
+  { word = "拭仔", readings = ["tshit-á"], source = "https://sutian.moe.edu.tw/zh-hant/su/4917/" },
+]
+hakka = [
+  { word = "捽布", readings = ["cudˋ buˋ"], source = "https://elearning.hakka.gov.tw/hakka/files/downloads/773.ods" },
+  { word = "樹奶捽", readings = ["shi neenˇ cudˋ"], source = "https://elearning.hakka.gov.tw/hakka/files/downloads/785.ods" },
+]
+
+# 眼影
+[ntpc-eye-shadow]
+taiwanese = [
+  { word = "目影", readings = ["ba̍k-iánn"], source = "https://tggl.naer.edu.tw/chinese_taiwanese_words?type=word&text=眼影" },
+  { word = "眼影", readings = ["gán-iánn"], source = "https://tggl.naer.edu.tw/chinese_taiwanese_words?type=word&text=眼影" },
+]
+
+# 眉筆
+[ntpc-eyebrow-pencil]
+taiwanese = [
+  { word = "目眉筆", readings = ["ba̍k-bâi-pit"], source = "https://tggl.naer.edu.tw/chinese_taiwanese_words?type=word&text=眉筆" },
+]
+
+# 眼鏡
+[ntpc-eyeglasses]
+taiwanese = [
+  { word = "目鏡", readings = ["ba̍k-kiànn"], source = "https://sutian.moe.edu.tw/zh-hant/su/2024/" },
+]
+hakka = [
+  { word = "目鏡", readings = ["mug2 giang55", "mug5 giang11", "mug21 giang53", "mug2 giang53", "hm24 giang31"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+]
+
+# 布條
+[ntpc-fabric-banner]
+taiwanese = [
+  { word = "布條", readings = ["pòo-liâu"], source = "https://chhoe.taigi.info/TaihoaSoanntengSutian/64251" },
+]
+
+# 碎布
+[ntpc-fabric-scraps]
+taiwanese = [
+  { word = "布幼仔", readings = ["pòo-iù-á"], source = "https://sutian.moe.edu.tw/zh-hant/su/13971/" },
+  { word = "布頭布尾", readings = ["pòo-thâu-pòo-bué", "pòo-thâu-pòo-bé"], source = "https://sutian.moe.edu.tw/zh-hant/su/1816/" },
+]
+hakka = [
+  { word = "布碎", readings = ["bu53 cui53"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+  { word = "布碎仔", readings = ["bu55 sui55 e31", "bu11 sui11 er55", "bu53 sui53 er53", "bu31 cui31 a53"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+]
+
+# 水龍頭
+[ntpc-faucet]
+taiwanese = [
+  { word = "水捘仔", readings = ["tsuí-tsūn-á"], source = "https://sutian.moe.edu.tw/zh-hant/su/29827/" },
+  { word = "水道頭", readings = ["tsuí-tō-thâu"], source = "https://sutian.moe.edu.tw/zh-hant/su/1119/" },
+]
+hakka = [
+  { word = "水道頭", readings = ["shui^ toˋ teuˇ"], source = "https://elearning.hakka.gov.tw/hakka/files/downloads/747.ods" },
+  { word = "水龍頭", readings = ["suiˋ liungˇ teuˇ"], source = "https://elearning.hakka.gov.tw/hakka/files/downloads/737.ods" },
+  { word = "水龍頭", readings = ["shuiˊ liung teu"], source = "https://elearning.hakka.gov.tw/hakka/files/downloads/742.ods" },
+]
+
+# 羽毛
+[ntpc-feathers]
+taiwanese = [
+  { word = "羽毛", readings = ["ú-môo"], source = "https://sutian.moe.edu.tw/zh-hant/su/25568/" },
+]
+
+# 滅火器
+[ntpc-fire-extinguisher]
+taiwanese = [
+  { word = "滅火器", readings = ["bia̍t-hué-khì", "bia̍t-hé-khì"], source = "https://tggl.naer.edu.tw/chinese_taiwanese_words?type=word&text=滅火器" },
+]
+
+# 手電筒
+[ntpc-flashlight]
+taiwanese = [
+  { word = "手電仔", readings = ["tshiú-tiān-á"], source = "https://sutian.moe.edu.tw/zh-hant/su/1123/" },
+]
+hakka = [
+  { word = "手電仔", readings = ["su31 tien55 e31", "shiu24 tien33 er55"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+  { word = "手電筒", readings = ["su31 tien55 tung11"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+  { word = "手電筒仔", readings = ["su31 tien55 tung11 e31", "shiu24 tien33 tung55 er55"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+]
+
+# 夾腳拖、人字拖、拖鞋
+[ntpc-flip-flops-or-slippers]
+taiwanese = [
+  { word = "拖仔", readings = ["thua-á"], source = "https://chhoe.taigi.info/TaihoaSoanntengSutian/80025" },
+  { word = "拖仔", readings = ["thuah-á"], source = "https://chhoe.taigi.info/TaihoaSoanntengSutian/80055" },
+  { word = "拖仔鞋", readings = ["thua-á-ê"], source = "https://chhoe.taigi.info/TaihoaSoanntengSutian/80026" },
+  { word = "淺拖仔", readings = ["tshián-thua-á"], source = "https://chhoe.taigi.info/TaihoaSoanntengSutian/9802" },
+  { word = "鞋拖仔", readings = ["ê-thua-á"], source = "https://chhoe.taigi.info/TaihoaSoanntengSutian/18148" },
+]
+hakka = [
+  { word = "拖鞋", readings = ["to24 hai11", "to53 hai55", "to33 he113", "to11 he55", "too11 he53"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+]
+
+# 平底鍋
+[ntpc-frying-pan]
+taiwanese = [
+  { word = "平鼎仔", readings = ["pênn-tiánn-á", "pînn-tiánn-á"], source = "https://sutian.moe.edu.tw/zh-hant/su/29448/" },
+]
+
+# 家具、傢俱
+[ntpc-furniture]
+taiwanese = [
+  { word = "家具", readings = ["ka-kū"], source = "https://sutian.moe.edu.tw/zh-hant/su/22730/" },
+]
+hakka = [
+  { word = "家具", readings = ["ga24 ki31", "ga53 ki33", "ga33 ki31", "ga11 ki24", "ga11 ki55"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+]
+
+# 瓦斯爐
+[ntpc-gas-stove]
+taiwanese = [
+  { word = "瓦斯爐", readings = ["gá-suh-lôo", "uá-suh-lôo"], source = "https://tggl.naer.edu.tw/chinese_taiwanese_words?type=word&text=瓦斯爐" },
+]
+hakka = [
+  { word = "瓦斯爐", readings = ["nga31 sii24 lu11", "ngua24 sii53 lu55", "nga24 sii53 lu55", "nga31 sii33 lu113", "ngua53 sii11 lu55", "nga55 su31 lu53"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+]
+
+# 手套
+[ntpc-gloves]
+taiwanese = [
+  { word = "手囊", readings = ["tshiú-lông"], source = "https://sutian.moe.edu.tw/zh-hant/su/1203/" },
+  { word = "手套", readings = ["tshiú-thò"], source = "https://sutian.moe.edu.tw/zh-hant/su/26037/" },
+  { word = "手橐仔", readings = ["tshiú-lok-á"], source = "https://sutian.moe.edu.tw/zh-hant/su/1160/" },
+]
+hakka = [
+  { word = "手落", readings = ["shiu31 lab21", "shiu31 lab24", "shiu31 lob24"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+  { word = "手落仔", readings = ["su31 lab2 e31"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+  { word = "手袋仔", readings = ["shiu24 toi33 er55", "shiu53 toi24 er53"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+]
+
+# 扇子
+[ntpc-hand-fan]
+taiwanese = [
+  { word = "扇仔", readings = ["sìnn-á"], source = "https://tggl.naer.edu.tw/chinese_taiwanese_words?type=word&text=扇子" },
+]
+hakka = [
+  { word = "扇仔", readings = ["san55 e31", "shan11 er55", "shan53 er53"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+]
+
+# 帽子
+[ntpc-hat]
+taiwanese = [
+  { word = "帽仔", readings = ["bō-á"], source = "https://sutian.moe.edu.tw/zh-hant/su/8327/" },
+]
+hakka = [
+  { word = "帽仔", readings = ["mo55 e31", "mo33 er55", "mo24 er53", "mu24 er53"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+]
+
+# 耳機
+[ntpc-headphones]
+taiwanese = [
+  { word = "耳機", readings = ["hīnn-ki"], source = "https://sutian.moe.edu.tw/zh-hant/su/25572/" },
+  { word = "耳機", readings = ["hī-ki"], source = "https://tggl.naer.edu.tw/chinese_taiwanese_words?type=word&text=耳機" },
+]
+
+# 電纜
+[ntpc-heavy-electrical-cable]
+taiwanese = [
+  { word = "電纜", readings = ["tiān-lám"], source = "https://sutian.moe.edu.tw/zh-hant/su/24336/" },
+]
+
+# 桶裝瓦斯鋼瓶、不鏽鋼瓦斯鋼瓶、瓦斯桶、瓦斯瓶
+[ntpc-household-lpg-cylinder]
+hakka = [
+  { word = "瓦斯桶", readings = ["nga31 sii24 tung31", "ngua24 sii53 tung24", "nga24 sii53 tung24", "nga31 sii33 tung31", "ngua53 sii11 tung53", "nga55 su31 tung31"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+]
+
+# 刨冰機
+[ntpc-ice-shaver]
+taiwanese = [
+  { word = "冰礤", readings = ["ping-tshuah"], source = "https://sutian.moe.edu.tw/zh-hant/su/13993/" },
+]
+
+# 直排輪
+[ntpc-inline-skates]
+taiwanese = [
+  { word = "直排輪", readings = ["ti̍t-pâi-lûn"], source = "https://tggl.naer.edu.tw/chinese_taiwanese_words?type=word&text=直排輪" },
+]
+
+# 鐵棍
+[ntpc-iron-rod]
+taiwanese = [
+  { word = "鐵棍", readings = ["thih-kùn"], source = "https://chhoe.taigi.info/TaihoaSoanntengSutian/79209" },
+]
+
+# 玉珮
+[ntpc-jade-pendant]
+taiwanese = [
+  { word = "玉珮", readings = ["gi̍k-puē"], source = "https://tggl.naer.edu.tw/chinese_taiwanese_words?type=word&text=玉珮" },
+]
+
+# 果醬
+[ntpc-jam]
+taiwanese = [
+  { word = "果醬", readings = ["kó-tsiùnn"], source = "https://tggl.naer.edu.tw/chinese_taiwanese_words?type=word&text=果醬" },
+]
+hakka = [
+  { word = "果醬", readings = ["go31 jiong55", "go31 ziong53", "go53 ziong53", "goo31 ziong31"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+]
+
+# 牛仔褲
+[ntpc-jeans]
+taiwanese = [
+  { word = "拍鐵仔褲", readings = ["phah-thih-á-khòo"], source = "https://sutian.moe.edu.tw/zh-hant/su/4172/" },
+  { word = "牛仔褲", readings = ["gû-á-khòo"], source = "https://sutian.moe.edu.tw/zh-hant/su/1226/" },
+]
+hakka = [
+  { word = "牛仔褲", readings = ["ngiu11 zii31 fu55", "ngiu55 zii24 fu11", "ngiu113 zii31 ku53", "ngiu55 zii53 ku53", "ngiu53 zu31 ku31", "ngiu11 e31 fu55", "ngiu11 zai31 fu55"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+]
+
+# 金紙、紙錢
+[ntpc-joss-paper]
+taiwanese = [
+  { word = "紙錢", readings = ["tsuá-tsînn"], source = "https://sutian.moe.edu.tw/zh-hant/su/6525/" },
+  { word = "金紙", readings = ["kim-tsuá"], source = "https://sutian.moe.edu.tw/zh-hant/su/4592/" },
+]
+hakka = [
+  { word = "金紙", readings = ["gim24 zii31", "gim53 zhi24", "gim33 zhi31", "gim11 zhi53", "gim11 zhi31"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+]
+
+# 金爐、金紙桶、金桶
+[ntpc-joss-paper-burner]
+taiwanese = [
+  { word = "金爐", readings = ["kim-lôo"], source = "https://sutian.moe.edu.tw/zh-hant/su/4660/" },
+]
+
+# 皮帶
+[ntpc-leather-belt]
+taiwanese = [
+  { word = "皮帶", readings = ["phuê-tuà", "phê-tuà"], source = "https://sutian.moe.edu.tw/zh-hant/su/1940/" },
+]
+hakka = [
+  { word = "皮帶", readings = ["pi55 dai11", "pi113 dai53", "pi55 dai53", "pi53 dai31", "pi11 dai55"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+  { word = "皮帶仔", readings = ["pi11 dai55 e31"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+]
+
+# 打火機
+[ntpc-lighter]
+taiwanese = [
+  { word = "拍火機", readings = ["phah-hué-ki"], source = "https://chhoe.taigi.info/TaihoaSoanntengSutian/59011" },
+]
+
+# 彩券
+[ntpc-lottery-ticket]
+taiwanese = [
+  { word = "彩券", readings = ["tshái-kuàn"], source = "https://sutian.moe.edu.tw/zh-hant/su/25217/" },
+  { word = "彩券", readings = ["tshái-kǹg"], source = "https://tggl.naer.edu.tw/chinese_taiwanese_words?type=word&text=彩券" },
+]
+hakka = [
+  { word = "彩券", readings = ["cai31 kien31", "cai24 gien24", "cai53 kien53", "cai31 kuen31", "cai31 kian55"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+]
+
+# 磁鐵
+[ntpc-magnet]
+taiwanese = [
+  { word = "吸石", readings = ["khip-tsio̍h"], source = "https://sutian.moe.edu.tw/zh-hant/su/2979/" },
+  { word = "吸鐵", readings = ["khip-thih"], source = "https://sutian.moe.edu.tw/zh-hant/su/18304/" },
+]
+hakka = [
+  { word = "吸石", readings = ["kib54 shag54"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+  { word = "吸鋼", readings = ["kib54 gong53"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+  { word = "吸鐵", readings = ["kib54 tied21"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+  { word = "嗋石", readings = ["hiab5 sag5", "hiab2 shag2", "hiab5 shag5", "hiab43 sha55"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+  { word = "嗋鋼", readings = ["hiab5 gong55", "hiab2 gong11", "hiab5 gong53"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+  { word = "嗋鐵", readings = ["hiab5 tied2", "hiab43 teed24"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+]
+
+# 擴音器、大聲公
+[ntpc-megaphone]
+taiwanese = [
+  { word = "擴音器", readings = ["khok-im-khì"], source = "https://chhoe.taigi.info/TaihoaSoanntengSutian/39243" },
+]
+
+# 鐵箱
+[ntpc-metal-box]
+taiwanese = [
+  { word = "鐵箱", readings = ["thih-siunn"], source = "https://chhoe.taigi.info/TaihoaSoanntengSutian/79255" },
+]
+
+# 鏡子
+[ntpc-mirror]
+taiwanese = [
+  { word = "鏡", readings = ["kiànn"], source = "https://sutian.moe.edu.tw/zh-hant/su/12897/" },
+]
+
+# 蚊香
+[ntpc-mosquito-coil]
+taiwanese = [
+  { word = "蠓仔薰", readings = ["báng-á-hun"], source = "https://sutian.moe.edu.tw/zh-hant/su/14533/" },
+  { word = "蠓仔香", readings = ["báng-á-hiunn"], source = "https://sutian.moe.edu.tw/zh-hant/su/13015/" },
+]
+hakka = [
+  { word = "蚊香", readings = ["mun24 hiong24", "mun53 hiong53", "mun33 hiong33", "mun11 hiong11"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+]
+
+# 蚊帳
+[ntpc-mosquito-net]
+taiwanese = [
+  { word = "蠓罩", readings = ["báng-tà"], source = "https://sutian.moe.edu.tw/zh-hant/su/13034/" },
+]
+hakka = [
+  { word = "眠帳", readings = ["min11 zong55", "min53 zhong11", "min113 zhong53", "min11 zhong53"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+  { word = "蚊幮", readings = ["mun11 chi53"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+]
+
+# 安全帽
+[ntpc-motorcycle-helmet]
+taiwanese = [
+  { word = "安全帽", readings = ["an-tsuân-bō"], source = "https://tggl.naer.edu.tw/chinese_taiwanese_words?type=word&text=安全帽" },
+]
+hakka = [
+  { word = "安全帽", readings = ["on24 qion11 mo55", "on53 cion55 mo33", "on33 cion113 mo53", "on11 cion55 mu24", "on11 cion55 mo24", "on11 cien53 hm55"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+]
+
+# 便條紙
+[ntpc-note-paper]
+taiwanese = [
+  { word = "便條紙", readings = ["piān-tiâu-tsuá"], source = "https://sutian.moe.edu.tw/zh-hant/su/18543/" },
+]
+
+# 陶笛
+[ntpc-ocarina]
+taiwanese = [
+  { word = "塗吱龜", readings = ["thôo-ki-ku"], source = "https://tggl.naer.edu.tw/chinese_taiwanese_words?type=word&text=陶笛" },
+  { word = "塗觱仔", readings = ["thôo-pi-á"], source = "https://tggl.naer.edu.tw/chinese_taiwanese_words?type=word&text=陶笛" },
+]
+
+# 烤箱
+[ntpc-oven]
+taiwanese = [
+  { word = "烘箱", readings = ["hang-siunn"], source = "https://tggl.naer.edu.tw/chinese_taiwanese_words?type=word&text=烤箱" },
+]
+
+# 奶嘴
+[ntpc-pacifier]
+taiwanese = [
+  { word = "奶喙仔", readings = ["ling-tshuì-á", "ni-tshuì-á"], source = "https://sutian.moe.edu.tw/zh-hant/su/1771/" },
+  { word = "牛奶喙仔", readings = ["gû-ling-tshuì-á", "gû-ni-tshuì-á"], source = "https://sutian.moe.edu.tw/zh-hant/su/1231/" },
+]
+hakka = [
+  { word = "乳嘴", readings = ["nen53 zhoi53", "neen11 zhe31"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+  { word = "乳嘴仔", readings = ["nen55 zoi55 e31", "nen11 zhoi11 er55", "nen53 zhe53 er53"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+]
+
+# 鎖頭
+[ntpc-padlock]
+taiwanese = [
+  { word = "鎖頭", readings = ["só-thâu"], source = "https://sutian.moe.edu.tw/zh-hant/su/12727/" },
+]
+hakka = [
+  { word = "鎖頭", readings = ["so31 teu11", "so24 teu55", "so31 teu113", "so53 teu55", "soo31 teu53"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+]
+
+# 呼叫器
+[ntpc-pager]
+taiwanese = [
+  { word = "呼叫器", readings = ["hoo-kiò-khì"], source = "https://chhoe.taigi.info/TaihoaSoanntengSutian/27369" },
+]
+
+# 睡衣
+[ntpc-pajamas]
+taiwanese = [
+  { word = "睏衫", readings = ["khùn-sann"], source = "https://sutian.moe.edu.tw/zh-hant/su/8793/" },
+]
+
+# 絲襪
+[ntpc-pantyhose]
+taiwanese = [
+  { word = "絲仔襪", readings = ["si-á-bue̍h"], source = "https://sutian.moe.edu.tw/zh-hant/su/8844/" },
+  { word = "絲仔襪", readings = ["si-á-be̍h"], source = "https://tggl.naer.edu.tw/chinese_taiwanese_words?type=word&text=絲襪" },
+]
+
+# 削鉛筆機、電動削鉛筆機、削鉛筆器
+[ntpc-pencil-sharpener]
+taiwanese = [
+  { word = "鉛筆絞仔", readings = ["iân-pit-ká-á"], source = "https://sutian.moe.edu.tw/zh-hant/su/10274/" },
+]
+
+# 寵物項圈
+[ntpc-pet-collar]
+hakka = [
+  { word = "頸圈", readings = ["giang^ kien+", "giang^ kuenˇ"], source = "https://elearning.hakka.gov.tw/hakka/mooc/new_vocabulary.php?type=8&word=項圈" },
+  { word = "頸圈仔", readings = ["giangˊ kienˋ er"], source = "https://elearning.hakka.gov.tw/hakka/mooc/new_vocabulary.php?type=8&word=項圈" },
+]
+
+# 底片、底片捲
+[ntpc-photographic-film-or-film-roll]
+taiwanese = [
+  { word = "底片", readings = ["té-phìnn", "tué-phìnn"], source = "https://sutian.moe.edu.tw/zh-hant/su/3825/" },
+  { word = "軟片", readings = ["nńg-phìnn"], source = "https://chhoe.taigi.info/TaihoaSoanntengSutian/54540" },
+]
+hakka = [
+  { word = "底片", readings = ["dai31 pien31", "dai24 pien24", "de31 pien31", "de53 pien53", "de31 peen31"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+]
+
+# 鋼琴
+[ntpc-piano]
+taiwanese = [
+  { word = "鋼琴", readings = ["kǹg-khîm"], source = "https://sutian.moe.edu.tw/zh-hant/su/11977/" },
+]
+hakka = [
+  { word = "鋼琴", readings = ["gong55 kim11", "gong11 kim55", "gong53 kim113", "gong53 kim55", "gong31 kim53"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+]
+
+# 相框
+[ntpc-picture-frame]
+taiwanese = [
+  { word = "相框", readings = ["siòng-khing", "siàng-khing"], source = "https://tggl.naer.edu.tw/chinese_taiwanese_words?type=word&text=相框" },
+]
+
+# 枕套、枕頭套
+[ntpc-pillowcase]
+taiwanese = [
+  { word = "枕頭囊", readings = ["tsím-thâu-lông"], source = "https://chhoe.taigi.info/TaihoaSoanntengSutian/14053" },
+  { word = "枕頭套", readings = ["tsím-thâu-thò"], source = "https://chhoe.taigi.info/TaihoaSoanntengSutian/14055" },
+  { word = "枕頭袋", readings = ["tsím-thâu-tē"], source = "https://chhoe.taigi.info/TaihoaSoanntengSutian/14054" },
+]
+hakka = [
+  { word = "枕頭袋", readings = ["ziim31 teu11 toi55", "zhim24 teu55 toi33", "zhim31 teu113 toi53", "zhim53 teu55 toi24", "zhim31 teu53 toi55"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+]
+
+# 粉餅
+[ntpc-pressed-face-powder]
+taiwanese = [
+  { word = "粉餅", readings = ["hún-piánn"], source = "https://sutian.moe.edu.tw/zh-hant/su/6468/" },
+]
+
+# 棉被
+[ntpc-quilt]
+taiwanese = [
+  { word = "棉被", readings = ["mî-phuē"], source = "https://sutian.moe.edu.tw/zh-hant/su/23322/" },
+  { word = "棉被", readings = ["mî-phē"], source = "https://tggl.naer.edu.tw/chinese_taiwanese_words?type=word&text=棉被" },
+  { word = "棉襀被", readings = ["mî-tsioh-phuē", "mî-tsioh-phē"], source = "https://sutian.moe.edu.tw/zh-hant/su/8514/" },
+]
+
+# 抽油煙機
+[ntpc-range-hood]
+taiwanese = [
+  { word = "抽油煙機", readings = ["thiu-iû-ian-ki"], source = "https://tggl.naer.edu.tw/chinese_taiwanese_words?type=word&text=抽油煙機" },
+]
+hakka = [
+  { word = "抽油煙機", readings = ["cu24 iu11 ien24 gi24", "chiu53 rhiu55 rhan53 gi53", "chiu33 rhiu113 rhen33 gi33", "chiu11 rhiu55 rhien11 gi11", "chiu11 rhiu53 rhen11 gi11", "chiu11 rhiu53 rheen11 gi11", "cu24 iu11 ian24 gi24"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+]
+
+# 排油煙管/通風管
+[ntpc-range-hood-or-ventilation-duct]
+taiwanese = [
+  { word = "通風管", readings = ["thong-hong-kóng"], source = "https://chhoe.taigi.info/TaihoaSoanntengSutian/80451" },
+]
+
+# 直笛
+[ntpc-recorder-flute]
+taiwanese = [
+  { word = "烏笛仔", readings = ["oo-ta̍t-á"], source = "https://sutian.moe.edu.tw/zh-hant/su/6280/" },
+]
+
+# 緞帶
+[ntpc-ribbon]
+taiwanese = [
+  { word = "緞帶", readings = ["tuān-tuà"], source = "https://tggl.naer.edu.tw/chinese_taiwanese_words?type=word&text=緞帶" },
+]
+
+# 飯匙、飯杓、不沾飯匙
+[ntpc-rice-paddle]
+taiwanese = [
+  { word = "飯匙", readings = ["pn̄g-sî"], source = "https://sutian.moe.edu.tw/zh-hant/su/9256/" },
+  { word = "飯杓", readings = ["pn̄g-sia̍h"], source = "https://sutian.moe.edu.tw/zh-hant/su/9240/" },
+]
+hakka = [
+  { word = "飯匙", readings = ["fan55 cii11", "pon33 shi55", "pon53 shi113", "pon24 shi55", "pon55 shi53"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+]
+
+# 搖椅
+[ntpc-rocking-chair]
+taiwanese = [
+  { word = "搖椅", readings = ["iô-í"], source = "https://tggl.naer.edu.tw/chinese_taiwanese_words?type=word&text=搖椅" },
+]
+hakka = [
+  { word = "搖椅", readings = ["ieu11 i31", "rhau55 rhi24", "rheu113 rhi31", "rhiau55 rhi53", "rhioo53 rhi31"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+]
+
+# 溜冰鞋
+[ntpc-roller-skates]
+taiwanese = [
+  { word = "溜冰鞋", readings = ["liu-ping-ê"], source = "https://tggl.naer.edu.tw/chinese_taiwanese_words?type=word&text=溜冰鞋" },
+]
+
+# 砂紙
+[ntpc-sandpaper]
+taiwanese = [
+  { word = "沙紙", readings = ["sua-tsuá"], source = "https://tggl.naer.edu.tw/chinese_taiwanese_words?type=word&text=砂紙" },
+]
+hakka = [
+  { word = "砂紙", readings = ["sa24 zii31", "sa53 zhi24", "sa33 zhi31", "sa11 zhi53", "sa11 zhi31"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+]
+
+# 衛生棉
+[ntpc-sanitary-pad]
+taiwanese = [
+  { word = "衛生棉", readings = ["uē-sing-mî"], source = "https://chhoe.taigi.info/TaihoaSoanntengSutian/55590" },
+]
+
+# 掃描器、掃描機
+[ntpc-scanner]
+taiwanese = [
+  { word = "掃描器", readings = ["sàu-biâu-khì"], source = "https://chhoe.taigi.info/TaihoaSoanntengSutian/66128" },
+]
+
+# 圍巾
+[ntpc-scarf]
+taiwanese = [
+  { word = "圍巾", readings = ["uî-kin", "uî-kun"], source = "https://sutian.moe.edu.tw/zh-hant/su/8254/" },
+  { word = "頷巾", readings = ["ām-kin", "ām-kun"], source = "https://sutian.moe.edu.tw/zh-hant/su/12038/" },
+]
+hakka = [
+  { word = "頸圍", readings = ["giang31 vui113", "giang31 bbi53"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+  { word = "頸圍仔", readings = ["giang31 vi11 e31", "giang53 vui55 er53"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+  { word = "頸纏仔", readings = ["giangˊ chan er"], source = "https://elearning.hakka.gov.tw/hakka/files/downloads/741.ods" },
+]
+
+# 書包
+[ntpc-schoolbag]
+taiwanese = [
+  { word = "冊包", readings = ["tsheh-pau"], source = "https://sutian.moe.edu.tw/zh-hant/su/1321/" },
+  { word = "冊揹仔", readings = ["tsheh-phāinn-á"], source = "https://sutian.moe.edu.tw/zh-hant/su/28605/" },
+  { word = "書包", readings = ["tsu-pau"], source = "https://tggl.naer.edu.tw/chinese_taiwanese_words?type=word&text=書包" },
+]
+hakka = [
+  { word = "書包", readings = ["shu53 bau53", "shu33 bau33", "shi11 bau11", "su24 bau24"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+  { word = "書包仔", readings = ["su24 bau24 e31", "shu11 bau11 er53"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+]
+
+# 刮刮樂
+[ntpc-scratch-off-lottery-ticket]
+taiwanese = [
+  { word = "剾剾樂", readings = ["khau-khau-lo̍k"], source = "https://tggl.naer.edu.tw/chinese_taiwanese_words?type=word&text=刮刮樂" },
+]
+
+# 座墊
+[ntpc-seat-pad]
+taiwanese = [
+  { word = "椅墊", readings = ["í-tiām"], source = "https://chhoe.taigi.info/TaihoaSoanntengSutian/28232" },
+  { word = "椅墊仔", readings = ["í-tiām-á"], source = "https://chhoe.taigi.info/TaihoaSoanntengSutian/28234" },
+  { word = "椅簟仔", readings = ["í-tiām-á"], source = "https://chhoe.taigi.info/TaihoaSoanntengSutian/28235" },
+  { word = "椅褥", readings = ["í-jio̍k"], source = "https://chhoe.taigi.info/TaihoaSoanntengSutian/28203" },
+]
+hakka = [
+  { word = "凳墊", readings = ["denˋ tiab^"], source = "https://elearning.hakka.gov.tw/hakka/files/downloads/747.ods" },
+  { word = "凳墊", readings = ["den^ tiabˋ"], source = "https://elearning.hakka.gov.tw/hakka/files/downloads/752.ods" },
+  { word = "凳墊", readings = ["den^ teebˊ"], source = "https://elearning.hakka.gov.tw/hakka/files/downloads/757.ods" },
+  { word = "凳墊仔", readings = ["den tiabˋ eˇ", "den tiabˋ eˋ"], source = "https://elearning.hakka.gov.tw/hakka/files/downloads/737.ods" },
+  { word = "凳墊仔", readings = ["denˇ tiab er"], source = "https://elearning.hakka.gov.tw/hakka/files/downloads/742.ods" },
+  { word = "凳墊仔", readings = ["denˋ tiabˋ erˋ", "den^ tiabˋ e^"], source = "https://elearning.hakka.gov.tw/hakka/files/downloads/752.ods" },
+]
+
+# 滑板
+[ntpc-skateboard]
+taiwanese = [
+  { word = "趨枋", readings = ["tshu-pang"], source = "https://tggl.naer.edu.tw/chinese_taiwanese_words?type=word&text=滑板" },
+  { word = "跙枋", readings = ["tshū-pang"], source = "https://tggl.naer.edu.tw/chinese_taiwanese_words?type=word&text=滑板" },
+]
+
+# 吐司
+[ntpc-sliced-bread-or-toast]
+taiwanese = [
+  { word = "俗麭", readings = ["sio̍k-pháng"], source = "https://sutian.moe.edu.tw/zh-hant/su/14125/" },
+]
+
+# 智慧(能)、運動、電子、腕錶、機械型手錶(表)、智慧穿戴裝置
+[ntpc-smartwatch-sports-watch-or-wristwatch]
+taiwanese = [
+  { word = "手錶", readings = ["tshiú-pió"], source = "https://sutian.moe.edu.tw/zh-hant/su/26038/" },
+]
+hakka = [
+  { word = "手錶", readings = ["shiu53 biau53", "shiu31 bioo31"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+]
+
+# 脫水機
+[ntpc-spin-dryer]
+taiwanese = [
+  { word = "脫水機", readings = ["thuat-tsuí-ki"], source = "https://chhoe.taigi.info/TaihoaSoanntengSutian/80279" },
+]
+
+# 鐵櫃
+[ntpc-steel-cabinet]
+taiwanese = [
+  { word = "鐵櫃", readings = ["thih-kuī"], source = "https://sutian.moe.edu.tw/zh-hant/su/13164/" },
+]
+
+# 鐵罐
+[ntpc-steel-can]
+taiwanese = [
+  { word = "鐵罐", readings = ["thih-kuàn"], source = "https://chhoe.taigi.info/TaihoaSoanntengSutian/79200" },
+]
+
+# 石頭
+[ntpc-stone]
+taiwanese = [
+  { word = "石頭", readings = ["tsio̍h-thâu"], source = "https://sutian.moe.edu.tw/zh-hant/su/22912/" },
+]
+hakka = [
+  { word = "石牯", readings = ["sag5 gu31", "shag2 gu24", "shag54 gu31", "shag5 gu53"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+  { word = "石頭", readings = ["sag5 teu11", "shag2 teu55", "shag54 teu113", "shag5 teu55", "sha55 teu53"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+]
+
+# 石雕
+[ntpc-stone-carving]
+taiwanese = [
+  { word = "石雕", readings = ["tsio̍h-tiau"], source = "https://tggl.naer.edu.tw/chinese_taiwanese_words?type=word&text=石雕" },
+]
+
+# 石敢當
+[ntpc-stone-guardian-tablet]
+taiwanese = [
+  { word = "石敢當", readings = ["tsio̍h-kám-tong"], source = "https://sutian.moe.edu.tw/zh-hant/su/1959/" },
+]
+
+# 西裝
+[ntpc-suit]
+taiwanese = [
+  { word = "洋服", readings = ["iûnn-ho̍k"], source = "https://sutian.moe.edu.tw/zh-hant/su/5142/" },
+  { word = "西裝", readings = ["se-tsong"], source = "https://sutian.moe.edu.tw/zh-hant/su/2846/" },
+]
+hakka = [
+  { word = "西裝", readings = ["xi24 zong24", "si53 zong53", "si33 zong33", "si11 zong11", "se11 zong11"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+]
+
+# 蛙鏡
+[ntpc-swimming-goggles]
+taiwanese = [
+  { word = "水鏡", readings = ["tsuí-kiànn"], source = "https://sutian.moe.edu.tw/zh-hant/su/28487/" },
+  { word = "泅水鏡", readings = ["siû-tsuí-kiànn"], source = "https://tggl.naer.edu.tw/chinese_taiwanese_words?type=word&text=蛙鏡" },
+]
+
+# 泳裝、泳褲、泳衣
+[ntpc-swimsuit-or-swim-trunks]
+taiwanese = [
+  { word = "泳裝", readings = ["íng-tsong"], source = "https://chhoe.taigi.info/TaihoaSoanntengSutian/18516" },
+]
+
+# 針筒
+[ntpc-syringe]
+taiwanese = [
+  { word = "射筒", readings = ["siā-tâng"], source = "https://sutian.moe.edu.tw/zh-hant/su/29183/" },
+  { word = "注射筒", readings = ["tsù-siā-tâng"], source = "https://sutian.moe.edu.tw/zh-hant/su/29181/" },
+  { word = "針筒", readings = ["tsiam-tâng"], source = "https://sutian.moe.edu.tw/zh-hant/su/29182/" },
+]
+
+# 桌巾
+[ntpc-table-runner-or-table-linen]
+taiwanese = [
+  { word = "桌巾", readings = ["toh-kin", "toh-kun"], source = "https://sutian.moe.edu.tw/zh-hant/su/25186/" },
+]
+hakka = [
+  { word = "桌巾", readings = ["zoo24 gun11"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+]
+
+# 桌布
+[ntpc-tablecloth]
+taiwanese = [
+  { word = "桌巾", readings = ["toh-kin", "toh-kun"], source = "https://sutian.moe.edu.tw/zh-hant/su/25186/" },
+]
+hakka = [
+  { word = "桌巾", readings = ["zoo24 gun11"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+]
+
+# 帳篷
+[ntpc-tent]
+taiwanese = [
+  { word = "布棚", readings = ["pòo-pênn", "pòo-pînn"], source = "https://sutian.moe.edu.tw/zh-hant/su/13644/" },
+  { word = "布篷", readings = ["pòo-phâng"], source = "https://sutian.moe.edu.tw/zh-hant/su/1821/" },
+]
+hakka = [
+  { word = "帳篷", readings = ["zong55 pung11", "zhong11 pung55", "zhong53 pung113", "zhong53 pung55", "zhong31 pung53"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+]
+
+# 計時器
+[ntpc-timer]
+taiwanese = [
+  { word = "計時器", readings = ["kè-sî-khì"], source = "https://chhoe.taigi.info/TaihoaSoanntengSutian/34331" },
+]
+
+# 馬桶
+[ntpc-toilet]
+taiwanese = [
+  { word = "屎桶", readings = ["sái-tháng"], source = "https://sutian.moe.edu.tw/zh-hant/su/4875/" },
+  { word = "馬桶", readings = ["bé-tháng"], source = "https://sutian.moe.edu.tw/zh-hant/su/25725/" },
+]
+hakka = [
+  { word = "馬桶", readings = ["ma24 tung31", "ma53 tung24", "ma33 tung31", "ma11 tung53", "ma11 tung31"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+]
+
+# 牙刷、竹牙刷
+[ntpc-toothbrush-or-bamboo-toothbrush]
+taiwanese = [
+  { word = "齒抿", readings = ["khí-bín"], source = "https://chhoe.taigi.info/TaihoaSoanntengSutian/36914" },
+]
+hakka = [
+  { word = "牙刷", readings = ["ngaˇ sod^"], source = "https://elearning.hakka.gov.tw/hakka/files/downloads/773.ods" },
+  { word = "牙掃仔", readings = ["nga soˇ er"], source = "https://elearning.hakka.gov.tw/hakka/files/downloads/767.ods" },
+  { word = "牙搓", readings = ["nga113 co53"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+  { word = "牙搓仔", readings = ["nga11 co55 e31", "nga55 co11 er55", "nga55 co53 er53"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+  { word = "牙筅", readings = ["ngaˋ cing^"], source = "https://elearning.hakka.gov.tw/hakka/files/downloads/785.ods" },
+]
+
+# 褲子
+[ntpc-trousers]
+taiwanese = [
+  { word = "褲", readings = ["khòo"], source = "https://sutian.moe.edu.tw/zh-hant/su/11886/" },
+]
+hakka = [
+  { word = "褲", readings = ["fu55", "fu11", "ku53", "ku31"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+]
+
+# 無線對講機、迷你對講機、無線電對講機
+[ntpc-two-way-radio]
+taiwanese = [
+  { word = "對講機", readings = ["tuì-káng-ki"], source = "https://chhoe.taigi.info/TaihoaSoanntengSutian/86477" },
+]
+
+# 雨傘
+[ntpc-umbrella]
+taiwanese = [
+  { word = "雨傘", readings = ["hōo-suànn"], source = "https://sutian.moe.edu.tw/zh-hant/su/4612/" },
+]
+hakka = [
+  { word = "雨傘", readings = ["bbu31 san31"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+]
+
+# 內衣褲
+[ntpc-underwear]
+taiwanese = [
+  { word = "內衫褲", readings = ["lāi-sann-khòo"], source = "https://chhoe.taigi.info/TaihoaSoanntengSutian/46149" },
+]
+
+# 百葉窗
+[ntpc-venetian-blinds]
+taiwanese = [
+  { word = "百葉窗", readings = ["pah-hio̍h-thang"], source = "https://tggl.naer.edu.tw/chinese_taiwanese_words?type=word&text=百葉窗" },
+  { word = "鱟百冊", readings = ["hāu-peh-tsheh"], source = "https://tggl.naer.edu.tw/chinese_taiwanese_words?type=word&text=百葉窗" },
+]
+
+# 黑膠唱片
+[ntpc-vinyl-record]
+taiwanese = [
+  { word = "唱片", readings = ["tshiùnn-phìnn"], source = "https://sutian.moe.edu.tw/zh-hant/su/22407/" },
+]
+hakka = [
+  { word = "唱片", readings = ["cong55 pien31", "chong11 pien24", "chong53 pien31", "chong53 pien53", "chong31 peen31"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+]
+
+# 小提琴
+[ntpc-violin]
+taiwanese = [
+  { word = "小提琴", readings = ["sió-thê-khîm"], source = "https://sutian.moe.edu.tw/zh-hant/su/23553/" },
+]
+
+# 腰帶
+[ntpc-waist-belt]
+taiwanese = [
+  { word = "腰帶", readings = ["io-tuà"], source = "https://sutian.moe.edu.tw/zh-hant/su/9939/" },
+  { word = "褲帶", readings = ["khòo-tuà"], source = "https://sutian.moe.edu.tw/zh-hant/su/11890/" },
+]
+hakka = [
+  { word = "皮帶", readings = ["pi55 dai11", "pi113 dai53", "pi55 dai53", "pi53 dai31", "pi11 dai55"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+  { word = "皮帶仔", readings = ["pi11 dai55 e31"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+  { word = "褲帶", readings = ["fu11 dai11", "ku53 dai53", "ku31 dai31"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+  { word = "褲帶仔", readings = ["fu55 dai55 e31", "ku53 dai53 e53"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+]
+
+# 掛鐘
+[ntpc-wall-clock]
+taiwanese = [
+  { word = "吊鐘", readings = ["tiàu-tsing"], source = "https://tggl.naer.edu.tw/chinese_taiwanese_words?type=word&text=掛鐘" },
+]
+
+# 壁紙
+[ntpc-wallpaper]
+taiwanese = [
+  { word = "壁紙", readings = ["piah-tsuá"], source = "https://sutian.moe.edu.tw/zh-hant/su/24938/" },
+]
+
+# 水塔
+[ntpc-water-storage-tank]
+taiwanese = [
+  { word = "水塔", readings = ["tsuí-thah"], source = "https://sutian.moe.edu.tw/zh-hant/su/17959/" },
+]
+hakka = [
+  { word = "水塔", readings = ["sui31 tab2", "shui24 tab5", "shui31 tab21", "fi53 tab2", "fi31 tab24"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+]
+
+# 輪椅
+[ntpc-wheelchair]
+taiwanese = [
+  { word = "輪椅", readings = ["lûn-í"], source = "https://sutian.moe.edu.tw/zh-hant/su/25906/" },
+]
+hakka = [
+  { word = "輪椅", readings = ["lun11 i31", "lun55 rhi24", "lun113 rhi31", "lun55 rhi53", "lun53 rhi31"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+]
+
+# 白板
+[ntpc-whiteboard]
+taiwanese = [
+  { word = "白板", readings = ["pe̍h-pán"], source = "https://tggl.naer.edu.tw/chinese_taiwanese_words?type=word&text=白板" },
+  { word = "白枋", readings = ["pe̍h-pang"], source = "https://tggl.naer.edu.tw/chinese_taiwanese_words?type=word&text=白板" },
+]
+hakka = [
+  { word = "粉牌", readings = ["fun31 pai11", "fun24 pai55", "fun31 pai113", "fun53 pe55"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+]
+
+# 假髮
+[ntpc-wig]
+taiwanese = [
+  { word = "假頭毛", readings = ["ké-thâu-mn̂g"], source = "https://chhoe.taigi.info/TaihoaSoanntengSutian/34252" },
+  { word = "假頭毛", readings = ["ké-thâu-moo"], source = "https://chhoe.taigi.info/TaihoaSoanntengSutian/34253" },
+]
+
+# 木箱、木條箱
+[ntpc-wooden-crate]
+taiwanese = [
+  { word = "木箱", readings = ["bo̍k-siunn"], source = "https://chhoe.taigi.info/TaihoaSoanntengSutian/4737" },
+]
+
+# 毛線
+[ntpc-yarn]
+taiwanese = [
+  { word = "膨紗", readings = ["phòng-se"], source = "https://sutian.moe.edu.tw/zh-hant/su/11871/" },
+]

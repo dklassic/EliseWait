@@ -335,3 +335,43 @@ zh-Hant-TW = "通訊設備"
 [tags.printed-material]
 en = "Printed and photographic material"
 zh-Hant-TW = "印刷品與相片"
+
+[tags.vehicle-equipment]
+en = "Vehicles and vehicle equipment"
+zh-Hant-TW = "車輛及零配件"
+
+[tags.medical-supplies]
+en = "Medical and care supplies"
+zh-Hant-TW = "醫療與照護用品"
+
+[tags.chemical-products]
+en = "Chemical products and supplies"
+zh-Hant-TW = "化學製品與用品"
+
+[tags.pressure-container]
+en = "Pressurized containers"
+zh-Hant-TW = "壓力容器"
+
+[tags.building-material]
+en = "Building materials and fixtures"
+zh-Hant-TW = "建材與建築設備"
+
+[tags.leisure-equipment]
+en = "Sports, leisure and play equipment"
+zh-Hant-TW = "運動、休閒與遊戲用品"
+
+[tags.garden-supplies]
+en = "Garden materials and supplies"
+zh-Hant-TW = "園藝資材"
+
+[tags.pet-supplies]
+en = "Pet supplies"
+zh-Hant-TW = "寵物用品"
+
+[tags.mixed-material]
+en = "Mixed materials"
+zh-Hant-TW = "混合材質"
+
+[tags.directory-item]
+en = "Published item, material unspecified"
+zh-Hant-TW = "官方條目（材質未詳）"

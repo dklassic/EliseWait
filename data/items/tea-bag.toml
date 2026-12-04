@@ -13,3 +13,9 @@ zh-Hant-TW = ["茶葉包", "茶包"]
 [common_typos]
 en = []
 zh-Hant-TW = []
+
+[taiwanese]
+# Regional vocabulary review · https://sutian.moe.edu.tw/zh-hant/su/25712/
+"茶包" = ["tê-pau"]
+# Regional vocabulary review · https://tggl.naer.edu.tw/chinese_taiwanese_words?type=word&text=茶包
+"茶袋" = ["tê-tē"]

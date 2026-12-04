@@ -15,9 +15,17 @@ en = []
 zh-Hant-TW = []
 
 [taiwanese]
-"批囊" = ["phue-lông"]
-"批殼" = ["phue-khak"]
+# Regional vocabulary review · https://tggl.naer.edu.tw/chinese_taiwanese_words?type=word&text=信封
+"批囊" = ["phue-lông", "phe-lông"]
+# Regional vocabulary review · https://tggl.naer.edu.tw/chinese_taiwanese_words?type=word&text=信封
+"批殼" = ["phue-khak", "phe-khak"]
 
 [hakka]
 "信封" = ["xin55 fung24", "sin11 fung53", "sin53 fung33", "sin53 fung11"]
 "信袋仔" = ["xin55 toi55 e31", "sin11 toi33 er55", "sin53 toi24 er53"]
+# Regional vocabulary review · https://hakkadict.moe.edu.tw/resource_download/
+"信落" = ["sin53 log54"]
+# Regional vocabulary review · https://hakkadict.moe.edu.tw/resource_download/
+"信袋" = ["sin53 toi53", "sin31 toi55"]
+# Regional vocabulary review · https://hakkadict.moe.edu.tw/resource_download/
+"批絡" = ["pe11 loo24"]

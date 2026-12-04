@@ -16,6 +16,10 @@ zh-Hant-TW = []
 
 [taiwanese]
 "奶粉" = ["ling-hún", "ni-hún"]
+# Regional vocabulary review · https://sutian.moe.edu.tw/zh-hant/su/27390/
+"牛奶粉" = ["gû-ling-hún", "gû-ni-hún"]
 
 [hakka]
 "乳粉" = ["nen55 fun31", "nen11 fun24", "nen53 fun31", "nen53 fun53", "neen11 fun31"]
+# Regional vocabulary review · https://hakkadict.moe.edu.tw/resource_download/
+"牛乳粉" = ["ngiu11 nen55 fun31", "ngiu55 nen11 fun24", "ngiu113 nen53 fun31", "ngiu55 nen53 fun53", "ngiu53 neen11 fun31"]

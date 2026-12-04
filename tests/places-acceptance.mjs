@@ -97,7 +97,7 @@ async function audit() {
         "Kinmen bottle verdict lost its local evidence");
     report.partialSchedule = kinmen.id;
     location.hash = "guide?area=kinmen&lang=en&item=municipal-absent-in-kinmen";
-    await waitFor(() => get("answer").querySelector("h2")?.textContent === "No local entry for this item",
+    await waitFor(() => get("answer").querySelector("h2")?.textContent === "No matching item",
         "unavailable municipal item opens local alternatives");
     const localGuide = get("answer").querySelector('a[href^="https:"]');
     const localSearch = get("answer").querySelector('a[href^="#guide"]');

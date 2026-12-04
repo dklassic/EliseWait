@@ -1,0 +1,757 @@
+# Physical examples from explicit publisher lists. Each review fingerprints the source text, examples, classification and URL
+# so an edited qualification or exclusion cannot silently inherit these memberships.
+[examples]
+municipal-ceaba3e47c215d18bf75 = ["PP 手搖杯", "Polypropylene takeaway drink cup"]
+municipal-058a65293ef77139cbee = ["鐵條", "Iron bar"]
+municipal-0cd0baf89cdb2872b9bc = ["鐵鉤", "Iron hook"]
+municipal-0e51e77c4943fd66f758 = ["鐵盆", "Steel basin"]
+municipal-111c62306c0e1b427cf1 = ["塑膠托盤", "Plastic tray"]
+municipal-112bbccde6f1df833003 = ["鐵板", "Steel plate"]
+municipal-1254484918e97ceaf527 = ["鐵鎚頭", "Iron hammer head"]
+municipal-1482e2cfd893d0f7c84d = ["塑膠水盤", "Plastic water tray"]
+municipal-163e83fffb9b50c0a664 = ["鐵窗", "Steel window"]
+municipal-1758475dfac6ee7ff2cc = ["錄影帶", "Videotape"]
+municipal-18645e22ba95b4ae95ce = ["保麗龍魚箱", "Foam fish box"]
+municipal-1c1184975aabb7a3b652 = ["電玩", "Video game equipment"]
+municipal-1c49ec58105058e815b2 = ["機車鉛蓄電池", "Motorcycle lead-acid battery"]
+municipal-218531cdf3dbe64f63be = ["乾淨的塑膠袋", "Clean plastic bag"]
+municipal-226baf3e098196ae275e = ["球型省電燈泡", "Globe compact fluorescent bulb"]
+municipal-258bcd8f10041803a8bb = ["防火玻璃", "Fire-resistant glass"]
+municipal-25f04b6fa409a1858fb0 = ["玻璃酒瓶", "Glass liquor bottle"]
+municipal-29aa54c63b2d96b0ecdc = ["西點紙盒", "Paper pastry box"]
+municipal-2b02a77982605d3a9767 = ["陶瓷酒瓶", "Ceramic liquor bottle"]
+municipal-337b82401fd48ff4413b = ["環管日光燈", "Circular fluorescent tube"]
+municipal-3bc4bd44daafcdb90a73 = ["螺旋燈管", "Spiral fluorescent tube"]
+municipal-4012de0ee50c48628d8f = ["機車", "Motorcycle"]
+municipal-40a144faf5ea6aa88212 = ["髒污包裝保麗龍", "Soiled foam packaging"]
+municipal-43b484fef04de888f70d = ["旅行袋", "Travel bag"]
+municipal-449b4e8d10a18192abe3 = ["鐵塊", "Iron block"]
+municipal-44f4ca31a031ebaf2856 = ["塑膠製印台", "Plastic stamp pad case"]
+municipal-45b023510de8c56485c9 = ["冷陰極燈", "Cold-cathode lamp"]
+municipal-4cb8975663394f11a346 = ["鐵碗", "Steel bowl"]
+municipal-4da97cf3ec1583101ba7 = ["鐵架", "Steel rack"]
+municipal-4e30101888aafddc8d38 = ["強化玻璃", "Tempered glass"]
+municipal-4e39e3aa713201a3beb1 = ["乳品鋁箔包", "Foil-lined dairy carton"]
+municipal-5048de66801acd8369d2 = ["鐵籠", "Steel cage"]
+municipal-50b2ca900505aa002073 = ["實心輪胎", "Solid tire"]
+municipal-51e25edb9bb7259f1b2b = ["玻璃杯", "Glass drinking cup"]
+municipal-562424e2ed03cf42913a = ["保麗龍冰品箱", "Foam frozen-dessert box"]
+municipal-59e7ff8120b335e310fc = ["軍用輪胎", "Military tire"]
+municipal-5b9e91ef10145a05d415 = ["磁磚", "Tile"]
+municipal-5bd9bf650e910dfc51f5 = ["庭院修剪樹枝", "Pruned garden branches"]
+municipal-60143d60a9d51b029e2f = ["鬧鐘", "Alarm clock"]
+municipal-664909f567cec8b4619c = ["高強度照明燈管", "High-intensity discharge lamp tube"]
+municipal-66ea51113202939e75c4 = ["鐵絲", "Iron wire"]
+municipal-67de885eeaecb4b26d23 = ["農藥瓶", "Pesticide bottle"]
+municipal-6b8086be72b65e99898e = ["PU巧拼地墊", "Interlocking polyurethane foam mat"]
+municipal-7387bc1ef91bd94ebe44 = ["不插電之熱水瓶", "Non-electric vacuum flask"]
+municipal-7581ca4f19e59e2335be = ["可攜式電腦", "Portable computer"]
+municipal-7cea26a959aa94e1f1fc = ["木製玩具", "Wooden toy"]
+municipal-7fac5c1133dab8353c90 = ["鋁合金鋼圈", "Aluminum-alloy wheel rim"]
+municipal-8539549829111ded5950 = ["塑膠洒水器", "Plastic sprinkler"]
+municipal-86c85d9f9826016360e1 = ["磁片盒", "Floppy disk case"]
+municipal-8c4140f5149090b1e43c = ["家用殺蟲劑空瓶", "Empty household insecticide bottle"]
+municipal-941c9c2d84e21fb93d6c = ["塑膠水管", "Plastic water pipe"]
+municipal-95555cd85ddb6569d132 = ["U型燈管", "U-shaped lighting tube"]
+municipal-97ba600cfd2fa99559c7 = ["農藥塑膠袋", "Plastic pesticide pouch"]
+municipal-9e5fc4d3c84c6352688f = ["陶瓷花瓶", "Ceramic vase"]
+municipal-9f736b10b51088c54f9d = ["紙製糖果禮盒", "Paper confectionery gift box"]
+municipal-9f8fd5fa7aefec85f320 = ["電腦零件", "Computer components"]
+municipal-a03ee5d7b2b51e50266d = ["烘乾機", "Dryer"]
+municipal-a73e06bade4b56dfb3de = ["塑膠光面廢紙", "Glossy plastic-coated paper"]
+municipal-a79901f156b2a266e243 = ["鐵門", "Steel door"]
+municipal-ab3c37242f64a7aab9b4 = ["樹脂", "Resin"]
+municipal-ab9e599303e651409a3a = ["不銹鋼瓦斯爐", "Stainless-steel gas stove"]
+municipal-ad56e52cd6d6fe0304fb = ["緊密型螢光燈管", "Compact fluorescent tube"]
+municipal-b355c7f38a50aa13d21a = ["陶瓷碗", "Ceramic bowl"]
+municipal-b43ec7b3df2536698475 = ["染病蟲害之廢樹枝、葉", "Pest-infested or diseased branches and leaves"]
+municipal-b555f29a9ee637989c10 = ["陶瓷湯匙", "Ceramic spoon"]
+municipal-b7232e56fb0a6c74e068 = ["鋼筋", "Reinforcing bar"]
+municipal-b8ca8f615e744a163d21 = ["汽車鉛蓄電池", "Car lead-acid battery"]
+municipal-b9b7f2f1f18795d88025 = ["鐵鍊", "Iron chain"]
+municipal-baaa9fb7b550ce0584cd = ["鐵釘", "Iron nail"]
+municipal-bb6930934eae2810ab40 = ["鐵杯", "Steel cup"]
+municipal-bc9a7421d2494c669859 = ["鐵鐘", "Iron bell"]
+municipal-be7a00afb50ae19d542f = ["充氣外胎", "Pneumatic outer tire"]
+municipal-cbc0745fad2483af3dc2 = ["安定器內藏式螢光燈泡", "Self-ballasted fluorescent lamp"]
+municipal-cc979bd3ffec5b604001 = ["玻璃盤", "Glass plate"]
+municipal-d021da197311646abf6d = ["保麗龍蛋糕底座", "Foam cake base"]
+municipal-d05c7ace1d7c71800fd7 = ["內胎", "Inner tube"]
+municipal-d08c1aa7a8de3f61da30 = ["圖釘", "Thumbtack"]
+municipal-d2b99a688569e13c27ec = ["塑膠杯蓋", "Plastic cup lid"]
+municipal-d836d65df8041c622d88 = ["鐵欄杆", "Steel railing"]
+municipal-da7efa96d4ffeaf896ac = ["唱片", "Phonograph record"]
+municipal-dbad2090ff4a54d1fe1a = ["音響", "Sound system"]
+municipal-dda2452ee048547124ee = ["透明塑膠飲料杯", "Clear plastic beverage cup"]
+municipal-e2b553c8dc82999d4585 = ["農藥錫箔袋", "Foil pesticide pouch"]
+municipal-e491ed069b80d50998e9 = ["玻璃碗", "Glass bowl"]
+municipal-e5b58228ab95f4da2a97 = ["鐵皮", "Sheet iron"]
+municipal-e9bab15f9749144dccbc = ["玻璃墊", "Glass mat"]
+municipal-e9ec1e0746ef97a3345f = ["塑膠鉛筆盒", "Plastic pencil box"]
+municipal-f0ed5fbca3799767f950 = ["上衣", "Top"]
+municipal-f1bb8a64c991ca159371 = ["塑膠製餅乾盒", "Plastic biscuit box"]
+municipal-f2b75d0ea07ee889df73 = ["塑膠襯墊", "Plastic packaging insert"]
+municipal-f4a2dd7761dc15f8c971 = ["保麗龍水果箱", "Foam fruit box"]
+municipal-f626788d1b4f60a13dd1 = ["金屬製菜籃", "Metal shopping basket"]
+municipal-f8470112557c61089302 = ["電話卡", "Telephone card"]
+municipal-f992d08573371197cd24 = ["冰櫃", "Freezer chest"]
+municipal-ff0a3816b87a65fdddc5 = ["手寫筆", "Stylus"]
+
+[member_names]
+adhesive-sticker = ["貼紙", "Adhesive sticker"]
+air-conditioner = ["冷氣機", "Air conditioner"]
+alkaline-battery = ["鹼性電池", "Alkaline battery"]
+aluminum-basin = ["鋁盆", "Aluminum basin"]
+aluminum-can = ["鋁罐", "Aluminum drink can"]
+aluminum-pot = ["鋁鍋", "Aluminum pot"]
+body-wash-bottle = ["沐浴乳瓶", "Body wash bottle"]
+book = ["書本", "Book"]
+business-card = ["紙名片", "Paper business card"]
+button-battery = ["鈕扣電池", "Button cell battery"]
+carbon-paper = ["複寫紙", "Carbon paper"]
+cardboard-box = ["紙箱", "Cardboard box"]
+coffee-maker = ["咖啡機", "Coffee maker"]
+compact-disc = ["光碟片", "Compact disc"]
+computer-case = ["電腦機殼", "Computer case"]
+computer-monitor = ["電腦螢幕", "Computer monitor"]
+computer-motherboard = ["主機板", "Computer motherboard"]
+cooking-oil = ["廢食用油", "Used cooking oil"]
+curtain = ["布窗簾", "Fabric curtain"]
+dental-floss = ["牙線", "Dental floss"]
+diaper = ["紙尿褲", "Disposable diaper"]
+dish-dryer = ["烘碗機", "Dish dryer"]
+disposable-paper-plate = ["免洗紙盤", "Disposable paper plate"]
+dress = ["洋裝", "Dress"]
+drink-carton = ["鋁箔包", "Drink carton"]
+dvd-player = ["影音光碟機", "DVD player"]
+electric-fan = ["電風扇", "Electric fan"]
+electric-heater = ["電暖器", "Electric space heater"]
+fax-machine = ["傳真機", "Fax machine"]
+fluorescent-tube = ["日光燈管", "Fluorescent tube"]
+foam-food-tray = ["保麗龍生鮮托盤", "Foam food tray"]
+glass-aquarium = ["玻璃魚缸", "Glass aquarium"]
+glass-oil-bottle = ["食用油玻璃瓶", "Glass cooking oil bottle"]
+glass-sauce-bottle = ["玻璃醬料瓶", "Glass sauce bottle"]
+gum-wrapper = ["口香糖包裝紙", "Chewing gum wrapper"]
+hair-dryer = ["吹風機", "Hair dryer"]
+hard-drive = ["電腦硬碟", "Computer hard drive"]
+hot-water-dispenser = ["電熱水瓶", "Electric hot water pot"]
+induction-cooker = ["電磁爐", "Induction cooker"]
+jacket = ["外套", "Jacket"]
+keyboard = ["電腦鍵盤", "Computer keyboard"]
+landline-telephone = ["市內電話機", "Landline telephone"]
+laptop = ["筆記型電腦", "Laptop"]
+magazine = ["雜誌", "Magazine"]
+mattress = ["床墊", "Mattress"]
+melamine-tableware = ["美耐皿餐具", "Melamine tableware"]
+metal-fork = ["金屬叉子", "Metal fork"]
+metal-hanger = ["金屬衣架", "Metal clothes hanger"]
+metal-key = ["金屬鑰匙", "Metal key"]
+metal-scissors = ["金屬剪刀", "Metal scissors"]
+metal-spoon = ["金屬湯匙", "Metal spoon"]
+microwave-oven = ["微波爐", "Microwave oven"]
+milk-carton = ["牛奶紙盒", "Paper milk carton"]
+mobile-phone = ["手機", "Mobile phone"]
+municipal-027f3b26b0015404378c = ["鋼圈", "Steel rings"]
+municipal-0b43461d8fad18fcf6e2 = ["塑膠製資料夾", "Plastic file folders"]
+municipal-0d78f65fa11c1382e007 = ["汽機車坐墊", "Car and motorcycle seat cushions"]
+municipal-15fe74f0e7d705793e78 = ["飲水機", "water cooler&#160;"]
+municipal-399893f69b9b91c914e0 = ["筷子", "chopsticks"]
+municipal-3c46c0a59a460f0ff794 = ["塑膠桌椅", "Plastic tables and chairs"]
+municipal-44c078181b2138fcdff6 = ["塑膠菜籃", "Plastic vegetable baskets"]
+municipal-4692758d60560e09646b = ["飼料袋", "Feed bags"]
+municipal-54edade387cebea131f3 = ["塑膠地板", "Plastic flooring"]
+municipal-5a3c369e7f8f8ee4abe6 = ["瓦楞紙", "Corrugated paper"]
+municipal-5cbd622e7b3e914d8ede = ["原子筆", "Ballpoint pens"]
+municipal-5de723fc0d0f665f4a57 = ["塑膠盆", "Plastic basins"]
+municipal-5f9f9dbed03e3f2fcb89 = ["水銀電池", "Mercury batteries"]
+municipal-6be928e9ce831efe8bb8 = ["包裝紙", "Wrapping paper"]
+municipal-878c31690d0189c04656 = ["鐵桶", "iron drum"]
+municipal-8ab1d58c79743bd4748f = ["平板玻璃", "Flat glass"]
+municipal-908643b446405b4791e1 = ["玻璃瓶罐", "Glass bottle or jar"]
+municipal-915c4efc9229dd5d7826 = ["已排空滅火器", "Empty fire extinguishers"]
+municipal-9b5f89d5484c4c664717 = ["影印機", "photocopier"]
+municipal-9dc78bf49bf694371777 = ["包覆銅線電線", "Coated copper wire electric wires"]
+municipal-a4be583036b0cbc380e8 = ["塑膠叉子", "Plastic forks"]
+municipal-aebd7ec716fac64ba498 = ["雨傘骨架", "Umbrella skeleton"]
+municipal-aecddf9bcd15c6d0a24f = ["塑膠布", "Plastic sheeting"]
+municipal-b0dbb1e96e0fdc7add05 = ["髒塑膠袋", "Dirty plastic bags"]
+municipal-bb4d1080e0cd5fdccddd = ["飲料塑膠瓶", "Plastic drink bottles"]
+municipal-be5dc844d347e45d5eea = ["錄音帶", "Audio tape"]
+municipal-bf5da3c2526bee42a2d5 = ["讀卡機", "Card reader"]
+municipal-c1ff461cb1f5afeb65ed = ["電源供應器", "Power supply units"]
+municipal-c49fae2bc04a6a131eb2 = ["燈具", "light fixtures"]
+municipal-c8cbb270e19c8ba603e2 = ["安全座椅", "Safety seats"]
+municipal-d3b99086db6bf56ad82c = ["壓克力", "Acrylic"]
+municipal-dae953e3393cabb309f0 = ["手機電池", "Mobile phone batteries"]
+municipal-dec6c1fb2b7576ed4eee = ["錄放影機", "VCRs (Video Cassette Recorders)"]
+municipal-e6c692fa188d07523414 = ["塑膠刀子", "Plastic knife"]
+newspaper = ["報紙", "Newspaper"]
+notebook = ["紙筆記本", "Paper notebook"]
+ntpc-adhesive-tape = ["膠帶", "Adhesive tape"]
+ntpc-aluminum-door-or-window-frame = ["鋁門窗外框", "Aluminum door or window frame"]
+ntpc-aluminum-foil = ["鋁箔紙", "Aluminum foil"]
+ntpc-apron = ["圍裙", "Apron"]
+ntpc-asbestos-roofing-tile = ["石棉瓦", "Asbestos roofing tile"]
+ntpc-bathroom-fixtures = ["衛浴設備", "Bathroom fixtures"]
+ntpc-bicycle-tire = ["廢腳踏車輪胎", "Bicycle tire"]
+ntpc-brush = ["刷子", "Brush"]
+ntpc-calculator = ["計算機", "Calculator"]
+ntpc-camera = ["相機", "Camera"]
+ntpc-campaign-flag = ["選舉旗幟", "Campaign flag"]
+ntpc-campaign-vest = ["選舉背心", "Campaign vest"]
+ntpc-car = ["汽車", "Car"]
+ntpc-car-tire = ["汽車輪胎", "Car tire"]
+ntpc-carpet = ["地毯", "Carpet"]
+ntpc-chalkboard-eraser = ["板擦", "Chalkboard eraser"]
+ntpc-cleaning-rag = ["抹布", "Cleaning rag"]
+ntpc-compressed-gas-cylinder = ["氣體鋼瓶、高壓鋼瓶", "Compressed gas cylinder"]
+ntpc-continuous-computer-paper = ["電腦報表紙", "Continuous computer paper"]
+ntpc-correction-fluid-bottle = ["修正液瓶、立可白瓶", "Correction fluid bottle"]
+ntpc-data-transfer-cable = ["傳輸線", "Data transfer cable"]
+ntpc-detergent-bottle = ["清潔劑瓶", "Detergent bottle"]
+ntpc-door-lock = ["門鎖", "Door lock"]
+ntpc-door-or-window-glass = ["門窗玻璃", "Door or window glass"]
+ntpc-drinking-straw = ["吸管", "Drinking straw"]
+ntpc-eraser = ["橡皮擦", "Eraser"]
+ntpc-fabric-doll = ["布偶", "Fabric doll"]
+ntpc-fabric-scraps = ["碎布", "Fabric scraps"]
+ntpc-fire-extinguisher = ["滅火器", "Fire extinguisher"]
+ntpc-floor-mat = ["腳踏墊", "Floor mat"]
+ntpc-foam = ["泡棉", "Foam"]
+ntpc-gloves = ["手套", "Gloves"]
+ntpc-glue-bottle = ["膠水瓶", "Glue bottle"]
+ntpc-headphones = ["耳機", "Headphones"]
+ntpc-heat-insulating-glass = ["隔熱玻璃", "Heat-insulating glass"]
+ntpc-iron-cooking-pot = ["鐵鍋", "Iron cooking pot"]
+ntpc-iron-rod = ["鐵棍", "Iron rod"]
+ntpc-kitchen-knife-blade = ["菜刀刀身", "Kitchen knife blade"]
+ntpc-laminating-pouch = ["護貝膠膜", "Laminating pouch"]
+ntpc-lead-acid-battery = ["鉛蓄電池", "Lead-acid battery"]
+ntpc-leather-belt = ["皮帶", "Leather belt"]
+ntpc-lithium-battery = ["鋰電池", "Lithium battery"]
+ntpc-metal-box = ["鐵箱", "Metal box"]
+ntpc-metal-ink-pad = ["鐵製印台", "Metal ink pad"]
+ntpc-metal-pencil-case = ["鐵製鉛筆盒", "Metal pencil case"]
+ntpc-metal-stapler = ["金屬釘書機", "Metal stapler"]
+ntpc-mirror = ["鏡子", "Mirror"]
+ntpc-motorcycle-tire = ["廢機車輪胎", "Motorcycle tire"]
+ntpc-nickel-cadmium-battery = ["鎳鎘電池", "Nickel-cadmium battery"]
+ntpc-nickel-metal-hydride-battery = ["鎳氫電池", "Nickel-metal hydride battery"]
+ntpc-note-paper = ["便條紙", "Note paper"]
+ntpc-nylon-rope = ["尼龍繩", "Nylon rope"]
+ntpc-oven = ["烤箱", "Oven"]
+ntpc-pager = ["呼叫器", "Pager"]
+ntpc-paper-drink-carton = ["飲料紙盒包、飲料包", "Paper drink carton"]
+ntpc-photographic-film-or-film-roll = ["底片、底片捲", "Photographic film or film roll"]
+ntpc-plastic-basket = ["塑膠籃", "Plastic basket"]
+ntpc-plastic-box = ["塑膠盒", "Plastic box"]
+ntpc-plastic-children-s-toy = ["塑膠玩具、塑膠兒童玩具", "Plastic children's toy"]
+ntpc-plastic-film = ["塑膠膜", "Plastic film"]
+ntpc-plastic-plate = ["塑膠餐盤", "Plastic plate"]
+ntpc-plastic-rope = ["塑膠繩", "Plastic rope"]
+ntpc-polystyrene-cake-box = ["保麗龍蛋糕盒", "Polystyrene cake box"]
+ntpc-polystyrene-cup = ["保麗龍杯", "Polystyrene cup"]
+ntpc-polystyrene-instant-noodle-bowl = ["保麗龍泡麵碗", "Polystyrene instant noodle bowl"]
+ntpc-quilt = ["棉被", "Quilt"]
+ntpc-radio-cassette-recorder = ["收錄音機", "Radio cassette recorder"]
+ntpc-range-hood = ["抽油煙機", "Range hood"]
+ntpc-recycled-paper = ["再生紙", "Recycled paper"]
+ntpc-remote-control = ["遙控器", "Remote control"]
+ntpc-sandpaper = ["砂紙", "Sandpaper"]
+ntpc-sanitary-pad = ["衛生棉", "Sanitary pad"]
+ntpc-seat-pad = ["座墊", "Seat pad"]
+ntpc-spin-dryer = ["脫水機", "Spin dryer"]
+ntpc-steel-cabinet = ["鐵櫃", "Steel cabinet"]
+ntpc-steel-can = ["鐵罐", "Steel can"]
+ntpc-suit = ["西裝", "Suit"]
+ntpc-tablecloth = ["桌布", "Tablecloth"]
+ntpc-transfer-paper = ["轉印紙", "Transfer paper"]
+ntpc-venetian-blinds = ["百葉窗", "Venetian blinds"]
+ntpc-waist-belt = ["腰帶", "Waist belt"]
+ntpc-whiteboard = ["白板", "Whiteboard"]
+ntpc-wooden-speaker-cabinet = ["木製音箱", "Wooden speaker cabinet"]
+ntpc-yarn = ["毛線", "Yarn"]
+ntpc-zinc-manganese-battery = ["錳鋅電池", "Zinc-manganese battery"]
+office-paper = ["影印紙", "Office paper"]
+packing-foam = ["包裝保麗龍", "Foam packaging block"]
+paper-bag = ["紙袋", "Uncoated paper bag"]
+paper-bowl = ["紙碗", "Paper bowl"]
+paper-calendar = ["紙製日曆", "Paper calendar"]
+paper-cup = ["紙杯", "Paper cup"]
+paper-envelope = ["紙信封", "Paper envelope"]
+paper-flyer = ["紙本傳單", "Paper flyer"]
+paper-lined-sticker-backing = ["貼紙底紙", "Sticker backing paper"]
+paper-lunch-box = ["紙餐盒", "Paper lunch box"]
+paper-tea-canister = ["紙製茶葉罐", "Paperboard tea canister"]
+phone-book = ["電話簿", "Telephone directory"]
+phone-charger = ["手機充電器", "Phone charger"]
+pillow = ["枕頭", "Pillow"]
+plastic-blister-shell = ["商品塑膠泡殼", "Rigid plastic blister packaging"]
+plastic-bucket = ["塑膠水桶", "Plastic bucket"]
+plastic-cling-film = ["保鮮膜", "Plastic cling film"]
+plastic-clothes-hanger = ["塑膠衣架", "Plastic clothes hanger"]
+plastic-film-canister = ["塑膠底片盒", "Plastic film canister"]
+plastic-flowerpot = ["塑膠花盆", "Plastic flowerpot"]
+plastic-food-box = ["塑膠保鮮盒", "Plastic food storage box"]
+plastic-milk-bottle = ["塑膠牛奶瓶", "Plastic milk bottle"]
+plastic-oil-bottle = ["塑膠食用油瓶", "Plastic cooking oil bottle"]
+printer = ["印表機", "Printer"]
+raincoat = ["雨衣", "Raincoat"]
+refrigerator = ["電冰箱", "Refrigerator"]
+rice-cooker = ["電鍋", "Rice cooker"]
+rigid-plastic-food-tray = ["硬質塑膠生鮮托盤", "Rigid plastic food tray"]
+shoes = ["鞋子", "Shoes"]
+skirt = ["裙子", "Skirt"]
+socks = ["襪子", "Socks"]
+steel-biscuit-tin = ["鐵製餅乾盒", "Steel biscuit tin"]
+stuffed-toy = ["絨毛玩具", "Stuffed toy"]
+tablet = ["平板電腦", "Tablet computer"]
+television = ["電視機", "Television"]
+thermal-fax-paper = ["感熱傳真紙", "Thermal fax paper"]
+tissue = ["用過的衛生紙", "Used tissue"]
+tissue-roll-core = ["衛生紙紙芯", "Cardboard tissue roll core"]
+toothpaste-tube = ["牙膏軟管", "Toothpaste tube"]
+toothpick = ["牙籤", "Wooden toothpick"]
+trousers = ["長褲", "Trousers"]
+washbasin = ["臉盆", "Plastic washbasin"]
+washing-machine = ["洗衣機", "Washing machine"]
+waxed-paper = ["蠟紙", "Waxed paper"]
+
+[yilan.feed-1] # 紙類（不可以回收的）
+digest = "e32d133e11bea0e16012b274e8d553e7e8b02613efcad35dc997b6d2d8b226a6"
+items = [
+  "diaper", "tissue", "ntpc-sanitary-pad", "carbon-paper",
+  "waxed-paper", "paper-lined-sticker-backing", "ntpc-transfer-paper", "ntpc-sandpaper",
+  "municipal-a73e06bade4b56dfb3de", "thermal-fax-paper",
+]
+
+[yilan.feed-2] # 紙類（可以回收的）
+digest = "c698be8d421cd99128bba7fcc3b8c92fc3234451ac536d666fe1147a53aace16"
+items = [
+  "magazine", "office-paper", "municipal-6be928e9ce831efe8bb8", "paper-tea-canister",
+  "ntpc-note-paper", "paper-calendar", "paper-bag", "ntpc-recycled-paper",
+  "newspaper", "ntpc-continuous-computer-paper", "paper-flyer", "tissue-roll-core",
+  "phone-book", "cardboard-box", "municipal-5a3c369e7f8f8ee4abe6", "book",
+  "paper-envelope", "business-card", "notebook",
+]
+
+[yilan.feed-3] # 紙容器（可以回收的）
+digest = "fe9ceeb6a7d23f1fcb5a2d3175839f7dcf9e7e191d6b20adf581e6146fe4cf2b"
+items = [
+  "ntpc-paper-drink-carton", "milk-carton", "municipal-29aa54c63b2d96b0ecdc",
+]
+
+[yilan.feed-4] # 鐵容器及其他鐵製品（不可以回收）
+digest = "3dac24cf862986f08f733c0431d7a87fcc126a992e8bc629a457d7188f5dba54"
+items = [
+  "municipal-f992d08573371197cd24", "ntpc-compressed-gas-cylinder", "ntpc-metal-ink-pad", "ntpc-fire-extinguisher",
+]
+
+[yilan.feed-5] # 鐵容器及其他鐵製品（可以回收的）
+digest = "97f9721903c724d5137ca113f661cefc6643fb3e97a6eec523194e2e193425ae"
+items = [
+  "ntpc-steel-can", "ntpc-iron-cooking-pot", "municipal-163e83fffb9b50c0a664", "municipal-112bbccde6f1df833003",
+  "ntpc-iron-rod", "municipal-5048de66801acd8369d2", "ntpc-metal-box", "municipal-d836d65df8041c622d88",
+  "ntpc-metal-pencil-case", "municipal-a79901f156b2a266e243", "municipal-4da97cf3ec1583101ba7", "municipal-0cd0baf89cdb2872b9bc",
+  "municipal-878c31690d0189c04656", "municipal-058a65293ef77139cbee", "municipal-bc9a7421d2494c669859", "ntpc-steel-cabinet",
+  "municipal-66ea51113202939e75c4", "municipal-d08c1aa7a8de3f61da30", "municipal-baaa9fb7b550ce0584cd", "municipal-4cb8975663394f11a346",
+  "municipal-449b4e8d10a18192abe3", "municipal-b9b7f2f1f18795d88025", "municipal-e5b58228ab95f4da2a97", "municipal-bb6930934eae2810ab40",
+  "municipal-0e51e77c4943fd66f758", "municipal-1254484918e97ceaf527", "ntpc-kitchen-knife-blade", "municipal-aebd7ec716fac64ba498",
+  "steel-biscuit-tin", "municipal-b7232e56fb0a6c74e068",
+]
+
+[yilan.feed-6] # 鋁容器及其他鋁製品（可以回收的）
+digest = "5358432586bef9f112a9fae1791621d467eed7e1c0bc0e8158d706bf49add8cf"
+items = [
+  "aluminum-can", "aluminum-pot", "aluminum-basin", "ntpc-aluminum-door-or-window-frame",
+  "municipal-7fac5c1133dab8353c90",
+]
+
+[yilan.feed-7] # 陶磁類（不可以回收的）
+digest = "392e1dd46647714cc09eb1e7b906665d897bed7590ad59239d8a8a1461b3028f"
+items = [
+  "municipal-9e5fc4d3c84c6352688f", "municipal-2b02a77982605d3a9767", "municipal-b355c7f38a50aa13d21a", "municipal-b555f29a9ee637989c10",
+]
+
+[yilan.feed-8] # 其他金屬（可以回收的）
+digest = "b7e7099b476fa476fa934d5496661547471da9ca933701607f1d49fe64a0d73b"
+items = [
+  "municipal-9dc78bf49bf694371777", "ntpc-metal-stapler", "municipal-f626788d1b4f60a13dd1", "metal-scissors",
+  "metal-spoon", "metal-fork", "metal-key", "ntpc-door-lock",
+  "metal-hanger", "municipal-ab9e599303e651409a3a", "municipal-027f3b26b0015404378c",
+]
+
+[yilan.feed-9] # 塑膠容器及其他塑膠製品（不可以回收的）
+digest = "2a52556b61d0a6cef9fc32bfa345ac38db657827ae6a39e17bde425e6c4e26c1"
+items = [
+  "municipal-aecddf9bcd15c6d0a24f", "municipal-c8cbb270e19c8ba603e2", "municipal-54edade387cebea131f3", "ntpc-laminating-pouch",
+  "ntpc-floor-mat", "plastic-cling-film", "municipal-44f4ca31a031ebaf2856", "ntpc-foam",
+  "municipal-43b484fef04de888f70d", "ntpc-adhesive-tape", "raincoat", "municipal-5cbd622e7b3e914d8ede",
+  "ntpc-venetian-blinds", "ntpc-drinking-straw", "municipal-da7efa96d4ffeaf896ac", "ntpc-brush",
+  "ntpc-photographic-film-or-film-roll", "ntpc-correction-fluid-bottle", "ntpc-pager", "ntpc-chalkboard-eraser",
+  "melamine-tableware",
+]
+
+[yilan.feed-10] # 塑膠容器及其他塑膠製品（可以回收的）
+digest = "9773cdaa0ca132544e1e6e2649b89f9a038d9c79d8ae139eed84e9bfb9f2df6b"
+items = [
+  "municipal-bb4d1080e0cd5fdccddd", "plastic-milk-bottle", "plastic-oil-bottle", "ntpc-detergent-bottle",
+  "body-wash-bottle", "toothpaste-tube", "municipal-be5dc844d347e45d5eea", "municipal-1758475dfac6ee7ff2cc",
+  "ntpc-plastic-box", "municipal-5de723fc0d0f665f4a57", "municipal-3c46c0a59a460f0ff794", "plastic-film-canister",
+  "municipal-0b43461d8fad18fcf6e2", "municipal-86c85d9f9826016360e1", "municipal-f1bb8a64c991ca159371", "plastic-food-box",
+  "washbasin", "plastic-flowerpot", "municipal-d3b99086db6bf56ad82c", "municipal-941c9c2d84e21fb93d6c",
+  "ntpc-glue-bottle", "municipal-44c078181b2138fcdff6", "plastic-clothes-hanger", "municipal-8539549829111ded5950",
+  "plastic-bucket", "ntpc-plastic-basket", "municipal-1482e2cfd893d0f7c84d", "municipal-dda2452ee048547124ee",
+  "municipal-d2b99a688569e13c27ec",
+]
+
+[yilan.feed-11] # 玻璃容器（不可以回收的）
+digest = "1ee1c8ec7521901d0bf233e5b1a11a4b95d57df2c680f90adc9bb83e6b9db07d"
+items = [
+  "municipal-4e30101888aafddc8d38", "ntpc-heat-insulating-glass", "municipal-258bcd8f10041803a8bb", "ntpc-bathroom-fixtures",
+  "ntpc-door-or-window-glass", "ntpc-mirror", "glass-aquarium", "municipal-e9bab15f9749144dccbc",
+  "municipal-c49fae2bc04a6a131eb2",
+]
+
+[yilan.feed-12] # 玻璃容器（可以回收的）
+digest = "00686b800b86a166eb9276497594143cd04f15e25d1cbf4cd5f660e7709d975f"
+items = [
+  "municipal-908643b446405b4791e1",
+]
+
+[yilan.feed-13] # 乾淨塑膠袋（不可以回收的）
+digest = "c1d89d869be9765ed1516a45b4ab0928b7787993ce5e4646a3f1d54cd3f160a2"
+items = [
+  "municipal-b0dbb1e96e0fdc7add05",
+]
+
+[yilan.feed-14] # 乾淨塑膠袋（可以回收的）
+digest = "4feada026550a96a9c61f7df99d4a11b2f8ddca67a16d15e2ca0420981e01690"
+items = [
+  "municipal-218531cdf3dbe64f63be",
+]
+
+[yilan.feed-15] # 鋁箔包（不可以回收的）
+digest = "09df56ba28fe162cb5e180fe2854a4d70533ba0315c4dac076fef11e789c7717"
+items = [
+  "ntpc-aluminum-foil", "gum-wrapper",
+]
+
+[yilan.feed-16] # 鋁箔包（可以回收的）
+digest = "441cf501efa3177c971cbadc2091e721bf1c3b7234f9ecf36986886d2d6d5d05"
+items = [
+  "drink-carton", "municipal-4e39e3aa713201a3beb1",
+]
+
+[yilan.feed-17] # 舊衣（不可以回收的）
+digest = "31f54f74508b81b94736f42290bc1a2db061f8710a066030e34dc4917e11a375"
+items = [
+  "ntpc-campaign-flag", "ntpc-campaign-vest", "pillow", "ntpc-quilt",
+  "ntpc-fabric-scraps", "socks", "shoes", "ntpc-yarn",
+  "ntpc-leather-belt", "ntpc-waist-belt", "ntpc-carpet", "ntpc-cleaning-rag",
+  "curtain", "ntpc-gloves", "ntpc-seat-pad", "ntpc-floor-mat",
+  "ntpc-tablecloth", "ntpc-apron", "stuffed-toy", "ntpc-fabric-doll",
+]
+
+[yilan.feed-18] # 舊衣（可以回收的）
+digest = "8b6a896aa172534ad334d820e1ed1767601eea2ca82a5cc5c5ab60b1a9dc5792"
+items = [
+  "municipal-f0ed5fbca3799767f950", "trousers", "skirt", "dress",
+  "jacket", "ntpc-suit",
+]
+
+[yilan.feed-19] # 輪胎（不可以回收的）
+digest = "e765b3dba70533202ab0fd3f3c7c7dce6aa9911191306ef472b14afa38a908b0"
+items = [
+  "municipal-59e7ff8120b335e310fc", "municipal-50b2ca900505aa002073", "municipal-d05c7ace1d7c71800fd7",
+]
+
+[yilan.feed-20] # 輪胎（可以回收的）
+digest = "e7d6f34aaff8cb8d05d491501f8d6ca8a00c8e0c6f2264fb46aa4bf2f604cc38"
+items = [
+  "ntpc-car-tire", "ntpc-motorcycle-tire", "ntpc-bicycle-tire",
+]
+
+[yilan.feed-21] # 電子電器（不可以回收的）
+digest = "f29168706699ec92a267dd0ae335e8f217dcccdc98095bf56b63a54e905e18f9"
+items = [
+  "ntpc-wooden-speaker-cabinet",
+]
+
+[yilan.feed-22] # 電子電器（可以回收的）
+digest = "b14a96af1bc185207d28caba00825a049757fbd2023de72d1ac714c058d92ce4"
+items = [
+  "television", "refrigerator", "washing-machine", "air-conditioner",
+  "electric-fan", "municipal-9b5f89d5484c4c664717", "municipal-dbad2090ff4a54d1fe1a", "ntpc-range-hood",
+]
+
+[yilan.feed-23] # 資訊物品（不可以回收的）
+digest = "f3e9a3349d35056ea77ec907212a6819f5206e5ba1ab80454925e47767eab858"
+items = [
+  "municipal-9f8fd5fa7aefec85f320",
+]
+
+[yilan.feed-24] # 資訊物品（可以回收的）
+digest = "510eed1c48faf06deb2163e3bb5b74c5426df3185434d9cc737ed4585eeea368"
+items = [
+  "municipal-7581ca4f19e59e2335be", "computer-motherboard", "hard-drive", "municipal-c1ff461cb1f5afeb65ed",
+  "computer-case", "computer-monitor", "printer", "keyboard",
+]
+
+[yilan.feed-25] # 小家電（不可以回收的）
+digest = "41d4a3db047276946d5029517bbf575723436dae56623bbefdf38d65bb420d1f"
+items = [
+  "landline-telephone", "ntpc-radio-cassette-recorder", "municipal-1c1184975aabb7a3b652", "ntpc-remote-control",
+  "dvd-player", "municipal-60143d60a9d51b029e2f", "ntpc-camera", "ntpc-calculator",
+  "municipal-7387bc1ef91bd94ebe44",
+]
+
+[yilan.feed-26] # 小家電（可以回收的）
+digest = "893368147a4663860da3364703245c576904cda8a47058b377a6709439cb1864"
+items = [
+  "hot-water-dispenser", "induction-cooker", "ntpc-spin-dryer", "rice-cooker",
+  "municipal-15fe74f0e7d705793e78", "microwave-oven", "municipal-a03ee5d7b2b51e50266d", "hair-dryer",
+  "ntpc-oven", "electric-fan", "electric-heater", "dish-dryer",
+  "fax-machine", "municipal-dec6c1fb2b7576ed4eee", "coffee-maker",
+]
+
+[yilan.feed-27] # 免洗餐具（不可以回收的）
+digest = "0678b511220a91c52d878832ec6d32b63fad2fcdb017f7b1c20f789c25446fa0"
+items = [
+  "municipal-a4be583036b0cbc380e8", "municipal-e6c692fa188d07523414", "municipal-399893f69b9b91c914e0", "toothpick",
+  "dental-floss",
+]
+
+[yilan.feed-28] # 免洗餐具（可以回收的）
+digest = "703bde8f53473bbee696285a201980b1fdd37a39243c3bb5b67fd76d69f1d6d6"
+items = [
+  "paper-lunch-box", "paper-cup", "paper-bowl", "disposable-paper-plate",
+  "ntpc-polystyrene-cup", "ntpc-polystyrene-instant-noodle-bowl", "ntpc-plastic-plate", "foam-food-tray",
+  "rigid-plastic-food-tray",
+]
+
+[yilan.feed-30] # 其他類（不可以回收的）
+digest = "57af5c44b0d413c6c7e418c4842dcf86b538a2887b7342c072024c01d74f1695"
+items = [
+  "ntpc-photographic-film-or-film-roll", "ntpc-asbestos-roofing-tile", "municipal-7cea26a959aa94e1f1fc", "ntpc-whiteboard",
+  "municipal-f8470112557c61089302", "ntpc-eraser",
+]
+
+[yilan.feed-31] # 其他類（可以回收的）
+digest = "bdda43ca3d7b8fc915da07d4417165cb3f6c220dec670dca9aacf0aef43d4068"
+items = [
+  "ntpc-car", "municipal-4012de0ee50c48628d8f", "packing-foam", "municipal-d021da197311646abf6d",
+  "municipal-18645e22ba95b4ae95ce", "mobile-phone",
+]
+
+[yilan.feed-32] # 光碟片（可以回收的）
+digest = "88adee0ea819431c94e0a61b0514d4069530cd86f5446c016dccf80ac3ca3bfd"
+items = [
+  "compact-disc",
+]
+
+[yilan.feed-33] # 行動電話及其充電器。(包括座充及旅充)（可以回收的）
+digest = "04c7d3a57da0b027cfd08611345e35fa720faf62d0b294978ef716ef3e40d717"
+items = [
+  "mobile-phone", "phone-charger",
+]
+
+[yilan.feed-34] # 環境衛生用藥及農藥廢容器（不可以回收的）
+digest = "63ae39e3c06b27a3bf0a6ca5522409e3169dc1521bfdc2944b91184f5da6fc1e"
+items = [
+  "municipal-e2b553c8dc82999d4585", "municipal-97ba600cfd2fa99559c7",
+]
+
+[yilan.feed-35] # 環境衛生用藥及農藥廢容器（可以回收的）
+digest = "93c9e682fe5b62cbf1a7cd79ef86c2be68cc2f0559360a501305386967b5be1a"
+items = [
+  "municipal-8c4140f5149090b1e43c", "municipal-67de885eeaecb4b26d23",
+]
+
+[yilan.feed-36] # 照明光源（可以回收的）
+digest = "455665aad847e44fac1b4101380d294a59b66f5d48bb4ef27c560fa2aa1c50d6"
+items = [
+  "fluorescent-tube", "municipal-337b82401fd48ff4413b", "municipal-226baf3e098196ae275e", "municipal-3bc4bd44daafcdb90a73",
+  "municipal-95555cd85ddb6569d132", "municipal-664909f567cec8b4619c",
+]
+
+[yilan.feed-37] # 廢包裝用發泡塑膠(保麗龍包裝材)（不可以回收的）
+digest = "4ed78eaf0809f3f1c6c46ea283dc4aada934d0ab1e2b19affad37bc21da3622e"
+items = [
+  "municipal-40a144faf5ea6aa88212",
+]
+
+[yilan.feed-38] # 廢包裝用發泡塑膠(保麗龍包裝材)（可以回收的）
+digest = "46f167752a63ae52e6af32b9134ff6dfd844919b3b9e319ed45e3074ce09eb3c"
+items = [
+  "packing-foam", "ntpc-polystyrene-cake-box", "municipal-18645e22ba95b4ae95ce", "municipal-f4a2dd7761dc15f8c971",
+  "municipal-562424e2ed03cf42913a",
+]
+
+[yilan.feed-39] # 廢食用油（可以回收的）
+digest = "72db3ccabfa033dbd7289e824f5cd55e9e6b5eaaa491265330687945bdf695fe"
+items = [
+  "cooking-oil",
+]
+
+[yilan.feed-40] # 廢樹枝、葉（不可以回收的）
+digest = "c0c226f722789a8be87fa50d57f806bf35a94db02e69d554df732b49f44206e5"
+items = [
+  "municipal-b43ec7b3df2536698475",
+]
+
+[yilan.feed-41] # 廢樹枝、葉（可以回收的）
+digest = "d6cceb88de59624ca2e2a65d0c5ebfd87f118bc5696a22cbbac87d7e20d7e904"
+items = [
+  "municipal-5bd9bf650e910dfc51f5",
+]
+
+[pingtung.table-17e25d16b7bc2247] # 廢紙類（可回收）
+digest = "9205f872da08235b2697f35d72b750f815be389435e69a53e1969aad9056eb65"
+items = [
+  "magazine", "office-paper", "municipal-6be928e9ce831efe8bb8", "paper-tea-canister",
+  "ntpc-note-paper", "paper-calendar", "paper-bag", "ntpc-recycled-paper",
+  "newspaper", "ntpc-continuous-computer-paper", "paper-flyer", "tissue-roll-core",
+  "phone-book", "cardboard-box", "municipal-5a3c369e7f8f8ee4abe6", "book",
+  "paper-envelope", "business-card", "notebook", "municipal-9f736b10b51088c54f9d",
+  "paper-lunch-box", "milk-carton", "paper-cup", "paper-bowl",
+  "disposable-paper-plate", "drink-carton",
+]
+
+[pingtung.table-d601c84e9b4fce86] # 廢紙類（不可回收）
+digest = "e38a5a679b76214862427d0cdb0c6751f39252bcdf9322eaf0e9772395b71ffd"
+items = [
+  "diaper", "tissue", "ntpc-sanitary-pad", "carbon-paper",
+  "waxed-paper", "paper-lined-sticker-backing", "ntpc-transfer-paper", "ntpc-sandpaper",
+  "municipal-a73e06bade4b56dfb3de", "thermal-fax-paper", "adhesive-sticker",
+]
+
+[pingtung.table-19d733dc2ceddf65] # 廢鐵類（可回收）
+digest = "7cf516a1c0ecc4fa75d11bd31bb7fcd9a46c23789b2d5876ac2b2d70c547892e"
+items = [
+  "ntpc-steel-can", "ntpc-iron-cooking-pot", "municipal-163e83fffb9b50c0a664", "municipal-112bbccde6f1df833003",
+  "ntpc-iron-rod", "municipal-5048de66801acd8369d2", "ntpc-metal-box", "municipal-d836d65df8041c622d88",
+  "ntpc-metal-pencil-case", "municipal-a79901f156b2a266e243", "municipal-4da97cf3ec1583101ba7", "municipal-0cd0baf89cdb2872b9bc",
+  "municipal-878c31690d0189c04656", "municipal-058a65293ef77139cbee", "municipal-bc9a7421d2494c669859", "ntpc-steel-cabinet",
+  "municipal-66ea51113202939e75c4", "municipal-d08c1aa7a8de3f61da30", "municipal-baaa9fb7b550ce0584cd", "municipal-4cb8975663394f11a346",
+  "municipal-449b4e8d10a18192abe3", "municipal-b9b7f2f1f18795d88025", "municipal-e5b58228ab95f4da2a97", "municipal-bb6930934eae2810ab40",
+  "municipal-0e51e77c4943fd66f758", "municipal-1254484918e97ceaf527", "ntpc-kitchen-knife-blade", "steel-biscuit-tin",
+  "municipal-b7232e56fb0a6c74e068",
+]
+
+[pingtung.table-ba560f1b6a1ff197] # 廢鐵類（不可回收）
+digest = "8747b9ce792f89a65c27e07ef8aa2293cced61e88d213f4b0b5b858ad2f1175f"
+items = [
+  "ntpc-compressed-gas-cylinder",
+]
+
+[pingtung.table-005f80bbc9689968] # 廢鋁類（可回收）
+digest = "c5aac464885b829effcd67bdf58c1c84c9ef2e70a27d51d97031fd2878bca192"
+items = [
+  "aluminum-can", "aluminum-pot", "aluminum-basin", "ntpc-aluminum-door-or-window-frame",
+  "municipal-7fac5c1133dab8353c90",
+]
+
+[pingtung.table-2a123fd4c35a492c] # 廢玻璃類（可回收）
+digest = "1753d700a01533ab2d4cfed33e9bf81d0607b232aa5a36713958706511adaaae"
+items = [
+  "glass-oil-bottle", "glass-sauce-bottle", "municipal-25f04b6fa409a1858fb0", "municipal-cc979bd3ffec5b604001",
+  "municipal-51e25edb9bb7259f1b2b", "municipal-e491ed069b80d50998e9", "municipal-8ab1d58c79743bd4748f",
+]
+
+[pingtung.table-f072a8e0c67365d7] # 廢玻璃類（不可回收）
+digest = "5d6d855ab3ec0e046e71e7684eb20b01f6492c6057e6591372c50a60c308313f"
+items = [
+  "ntpc-bathroom-fixtures", "municipal-9e5fc4d3c84c6352688f", "municipal-2b02a77982605d3a9767", "ntpc-mirror",
+  "municipal-5b9e91ef10145a05d415",
+]
+
+[pingtung.table-1ab99d86c0dda469] # 廢塑膠類（可回收）
+digest = "d6c75b9d25fbd327f0b20dad0543dd8ff228ad031a4606168bb1ba0a590e609b"
+items = [
+  "municipal-111c62306c0e1b427cf1", "municipal-f2b75d0ea07ee889df73", "plastic-blister-shell", "municipal-5de723fc0d0f665f4a57",
+  "municipal-3c46c0a59a460f0ff794", "municipal-0b43461d8fad18fcf6e2", "ntpc-plastic-basket", "plastic-clothes-hanger",
+  "plastic-bucket",
+]
+
+[pingtung.table-bd43a5af8b21bb92] # 廢塑膠類（不可回收）
+digest = "895417dac3a31b920ff5064d63db9df57d020d6ee6c0d6aeda5b87b911d52367"
+items = [
+  "municipal-0d78f65fa11c1382e007", "ntpc-plastic-film", "ntpc-plastic-rope", "ntpc-nylon-rope",
+  "municipal-aecddf9bcd15c6d0a24f", "municipal-ab3c37242f64a7aab9b4", "municipal-c8cbb270e19c8ba603e2", "municipal-6b8086be72b65e99898e",
+  "ntpc-laminating-pouch", "ntpc-floor-mat", "plastic-cling-film", "municipal-44f4ca31a031ebaf2856",
+  "ntpc-foam", "municipal-43b484fef04de888f70d", "ntpc-adhesive-tape", "municipal-be5dc844d347e45d5eea",
+  "municipal-5cbd622e7b3e914d8ede", "ntpc-venetian-blinds", "ntpc-drinking-straw", "municipal-4692758d60560e09646b",
+  "municipal-da7efa96d4ffeaf896ac", "ntpc-brush", "ntpc-photographic-film-or-film-roll", "ntpc-chalkboard-eraser",
+  "ntpc-plastic-children-s-toy", "municipal-e9ec1e0746ef97a3345f",
+]
+
+[pingtung.table-e4a458ed5279d5fe] # 光碟片（可回收）
+digest = "f441150985bd03372e1771641fce9ddeb8a690100aeeeb15799a20e4888e9b86"
+items = [
+  "compact-disc",
+]
+
+[pingtung.table-03f20c3389bab255] # 行動電話及其充電（可回收）
+digest = "6601ca6996fd523fdff45352d15a5597b9278d25b3c63baeaeb9f467a05ce859"
+items = [
+  "mobile-phone", "phone-charger", "municipal-dae953e3393cabb309f0", "ntpc-headphones",
+  "municipal-ff0a3816b87a65fdddc5", "ntpc-data-transfer-cable", "municipal-bf5da3c2526bee42a2d5",
+]
+
+[pingtung.table-3c4dbb41ec4dc301] # 乾電池（可回收）
+digest = "99ba1871f8eed2fc4d6a951ac7b01babd6a6ac26c3e0a2fc097639e6e3f510c7"
+items = [
+  "ntpc-zinc-manganese-battery", "alkaline-battery", "municipal-5f9f9dbed03e3f2fcb89", "button-battery",
+  "ntpc-nickel-cadmium-battery", "ntpc-nickel-metal-hydride-battery", "ntpc-lithium-battery", "ntpc-lead-acid-battery",
+]
+
+[pingtung.table-b9b665a30c59ffbc] # 機動車輛（可回收）
+digest = "25a8ee931200850a7369fda59a76be62bb25ce5154d300633ca731fbd7dbef96"
+items = [
+  "ntpc-car", "municipal-4012de0ee50c48628d8f",
+]
+
+[pingtung.table-2d33e129345a6946] # 廢輪胎（可回收）
+digest = "701c783eaa232facac5f3b3692cf373cc3d20b04d0825378488819b8b61b1c61"
+items = [
+  "municipal-be7a00afb50ae19d542f",
+]
+
+[pingtung.table-6778df540438f997] # 鉛蓄電池（可回收）
+digest = "6031a4848519f822e7060cadd8b77a8d89f70ab46c439f6618d5c2e343e8b1b6"
+items = [
+  "municipal-b8ca8f615e744a163d21", "municipal-1c49ec58105058e815b2",
+]
+
+[pingtung.table-725ce8b0810059f7] # 電子電器（可回收）
+digest = "64294b4b44e1b0d2d6cf90efb4ccb31bd8a51bb0ecfdc37afad0465985844a08"
+items = [
+  "television",
+]
+
+[pingtung.table-6089079731fe4eb7] # 資訊物品（可回收）
+digest = "cf1f86b25724f96ac7112b4a992fc327675c653e37fda05f6b49028444050d37"
+items = [
+  "laptop", "tablet", "computer-motherboard", "hard-drive",
+  "municipal-c1ff461cb1f5afeb65ed", "computer-case", "printer", "keyboard",
+]
+
+[pingtung.table-d72b9f1caaca09b6] # 照明光源（可回收）
+digest = "8416bab55d7a7fd1c7bad6f20a9a5d90aacc2e416091c56a29cb89c469d4d2cb"
+items = [
+  "fluorescent-tube", "municipal-337b82401fd48ff4413b", "municipal-cbc0745fad2483af3dc2", "municipal-ad56e52cd6d6fe0304fb",
+  "municipal-664909f567cec8b4619c", "municipal-45b023510de8c56485c9",
+]
+
+[pingtung.table-100870ef68e3ee26] # 其他（可回收）
+digest = "47e7f7186de2b7184700108fd190e183a2bc4f45a556a8fcaca0a401276823a0"
+items = [
+  "municipal-915c4efc9229dd5d7826", "mattress",
+]
+
+[tainan.example-90c0a855e1a42160] # Smart recycling machines accept a specific cup material.
+digest = "428a5a497d0bdca29aaa5ad04234696b393812e2b6e7e8f8d05bf64245cb77bf"
+identity_only = true
+items = ["municipal-ceaba3e47c215d18bf75"]

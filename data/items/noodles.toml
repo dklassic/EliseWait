@@ -13,3 +13,13 @@ zh-Hant-TW = ["剩麵", "煮過的麵條"]
 [common_typos]
 en = []
 zh-Hant-TW = []
+
+[taiwanese]
+# Regional vocabulary review · https://sutian.moe.edu.tw/zh-hant/su/554/
+"大麵" = ["tuā-mī"]
+# Regional vocabulary review · https://tggl.naer.edu.tw/chinese_taiwanese_words?type=word&text=麵條
+"麵條" = ["mī-tiâu"]
+
+[hakka]
+# Regional vocabulary review · https://hakkadict.moe.edu.tw/resource_download/
+"大麵" = ["tai55 mien55", "tai33 mien33", "tai53 mien53", "tai24 mien24"]

@@ -7,24 +7,39 @@ export function matchedItemTags(item, rule, choice) {
 // Expand only the selected area, keeping the offline bundle compact.
 export function municipalRules(guide, area, catalogRules = []) {
   const local = guide.sorting_guides[area.id];
-  const choices = new Map([...guide.national_choices, ...local].map(c => [c.id, c]));
+  const help = area.guide_url || area.authority_url || area.tracker_url;
+  const confirmation = {
+    id: "local-confirmation", stream: "check", action_kind: "consult", source_url: help,
+    label: { en: "Confirm with the municipality", "zh-Hant-TW": "向當地清潔隊確認" },
+    guidance: { en: "Confirm the item's material and handoff with the local cleaning team.",
+      "zh-Hant-TW": "請向當地清潔隊確認這項物品的材質分類與交付方式。" },
+  };
+  const choices = new Map([confirmation, ...guide.national_choices, ...local].map(c => [c.id, c]));
   const authored = guide.rules[area.id];
   const rules = [...(authored?.rule || [])];
   for (const row of catalogRules) rules.push({ ...row, catalog: true });
-  for (const binding of guide.guide_bindings[area.id]) {
+  function expand(binding, comparisonOnly) {
     const choice = choices.get(binding.choice);
     const action = choice.action_kind || (choice.action === "bulky" ? "booking" : "pickup");
     const template = {
+      comparison_only: comparisonOnly,
       effective_from: choice.id.startsWith("national-") ? guide.national_verdicts_from : guide.guide_dates[area.id].verdicts_from,
       guide_choice: choice.id, district: choice.district, covers_subareas: true,
       stream: choice.stream, pickup_stream: choice.pickup_stream, instructions: choice.guidance, source_url: choice.source_url,
       action_kind: action, action_url: action === "pickup" ? area.tracker_url : choice.source_url,
       condition: choice.condition, condition_names: choice.condition_names,
     };
-    for (const item of binding.otherwise || []) rules.push({ ...template, item,
+    const rows = [];
+    for (const item of binding.otherwise || []) rows.push({ ...template, item,
       condition: "other-condition", condition_names: { en: "Other condition or material", "zh-Hant-TW": "其他狀況或材質" } });
-    for (const item of binding.listed || []) rules.push({ ...template, item, listed: true });
-    for (const item of binding.matched || []) rules.push({ ...template, item });
+    for (const item of binding.listed || []) rows.push({ ...template, item, listed: true });
+    for (const item of binding.matched || []) rows.push({ ...template, item });
+    return rows;
+  }
+  for (const binding of guide.guide_bindings[area.id]) rules.push(...expand(binding, false));
+  const named = new Set(rules.filter(row => !row.guide_choice || row.listed).map(row => row.item));
+  for (const binding of guide.tag_bindings?.[area.id] || []) {
+    for (const row of expand(binding, true)) if (named.has(row.item)) rules.push(row);
   }
   const file = { schema_version: 1, area: area.id, reviewed: guide.guide_dates[area.id].reviewed,
     covers_subareas: authored?.covers_subareas || false, rule: rules };

@@ -16,3 +16,13 @@ zh-Hant-TW = []
 
 [taiwanese]
 "簿仔紙" = ["phōo-á-tsuá"]
+# Regional vocabulary review · https://sutian.moe.edu.tw/zh-hant/su/12810/
+"作業簿" = ["tsok-gia̍p-phōo"]
+
+[hakka]
+# Regional vocabulary review · https://hakkadict.moe.edu.tw/resource_download/
+"作業簿" = ["zoo24 ngiab43 pu55"]
+# Regional vocabulary review · https://hakkadict.moe.edu.tw/resource_download/
+"字簿" = ["sii53 pu33", "cu55 pu55"]
+# Regional vocabulary review · https://hakkadict.moe.edu.tw/resource_download/
+"字簿仔" = ["sii55 pu24 e31", "sii33 pu53 er55", "sii24 pu11 er53"]

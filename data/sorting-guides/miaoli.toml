@@ -69,7 +69,7 @@ guidance = { zh-Hant-TW = "小型玻璃瓶罐、鐵鋁罐按材質分開，在�
 source_url = "https://law.miaoli.gov.tw/GLRSNEWSOUT/LawContent.aspx?id=FL033541&media=print"
 action = "trucks"
 stream = "recycling"
-match_tags = ["food-glass-bottles", "metal-cans"]
+match_tags = ["food-glass-bottles"]
 
 [[choice]]
 id = "batteries"

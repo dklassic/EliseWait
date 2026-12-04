@@ -13,3 +13,7 @@ zh-Hant-TW = ["塑膠手搖杯", "手搖飲料塑膠杯", "塑膠杯", "塑膠�
 [common_typos]
 en = []
 zh-Hant-TW = []
+
+[taiwanese]
+# Regional vocabulary review · https://sutian.moe.edu.tw/zh-hant/su/6635/
+"塑膠杯仔" = ["sok-ka pue-á"]

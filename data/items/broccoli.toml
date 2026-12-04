@@ -13,3 +13,11 @@ zh-Hant-TW = ["綠花椰菜"]
 [common_typos]
 en = []
 zh-Hant-TW = []
+
+[taiwanese]
+# Regional vocabulary review · https://fae.moa.gov.tw/map/food_item.php?id=277&type=AS08
+"青花菜" = ["tshenn-hue-tshài"]
+
+[hakka]
+# Regional vocabulary review · https://www.inarts.world/wp-content/uploads/2022/03/苗栗縣文山國小─文山好食多.pdf#page=25
+"青花菜" = ["qiangˊ faˊ coi"]

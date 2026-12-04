@@ -13,3 +13,7 @@ zh-Hant-TW = ["文蛤殼", "花蛤殼"]
 [common_typos]
 en = []
 zh-Hant-TW = []
+
+[taiwanese]
+# Regional vocabulary review · https://sutian.moe.edu.tw/zh-hant/su/8522/
+"蚶仔殼" = ["ham-á-khak"]

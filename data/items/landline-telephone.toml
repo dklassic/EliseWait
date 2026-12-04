@@ -13,3 +13,11 @@ zh-Hant-TW = ["家用電話機", "室內電話機"]
 [common_typos]
 en = []
 zh-Hant-TW = []
+
+[taiwanese]
+# Regional vocabulary review · https://sutian.moe.edu.tw/zh-hant/su/10333/
+"電話" = ["tiān-uē"]
+
+[hakka]
+# Regional vocabulary review · https://hakkadict.moe.edu.tw/resource_download/
+"電話" = ["tien55 fa55", "tien33 fa11", "tien53 fa53", "tien24 fa53", "teen55 bba55"]

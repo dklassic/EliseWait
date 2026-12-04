@@ -16,3 +16,9 @@ zh-Hant-TW = ["保特瓶"]
 
 [zhuyin]
 "寶特瓶" = ["ㄅㄠˇ ㄊㄜˋ ㄆㄧㄥˊ"]
+
+[hakka]
+# Regional vocabulary review · https://elearning.hakka.gov.tw/hakka/mooc/new_vocabulary.php?type=8&word=寶特瓶
+"塑膠罐仔" = ["sogˋ gauˊ gon eˋ", "sog gauˋ gonˇ er", "sogˋ gauˇguanˋ erˋ"]
+# Regional vocabulary review · https://elearning.hakka.gov.tw/hakka/mooc/new_vocabulary.php?type=8&word=寶特瓶
+"塑膠罐" = ["sogˋ gau+ guanˋ", "sooˊ gauˇ guan^"]

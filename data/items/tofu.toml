@@ -13,3 +13,11 @@ zh-Hant-TW = ["板豆腐", "嫩豆腐"]
 [common_typos]
 en = []
 zh-Hant-TW = []
+
+[taiwanese]
+# Regional vocabulary review · https://sutian.moe.edu.tw/zh-hant/su/3490/
+"豆腐" = ["tāu-hū"]
+
+[hakka]
+# Regional vocabulary review · https://hakkadict.moe.edu.tw/resource_download/
+"豆腐" = ["teu55 fu55", "teu33 fu33", "teu53 fu53", "teu24 fu24"]

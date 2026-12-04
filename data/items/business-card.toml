@@ -13,3 +13,11 @@ zh-Hant-TW = ["紙製名片"]
 [common_typos]
 en = []
 zh-Hant-TW = []
+
+[taiwanese]
+# Regional vocabulary review · https://sutian.moe.edu.tw/zh-hant/su/2139/
+"名片" = ["bîng-phìnn"]
+
+[hakka]
+# Regional vocabulary review · https://hakkadict.moe.edu.tw/resource_download/
+"名片" = ["miang11 pien31", "miang55 pien24", "miang113 pien31", "miang55 pien53", "miang53 peen31"]
