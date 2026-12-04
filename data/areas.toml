@@ -755,6 +755,15 @@ schedule_districts = ["烈嶼鄉", "烏坵鄉", "金城鎮", "金寧鄉", "金�
 bins = false
 live = false
 
+[[area.official_status_routes]]
+route = "W89120001"
+label = "東線"
+district = "金湖鎮"
+reviewed = "2026-12-04"
+url = "https://www.gup.com.tw/garbageMap/"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6591475377"
+reviewed_stops = [{ id = "moenv-W89120001-1-4f1b9679ea3b", addr = "前埔25號旁", time = "17:20", sequence = 1, weekdays = [1, 2, 4, 5, 7] }]
+
 [[area]]
 id = "lienchiang"
 clothing_bins_source = "lienchiang-clothing-bins"

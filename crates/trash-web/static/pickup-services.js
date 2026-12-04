@@ -78,16 +78,20 @@ export function keelungRouteStatus(area, row, stream, date, currentDate) {
     `Check Keelung route ${service.route} arrival status`))} ↗</a><p class="meta">${esc(instructions)}</p></div>`;
 }
 
-export function yilanRouteStatus(area, row, stream, date, currentDate) {
-  if (area.id !== "yilan" || date !== currentDate || stream !== "general" ||
-      !row.days?.garbage?.includes(weekday(date)) || !row.service_days?.includes(weekday(date)) || row.note) return "";
+export function countyRoutePicker(area, row, stream, date, currentDate) {
+  const yilan = area.id === "yilan";
+  if ((!yilan && area.id !== "kinmen") || date !== currentDate || stream !== "general" ||
+      !row.days?.garbage?.includes(weekday(date)) || (yilan && !row.service_days?.includes(weekday(date))) || row.note) return "";
   const source = row.days_correction?.garbage?.source_url || row.source_url;
   const service = area.official_status_routes?.find(s => s.district === row.district && s.route === row.route_id &&
     s.label === row.route && s.source_url === source && s.visits.includes(row.id) && s.reviewed <= date);
   if (!service) return "";
-  const steps = t(`在「區域設定」選擇宜蘭縣、${row.district}，按放大鏡。開啟「時刻表」並選擇「${service.label}」，找到「${row.addr}」（表定 ${row.time}）。縣府會在此顯示預計抵達、已過站或熄火。`,
-    `Under 區域設定, select 宜蘭縣 → ${row.district} and press the search icon. Open the clock (時刻表), select “${service.label}” and find “${row.addr}” (scheduled ${row.time}). The county shows its estimate or a status such as 已過站 (passed) or 熄火 (engine off).`);
-  return `<div data-yilan-route-status><a class="button" href="${url(service.url)}">${t("查詢宜蘭縣府到站狀態", "Check Yilan County’s arrival status")} ↗</a><p class="meta">${esc(steps)}</p></div>`;
+  const county = area.name_zh;
+  const steps = t(`在「區域設定」選擇${county}、${row.district}，按放大鏡。開啟「時刻表」並選擇「${service.label}」，找到「${row.addr}」（表定 ${row.time}）。頁面會顯示預計抵達、已過站或熄火。`,
+    `Under 區域設定, select ${county} → ${row.district} and press the search icon. Open the clock (時刻表), select “${service.label}” and find “${row.addr}” (scheduled ${row.time}). The operator shows its estimate or a status such as 已過站 (passed) or 熄火 (engine off).`);
+  const action = yilan ? t("查詢宜蘭縣府到站狀態", "Check Yilan County’s arrival status") :
+    t("開啟金門樂圾通地圖", "Open Kinmen’s 樂圾通 truck map");
+  return `<div ${yilan ? "data-yilan-route-status" : "data-kinmen-route-status"}><a class="button" href="${url(service.url)}">${action} ↗</a><p class="meta">${esc(steps)}</p></div>`;
 }
 
 export function cleanbusRouteStatus(area, row, stream, date, currentDate) {

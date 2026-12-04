@@ -267,7 +267,7 @@ export async function buildTruckCoverage(stage, asOf) {
         ({route:page.route,provider_route:page.label,visits:page.visits.length,stream:"garbage",url:page.url}))} : {}),
       ...(area.official_status_routes ? {official_route_status_pages:area.official_status_routes.map(service =>
         ({route:service.route, url:service.url, timetable:service.source_url, stream:"garbage",
-          ...(area.id === "yilan" ? {picker_district:service.district, picker_label:service.label} : {}),
+          ...(service.district ? {picker_district:service.district, picker_label:service.label} : {}),
           visits:stops.filter(row => service.visits.includes(row.id)).length}))} : {}),
       ...(area.official_stop_status ? {official_stop_status_pages:area.official_stop_status.stops.map(stop =>
         ({visit:stop.id,route:stop.route_id,district:stop.district,url:stop.url,stream:"garbage",

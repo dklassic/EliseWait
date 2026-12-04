@@ -314,6 +314,26 @@ for area in areas:
         if pages := route_pages(cleanbus_review, area["id"], snapshot["records"]):
             area["cleanbus_routes"] = pages
         for service in area.get("official_status_routes", []):
+            if area["id"] == "kinmen":
+                if service["url"] != vehicle_map["url"] or not any(
+                        service["url"] == operator["url"] and service["district"] in operator["districts"]
+                        for operator in area.get("operator_services", [])):
+                    raise ValueError("Unknown Kinmen resident map or township")
+                date.fromisoformat(service["reviewed"])
+                service["visits"] = []
+                for visit in service.pop("reviewed_stops"):
+                    found = [r for r in snapshot["records"] if r["route_id"] == service["route"]
+                             and r["addr"] == visit["addr"] and r["time"] == visit["time"]]
+                    if (len(found) != 1 or found[0]["id"] != visit["id"] or found[0]["sequence"] != visit["sequence"]
+                            or found[0]["district"] != service["district"] or found[0]["route"] != service["label"]
+                            or found[0]["source_url"] != service["source_url"] or not visit["weekdays"]
+                            or found[0].get("days", {}).get("garbage") != visit["weekdays"]
+                            or visit["id"] in service["visits"]):
+                        raise ValueError("Kinmen operator timetable differs from the Ministry visit")
+                    service["visits"].append(visit["id"])
+                if not service["visits"]:
+                    raise ValueError("Kinmen route picker is missing its stop")
+                continue
             if area["id"] == "yilan":
                 if area["tracker_url"] != "https://clean.ilepb.gov.tw/garbageMap/":
                     raise ValueError("Invalid Yilan public route picker")

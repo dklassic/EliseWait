@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import test from "node:test";
-import {yilanRouteStatus} from "../crates/trash-web/static/pickup-services.js";
+import {countyRoutePicker} from "../crates/trash-web/static/pickup-services.js";
 import {eligible} from "../crates/trash-web/static/stop-schedules.js";
 
 const json = path => JSON.parse(readFileSync(path,"utf8"));
@@ -12,7 +12,7 @@ const report = json("dist/data/truck-coverage.json").areas.find(a => a.id === "y
 const routeURL = "https://clean.ilepb.gov.tw/garbageMap/";
 const fri = "2026-12-04";
 const school = rows.find(r => r.id === "7e6e0383d854725e733e");
-const show = (row, stream="general", date=fri, today=date) => yilanRouteStatus(area,row,stream,date,today);
+const show = (row, stream="general", date=fri, today=date) => countyRoutePicker(area,row,stream,date,today);
 
 test("Luodong’s twelve published route selectors retain 62 weekday-qualified general-garbage visits", () => {
   assert.equal(area.tracker_url,routeURL);
