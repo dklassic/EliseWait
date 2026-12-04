@@ -303,6 +303,21 @@ for area in areas:
                 row.append(sorted(matches[dbid]))
         if "street_shapes" in snapshot or "street_shape_schedule_sha256" in snapshot:
             raise ValueError("Street route references must come from reviewed shape publications")
+        if pickers := area.get("official_stop_pickers"):
+            stops = {row["id"]: row for row in snapshot["records"]}
+            seen_picker_visits = set()
+            for picker in pickers:
+                visits, weekdays = picker["visits"], picker["weekdays"]
+                if (area["id"] != "taoyuan" or picker["stream"] != "garbage"
+                        or date.fromisoformat(picker["reviewed"]) > date.fromisoformat(picker["review_through"])
+                        or not weekdays or weekdays != sorted(set(weekdays)) or any(d not in range(1, 8) for d in weekdays)
+                        or not visits or len(set(visits)) != len(visits) or seen_picker_visits.intersection(visits)
+                        or any(vid not in stops or stops[vid]["route_id"] != picker["route"]
+                               or stops[vid]["route"] != picker["route_label"] or stops[vid]["district"] != picker["district"]
+                               or stops[vid].get("point_basis") != "operator_stop" or stops[vid].get("point_source_url") != area["tracker_url"]
+                               or not set(weekdays) <= set(stops[vid]["days"]["garbage"]) for vid in visits)):
+                    raise ValueError("Native live picker differs from its reviewed municipal visits")
+                seen_picker_visits.update(visits)
         if review_name := area.pop("city_estimate_review", None):
             if review_name != area["id"] or "arrivals_source" not in area:
                 raise ValueError(f"Invalid city estimate review for {area['id']}")

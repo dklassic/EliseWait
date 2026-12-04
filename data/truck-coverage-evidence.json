@@ -787,6 +787,83 @@
             ]
           }
         ]
+      },
+      {
+        "date": "2026-12-04",
+        "kind": "official_resident_route_picker",
+        "source": "https://route.tyoem.gov.tw/",
+        "reference": "docs/municipal-feed-access.md#taoyuan-published-street-paths",
+        "route": "H33420001",
+        "city_route": "lagi2-002_1_1",
+        "stream": "garbage",
+        "weekday": 5,
+        "local_receipt": "17:09:58",
+        "native_visits": 15,
+        "native_table_sha256": "25ed0de1b42b17bdbd29d1ddb9bb444123a6ec313e4ad66e14156f37c931119d",
+        "native_fleet_sha256": "43bef03a032c80c39803d18b177c0ced8b47fa58012638683a3c4210f011b5bf",
+        "vehicle_reports": [
+          {
+            "material": "資源回收車",
+            "plate": "KEQ-7536",
+            "device_time": "2026-12-04T17:09:49+08:00"
+          },
+          {
+            "material": "垃圾車",
+            "plate": "KEA-7212",
+            "device_time": "2026-12-04T17:09:55+08:00"
+          }
+        ],
+        "native_estimate_examples": [
+          {
+            "publisher_sequence": 4,
+            "city_visit": 12544,
+            "stop": "建國路與新興路口(新興路4號)",
+            "scheduled": "17:19",
+            "city_estimate": "17:14"
+          },
+          {
+            "publisher_sequence": 5,
+            "city_visit": 12547,
+            "stop": "文昌社區(文昌街71號)",
+            "scheduled": "17:30",
+            "city_estimate": "17:25"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-04",
+        "kind": "official_resident_route_picker",
+        "source": "https://route.tyoem.gov.tw/",
+        "reference": "docs/municipal-feed-access.md#taoyuan-published-street-paths",
+        "route": "H33620005",
+        "city_route": "lagi2-013_1_5",
+        "stream": "garbage",
+        "weekday": 5,
+        "local_receipt": "17:10:48",
+        "native_visits": 20,
+        "native_table_sha256": "2b75c8166ed69ad09e7c2f9526f186eb741d2dacde8b8d75aef4adb88893c767",
+        "native_fleet_sha256": "e0eb0e277f35ded596bb3e425f2e0d54929c6eaff408b9d3da70bc21668e2041",
+        "vehicle_reports": [
+          {
+            "material": "垃圾車",
+            "plate": "KEK-3605",
+            "device_time": "2026-12-04T16:59:59+08:00"
+          },
+          {
+            "material": "資源回收車",
+            "plate": "KEG-3265",
+            "device_time": "2026-12-01T12:19:44+08:00"
+          }
+        ],
+        "native_estimate_examples": [
+          {
+            "publisher_sequence": 21,
+            "city_visit": 25628,
+            "stop": "管制站",
+            "scheduled": "17:30",
+            "city_estimate": "17:20"
+          }
+        ]
       }
     ]
   },

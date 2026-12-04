@@ -106,6 +106,63 @@ schedule_districts = ["中壢區", "八德區", "大園區", "大溪區", "平�
 bins = false
 live = false
 
+[[area.official_stop_pickers]]
+route = "H33420001"
+district = "八德區"
+route_label = "第1條路線"
+stream = "garbage"
+weekdays = [5]
+reviewed = "2026-12-04"
+review_through = "2027-01-03"
+visits = [
+  "moenv-H33420001-1-3908591c07ce",
+  "moenv-H33420001-2-61df87b70c84",
+  "moenv-H33420001-3-131da7151e54",
+  "moenv-H33420001-4-135b25cf8104",
+  "moenv-H33420001-5-2769c83d10d7",
+  "moenv-H33420001-6-9a85c7c866fb",
+  "moenv-H33420001-7-bdd49faa9bb3",
+  "moenv-H33420001-8-32fa66ffd702",
+  "moenv-H33420001-9-6ac81595269e",
+  "moenv-H33420001-10-8044ff0d4807",
+  "moenv-H33420001-11-1eddb9175f27",
+  "moenv-H33420001-12-c113e542282b",
+  "moenv-H33420001-13-dcd15daa4540",
+  "moenv-H33420001-14-e6858f7c8194",
+  "moenv-H33420001-15-836adc8286e1",
+]
+
+[[area.official_stop_pickers]]
+route = "H33620005"
+district = "復興區"
+route_label = "羅浮線"
+stream = "garbage"
+weekdays = [5]
+reviewed = "2026-12-04"
+review_through = "2027-01-03"
+visits = [
+  "moenv-H33620005-1-588c309cce81",
+  "moenv-H33620005-2-40d64d96c5f2",
+  "moenv-H33620005-3-7c5de7bd5c4b",
+  "moenv-H33620005-4-151d7a094f50",
+  "moenv-H33620005-5-852e58c90567",
+  "moenv-H33620005-6-d3b48634d198",
+  "moenv-H33620005-7-6f95d262f3fa",
+  "moenv-H33620005-8-c8207aea62b9",
+  "moenv-H33620005-10-69a7223ac38c",
+  "moenv-H33620005-11-f5498cad0b94",
+  "moenv-H33620005-12-e7abd32635a3",
+  "moenv-H33620005-13-97f6399a25d6",
+  "moenv-H33620005-14-8b902a6a15a2",
+  "moenv-H33620005-15-71b042013e4b",
+  "moenv-H33620005-16-57762e013a28",
+  "moenv-H33620005-17-34d62ca6ae6d",
+  "moenv-H33620005-18-37095c088f71",
+  "moenv-H33620005-19-b9373c951cc3",
+  "moenv-H33620005-20-5140444a1e2f",
+  "moenv-H33620005-21-4392669abb17",
+]
+
 [[area]]
 id = "taichung"
 clothing_bins_source = "taichung-clothing-bins"

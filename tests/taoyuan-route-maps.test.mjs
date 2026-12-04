@@ -43,3 +43,21 @@ test("the two municipal paths retain their vertices, material, service weekdays 
   assert.equal(selected(fuxing,"2026-12-04"),null);
   assert.equal(selected(bade,"2026-12-06"),null);
 });
+
+test("the official live lookup names only visits verified on the current Friday garbage page", async () => {
+  const {taoyuanStopPicker} = await import("../crates/trash-web/static/pickup-services.js");
+  const date = "2026-12-04", friday = (row, stream="general") => taoyuanStopPicker(area,row,stream,date,date);
+  const handoffs = snapshot.records.filter(row => !!friday(row));
+  assert.equal(handoffs.length,35);
+  const stop = handoffs.find(row => row.route_id === "H33620005" && row.sequence === 21);
+  const html = friday(stop);
+  for (const label of ["即時動態","復興區","羅浮線","管制站","https://route.tyoem.gov.tw/"]) assert.ok(html.includes(label));
+  assert.equal(friday(stop,"recycling"),"");
+  assert.equal(friday(stop,"food"),"");
+  assert.equal(taoyuanStopPicker(area,stop,"general",date,"2026-12-05"),"");
+  assert.equal(taoyuanStopPicker(area,stop,"general","2026-12-07","2026-12-07"),"");
+  assert.equal(taoyuanStopPicker(area,stop,"general","2027-01-08","2027-01-08"),"");
+  assert.equal(friday(snapshot.records.find(row => row.route_id === "H33620005" && row.sequence === 9)),"");
+  assert.equal(friday({...stop,addr:"<script>alert(1)</script>"}).includes("<script>"),false);
+  assert.equal(friday({...stop,id:"unverified"}),"");
+});

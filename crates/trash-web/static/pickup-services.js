@@ -1,4 +1,4 @@
-import {areaName, esc, local, route, state, t, url} from "./common.js";
+import {areaName, esc, local, route, state, t, url, weekday} from "./common.js";
 import {districtNames} from "./collection-days.js";
 
 // The provider opens at its area picker. Copy its visible labels so the
@@ -31,6 +31,23 @@ function cleanbusLinks(provider, area, district) {
   return `<div data-cleanbus-app>${stores.join(" ")}<p class="meta">${esc(t(
     `清運e點通行動版列有${app.region}。請在 App 選取服務區域後查詢清運點。`,
     `The 清運e點通 mobile app lists ${app.region}. Select the service area in the app to look up pickup stops.`))}</p></div>`;
+}
+
+// Taoyuan's live picker opens at its home page. It renumbers the visible list
+// after removing skipped visits, so use the operator's exact stop label.
+export function taoyuanStopPicker(area, row, stream, date, currentDate) {
+  if (area.id !== "taoyuan" || date !== currentDate || row.point_basis !== "operator_stop"
+      || row.point_source_url !== area.tracker_url || url(area.tracker_url) === "#") return "";
+  const material = stream === "general" ? "garbage" : stream;
+  const day = weekday(date);
+  const scope = area.official_stop_pickers?.find(p => p.route === row.route_id && p.district === row.district
+    && p.route_label === row.route && p.stream === material && p.reviewed <= date && date <= p.review_through
+    && p.weekdays.includes(day) && row.days?.[material]?.includes(day) && p.visits.includes(row.id));
+  if (!scope) return "";
+  const picker = "即時動態 → " + scope.district + " → " + scope.route_label;
+  const instructions = t(`在市府網站選擇「${picker}」，再查找「${row.addr}」。預估時間與車輛回報時間請以市府頁面為準。`,
+    `Choose ${picker}, then find “${row.addr}”. Check the city’s estimate and vehicle report time on that page.`);
+  return `<div data-taoyuan-stop-picker><a class="button" href="${url(area.tracker_url)}">${t("開啟桃園垃圾車即時動態", "Open Taoyuan’s live truck tracker")} ↗</a><p class="meta">${esc(instructions)}</p></div>`;
 }
 
 export function pickupTrackerLinks(guide, area, district, existingLink) {
