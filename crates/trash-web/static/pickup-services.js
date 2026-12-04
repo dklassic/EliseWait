@@ -81,14 +81,19 @@ export function keelungRouteStatus(area, row, stream, date, currentDate) {
 export function countyRoutePicker(area, row, stream, date, currentDate) {
   const yilan = area.id === "yilan";
   const lienchiang = area.id === "lienchiang";
-  if ((!yilan && !lienchiang && area.id !== "kinmen") || date !== currentDate || stream !== "general" ||
+  if ((!["yilan","lienchiang","kinmen","yunlin"].includes(area.id)) || date !== currentDate || stream !== "general" ||
       !row.days?.garbage?.includes(weekday(date)) || (yilan && !row.service_days?.includes(weekday(date))) || row.note) return "";
   const source = row.days_correction?.garbage?.source_url || row.source_url;
   const service = area.official_status_routes?.find(s => s.district === row.district && s.route === row.route_id &&
-    s.label === row.route && s.source_url === source && s.visits.includes(row.id) && s.reviewed <= date &&
+    (s.schedule_label || s.label) === row.route && s.source_url === source && s.visits.includes(row.id) && s.reviewed <= date &&
     (!s.weekdays || s.weekdays.includes(weekday(date))));
   if (!service) return "";
   const county = area.name_zh;
+  if (area.id === "yunlin") {
+    const steps = t(`在「區域設定」選擇雲林縣、${row.district}後按放大鏡，再開啟時刻表，選「${service.label}」，查看第 ${row.sequence} 個清運點「${row.addr}」（表定 ${row.time}）及車輛地圖。`,
+      `Under 區域設定, select 雲林縣 → ${row.district} and press search. Open the clock, choose “${service.label}” and find stop ${row.sequence}, “${row.addr}” (scheduled ${row.time}), on the operator’s vehicle map.`);
+    return `<div data-yunlin-route-status><a class="button" href="${url(service.url)}">${t("開啟莿桐鄉樂圾通車輛地圖", "Open Citong’s 樂圾通 vehicle map")} ↗</a><p class="meta">${esc(steps)}</p></div>`;
+  }
   const label = service.picker_label || service.label;
   const steps = t(`在「區域設定」選擇${county}、${row.district}，按放大鏡。開啟「時刻表」並選擇「${label}」，找到「${row.addr}」（表定 ${row.time}）。`,
     `Under 區域設定, select ${county} → ${row.district} and press the search icon. Open the clock (時刻表), select “${label}” and find “${row.addr}” (scheduled ${row.time}).`);

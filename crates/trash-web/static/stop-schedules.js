@@ -167,6 +167,7 @@ export function timetableQualifier(row) {
 
 export function eligible(r, date, stream, itemDays, cal, reportedStreams) {
   if (r.time_basis === "superseded") return false;
+  if (r.service_year && Number(date.slice(0, 4)) !== r.service_year) return false;
   if (r.service_months && !r.service_months.includes(Number(date.slice(5, 7)))) return false;
   if (exception(districtCalendar(cal, r.district), date) || exception(cal, date)) return false;
   const day = weekday(date);

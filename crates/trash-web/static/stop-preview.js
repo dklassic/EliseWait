@@ -239,10 +239,18 @@ export function showStopPreview(container, guide, area, selection) {
     const correction = row.days_correction?.[material];
     const dayRecord = correction && date < (correction.published || correction.verified_from)
       ? correction.original_days : row.days?.[material];
+    const conflictingDay = correction?.unconfirmed_days?.includes(serviceDay) && date >= correction.verified_from;
     const outsideSeason = row.service_months && !row.service_months.includes(Number(date.slice(5, 7)));
-    const available = scheduled ? "" : outsideSeason ? t("所選日期不在此班表適用季節。", "This date is outside this timetable’s operating season.") : dayRecord?.length && !dayRecord.includes(serviceDay)
-      ? t("此日期未排定此類收運。", "This collection type is outside its published schedule on this date.")
-      : t("此日期的收運班次尚未確認。", "Service on this date is unconfirmed for this pickup.");
+    const outsideYear = row.service_year && Number(date.slice(0, 4)) !== row.service_year;
+    let available = "";
+    if (!scheduled) {
+      if (outsideYear) available = t(`此班表適用於 ${row.service_year} 年，所選年份待確認。`,
+        `This timetable covers ${row.service_year}. Service in the selected year is unconfirmed.`);
+      else if (conflictingDay) available = t("官方班表對這一天的記載不同，請向清潔隊確認。", "The published timetables differ on this weekday. Check with the cleaning team.");
+      else if (outsideSeason) available = t("所選日期不在此班表適用季節。", "This date is outside this timetable’s operating season.");
+      else if (dayRecord?.length && !dayRecord.includes(serviceDay)) available = t("此日期未排定此類收運。", "This collection type is outside its published schedule on this date.");
+      else available = t("此日期的收運班次尚未確認。", "Service on this date is unconfirmed for this pickup.");
+    }
     const qualifier = timetableQualifier(row);
     const title = notice ? t("收運異動", "Service change") : qualifier || (scheduled ? (segment ? t("預定行經", "Scheduled passage") :
       t("預定收運", "Scheduled pickup")) : t("班表所列時間", "Timetable window"));
@@ -263,6 +271,7 @@ export function showStopPreview(container, guide, area, selection) {
       ? t("國土測繪中心路口坐標", "National Land Surveying and Mapping Center intersection coordinates") : row.point_basis === "operator_stop"
       ? t("市府清運點地圖", "City pickup point map") : t("政府門牌坐標", "Official house-number coordinates"));
     if (row.timetable_source_url) sources.set(row.timetable_source_url, t("新竹市環保局清運班表", "Hsinchu EPB pickup timetable"));
+    if (row.local_timetable_url) sources.set(row.local_timetable_url, t("鄉公所分路線、星期及地標班表", "Township timetable by route, weekday and landmark"));
     if (row.departure_source_url) sources.set(row.departure_source_url, t("鄉公所駛離時間公告", "Township departure notice"));
     if (row.window_source_url) sources.set(row.window_source_url, t("清潔隊收運時段", "Local collection team’s pickup window"));
     if (row.window_dataset_url) sources.set(row.window_dataset_url, t("縣府收運開放資料", "County open timetable data"));
@@ -283,7 +292,7 @@ export function showStopPreview(container, guide, area, selection) {
       ${options || stream ? `<div class="pickup-materials" aria-label="${t("收運類型", "Collection type")}">${options}${stream && !choices.includes(stream) ? wasteLabel(stream) : ""}</div>` : ""}
       ${timetable}${segment ? `<p class="meta">${t("班表僅列行經這段路線的時間，各地點的抵達時間待確認。", "The published time applies to the whole segment. Arrival times at individual landmarks are unconfirmed.")}</p>` : ""}<p data-preview-elapsed class="meta" hidden></p><div data-preview-live role="status"></div>
       ${operatorStatus}${fleetLink}
-      ${date === currentDate && !notice && !(["kinmen", "lienchiang"].includes(area.id) && operatorStatus) ? pickupTrackerLinks(guide, area, row.district, undefined,
+      ${date === currentDate && !notice && !(["kinmen", "lienchiang", "yunlin"].includes(area.id) && operatorStatus) ? pickupTrackerLinks(guide, area, row.district, undefined,
         scheduled ? cleanbusRouteStatus(area, row, stream, date, currentDate) : "") : ""}
       <section>${ordered ? `<h2>${routeHeading}</h2>` : ""}
       <div class="map pickup-map" aria-label="${t("路線站點與選取站點", "Route stops and selected stop")}"></div>

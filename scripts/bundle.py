@@ -315,7 +315,7 @@ for area in areas:
         if pages := route_pages(cleanbus_review, area["id"], snapshot["records"]):
             area["cleanbus_routes"] = pages
         for service in area.get("official_status_routes", []):
-            if area["id"] in ("kinmen", "lienchiang"):
+            if area["id"] in ("kinmen", "lienchiang", "yunlin"):
                 if service["url"] != vehicle_map["url"] or not any(
                         service["url"] == operator["url"] and service["district"] in operator["districts"]
                         for operator in area.get("operator_services", [])):
@@ -334,7 +334,7 @@ for area in areas:
                     operator_days = route_days or visit.get("weekdays")
                     schedule_days = found[0].get("days", {}).get("garbage", []) if len(found) == 1 else []
                     if (len(found) != 1 or found[0]["id"] != visit["id"] or found[0]["sequence"] != visit["sequence"]
-                            or found[0]["district"] != service["district"] or found[0]["route"] != service["label"]
+                            or found[0]["district"] != service["district"] or found[0]["route"] != service.get("schedule_label", service["label"])
                             or found[0]["source_url"] != service["source_url"]
                             or not operator_days or not set(operator_days) <= set(schedule_days)
                             or (route_days is None and operator_days != schedule_days)

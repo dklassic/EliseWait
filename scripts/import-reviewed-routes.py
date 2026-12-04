@@ -173,6 +173,15 @@ def build_snapshot(source, policy, folder, stamp):
         if town_windows is not None and rows:
             rows, full_town_route = apply_windows(rows, code, town_windows)
             complete = complete and full_town_route
+        if source["id"] == "yunlin-reviewed-stop-schedule" and rows and rows[0]["district"] in ("口湖鄉", "北港鎮", "莿桐鄉"):
+            from yunlin_timetables import apply as apply_yunlin
+            if pages != 1:
+                raise ValueError(f"Recheck the Yunlin route page count for {code}")
+            original = RouteTable()
+            original.feed(content.decode("utf-8-sig"))
+            before = len(rows)
+            rows = apply_yunlin(rows, code, original.rows)
+            complete = complete and before == len(rows)
         if source["id"] == "hualien-reviewed-stop-schedule":
             from jian_timetables import apply as apply_jian
             before = len(rows)

@@ -4,6 +4,10 @@ partial_week = true
 source_url = "https://www.ylepb.gov.tw/form/index.asp?Parser=2,6,61"
 scope = { zh-Hant-TW = "各鄉鎮市的清運時間與路線不同。請選擇所在地的鄉鎮市查看班表。", en = "Collection times and routes vary by township. Choose your township to see its timetable." }
 
+[[pickup_link]]
+source_url = "https://kouhu.yunlin.gov.tw/News_Content.aspx?n=22590&s=548321"
+label = { zh-Hant-TW = "下載雲林縣垃圾清運資訊便民服務 APP（iPhone、Android），查詢各鄉鎮市的垃圾車位置及預計抵達時間。", en = "Get Yunlin County’s iPhone or Android app for truck locations and estimated arrivals in all 20 townships." }
+
 [[district]]
 name = "斗六市"
 name_en = "Douliu"
@@ -48,6 +52,10 @@ route_dependent = true
 source_url = "https://ws.yunlin.gov.tw/Download.ashx?n=5YyX5riv6Y6u5YWs5omA5riF5r2U6ZqK5pyN5YuZ6aCF55uu44CB5Z6D5Zy%2B5riF6YGL5pa55byP5Y%2BK5pmC6ZaTLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDk4L3JlbGZpbGUvMTIwOTAvNjk2Ni82NDExMWRiMC1mNjQxLTQ3YzItOTI1Mi03M2ZmMmNmY2UwZGIucGRm#page=1"
 scope = { zh-Hant-TW = "市區與郊區的垃圾、生廚餘及熟廚餘週一、二、四、五、六收運。資收車每週兩次，星期依路線。", en = "Urban and outlying routes take garbage and raw or cooked food scraps on Monday, Tuesday, Thursday, Friday and Saturday. Recycling runs twice a week according to route." }
 
+[[district.pickup_link]]
+source_url = "https://bggov.yunlin.gov.tw/cp.aspx?n=16926"
+label = { zh-Hant-TW = "北港鎮清潔隊：收運方式與官方時刻表。", en = "Beigang cleaning team’s timetable and collection instructions." }
+
 [[district]]
 name = "西螺鎮"
 name_en = "Xiluo"
@@ -86,6 +94,18 @@ streams = ["garbage", "recycling"]
 route_dependent = true
 source_url = "https://kouhu.yunlin.gov.tw/News_Content.aspx?n=22590&s=548551"
 scope = { zh-Hant-TW = "公所五條路線每週一、二、四、五、六收一般垃圾。資收分線每日輪流收；廚餘班次請依自己的站點。", en = "The township’s five routes collect garbage on Monday, Tuesday, Thursday, Friday and Saturday. Each recycling day serves a different route. Confirm food-scrap days for your stop." }
+
+[[district.pickup_link]]
+source_url = "https://kouhu.yunlin.gov.tw/News_Content.aspx?n=22590&s=548551"
+label = { zh-Hant-TW = "口湖鄉五條沿線班表、路線圖：依星期及地標查垃圾車時間。", en = "Kouhu’s five curbside route maps and landmark times by weekday." }
+
+[[district.pickup_link]]
+source_url = "https://kouhu.yunlin.gov.tw/News_Content.aspx?n=22610&s=551690&sms=21942"
+label = { zh-Hant-TW = "口湖鄉週二、週五定時定點清運排程表。", en = "Kouhu’s separate Tuesday and Friday fixed-site timetable." }
+
+[[district.pickup_link]]
+source_url = "https://kouhu.yunlin.gov.tw/News_Content.aspx?n=22610&s=608242&sms=21942"
+label = { zh-Hant-TW = "口湖鄉垃圾車動態：在縣府 APP 的「清運查詢」選擇「依路線」，再選擇村別路線。", en = "In Yunlin’s app, open 清運查詢, choose 依路線 (by route) and select your village route." }
 
 [[district.weekday_service]]
 days = [1]

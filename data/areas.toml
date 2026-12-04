@@ -633,6 +633,7 @@ id = "yunlin"
 clothing_bins_source = "yunlin-clothing-bins"
 name_en = "Yunlin County"
 name_zh = "雲林縣"
+operator_services = [{ districts = ["莿桐鄉"], url = "https://www.gup.com.tw/garbageMap/", source_url = "https://cihtong.yunlin.gov.tw/News_Content.aspx?n=9906&s=607643&sms=16436", zh = "莿桐鄉樂圾通車輛與站點地圖", en = "Citong’s 樂圾通 vehicle and stop map" }]
 guide_url = "https://www.ylepb.gov.tw/form/index-1.asp?Parser=3,3,24,,,,4233,1156,,,2"
 tracker_url = "https://linnei.yunlin.gov.tw/News_Content.aspx?n=5564&s=268163"
 evidence_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=ROUTELINK&p=2"
@@ -640,9 +641,129 @@ rules = true
 schedule = true
 schedule_source = "yunlin-reviewed-stop-schedule"
 schedule_partial = true
-schedule_districts = ["二崙鄉", "元長鄉", "古坑鄉", "四湖鄉", "土庫鎮", "大埤鄉", "崙背鄉", "東勢鄉", "林內鄉", "水林鄉", "臺西鄉", "莿桐鄉", "虎尾鎮", "褒忠鄉", "麥寮鄉"]
+schedule_districts = ["二崙鄉", "元長鄉", "北港鎮", "口湖鄉", "古坑鄉", "四湖鄉", "土庫鎮", "大埤鄉", "崙背鄉", "東勢鄉", "林內鄉", "水林鄉", "臺西鄉", "莿桐鄉", "虎尾鎮", "褒忠鄉", "麥寮鄉"]
 bins = false
 live = false
+
+[[area.official_status_routes]]
+route = "P64720005"
+label = "責任區1莿桐.埔子.大美"
+schedule_label = "責任區1"
+district = "莿桐鄉"
+reviewed = "2026-12-04"
+url = "https://www.gup.com.tw/garbageMap/"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6351466394&ddsPageID=LINEINFO"
+reviewed_stops = [
+  { id = "moenv-P64720005-1-d905f4557747", addr = "莿桐鄉公所", time = "16:30", sequence = 1, weekdays = [1, 2, 4, 5, 6] },
+  { id = "moenv-P64720005-2-bbde54038c56", addr = "大美台鉅電機公司", time = "16:45", sequence = 2, weekdays = [1, 2, 4, 5, 6] },
+  { id = "moenv-P64720005-3-0fb83deca1cd", addr = "豐億購物中心", time = "16:55", sequence = 3, weekdays = [1, 2, 4, 5, 6] },
+  { id = "moenv-P64720005-4-6df9bbed05f0", addr = "大美機車行", time = "17:20", sequence = 4, weekdays = [1, 2, 4, 5, 6] },
+  { id = "moenv-P64720005-5-3304103cce01", addr = "溪美起運點", time = "17:20", sequence = 5, weekdays = [1, 2, 4, 5, 6] },
+  { id = "moenv-P64720005-6-52cfd3a1649b", addr = "溪美香雲寺", time = "17:30", sequence = 6, weekdays = [1, 2, 4, 5, 6] },
+  { id = "moenv-P64720005-7-91948187a472", addr = "大美黃金映象社區", time = "17:35", sequence = 7, weekdays = [1, 2, 4, 5, 6] },
+  { id = "moenv-P64720005-9-2df96e6eb31e", addr = "溪底王景賀宅", time = "18:05", sequence = 9, weekdays = [1, 2, 4, 5, 6] },
+  { id = "moenv-P64720005-10-fb360c94173b", addr = "莿桐光復路黃家牛肉麵", time = "18:20", sequence = 10, weekdays = [1, 2, 4, 5, 6] },
+  { id = "moenv-P64720005-11-d798e9aac154", addr = "台灣電力公司", time = "18:35", sequence = 11, weekdays = [1, 2, 4, 5, 6] },
+  { id = "moenv-P64720005-12-9ff2794cbbfc", addr = "莿桐農會大樓", time = "18:40", sequence = 12, weekdays = [1, 2, 4, 5, 6] },
+  { id = "moenv-P64720005-13-a9eae828816d", addr = "藝龍社區", time = "18:45", sequence = 13, weekdays = [1, 2, 4, 5, 6] },
+  { id = "moenv-P64720005-14-a01701f433f8", addr = "莿桐７－１１", time = "18:50", sequence = 14, weekdays = [1, 2, 4, 5, 6] },
+  { id = "moenv-P64720005-15-6199f2a32586", addr = "莿桐天瑤宮", time = "19:00", sequence = 15, weekdays = [1, 2, 4, 5, 6] },
+  { id = "moenv-P64720005-16-943d4c7703af", addr = "莿桐和平路41巷", time = "19:05", sequence = 16, weekdays = [1, 2, 4, 5, 6] },
+  { id = "moenv-P64720005-17-ae09dec50334", addr = "莿桐農會後面(中正路66巷)", time = "19:20", sequence = 17, weekdays = [1, 2, 4, 5, 6] },
+  { id = "moenv-P64720005-18-f40b6f664331", addr = "埔子村錫福宮", time = "19:30", sequence = 18, weekdays = [1, 2, 4, 5, 6] },
+  { id = "moenv-P64720005-19-bf0d79fd4fa6", addr = "埔子小公園", time = "19:40", sequence = 19, weekdays = [1, 2, 4, 5, 6] },
+  { id = "moenv-P64720005-20-5d7b9abf09f5", addr = "埔子村活動中心", time = "20:00", sequence = 20, weekdays = [1, 2, 4, 5, 6] },
+]
+
+[[area.official_status_routes]]
+route = "P64720002"
+label = "責任區2:莿桐.甘厝.甘西.義和"
+schedule_label = "責任區2"
+district = "莿桐鄉"
+reviewed = "2026-12-04"
+url = "https://www.gup.com.tw/garbageMap/"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6611466368&ddsPageID=LINEINFO"
+reviewed_stops = [
+  { id = "moenv-P64720002-1-e749a4f69cf8", addr = "莿桐中油加油站", time = "16:30", sequence = 1, weekdays = [1, 2, 4, 5, 6] },
+  { id = "moenv-P64720002-2-87e1afff3654", addr = "莿桐鄉立幼兒園", time = "16:55", sequence = 2, weekdays = [1, 2, 4, 5, 6] },
+  { id = "moenv-P64720002-3-81bd564ab212", addr = "莿桐夜市", time = "17:00", sequence = 3, weekdays = [1, 2, 4, 5, 6] },
+  { id = "moenv-P64720002-4-e7dd4b2105d3", addr = "莿桐村鳳儀宮牌樓", time = "17:20", sequence = 4, weekdays = [1, 2, 4, 5, 6] },
+  { id = "moenv-P64720002-5-38f12cd048b0", addr = "何厝村土地公廟", time = "17:30", sequence = 5, weekdays = [1, 2, 4, 5, 6] },
+  { id = "moenv-P64720002-6-abf359f43680", addr = "甘厝村濟佛堂", time = "17:35", sequence = 6, weekdays = [1, 2, 4, 5, 6] },
+  { id = "moenv-P64720002-7-5b78814aae24", addr = "泰德車行", time = "18:00", sequence = 7, weekdays = [1, 2, 4, 5, 6] },
+  { id = "moenv-P64720002-8-ff03402017bd", addr = "天竺寺", time = "18:05", sequence = 8, weekdays = [1, 2, 4, 5, 6] },
+  { id = "moenv-P64720002-9-92fe8c8c2164", addr = "莊紙箱行", time = "18:10", sequence = 9, weekdays = [1, 2, 4, 5, 6] },
+  { id = "moenv-P64720002-10-6aba696945e6", addr = "中村柑仔店", time = "18:25", sequence = 10, weekdays = [1, 2, 4, 5, 6] },
+  { id = "moenv-P64720002-11-f567b1d320b8", addr = "中村慈恩寺", time = "18:35", sequence = 11, weekdays = [1, 2, 4, 5, 6] },
+  { id = "moenv-P64720002-12-3afe2412d16e", addr = "再聖", time = "18:45", sequence = 12, weekdays = [1, 2, 4, 5, 6] },
+  { id = "moenv-P64720002-13-66576c85d327", addr = "三汴頭起點", time = "18:50", sequence = 13, weekdays = [1, 2, 4, 5, 6] },
+  { id = "moenv-P64720002-14-b2616ca03dba", addr = "振興宮", time = "19:05", sequence = 14, weekdays = [1, 2, 4, 5, 6] },
+  { id = "moenv-P64720002-15-8393e2ec3102", addr = "黑肉田碾米廠", time = "19:15", sequence = 15, weekdays = [1, 2, 4, 5, 6] },
+  { id = "moenv-P64720002-16-a80ab8483321", addr = "義和中油加油站", time = "19:20", sequence = 16, weekdays = [1, 2, 4, 5, 6] },
+  { id = "moenv-P64720002-17-926bca8240b3", addr = "奉義宮", time = "19:25", sequence = 17, weekdays = [1, 2, 4, 5, 6] },
+]
+
+[[area.official_status_routes]]
+route = "P64720003"
+label = "責任區3:孩沙里.新莊.埔尾.榮村.興貴.四合"
+schedule_label = "責任區3"
+district = "莿桐鄉"
+reviewed = "2026-12-04"
+url = "https://www.gup.com.tw/garbageMap/"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6591466370&ddsPageID=LINEINFO"
+reviewed_stops = [
+  { id = "moenv-P64720003-1-0548b6622229", addr = "樹子腳7-11對面", time = "16:25", sequence = 1, weekdays = [1, 2, 4, 5, 6] },
+  { id = "moenv-P64720003-2-a4d10603c659", addr = "莿桐中油對面", time = "16:30", sequence = 2, weekdays = [1, 2, 4, 5, 6] },
+  { id = "moenv-P64720003-4-38407c98761f", addr = "新莊大廟(雲天宮)", time = "16:45", sequence = 4, weekdays = [1, 2, 4, 5, 6] },
+  { id = "moenv-P64720003-5-15ca57f66b55", addr = "孩沙里釣蝦場", time = "16:50", sequence = 5, weekdays = [1, 2, 4, 5, 6] },
+  { id = "moenv-P64720003-6-00322ea3356b", addr = "孩沙里大廟(福天宮)", time = "17:00", sequence = 6, weekdays = [1, 2, 4, 5, 6] },
+  { id = "moenv-P64720003-7-90ed01f91ffb", addr = "孩沙里路口碾米廠", time = "17:05", sequence = 7, weekdays = [1, 2, 4, 5, 6] },
+  { id = "moenv-P64720003-8-b73b7a428d5d", addr = "埔尾起運點", time = "17:10", sequence = 8, weekdays = [1, 2, 4, 5, 6] },
+  { id = "moenv-P64720003-9-32d1a5a82bc5", addr = "埔尾舊榮橋福安府", time = "17:25", sequence = 9, weekdays = [1, 2, 4, 5, 6] },
+  { id = "moenv-P64720003-10-b965a04a5710", addr = "埔尾天后宮", time = "17:35", sequence = 10, weekdays = [1, 2, 4, 5, 6] },
+  { id = "moenv-P64720003-11-760fc2042706", addr = "油車麵攤", time = "17:40", sequence = 11, weekdays = [1, 2, 4, 5, 6] },
+  { id = "moenv-P64720003-12-20290f898c20", addr = "榮村活動中心", time = "18:05", sequence = 12, weekdays = [1, 2, 4, 5, 6] },
+  { id = "moenv-P64720003-13-29a38a343a27", addr = "莿桐國中", time = "18:10", sequence = 13, weekdays = [1, 2, 4, 5, 6] },
+  { id = "moenv-P64720003-14-58ae6939b784", addr = "下麻園起點", time = "18:20", sequence = 14, weekdays = [1, 2, 4, 5, 6] },
+  { id = "moenv-P64720003-15-501689c37daf", addr = "興南乾元宮", time = "18:35", sequence = 15, weekdays = [1, 2, 4, 5, 6] },
+  { id = "moenv-P64720003-16-d2bfedd0b99e", addr = "興北三聖宮", time = "18:40", sequence = 16, weekdays = [1, 2, 4, 5, 6] },
+  { id = "moenv-P64720003-17-c29214210cb4", addr = "興北玉樹宮", time = "18:45", sequence = 17, weekdays = [1, 2, 4, 5, 6] },
+  { id = "moenv-P64720003-18-d919bdbdf9d5", addr = "四合夜市", time = "19:00", sequence = 18, weekdays = [1, 2, 4, 5, 6] },
+  { id = "moenv-P64720003-19-35d0c3713f51", addr = "四合家園", time = "19:10", sequence = 19, weekdays = [1, 2, 4, 5, 6] },
+  { id = "moenv-P64720003-20-f347255788da", addr = "四合聖母宮", time = "19:20", sequence = 20, weekdays = [1, 2, 4, 5, 6] },
+]
+
+[[area.official_status_routes]]
+route = "P64720004"
+label = "責任區4:饒平.興中.永基.麻園.六合.五華"
+schedule_label = "責任區4"
+district = "莿桐鄉"
+reviewed = "2026-12-04"
+url = "https://www.gup.com.tw/garbageMap/"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6471466382&ddsPageID=LINEINFO"
+reviewed_stops = [
+  { id = "moenv-P64720004-1-e712361899af", addr = "饒平起點", time = "16:30", sequence = 1, weekdays = [1, 2, 4, 5, 6] },
+  { id = "moenv-P64720004-2-449a1c60600f", addr = "饒平廣興宮", time = "16:35", sequence = 2, weekdays = [1, 2, 4, 5, 6] },
+  { id = "moenv-P64720004-3-9103541f6fc6", addr = "饒平國小", time = "16:55", sequence = 3, weekdays = [1, 2, 4, 5, 6] },
+  { id = "moenv-P64720004-4-7c1e6e387255", addr = "饒平郵局", time = "17:00", sequence = 4, weekdays = [1, 2, 4, 5, 6] },
+  { id = "moenv-P64720004-5-b64cb1d95db7", addr = "饒平天主堂", time = "17:10", sequence = 5, weekdays = [1, 2, 4, 5, 6] },
+  { id = "moenv-P64720004-7-3d0b14cdd2e0", addr = "麻園德天宮", time = "17:35", sequence = 7, weekdays = [1, 2, 4, 5, 6] },
+  { id = "moenv-P64720004-8-925e60519da3", addr = "麻園翔鴻加油站", time = "17:45", sequence = 8, weekdays = [1, 2, 4, 5, 6] },
+  { id = "moenv-P64720004-9-d9f023827374", addr = "麻園水利工作站", time = "17:55", sequence = 9, weekdays = [1, 2, 4, 5, 6] },
+  { id = "moenv-P64720004-10-7b67c0bb35b4", addr = "麻園活動中心", time = "18:00", sequence = 10, weekdays = [1, 2, 4, 5, 6] },
+  { id = "moenv-P64720004-11-b8c7c721c379", addr = "六合豐村碾米廠", time = "18:30", sequence = 11, weekdays = [1, 2, 4, 5, 6] },
+  { id = "moenv-P64720004-12-1e2d4928294d", addr = "六合仁和宮", time = "18:35", sequence = 12, weekdays = [1, 2, 4, 5, 6] },
+  { id = "moenv-P64720004-13-c243e07eac73", addr = "六合育昇補習班", time = "18:45", sequence = 13, weekdays = [1, 2, 4, 5, 6] },
+  { id = "moenv-P64720004-14-4cf0e3ac37af", addr = "六合玉虛宮路口", time = "18:50", sequence = 14, weekdays = [1, 2, 4, 5, 6] },
+  { id = "moenv-P64720004-15-f636318c0018", addr = "東興宮牌樓", time = "19:00", sequence = 15, weekdays = [1, 2, 4, 5, 6] },
+  { id = "moenv-P64720004-16-8801d04afcd5", addr = "六合東興活動中心", time = "19:10", sequence = 16, weekdays = [1, 2, 4, 5, 6] },
+  { id = "moenv-P64720004-17-7acc12fb6ead", addr = "五華慈天宮", time = "19:25", sequence = 17, weekdays = [1, 2, 4, 5, 6] },
+  { id = "moenv-P64720004-18-33a79aea31cf", addr = "五華受正宮", time = "19:30", sequence = 18, weekdays = [1, 2, 4, 5, 6] },
+  { id = "moenv-P64720004-19-c9ce176b987a", addr = "五華鎮華宮", time = "19:35", sequence = 19, weekdays = [1, 2, 4, 5, 6] },
+  { id = "moenv-P64720004-20-ab5d02c5832d", addr = "五華溪頭起運點", time = "19:45", sequence = 20, weekdays = [1, 2, 4, 5, 6] },
+  { id = "moenv-P64720004-21-2bc119be5b63", addr = "五華牛埔厝昭揚宮", time = "19:50", sequence = 21, weekdays = [1, 2, 4, 5, 6] },
+  { id = "moenv-P64720004-22-71fb2156222c", addr = "五華寶源錦鯉養殖場", time = "19:55", sequence = 22, weekdays = [1, 2, 4, 5, 6] },
+]
 
 [[area]]
 id = "chiayi-county"

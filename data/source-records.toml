@@ -6123,3 +6123,142 @@ url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEIN
 title = "環境部清運班表｜臺東市 V95020007"
 app_updated = 2026-12-04
 app_checked = 2026-12-04
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6611466663&ddsPageID=LINEINFO"
+title = "環境部清運班表｜北港鎮 115年一區(晚上)"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6591466675&ddsPageID=LINEINFO"
+title = "環境部清運班表｜北港鎮 115年二區(晚上)"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6471466687&ddsPageID=LINEINFO"
+title = "環境部清運班表｜北港鎮 115年三區(晚上)"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6351466699&ddsPageID=LINEINFO"
+title = "環境部清運班表｜北港鎮 115年四區(晚上)"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6231466706&ddsPageID=LINEINFO"
+title = "環境部清運班表｜北港鎮 115年五區(晚上)"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6231492202&ddsPageID=LINEINFO"
+title = "環境部清運班表｜北港鎮 115年一區(早上)"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6111492214&ddsPageID=LINEINFO"
+title = "環境部清運班表｜北港鎮 115年二區(早上)"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6091492226&ddsPageID=LINEINFO"
+title = "環境部清運班表｜北港鎮 115年三區(早上)"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6971492238&ddsPageID=LINEINFO"
+title = "環境部清運班表｜北港鎮 115年四區早上"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6731492252&ddsPageID=LINEINFO"
+title = "環境部清運班表｜北港鎮 115年五區(早上)"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6851466849&ddsPageID=LINEINFO"
+title = "環境部清運班表｜口湖鄉 頂湖線(頂湖,沙崙後,埔北,埔南,謝厝,後厝)"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6731466851&ddsPageID=LINEINFO"
+title = "環境部清運班表｜口湖鄉 口湖線(湖東,口湖,青蚶,下箔子寮,蚵寮)"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6611466863&ddsPageID=LINEINFO"
+title = "環境部清運班表｜口湖鄉 椬梧線(過港,梧北,梧南,湖口,水井)"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6591466875&ddsPageID=LINEINFO"
+title = "環境部清運班表｜口湖鄉 金湖線(厝仔,金湖,台子,蚶仔寮,成龍)"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6471466887&ddsPageID=LINEINFO"
+title = "環境部清運班表｜口湖鄉 下崙線(崙中,崙東,下崙,下寮)"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://kouhu.yunlin.gov.tw/News_Content.aspx?n=22590&s=548321"
+title = "口湖鄉清潔隊｜雲林縣垃圾清運資訊便民服務APP"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://kouhu.yunlin.gov.tw/News_Content.aspx?n=22610&s=551690&sms=21942"
+title = "口湖鄉清潔隊｜定時定點收運垃圾排程表"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://kouhu.yunlin.gov.tw/News_Content.aspx?n=22610&s=608242&sms=21942"
+title = "口湖鄉清潔隊｜依村別路線查詢雲林縣垃圾車"
+publisher_published = 2026-09-30
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://bggov.yunlin.gov.tw/cp.aspx?n=16926"
+title = "北港鎮公所｜垃圾清運方式及時間"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6591466370&ddsPageID=LINEINFO"
+title = "環境部清運班表｜莿桐鄉 責任區3"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6471466382&ddsPageID=LINEINFO"
+title = "環境部清運班表｜莿桐鄉 責任區4"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6351466394&ddsPageID=LINEINFO"
+title = "環境部清運班表｜莿桐鄉 責任區1"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://cihtong.yunlin.gov.tw/News_Content.aspx?n=9906&s=607643&sms=16436"
+title = "莿桐鄉清潔隊｜垃圾車即時動態查詢服務"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
