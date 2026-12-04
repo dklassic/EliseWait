@@ -1,0 +1,14 @@
+[facts]
+municipal-25f04b6fa409a1858fb0 = ["family:wine-bottle", "material:glass"]
+
+[[scope]]
+area = "kaohsiung"
+source_item = "ntpc-glass-container"
+source_name = "玻璃容器"
+digests = ["bec65e47ca1697ab027b2d134d0137b1731a579ee1235cd31dbdf02c6527d0be"]
+requires = ["family:wine-bottle", "material:glass"]
+
+[scope.determination]
+quote = "不論大小之玻璃瓶 ，如：酒瓶"
+stream = "recycling"
+action_kind = "consult"

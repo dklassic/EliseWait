@@ -1,0 +1,245 @@
+[facts]
+municipal-095f597a124b1465ba03 = ["condition:clean", "construction:corrugated", "family:cardboard-box"]
+municipal-776385509cd96266e93f = ["condition:clean", "family:cardboard-box", "part:whole"]
+
+[[scope]]
+area = "chiayi-city"
+source_kind = "guide"
+source_item = "cardboard-box"
+source_name = "紙餐盒、紙杯或乾淨紙箱"
+digests = ["56807e68223e597897c274e912136a1a0b5f28a9bc911eb5ade012f9d1b6561a"]
+requires = ["condition:clean", "family:cardboard-box", "part:whole"]
+items = ["municipal-776385509cd96266e93f"]
+
+[[scope]]
+area = "new-taipei"
+source_item = "cardboard-box"
+source_name = "瓦楞紙箱、瓦楞紙板"
+digests = ["981743282a73fad69176b964a371c9063490dc4865f2ed900602aec8f89e6bb5"]
+requires = ["family:cardboard-box", "condition:clean", "construction:corrugated"]
+
+[[scope]]
+area = "new-taipei"
+source_item = "cardboard-box"
+source_name = "紙箱、紙板"
+digests = ["981743282a73fad69176b964a371c9063490dc4865f2ed900602aec8f89e6bb5"]
+requires = ["family:cardboard-box", "condition:clean", "part:whole"]
+
+[[scope]]
+area = "taichung"
+source_item = "cardboard-box"
+source_name = "紙箱"
+digests = ["c723eeafeb87665fb8736ac53e432f2f4c1205c4b56c9408857916691ad0659e"]
+requires = ["family:cardboard-box", "condition:clean", "construction:corrugated"]
+
+[[scope]]
+area = "taichung"
+source_item = "cardboard-box"
+source_name = "紙箱"
+digests = ["c723eeafeb87665fb8736ac53e432f2f4c1205c4b56c9408857916691ad0659e"]
+requires = ["family:cardboard-box", "condition:clean", "part:whole"]
+
+[[scope]]
+area = "taipei"
+source_item = "cardboard-box"
+source_name = "瓦楞紙箱"
+digests = ["3e6f369f2ade8ed8d1c0b5bed90843863ec39bccd8773c0ea38e1b25211ce276"]
+requires = ["family:cardboard-box", "condition:clean", "construction:corrugated"]
+
+[[scope]]
+area = "taipei"
+source_item = "cardboard-box"
+source_name = "紙箱"
+digests = ["75b28e3e927b157f6428f1514632827332bf44e405ea55ef67eb63b0777859ef"]
+requires = ["family:cardboard-box", "condition:clean", "part:whole"]
+
+[[scope]]
+area = "taoyuan"
+source_item = "cardboard-box"
+source_name = "紙箱、瓦楞紙箱"
+digests = ["c1d14708ba4f549f9c61be0d6f933e114e45f35c81b8a981243c406248738d08"]
+requires = ["family:cardboard-box", "condition:clean", "construction:corrugated"]
+
+[[scope]]
+area = "taoyuan"
+source_item = "cardboard-box"
+source_name = "紙箱、瓦楞紙箱"
+digests = ["c1d14708ba4f549f9c61be0d6f933e114e45f35c81b8a981243c406248738d08"]
+requires = ["family:cardboard-box", "condition:clean", "part:whole"]
+
+[[scope]]
+area = "kaohsiung"
+source_item = "municipal-78b2f54805bbb1800fb3"
+source_name = "紙類"
+digests = ["e3b86f5f5e1399a39465a9bda46b1b04c7a9bf63771d9bf8dfe16d4bded5967c"]
+requires = ["family:cardboard-box", "condition:clean", "construction:corrugated"]
+
+[scope.determination]
+quote = "各種紙製品"
+stream = "recycling"
+action_kind = "pickup"
+pickup_stream = "recycling"
+
+[[scope]]
+area = "kaohsiung"
+source_item = "municipal-78b2f54805bbb1800fb3"
+source_name = "紙類"
+digests = ["e3b86f5f5e1399a39465a9bda46b1b04c7a9bf63771d9bf8dfe16d4bded5967c"]
+requires = ["family:cardboard-box", "condition:clean", "part:whole"]
+
+[scope.determination]
+quote = "各種紙製品"
+stream = "recycling"
+action_kind = "pickup"
+pickup_stream = "recycling"
+
+[[scope]]
+area = "lienchiang"
+source_item = "municipal-79806f300b9c98af0bd7"
+source_name = "報紙、書籍或瓦楞紙箱"
+digests = ["e95c084515ae8c8d0b76ed9112055cef7e9e4d320014c8c441d76f911e9bf7e5"]
+requires = ["family:cardboard-box", "condition:clean", "construction:corrugated"]
+
+[scope.determination]
+quote = "去除膠帶、線圈等非紙附件"
+stream = "recycling"
+action_kind = "consult"
+
+[[scope]]
+area = "lienchiang"
+source_item = "municipal-79806f300b9c98af0bd7"
+source_name = "報紙、書籍或瓦楞紙箱"
+digests = ["e95c084515ae8c8d0b76ed9112055cef7e9e4d320014c8c441d76f911e9bf7e5"]
+requires = ["family:cardboard-box", "condition:clean", "part:whole"]
+
+[scope.determination]
+quote = "去除膠帶、線圈等非紙附件"
+stream = "recycling"
+action_kind = "consult"
+
+[[scope]]
+area = "pingtung"
+source_item = "municipal-dd5f2b44ef524a887542"
+source_name = "廢紙類（可回收）"
+digests = ["9205f872da08235b2697f35d72b750f815be389435e69a53e1969aad9056eb65"]
+requires = ["condition:clean", "construction:corrugated", "family:cardboard-box"]
+
+[scope.determination]
+quote = "於資源回收日時交回收車回收"
+stream = "recycling"
+action_kind = "pickup"
+pickup_stream = "recycling"
+
+[[scope]]
+area = "pingtung"
+source_item = "municipal-dd5f2b44ef524a887542"
+source_name = "廢紙類（可回收）"
+digests = ["9205f872da08235b2697f35d72b750f815be389435e69a53e1969aad9056eb65"]
+requires = ["condition:clean", "family:cardboard-box", "part:whole"]
+
+[scope.determination]
+quote = "於資源回收日時交回收車回收"
+stream = "recycling"
+action_kind = "pickup"
+pickup_stream = "recycling"
+
+[[scope]]
+area = "yilan"
+source_item = "municipal-dfb1c78401bf0c2ee130"
+source_name = "紙類（可以回收的）"
+digests = ["c698be8d421cd99128bba7fcc3b8c92fc3234451ac536d666fe1147a53aace16"]
+requires = ["condition:clean", "construction:corrugated", "family:cardboard-box"]
+
+[[scope]]
+area = "yilan"
+source_item = "municipal-dfb1c78401bf0c2ee130"
+source_name = "紙類（可以回收的）"
+digests = ["c698be8d421cd99128bba7fcc3b8c92fc3234451ac536d666fe1147a53aace16"]
+requires = ["condition:clean", "family:cardboard-box", "part:whole"]
+
+[[scope]]
+area = "chiayi-county"
+source_item = "municipal-07deab1442fe4cfd3b2f"
+source_name = "一般廢紙"
+digests = ["e547e968373af1d4e837085ac91cac366bf8c88101be612a55ac964e20b711f7"]
+requires = ["condition:clean", "construction:corrugated", "family:cardboard-box"]
+
+[scope.determination]
+quote = "一般廢紙和紙製餐具分開整理"
+stream = "recycling"
+action_kind = "consult"
+
+[[scope]]
+area = "chiayi-county"
+source_item = "municipal-07deab1442fe4cfd3b2f"
+source_name = "一般廢紙"
+digests = ["e547e968373af1d4e837085ac91cac366bf8c88101be612a55ac964e20b711f7"]
+requires = ["condition:clean", "family:cardboard-box", "part:whole"]
+
+[scope.determination]
+quote = "一般廢紙和紙製餐具分開整理"
+stream = "recycling"
+action_kind = "consult"
+
+[[scope]]
+area = "kinmen"
+source_item = "municipal-35f8dd644bd5c3b2b6f6"
+source_name = "廢紙與紙板"
+digests = ["c6ec3965fc64186c898cced8e0968b51112332e40885bf13d0a27675c9ebb94c"]
+requires = ["condition:clean", "construction:corrugated", "family:cardboard-box"]
+
+[scope.determination]
+quote = "將純紙及紙板成捆"
+stream = "recycling"
+action_kind = "consult"
+
+[[scope]]
+area = "kinmen"
+source_item = "municipal-35f8dd644bd5c3b2b6f6"
+source_name = "廢紙與紙板"
+digests = ["c6ec3965fc64186c898cced8e0968b51112332e40885bf13d0a27675c9ebb94c"]
+requires = ["condition:clean", "family:cardboard-box", "part:whole"]
+
+[scope.determination]
+quote = "將純紙及紙板成捆"
+stream = "recycling"
+action_kind = "consult"
+
+[[scope]]
+area = "hsinchu-county"
+source_item = "municipal-4d6afa016b3929c1a7c1"
+source_name = "乾淨報紙、信封或紙箱"
+digests = ["3ede49b74c9608937a03a5ed39b2f5a17ab92939565d4c22a5bd70934bf0c913"]
+requires = ["condition:clean", "construction:corrugated", "family:cardboard-box"]
+
+[scope.determination]
+quote = "乾淨紙張、報紙與紙板捆好交回收車"
+stream = "recycling"
+action_kind = "pickup"
+pickup_stream = "recycling"
+
+[[scope]]
+area = "hsinchu-city"
+source_item = "municipal-cc14bcfa12c4029e46a8"
+source_name = "乾淨報紙、辦公用紙或紙箱"
+digests = ["002d5f9981fa41439aa54e3a1ef5dc58e29eb172eee7fc679c4e87ea37963334"]
+requires = ["condition:clean", "construction:corrugated", "family:cardboard-box"]
+
+[scope.determination]
+quote = "將乾淨紙張或壓平紙箱交回收車"
+stream = "recycling"
+action_kind = "pickup"
+pickup_stream = "recycling"
+
+[[scope]]
+area = "tainan"
+source_item = "municipal-cdbb4eab940c855783ed"
+source_name = "乾淨紙張、報紙或紙板"
+digests = ["76c44b60b30c87618e7c409afddb7486ea4907a60c6b66df9f02ad7901e962c1"]
+requires = ["condition:clean", "family:cardboard-box"]
+
+[scope.determination]
+quote = "將乾淨紙張、報紙和紙箱壓平或打包後交回收車"
+stream = "recycling"
+action_kind = "pickup"
+pickup_stream = "recycling"

@@ -1,0 +1,35 @@
+[facts]
+municipal-00ac1416cff6af718906 = ["condition:clean", "family:used-clothing", "part:whole"]
+
+[[scope]]
+area = "changhua"
+source_item = "municipal-633ff88a51ebfd08da4a"
+source_name = "舊衣"
+digests = ["91da8b2ba801628c5da6f5e13be35c26ad660a640f9e1c7325778c9ce6d48c22"]
+requires = ["family:used-clothing", "part:whole", "condition:clean"]
+
+[scope.determination]
+quote = "優先投入舊衣回收箱"
+stream = "recycling"
+action_kind = "consult"
+
+[[scope]]
+area = "kaohsiung"
+source_item = "municipal-633ff88a51ebfd08da4a"
+source_name = "舊衣"
+digests = ["07d43441da8ba2e7374110b8e32feb95220147dd4f9b03c3b300aec42aabad26"]
+requires = ["family:used-clothing", "part:whole", "condition:clean"]
+
+[scope.determination]
+quote = "各種舊衣物等"
+stream = "recycling"
+action_kind = "pickup"
+pickup_stream = "recycling"
+official_status = "可回收"
+
+[[scope]]
+area = "taoyuan"
+source_item = "municipal-633ff88a51ebfd08da4a"
+source_name = "舊衣"
+digests = ["36fb0f28aa54db06748645adbcac79a4ce2e3793ea0a36d1ba719f70dd7e9b33"]
+requires = ["family:used-clothing", "part:whole", "condition:clean"]

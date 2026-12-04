@@ -31,6 +31,89 @@ fn scoped(template: &Rule, district: Option<&str>, village: Option<&str>, name: 
     rule
 }
 
+parity_test!(direct_variant_rule_wins_only_within_its_scope, {
+    let mut file = city();
+    let mut inherited = file.rule[0].clone();
+    inherited.catalog = true;
+    inherited.item = "steel-cart".into();
+    inherited.scope_source_item = Some("handcart".into());
+    inherited.scope_digest = Some("c".repeat(64));
+    inherited.source_name = Some("手推車".into());
+    inherited.effective_from = Some("2026-12-04".parse().unwrap());
+    inherited.effective_to = None;
+    inherited.covers_subareas = Some(true);
+    inherited.condition = None;
+    inherited.condition_names = None;
+    inherited.district = None;
+    inherited.village = None;
+    let mut direct = scoped(
+        &inherited,
+        Some("X"),
+        None,
+        "District-specific damaged cart",
+    );
+    direct.scope_source_item = None;
+    direct.scope_digest = None;
+    direct.effective_from = Some("2026-12-01".parse().unwrap());
+    direct.effective_to = Some("2026-12-06".parse().unwrap());
+    direct.condition = Some("damaged".into());
+    direct.condition_names = Some(direct.instructions.clone());
+    file.rule = vec![inherited, direct];
+    for (district, condition, date, use_direct) in [
+        ("X", "damaged", "2026-12-05", true),
+        ("X", "intact", "2026-12-05", false),
+        ("Y", "damaged", "2026-12-05", false),
+        ("X", "damaged", "2026-12-07", false),
+    ] {
+        let answer = file
+            .resolve_guidance(RuleQuery {
+                district: Some(district),
+                condition: Some(condition),
+                date: date.parse().unwrap(),
+                ..query("steel-cart")
+            })
+            .unwrap();
+        assert_eq!(answer.len(), 1);
+        assert_eq!(answer[0].rule.scope_source_item.is_none(), use_direct);
+    }
+    let mut generic = file.rule[0].clone();
+    generic.catalog = false;
+    generic.listed = false;
+    generic.guide_choice = Some("material".into());
+    generic.effective_from = Some("2026-12-05".parse().unwrap());
+    generic.scope_source_item = None;
+    generic.scope_digest = None;
+    file.rule.push(generic);
+    let answers = file
+        .resolve_guidance(RuleQuery {
+            district: Some("Y"),
+            date: "2026-12-05".parse().unwrap(),
+            ..query("steel-cart")
+        })
+        .unwrap();
+    assert_eq!(answers.len(), 1);
+    assert_eq!(
+        answers[0].rule.scope_source_item.as_deref(),
+        Some("handcart")
+    );
+    file.rule.truncate(2);
+    file.rule[0].district = Some("X".into());
+    file.rule[0].condition = Some("damaged".into());
+    file.rule[1].district = None;
+    file.rule[1].condition = None;
+    file.rule[1].covers_subareas = Some(true);
+    for (date, direct_active) in [("2026-12-05", true), ("2026-12-07", false)] {
+        let resolved = file
+            .resolve(RuleQuery {
+                date: date.parse().unwrap(),
+                ..query("steel-cart")
+            })
+            .unwrap();
+        assert_eq!(resolved.len(), 1);
+        assert_eq!(resolved[0].scope_source_item.is_none(), direct_active);
+    }
+});
+
 parity_test!(
     catalog_overlays_only_the_matching_scope_condition_and_dates,
     {

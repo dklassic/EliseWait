@@ -5,11 +5,11 @@ import {createServer} from "node:http";
 import {tmpdir} from "node:os";
 import {extname, join, resolve, sep} from "node:path";
 
-export async function runBrowserAudit(script, hash, intercept) {
+export async function runBrowserAudit(script, hash, intercept, directory = "dist") {
     if (!/^[a-z0-9-]+\.mjs$/.test(script)) throw Error("Invalid audit script filename");
     const auditPath = "/" + script;
     const pagePath = hash ? "/__audit" : "/";
-    const dist = resolve("dist");
+    const dist = resolve(directory);
     const shell = await readFile(join(dist, "index.html"), "utf8");
     const profile = await mkdtemp(join(tmpdir(), "trash-guide-browser-"));
     const result = Promise.withResolvers();

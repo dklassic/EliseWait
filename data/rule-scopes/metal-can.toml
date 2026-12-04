@@ -1,0 +1,138 @@
+[facts]
+municipal-7d25095141706c1910e7 = ["family:metal-can", "material:metal"]
+ntpc-steel-can = ["family:metal-can", "material:iron", "material:metal"]
+
+[[scope]]
+area = "chiayi-city"
+source_kind = "guide"
+source_item = "steel-food-can"
+source_name = "鐵鋁罐與純金屬用品"
+digests = ["075f9510c2a6b3130c8699d0eecfe431199343849bce914e5d10886567b380d4"]
+requires = ["family:metal-can", "material:metal"]
+items = ["municipal-7d25095141706c1910e7"]
+
+[[scope]]
+area = "chiayi-city"
+source_kind = "guide"
+source_item = "steel-food-can"
+source_name = "鐵鋁罐與純金屬用品"
+digests = ["075f9510c2a6b3130c8699d0eecfe431199343849bce914e5d10886567b380d4"]
+requires = ["family:metal-can", "material:iron", "material:metal"]
+items = ["ntpc-steel-can"]
+
+[[scope]]
+area = "hsinchu-city"
+source_kind = "guide"
+source_item = "steel-food-can"
+source_name = "金屬容器及金屬用品"
+digests = ["8b0dbfc0ff089192cf19e787f93c54437fe755bc000c7077f838dac76c52eca3"]
+requires = ["family:metal-can", "material:metal"]
+items = ["municipal-7d25095141706c1910e7"]
+
+[[scope]]
+area = "hsinchu-city"
+source_kind = "guide"
+source_item = "steel-food-can"
+source_name = "金屬容器及金屬用品"
+digests = ["8b0dbfc0ff089192cf19e787f93c54437fe755bc000c7077f838dac76c52eca3"]
+requires = ["family:metal-can", "material:iron", "material:metal"]
+items = ["ntpc-steel-can"]
+
+[[scope]]
+area = "hsinchu-county"
+source_kind = "guide"
+source_item = "steel-food-can"
+source_name = "金屬容器及金屬用品"
+digests = ["34d8aba92cef3f617afa54043a55c93c643c13da1e7105f1825a23414a5f88a6"]
+requires = ["family:metal-can", "material:metal"]
+items = ["municipal-7d25095141706c1910e7"]
+
+[[scope]]
+area = "hsinchu-county"
+source_kind = "guide"
+source_item = "steel-food-can"
+source_name = "金屬容器及金屬用品"
+digests = ["34d8aba92cef3f617afa54043a55c93c643c13da1e7105f1825a23414a5f88a6"]
+requires = ["family:metal-can", "material:iron", "material:metal"]
+items = ["ntpc-steel-can"]
+
+[[scope]]
+area = "keelung"
+source_kind = "guide"
+source_item = "steel-food-can"
+source_name = "金屬容器及金屬用品"
+digests = ["8ebe3e08cc1fcbe2e7b6a5d1c46781e0046810d08f1df1097c2b988cbebc8a50"]
+requires = ["family:metal-can", "material:metal"]
+items = ["municipal-7d25095141706c1910e7"]
+
+[[scope]]
+area = "keelung"
+source_kind = "guide"
+source_item = "steel-food-can"
+source_name = "金屬容器及金屬用品"
+digests = ["8ebe3e08cc1fcbe2e7b6a5d1c46781e0046810d08f1df1097c2b988cbebc8a50"]
+requires = ["family:metal-can", "material:iron", "material:metal"]
+items = ["ntpc-steel-can"]
+
+[[scope]]
+area = "lienchiang"
+source_kind = "guide"
+source_item = "steel-food-can"
+source_name = "金屬罐、鋁鍋與金屬傘骨"
+digests = ["e9166bcc0fb792d18b39f6ff85ec177947e542fd389b47f6545693226d4d0d85"]
+requires = ["family:metal-can", "material:metal"]
+items = ["municipal-7d25095141706c1910e7"]
+
+[[scope]]
+area = "miaoli"
+source_kind = "guide"
+source_item = "steel-food-can"
+source_name = "金屬容器及金屬用品"
+digests = ["e022ad794f34555815a49d73b1a56bafbb53955f29d9f6e835bdcfcd17437027"]
+requires = ["family:metal-can", "material:metal"]
+items = ["municipal-7d25095141706c1910e7"]
+
+[[scope]]
+area = "miaoli"
+source_kind = "guide"
+source_item = "steel-food-can"
+source_name = "金屬容器及金屬用品"
+digests = ["e022ad794f34555815a49d73b1a56bafbb53955f29d9f6e835bdcfcd17437027"]
+requires = ["family:metal-can", "material:iron", "material:metal"]
+items = ["ntpc-steel-can"]
+
+[[scope]]
+area = "nantou"
+source_kind = "guide"
+source_item = "steel-food-can"
+source_name = "塑膠瓶及鐵鋁罐"
+digests = ["07e78a567493cabc3e482269399c70c438fbe5eb49ad87b8dfe796be26c92ac5"]
+requires = ["family:metal-can", "material:iron", "material:metal"]
+items = ["ntpc-steel-can"]
+
+[[scope]]
+area = "penghu"
+source_kind = "guide"
+source_item = "steel-food-can"
+source_name = "玻璃瓶罐或金屬罐"
+digests = ["89748fc940c4bd9c1452d17420c588349d3584977811ae90c7258ba7f2834906"]
+requires = ["family:metal-can", "material:metal"]
+items = ["municipal-7d25095141706c1910e7"]
+
+[[scope]]
+area = "tainan"
+source_kind = "guide"
+source_item = "steel-food-can"
+source_name = "塑膠瓶、玻璃瓶或金屬罐"
+digests = ["e4c156174cdb878745dc6b54208d2c09a712833a632b6082d21661dedda85d69"]
+requires = ["family:metal-can", "material:iron", "material:metal"]
+items = ["ntpc-steel-can"]
+
+[[scope]]
+area = "yilan"
+source_kind = "guide"
+source_item = "steel-food-can"
+source_name = "金屬容器及金屬用品"
+digests = ["97d8277c749a243d28ebd05dbd2b3ced064f60c943eb2fa0d3c67ddebc58f1f5"]
+requires = ["family:metal-can", "material:metal"]
+items = ["municipal-7d25095141706c1910e7"]

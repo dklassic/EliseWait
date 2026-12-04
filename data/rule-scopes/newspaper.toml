@@ -1,0 +1,107 @@
+[facts]
+municipal-cf86dfb12b8579ee2060 = ["condition:clean", "family:newspaper", "material:paper", "part:whole"]
+
+[[scope]]
+area = "changhua"
+source_item = "municipal-790e4a7f5fb95f20fc53"
+source_name = "雜誌、書籍、報紙"
+digests = ["f3d4137c661dba674a540a5e57f1a9c892cca20b8b2fbbdd747e43f62fbb11b5"]
+requires = ["condition:clean", "family:newspaper", "material:paper", "part:whole"]
+
+[[scope]]
+area = "chiayi-city"
+source_item = "municipal-a7cc82105fd6b468aaf8"
+source_name = "紙餐盒、紙杯或乾淨紙箱"
+digests = ["cc3f5f94e800f7a0b7b1a868d42d80a12ea41bf179c1e00ec004cd0cae276f5c"]
+requires = ["condition:clean", "family:newspaper", "material:paper", "part:whole"]
+
+[scope.determination]
+quote = "紙餐盒、紙杯洗淨後交回收車。"
+stream = "recycling"
+action_kind = "pickup"
+pickup_stream = "recycling"
+
+[[scope]]
+area = "lienchiang"
+source_item = "municipal-79806f300b9c98af0bd7"
+source_name = "報紙、書籍或瓦楞紙箱"
+digests = ["e95c084515ae8c8d0b76ed9112055cef7e9e4d320014c8c441d76f911e9bf7e5"]
+requires = ["condition:clean", "family:newspaper", "material:paper", "part:whole"]
+
+[scope.determination]
+quote = "去除膠帶、線圈等非紙附件"
+stream = "recycling"
+action_kind = "consult"
+
+[[scope]]
+area = "pingtung"
+source_item = "municipal-dd5f2b44ef524a887542"
+source_name = "廢紙類（可回收）"
+digests = ["9205f872da08235b2697f35d72b750f815be389435e69a53e1969aad9056eb65"]
+requires = ["condition:clean", "family:newspaper", "material:paper", "part:whole"]
+
+[scope.determination]
+quote = "於資源回收日時交回收車回收"
+stream = "recycling"
+action_kind = "pickup"
+pickup_stream = "recycling"
+
+[[scope]]
+area = "yilan"
+source_item = "municipal-dfb1c78401bf0c2ee130"
+source_name = "紙類（可以回收的）"
+digests = ["c698be8d421cd99128bba7fcc3b8c92fc3234451ac536d666fe1147a53aace16"]
+requires = ["condition:clean", "family:newspaper", "material:paper", "part:whole"]
+
+[[scope]]
+area = "kinmen"
+source_item = "municipal-35f8dd644bd5c3b2b6f6"
+source_name = "廢紙與紙板"
+digests = ["c6ec3965fc64186c898cced8e0968b51112332e40885bf13d0a27675c9ebb94c"]
+requires = ["condition:clean", "family:newspaper", "material:paper", "part:whole"]
+
+[scope.determination]
+quote = "將純紙及紙板成捆"
+stream = "recycling"
+action_kind = "consult"
+
+[[scope]]
+area = "kaohsiung"
+source_item = "municipal-46375472aeaff0f69579"
+source_name = "報紙、書籍或純紙板"
+digests = ["bb2011621e094d7f266eb6c51e1788860d70ce04942fbb31d5011cdd621315b6"]
+requires = ["condition:clean", "family:newspaper", "material:paper", "part:whole"]
+
+[scope.determination]
+quote = "將乾淨廢紙捆好交回收車"
+stream = "recycling"
+action_kind = "pickup"
+pickup_stream = "recycling"
+
+[[scope]]
+area = "new-taipei"
+source_item = "newspaper"
+source_name = "報紙"
+digests = ["6e183d9f5c2a7f51de631465d0fb84d30e88d2631a3af4aadbd5c05068fe0ec5"]
+requires = ["family:newspaper", "part:whole", "condition:clean", "material:paper"]
+
+[[scope]]
+area = "taichung"
+source_item = "newspaper"
+source_name = "報紙"
+digests = ["a18736243e3e06325434a25a83f7fec5b3c4a0288b0fdf8a179646c304dc6ae4"]
+requires = ["family:newspaper", "part:whole", "condition:clean", "material:paper"]
+
+[[scope]]
+area = "taipei"
+source_item = "newspaper"
+source_name = "報紙"
+digests = ["f08f15669a08831e96f33fd441e34a24492708d351da37f995c72d4b740c6b08"]
+requires = ["family:newspaper", "part:whole", "condition:clean", "material:paper"]
+
+[[scope]]
+area = "taoyuan"
+source_item = "newspaper"
+source_name = "報紙"
+digests = ["3ac11dd3fe8156aca981ae574b31d9f353e15e8f7f404db291706b27cd911d9b"]
+requires = ["family:newspaper", "part:whole", "condition:clean", "material:paper"]

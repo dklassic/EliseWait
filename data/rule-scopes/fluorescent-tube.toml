@@ -1,0 +1,34 @@
+[facts]
+municipal-7e12ef0ac86b2c38cc36 = ["condition:broken", "family:fluorescent-tube"]
+
+[[scope]]
+area = "kinmen"
+source_item = "municipal-aa4dc3218ddab53d7086"
+source_name = "廢照明光源"
+digests = ["e0287fbef897959cf508e0655ad2902019313f62c480a4b2d94d6b1ffbe4d72a"]
+requires = ["family:fluorescent-tube", "condition:broken"]
+
+[scope.determination]
+quote = "若已破損請用報紙或隔離包裝包妥註明後交付資源回收車"
+stream = "recycling"
+action_kind = "pickup"
+pickup_stream = "recycling"
+
+[[scope]]
+area = "taipei"
+source_item = "fluorescent-tube"
+source_name = "日光燈管、照明光源"
+digests = ["d495e1b0c44a2681238e7cfd5f6f18524659b7af7487c040ac20bc51b8c0150c"]
+requires = ["family:fluorescent-tube", "condition:broken"]
+
+[[scope]]
+area = "pingtung"
+source_item = "municipal-4c6b7cf0774cf566f4bc"
+source_name = "燈管與燈泡"
+digests = ["a6387da96bd4bee9b43d6cae64ec880a9f8730a8f6026389fd0be12a8c0b56c1"]
+requires = ["condition:broken", "family:fluorescent-tube"]
+
+[scope.determination]
+quote = "破損燈管用堅固容器裝妥並標示內容物"
+stream = "recycling"
+action_kind = "consult"

@@ -1,0 +1,11 @@
+[facts]
+ntpc-power-reclining-sofa = ["construction:powered", "family:sofa"]
+
+[[scope]]
+area = "taitung"
+source_kind = "guide"
+source_item = "sofa"
+source_name = "向所在地公所預約清運"
+digests = ["ce31c58244cc0392d17d761622ac55f87cdbd95d7a3ecf50d495dd7cd1ac854c"]
+requires = ["construction:powered", "family:sofa"]
+items = ["ntpc-power-reclining-sofa"]

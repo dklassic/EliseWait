@@ -1,0 +1,43 @@
+[facts]
+municipal-a03d43e33cf44c533a2b = ["construction:composite", "family:rope", "material:plastic", "part:whole"]
+
+[[scope]]
+area = "kaohsiung"
+source_item = "municipal-053d8b2d8986d3070978"
+source_name = "塑膠容器、平板包材、其他塑膠"
+digests = ["3904b38f64f85e8d25fe2208fe1f86d1ae44e60b0e0d10e03bc9996c1bf6ad2b"]
+requires = ["construction:composite", "family:rope", "material:plastic", "part:whole"]
+
+[scope.determination]
+quote = "保鮮膜、塑膠繩、吸管"
+stream = "check"
+action_kind = "consult"
+official_status = "不可回收"
+instructions = { zh-Hant-TW = "塑膠類分類表將塑膠繩列為不可回收。", en = "The plastic-products table excludes plastic rope from recycling." }
+
+[[scope]]
+area = "new-taipei"
+source_item = "ntpc-plastic-rope"
+source_name = "塑膠繩"
+digests = ["dca225288462b7b45d3202fbed27ff6fcdf129bca5ca5efd120f213019e36db9"]
+requires = ["family:rope", "part:whole", "construction:composite", "material:plastic"]
+
+[[scope]]
+area = "pingtung"
+source_item = "municipal-9ba773ff268f0f7ae183"
+source_name = "廢塑膠類（不可回收）"
+digests = ["895417dac3a31b920ff5064d63db9df57d020d6ee6c0d6aeda5b87b911d52367"]
+requires = ["family:rope", "part:whole", "construction:composite", "material:plastic"]
+
+[scope.determination]
+quote = "塑膠繩、尼龍繩"
+stream = "check"
+action_kind = "consult"
+official_status = "不可回收"
+
+[[scope]]
+area = "taipei"
+source_item = "ntpc-plastic-rope"
+source_name = "塑膠繩"
+digests = ["04d368334b2c905b0a9bfd2a2f2a805a4ba2a2b9ed0e8ae3cd29f88515b0f0a5", "eca5295b5b13a4b2b73337bf99c7074ea5c2c72848ff06049e66161c210e1ac2"]
+requires = ["family:rope", "part:whole", "construction:composite", "material:plastic"]

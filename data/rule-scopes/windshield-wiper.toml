@@ -1,0 +1,9 @@
+[facts]
+ntpc-silicone-windshield-wiper = ["family:windshield-wiper", "material:silicone", "part:whole"]
+
+[[scope]]
+area = "changhua"
+source_item = "municipal-e3653cfb94534ddb6ec8"
+source_name = "雨刷"
+digests = ["a3243dcca1303076236f8472f5704954547b138fd707200d3aa5b838b413bd3b"]
+requires = ["family:windshield-wiper", "part:whole", "material:silicone"]

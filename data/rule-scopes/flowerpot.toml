@@ -1,0 +1,15 @@
+[facts]
+municipal-f5fdf87f282cc7b158e8 = ["family:flowerpot", "material:ceramic", "part:whole"]
+
+[[scope]]
+area = "kaohsiung"
+source_item = "municipal-1a2d64bd428a205f5f32"
+source_name = "花草盆栽"
+digests = ["65891a54d42dae2aaaae1c6785d7c1659c3e5543ac365995eae390b4d0d2f7f7"]
+requires = ["family:flowerpot", "material:ceramic", "part:whole"]
+
+[scope.determination]
+quote = "陶瓷或石盆的處理與數量有關"
+stream = "check"
+action_kind = "consult"
+instructions = { zh-Hant-TW = "陶瓷花盆量大或無法自行處理時，交回收車收運。", en = "For large quantities of ceramic pots or when you cannot handle them yourself, contact the recycling crew." }

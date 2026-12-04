@@ -1,0 +1,177 @@
+[facts]
+municipal-4cb5074681aec71fd331 = ["family:food-can", "material:metal", "part:whole"]
+
+[[scope]]
+area = "chiayi-county"
+source_item = "municipal-711e885acdc739dab18b"
+source_name = "金屬罐與塑膠盒瓶"
+digests = ["8afdbd0f423cd1a5efa29333a1e79cf29d04c967fdbe291d3613298a6d2efe3e"]
+requires = ["family:food-can", "material:metal", "part:whole"]
+
+[scope.determination]
+quote = "縣府資源回收圖表列有鐵鋁罐、一般塑膠用品、塑膠瓶和蛋盒。"
+stream = "recycling"
+action_kind = "consult"
+
+[[scope]]
+area = "penghu"
+source_item = "municipal-b0328335683e85994db3"
+source_name = "玻璃瓶罐或金屬罐"
+digests = ["7a8a77cab67ba408da5d42fc0d2d138f4675036b2ce4145a193b11ed018e4ab5"]
+requires = ["family:food-can", "material:metal", "part:whole"]
+
+[scope.determination]
+quote = "玻璃及金屬容器都屬資源回收物，請和一般垃圾分開交回收。"
+stream = "recycling"
+action_kind = "consult"
+
+[[scope]]
+area = "pingtung"
+source_item = "municipal-a4db4c3ca78d9d3da7c4"
+source_name = "空罐頭或鋁罐"
+digests = ["22606d09cf9c2f1d84329fbfc16800261cd6f988e64df4851a55c2dbd5cab416"]
+requires = ["family:food-can", "material:metal", "part:whole"]
+
+[scope.determination]
+quote = "清空容器、沖洗並壓扁，於資源回收日交回收車。"
+stream = "recycling"
+action_kind = "pickup"
+pickup_stream = "recycling"
+
+[[scope]]
+area = "tainan"
+source_item = "municipal-a579a9b516f4f65968e2"
+source_name = "塑膠瓶、玻璃瓶或金屬罐"
+digests = ["59a61e3f866b7ef103f53c9cf99aba2660e46cd41674ba2d858543be24e7e0e9"]
+requires = ["family:food-can", "material:metal", "part:whole"]
+
+[scope.determination]
+quote = "寶特瓶、玻璃容器與鐵鋁罐分出交回收車，包裝上的回收標誌可協助辨識。"
+stream = "recycling"
+action_kind = "pickup"
+pickup_stream = "recycling"
+
+[[scope]]
+area = "taoyuan"
+source_kind = "guide"
+source_item = "steel-food-can"
+source_name = "金屬容器及金屬用品"
+digests = ["eed33e625b6fa8b02ac47465de8b35c22e7449bb8b5e476aab42f71b7a8458d4"]
+items = ["municipal-4cb5074681aec71fd331"]
+requires = ["family:food-can", "material:metal", "part:whole"]
+
+[[scope]]
+area = "taipei"
+source_kind = "authored"
+source_item = "steel-food-can"
+source_name = "鐵罐頭罐"
+digests = ["0e2bbd0ddf0f92cc95e8d2222ae3138f0a42cdd8c850575f48d910cefb64d13f"]
+items = ["municipal-4cb5074681aec71fd331"]
+requires = ["family:food-can", "material:metal", "part:whole"]
+
+[[scope]]
+area = "nantou"
+source_kind = "guide"
+source_item = "steel-food-can"
+source_name = "塑膠瓶及鐵鋁罐"
+digests = ["07e78a567493cabc3e482269399c70c438fbe5eb49ad87b8dfe796be26c92ac5"]
+requires = ["family:food-can", "material:metal", "part:whole"]
+items = ["municipal-4cb5074681aec71fd331"]
+
+[[scope]]
+area = "chiayi-city"
+source_item = "municipal-d7f1d2df6ba1f313656f"
+source_name = "鐵鋁罐與純金屬用品"
+digests = ["d5b35276baea7efc8f73eebfaceed91534579987202e39c38cf46d8526f6560b"]
+requires = ["family:food-can", "material:metal", "part:whole"]
+
+[scope.determination]
+quote = "將金屬罐倒空"
+stream = "recycling"
+action_kind = "consult"
+
+[[scope]]
+area = "lienchiang"
+source_item = "municipal-2545204c5f0ef405e5cb"
+source_name = "金屬罐、鋁鍋與金屬傘骨"
+digests = ["4c4033aa57bf6ca836cf3211612f71e9cd4b77069a763449de33637a3bfee874"]
+requires = ["family:food-can", "material:metal", "part:whole"]
+
+[scope.determination]
+quote = "先倒空金屬罐"
+stream = "recycling"
+action_kind = "consult"
+
+[[scope]]
+area = "hsinchu-city"
+source_item = "municipal-4895cb575dae6a463c20"
+source_name = "金屬容器及金屬用品"
+digests = ["603241757b82bc5da16b91434b4db6e9482e8d7bd3e6a09574fe020eb2d15cd3"]
+requires = ["family:food-can", "material:metal", "part:whole"]
+
+[scope.determination]
+quote = "將金屬罐及可回收金屬用品交回收"
+stream = "recycling"
+action_kind = "consult"
+
+[[scope]]
+area = "hsinchu-county"
+source_item = "municipal-4895cb575dae6a463c20"
+source_name = "金屬容器及金屬用品"
+digests = ["6f4cdf6bd4af42077c75465ec6fa41786c8a979a4f9453f8ba74e4c08fec94c4"]
+requires = ["family:food-can", "material:metal", "part:whole"]
+
+[scope.determination]
+quote = "將金屬罐及可回收金屬用品交回收"
+stream = "recycling"
+action_kind = "consult"
+
+[[scope]]
+area = "keelung"
+source_item = "municipal-4895cb575dae6a463c20"
+source_name = "金屬容器及金屬用品"
+digests = ["9cd1fb0437ffae5d24de0aa75d6ffe18345a9deb689777675c97f16b4d68a1e2"]
+requires = ["family:food-can", "material:metal", "part:whole"]
+
+[scope.determination]
+quote = "將金屬罐及可回收金屬用品交回收"
+stream = "recycling"
+action_kind = "consult"
+
+[[scope]]
+area = "miaoli"
+source_item = "municipal-4895cb575dae6a463c20"
+source_name = "金屬容器及金屬用品"
+digests = ["f9b860291b4474a7f72d0647abee06d93740c7df229043e5614d2fa9ea557929"]
+requires = ["family:food-can", "material:metal", "part:whole"]
+
+[scope.determination]
+quote = "將金屬罐及可回收金屬用品交回收"
+stream = "recycling"
+action_kind = "consult"
+
+[[scope]]
+area = "yilan"
+source_item = "municipal-4895cb575dae6a463c20"
+source_name = "金屬容器及金屬用品"
+digests = ["8a6928fd44a8db7903dd8dd995f8a83993af29bd0396196fd784fc3892975828"]
+requires = ["family:food-can", "material:metal", "part:whole"]
+
+[scope.determination]
+quote = "將金屬罐及可回收金屬用品交回收"
+stream = "recycling"
+action_kind = "consult"
+
+[[scope]]
+area = "new-taipei"
+source_item = "steel-food-can"
+source_name = "罐頭"
+digests = ["cf761483ae9b2e525540f08f4253ff5e40d622eb8bec8adf3c4db3d1d57112aa"]
+requires = ["family:food-can", "part:whole", "material:metal"]
+
+[[scope]]
+area = "taichung"
+source_item = "steel-food-can"
+source_name = "罐頭"
+digests = ["1eaf713b2556eedcd1b48e8618f368e491c84aa281c8c85380f55316fa2c3620"]
+requires = ["family:food-can", "part:whole", "material:metal"]

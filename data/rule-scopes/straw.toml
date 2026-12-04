@@ -1,0 +1,17 @@
+[facts]
+ntpc-silicone-straw = ["family:straw", "material:silicone", "part:whole"]
+plastic-straw = ["family:straw", "material:plastic", "part:whole"]
+
+[[scope]]
+area = "changhua"
+source_item = "ntpc-drinking-straw"
+source_name = "吸管"
+digests = ["fd87378498cbb604be11faba42471e606d1ae1bcd67fc860f677853438ac2bba"]
+requires = ["family:straw", "part:whole", "material:silicone"]
+
+[[scope]]
+area = "taichung"
+source_item = "ntpc-drinking-straw"
+source_name = "吸管"
+digests = ["39ecf21d4cef9dce7681e9f5d2c05efb0c1284ab7723a53981c0de0ffd41e04f"]
+requires = ["family:straw", "part:whole", "material:silicone"]

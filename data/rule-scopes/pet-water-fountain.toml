@@ -1,0 +1,16 @@
+[facts]
+municipal-a04d9c3cdf23e7e7c522 = ["construction:plug-in", "family:pet-water-fountain", "part:whole"]
+
+[[scope]]
+area = "new-taipei"
+source_item = "ntpc-electric-pet-water-fountain"
+source_name = "寵物智能飲水機、寵物循環活水機"
+digests = ["83a0f0357bc74b7f80451d1ec4b6fe7af624c08899ff20809f87d87206d75414"]
+requires = ["family:pet-water-fountain", "part:whole", "construction:plug-in"]
+
+[[scope]]
+area = "taipei"
+source_item = "ntpc-electric-pet-water-fountain"
+source_name = "寵物智能飲水機、寵物循環活水機"
+digests = ["7631e08339ae502c65ecba400469bf814b76f4c750710b3342662d902ace2f38"]
+requires = ["family:pet-water-fountain", "part:whole", "construction:plug-in"]

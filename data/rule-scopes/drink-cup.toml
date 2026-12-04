@@ -1,0 +1,10 @@
+[facts]
+paper-cup = ["family:drink-cup", "material:paper", "part:whole"]
+plastic-drink-cup = ["family:drink-cup", "material:plastic", "part:whole"]
+
+[[scope]]
+area = "taichung"
+source_item = "municipal-6a0be289fccc99ceea8a"
+source_name = "飲料杯"
+digests = ["aa81fca54d197f699d7c7a3ea6a4a5566f175450ac97a1f959e2c31012fd31ae"]
+requires = ["family:drink-cup", "part:whole", "material:paper"]

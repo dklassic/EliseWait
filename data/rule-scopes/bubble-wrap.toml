@@ -1,0 +1,55 @@
+[facts]
+municipal-60de0a2755016f048e68 = ["construction:transparent-packaging", "family:bubble-wrap", "material:plastic"]
+
+[[scope]]
+area = "changhua"
+source_item = "bubble-wrap"
+source_name = "氣泡紙"
+digests = ["713533703bd4f023234bc8ac0e30671854fc0658e51970f3c29ba1de6104d950"]
+requires = ["family:bubble-wrap", "material:plastic", "construction:transparent-packaging"]
+
+[[scope]]
+area = "hsinchu-city"
+source_item = "bubble-wrap"
+source_name = "塑膠氣泡紙"
+digests = ["7ecfbc7cfc36b8dc062a8abce6a1077ee665fe08b929d29f97fccc2be6b469d0"]
+requires = ["family:bubble-wrap", "material:plastic", "construction:transparent-packaging"]
+
+[scope.determination]
+quote = "列為一般垃圾，交垃圾車"
+stream = "general"
+action_kind = "pickup"
+pickup_stream = "general"
+
+[[scope]]
+area = "new-taipei"
+source_item = "bubble-wrap"
+source_name = "塑膠氣泡紙、泡泡紙、氣泡布、氣泡膜"
+digests = ["83a0f0357bc74b7f80451d1ec4b6fe7af624c08899ff20809f87d87206d75414"]
+requires = ["family:bubble-wrap", "material:plastic", "construction:transparent-packaging"]
+
+[[scope]]
+area = "taichung"
+source_item = "bubble-wrap"
+source_name = "氣泡紙"
+digests = ["78c610b232e949cfcd02e4558e147983d491d64fa14c33912afbf9ceb29ba4a8"]
+requires = ["family:bubble-wrap", "material:plastic", "construction:transparent-packaging"]
+
+[[scope]]
+area = "taipei"
+source_item = "bubble-wrap"
+source_name = "塑膠氣泡紙、泡泡紙、氣泡布、氣泡膜"
+digests = ["290e1442f1ac97094f315d1003199b9572836832df253bbb6088f4fbd050f255"]
+requires = ["family:bubble-wrap", "material:plastic", "construction:transparent-packaging"]
+
+[[scope]]
+area = "chiayi-city"
+source_item = "municipal-bccf4792381db1967194"
+source_name = "氣泡紙、保麗龍包裝與乾淨塑膠袋"
+digests = ["0b2a041e4f388febcba2cf7416678766c2ed3e732156822e2792a6c19b5603c8"]
+requires = ["construction:transparent-packaging", "family:bubble-wrap", "material:plastic"]
+
+[scope.determination]
+quote = "市指引收氣泡紙"
+stream = "recycling"
+action_kind = "consult"

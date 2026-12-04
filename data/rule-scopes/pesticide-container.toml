@@ -1,0 +1,64 @@
+[facts]
+municipal-08a3d15e3b71f092a8b8 = ["family:pesticide-container", "material:metal", "part:whole"]
+ntpc-plastic-pesticide-container = ["family:pesticide-container", "material:plastic", "part:whole"]
+
+[[scope]]
+area = "kinmen"
+source_item = "municipal-200130483953b167ebd4"
+source_name = "廢農藥容器"
+digests = ["f34169e2644b588c96d48132cdd78e9923b6b12b32afb76b5eeda9ad4ac87b79"]
+requires = ["family:pesticide-container", "part:whole", "material:metal"]
+
+[scope.determination]
+quote = "可回收：各式農藥瓶、農藥袋"
+stream = "recycling"
+action_kind = "consult"
+official_status = "可回收"
+
+[[scope]]
+area = "kinmen"
+source_item = "municipal-200130483953b167ebd4"
+source_name = "廢農藥容器"
+digests = ["f34169e2644b588c96d48132cdd78e9923b6b12b32afb76b5eeda9ad4ac87b79"]
+requires = ["family:pesticide-container", "part:whole", "material:plastic"]
+
+[scope.determination]
+quote = "可回收：各式農藥瓶、農藥袋"
+stream = "recycling"
+action_kind = "consult"
+official_status = "可回收"
+
+[[scope]]
+area = "taoyuan"
+source_item = "municipal-200130483953b167ebd4"
+source_name = "農藥廢容器"
+digests = ["f5a4e1ea35a1fe2d416126aba5e294c487bf139ac55bf102c2cc5bb7a659899d"]
+requires = ["family:pesticide-container", "part:whole", "material:metal"]
+
+[[scope]]
+area = "taoyuan"
+source_item = "municipal-200130483953b167ebd4"
+source_name = "農藥廢容器"
+digests = ["f5a4e1ea35a1fe2d416126aba5e294c487bf139ac55bf102c2cc5bb7a659899d"]
+requires = ["family:pesticide-container", "part:whole", "material:plastic"]
+
+[[scope]]
+area = "changhua"
+source_item = "municipal-de6537439c26fb398ae8"
+source_name = "農藥罐及特殊環境用藥廢容器"
+digests = ["f7af582f3d5c8cef311615686da4a914afebb2bb610ff48f20e5c60fab6f8280"]
+requires = ["family:pesticide-container", "part:whole", "material:metal"]
+
+[[scope]]
+area = "changhua"
+source_item = "municipal-de6537439c26fb398ae8"
+source_name = "農藥罐及特殊環境用藥廢容器"
+digests = ["f7af582f3d5c8cef311615686da4a914afebb2bb610ff48f20e5c60fab6f8280"]
+requires = ["family:pesticide-container", "part:whole", "material:plastic"]
+
+[[scope]]
+area = "yilan"
+source_item = "municipal-b33ee5e3364cc99f6a97"
+source_name = "環境衛生用藥及農藥廢容器（可以回收的）"
+digests = ["93c9e682fe5b62cbf1a7cd79ef86c2be68cc2f0559360a501305386967b5be1a"]
+requires = ["family:pesticide-container", "part:whole"]

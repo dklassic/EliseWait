@@ -1,0 +1,201 @@
+[facts]
+municipal-b4a55afbc2508f618367 = ["construction:heavy-reusable", "family:raincoat", "part:whole"]
+ntpc-lightweight-rain-poncho = ["construction:disposable", "family:raincoat", "part:whole"]
+
+[[scope]]
+area = "hsinchu-city"
+source_item = "municipal-9b254999e77d1c49e583"
+source_name = "乾淨輕便雨衣（乾淨輕便型）"
+digests = ["9f55e9c8cb75cc1e17d3bbf5faa901db8a98c2b74bfb3f7a88c59fa4c9a1db97"]
+requires = ["construction:disposable", "family:raincoat", "part:whole"]
+
+[scope.determination]
+quote = "乾淨輕便雨衣屬廢塑膠袋回收"
+stream = "recycling"
+action_kind = "pickup"
+pickup_stream = "recycling"
+condition = "clean"
+condition_names = { zh-Hant-TW = "乾淨", en = "Clean" }
+
+[[scope]]
+area = "hsinchu-county"
+source_item = "municipal-67fec5e309af24718f32"
+source_name = "不可回收的複合及小型塑膠品"
+digests = ["d1691253167f192b69028371f0fedd9a81599a02bfde3399799c1cff483a162c"]
+requires = ["construction:heavy-reusable", "family:raincoat", "part:whole"]
+
+[scope.determination]
+quote = "將其放入一般垃圾，交垃圾車"
+stream = "general"
+action_kind = "pickup"
+pickup_stream = "general"
+official_status = "不可回收"
+
+[[scope]]
+area = "hsinchu-county"
+source_item = "municipal-67fec5e309af24718f32"
+source_name = "不可回收的複合及小型塑膠品"
+digests = ["d1691253167f192b69028371f0fedd9a81599a02bfde3399799c1cff483a162c"]
+requires = ["construction:disposable", "family:raincoat", "part:whole"]
+
+[scope.determination]
+quote = "將其放入一般垃圾，交垃圾車"
+stream = "general"
+action_kind = "pickup"
+pickup_stream = "general"
+official_status = "不可回收"
+
+[[scope]]
+area = "yilan"
+source_item = "municipal-67fec5e309af24718f32"
+source_name = "不可回收的複合及小型塑膠品"
+digests = ["7075f0b3df63d8604465c4cebcc97812bfa67a5c27e919c97e248cf9ada5b745"]
+requires = ["construction:heavy-reusable", "family:raincoat", "part:whole"]
+
+[scope.determination]
+quote = "將其放入一般垃圾，交垃圾車"
+stream = "general"
+action_kind = "pickup"
+pickup_stream = "general"
+official_status = "不可回收"
+
+[[scope]]
+area = "yilan"
+source_item = "municipal-67fec5e309af24718f32"
+source_name = "不可回收的複合及小型塑膠品"
+digests = ["7075f0b3df63d8604465c4cebcc97812bfa67a5c27e919c97e248cf9ada5b745"]
+requires = ["construction:disposable", "family:raincoat", "part:whole"]
+
+[scope.determination]
+quote = "將其放入一般垃圾，交垃圾車"
+stream = "general"
+action_kind = "pickup"
+pickup_stream = "general"
+official_status = "不可回收"
+
+[[scope]]
+area = "tainan"
+source_kind = "guide"
+source_item = "raincoat"
+source_name = "單一塑膠材質雨衣與雨鞋"
+digests = ["acd2ac6c5c0997c2a20a25b3c7f2fd3ac14a40ce5b6c32e621641deeaa2d2f78"]
+requires = ["construction:heavy-reusable", "family:raincoat", "part:whole"]
+items = ["municipal-b4a55afbc2508f618367"]
+
+[[scope]]
+area = "tainan"
+source_kind = "guide"
+source_item = "raincoat"
+source_name = "單一塑膠材質雨衣與雨鞋"
+digests = ["acd2ac6c5c0997c2a20a25b3c7f2fd3ac14a40ce5b6c32e621641deeaa2d2f78"]
+requires = ["construction:disposable", "family:raincoat", "part:whole"]
+items = ["ntpc-lightweight-rain-poncho"]
+
+[[scope]]
+area = "lienchiang"
+source_item = "municipal-14640f2700afcea02ca6"
+source_name = "塑膠膜、吸管、膠帶與雨衣"
+digests = ["a885fc549a0915d0535198c400e3f804608ad8522e3bd1562e667188a6f177a8"]
+requires = ["construction:heavy-reusable", "family:raincoat", "part:whole"]
+
+[scope.determination]
+quote = "雨衣及塑膠花盆列一般垃圾"
+stream = "general"
+action_kind = "consult"
+
+[[scope]]
+area = "lienchiang"
+source_item = "municipal-14640f2700afcea02ca6"
+source_name = "塑膠膜、吸管、膠帶與雨衣"
+digests = ["a885fc549a0915d0535198c400e3f804608ad8522e3bd1562e667188a6f177a8"]
+requires = ["construction:disposable", "family:raincoat", "part:whole"]
+
+[scope.determination]
+quote = "雨衣及塑膠花盆列一般垃圾"
+stream = "general"
+action_kind = "consult"
+
+[[scope]]
+area = "kaohsiung"
+source_item = "municipal-5a92a99a16364deccd59"
+source_name = "雨衣、雨鞋與薄膜"
+digests = ["64434fbfdcb5c36453ced52313784f941ffb7533e04544a78baf3d1339cdd144"]
+requires = ["construction:heavy-reusable", "family:raincoat", "part:whole"]
+
+[scope.determination]
+quote = "雨衣、雨鞋、保鮮膜、膠帶及橡膠製品，交一般垃圾"
+stream = "general"
+action_kind = "consult"
+
+[[scope]]
+area = "kaohsiung"
+source_item = "municipal-5a92a99a16364deccd59"
+source_name = "雨衣、雨鞋與薄膜"
+digests = ["64434fbfdcb5c36453ced52313784f941ffb7533e04544a78baf3d1339cdd144"]
+requires = ["construction:disposable", "family:raincoat", "part:whole"]
+
+[scope.determination]
+quote = "雨衣、雨鞋、保鮮膜、膠帶及橡膠製品，交一般垃圾"
+stream = "general"
+action_kind = "consult"
+
+[[scope]]
+area = "hsinchu-city"
+source_item = "municipal-bbed2fdb0779e193dde7"
+source_name = "一般或未洗淨的雨衣（一般或無法洗淨）"
+digests = ["53265c2f872cf4cf06ab364eadda96543af0f4314b9795a6e1c1230c06f0c82e"]
+requires = ["construction:heavy-reusable", "family:raincoat", "part:whole"]
+
+[scope.determination]
+quote = "一般或無法洗淨的雨衣交一般垃圾"
+stream = "general"
+action_kind = "consult"
+
+[[scope]]
+area = "hsinchu-city"
+source_item = "municipal-bbed2fdb0779e193dde7"
+source_name = "一般或未洗淨的雨衣（一般或無法洗淨）"
+digests = ["53265c2f872cf4cf06ab364eadda96543af0f4314b9795a6e1c1230c06f0c82e"]
+requires = ["construction:disposable", "family:raincoat", "part:whole"]
+
+[scope.determination]
+quote = "一般或無法洗淨的雨衣交一般垃圾"
+condition = "unwashable"
+condition_names = { zh-Hant-TW = "無法洗淨", en = "Cannot be cleaned" }
+stream = "general"
+action_kind = "consult"
+
+[[scope]]
+area = "changhua"
+source_item = "raincoat"
+source_name = "雨衣"
+digests = ["d4f9a42c33e0d1a9479946e7c427b2711e3dcd6e8667e92e7577af8869607456"]
+requires = ["family:raincoat", "part:whole", "construction:heavy-reusable"]
+
+[[scope]]
+area = "new-taipei"
+source_item = "raincoat"
+source_name = "一般雨衣"
+digests = ["83a0f0357bc74b7f80451d1ec4b6fe7af624c08899ff20809f87d87206d75414"]
+requires = ["family:raincoat", "part:whole", "construction:heavy-reusable"]
+
+[[scope]]
+area = "taichung"
+source_item = "raincoat"
+source_name = "雨衣"
+digests = ["5dd130c6f50b47ca3cdaca162425774619ae57e230dbc74f893d0d753cbae722"]
+requires = ["family:raincoat", "part:whole", "construction:disposable"]
+
+[[scope]]
+area = "taichung"
+source_item = "raincoat"
+source_name = "雨衣"
+digests = ["5dd130c6f50b47ca3cdaca162425774619ae57e230dbc74f893d0d753cbae722"]
+requires = ["family:raincoat", "part:whole", "construction:heavy-reusable"]
+
+[[scope]]
+area = "taipei"
+source_item = "raincoat"
+source_name = "一般雨衣"
+digests = ["7cb488608d9184d915e40f6462d284be25566eb3b908b1ebf0c914d0102d5162"]
+requires = ["family:raincoat", "part:whole", "construction:heavy-reusable"]

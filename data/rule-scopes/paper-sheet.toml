@@ -1,0 +1,111 @@
+[facts]
+municipal-a8702029b7cbf9fb51da = ["condition:clean", "family:paper-sheet", "material:paper", "part:whole"]
+
+[[scope]]
+area = "pingtung"
+source_item = "municipal-dd5f2b44ef524a887542"
+source_name = "廢紙類（可回收）"
+digests = ["9205f872da08235b2697f35d72b750f815be389435e69a53e1969aad9056eb65"]
+requires = ["condition:clean", "family:paper-sheet", "material:paper", "part:whole"]
+
+[scope.determination]
+quote = "於資源回收日時交回收車回收"
+stream = "recycling"
+action_kind = "pickup"
+pickup_stream = "recycling"
+
+[[scope]]
+area = "yilan"
+source_item = "municipal-dfb1c78401bf0c2ee130"
+source_name = "紙類（可以回收的）"
+digests = ["c698be8d421cd99128bba7fcc3b8c92fc3234451ac536d666fe1147a53aace16"]
+requires = ["condition:clean", "family:paper-sheet", "material:paper", "part:whole"]
+
+[[scope]]
+area = "taipei"
+source_item = "municipal-4b30385f86cc6ca90ef1"
+source_name = "廢紙、雜誌、影印紙、傳真紙、包裝紙、紙製茶葉罐、便條紙、日曆、紙袋、再生紙、報紙"
+digests = ["8d4189329c5502b578c893e7a81621d5416eff145b030b123c2cf4a25225a79f"]
+requires = ["condition:clean", "family:paper-sheet", "material:paper", "part:whole"]
+
+[[scope]]
+area = "hsinchu-county"
+source_item = "municipal-4d6afa016b3929c1a7c1"
+source_name = "乾淨報紙、信封或紙箱"
+digests = ["3ede49b74c9608937a03a5ed39b2f5a17ab92939565d4c22a5bd70934bf0c913"]
+requires = ["condition:clean", "family:paper-sheet", "material:paper", "part:whole"]
+
+[scope.determination]
+quote = "乾淨紙張、報紙與紙板捆好交回收車"
+stream = "recycling"
+action_kind = "pickup"
+pickup_stream = "recycling"
+
+[[scope]]
+area = "hsinchu-city"
+source_item = "municipal-cc14bcfa12c4029e46a8"
+source_name = "乾淨報紙、辦公用紙或紙箱"
+digests = ["002d5f9981fa41439aa54e3a1ef5dc58e29eb172eee7fc679c4e87ea37963334"]
+requires = ["condition:clean", "family:paper-sheet", "material:paper"]
+
+[scope.determination]
+quote = "將乾淨紙張或壓平紙箱交回收車"
+stream = "recycling"
+action_kind = "pickup"
+pickup_stream = "recycling"
+
+[[scope]]
+area = "tainan"
+source_item = "municipal-cdbb4eab940c855783ed"
+source_name = "乾淨紙張、報紙或紙板"
+digests = ["76c44b60b30c87618e7c409afddb7486ea4907a60c6b66df9f02ad7901e962c1"]
+requires = ["condition:clean", "family:paper-sheet", "material:paper"]
+
+[scope.determination]
+quote = "將乾淨紙張、報紙和紙箱壓平或打包後交回收車"
+stream = "recycling"
+action_kind = "pickup"
+pickup_stream = "recycling"
+
+[[scope]]
+area = "taichung"
+source_kind = "guide"
+source_item = "office-paper"
+source_name = "普通紙張和紙箱"
+digests = ["2b518d32d7720c8c9793520e03f57820b5762cbe79cebc892cead8535100c1d9"]
+requires = ["condition:clean", "family:paper-sheet", "material:paper", "part:whole"]
+
+[[scope]]
+area = "taoyuan"
+source_kind = "authored"
+source_item = "office-paper"
+source_name = "影印紙"
+digests = ["24d81e26d50a5d8dde973c7e63708ac1167886707699227c6d05ab7c40cf47fc"]
+requires = ["condition:clean", "family:paper-sheet", "material:paper", "part:whole"]
+
+[[scope]]
+area = "kaohsiung"
+source_item = "municipal-78b2f54805bbb1800fb3"
+source_name = "紙類"
+digests = ["e3b86f5f5e1399a39465a9bda46b1b04c7a9bf63771d9bf8dfe16d4bded5967c"]
+requires = ["family:paper-sheet", "part:whole", "condition:clean", "material:paper"]
+
+[scope.determination]
+quote = "各種紙製品"
+stream = "recycling"
+action_kind = "pickup"
+pickup_stream = "recycling"
+official_status = "可回收"
+
+[[scope]]
+area = "kinmen"
+source_item = "municipal-78b2f54805bbb1800fb3"
+source_name = "廢紙"
+digests = ["ac6f6e83709c7868f016b22732362dac943728e9be5989819e3fb15e0619ef6c"]
+requires = ["family:paper-sheet", "part:whole", "condition:clean", "material:paper"]
+
+[scope.determination]
+quote = "可回收：各種紙製品"
+stream = "recycling"
+action_kind = "consult"
+official_status = "可回收"

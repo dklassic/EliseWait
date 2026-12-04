@@ -1,0 +1,31 @@
+[facts]
+municipal-73b0388a922e4c373b9f = ["condition:broken", "family:roof-tile"]
+municipal-7b8e09b6d8748625d8fa = ["family:roof-tile", "material:ceramic", "part:whole"]
+
+[[scope]]
+area = "new-taipei"
+source_item = "ntpc-ceramic-tile-brick-or-roof-tile"
+source_name = "磁磚、磚、瓦"
+digests = ["7977a8afecab8f21aff961002cd199c5978c472b610754b95793a21c01ca50d6"]
+requires = ["family:roof-tile", "condition:broken"]
+
+[[scope]]
+area = "taipei"
+source_item = "ntpc-ceramic-tile-brick-or-roof-tile"
+source_name = "磁磚、磚、瓦"
+digests = ["ccb1955ea654b446ec4265fd1ac4348e0ae5938f81bb32250f646169e7d1828d"]
+requires = ["family:roof-tile", "condition:broken"]
+
+[[scope]]
+area = "new-taipei"
+source_item = "ntpc-ceramic-tile-brick-or-roof-tile"
+source_name = "磁磚、磚、瓦"
+digests = ["7977a8afecab8f21aff961002cd199c5978c472b610754b95793a21c01ca50d6"]
+requires = ["family:roof-tile", "part:whole", "material:ceramic"]
+
+[[scope]]
+area = "taipei"
+source_item = "ntpc-ceramic-tile-brick-or-roof-tile"
+source_name = "磁磚、磚、瓦"
+digests = ["ccb1955ea654b446ec4265fd1ac4348e0ae5938f81bb32250f646169e7d1828d"]
+requires = ["family:roof-tile", "part:whole", "material:ceramic"]

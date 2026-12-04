@@ -737,7 +737,8 @@ function renderAnswer(pickup) {
     const choice = activeGuide.choices.get(r.guide_choice);
     const national = r.guide_choice?.startsWith("national-");
     const confirm = r.guide_choice === "local-confirmation";
-    const basis = confirm ? t("請向當地清潔隊確認", "Confirm with the local cleaning team")
+    const basis = source.scope_source_item ? t("依市府品項適用範圍判定", "Covered by the municipal entry for this type of item")
+      : confirm ? t("請向當地清潔隊確認", "Confirm with the local cleaning team")
       : national ? t("依全國指引或回收方案", "From nationwide guidance")
       : !choice ? t("當地品項規則", "Local item rule")
       : r.listed ? t("地方資料明列", "Listed by the local authority")
@@ -763,7 +764,11 @@ function renderAnswer(pickup) {
       content += `<p class="catalog-instructions"><strong>${t("市府交付說明", "Municipal handling instructions")}</strong> · ${wasteText(local(source.instructions))}</p>`;
     if (state.lang === "en" && source.source_language_note)
       content += `<p class="source-instructions" lang="zh-Hant-TW">${wasteText(source.instructions[zh])}</p>`;
-    if (source.source_name && source.source_name !== item.names[zh]) content += `<p>${t("市府品名", "City entry")} · <span lang="zh-Hant-TW">${esc(source.source_name)}</span></p>`;
+    if (source.source_name && source.source_name !== item.names[zh]) {
+      const label = source.scope_source_kind === "guide" ? t("地方分類指引", "Municipal sorting guide")
+        : source.scope_source_kind === "authored" ? t("地方規則品項", "Local rule for") : t("市府品名", "City entry");
+      content += `<p>${label} · <span lang="zh-Hant-TW">${esc(source.source_name)}</span></p>`;
+    }
     if (plan.steps) content += handoffSteps(item, plan.steps, r.days);
     const localGuide = helpLink();
     const consultUrl = r.action_kind === "consult" && r.action_url !== r.source_url && r.action_url !== localGuide

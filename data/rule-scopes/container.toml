@@ -1,0 +1,17 @@
+[facts]
+municipal-e2db97202f5891de05dd = ["family:container", "material:plastic", "part:whole"]
+
+[[scope]]
+area = "chiayi-city"
+source_item = "municipal-adc624e058777cbd6ec1"
+source_name = "硬塑膠盒、塑膠瓶與容器"
+digests = ["8487e83a28a656388bf993978c3a775a710fb91f629548b7b6f1b389565c5ae2"]
+requires = ["family:container", "material:plastic", "part:whole"]
+
+[scope.determination]
+quote = "將塑膠瓶及容器洗淨交回收車。"
+stream = "recycling"
+action_kind = "pickup"
+pickup_stream = "recycling"
+condition = "rigid"
+condition_names = { zh-Hant-TW = "硬質塑膠容器", en = "Rigid plastic container" }

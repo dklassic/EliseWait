@@ -46,6 +46,12 @@ After checking the city text and source links, set the mapping’s `reviewed` da
 
 Run `python3 scripts/weekly_update.py shared-items` after changing shared identities or source mappings. Inspect `target/weekly-details/shared-items.json` for additions, redirects, withdrawals and reading coverage, and `shared-rules.json` for each municipality’s comparison with its tag rules. Commit the generated `data/shared-item-identities.json` alongside the changes. The weekly proposal runs the same reconciliation.
 
+### Review a municipal rule for a narrower item
+
+Keep the item’s stable ID and record its known physical characteristics under `[facts]` in `data/rule-scopes/`. A municipal `[[scope]]` identifies the original entry and edition, and requires every fact in its `requires` list. Record an exclusion when the source distinguishes a component, material or condition. A changed source edition needs a new review. When a source gives different directions for different conditions, cite the applicable clause in `[scope.determination]` and retain the original directions, locality and handoff. [Handcart example](data/rule-scopes/handcart.toml)
+
+Run `python3 scripts/audit_rule_scopes.py target/rule-scopes.json` to discover candidates. Review the source, applicable dates, physical qualifiers and the proposed handoff for each city. Record the decision, reason and reviewed fingerprints in `data/rule-scope-reviews.json`, then run the audit with `--check`. An `insufficient` decision records which fact the publication leaves open. After building the site, run `node scripts/audit-resolved-items.mjs dist YYYY-MM-DD target/resolved-items.json` to compare item cards across all jurisdictions at a fixed date. Repeat with the same sources and date after every change, including changes made during review.
+
 ## Run the release checks
 
 The repository pins Rust and its WebAssembly target in `rust-toolchain.toml`. With Rustup available, run the following from the repository root. The validator uses the committed municipal snapshots.

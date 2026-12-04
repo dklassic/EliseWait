@@ -1,0 +1,47 @@
+[facts]
+municipal-3d4c47bc7cbc6f4a7ed1 = ["family:tire", "part:outer"]
+
+[[scope]]
+area = "taipei"
+source_item = "municipal-1e046651c5063ab4c348"
+source_name = "廢汽車輪胎外胎、機車輪胎外胎、腳踏車輪胎外胎、廢輪胎"
+digests = ["e81231ae47adab3a451ae9a01af50d45be71ae7126745e7f11a82a4824854402"]
+requires = ["family:tire", "part:outer"]
+
+[[scope]]
+area = "nantou"
+source_item = "municipal-5870fb7642a6b7dd864a"
+source_name = "更換下來的充氣輪胎"
+digests = ["f4a20c888806cd17439b2882f22da2ee7565ce88105c3aa0228489a2e81e05f4"]
+requires = ["family:tire", "part:outer"]
+
+[[scope]]
+area = "kaohsiung"
+source_item = "municipal-c4927d73c7126af529a4"
+source_name = "輪胎"
+digests = ["4ec0a6145cd94d927c0535859ead4d5a6fd61129f65db40b985ea124f0fda7ef"]
+requires = ["family:tire", "part:outer"]
+
+[scope.determination]
+quote = "汽車、機車、腳踏車的廢輪胎"
+stream = "recycling"
+action_kind = "consult"
+official_status = "可回收"
+condition = "ordinary-vehicle"
+condition_names = { zh-Hant-TW = "一般汽車、機車或腳踏車外胎", en = "Ordinary car, motorcycle or bicycle outer tire" }
+
+[[scope]]
+area = "kaohsiung"
+source_item = "municipal-c4927d73c7126af529a4"
+source_name = "輪胎"
+digests = ["4ec0a6145cd94d927c0535859ead4d5a6fd61129f65db40b985ea124f0fda7ef"]
+requires = ["family:tire", "part:outer"]
+
+
+[scope.determination]
+quote = "不可回收： 特殊胎"
+stream = "check"
+action_kind = "consult"
+condition = "specialty-tire"
+condition_names = { zh-Hant-TW = "特殊胎", en = "Specialty tire" }
+official_status = "不可回收"

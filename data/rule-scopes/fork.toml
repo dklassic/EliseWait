@@ -1,0 +1,17 @@
+[facts]
+municipal-a4be583036b0cbc380e8 = ["family:fork", "material:plastic", "part:whole"]
+municipal-c2d259d7c66746ff3b9d = ["family:fork"]
+
+[[scope]]
+area = "taichung"
+source_item = "municipal-c2d259d7c66746ff3b9d"
+source_name = "叉子"
+digests = ["6ddf8fbbef394363d7e812834dbd07eac5d4df1fcf188d69d25d9cbce7d94cde"]
+requires = ["family:fork", "part:whole", "material:plastic"]
+
+[scope.determination]
+quote = "如屬塑膠、植物纖維、生物可分解材質為不可回收物品。"
+stream = "check"
+action_kind = "consult"
+official_status = "不可回收"
+instructions = { zh-Hant-TW = "臺中市將塑膠叉子列為不可回收。", en = "Taichung classifies plastic forks as non-recyclable." }

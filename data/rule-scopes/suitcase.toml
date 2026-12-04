@@ -1,0 +1,218 @@
+[facts]
+municipal-3ffbdf96e0b5036cb4f9 = ["family:suitcase", "material:plastic", "part:whole"]
+municipal-51003283e26d1f82b30d = ["construction:composite", "family:suitcase", "part:whole"]
+
+[[scope]]
+area = "hsinchu-city"
+source_kind = "guide"
+source_item = "suitcase"
+source_name = "其他可拆解部件的軟殼箱"
+digests = ["253893c9d49fe36fc6d6f2bd57d0b0e943d2d9772929d453519c72148208c566"]
+requires = ["construction:composite", "family:suitcase", "part:whole"]
+items = ["municipal-51003283e26d1f82b30d"]
+
+[[scope]]
+area = "hsinchu-city"
+source_kind = "guide"
+source_item = "suitcase"
+source_name = "布面及塑膠拉桿"
+digests = ["2ba9fe73297eaffcaeb3e43de4d22f958227281d809040cb3ac576b1652dca38"]
+requires = ["construction:composite", "family:suitcase", "part:whole"]
+items = ["municipal-51003283e26d1f82b30d"]
+
+[[scope]]
+area = "hsinchu-city"
+source_kind = "guide"
+source_item = "suitcase"
+source_name = "附金屬拉桿行李箱"
+digests = ["5a521b89b1f49e7a8af05da904cba382dcfbacfc8b3b9aee846320716bc91bb8"]
+requires = ["family:suitcase", "material:plastic", "part:whole"]
+items = ["municipal-3ffbdf96e0b5036cb4f9"]
+
+[[scope]]
+area = "hsinchu-city"
+source_kind = "guide"
+source_item = "suitcase"
+source_name = "附金屬拉桿行李箱"
+digests = ["5a521b89b1f49e7a8af05da904cba382dcfbacfc8b3b9aee846320716bc91bb8"]
+requires = ["construction:composite", "family:suitcase", "part:whole"]
+items = ["municipal-51003283e26d1f82b30d"]
+
+[[scope]]
+area = "lienchiang"
+source_kind = "guide"
+source_item = "suitcase"
+source_name = "複合材質塑膠行李箱"
+digests = ["3e3f9cfe2b93892919b6f44f18c9113ec29de11ab7b70fd34551c34beabfc8d8"]
+requires = ["family:suitcase", "material:plastic", "part:whole"]
+items = ["municipal-3ffbdf96e0b5036cb4f9"]
+
+[[scope]]
+area = "lienchiang"
+source_kind = "guide"
+source_item = "suitcase"
+source_name = "複合材質塑膠行李箱"
+digests = ["3e3f9cfe2b93892919b6f44f18c9113ec29de11ab7b70fd34551c34beabfc8d8"]
+requires = ["construction:composite", "family:suitcase", "part:whole"]
+items = ["municipal-51003283e26d1f82b30d"]
+
+[[scope]]
+area = "tainan"
+source_kind = "guide"
+source_item = "suitcase"
+source_name = "硬殼行李箱"
+digests = ["b75ea42d44ce99786606c0677ff5eddfb1240af158b8b13e940a17f229109a5a"]
+requires = ["family:suitcase", "material:plastic", "part:whole"]
+items = ["municipal-3ffbdf96e0b5036cb4f9"]
+
+[[scope]]
+area = "tainan"
+source_kind = "guide"
+source_item = "suitcase"
+source_name = "硬殼行李箱"
+digests = ["b75ea42d44ce99786606c0677ff5eddfb1240af158b8b13e940a17f229109a5a"]
+requires = ["construction:composite", "family:suitcase", "part:whole"]
+items = ["municipal-51003283e26d1f82b30d"]
+
+[[scope]]
+area = "tainan"
+source_kind = "guide"
+source_item = "suitcase"
+source_name = "軟殼布面行李箱"
+digests = ["246f05b6759d24015a81c4e6d1de1505b1f3cf40e26a098010119589c7fdd88e"]
+requires = ["construction:composite", "family:suitcase", "part:whole"]
+items = ["municipal-51003283e26d1f82b30d"]
+
+[[scope]]
+area = "taipei"
+source_kind = "authored"
+source_item = "suitcase"
+source_name = "行李箱"
+digests = ["3fd18e36a06777d61dd2de9ad9ab77c7474cf90ddfddefbb9d86ff7cf3b74862", "9e22ffd9b1a6706c4f6abd6da0e4b310be858e17bbb5641fe211e02e4bae4776"]
+requires = ["family:suitcase", "material:plastic", "part:whole"]
+items = ["municipal-3ffbdf96e0b5036cb4f9"]
+
+[[scope]]
+area = "taipei"
+source_kind = "authored"
+source_item = "suitcase"
+source_name = "行李箱"
+digests = ["3fd18e36a06777d61dd2de9ad9ab77c7474cf90ddfddefbb9d86ff7cf3b74862", "9e22ffd9b1a6706c4f6abd6da0e4b310be858e17bbb5641fe211e02e4bae4776"]
+requires = ["construction:composite", "family:suitcase", "part:whole"]
+items = ["municipal-51003283e26d1f82b30d"]
+
+[[scope]]
+area = "taoyuan"
+source_kind = "guide"
+source_item = "suitcase"
+source_name = "塑膠硬殼"
+digests = ["17986c9addaa5b6658fec00a768e314af23306f8462d81c47d427ee722f6942d"]
+requires = ["construction:composite", "family:suitcase", "part:whole"]
+items = ["municipal-51003283e26d1f82b30d"]
+
+[[scope]]
+area = "taoyuan"
+source_kind = "guide"
+source_item = "suitcase"
+source_name = "布面軟殼"
+digests = ["a53145c94e557baa2f86095058d91ce99d88716fb956c4a4eacfdca79217184a"]
+requires = ["construction:composite", "family:suitcase", "part:whole"]
+items = ["municipal-51003283e26d1f82b30d"]
+
+[[scope]]
+area = "miaoli"
+source_item = "municipal-3de2a54d10b5f358ab55"
+source_name = "單一行李箱（單一行李箱）"
+digests = ["511032bdb65beaacc314b228afdb4813b101c42cfc1059820dd330bec293a0ec"]
+requires = ["family:suitcase", "material:plastic", "part:whole"]
+
+[scope.determination]
+quote = "每只行李箱可交資源回收車"
+stream = "recycling"
+action_kind = "pickup"
+pickup_stream = "recycling"
+
+[[scope]]
+area = "miaoli"
+source_item = "municipal-3de2a54d10b5f358ab55"
+source_name = "單一行李箱（單一行李箱）"
+digests = ["511032bdb65beaacc314b228afdb4813b101c42cfc1059820dd330bec293a0ec"]
+requires = ["construction:composite", "family:suitcase", "part:whole"]
+
+[scope.determination]
+quote = "每只行李箱可交資源回收車"
+stream = "recycling"
+action_kind = "pickup"
+pickup_stream = "recycling"
+
+[[scope]]
+area = "changhua"
+source_item = "suitcase"
+source_name = "行李箱"
+digests = ["6016547278bf9354e1e81cc3d6504ced140262d6398e3ff2b66f0fb5de756513"]
+requires = ["family:suitcase", "part:whole", "construction:composite"]
+
+[[scope]]
+area = "changhua"
+source_item = "suitcase"
+source_name = "行李箱"
+digests = ["6016547278bf9354e1e81cc3d6504ced140262d6398e3ff2b66f0fb5de756513"]
+requires = ["family:suitcase", "part:whole", "material:plastic"]
+
+[[scope]]
+area = "taichung"
+source_item = "suitcase"
+source_name = "旅行箱"
+digests = ["2d9e05aba7164027b5008a6a2bbd3be03fb08e83dc9beb8214d6f90e9651ab77"]
+requires = ["family:suitcase", "part:whole", "construction:composite"]
+
+[scope.determination]
+quote = "使用功能正常之二手物品分類打包後逕送二手物品展售中心"
+stream = "recycling"
+action_kind = "consult"
+condition = "reusable"
+condition_names = { zh-Hant-TW = "乾淨、完整且可再使用", en = "Clean, intact and reusable" }
+
+[[scope]]
+area = "taichung"
+source_item = "suitcase"
+source_name = "旅行箱"
+digests = ["2d9e05aba7164027b5008a6a2bbd3be03fb08e83dc9beb8214d6f90e9651ab77"]
+requires = ["family:suitcase", "part:whole", "construction:composite"]
+
+[scope.determination]
+quote = "旅行箱已破損不堪使用者，請以一般垃圾處理，交付垃圾車收運"
+stream = "general"
+action_kind = "pickup"
+pickup_stream = "general"
+condition = "unusable"
+condition_names = { zh-Hant-TW = "已破損且無法再使用", en = "Damaged and unusable" }
+
+[[scope]]
+area = "taichung"
+source_item = "suitcase"
+source_name = "旅行箱"
+digests = ["2d9e05aba7164027b5008a6a2bbd3be03fb08e83dc9beb8214d6f90e9651ab77"]
+requires = ["family:suitcase", "part:whole", "material:plastic"]
+
+[scope.determination]
+quote = "使用功能正常之二手物品分類打包後逕送二手物品展售中心"
+stream = "recycling"
+action_kind = "consult"
+condition = "reusable"
+condition_names = { zh-Hant-TW = "乾淨、完整且可再使用", en = "Clean, intact and reusable" }
+
+[[scope]]
+area = "taichung"
+source_item = "suitcase"
+source_name = "旅行箱"
+digests = ["2d9e05aba7164027b5008a6a2bbd3be03fb08e83dc9beb8214d6f90e9651ab77"]
+requires = ["family:suitcase", "part:whole", "material:plastic"]
+
+[scope.determination]
+quote = "旅行箱已破損不堪使用者，請以一般垃圾處理，交付垃圾車收運"
+stream = "general"
+action_kind = "pickup"
+pickup_stream = "general"
+condition = "unusable"
+condition_names = { zh-Hant-TW = "已破損且無法再使用", en = "Damaged and unusable" }

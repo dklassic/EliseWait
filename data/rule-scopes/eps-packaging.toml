@@ -1,0 +1,261 @@
+[facts]
+municipal-40a144faf5ea6aa88212 = ["condition:dirty", "family:eps-packaging", "material:expanded-polystyrene", "part:whole"]
+municipal-725e639384cf7ea59e9f = ["condition:clean", "family:eps-packaging", "material:expanded-polystyrene", "part:whole"]
+packing-foam = ["family:eps-packaging", "material:expanded-polystyrene", "part:whole"]
+
+[[scope]]
+area = "taitung"
+source_item = "municipal-af95345b7d6868c38d4a"
+source_name = "臺東市的塑膠袋或保麗龍"
+digests = ["3b05557d2aa282c0177f921f1c85a8eb5b1e46e7602850dbe37b22a8483d6718"]
+requires = ["family:eps-packaging", "part:whole", "condition:dirty", "material:expanded-polystyrene"]
+
+[scope.determination]
+quote = "無法清乾淨的保麗龍，不可混入回收"
+stream = "check"
+action_kind = "consult"
+official_status = "不可回收"
+condition = "still-soiled"
+condition_names = { zh-Hant-TW = "清潔後仍髒污", en = "Still soiled after cleaning" }
+
+[[scope]]
+area = "taitung"
+source_item = "municipal-af95345b7d6868c38d4a"
+source_name = "臺東市的塑膠袋或保麗龍"
+digests = ["3b05557d2aa282c0177f921f1c85a8eb5b1e46e7602850dbe37b22a8483d6718"]
+requires = ["condition:clean", "family:eps-packaging", "material:expanded-polystyrene", "part:whole"]
+
+[scope.determination]
+quote = "乾淨塑膠袋、保麗龍可交回收車"
+stream = "recycling"
+action_kind = "pickup"
+pickup_stream = "recycling"
+
+[[scope]]
+area = "new-taipei"
+source_item = "packing-foam"
+source_name = "包裝用保麗龍"
+digests = ["a19843dc3681638a835c81d8f6639287715b437e2c50a3cd7d3d618cb8fc17f7"]
+requires = ["family:eps-packaging", "part:whole", "condition:dirty", "material:expanded-polystyrene"]
+
+[scope.determination]
+quote = "若沾染髒污請裝專用垃圾袋丟垃圾車"
+stream = "general"
+action_kind = "pickup"
+pickup_stream = "general"
+instructions = { zh-Hant-TW = "髒污的包裝保麗龍請裝新北市專用垃圾袋交垃圾車。", en = "Put soiled foam packaging in a designated New Taipei garbage bag and give it to the garbage truck." }
+
+[[scope]]
+area = "keelung"
+source_item = "municipal-dc6452066c78dcb8d8d1"
+source_name = "塑膠袋或保麗龍包材"
+digests = ["9b28daf98d54aa8c03ab20d7fd02ba13c2f68f6cbb09eb66b7a7b54e06417446"]
+requires = ["condition:clean", "family:eps-packaging", "material:expanded-polystyrene", "part:whole"]
+
+[scope.determination]
+quote = "乾淨塑膠袋、包裝用保麗龍可交回收車"
+stream = "recycling"
+action_kind = "pickup"
+pickup_stream = "recycling"
+
+[[scope]]
+area = "keelung"
+source_item = "municipal-dc6452066c78dcb8d8d1"
+source_name = "塑膠袋或保麗龍包材"
+digests = ["9b28daf98d54aa8c03ab20d7fd02ba13c2f68f6cbb09eb66b7a7b54e06417446"]
+requires = ["condition:dirty", "family:eps-packaging", "material:expanded-polystyrene", "part:whole"]
+
+[scope.determination]
+quote = "保麗龍先去除膠帶與髒污"
+stream = "recycling"
+action_kind = "pickup"
+pickup_stream = "recycling"
+instructions = {zh-Hant-TW = "先去除膠帶及髒污，再交回收車。", en = "Remove tape and dirt before giving the foam to the recycling crew."}
+condition = "cleaned"
+condition_names = { zh-Hant-TW = "已去除膠帶及髒污", en = "Tape and dirt removed" }
+
+[[scope]]
+area = "keelung"
+source_item = "municipal-dc6452066c78dcb8d8d1"
+source_name = "塑膠袋或保麗龍包材"
+digests = ["9b28daf98d54aa8c03ab20d7fd02ba13c2f68f6cbb09eb66b7a7b54e06417446"]
+requires = ["condition:dirty", "family:eps-packaging", "material:expanded-polystyrene", "part:whole"]
+
+[scope.determination]
+quote = "保麗龍先去除膠帶與髒污"
+stream = "check"
+action_kind = "consult"
+condition = "still-soiled"
+condition_names = { zh-Hant-TW = "仍有髒污且無法清除", en = "Still soiled after cleaning" }
+instructions = { zh-Hant-TW = "基隆市的回收說明要求先去除髒污。若無法清除，請先向清潔隊確認交付方式。", en = "Keelung requires foam to be clean for recycling. Ask the cleaning team how to hand it over if the dirt cannot be removed." }
+
+[[scope]]
+area = "kinmen"
+source_item = "municipal-ff2de0d7b085568f9a8a"
+source_name = "塑膠瓶、托盤、蛋盒與泡殼"
+digests = ["dfd556d47dd124e09dea1f5ecffe6dad82cc4a6fdb3b7f48a0d3168236edb8b4"]
+requires = ["condition:clean", "family:eps-packaging", "material:expanded-polystyrene", "part:whole"]
+
+[scope.determination]
+quote = "也收塑膠托盤、泡殼及緩衝用保麗龍"
+stream = "recycling"
+action_kind = "consult"
+
+[[scope]]
+area = "kaohsiung"
+source_item = "municipal-4bf4c4477b4829185949"
+source_name = "保麗龍"
+digests = ["a515b5551c8654d93142d9ce68331920f5a11f577506027dec436e1d19ab1261"]
+requires = ["family:eps-packaging", "material:expanded-polystyrene", "part:whole"]
+items = ["packing-foam"]
+
+[scope.determination]
+quote = "以清水略為沖洗或擦拭後回收"
+stream = "recycling"
+action_kind = "consult"
+instructions = { zh-Hant-TW = "可清潔的包裝保麗龍請去除膠膜、膠帶與釘針，略為沖洗或擦拭後分類回收。", en = "Remove film, tape and staples from cleanable EPS packaging, then rinse or wipe it before recycling." }
+condition = "cleanable"
+condition_names = { zh-Hant-TW = "乾淨或可洗淨", en = "Clean or cleanable" }
+
+[[scope]]
+area = "kaohsiung"
+source_item = "municipal-4bf4c4477b4829185949"
+source_name = "保麗龍"
+digests = ["a515b5551c8654d93142d9ce68331920f5a11f577506027dec436e1d19ab1261"]
+requires = ["family:eps-packaging", "material:expanded-polystyrene", "part:whole"]
+items = ["packing-foam"]
+
+[scope.determination]
+quote = "保麗龍上如附著許多油污、青苔、泥土者無法回收，請直接送上垃圾車。"
+stream = "general"
+action_kind = "pickup"
+pickup_stream = "general"
+official_status = "不可回收"
+instructions = { zh-Hant-TW = "附著許多油污、青苔或泥土的包裝保麗龍請交垃圾車。", en = "Give EPS packaging heavily contaminated with oil, moss or soil to the garbage truck." }
+condition = "heavily-soiled"
+condition_names = { zh-Hant-TW = "附著大量油污、青苔或泥土", en = "Heavily contaminated with oil, moss or soil" }
+
+[[scope]]
+area = "kaohsiung"
+source_item = "municipal-4bf4c4477b4829185949"
+source_name = "保麗龍"
+digests = ["a515b5551c8654d93142d9ce68331920f5a11f577506027dec436e1d19ab1261"]
+requires = ["family:eps-packaging", "material:expanded-polystyrene", "part:whole", "condition:dirty"]
+
+[scope.determination]
+quote = "以清水略為沖洗或擦拭後回收"
+stream = "recycling"
+action_kind = "consult"
+instructions = { zh-Hant-TW = "可清潔的包裝保麗龍請去除膠膜、膠帶與釘針，略為沖洗或擦拭後分類回收。", en = "Remove film, tape and staples from cleanable EPS packaging, then rinse or wipe it before recycling." }
+condition = "cleanable"
+condition_names = { zh-Hant-TW = "乾淨或可洗淨", en = "Clean or cleanable" }
+
+[[scope]]
+area = "kaohsiung"
+source_item = "municipal-4bf4c4477b4829185949"
+source_name = "保麗龍"
+digests = ["a515b5551c8654d93142d9ce68331920f5a11f577506027dec436e1d19ab1261"]
+requires = ["family:eps-packaging", "material:expanded-polystyrene", "part:whole", "condition:dirty"]
+
+[scope.determination]
+quote = "保麗龍上如附著許多油污、青苔、泥土者無法回收，請直接送上垃圾車。"
+stream = "general"
+action_kind = "pickup"
+pickup_stream = "general"
+official_status = "不可回收"
+instructions = { zh-Hant-TW = "附著許多油污、青苔或泥土的包裝保麗龍請交垃圾車。", en = "Give EPS packaging heavily contaminated with oil, moss or soil to the garbage truck." }
+condition = "heavily-soiled"
+condition_names = { zh-Hant-TW = "附著大量油污、青苔或泥土", en = "Heavily contaminated with oil, moss or soil" }
+
+[[scope]]
+area = "kaohsiung"
+source_item = "municipal-4bf4c4477b4829185949"
+source_name = "保麗龍"
+digests = ["a515b5551c8654d93142d9ce68331920f5a11f577506027dec436e1d19ab1261"]
+requires = ["family:eps-packaging", "material:expanded-polystyrene", "part:whole", "condition:clean"]
+
+[scope.determination]
+quote = "以清水略為沖洗或擦拭後回收"
+stream = "recycling"
+action_kind = "consult"
+instructions = { zh-Hant-TW = "可清潔的包裝保麗龍請去除膠膜、膠帶與釘針，略為沖洗或擦拭後分類回收。", en = "Remove film, tape and staples from cleanable EPS packaging, then rinse or wipe it before recycling." }
+
+[[scope]]
+area = "pingtung"
+source_item = "municipal-214e78aedf2b6d87893d"
+source_name = "保麗龍生鮮托盤或電器緩衝材"
+digests = ["417febbf3dbeae7b67ceb27d2626fed056177e2caac29cd7aa48ec3b34dfa341"]
+requires = ["condition:clean", "family:eps-packaging", "material:expanded-polystyrene", "part:whole"]
+
+[scope.determination]
+quote = "容器與包裝緩衝材分開回收"
+stream = "recycling"
+action_kind = "consult"
+
+[[scope]]
+area = "lienchiang"
+source_item = "municipal-3fcc39928fa287f80b32"
+source_name = "保麗龍與水果網套"
+digests = ["a99b7bcaab1398a8de24ee3c5c88f52009110cfa0c3dc39a8e686e9a80ee1d53"]
+requires = ["condition:clean", "family:eps-packaging", "material:expanded-polystyrene", "part:whole"]
+
+[scope.determination]
+quote = "縣表收乾淨的包裝保麗龍"
+stream = "recycling"
+action_kind = "consult"
+
+[[scope]]
+area = "taoyuan"
+source_kind = "guide"
+source_item = "packing-foam"
+source_name = "乾淨保麗龍包材或餐盤"
+digests = ["5a13f99297580655ca4ff629ad9e915e0cabeee819d4b2821692b7cd681d04f2"]
+requires = ["condition:clean", "family:eps-packaging", "material:expanded-polystyrene", "part:whole"]
+
+[[scope]]
+area = "changhua"
+source_item = "packing-foam"
+source_name = "包裝保麗龍"
+digests = ["8c496bf7ad98d30e3f7c76e79345e00d1246883d51db6d0099a8fc5b13434fce"]
+requires = ["family:eps-packaging", "part:whole", "condition:clean", "material:expanded-polystyrene"]
+
+[[scope]]
+area = "hsinchu-city"
+source_item = "packing-foam"
+source_name = "防震保麗龍包材"
+digests = ["f8fbf44bcc545c1397d701c9010b32527a5368aa09a149c3f06aa4761ee3cacc"]
+requires = ["family:eps-packaging", "part:whole", "condition:clean", "material:expanded-polystyrene"]
+
+[scope.determination]
+quote = "將少量乾淨的家戶保麗龍包材交回收車"
+stream = "recycling"
+action_kind = "pickup"
+pickup_stream = "recycling"
+
+[[scope]]
+area = "new-taipei"
+source_item = "packing-foam"
+source_name = "乾淨保麗龍"
+digests = ["a19843dc3681638a835c81d8f6639287715b437e2c50a3cd7d3d618cb8fc17f7"]
+requires = ["family:eps-packaging", "part:whole", "condition:clean", "material:expanded-polystyrene"]
+
+[[scope]]
+area = "taichung"
+source_item = "packing-foam"
+source_name = "包裝用保麗龍"
+digests = ["3bab684eaef433188db8f9e12a6c16a9deff95fe69474497d3fee61d037700c0"]
+requires = ["family:eps-packaging", "part:whole", "condition:clean", "material:expanded-polystyrene"]
+
+[[scope]]
+area = "tainan"
+source_item = "packing-foam"
+source_name = "保麗龍包裝材"
+digests = ["2e7495cf8b68587dc15e019d28b3eb0ec7f6ad6409ddf96e4402147cc3d5d93f"]
+requires = ["family:eps-packaging", "part:whole", "condition:clean", "material:expanded-polystyrene"]
+
+[[scope]]
+area = "taipei"
+source_item = "packing-foam"
+source_name = "乾淨保麗龍"
+digests = ["c41f4f0b1469df0bc16a377ea959ac79d19a6cb1ede333be682ad790848883ba"]
+requires = ["family:eps-packaging", "part:whole", "condition:clean", "material:expanded-polystyrene"]

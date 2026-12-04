@@ -1,0 +1,9 @@
+[facts]
+municipal-b12432de8ba7f7b689ec = ["construction:disposable", "family:face-mask"]
+
+[[scope]]
+area = "taipei"
+source_item = "ntpc-disposable-or-cloth-face-mask"
+source_name = "口罩"
+digests = ["9fd14e92acb4758b83d311a1e23131e43a9facdae303186599d5264285e6bb24"]
+requires = ["construction:disposable", "family:face-mask"]

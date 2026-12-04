@@ -1,0 +1,586 @@
+[facts]
+municipal-16e8c9c5457514f157df = ["condition:dirty", "family:plastic-bag", "material:plastic"]
+municipal-218531cdf3dbe64f63be = ["condition:clean", "family:plastic-bag", "material:plastic", "part:whole"]
+municipal-8fabfb97364896c268c4 = ["condition:clean", "construction:single-material", "family:plastic-bag", "material:plastic", "part:whole"]
+municipal-f657acfdcc1aa02bd790 = ["construction:single-material", "family:plastic-bag", "material:plastic", "part:whole"]
+ntpc-laminated-plastic-bag-with-foil-or-paper = ["construction:laminated", "family:plastic-bag"]
+
+[[scope]]
+area = "lienchiang"
+source_item = "municipal-7476146dc56cc87d530c"
+source_name = "南竿乾淨塑膠袋（乾淨單一材質）"
+digests = ["cd0315b185bc6878f04c8b791b4dd6cb43ec3654a0d74509ccfe2be7b79c0888"]
+requires = ["condition:clean", "construction:single-material", "family:plastic-bag", "material:plastic", "part:whole"]
+
+[scope.determination]
+quote = "縣表列乾淨塑膠袋由南竿先行回收。"
+stream = "recycling"
+action_kind = "pickup"
+pickup_stream = "recycling"
+
+[[scope]]
+area = "tainan"
+source_item = "municipal-b24d433f5769d5c17802"
+source_name = "塑膠袋或有鋁箔內層的袋子（乾淨單一材質）"
+digests = ["a337b42a831b42ab7d9f21033a5ac7aeb32edccdbcdee30e24cb802c1d98d909"]
+requires = ["condition:clean", "construction:single-material", "family:plastic-bag", "material:plastic", "part:whole"]
+
+[scope.determination]
+quote = "乾淨塑膠袋清空後攤平或打結，集中成一袋交回收車。"
+stream = "recycling"
+action_kind = "pickup"
+pickup_stream = "recycling"
+
+[[scope]]
+area = "tainan"
+source_item = "municipal-b24d433f5769d5c17802"
+source_name = "塑膠袋或有鋁箔內層的袋子（乾淨單一材質）"
+digests = ["a337b42a831b42ab7d9f21033a5ac7aeb32edccdbcdee30e24cb802c1d98d909"]
+requires = ["construction:laminated", "family:plastic-bag"]
+
+[scope.determination]
+quote = "內層有鋁箔等複合材質的袋子請勿混入"
+stream = "check"
+action_kind = "consult"
+official_status = "不可回收"
+
+[[scope]]
+area = "new-taipei"
+source_kind = "authored"
+source_item = "plastic-bag"
+source_name = "塑膠購物袋"
+digests = ["1bad6a0bf95c4cd1c9ffe6ebdcc93889ce9c8896495b223f8a7eb70975e9c0a1", "4b3c6ee9a8178a30cd1e9eccabcb3dbfd72cbbdd8a0b8cf38e02ef9bd6f20e42"]
+items = ["municipal-f657acfdcc1aa02bd790"]
+requires = ["family:plastic-bag", "construction:single-material", "material:plastic"]
+
+[[scope]]
+area = "taoyuan"
+source_kind = "authored"
+source_item = "plastic-bag"
+source_name = "塑膠購物袋"
+digests = ["05a55f1e95c03731e202abbe0fccd39df108a3e5c187a2a92ad308edd1ca5c94"]
+items = ["municipal-f657acfdcc1aa02bd790"]
+requires = ["family:plastic-bag", "construction:single-material", "material:plastic"]
+
+[[scope]]
+area = "hsinchu-city"
+source_kind = "guide"
+source_item = "plastic-bag"
+source_name = "乾淨塑膠袋"
+digests = ["47dee23bdfea6c5d79522e1cdd30a3c68e5063dc1bd3ff6f0d6076a290b4d30c"]
+requires = ["construction:single-material", "family:plastic-bag", "material:plastic", "part:whole"]
+items = ["municipal-f657acfdcc1aa02bd790"]
+
+[[scope]]
+area = "hsinchu-city"
+source_kind = "guide"
+source_item = "plastic-bag"
+source_name = "沾油或髒污的塑膠袋"
+digests = ["a6836146a86eade09e91241b548f50572f1fda1d5f367682a9c567da8abc53ad"]
+requires = ["construction:single-material", "family:plastic-bag", "material:plastic", "part:whole"]
+items = ["municipal-f657acfdcc1aa02bd790"]
+
+[[scope]]
+area = "hsinchu-county"
+source_kind = "guide"
+source_item = "plastic-bag"
+source_name = "乾淨塑膠袋"
+digests = ["893f7dd5556acbbfb434d71055020e0015c56b092f1584dd841bcbf42e87fcd9"]
+requires = ["construction:single-material", "family:plastic-bag", "material:plastic", "part:whole"]
+items = ["municipal-f657acfdcc1aa02bd790"]
+
+[[scope]]
+area = "hsinchu-county"
+source_kind = "guide"
+source_item = "plastic-bag"
+source_name = "沾油或髒污的塑膠袋"
+digests = ["329c4f67e2b4d8970eb2a3731e7f5d692c5d9f21ee0d4adcb88884626e9f9fb2"]
+requires = ["construction:single-material", "family:plastic-bag", "material:plastic", "part:whole"]
+items = ["municipal-f657acfdcc1aa02bd790"]
+
+[[scope]]
+area = "keelung"
+source_kind = "guide"
+source_item = "plastic-bag"
+source_name = "乾淨塑膠袋"
+digests = ["79be41cb2b001c0b306dca838b9e5b78fb662e54fce784100f3b53aecda5ceda"]
+requires = ["construction:single-material", "family:plastic-bag", "material:plastic", "part:whole"]
+items = ["municipal-f657acfdcc1aa02bd790"]
+
+[[scope]]
+area = "keelung"
+source_kind = "guide"
+source_item = "plastic-bag"
+source_name = "沾油或髒污的塑膠袋"
+digests = ["b8cf7e080f7af082cff85692611c0f6c2dc14121866f55558fe97480e678e78b"]
+requires = ["construction:single-material", "family:plastic-bag", "material:plastic", "part:whole"]
+items = ["municipal-f657acfdcc1aa02bd790"]
+
+[[scope]]
+area = "kinmen"
+source_kind = "guide"
+source_item = "plastic-bag"
+source_name = "乾淨塑膠袋"
+digests = ["71938461373b00582699bf349efc891846905a71128277fe633ff92bedc8acdf"]
+requires = ["construction:single-material", "family:plastic-bag", "material:plastic", "part:whole"]
+items = ["municipal-f657acfdcc1aa02bd790"]
+
+[[scope]]
+area = "lienchiang"
+source_kind = "guide"
+source_item = "plastic-bag"
+source_name = "南竿乾淨塑膠袋"
+digests = ["db63305898aaab44e0357554776cfa8ee59b23866fedacd972f79e936efa1bc1"]
+requires = ["construction:single-material", "family:plastic-bag", "material:plastic", "part:whole"]
+items = ["municipal-f657acfdcc1aa02bd790"]
+
+[[scope]]
+area = "nantou"
+source_kind = "guide"
+source_item = "plastic-bag"
+source_name = "乾淨塑膠袋"
+digests = ["ae9eceb9bce383d1f5698b0bddd41f313212e1ed04fe4141ea3bfd8e7e5d6927"]
+requires = ["construction:single-material", "family:plastic-bag", "material:plastic", "part:whole"]
+items = ["municipal-f657acfdcc1aa02bd790"]
+
+[[scope]]
+area = "nantou"
+source_kind = "guide"
+source_item = "plastic-bag"
+source_name = "沾油或髒污的塑膠袋"
+digests = ["3734dbe22f1317acf7d77caff207ed484d62b1848f6434e76279450c6f3f7dac"]
+requires = ["construction:single-material", "family:plastic-bag", "material:plastic", "part:whole"]
+items = ["municipal-f657acfdcc1aa02bd790"]
+
+[[scope]]
+area = "penghu"
+source_kind = "guide"
+source_item = "plastic-bag"
+source_name = "乾淨塑膠袋"
+digests = ["9a32e93be1236241e521be31a0260fa31a1af2f40322316e3f450a4468e188b9"]
+requires = ["construction:single-material", "family:plastic-bag", "material:plastic", "part:whole"]
+items = ["municipal-f657acfdcc1aa02bd790"]
+
+[[scope]]
+area = "pingtung"
+source_kind = "guide"
+source_item = "plastic-bag"
+source_name = "乾淨單一材質塑膠袋"
+digests = ["81a030ecd669a5df7383384e3ff421539bdbb8aa09216536f88913c1c1cb55c2"]
+requires = ["construction:single-material", "family:plastic-bag", "material:plastic", "part:whole"]
+items = ["municipal-f657acfdcc1aa02bd790"]
+
+[[scope]]
+area = "pingtung"
+source_kind = "guide"
+source_item = "plastic-bag"
+source_name = "髒污或複合塑膠袋"
+digests = ["b52a61d8189e068968c0855df37c5e1b048170e32bf9d22bf491bd85041df579"]
+requires = ["construction:single-material", "family:plastic-bag", "material:plastic", "part:whole"]
+items = ["municipal-f657acfdcc1aa02bd790"]
+
+[[scope]]
+area = "tainan"
+source_kind = "guide"
+source_item = "plastic-bag"
+source_name = "塑膠袋或有鋁箔內層的袋子"
+digests = ["0eff3ea04215e4139ee7522aeb3b30f06b4cb212f51b410184da15d21aaf7994"]
+requires = ["construction:single-material", "family:plastic-bag", "material:plastic", "part:whole"]
+items = ["municipal-f657acfdcc1aa02bd790"]
+
+[[scope]]
+area = "tainan"
+source_kind = "guide"
+source_item = "plastic-bag"
+source_name = "髒污或複合包裝袋"
+digests = ["eed5993aba8526b2a5e11efd01b21932b9cd0546af6b28988543e247af6d2b51"]
+requires = ["construction:single-material", "family:plastic-bag", "material:plastic", "part:whole"]
+items = ["municipal-f657acfdcc1aa02bd790"]
+
+[[scope]]
+area = "taitung"
+source_kind = "guide"
+source_item = "plastic-bag"
+source_name = "乾淨的單一材質塑膠袋"
+digests = ["edeeb0956f442755fd3c816987f3cb459501d1f6f2290f79a3f932f67be089c0"]
+requires = ["construction:single-material", "family:plastic-bag", "material:plastic", "part:whole"]
+items = ["municipal-f657acfdcc1aa02bd790"]
+
+[[scope]]
+area = "yilan"
+source_kind = "guide"
+source_item = "plastic-bag"
+source_name = "乾淨塑膠袋"
+digests = ["64184f8d40a51e87750f293aa36e8686c82a305e30ba54b886ac919bfb6378e3"]
+requires = ["construction:single-material", "family:plastic-bag", "material:plastic", "part:whole"]
+items = ["municipal-f657acfdcc1aa02bd790"]
+
+[[scope]]
+area = "yilan"
+source_kind = "guide"
+source_item = "plastic-bag"
+source_name = "沾油或髒污的塑膠袋"
+digests = ["5c22dc1079b8cefb9239b731ca1c9d568817d6f55643953669151d4017e9f81e"]
+requires = ["construction:single-material", "family:plastic-bag", "material:plastic", "part:whole"]
+items = ["municipal-f657acfdcc1aa02bd790"]
+
+[[scope]]
+area = "yunlin"
+source_kind = "guide"
+source_item = "plastic-bag"
+source_name = "褒忠鄉的乾淨 PE 或 PP 購物袋"
+digests = ["87e4bd6d55f36b583393db5aa0dfd37dd7cff90fe00c5392da82961221f1398b"]
+requires = ["construction:single-material", "family:plastic-bag", "material:plastic", "part:whole"]
+items = ["municipal-f657acfdcc1aa02bd790"]
+
+[[scope]]
+area = "keelung"
+source_item = "municipal-dc6452066c78dcb8d8d1"
+source_name = "塑膠袋或保麗龍包材"
+digests = ["9b28daf98d54aa8c03ab20d7fd02ba13c2f68f6cbb09eb66b7a7b54e06417446"]
+requires = ["condition:clean", "family:plastic-bag", "material:plastic", "part:whole"]
+
+[scope.determination]
+quote = "乾淨塑膠袋、包裝用保麗龍可交回收車"
+stream = "recycling"
+action_kind = "pickup"
+pickup_stream = "recycling"
+
+[[scope]]
+area = "pingtung"
+source_item = "municipal-d60909c8ca416ff67aff"
+source_name = "髒污或複合塑膠袋（髒污或複合材質）"
+digests = ["688ffbe8868e0df66f6c582c762472b1cc2d32336f3d3b6e31edca098ad45e35"]
+requires = ["condition:dirty", "family:plastic-bag", "material:plastic"]
+
+[scope.determination]
+quote = "皆不符回收條件，裝一般垃圾袋"
+stream = "general"
+action_kind = "consult"
+
+[[scope]]
+area = "pingtung"
+source_item = "municipal-d60909c8ca416ff67aff"
+source_name = "髒污或複合塑膠袋（髒污或複合材質）"
+digests = ["688ffbe8868e0df66f6c582c762472b1cc2d32336f3d3b6e31edca098ad45e35"]
+requires = ["construction:laminated", "family:plastic-bag"]
+
+[scope.determination]
+quote = "皆不符回收條件，裝一般垃圾袋"
+stream = "general"
+action_kind = "consult"
+
+[[scope]]
+area = "tainan"
+source_item = "municipal-d60909c8ca416ff67aff"
+source_name = "髒污或複合包裝袋（髒污或複合材質）"
+digests = ["cc33c2ae18f74c27f2da1b314f470f949bc04efaba006f63b89e38c3c7fbd838"]
+requires = ["condition:dirty", "family:plastic-bag", "material:plastic"]
+
+[scope.determination]
+quote = "油污塑膠袋與鋁箔複合食品袋均排除在塑膠袋回收外，請當一般垃圾"
+stream = "general"
+action_kind = "consult"
+
+[[scope]]
+area = "kaohsiung"
+source_item = "municipal-bc0fe1d22407d6ff894d"
+source_name = "保麗龍、塑膠袋"
+digests = ["e555827fd2bdd5a46e25a1bc9e88a2731fdb5c7b2e4553a08b00b80cf04fa649"]
+requires = ["condition:dirty", "family:plastic-bag", "material:plastic"]
+
+[[scope]]
+area = "kaohsiung"
+source_item = "municipal-bc0fe1d22407d6ff894d"
+source_name = "保麗龍、塑膠袋"
+digests = ["e555827fd2bdd5a46e25a1bc9e88a2731fdb5c7b2e4553a08b00b80cf04fa649"]
+requires = ["condition:clean", "family:plastic-bag", "material:plastic"]
+
+[scope.determination]
+quote = "乾淨塑膠袋不分顏色可回收"
+stream = "recycling"
+action_kind = "consult"
+
+[[scope]]
+area = "kaohsiung"
+source_item = "municipal-bc0fe1d22407d6ff894d"
+source_name = "保麗龍、塑膠袋"
+digests = ["e555827fd2bdd5a46e25a1bc9e88a2731fdb5c7b2e4553a08b00b80cf04fa649"]
+requires = ["construction:single-material", "family:plastic-bag", "material:plastic"]
+
+[[scope]]
+area = "chiayi-city"
+source_item = "municipal-bccf4792381db1967194"
+source_name = "氣泡紙、保麗龍包裝與乾淨塑膠袋"
+digests = ["0b2a041e4f388febcba2cf7416678766c2ed3e732156822e2792a6c19b5603c8"]
+requires = ["construction:single-material", "family:plastic-bag", "material:plastic"]
+
+[[scope]]
+area = "chiayi-city"
+source_item = "municipal-8fabfb97364896c268c4"
+source_name = "乾淨的單一材質塑膠袋（乾淨單一材質）"
+digests = ["9c1f5ad6f9684c07f61818b26be1b0a17f478881f923c55e5cc508a5aed82b19"]
+requires = ["family:plastic-bag", "material:plastic", "construction:single-material"]
+items = ["municipal-f657acfdcc1aa02bd790"]
+
+[scope.determination]
+quote = "清空後集中乾淨單一材質塑膠袋，交回收車"
+condition = "clean"
+condition_names = { zh-Hant-TW = "乾淨且已清空", en = "Clean and empty" }
+stream = "recycling"
+action_kind = "pickup"
+pickup_stream = "recycling"
+
+[[scope]]
+area = "changhua"
+source_kind = "guide"
+source_item = "plastic-bag"
+source_name = "乾淨塑膠袋"
+digests = ["540b59d952e8e52467972528a60f81a1db3abcdcecb4dd650da34f3fa28e1ae6"]
+requires = ["condition:clean", "construction:single-material", "family:plastic-bag", "material:plastic", "part:whole"]
+items = ["municipal-8fabfb97364896c268c4"]
+
+[[scope]]
+area = "changhua"
+source_kind = "guide"
+source_item = "plastic-bag"
+source_name = "乾淨塑膠袋"
+digests = ["540b59d952e8e52467972528a60f81a1db3abcdcecb4dd650da34f3fa28e1ae6"]
+requires = ["condition:clean", "family:plastic-bag", "material:plastic", "part:whole"]
+items = ["municipal-218531cdf3dbe64f63be"]
+
+[[scope]]
+area = "changhua"
+source_kind = "guide"
+source_item = "plastic-bag"
+source_name = "乾淨塑膠袋"
+digests = ["540b59d952e8e52467972528a60f81a1db3abcdcecb4dd650da34f3fa28e1ae6"]
+requires = ["construction:single-material", "family:plastic-bag", "material:plastic", "part:whole"]
+items = ["municipal-f657acfdcc1aa02bd790"]
+
+[[scope]]
+area = "changhua"
+source_kind = "guide"
+source_item = "plastic-bag"
+source_name = "單一材質、乾燥或僅沾清水"
+digests = ["37a115d22b49c35cea0fd31e125f9d7b12a6ea8914af2f616fa1402bcd6cf77f"]
+requires = ["condition:clean", "construction:single-material", "family:plastic-bag", "material:plastic", "part:whole"]
+items = ["municipal-8fabfb97364896c268c4"]
+
+[[scope]]
+area = "changhua"
+source_kind = "guide"
+source_item = "plastic-bag"
+source_name = "單一材質、乾燥或僅沾清水"
+digests = ["37a115d22b49c35cea0fd31e125f9d7b12a6ea8914af2f616fa1402bcd6cf77f"]
+requires = ["condition:clean", "family:plastic-bag", "material:plastic", "part:whole"]
+items = ["municipal-218531cdf3dbe64f63be"]
+
+[[scope]]
+area = "changhua"
+source_kind = "guide"
+source_item = "plastic-bag"
+source_name = "單一材質、乾燥或僅沾清水"
+digests = ["37a115d22b49c35cea0fd31e125f9d7b12a6ea8914af2f616fa1402bcd6cf77f"]
+requires = ["construction:single-material", "family:plastic-bag", "material:plastic", "part:whole"]
+items = ["municipal-f657acfdcc1aa02bd790"]
+
+[[scope]]
+area = "changhua"
+source_kind = "guide"
+source_item = "plastic-bag"
+source_name = "沾油或髒污的塑膠袋"
+digests = ["4e0e57eaeecc3487ac037500e1be1a3c5d9e1263b3493a8598a63b51fbc6a408"]
+requires = ["condition:dirty", "family:plastic-bag", "material:plastic"]
+items = ["municipal-16e8c9c5457514f157df"]
+
+[[scope]]
+area = "changhua"
+source_kind = "guide"
+source_item = "plastic-bag"
+source_name = "沾油或髒污的塑膠袋"
+digests = ["4e0e57eaeecc3487ac037500e1be1a3c5d9e1263b3493a8598a63b51fbc6a408"]
+requires = ["construction:single-material", "family:plastic-bag", "material:plastic", "part:whole"]
+items = ["municipal-f657acfdcc1aa02bd790"]
+
+[[scope]]
+area = "chiayi-city"
+source_kind = "guide"
+source_item = "plastic-bag"
+source_name = "乾淨的單一材質塑膠袋"
+digests = ["460bea62215d59d784817448cf2b5e4f98b3e20acc4e22e9cbaf188b03589fb6"]
+requires = ["condition:clean", "family:plastic-bag", "material:plastic", "part:whole"]
+items = ["municipal-218531cdf3dbe64f63be"]
+
+[[scope]]
+area = "hsinchu-city"
+source_kind = "guide"
+source_item = "plastic-bag"
+source_name = "乾淨塑膠袋"
+digests = ["47dee23bdfea6c5d79522e1cdd30a3c68e5063dc1bd3ff6f0d6076a290b4d30c"]
+requires = ["condition:clean", "family:plastic-bag", "material:plastic", "part:whole"]
+items = ["municipal-218531cdf3dbe64f63be"]
+
+[[scope]]
+area = "hsinchu-county"
+source_kind = "guide"
+source_item = "plastic-bag"
+source_name = "乾淨塑膠袋"
+digests = ["893f7dd5556acbbfb434d71055020e0015c56b092f1584dd841bcbf42e87fcd9"]
+requires = ["condition:clean", "family:plastic-bag", "material:plastic", "part:whole"]
+items = ["municipal-218531cdf3dbe64f63be"]
+
+[[scope]]
+area = "kinmen"
+source_kind = "guide"
+source_item = "plastic-bag"
+source_name = "乾淨塑膠袋"
+digests = ["71938461373b00582699bf349efc891846905a71128277fe633ff92bedc8acdf"]
+requires = ["condition:clean", "family:plastic-bag", "material:plastic", "part:whole"]
+items = ["municipal-218531cdf3dbe64f63be"]
+
+[[scope]]
+area = "lienchiang"
+source_kind = "guide"
+source_item = "plastic-bag"
+source_name = "南竿乾淨塑膠袋"
+digests = ["db63305898aaab44e0357554776cfa8ee59b23866fedacd972f79e936efa1bc1"]
+requires = ["condition:clean", "family:plastic-bag", "material:plastic", "part:whole"]
+items = ["municipal-218531cdf3dbe64f63be"]
+
+[[scope]]
+area = "nantou"
+source_kind = "guide"
+source_item = "plastic-bag"
+source_name = "乾淨塑膠袋"
+digests = ["ae9eceb9bce383d1f5698b0bddd41f313212e1ed04fe4141ea3bfd8e7e5d6927"]
+requires = ["condition:clean", "family:plastic-bag", "material:plastic", "part:whole"]
+items = ["municipal-218531cdf3dbe64f63be"]
+
+[[scope]]
+area = "penghu"
+source_kind = "guide"
+source_item = "plastic-bag"
+source_name = "乾淨塑膠袋"
+digests = ["9a32e93be1236241e521be31a0260fa31a1af2f40322316e3f450a4468e188b9"]
+requires = ["condition:clean", "family:plastic-bag", "material:plastic", "part:whole"]
+items = ["municipal-218531cdf3dbe64f63be"]
+
+[[scope]]
+area = "pingtung"
+source_kind = "guide"
+source_item = "plastic-bag"
+source_name = "乾淨單一材質塑膠袋"
+digests = ["81a030ecd669a5df7383384e3ff421539bdbb8aa09216536f88913c1c1cb55c2"]
+requires = ["condition:clean", "family:plastic-bag", "material:plastic", "part:whole"]
+items = ["municipal-218531cdf3dbe64f63be"]
+
+[[scope]]
+area = "tainan"
+source_kind = "guide"
+source_item = "plastic-bag"
+source_name = "塑膠袋或有鋁箔內層的袋子"
+digests = ["0eff3ea04215e4139ee7522aeb3b30f06b4cb212f51b410184da15d21aaf7994"]
+requires = ["condition:clean", "family:plastic-bag", "material:plastic", "part:whole"]
+items = ["municipal-218531cdf3dbe64f63be"]
+
+[[scope]]
+area = "taitung"
+source_kind = "guide"
+source_item = "plastic-bag"
+source_name = "乾淨的單一材質塑膠袋"
+digests = ["edeeb0956f442755fd3c816987f3cb459501d1f6f2290f79a3f932f67be089c0"]
+requires = ["condition:clean", "family:plastic-bag", "material:plastic", "part:whole"]
+items = ["municipal-218531cdf3dbe64f63be"]
+
+[[scope]]
+area = "yunlin"
+source_kind = "guide"
+source_item = "plastic-bag"
+source_name = "褒忠鄉的乾淨 PE 或 PP 購物袋"
+digests = ["87e4bd6d55f36b583393db5aa0dfd37dd7cff90fe00c5392da82961221f1398b"]
+requires = ["condition:clean", "construction:single-material", "family:plastic-bag", "material:plastic", "part:whole"]
+items = ["municipal-8fabfb97364896c268c4"]
+
+[[scope]]
+area = "yunlin"
+source_kind = "guide"
+source_item = "plastic-bag"
+source_name = "褒忠鄉的乾淨 PE 或 PP 購物袋"
+digests = ["87e4bd6d55f36b583393db5aa0dfd37dd7cff90fe00c5392da82961221f1398b"]
+requires = ["condition:clean", "family:plastic-bag", "material:plastic", "part:whole"]
+items = ["municipal-218531cdf3dbe64f63be"]
+
+[[scope]]
+area = "new-taipei"
+source_item = "plastic-bag"
+source_name = "乾淨塑膠袋、乾淨黑色塑膠袋"
+digests = ["7f3b51c014844d72744d52ce0e105cc72a98b6f634b4f4e7dc0c2c0c01c09bb1"]
+requires = ["family:plastic-bag", "part:whole", "condition:clean", "construction:single-material", "material:plastic"]
+
+[[scope]]
+area = "new-taipei"
+source_item = "plastic-bag"
+source_name = "乾淨塑膠袋、乾淨黑色塑膠袋"
+digests = ["7f3b51c014844d72744d52ce0e105cc72a98b6f634b4f4e7dc0c2c0c01c09bb1"]
+requires = ["family:plastic-bag", "part:whole", "condition:clean", "material:plastic"]
+
+[[scope]]
+area = "taichung"
+source_item = "plastic-bag"
+source_name = "一般提袋"
+digests = ["0593f481011c747d0cc0d6d3bdfc2bfe528efea4a36672ad41a6be07f1a18aa6"]
+requires = ["family:plastic-bag", "part:whole", "condition:clean", "construction:single-material", "material:plastic"]
+
+[[scope]]
+area = "taichung"
+source_item = "plastic-bag"
+source_name = "一般提袋"
+digests = ["0593f481011c747d0cc0d6d3bdfc2bfe528efea4a36672ad41a6be07f1a18aa6"]
+requires = ["family:plastic-bag", "part:whole", "condition:clean", "material:plastic"]
+
+[[scope]]
+area = "taipei"
+source_item = "plastic-bag"
+source_name = "乾淨塑膠袋、乾淨黑色塑膠袋"
+digests = ["fc3846411e4b60a06a9cb7b4e03445f1c7b4435c88c2f7a29e637dfd614ae073"]
+requires = ["family:plastic-bag", "part:whole", "condition:clean", "construction:single-material", "material:plastic"]
+
+[[scope]]
+area = "taipei"
+source_item = "plastic-bag"
+source_name = "乾淨塑膠袋、乾淨黑色塑膠袋"
+digests = ["fc3846411e4b60a06a9cb7b4e03445f1c7b4435c88c2f7a29e637dfd614ae073"]
+requires = ["family:plastic-bag", "part:whole", "condition:clean", "material:plastic"]
+
+[[scope]]
+area = "taoyuan"
+source_item = "plastic-bag"
+source_name = "乾淨塑膠袋"
+digests = ["809b62e7d8813d20e494bdc32712678bdb1a62c175435978543e8e04f9efc5af"]
+requires = ["family:plastic-bag", "part:whole", "condition:clean", "construction:single-material", "material:plastic"]
+
+[[scope]]
+area = "taoyuan"
+source_item = "plastic-bag"
+source_name = "乾淨塑膠袋"
+digests = ["809b62e7d8813d20e494bdc32712678bdb1a62c175435978543e8e04f9efc5af"]
+requires = ["family:plastic-bag", "part:whole", "condition:clean", "material:plastic"]
+
+[[scope]]
+area = "taichung"
+source_kind = "guide"
+source_item = "plastic-bag"
+source_name = "乾淨塑膠袋"
+digests = ["1985676379660b8a24d73c52bfadc9d0a2a2b479a2b489277ca9aee6f6237e44"]
+requires = ["family:plastic-bag", "part:whole", "construction:single-material", "material:plastic"]
+items = ["municipal-f657acfdcc1aa02bd790"]
+
+[[scope]]
+area = "taichung"
+source_kind = "guide"
+source_item = "plastic-bag"
+source_name = "沾油或髒污的塑膠袋"
+digests = ["50756f3c23949f747bea1c1a7a945d242fe527191491b3223cb33fbd3fc80510"]
+requires = ["family:plastic-bag", "part:whole", "construction:single-material", "material:plastic"]
+items = ["municipal-f657acfdcc1aa02bd790"]

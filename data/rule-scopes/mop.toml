@@ -1,0 +1,9 @@
+[facts]
+municipal-d5191d1da4b1f017f9e4 = ["construction:plastic-handle", "family:mop", "part:whole"]
+
+[[scope]]
+area = "changhua"
+source_item = "municipal-e6496838fd1eac32030a"
+source_name = "拖把"
+digests = ["92c88f7fac7000af938094a3824dd43b601cd682f281924d4904e4a85c809e60"]
+requires = ["family:mop", "part:whole", "construction:plastic-handle"]

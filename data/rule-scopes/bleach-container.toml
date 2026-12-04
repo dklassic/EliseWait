@@ -1,0 +1,23 @@
+[facts]
+municipal-3b88fd73073a33145e32 = ["family:bleach-container", "material:polyethylene", "part:whole"]
+
+[[scope]]
+area = "new-taipei"
+source_item = "bleach-bottle"
+source_name = "漂白水容器"
+digests = ["2641a1575640f55b1f84d493dcee058a23de67585529466d797dde640ae7863d"]
+requires = ["family:bleach-container", "material:polyethylene", "part:whole"]
+
+[[scope]]
+area = "taichung"
+source_item = "bleach-bottle"
+source_name = "漂白水容器"
+digests = ["6e03a27e89ddc028c6666a9d378f08c3ae96de204cfd767f5176a99dda36bee7"]
+requires = ["family:bleach-container", "material:polyethylene", "part:whole"]
+
+[[scope]]
+area = "taipei"
+source_item = "bleach-bottle"
+source_name = "漂白水容器"
+digests = ["785c111a36a38f629bd62e8d4ff6086448df6eada50baa9f7c8a0f153f53ccea"]
+requires = ["family:bleach-container", "material:polyethylene", "part:whole"]

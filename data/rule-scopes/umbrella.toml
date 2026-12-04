@@ -1,0 +1,9 @@
+[facts]
+umbrella-frame = ["family:umbrella", "material:metal", "part:frame"]
+
+[[scope]]
+area = "taichung"
+source_item = "municipal-aebd7ec716fac64ba498"
+source_name = "雨傘骨架"
+digests = ["65fc40ba3c8ce6261b871a0853f720e4b67dececea9ac5c2d9817c1edeef52b9"]
+requires = ["family:umbrella", "part:frame", "material:metal"]

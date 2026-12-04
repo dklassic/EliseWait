@@ -1,0 +1,9 @@
+[facts]
+municipal-9e5fc4d3c84c6352688f = ["family:vase", "material:ceramic", "part:whole"]
+
+[[scope]]
+area = "taichung"
+source_item = "municipal-e9396280b8174c0b3a6c"
+source_name = "花瓶"
+digests = ["825fb6dc25249f21263579f415017637b26955425dc7c3c02a360b51515fc437"]
+requires = ["family:vase", "part:whole", "material:ceramic"]

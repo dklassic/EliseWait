@@ -1,0 +1,9 @@
+[facts]
+municipal-45ab2d15ae7cdf191956 = ["family:gas-stove", "material:stainless-steel", "part:whole"]
+
+[[scope]]
+area = "new-taipei"
+source_item = "ntpc-gas-stove"
+source_name = "瓦斯爐"
+digests = ["a802fb756ece9ef6431a04811256a05629b08f749708d9ef57403b5ee75832f3"]
+requires = ["family:gas-stove", "part:whole", "material:stainless-steel"]
