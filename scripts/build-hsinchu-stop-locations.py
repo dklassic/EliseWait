@@ -5,7 +5,6 @@
 """Match Hsinchu's printed pickup addresses to its public house-number register."""
 import argparse
 import csv
-import hashlib
 import io
 import json
 import re
@@ -16,6 +15,9 @@ from pathlib import Path
 from urllib.request import urlopen
 
 from pyproj import Transformer
+
+from weekly_csv import csv_evidence
+from weekly_io import read_json
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "data/stop-locations/hsinchu-city.json"
@@ -52,6 +54,7 @@ def main():
     parser.add_argument("--output", type=Path, default=OUTPUT)
     args = parser.parse_args()
     urls = json.loads(args.resources.read_bytes()) if args.resources else {}
+    previous = read_json(OUTPUT, {}).get("resources", {})
     stops = json.loads((ROOT / "data/snapshots/hsinchu-city-stop-schedule.json").read_text())["records"]
     targets = {row["addr"]: stop_key(row["addr"]) for row in stops}
     needed = set(targets.values()) - {None}
@@ -59,13 +62,15 @@ def main():
     sources = {}
     transform = Transformer.from_crs("EPSG:3826", "EPSG:4326", always_xy=True)
     for code, (district, filename) in RELEASES.items():
-        url = urls.get(district, BASE + filename)
+        release = urls.get(district, BASE + filename)
+        url = release["url"] if isinstance(release, dict) else release
         if args.directory:
             content = (args.directory / (district + ".csv" if args.resources else filename)).read_bytes()
         else:
             with urlopen(url, timeout=60) as response:
                 content = response.read()
-        sources[district] = {"url": url, "sha256": hashlib.sha256(content).hexdigest()}
+        transport = release.get("transport") if isinstance(release, dict) else None
+        sources[district] = csv_evidence(url, content, transport, previous.get(district, {}))
         for row in csv.DictReader(io.StringIO(content.decode("utf-8-sig"))):
             if row["鄉鎮市區代碼"] != code or row["省市縣市代碼"] != "10018":
                 raise ValueError(f"Unexpected district in {filename}")

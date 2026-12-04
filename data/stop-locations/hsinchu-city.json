@@ -5,15 +5,21 @@
   "resources": {
     "香山區": {
       "url": "https://odws.hccg.gov.tw/001/Upload/25/opendataback/9059/800/0a1a3db3-ddab-4868-9191-29c2bf5ad28b.csv",
-      "sha256": "bc970c80b381d300eaab96bf66b7c99226b9576d03963dda55c08bc021ee57be"
+      "sha256": "bc970c80b381d300eaab96bf66b7c99226b9576d03963dda55c08bc021ee57be",
+      "csv_sha256": "3e2392009610b966b03d8b23b1b96563d3e59bd415bc6297a37144bb5c66e20c",
+      "observed_at": "2026-12-04T16:55:23"
     },
     "北區": {
       "url": "https://odws.hccg.gov.tw/001/Upload/25/opendataback/9059/800/3f6843a3-1dda-4690-82e2-3a613d0433d9.csv",
-      "sha256": "cc31e8926a75e8dd2d37c78fbeb78047037ef0b81c3eb6cb60aa3e68e830c426"
+      "sha256": "cc31e8926a75e8dd2d37c78fbeb78047037ef0b81c3eb6cb60aa3e68e830c426",
+      "csv_sha256": "91682a191237ec960318fc53c99bd78046f7fa6e12baa885a3555a71ffa372d7",
+      "observed_at": "2026-12-04T16:55:23"
     },
     "東區": {
       "url": "https://odws.hccg.gov.tw/001/Upload/25/opendataback/9059/800/7b0186f0-6bad-45db-8ddf-dfaa97a942da.csv",
-      "sha256": "623b56ce1653c9f3b2050283b06d65b426a10aecf9be0e0f385eeedaa9a57d9c"
+      "sha256": "623b56ce1653c9f3b2050283b06d65b426a10aecf9be0e0f385eeedaa9a57d9c",
+      "csv_sha256": "1f7a3feb5be3bc542950f3529d85c68844249d7470a79e14b84691d77c9f710b",
+      "observed_at": "2026-12-04T16:55:35"
     }
   },
   "points": {

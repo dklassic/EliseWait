@@ -1,4 +1,5 @@
 """Run with python3 -m unittest discover -s tests -p test_weekly_routes.py."""
+from datetime import datetime, timedelta
 import json
 from pathlib import Path
 import sys
@@ -9,6 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 import weekly_routes as weekly
 from penghu_timetables import MAGONG, XIYU
+from weekly_io import TAIWAN
 
 
 class CountyTimetableTest(unittest.TestCase):
@@ -99,6 +101,40 @@ class CountyTimetableTest(unittest.TestCase):
         self.assertTrue(ok)
         self.assertEqual(sources['penghu-county-113112']['status'], 'unchanged')
         self.assertEqual(sources['penghu-county-113083']['status'], 'unchanged')
+
+    def test_mirror_preserves_accepted_county_file_and_reports_actual_transport(self):
+        now = datetime.now(TAIWAN)
+        for item in self.editions.values():
+            item['catalog_modified'] = (now - timedelta(days=5)).strftime('%Y-%m-%d %H:%M:%S')
+        evidence_path = self.directory / 'editions.json'
+        evidence_path.write_text(json.dumps(self.editions))
+        self.assertTrue(self.run_refresh()[0])
+        original = evidence_path.read_bytes()
+        original_file = (self.directory / (MAGONG + '.csv')).read_bytes()
+        calls = []
+        def unavailable(url, hosts, limit):
+            calls.append(url)
+            if hosts == {'opendata.penghu.gov.tw'}:
+                raise TimeoutError()
+            if hosts == {'quality.data.gov.tw'}:
+                dataset = url.split('nid=')[1].split('&')[0]
+                return b'\xef\xbb\xbf' + self.resources[dataset].replace(b'\n', b'\r\n')
+            raw = self.fetch(url, hosts, limit)
+            if hosts == {'data.gov.tw'}:
+                response = json.loads(raw)
+                entry = response['result']['distribution'][0]
+                entry['resourceQualityCheckTime'] = (now - timedelta(days=1)).strftime('%Y-%m-%d %H:%M:%S')
+                return json.dumps(response).encode()
+            return raw
+        self.assertTrue(weekly.refresh(self.root, self.report, unavailable))
+        sources = json.loads(self.report.read_bytes())['sources']
+        for dataset in self.resources:
+            item = sources['penghu-county-' + dataset]
+            self.assertEqual(item['status'], 'unchanged')
+            self.assertIn('quality.data.gov.tw', item['transport']['url'])
+        self.assertEqual(len([u for u in calls if u.startswith('https://opendata.penghu.gov.tw')]), 1)
+        self.assertEqual(evidence_path.read_bytes(), original)
+        self.assertEqual((self.directory / (MAGONG + '.csv')).read_bytes(), original_file)
 
     def test_ambiguous_county_names_never_corroborate_a_visit(self):
         rows = self.rows[MAGONG].replace('17:53:00', '17:45:00')

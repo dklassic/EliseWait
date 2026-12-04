@@ -12,7 +12,8 @@ import tomllib
 from urllib.parse import urlsplit
 
 from penghu_timetables import BAISHA, DISTRICTS, MAGONG, XIYU, reconcile_county_windows
-from weekly_io import ROOT, digest, download, json_bytes, preserve_on_error, read_json, snapshot_bytes, stamp, write
+from weekly_csv import check_replacement, fetch_csv, observed_at
+from weekly_io import ROOT, download, json_bytes, preserve_on_error, read_json, snapshot_bytes, stamp, write
 from weekly_kaohsiung_routes import district_publications
 
 SNAPSHOT = 'penghu-reviewed-stop-schedule'
@@ -72,24 +73,24 @@ def changes(previous, current):
             'removed': [previous[k] for k in sorted(previous.keys() - current.keys())], 'changed': fields}
 
 
-def publisher_release(dataset, fetch):
+def publisher_release(dataset, fetch, prefer_mirror=False):
     catalog = f'https://data.gov.tw/dataset/{dataset}'
     response = json.loads(fetch(f'https://data.gov.tw/api/v2/rest/dataset/{dataset}', {'data.gov.tw'}, 2 << 20))
     meta = response.get('result') or {}
     if (response.get('success') is not True or str(meta.get('datasetId')) != dataset
             or meta.get('publisherOID') != '2.16.886.101.90023.20002' or meta.get('license') != '1'):
         raise ReviewRequired(f'Confirm the publisher, dataset identity and OGDL license at {catalog}')
-    releases = [r['resourceDownloadUrl'] for r in meta.get('distribution', []) if r.get('resourceFormat', '').upper() == 'CSV']
+    releases = [r for r in meta.get('distribution', []) if r.get('resourceFormat', '').upper() == 'CSV']
     if len(releases) != 1:
         raise ReviewRequired(f'Expected one county CSV, found {len(releases)} at {catalog}')
-    url = releases[0]
+    url = releases[0]['resourceDownloadUrl']
     parts = urlsplit(url)
     if parts.scheme != 'https' or parts.netloc != 'opendata.penghu.gov.tw' or not parts.path.startswith('/dataset/'):
         raise ReviewRequired(f'County CSV moved outside its official download location: {url}')
-    raw = fetch(url, {'opendata.penghu.gov.tw'}, 2 << 20)
-    evidence = {'catalog': catalog, 'resource': url, 'sha256': digest(raw),
+    raw, transport = fetch_csv(meta, releases[0], {'opendata.penghu.gov.tw'}, 2 << 20, fetch, prefer_mirror=prefer_mirror)
+    evidence = {'catalog': catalog, 'resource': url,
                 'publisher': '澎湖縣政府', 'license': 'https://data.gov.tw/license', 'catalog_modified': meta.get('modifiedDate')}
-    return raw, evidence
+    return raw, evidence, transport
 
 
 def refresh(root, report, fetch=download):
@@ -108,24 +109,37 @@ def refresh(root, report, fetch=download):
                                     'catalog': source['catalog'], 'detail': registry['access'][source['access']]['scope']}
             if source['id'] in LOCAL_PUBLICATIONS:
                 results[source['id']]['local_publications_for_review'] = LOCAL_PUBLICATIONS[source['id']]
+    prefer_mirror = False
     for dataset, district in DISTRICTS.items():
         source = f'penghu-county-{dataset}'
         detail = {'district': district, 'catalog': f'https://data.gov.tw/dataset/{dataset}'}
         try:
             path = directory / (dataset + '.csv')
             previous = parse_csv(dataset, path.read_bytes())
-            raw, evidence = publisher_release(dataset, fetch)
+            raw, evidence, transport = publisher_release(dataset, fetch, prefer_mirror)
+            prefer_mirror = "quality_checked" in transport
             current = parse_csv(dataset, raw)
             delta = changes(previous, current)
             detail.update({key: len(value) for key, value in delta.items()})
-            detail.update(count=len(current), changes=delta, resource=evidence['resource'], sha256=evidence['sha256'])
+            detail.update(count=len(current), changes=delta, resource=evidence['resource'], transport=transport, sha256=transport['sha256'])
             if len(current) < len(previous) * .8:
                 raise ReviewRequired('County release lost over 20% of rows; review the proposed removals')
             # Work on a copy so a bad crosswalk cannot publish half of a district.
             visits = [r.copy() for r in snapshot['records']]
             updated = reconcile_county_windows(dataset, current.values(), visits, index)
-            edition_changed = evidence != editions.get(dataset)
-            detail.update(status='changed' if edition_changed or any(delta.values()) or updated else 'unchanged',
+            prior = editions.get(dataset, {})
+            accepted = prior.get('catalog_modified')
+            if accepted and evidence['catalog_modified'] < accepted:
+                raise ReviewRequired('County catalogue predates the accepted release')
+            same_content = not any(delta.values())
+            if same_content and prior.get('resource') == evidence['resource'] and 'sha256' in prior:
+                evidence = prior | evidence
+            else:
+                check_replacement(transport, prior.get('observed_at'))
+                evidence.update(sha256=transport['sha256'], observed_at=observed_at(transport))
+                if 'quality_checked' in transport:
+                    evidence['retrieved_from'] = transport['url']
+            detail.update(status='changed' if evidence != prior or not same_content or updated else 'unchanged',
                           visit_changes=updated, detail='County rows compared with the last accepted edition. ' +
                           ('Baisha has conflicting and seasonal timetables; county changes require a route review.' if dataset == BAISHA
                            else 'Only independently corroborated fields on reviewed Ministry visits are updated.'))
@@ -136,7 +150,8 @@ def refresh(root, report, fetch=download):
             if updated:
                 paths.append(snapshot_path)
             with preserve_on_error(paths):
-                write(path, canonical)
+                if not same_content:
+                    write(path, canonical)
                 write(evidence_path, json_bytes(next_editions))
                 if updated:
                     # The Ministry import date still describes the reviewed Ministry pages.
