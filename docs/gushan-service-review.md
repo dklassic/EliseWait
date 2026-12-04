@@ -53,3 +53,23 @@ The garbage preview showed 16 distinct device fixes at six stops (1, 3, 4, 7, 8 
 ## Reading a rollover
 
 Compare the last city response received on Friday with the first on Saturday and any subsequent sample. The review separately compares the digest of the full citywide file and the exact nine-stop plate/window results for both streams. A different citywide digest can reflect edits elsewhere or a change in serialization. A different matched result identifies the first *sample* where the pilot assignment, window or matching status changed. HTTP dates and receipt times describe the transfer. The published arrival rows omit a service date and prediction issuance time. The Friday afternoon preview is closed on both sides of midnight. A midnight snapshot alone cannot validate a Saturday daytime garbage estimate or establish an observed stop arrival. [City estimate field definitions](https://data.gov.tw/dataset/117726)
+
+### Observed overnight on 4–5 December 2026
+
+The city returned 21,181 rows on each of three reads. All 21,181 rows and their order were identical, including the nine garbage visits assigned to KEF-5687. Each of those visits had one matching row, an exclusive plate assignment and a valid city window. The nine recycling visits had no matching rows. The last garbage stop had returned to 16:32–16:35 by the first overnight read, following its 16:29–16:32 window in the 16:43 afternoon publication. [City estimate catalogue](https://data.gov.tw/dataset/117726) · [Full digests, exact windows and replay results](../data/truck-coverage-evidence.json)
+
+| Sample | Request started, Taiwan | Response received, Taiwan | Full response SHA-256 prefix |
+|---|---|---|---|
+| A · Fri 4 Dec | 23:55:16.264 | 23:55:18.197 | `f7a4e548b79c` |
+| B · Sat 5 Dec | 00:03:01.151 | 00:03:02.812 | `95d816e21bbf` |
+| C · Sat 5 Dec | 00:13:02.154 | 00:13:03.492 | `a145e66cb3bd` |
+
+| Compared reads | Interval between request starts | Changed in the full response | Citywide rows and order | Raw Gushan rows and matched results |
+|---|---:|---|---|---|
+| A → B · Across midnight | 464.887 s | Response `id` only | Identical | Identical |
+| B → C · After midnight | 601.003 s | Response `id` only | Identical | Identical |
+| A → C · First to last | 1,065.890 s | Response `id` only | Identical | Identical |
+
+The planned 23:53 read was delayed after the collection computer slept. A recovery read completed before midnight. Its process supervisor restarted the original collector for the two post-midnight slots. The A → B interval fell below the source’s 600-second polling interval. B → C exceeded that interval, and A → C provides a longer comparison spanning midnight. Each planned slot produced one successful response. Emptying the response’s `id` field makes all three complete responses byte-identical. The source rows carry no forecast issue time or service date.
+
+At the three actual receipt clocks, the offline browser replay opened the final stop for both dates and both materials. Friday retained its garbage and recycling timetable. Saturday showed the garbage timetable and marked recycling outside its published schedule. All 12 selections omitted the city estimate, truck marker and stop count and made zero municipal requests. Replaying each overnight file against Saturday’s 16:05 service also yielded zero live results because the receipt had expired. The overnight archive contains no fleet downloads or independent arrival events. [Friday final-stop preview](https://elise-wait.chosenconcept.workers.dev/#trucks?area=kaohsiung&stop=gushan-deccc361cd53aee28e05&date=2026-12-04&stream=general&lang=en) · [Saturday final-stop preview](https://elise-wait.chosenconcept.workers.dev/#trucks?area=kaohsiung&stop=gushan-deccc361cd53aee28e05&date=2026-12-05&stream=general&lang=en)

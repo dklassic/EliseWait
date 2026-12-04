@@ -863,6 +863,282 @@
       },
       {
         "date": "2026-12-04",
+        "through": "2026-12-05",
+        "kind": "city_estimate_rollover_sample",
+        "route": "鼓山區-三-1",
+        "timezone": "Asia/Taipei",
+        "source": "https://data.gov.tw/dataset/117726",
+        "reference": "docs/gushan-service-review.md",
+        "matcher_revision": "5370fccd7acd1301f5380cc6a6759f401c987317",
+        "register_sha256": "6cb5c71acb8a11bc12d9c9dd9c87b842edba51d71cd18683f2ca727a096edc88",
+        "city_receipts": 3,
+        "overnight_fleet_reads": 0,
+        "failed_reads": 0,
+        "source_min_interval_seconds": 600,
+        "independently_timestamped_pickup_events": 0,
+        "publications": [
+          {
+            "planned_slot": "2026-12-04T23:53:00.000+08:00",
+            "request_started": "2026-12-04T23:55:16.264+08:00",
+            "received": "2026-12-04T23:55:18.197+08:00",
+            "publisher_http_date": "Fri, 04 Dec 2026 15:55:16 GMT",
+            "publisher_http_last_modified": null,
+            "response_id": "5f90a2da-06a3-46cb-8032-fd78850adb04",
+            "citywide_rows": 21181,
+            "citywide_sha256": "f7a4e548b79c436ea8088eac89e17d0750ee5b426895d9ba01db2380ff8ff8c8",
+            "whole_response_with_id_emptied_sha256": "04a8be91fb5fe3d6361aa46fec68d502c29955bc67191f802ed457da19a99f60",
+            "citywide_data_array_sha256": "0e2b4d05cb983171891e8cec9439f90d0abc588ff8cf828fda2b7c2ac50402d9",
+            "raw_pilot_rows": 9,
+            "raw_pilot_data_array_sha256": "a0d5e38b9facd1ceded6bcc6089a2ecbf81b0b8854e0ecf7ebcc0b160c26c230",
+            "matched_visits_sha256": "d3ff1b50ac61ead1e5ed87299275e41840ead889fc33cce93160061ae2027b16"
+          },
+          {
+            "planned_slot": "2026-12-05T00:03:01.000+08:00",
+            "request_started": "2026-12-05T00:03:01.151+08:00",
+            "received": "2026-12-05T00:03:02.812+08:00",
+            "publisher_http_date": "Fri, 04 Dec 2026 16:03:02 GMT",
+            "publisher_http_last_modified": null,
+            "response_id": "d78a0fc4-bec0-429c-87db-b4834f27d02d",
+            "citywide_rows": 21181,
+            "citywide_sha256": "95d816e21bbf067ed37a1187779e796b2a0728b3e71e662ff64e5a9e0dec9b63",
+            "whole_response_with_id_emptied_sha256": "04a8be91fb5fe3d6361aa46fec68d502c29955bc67191f802ed457da19a99f60",
+            "citywide_data_array_sha256": "0e2b4d05cb983171891e8cec9439f90d0abc588ff8cf828fda2b7c2ac50402d9",
+            "raw_pilot_rows": 9,
+            "raw_pilot_data_array_sha256": "a0d5e38b9facd1ceded6bcc6089a2ecbf81b0b8854e0ecf7ebcc0b160c26c230",
+            "matched_visits_sha256": "d3ff1b50ac61ead1e5ed87299275e41840ead889fc33cce93160061ae2027b16"
+          },
+          {
+            "planned_slot": "2026-12-05T00:13:02.000+08:00",
+            "request_started": "2026-12-05T00:13:02.154+08:00",
+            "received": "2026-12-05T00:13:03.492+08:00",
+            "publisher_http_date": "Fri, 04 Dec 2026 16:13:02 GMT",
+            "publisher_http_last_modified": null,
+            "response_id": "38dcfda5-323b-45f6-b3f7-9f11941e02e7",
+            "citywide_rows": 21181,
+            "citywide_sha256": "a145e66cb3bdb6b0c71e5a876fd2e591209dedf0a25b4f678a565df2f2f60d20",
+            "whole_response_with_id_emptied_sha256": "04a8be91fb5fe3d6361aa46fec68d502c29955bc67191f802ed457da19a99f60",
+            "citywide_data_array_sha256": "0e2b4d05cb983171891e8cec9439f90d0abc588ff8cf828fda2b7c2ac50402d9",
+            "raw_pilot_rows": 9,
+            "raw_pilot_data_array_sha256": "a0d5e38b9facd1ceded6bcc6089a2ecbf81b0b8854e0ecf7ebcc0b160c26c230",
+            "matched_visits_sha256": "d3ff1b50ac61ead1e5ed87299275e41840ead889fc33cce93160061ae2027b16"
+          }
+        ],
+        "comparisons": [
+          {
+            "from_receipt": "2026-12-04T23:55:18.197+08:00",
+            "to_receipt": "2026-12-05T00:03:02.812+08:00",
+            "successive_requests": true,
+            "request_start_interval_seconds": 464.887,
+            "at_least_minimum_interval": false,
+            "identical_response_bytes": false,
+            "identical_except_response_id": true,
+            "changed_top_level_fields": [
+              "id"
+            ],
+            "identical_citywide_rows_and_order": true,
+            "identical_raw_pilot_rows_and_order": true,
+            "identical_matched_visits": true
+          },
+          {
+            "from_receipt": "2026-12-05T00:03:02.812+08:00",
+            "to_receipt": "2026-12-05T00:13:03.492+08:00",
+            "successive_requests": true,
+            "request_start_interval_seconds": 601.003,
+            "at_least_minimum_interval": true,
+            "identical_response_bytes": false,
+            "identical_except_response_id": true,
+            "changed_top_level_fields": [
+              "id"
+            ],
+            "identical_citywide_rows_and_order": true,
+            "identical_raw_pilot_rows_and_order": true,
+            "identical_matched_visits": true
+          },
+          {
+            "from_receipt": "2026-12-04T23:55:18.197+08:00",
+            "to_receipt": "2026-12-05T00:13:03.492+08:00",
+            "successive_requests": false,
+            "request_start_interval_seconds": 1065.89,
+            "at_least_minimum_interval": true,
+            "identical_response_bytes": false,
+            "identical_except_response_id": true,
+            "changed_top_level_fields": [
+              "id"
+            ],
+            "identical_citywide_rows_and_order": true,
+            "identical_raw_pilot_rows_and_order": true,
+            "identical_matched_visits": true
+          }
+        ],
+        "windows_by_matched_visits_sha256": {
+          "d3ff1b50ac61ead1e5ed87299275e41840ead889fc33cce93160061ae2027b16": {
+            "garbage": {
+              "matched": 9,
+              "plates": {
+                "KEF-5687": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8,
+                  9
+                ]
+              },
+              "windows": [
+                [
+                  1,
+                  "16:05",
+                  "16:08"
+                ],
+                [
+                  2,
+                  "16:10",
+                  "16:12"
+                ],
+                [
+                  3,
+                  "16:13",
+                  "16:15"
+                ],
+                [
+                  4,
+                  "16:16",
+                  "16:18"
+                ],
+                [
+                  5,
+                  "16:19",
+                  "16:22"
+                ],
+                [
+                  6,
+                  "16:23",
+                  "16:24"
+                ],
+                [
+                  7,
+                  "16:25",
+                  "16:26"
+                ],
+                [
+                  8,
+                  "16:27",
+                  "16:30"
+                ],
+                [
+                  9,
+                  "16:32",
+                  "16:35"
+                ]
+              ],
+              "missing_sequences": [],
+              "ambiguous_sequences": [],
+              "without_plate": [],
+              "invalid_window_sequences": [],
+              "nonexclusive_window_sequences": [],
+              "exclusive_window_sequences": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9
+              ]
+            },
+            "recycling": {
+              "matched": 0,
+              "plates": {},
+              "windows": [],
+              "missing_sequences": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9
+              ],
+              "ambiguous_sequences": [],
+              "without_plate": [],
+              "invalid_window_sequences": [],
+              "nonexclusive_window_sequences": [],
+              "exclusive_window_sequences": []
+            }
+          }
+        },
+        "resident_replay": {
+          "selected_service_dates": {
+            "2026-12-04": {
+              "garbage": {
+                "scheduled_visits": 9,
+                "displayed_windows": 0,
+                "displayed_pins": 0,
+                "displayed_progress": 0,
+                "displayed_predictions": 0
+              },
+              "recycling": {
+                "scheduled_visits": 9,
+                "displayed_windows": 0,
+                "displayed_pins": 0,
+                "displayed_progress": 0,
+                "displayed_predictions": 0
+              }
+            },
+            "2026-12-05": {
+              "garbage": {
+                "scheduled_visits": 9,
+                "displayed_windows": 0,
+                "displayed_pins": 0,
+                "displayed_progress": 0,
+                "displayed_predictions": 0
+              },
+              "recycling": {
+                "scheduled_visits": 0,
+                "displayed_windows": 0,
+                "displayed_pins": 0,
+                "displayed_progress": 0,
+                "displayed_predictions": 0
+              }
+            }
+          },
+          "matched_at_saturday_service_using_overnight_cache": {
+            "garbage": {
+              "eligible_visits": 9,
+              "live_results": 0
+            },
+            "recycling": {
+              "eligible_visits": 0,
+              "live_results": 0
+            }
+          },
+          "browser_stop": "gushan-deccc361cd53aee28e05",
+          "offline_browser_cases": 12,
+          "municipal_requests_in_browser_replay": 0
+        },
+        "published_row_fields": [
+          "area",
+          "area_name",
+          "caption",
+          "car_licence",
+          "estime_e",
+          "estime_s",
+          "task",
+          "today_e",
+          "today_s",
+          "trips_name",
+          "village"
+        ]
+      },
+      {
+        "date": "2026-12-04",
         "kind": "field_city_estimate_assignment",
         "stream": "recycling",
         "route": "北鳳山區-十-1",
