@@ -154,3 +154,17 @@ test("Tanzi's two 07:00 stops with number one retain distinct source cards and c
     for (const stream of ["general", "food", "recycling"]) assert.deepEqual(review.days[stream], [1, 2, 4, 5, 6]);
   }
 });
+
+test("Ligang's individually matched repeated-number cards preserve the published absence of food collection", async () => {
+  const routes = await json("dist/data/snapshots/ministry-routes-pingtung.json");
+  const route = routes.find(row => row[4] === "6091476127");
+  assert.deepEqual(route[10], [3]);
+  assert.equal(route[6].length, 15);
+  const third = route[6].filter(row => row[0] === 3);
+  assert.equal(new Set(third.map(row => row[3])).size, 2);
+  for (const stop of route[6]) {
+    const days = stop[4]?.material_days?.days;
+    assert.ok(days.general.length && days.recycling.length);
+    assert.deepEqual(days.food, []);
+  }
+});

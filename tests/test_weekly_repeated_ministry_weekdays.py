@@ -59,6 +59,13 @@ class RepeatedWeekdayReviewTest(unittest.TestCase):
             with self.subTest(changed=changed), self.assertRaises(ValueError):
                 proof.certified_page(raw, self.dbid, "2026-12-03", changed)
 
+    def test_reversed_print_order_keeps_each_weekday_on_the_named_card(self):
+        # Tanzi B42710013 reverses several pairs in its two publications.
+        diagram = self.info | {"stops": list(reversed(self.info["stops"]))}
+        review = proof.certified_page(self.html(), self.dbid, "2026-12-04", diagram)
+        by_id = {row[0]: row[-3:] for row in review["cards"]}
+        self.assertEqual(by_id, {"101": [[1, 4], [], [2]], "102": [[5], [2], []]})
+
     def test_capture_receipt_replaces_old_evidence_and_checked_empty_table_withdraws(self):
         with TemporaryDirectory() as tmp:
             root = Path(tmp)

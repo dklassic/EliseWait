@@ -40,8 +40,6 @@ The Ministry directory listed 4,102 route IDs across 22 jurisdictions. The archi
 
 Two route names conflicted. Miaoli’s K35720006 directory calls the run 第五清運區(夜間) and its diagram says 第五清運區(日間). Changhua’s N50410011 directory lists 安東村長安巷 and its diagram says 1永興巷55弄口. Both keep an official source link. In Pingtung, all route fields and stops were blank for Hengchun IDs `6851492040`, `6731492052`, `6611492064`, `6471492183` and Chaozhou ID `6471476789`. Ten other diagrams printed repeated stop numbers with distinct stop-card IDs. Their individual cards retain those published numbers. [Miaoli diagram](https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEPIC&dbid=6351454692) · [Changhua diagram](https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEPIC&dbid=6971460732)
 
-On December 4, complete single-page material timetables for Tanzi B42710002 and Yanchao E82420001 matched 32 and 27 independent diagram cards, respectively. Tanzi prints number 1 at 07:00 for both 興華一路243號對面 and 潭興路二段332巷30弄2-1號(石牌公園旁公墓). The two places have separate card IDs. Each lists Monday, Tuesday, Thursday, Friday and Saturday for garbage, food and recycling. The app shows the confirmed material days and preserves the notice that travel order is unconfirmed. [Tanzi timetable](https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6471458585) · [Yanchao timetable](https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6971473739)
-
 The public diagram request returned HTTP 302 for the following directory IDs. The city, district and route search retains the official Ministry timetable link for each ID. A separately verified timetable can supply stop rows for those routes. The collector did not request individual stop detail pages for this edition.
 
 | Jurisdiction | Redirected route IDs |
@@ -53,3 +51,24 @@ The public diagram request returned HTTP 302 for the following directory IDs. Th
 | Chiayi County | `6111465213`, `6111488217`, `6231465201`, `6231488205`, `6471465182`, `6591465170`, `6591488174`, `6591488279`, `6611488162`, `6851488243`, `6971488231` |
 
 The offline importer validates the route ID, township, city, digest and byte count when present. Each regional source file retains the canonical diagram URL, check date, checksum and original stop-card ID. The app keeps independently reviewed material details on matching stops. [Offline importer](../scripts/import-route-diagrams.py) · [Regional source files](../data/collection-route-diagrams)
+
+## Material weekdays on routes with repeated stop numbers
+
+The ten diagrams with repeated stop numbers each had a complete, independently published one-page material timetable on 4 December. Every one of the 365 rows matched a unique diagram card by printed number, full address and clock. Nine route tables also agreed with their diagram’s presentation order. A resident can select each card and read the service weekdays printed for that individual location. The truck’s travel order remains unconfirmed. The certificate stores checksums and review dates for both publications. A visible link to another numbered timetable page prevents single-page certification. [Dated certificates](../data/collection-route-repeated-weekdays.json) · [Offline verifier](../scripts/ministry_repeated_weekdays.py)
+
+| Municipality and district | Published run | Confirmed cards | Garbage service | Food service | Recycling service |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Taichung 潭子區 | [B42710002 · KED-3336](https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6471458585) | 32 | 32 | 32 | 32 |
+| Taichung 潭子區 | [B42710004 · 046Q3](https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6351458597) | 44 | 44 | 44 | 44 |
+| Taichung 潭子區 | [B42710006 · 042Q3](https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6111458616) | 47 | 47 | 47 | 47 |
+| Taichung 潭子區 | [B42710013 · KEE6309](https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6971458630) | 40 | 40 | 40 | 40 |
+| Taichung 潭子區 | [B42720005 · 047Q3](https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6231458604) | 36 | 36 | 36 | 36 |
+| Taichung 潭子區 | [B42720009 · KEE6302](https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6091458628) | 28 | 28 | 28 | 28 |
+| Kaohsiung 小港區 | [E81220006 · 小港六區](https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6351472991) | 48 | 48 | 48 | 48 |
+| Kaohsiung 燕巢區 | [E82420001 · 第一責任區](https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6971473739) | 27 | 27 | 27 | 27 |
+| Changhua 鹿港鎮 | [N50520013 · 7號車清運路線G路線1](https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6471460782) | 48 | 48 | 48 | 48 |
+| Pingtung 里港鄉 | [T90520008 · 土庫 瀰力](https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6091476127) | 15 | 15 | 0 | 15 |
+
+On Tanzi B42710013, the timetable prints the two 07:00 number-one stops in the opposite order to the diagram. 大豐路三段40號 and 得天街33號 retain their individual address, clock, card ID and material days. Other repeated numbers on this run also change places between the two publications. The app preserves both named visits and leaves travel order unconfirmed. [Route timetable](https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6971458630) · [Route diagram](https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEPIC&dbid=6971458630)
+
+The three service columns count cards with at least one published weekday for that material. Ligang’s 15 stops list food collection as 無. Tanzi B42710002 prints number 1 at 07:00 for both 興華一路243號對面 and 潭興路二段332巷30弄2-1號(石牌公園旁公墓). Their separate cards each list Monday, Tuesday, Thursday, Friday and Saturday for all three materials. [Ligang timetable](https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6091476127) · [Tanzi timetable](https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6471458585)
