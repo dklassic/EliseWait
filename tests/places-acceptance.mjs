@@ -1,9 +1,9 @@
 const get = id => document.getElementById(id);
 const require = (value, message) => { if (!value) throw new Error(message); };
 async function waitFor(check, label) {
-    const deadline = Date.now() + 8000;
+    const deadline = performance.now() + 8000;
     while (!check()) {
-        if (Date.now() > deadline) throw new Error("timed out waiting for " + label + ": " + location.hash);
+        if (performance.now() > deadline) throw new Error("timed out waiting for " + label + ": " + location.hash);
         await new Promise(done => setTimeout(done, 15));
     }
 }
@@ -76,10 +76,21 @@ async function audit() {
     await waitFor(() => get("place-panel")?.textContent.includes("bin inventory unverified"), "uncovered bin inventory");
     const kinmen = guide.areas.find(a => a.id === "kinmen");
     require(get("place-panel").querySelector("a").href === kinmen.tracker_url && !get("listing"), "wrong city's bin guidance");
-    location.hash = "trucks?area=kinmen&lang=en&district=&date=2026-12-04";
-    await waitFor(() => get("listing")?.querySelector("article") && get("area-place").textContent === "Kinmen County", "Kinmen route timetable");
-    require(displayed()[0].querySelector("[data-track-pickup]") && get("live-box").querySelector("a").href === kinmen.tracker_url,
-        "Kinmen lost its timetable preview or official tracker");
+    // The current-day truck list only shows visits still to come in Taiwan.
+    const RealDate = Date;
+    const kinmenMorning = RealDate.parse("2026-12-04T07:45:00+08:00");
+    window.Date = class extends RealDate {
+        constructor(...args) { super(...(args.length ? args : [kinmenMorning])); }
+        static now() { return kinmenMorning; }
+    };
+    try {
+        location.hash = "trucks?area=kinmen&lang=en&district=&date=2026-12-04";
+        await waitFor(() => get("listing")?.querySelector("article") && get("area-place").textContent === "Kinmen County", "Kinmen route timetable");
+        require(displayed()[0].querySelector("[data-track-pickup]") && get("live-box").querySelector("a").href === kinmen.tracker_url,
+            "Kinmen lost its timetable preview or official tracker");
+    } finally {
+        window.Date = RealDate;
+    }
     location.hash = "guide?area=kinmen&lang=en&item=pet-bottle";
     await waitFor(() => !get("guide").hidden && get("answer")?.querySelector(".badge")?.textContent === "Recycling", "Kinmen PET ruling");
     require(get("answer").querySelector(".source-line a").hostname === "kepb.kinmen.gov.tw",
