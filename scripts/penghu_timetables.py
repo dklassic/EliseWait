@@ -1,6 +1,9 @@
 """Apply independently reviewed Penghu operator timetables to Ministry visit identities."""
 
+from collections import Counter
+import csv
 import json
+import unicodedata
 from pathlib import Path
 import re
 
@@ -45,3 +48,68 @@ def apply_windows(rows, code, index):
 def read_windows():
     path = Path(__file__).resolve().parents[1] / "data/stop-windows/penghu.json"
     return json.loads(path.read_text())
+
+
+COUNTY_DIRECTORY = Path(__file__).resolve().parents[1] / "data/stop-windows/penghu-county"
+MAGONG = "113083"
+XIYU = "113112"
+BAISHA = "157219"
+DISTRICTS = {MAGONG: "馬公市", XIYU: "西嶼鄉", BAISHA: "白沙鄉"}
+
+
+def county_key(route, address):
+    # Keep all place name text. Width/spacing variants are present in the releases.
+    return (route, "".join(unicodedata.normalize("NFKC", address).split()))
+
+
+def reconcile_published_editions(visits, index):
+    changes = []
+    for dataset in (MAGONG, XIYU):
+        with (COUNTY_DIRECTORY / (dataset + '.csv')).open(encoding='utf-8-sig', newline='') as source:
+            changes.extend(reconcile_county_windows(dataset, csv.DictReader(source), visits, index))
+    return changes
+
+
+def reconcile_county_windows(dataset, county_rows, visits, index):
+    """Reconcile only the fields supported by the reviewed operator timetable."""
+    if dataset == BAISHA:
+        return []  # Ministry and local editions conflict and Jibei is seasonal.
+    county = {}
+    for row in county_rows:
+        if dataset == MAGONG:
+            key = county_key(f"路線{row['路線']}車", row['清運地點'])
+            period = (row['清運時間開始'][:5], row['清運時間結束'][:5])
+        else:
+            route = {'北部車': '北區', '中部車': '中區', '南部車': '南區'}.get(row['路線'])
+            key = county_key(route, row['清運區'] + '村' + row['清運站'])
+            period = (row['清運時間-開始-'][:5], row['清運時間-結束-'][:5])
+        county.setdefault(key, []).append(period)
+
+    district = DISTRICTS[dataset]
+    local = {entry[0]: (route, *entry[3:5]) for route, entries in index['routes'].items() for entry in entries}
+    source = index['sources'][district]
+    scoped = [v for v in visits if v['district'] == district]
+    names = Counter(county_key(v['route'], v['addr']) for v in scoped)
+    changes = []
+    for v in scoped:
+        if v['id'] not in local:
+            continue
+        route, start, end = local[v['id']]
+        if (route, start) != (v['route_id'], v['time']):
+            raise ValueError(f"Reviewed route or start changed for {v['id']}")
+        key = county_key(v['route'], v['addr'])
+        periods = county.get(key, [])
+        corroborated = names[key] == 1 and periods == [(start, end)]
+        fields = ('window_dataset_url', 'window_source_url', 'end_time')
+        before = {field: v[field] for field in fields if field in v}
+        if corroborated:
+            v.update(window_dataset_url=source['dataset'], window_source_url=source['timetable'], end_time=end)
+        else:
+            v.pop('window_dataset_url', None)
+            if dataset == XIYU:
+                v.pop('end_time', None)
+                v.pop('window_source_url', None)
+        after = {field: v[field] for field in fields if field in v}
+        if before != after:
+            changes.append({'visit': v['id'], 'before': before, 'after': after, 'county_windows': periods})
+    return changes

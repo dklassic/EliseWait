@@ -1,6 +1,7 @@
 area = "new-taipei"
 reviewed = "2026-12-03"
 sources = [
+  "https://data.ntpc.gov.tw/datasets/58ad9706-2fc0-4dd2-a4d3-181540ef7014",
   "https://recycle.ntpc.gov.tw/Article/Index/category55",
   "https://hfas.ntpc.gov.tw/Form/Create",
   "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpCp.aspx?ddsPageID=CONTACT",

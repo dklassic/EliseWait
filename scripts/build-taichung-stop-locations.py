@@ -27,10 +27,14 @@ def street_key(value):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("csv", type=Path, help="municipal CSV linked in the 2026-10 edition of dataset 177460")
+    parser.add_argument("--release", type=Path, help="resource, edition and digest of the staged municipal CSV")
+    parser.add_argument("--output", type=Path, default=OUTPUT)
     args = parser.parse_args()
+    release = json.loads(args.release.read_bytes()) if args.release else {
+        "resource": RESOURCE, "edition": "2026-10", "sha256": RELEASE_SHA256}
     with args.csv.open("rb") as source:
         digest = hashlib.file_digest(source, "sha256").hexdigest()
-    if digest != RELEASE_SHA256:
+    if digest != release["sha256"]:
         raise ValueError("CSV differs from the reviewed October 2026 municipal release")
     visits = json.loads((ROOT / "data/snapshots/taichung-stop-schedule.json").read_text())["records"]
     targets = defaultdict(dict)
@@ -67,12 +71,12 @@ def main():
     for index in json.loads(checked.stdout):
         del points[ids[index]]
     data = {"catalog": CATALOG, "publisher": "臺中市政府數位發展局", "license": "https://data.gov.tw/license",
-            "edition": "2026-10", "resource": RESOURCE, "sha256": digest, "points": dict(sorted(points.items()))}
-    OUTPUT.parent.mkdir(exist_ok=True)
+            "edition": release["edition"], "resource": release["resource"], "sha256": digest, "points": dict(sorted(points.items()))}
+    args.output.parent.mkdir(exist_ok=True)
     # Write one reviewed match per line so changes can be diffed across releases.
     header = json.dumps({k: v for k, v in data.items() if k != "points"}, ensure_ascii=False, indent=2)
     body = ",\n".join(f"    {json.dumps(k)}: {json.dumps(v)}" for k, v in data["points"].items())
-    OUTPUT.write_text(header[:-2] + ',\n  "points": {\n' + body + '\n  }\n}\n')
+    args.output.write_text(header[:-2] + ',\n  "points": {\n' + body + '\n  }\n}\n')
     found = [r for r in visits if r["route_id"] in points]
     print(f"{len(points)} stop groups, {len(found)} windows in {len({r['district'] for r in found})} districts")
 

@@ -1,0 +1,244 @@
+"""Refresh official address registers, boundary polygons and offline language tables."""
+import argparse
+import csv
+from datetime import date, datetime
+import io
+import json
+from pathlib import Path
+import re
+import subprocess
+import sys
+import tempfile
+import tomllib
+from urllib.parse import unquote, urlsplit
+from zipfile import ZipFile
+
+from weekly_io import (ROOT, TAIWAN, catalogue, checked_url, digest, distributions, download, json_bytes,
+                       preserve_on_error, read_json, stamp, write)
+
+DATA = ROOT / "data"
+STATIC = ROOT / "crates/trash-web/static"
+
+
+def run(*args, **kwargs):
+    return subprocess.run(args, cwd=ROOT, check=True, **kwargs)
+
+
+def single(items, label):
+    if len(items) != 1:
+        raise ValueError(f"Expected one {label}, found {len(items)}")
+    return items[0]
+
+
+def keep_coverage(old_count, new_count, label):
+    if not new_count or new_count * 5 < old_count * 4:
+        raise ValueError(f"Review {label} coverage: {old_count} to {new_count}")
+
+
+def language_tables(tmp, key, releases, output, build):
+    files = {}
+    for label, (url, hosts) in releases.items():
+        body = download(url, hosts, limit=48 << 20)
+        path = tmp / label
+        path.write_bytes(body)
+        files[label] = {"url": url, "sha256": digest(body)}
+    provenance = DATA / "weekly" / (key + ".json")
+    last = read_json(provenance, {})
+    if files == last.get("resources") and digest(output.read_bytes()) == last.get("sha256"):
+        return {"status": "unchanged", "detail": "Both publisher files match the imported edition."}
+    result, count, old_count = build(tmp, output)
+    keep_coverage(old_count, count, key)
+    changed = output.read_bytes() != result
+    with preserve_on_error([output, provenance]):
+        write(output, result)
+        write(provenance, json_bytes({"resources": files, "sha256": digest(result), "rows": count}))
+    return {"status": "changed" if changed or files != last.get("resources") else "unchanged",
+            "count": count, "detail": "Verified source digests and regenerated the offline table."}
+
+
+def bounded_member(archive, name, limit=48 << 20):
+    if archive.getinfo(name).file_size > limit:
+        raise ValueError("Oversized archive member")
+    return archive.read(name)
+
+
+def cns(tmp):
+    registry = tomllib.loads((DATA / "sources.toml").read_text())
+    source = next(s for s in registry["source"] if s["id"] == "cns-character-readings")
+    access = registry["access"][source["access"]]
+    if access["automated"] != "permitted" or source["weekly"] != "reference":
+        return {"status": "skipped", "detail": "CNS automatic retrieval is disabled."}
+    urls = {r["resourceDownloadUrl"] for r in distributions(catalogue(5961), "ZIP")}
+    if not set(source["resources"].values()) <= urls:
+        raise ValueError("CNS catalogue moved a registered archive; review its identity")
+    releases = {name: (url, set(access["hosts"])) for name, url in source["resources"].items()}
+
+    def build(tmp, output):
+        mapping = tmp / "mapping"
+        mapping.mkdir()
+        with ZipFile(tmp / "unicode") as archive:
+            names = [name for name in archive.namelist() if re.fullmatch(r"Unicode/CNS2UNICODE_[^/]+\.txt", name)]
+            if not names or len(names) != len(set(names)):
+                raise ValueError("Missing or duplicate CNS mapping files")
+            for name in names:
+                (mapping / Path(name).name).write_bytes(bounded_member(archive, name))
+        sounds = tmp / "CNS_phonetic.txt"
+        with ZipFile(tmp / "zhuyin") as archive:
+            sounds.write_bytes(bounded_member(archive, "CNS_phonetic.txt"))
+        body = run("cargo", "run", "--quiet", "--locked", "-p", "trash-core", "--example", "import_cns",
+                   "--", mapping, sounds, stdout=subprocess.PIPE).stdout
+        if len(body) % 8:
+            raise ValueError("Incomplete CNS reading")
+        return body, len(body) // 8, output.stat().st_size // 8
+
+    return language_tables(tmp, source["id"], releases, DATA / "search/cns-readings.bin", build)
+
+
+def regional(tmp):
+    releases = {
+        "Taiwanese.ods": ("https://sutian.moe.edu.tw/media/senn/ods/kautian.ods", {"sutian.moe.edu.tw"}),
+        "Sixian.ods": ("https://hakkadict.moe.edu.tw/static/resource/客語資源下載/本辭典的文字/四縣腔詞條詞目文字.ods",
+                       {"hakkadict.moe.edu.tw"})}
+
+    def build(tmp, output):
+        for name in releases:
+            with ZipFile(tmp / name) as archive:
+                if archive.getinfo("content.xml").file_size > 350 << 20:
+                    raise ValueError("Unusually large dictionary document")
+        result = run(sys.executable, ROOT / "scripts/import-regional-readings.py", *[tmp / name for name in releases],
+                     stdout=subprocess.PIPE).stdout
+        rows = result.decode().splitlines()
+        if any(len(row.split("\t")) != 3 for row in rows):
+            raise ValueError("Unexpected regional reading format")
+        return result, len(rows), len(output.read_bytes().splitlines())
+
+    return language_tables(tmp, "regional-readings", releases, DATA / "search/regional-characters.tsv", build)
+
+
+def boundaries(tmp):
+    path = DATA / "location/source.toml"
+    source = tomllib.loads(path.read_text())
+    meta = catalogue(7441)
+    resource = single(distributions(meta, "SHP"), "national township shapefile")["resourceDownloadUrl"]
+    hosts = {"www.tgos.tw"}
+    url = checked_url(resource, hosts)
+    archive = download(url, hosts, 96 << 20)
+    revised = date.fromisoformat(meta["modifiedDate"][:10])
+    if revised < source["publisher_updated"]:
+        raise ValueError("Boundary catalogue predates the checked-in release")
+    checksum = digest(archive)
+    if (unquote(source["resource"]) == unquote(url) and source["sha256"] == checksum
+            and source["publisher_updated"] == revised):
+        return {"status": "unchanged", "detail": "Licence, archive digest and release match."}
+    with ZipFile(io.BytesIO(archive)) as z:
+        layer = single([n[:-4] for n in z.namelist() if re.fullmatch(r"TOWN_MOI_\d+\.shp", n, re.I)],
+                       "main township layer")
+        if sum(m.file_size for m in z.infolist()) > 512 << 20:
+            raise ValueError("Oversized national boundary release")
+    today = datetime.now(TAIWAN).date()
+    changes = {"resource":json.dumps(url), "sha256":json.dumps(checksum), "layer":json.dumps(layer),
+               "publisher_updated":str(revised), "app_updated":str(today), "app_checked":str(today)}
+    spec = path.read_text()
+    for key, value in changes.items():
+        spec, count = re.subn(rf"^{key} = .*?$", lambda _: f"{key} = {value}", spec, flags=re.M)
+        if count != 1:
+            raise ValueError(f"Invalid boundary source field {key}")
+    (tmp / "source.toml").write_text(spec)
+    (tmp / "source.zip").write_bytes(archive)
+    run(sys.executable, ROOT / "scripts/build-location-boundaries.py", tmp / "source.zip",
+        "--source", tmp / "source.toml", "--output", tmp)
+    generated = ["location-boundaries.json", "location-districts.js"]
+    with preserve_on_error([path] + [STATIC / name for name in generated]):
+        for name in generated:
+            write(STATIC / name, (tmp / name).read_bytes())
+        write(path, spec.encode())
+        # A new geometry cannot invalidate the published district for an existing map pin.
+        run("cargo", "run", "--quiet", "--locked", "-p", "trash-data", "--", "validate")
+    return {"status":"changed", "detail":f"Rebuilt 368 township boundaries from {layer}."}
+
+
+def address_register(tmp, area):
+    ids = {"hsinchu-city":157547, "chiayi-city":179401, "taichung":177460}
+    source = {"hsinchu-city":"hsinchu-city-stop-schedule", "chiayi-city":"chiayi-city-reviewed-stop-schedule",
+              "taichung":"taichung-stop-schedule"}[area]
+    candidates = distributions(catalogue(ids[area]), "CSV")
+    index = DATA / f"stop-locations/{area}.json"
+    snapshot = DATA / f"snapshots/{source}.json"
+    staged = tmp / "index.json"
+    release = tmp / "release.json"
+    if area == "hsinchu-city":
+        urls = {district:single([r["resourceDownloadUrl"] for r in candidates
+                                 if district in r["resourceDescription"]], district)
+                for district in ("北區", "東區", "香山區")}
+        for district, url in urls.items():
+            (tmp / (district + ".csv")).write_bytes(download(url, {"odws.hccg.gov.tw"}))
+        release.write_bytes(json_bytes(urls))
+        run(sys.executable, ROOT / "scripts/build-hsinchu-stop-locations.py", "--directory", tmp,
+            "--resources", release, "--output", staged)
+    else:
+        url = single(candidates, "municipal CSV")["resourceDownloadUrl"]
+        if area == "chiayi-city":
+            resource = url
+            content = download(url, {"data.chiayi.gov.tw"}, 48 << 20)
+            info = {"resource": resource, "sha256": digest(content)}
+            script = "build-chiayi-stop-locations.py"
+        else:
+            listing = download(url, {"newdatacenter.taichung.gov.tw"}).decode("utf-8-sig").lstrip("\ufeff")
+            editions = {}
+            for row in csv.DictReader(io.StringIO(listing)):
+                match = re.fullmatch(r"臺中市(\d{3})年(\d{1,2})月GIS門牌號碼", row["檔案名稱"])
+                if row["縣市別代碼"] != "66000" or row["檔案格式"].lower() != "csv" or not match:
+                    raise ValueError("Unexpected city address edition")
+                month = date(int(match[1])+1911, int(match[2]), 1).isoformat()[:7]
+                if month in editions:
+                    raise ValueError("Duplicate Taichung address edition")
+                editions[month] = row["地圖網址"]
+            latest = max(editions)
+            if latest < read_json(index)["edition"]:
+                raise ValueError("Latest address edition predates bundled register")
+            resource = checked_url(editions[latest], {"drive.google.com"})
+            file_id = re.fullmatch(r"/file/d/([\w-]+)/view", urlsplit(resource).path)
+            if not file_id:
+                raise ValueError("Unrecognized municipal address download")
+            content = download("https://drive.usercontent.google.com/download?id=" + file_id[1] +
+                               "&export=download&confirm=t", {"drive.usercontent.google.com"}, 256 << 20)
+            info = {"resource":resource, "edition":latest, "sha256": digest(content)}
+            script = "build-taichung-stop-locations.py"
+        csv_path = tmp / "register.csv"
+        csv_path.write_bytes(content)
+        del content
+        release.write_bytes(json_bytes(info))
+        run(sys.executable, ROOT / "scripts" / script, csv_path, "--release", release, "--output", staged)
+    old, new = read_json(index), read_json(staged)
+    keep_coverage(len(old["points"]), len(new["points"]), area)
+    if old == new:
+        return {"status":"unchanged", "count":len(old["points"])}
+    with preserve_on_error([index, snapshot]):
+        write(index, staged.read_bytes())
+        run("cargo", "run", "--quiet", "--locked", "-p", "trash-data", "--", "apply-locations", source)
+    return {"status":"changed", "count":len(new["points"]), "detail":"Rebuilt exact municipal address matches."}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--report", type=Path, required=True)
+    parser.add_argument("--phase", choices=["references", "addresses"], required=True)
+    args = parser.parse_args()
+    sources = {}
+    jobs = ({"cns-character-readings":cns, "regional-readings":regional, "township-geometry":boundaries}
+            if args.phase == "references" else
+            {area+"-address-register":(lambda tmp, a=area: address_register(tmp, a))
+             for area in ("hsinchu-city", "chiayi-city", "taichung")})
+    for source, task in jobs.items():
+        try:
+            with tempfile.TemporaryDirectory() as tmp:
+                sources[source] = task(Path(tmp))
+        except Exception as exc:
+            sources[source] = {"status":"failed", "detail":str(exc)}
+        print(f"{source}: {sources[source]}", flush=True)
+    write(args.report, json_bytes({"sources": sources, "checked_at":stamp()}))
+    return int(any(entry["status"] == "failed" for entry in sources.values()))
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

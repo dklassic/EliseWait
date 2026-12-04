@@ -12,23 +12,30 @@ const byId = new Map(records.map(row => [row.id, row]));
 test("published Penghu pickup times and order follow each checked operator window", () => {
   for (const [route, entries] of Object.entries(index.routes)) {
     const published = records.filter(r => r.route_id === route && r.window_source_url);
-    assert.equal(published.length, entries.length);
+    assert.ok(published.every(r => entries.some(entry => entry[0] === r.id)));
     const seen = new Set();
-    for (const [id, prior, sequence, start, end, countyMatch] of entries) {
+    for (const [id, prior, sequence, start, end] of entries) {
       const row = byId.get(id);
       assert.ok(row, id);
       assert.equal(row.route_id, route);
-      assert.deepEqual([row.sequence, row.time, row.end_time], [sequence, start, end]);
+      assert.deepEqual([row.sequence, row.time], [sequence, start]);
+      if (row.window_source_url) assert.equal(row.end_time, end);
       assert.ok(start < end && !seen.has(sequence));
       seen.add(sequence);
-      assert.equal(row.window_source_url, index.sources[row.district].timetable);
-      assert.equal(row.window_dataset_url, countyMatch ? index.sources[row.district].dataset : undefined);
-      if (row.district === "西嶼鄉") assert.equal(start, prior);
-      if (row.district === "馬公市") assert.equal(row.route_complete, false);
+      if (row.window_dataset_url) assert.equal(row.window_dataset_url, index.sources[row.district].dataset);
+      if (row.window_source_url) assert.equal(row.window_source_url, index.sources[row.district].timetable);
+      if (row.district === "西嶼鄉") {
+        assert.equal(start, prior);
+        assert.equal(Boolean(row.end_time), Boolean(row.window_dataset_url));
+        assert.equal(Boolean(row.end_time), Boolean(row.window_source_url));
+      } else {
+        assert.equal(row.window_source_url, index.sources[row.district].timetable);
+        assert.equal(row.route_complete, false);
+      }
     }
   }
   const temple = records.find(r => r.route_id === "X88020001" && r.sequence === 1);
-  assert.deepEqual([temple.time, temple.end_time, temple.window_dataset_url], ["17:40", "17:45", undefined]);
+  assert.deepEqual([temple.time, temple.end_time], ["17:40", "17:45"]);
   const changedOrder = records.find(r => r.route_id === "X88020007" && r.addr.includes("五福路3巷30弄1號"));
   assert.deepEqual([changedOrder.sequence, changedOrder.time, changedOrder.end_time], [27, "19:50", "19:53"]);
   assert.ok(!records.some(r => r.route_id === "X88410004")); // Jibei has seasonal timetables.

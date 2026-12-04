@@ -1,0 +1,142 @@
+"""Run every weekly importer, validate the release data and summarize independent results."""
+import argparse
+from collections import Counter
+import fcntl
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+
+from weekly_io import ROOT, json_bytes, stamp, write
+
+TARGET = ROOT / "target"
+CARGO = ["cargo", "run", "--quiet", "--locked", "-p", "trash-data", "--"]
+# Only release data travels from the read-only refresh job into the PR job.
+PROPOSAL = ["data/snapshots", "data/weekly", "data/service-updates", "data/stop-locations",
+            "data/stop-windows/penghu-county", "data/search/cns-readings.bin",
+            "data/search/regional-characters.tsv", "data/location/source.toml",
+            "crates/trash-web/static/location-boundaries.json", "crates/trash-web/static/location-districts.js"]
+
+
+def validate():
+    subprocess.run(CARGO + ["build-catalog"], cwd=ROOT, check=True)
+    with tempfile.TemporaryDirectory(dir=TARGET) as directory:
+        stage = Path(directory)
+        shutil.copytree(ROOT / "crates/trash-web/static", stage, dirs_exist_ok=True)
+        (stage / "data").mkdir(exist_ok=True)
+        subprocess.run(CARGO + ["validate", stage / "data/guide-bindings.json"], cwd=ROOT, check=True)
+        subprocess.run(CARGO + ["build-index", stage / "data/search.json"], cwd=ROOT, check=True)
+        subprocess.run([sys.executable, "scripts/bundle.py", stage, "--check-data"], cwd=ROOT, check=True)
+
+
+def steps():
+    def script(name, *extra):
+        return [sys.executable, "scripts/" + name + ".py", *extra]
+    return [
+        ("Reference editions", script("weekly_reference", "--phase", "references")),
+        ("Municipal snapshots and live feeds", [*CARGO, "refresh", "--weekly"]),
+        ("Stop address registers", script("weekly_reference", "--phase", "addresses")),
+        ("Municipal timetables", script("weekly_routes")),
+        ("Clothing inventories", script("weekly_clothing")),
+        ("Booking services and public notices", script("weekly_services")),
+        ("Catalogues and review dates", script("weekly_catalog")),
+    ]
+
+
+def cell(value):
+    # Upstream values may contain Markdown links and mention handles.
+    return str(value).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace(
+        "|", "&#124;").replace("[", "&#91;").replace("@", "&#64;").replace("\n", " ")[:400]
+
+
+def summary(sections, problems):
+    lines = ["## Weekly data update", ""]
+    if problems:
+        lines += ["Attention required for " + ", ".join(map(cell, problems)) + ".", ""]
+    for title, sources in sections.items():
+        counts = Counter(r["status"] for r in sources.values())
+        lines += ["### " + title, "", ", ".join(f"{n} {cell(s)}" for s,n in sorted(counts.items())), ""]
+        visible = [(k,r) for k,r in sorted(sources.items()) if r["status"] not in ("skipped","manual_review","unchanged")]
+        if not visible:
+            continue
+        lines += ["| Source | Result | Details |", "|---|---|---|"]
+        for key, result in visible:
+            parts = [result.get("detail") or result.get("error") or result.get("action") or ""]
+            for field in ("added", "changed", "removed", "count", "fresh", "newest_observation", "distinct_estimated_visits"):
+                if result.get(field) is not None:
+                    parts.append(f"{field} {result[field]}")
+            lines.append("| " + " | ".join(map(cell, (key, result["status"], ", ".join(filter(None, parts))))) + " |")
+        lines.append("")
+    text = "\n".join(lines)
+    if len(text.encode()) > 55000:
+        text = text.encode()[:55000].decode(errors="ignore").rsplit("\n", 1)[0] + "\n…"
+    return text + "\n\nThe municipal-health artifact contains every source result and field-level changes.\n"
+
+
+def run():
+    reports = TARGET / "weekly-details"
+    reports.mkdir(exist_ok=True)
+    sections = {}
+    problems = []
+    for i, (title, command) in enumerate(steps(), 1):
+        path = reports / f"{i}.json"
+        path.unlink(missing_ok=True)
+        print(f"\n{title}", flush=True)
+        code = subprocess.run([*command, "--report", path], cwd=ROOT).returncode
+        try:
+            results = json.loads(path.read_bytes())["sources"]
+        except (OSError, KeyError, ValueError):
+            results = {"importer": {"status":"failed", "detail":"Importer did not produce its report."}}
+            code = 1
+        sections[title] = results
+        if code:
+            problems.append(title)
+    validated = False
+    try:
+        validate()
+        validated = True
+    except Exception as exc:
+        problems.append("Release validation")
+        sections["Release validation"] = {"bundle":{"status":"failed", "detail":str(exc)}}
+    report = {"checked_at": stamp(), "validated": validated, "failed_steps": problems, "sections": sections}
+    write(TARGET / "weekly-report.json", json_bytes(report))
+    body = summary(sections, problems)
+    write(TARGET / "weekly-summary.md", body.encode())
+    if os.getenv("GITHUB_STEP_SUMMARY"):
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
+            f.write(body)
+    return int(bool(problems))
+
+
+def proposal():
+    report = json.loads((TARGET / "weekly-report.json").read_bytes())
+    if not report["validated"]:
+        raise ValueError("Release data validation failed")
+    subprocess.run(["git", "add", "--", *PROPOSAL], cwd=ROOT, check=True)
+    patch = subprocess.check_output(["git", "diff", "--cached", "--full-index", "--binary", "--", *PROPOSAL], cwd=ROOT)
+    write(TARGET / "weekly-changes.patch", patch)
+    if os.getenv("GITHUB_OUTPUT"):
+        with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+            print("changed=" + ("true" if patch else "false"), file=f)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("action", nargs="?", choices=["run", "validate", "proposal"], default="run")
+    args = parser.parse_args()
+    TARGET.mkdir(exist_ok=True)
+    if args.action == "validate":
+        validate()
+    elif args.action == "proposal":
+        proposal()
+    else:
+        with (TARGET / "weekly-update.lock").open("a") as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            return run()
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

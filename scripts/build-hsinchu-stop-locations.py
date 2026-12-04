@@ -48,7 +48,10 @@ def stop_key(address):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--directory", type=Path, help="directory of the three original CSV filenames")
+    parser.add_argument("--resources", type=Path, help="district-to-URL mapping from the government catalogue")
+    parser.add_argument("--output", type=Path, default=OUTPUT)
     args = parser.parse_args()
+    urls = json.loads(args.resources.read_bytes()) if args.resources else {}
     stops = json.loads((ROOT / "data/snapshots/hsinchu-city-stop-schedule.json").read_text())["records"]
     targets = {row["addr"]: stop_key(row["addr"]) for row in stops}
     needed = set(targets.values()) - {None}
@@ -56,12 +59,13 @@ def main():
     sources = {}
     transform = Transformer.from_crs("EPSG:3826", "EPSG:4326", always_xy=True)
     for code, (district, filename) in RELEASES.items():
+        url = urls.get(district, BASE + filename)
         if args.directory:
-            content = (args.directory / filename).read_bytes()
+            content = (args.directory / (district + ".csv" if args.resources else filename)).read_bytes()
         else:
-            with urlopen(BASE + filename, timeout=60) as response:
+            with urlopen(url, timeout=60) as response:
                 content = response.read()
-        sources[district] = {"url": BASE + filename, "sha256": hashlib.sha256(content).hexdigest()}
+        sources[district] = {"url": url, "sha256": hashlib.sha256(content).hexdigest()}
         for row in csv.DictReader(io.StringIO(content.decode("utf-8-sig"))):
             if row["鄉鎮市區代碼"] != code or row["省市縣市代碼"] != "10018":
                 raise ValueError(f"Unexpected district in {filename}")
@@ -88,7 +92,7 @@ def main():
         del points[addresses[index]]
     data = {"catalog": CATALOG, "publisher": "新竹市政府民政處", "license": "https://data.gov.tw/license",
             "resources": sources, "points": points}
-    OUTPUT.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
+    args.output.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
     print(f"{len(points)} unique pickup addresses, {sum(r['addr'] in points for r in stops)} scheduled visits")
 
 

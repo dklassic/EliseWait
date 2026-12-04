@@ -235,7 +235,11 @@ pub fn validate_rules(
             (&area.bins_source, &["taipei_bins"][..]),
             (
                 &area.clothing_bins_source,
-                &["taipei_clothing_bins", "reviewed_clothing_bins"][..],
+                &[
+                    "taipei_clothing_bins",
+                    "tainan_clothing_bins",
+                    "reviewed_clothing_bins",
+                ][..],
             ),
             (&area.facilities_source, &["taipei_facilities"][..]),
         ] {

@@ -16,3 +16,12 @@ Download the county CSVs and each regular local timetable from the links above. 
 For Magong, match the same named stop within its numbered route. Normalize Unicode width and whitespace and reject repeated names or unclear sequence numbers. Seven existing route 1 labels use minor wording variations. Their original Ministry IDs were verified against the municipal timetable at the corresponding locality and neighbouring stops. Preserve all prior identities for route 1 and retain the former time and sequence when the city schedule differs. For Xiyu, use the county’s area and stop name together, the corresponding Ministry run and its start time, and the township table’s matching start and end.
 
 Save the individually reviewed Ministry pages locally and run the offline importer with `--source penghu-reviewed-stop-schedule` and a timezone-qualified `--reviewed-at`. Rebuild the catalog with `cargo run --locked -p trash-data -- build-catalog` and run `node --test tests/penghu-timetables.test.mjs`. [Offline importer](../scripts/import-reviewed-routes.py)
+
+
+## Weekly county comparison
+
+The weekly route check downloads the official CSV editions for [Magong](https://data.gov.tw/dataset/113083), [Xiyu](https://data.gov.tw/dataset/113112) and [Baisha](https://data.gov.tw/dataset/157219). It records the original file hashes, current catalogue metadata and normalized CSVs in the [county editions directory](../data/stop-windows/penghu-county). Each changed edition produces a row-level diff in the weekly route report. The report identifies additions and removals by county key, changed fields with both values, and updates applied to published visits.
+
+A Magong visit keeps the reviewed city timetable. Agreement on a unique route, place and both times adds the county citation, and a subsequent disagreement removes it. A Xiyu visit needs the same agreement to publish the township end time. If the county changes its schedule, the visit keeps its Ministry start and weekdays. The township end time returns automatically when the editions agree again. Changes to Baisha's three regular routes and seasonal Jibei service appear for review. The Ministry pages remain an independent manual edition for all 14 jurisdictions that depend on them.
+
+To reproduce the weekly comparison, run `python3 scripts/weekly_routes.py --report target/weekly-routes.json`. The offline Ministry importer uses the same checked-in county editions when rebuilding Penghu.

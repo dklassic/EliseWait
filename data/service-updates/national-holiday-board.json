@@ -1,0 +1,94 @@
+{
+  "areas": {
+    "南投縣": {
+      "published": false,
+      "sha256": "a028bf9f45548b81420daf4b17b8e96c17ce76665ada39395d9e87933a6135a6"
+    },
+    "嘉義市": {
+      "published": false,
+      "sha256": "2e4121abde9a54219a45614ea4fd62e74692ae3f017000999de6f942f783bd71"
+    },
+    "嘉義縣": {
+      "published": false,
+      "sha256": "15b179244f1c82bb1df60379e729d53616ff07737b11040b698448079255bd29"
+    },
+    "基隆市": {
+      "published": false,
+      "sha256": "0b3cff275f5c143c9872d08a97845c126e3b1336310ccdf5af34bf9891746245"
+    },
+    "宜蘭縣": {
+      "published": false,
+      "sha256": "f66715fbf58975e11e9eb5995afbaf2ae69e147a02993ced2cbe003564e38260"
+    },
+    "屏東縣": {
+      "published": false,
+      "sha256": "53e100461f61d2d7200a7142688c03a0fbf7976fe2117435035900991af4589a"
+    },
+    "彰化縣": {
+      "published": false,
+      "sha256": "30a2f60b3dcfd5c9a5fad0b027b913de29c631ac4073b2c2974a48cb9c3bf11f"
+    },
+    "新北市": {
+      "published": false,
+      "sha256": "c66294e11d5c90ba87ec2efdfbd5765e8163ceacdedcdbfefff5eafaa230d625"
+    },
+    "新竹市": {
+      "published": false,
+      "sha256": "80d8bfff8ee01f53e132c7906b9a7bc7369c8422e5ad5ac3b71c9b06c4421675"
+    },
+    "新竹縣": {
+      "published": false,
+      "sha256": "b4ec94596f4bd842b5274563190c116cc94de356013c5554c4b149d4fc09fd44"
+    },
+    "桃園市": {
+      "published": false,
+      "sha256": "917c282e31750a6af874d6a45ec6709ffc08466a2ade68aee3f098bf116d5224"
+    },
+    "澎湖縣": {
+      "published": false,
+      "sha256": "70fc960f21591107ac4b87b2d17c46507831c4972eea5d8685a63fa03c642129"
+    },
+    "臺中市": {
+      "published": false,
+      "sha256": "5bcf5590b75e03de1ca80d5164f217f8609dd0673c6e76d591a71513cb803f15"
+    },
+    "臺北市": {
+      "published": false,
+      "sha256": "b14de023e2d06b0bb786060e8fa175cc1593a247abb1abb4261a50900aeaa78f"
+    },
+    "臺南市": {
+      "published": false,
+      "sha256": "1198092a0df729910050b492b1eb1b0f0353fdd6e03bad04b8b178bd0c371a03"
+    },
+    "臺東縣": {
+      "published": false,
+      "sha256": "4bb47e324a1cd82f9703940fbcca3d35b0e6ec835c8547ac6935e21ed5edde80"
+    },
+    "花蓮縣": {
+      "published": false,
+      "sha256": "efb92afe7383ca3b56f69bfd5a1b2cd87445f1826756d1545fc79ea2732e021c"
+    },
+    "苗栗縣": {
+      "published": false,
+      "sha256": "fbfca38699660c4c0a10ef20623880761e9c7600e7e133eb18796964aa9a5fff"
+    },
+    "連江縣": {
+      "published": false,
+      "sha256": "58c54c7bb45b674da45dcdbe5f523f395118fda9c0943841b8f58e512e78fd57"
+    },
+    "金門縣": {
+      "published": false,
+      "sha256": "50ab748a303b10ffd6c73a3d8ebf3c160dae0813820a7d8bafadde2e868aa264"
+    },
+    "雲林縣": {
+      "published": false,
+      "sha256": "bd09eb8213db8efe30212c00ad20b03f303ebb0307ecb7027f4056e518547e96"
+    },
+    "高雄市": {
+      "published": false,
+      "sha256": "76c6d96fc0563319632cc03ffeb5214a2fb747398cf0602be51d7ed7668791dd"
+    }
+  },
+  "source": "https://esms.moenv.gov.tw/NoticeMessage",
+  "year": "2027"
+}

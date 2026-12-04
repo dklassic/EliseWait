@@ -164,6 +164,7 @@ impl Registry {
                     "snapshot"
                         | "health_check"
                         | "release_check"
+                        | "reference"
                         | "manual"
                         | "manual_snapshot"
                         | "disabled"
@@ -172,6 +173,17 @@ impl Registry {
             );
             for resource in s.resources.values() {
                 allowed_resource(resource, access)?;
+            }
+            if s.weekly == "reference" {
+                ensure!(
+                    s.adapter == "cns_readings"
+                        && access.automated == "permitted"
+                        && s.resources.len() == 2
+                        && s.resources.contains_key("unicode")
+                        && s.resources.contains_key("zhuyin"),
+                    "invalid weekly reference source {}",
+                    s.id
+                );
             }
             if s.weekly == "manual" {
                 ensure!(
@@ -213,10 +225,19 @@ impl Registry {
                     }
                     ("snapshot", "taipei_bins") => &["city", "venue"],
                     ("snapshot", "taipei_clothing_bins") => &["bins"],
+                    ("snapshot", "tainan_clothing_bins") => &["permits"],
                     ("snapshot", "taipei_facilities") => &["facilities"],
                     ("snapshot", "taipei_recycling") => &["categories"],
                     ("release_check", "nlsc_boundary_catalog") => &["metadata"],
-                    ("health_check", "new_taipei_positions") => &["observations"],
+                    (
+                        "health_check",
+                        "new_taipei_positions"
+                        | "taichung_positions"
+                        | "tainan_positions"
+                        | "kaohsiung_positions"
+                        | "chiayi_city_positions",
+                    ) => &["observations"],
+                    ("health_check", "kaohsiung_estimates") => &["estimates"],
                     _ => bail!("unsupported weekly adapter on {}", s.id),
                 };
                 ensure!(

@@ -124,7 +124,7 @@ def build_snapshot(source, policy, folder, stamp):
     records = []
     resources = {}
     if source["id"] == "penghu-reviewed-stop-schedule":
-        from penghu_timetables import apply_windows, read_windows
+        from penghu_timetables import apply_windows, read_windows, reconcile_published_editions
         town_windows = read_windows()
     else:
         town_windows = None
@@ -165,6 +165,8 @@ def build_snapshot(source, policy, folder, stamp):
                 row["route_complete"] = False
         resources[code] = dict(url=url, count=len(rows), sha256=digest.hexdigest())
         records.extend(rows)
+    if town_windows is not None:
+        reconcile_published_editions(records, town_windows)
     meta = dict(adapter_version=1, area=source["area"], attribution=policy["attribution"],
                 catalog=source["catalog"], license=policy["license"], license_url=policy["terms"],
                 publisher=source["publisher"], release_year=stamp.year, resources=resources,

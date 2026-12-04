@@ -83,7 +83,7 @@ def source_uses(data, catalog):
             for member in entry["resources"]:
                 dataset, _ = member.split("-", 1)
                 add(f"https://data.gov.tw/dataset/{dataset}", area, "calendars")
-        if entry["weekly"] == "manual" and entry["id"] in published:
+        if (entry["weekly"] == "manual" or entry.get("adapter") == "tainan_clothing_bins") and entry["id"] in published:
             snapshot = json.loads((data / "snapshots" / (entry["id"] + ".json")).read_text())
             for citation in snapshot["source_urls"]:
                 add(citation["url"], area, topic)
@@ -112,6 +112,12 @@ def source_records(data, catalog, checks):
     records = {}
     boundary = read_toml(data / "location/source.toml")
     rows = read_toml(data / "source-records.toml")["source"]
+    for path in sorted((data / "service-updates").glob("*-bulky.json")):
+        snapshot = json.loads(path.read_text())
+        rows.append({"url": snapshot["source_url"], "title": snapshot["title"], "publisher": snapshot["publisher"],
+                     "license": snapshot["license"], "license_url": snapshot["license_url"],
+                     "app_updated": date.fromisoformat(snapshot["app_updated"]),
+                     "app_checked": date.fromisoformat(snapshot["app_checked"])})
     rows.append({"url": boundary["catalog"], **{
         key: boundary[key] for key in ("title", "publisher", "publisher_published", "publisher_updated",
                                        "date_basis", "app_updated", "app_checked", "layer", "license", "license_url")
@@ -146,6 +152,14 @@ def source_records(data, catalog, checks):
     if "nlsc-township-boundaries" in checks:
         record = records[boundary["catalog"]]
         record["app_checked"] = max(record["app_checked"], taiwan_date(checks["nlsc-township-boundaries"]))
+    catalog_checks = data / "weekly/catalog.json"
+    if catalog_checks.exists():
+        for key, metadata in json.loads(catalog_checks.read_text()).items():
+            record = records.get("https://data.gov.tw/dataset/" + key)
+            if record and record.get("date_basis") == "catalog":
+                # This GET verifies a catalogue edition; editorial guidance has its own review date.
+                record["publisher_updated"] = date.fromisoformat(metadata["revised"])
+                record["publisher_date_checked"] = date.fromisoformat(metadata["checked"])
     snapshots = defaultdict(list)
     for entry in catalog["sources"]:
         record = records[entry["catalog"]]

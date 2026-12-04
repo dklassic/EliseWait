@@ -10,6 +10,7 @@ mod refresh;
 mod registry;
 mod stop_updates;
 mod taichung_stops;
+mod tainan_clothing;
 mod yilan_stops;
 
 use anyhow::{bail, ensure, Context, Result};
@@ -19,7 +20,7 @@ use std::{env, fs, path::Path};
 
 fn main() -> Result<()> {
     let args: Vec<String> = env::args().skip(1).collect();
-    let usage = "trash-data catalog | build-catalog | validate [GUIDE_BINDINGS_OUTPUT] | build-index [OUTPUT] | refresh (--weekly | --source SNAPSHOT_ID) [--report PATH]";
+    let usage = "trash-data catalog | build-catalog | apply-locations SOURCE | validate [GUIDE_BINDINGS_OUTPUT] | build-index [OUTPUT] | refresh (--weekly | --source SNAPSHOT_ID) [--report PATH]";
     if args.is_empty() || args == ["--help"] || args == ["-h"] {
         println!("{usage}");
         return Ok(());
@@ -30,6 +31,9 @@ fn main() -> Result<()> {
         "catalog" | "build-catalog" if args.len() == 1 => {
             refresh::write_catalog(&reg, snapshots)?;
             println!("Updated the catalogue from the local snapshots.");
+        }
+        "apply-locations" if args.len() == 2 => {
+            refresh::apply_locations(&reg, snapshots, &args[1])?;
         }
         "validate" if args.len() <= 2 => {
             let tags = authored::TagCatalog::load()?;

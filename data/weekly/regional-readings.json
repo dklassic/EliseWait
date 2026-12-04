@@ -1,0 +1,14 @@
+{
+  "resources": {
+    "Sixian.ods": {
+      "sha256": "0bd70cc35775fada60c2ec134b3179917728e77567af181a22f29347f26083bd",
+      "url": "https://hakkadict.moe.edu.tw/static/resource/客語資源下載/本辭典的文字/四縣腔詞條詞目文字.ods"
+    },
+    "Taiwanese.ods": {
+      "sha256": "c6b317291702b4328fe06c40b67be79b065b15d811c6ed419d621de583c3f63c",
+      "url": "https://sutian.moe.edu.tw/media/senn/ods/kautian.ods"
+    }
+  },
+  "rows": 5169,
+  "sha256": "c3652899750d22e34469fb2f03af481737fea2ac28bf2fd41acf2f8985253210"
+}

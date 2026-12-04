@@ -75,7 +75,7 @@ fn snapshot_meta(reg: &Registry, s: &Source) -> Value {
 }
 fn boundary_area(s: &Source) -> Result<Option<&str>> {
     Ok(match s.adapter.as_str() {
-        "reviewed_clothing_bins" | "taipei_clothing_bins" => Some(
+        "reviewed_clothing_bins" | "taipei_clothing_bins" | "tainan_clothing_bins" => Some(
             s.id.strip_suffix("-clothing-bins")
                 .context("invalid clothing inventory ID")?,
         ),
@@ -95,6 +95,46 @@ fn stop_corrections(adapter: &str) -> Option<&'static Path> {
         _ => None,
     }
 }
+fn has_house_numbers(s: &Source) -> bool {
+    matches!(
+        s.adapter.as_str(),
+        "taichung_schedule" | "hsinchu_city_schedule"
+    ) || s.id == "chiayi-city-reviewed-stop-schedule"
+}
+
+fn locate(s: &Source, rows: &mut [Value]) -> Result<()> {
+    match s.adapter.as_str() {
+        "taichung_schedule" => crate::taichung_stops::apply_house_numbers(rows),
+        "hsinchu_city_schedule" => crate::house_numbers::apply(rows, crate::house_numbers::HSINCHU),
+        "ministry_reviewed_schedule" if s.id == "chiayi-city-reviewed-stop-schedule" => {
+            crate::house_numbers::apply(rows, crate::house_numbers::CHIAYI)
+        }
+        _ => bail!("source has no house-number register: {}", s.id),
+    }
+}
+
+/// Recompute address references without refreshing the independent timetable or its import date.
+pub fn apply_locations(reg: &Registry, dir: &Path, id: &str) -> Result<()> {
+    let _guard = refresh_lock()?;
+    let s = reg
+        .source
+        .iter()
+        .find(|s| s.id == id && reg.publishes_snapshot(s) && has_house_numbers(s))
+        .context("source has no published house-number register")?;
+    let path = dir.join(format!("{id}.json"));
+    let mut snap: Value = serde_json::from_slice(&fs::read(&path)?)?;
+    let rows = snap["records"].as_array_mut().context("missing records")?;
+    let old = rows.clone();
+    locate(s, rows)?;
+    let changed = old != *rows;
+    validate_snapshot(reg, s, &snap)?;
+    if changed {
+        let records = snap.as_object_mut().unwrap().remove("records").unwrap();
+        write(&path, &snapshot_bytes(&snap, records.as_array().unwrap())?)?;
+    }
+    Ok(())
+}
+
 pub fn validate_snapshot(reg: &Registry, s: &Source, snap: &Value) -> Result<()> {
     let expected = snapshot_meta(reg, s);
     for (key, val) in expected.as_object().unwrap() {
@@ -107,9 +147,15 @@ pub fn validate_snapshot(reg: &Registry, s: &Source, snap: &Value) -> Result<()>
     let rows = snap["records"]
         .as_array()
         .context("snapshot is missing records")?;
-    ensure!(!rows.is_empty(), "empty static snapshot");
+    ensure!(
+        !rows.is_empty() || s.adapter == "tainan_clothing_bins",
+        "empty static snapshot"
+    );
     index_records(rows)?;
-    if s.adapter == "reviewed_clothing_bins" {
+    if matches!(
+        s.adapter.as_str(),
+        "reviewed_clothing_bins" | "tainan_clothing_bins"
+    ) {
         ensure!(
             crate::district_points::bilingual(&snap["coverage"]),
             "missing bilingual inventory scope"
@@ -131,30 +177,18 @@ pub fn validate_snapshot(reg: &Registry, s: &Source, snap: &Value) -> Result<()>
             );
         }
     }
+    if s.adapter == "tainan_clothing_bins" {
+        crate::tainan_clothing::validate(snap, rows)?;
+    }
     if let Some(area) = boundary_area(s)? {
         ensure!(
             crate::district_points::district_mismatches(area, rows)?.is_empty(),
             "coordinates disagree with their published district"
         );
     }
-    if s.adapter == "taichung_schedule" {
+    if has_house_numbers(s) {
         let mut located = rows.clone();
-        crate::taichung_stops::apply_house_numbers(&mut located)?;
-        ensure!(
-            located == *rows,
-            "Taichung house-number index changed; refresh the snapshot"
-        );
-    }
-    let house_number_index = match s.adapter.as_str() {
-        "hsinchu_city_schedule" => Some(crate::house_numbers::HSINCHU),
-        "ministry_reviewed_schedule" if s.id == "chiayi-city-reviewed-stop-schedule" => {
-            Some(crate::house_numbers::CHIAYI)
-        }
-        _ => None,
-    };
-    if let Some(index) = house_number_index {
-        let mut located = rows.clone();
-        crate::house_numbers::apply(&mut located, index)?;
+        locate(s, &mut located)?;
         ensure!(
             located == *rows,
             "{}: house-number index changed; refresh the snapshot",
@@ -216,7 +250,7 @@ pub fn validate_snapshot(reg: &Registry, s: &Source, snap: &Value) -> Result<()>
                 "incorrect source page or duplicate sequence for Ministry route {route}"
             );
             ensure!(
-                house_number_index.is_some() || (row["lat"].is_null() && row["lon"].is_null()),
+                has_house_numbers(s) || (row["lat"].is_null() && row["lon"].is_null()),
                 "coordinates on a reviewed stop require a verified house-number index"
             );
             if let Some(end) = row.get("end_time") {
@@ -370,6 +404,52 @@ fn boundary_release(metadata: &[u8], pinned: &str, expected_date: &str) -> Resul
     Ok(json!({"status":"unchanged","resource":pinned}))
 }
 
+fn live_health(adapter: &str, bytes: &[u8], stamp: &str, interval: u64) -> Result<Value> {
+    // Use the same JSON decoders as the resident preview. Only aggregate health leaves the process.
+    if adapter != "new_taipei_positions" {
+        use std::io::Seek;
+        let mut file = tempfile::tempfile()?;
+        file.write_all(bytes)?;
+        file.rewind()?;
+        let script = if cfg!(test) {
+            "src/check-live-feed.mjs"
+        } else {
+            "crates/trash-data/src/check-live-feed.mjs"
+        };
+        let output = std::process::Command::new("node")
+            .args([script, adapter, stamp, &interval.to_string()])
+            .stdin(file)
+            .output()?;
+        ensure!(
+            output.status.success(),
+            "live feed validation: {}",
+            String::from_utf8_lossy(&output.stderr).trim()
+        );
+        return serde_json::from_slice(&output.stdout).context("invalid live diagnostics");
+    }
+    let mut rows = Import::default();
+    normalize(adapter, "observations", bytes, &mut rows)?;
+    let now = chrono::DateTime::parse_from_rfc3339(stamp)?;
+    let tz = FixedOffset::east_opt(8 * 3600).unwrap();
+    let times: Vec<_> = rows
+        .observation_times
+        .iter()
+        .filter_map(|t| t.and_local_timezone(tz).single())
+        .collect();
+    let max_age = i64::try_from(interval)?.saturating_mul(2);
+    let fresh = times
+        .iter()
+        .filter(|time| {
+            let age = now.signed_duration_since(**time).num_seconds();
+            (-60..=max_age).contains(&age)
+        })
+        .count();
+    Ok(
+        json!({"status": if times.is_empty() {"valid_empty"} else if fresh == 0 {"no_fresh_observations"} else {"reporting"},
+        "count": times.len(), "fresh": fresh, "newest_observation": times.iter().max().map(|t| t.to_rfc3339())}),
+    )
+}
+
 fn import(
     reg: &Registry,
     s: &Source,
@@ -406,6 +486,23 @@ fn import(
             &updated.to_string(),
         );
     }
+    if s.weekly == "health_check" {
+        let feed = s
+            .browser_live
+            .as_ref()
+            .context("missing live feed policy")?;
+        let url = &s.resources[&feed.resource];
+        allowed_resource(url, &reg.access[&s.access])?;
+        let bytes = fetch(url, &Value::Null)?
+            .bytes
+            .context("expected a live response")?;
+        return live_health(
+            &s.adapter,
+            &bytes,
+            stamp,
+            feed.min_interval_seconds.context("missing feed interval")?,
+        );
+    }
     let path = dir.join(format!("{}.json", s.id));
     let previous: Value = match fs::read(&path) {
         Ok(bytes) => serde_json::from_slice(&bytes).context("invalid prior snapshot")?,
@@ -430,9 +527,14 @@ fn import(
         if let Some(bytes) = dl.bytes {
             let before = out.records.len();
             let missing_before = out.missing_coordinates;
-            normalize(&s.adapter, name, &bytes, &mut out)?;
+            if s.adapter == "tainan_clothing_bins" {
+                let day = crate::tainan_clothing::taiwan_date(stamp)?;
+                out.records = crate::tainan_clothing::placements(&bytes, day, original)?;
+            } else {
+                normalize(&s.adapter, name, &bytes, &mut out)?;
+            }
             let n = out.records.len() - before;
-            if s.weekly == "snapshot" {
+            if s.weekly == "snapshot" && s.adapter != "tainan_clothing_bins" {
                 ensure!(n > 0, "empty static resource {name}");
                 ensure!(
                     s.adapter == "kaohsiung_district_schedules"
@@ -501,13 +603,6 @@ fn import(
             metas.insert(name.clone(), prior.clone());
         }
     }
-    if s.weekly == "health_check" {
-        let tz = FixedOffset::east_opt(8 * 3600).unwrap();
-        return Ok(
-            json!({"status":if out.observation_times.is_empty(){"valid_empty"}else{"reporting"},"count":out.observation_times.len(),
-            "newest_observation":out.observation_times.iter().max().and_then(|t|t.and_local_timezone(tz).single()).map(|t|t.to_rfc3339())}),
-        );
-    }
     let mut meta = snapshot_meta(reg, s);
     if s.adapter == "kaohsiung_district_schedules" {
         let edition = crate::kaohsiung_stops::township_edition()?;
@@ -531,6 +626,12 @@ fn import(
         .iter()
         .filter(|(k, v)| old.get(*k).is_some_and(|prev| prev != *v))
         .count();
+    if s.adapter == "tainan_clothing_bins" {
+        let references = crate::tainan_clothing::references()?;
+        for key in ["coverage", "source_urls"] {
+            meta[key] = references[key].clone();
+        }
+    }
     let reattributed = meta
         .as_object()
         .unwrap()

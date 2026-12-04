@@ -1,6 +1,7 @@
 area = "taipei"
 reviewed = "2026-12-03"
 sources = [
+  "https://data.taipei/dataset/detail?id=d47fe546-e26e-4079-9eca-73c2d45a8575",
   "https://www.gov.taipei/News_Content.aspx?n=EEC70A4186D4C828&s=402ACF2A9AD6B8EB&sms=87415A8B9CE81B16",
   "https://www.dep.gov.taipei/cp.aspx?n=F1AE8510EEF140EF&s=742C034D0FE5D980",
   "https://1999.gov.taipei/Front/main",
