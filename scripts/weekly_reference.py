@@ -16,6 +16,7 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import unquote, urlsplit
 from zipfile import ZipFile
 
+from weekly_kinmen import refresh as kinmen_addresses
 from weekly_csv import fetch_csv
 from weekly_io import (ROOT, TAIWAN, catalogue, checked_url, digest, distributions, download, json_bytes,
                        preserve_on_error, read_json, stamp, write)
@@ -321,6 +322,8 @@ def main():
             if args.phase == "references" else
             {area+"-address-register":(lambda tmp, a=area: address_register(tmp, a))
              for area in ("hsinchu-city", "chiayi-city", "taichung")})
+    if args.phase == "addresses":
+        jobs["kinmen-address-register"] = kinmen_addresses
     successful = {}
     for source, task in jobs.items():
         try:

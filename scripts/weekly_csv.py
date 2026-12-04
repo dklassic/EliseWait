@@ -34,22 +34,26 @@ def fetch_csv(meta, distribution, hosts, limit, fetch=download, *, prefer_mirror
 
 
 def mirror_csv(meta, distribution, limit, fetch=download):
+    return quality_copy(meta, distribution, "CSV", limit, fetch)
+
+
+def quality_copy(meta, distribution, fmt, limit, fetch=download):
     original = distribution["resourceDownloadUrl"]
-    if (meta.get("license") != "1" or not re.fullmatch(r"[0-9]+", str(meta.get("datasetId")))
-            or distribution not in meta["distribution"] or distribution.get("resourceFormat", "").upper() != "CSV"):
-        raise ValueError("Cannot identify a licensed national catalogue CSV distribution")
+    if (fmt not in {"CSV", "JSON"} or meta.get("license") != "1" or not re.fullmatch(r"[0-9]+", str(meta.get("datasetId")))
+            or distribution not in meta["distribution"] or distribution.get("resourceFormat", "").upper() != fmt):
+        raise ValueError(f"Cannot identify a licensed national catalogue {fmt} distribution")
     # The catalogue publishes these per-resource links under quality_download.csv.
     # md5_url is the portal's lookup key for the original URL, not a content checksum.
     try:
         checked = datetime.fromisoformat(distribution["resourceQualityCheckTime"])
         revised = datetime.fromisoformat(meta["modifiedDate"])
     except (KeyError, TypeError, ValueError) as exc:
-        raise ValueError("National CSV has no usable quality-check or catalogue revision time") from exc
+        raise ValueError(f"National {fmt} has no usable quality-check or catalogue revision time") from exc
     now = datetime.now(TAIWAN).replace(tzinfo=None)
     if checked < revised or checked > now or now - checked > timedelta(days=7):
-        raise ValueError(f"National CSV check {checked} is stale or future for revision {revised}")
+        raise ValueError(f"National {fmt} check {checked} is stale or future for revision {revised}")
     key = md5(original.encode(), usedforsecurity=False).hexdigest()
-    mirror = f"https://quality.data.gov.tw/dq_download_csv.php?nid={meta['datasetId']}&md5_url={key}"
+    mirror = f"https://quality.data.gov.tw/dq_download_{fmt.lower()}.php?nid={meta['datasetId']}&md5_url={key}"
     body = fetch(mirror, {"quality.data.gov.tw"}, limit)
     return body, {"url": mirror, "sha256": digest(body), "quality_checked": checked.isoformat(timespec="seconds")}
 
