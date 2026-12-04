@@ -16,6 +16,7 @@ for (const area of guide.areas) {
     if (!source) continue;
     const shards = new Map();
     for (const row of (await read("dist/data/snapshots/" + source + ".json")).records) {
+      if (kind === "stop" && row.time_basis === "superseded") continue;
       if (kind === "facility" && row.kind !== "timed_facility") continue;
       const key = bucket(row.id);
       if (!shards.has(key)) shards.set(key, []);

@@ -217,7 +217,8 @@ export async function buildTruckCoverage(stage, asOf) {
     const contact = metadata.contacts[area.id];
     if (!contact) throw Error("No authority for " + area.id);
     const snap = area.schedule_source ? await read(join(data, "snapshots", area.schedule_source + ".json")) : null;
-    const stops = snap?.records || [], byDistrict = group(stops,"district");
+    const stops = (snap?.records || []).filter(row => row.time_basis !== "superseded");
+    const byDistrict = group(stops,"district");
     const {capabilities, scopes, visitSets} = await releasedScopes(guide, area, stops, dates, models);
     const sources = guide.source_records, districts = Object.keys(boundaries.districts[area.id] || {});
     const schedule = {...counts(area, stops), source: snap?.source_id ?? null, publisher: snap?.publisher ?? null,

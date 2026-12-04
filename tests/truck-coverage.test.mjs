@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
-import {readFile} from "node:fs/promises";
+import {cp, mkdtemp, readFile, rm, writeFile} from "node:fs/promises";
+import {tmpdir} from "node:os";
+import {join} from "node:path";
 import test from "node:test";
 import {buildTruckCoverage} from "../scripts/build-truck-coverage.mjs";
 
@@ -17,8 +19,9 @@ test("published report covers all municipal authorities and agrees with release 
   for (const area of period.areas) {
     const scope = guide.areas.find(a=>a.id===area.id);
     const snapshot = await json("dist/data/snapshots/"+scope.schedule_source+".json");
-    assert.equal(area.schedule.visits,snapshot.records.length);
-    assert.equal(area.schedule.mapped_visits,snapshot.records.filter(r=>Number.isFinite(r.lat)&&Number.isFinite(r.lon)).length);
+    const scheduled = snapshot.records.filter(row => row.time_basis !== "superseded");
+    assert.equal(area.schedule.visits,scheduled.length);
+    assert.equal(area.schedule.mapped_visits,scheduled.filter(r=>Number.isFinite(r.lat)&&Number.isFinite(r.lon)).length);
     assert.equal(Object.values(area.schedule.district_counts).reduce((n,d)=>n+d.visits,0)+area.schedule.unassigned_district_visits,
       area.schedule.visits);
     assert.ok(area.authority.name && area.authority.url.startsWith("https://") && area.review.next_input && area.official_lookup.url);
@@ -74,4 +77,28 @@ test("removing or expiring approvals removes eligible visits while historical fi
   assert.equal(tainan.capabilities.ordered_progress.visits,0);
   assert.ok(tainan.field_evidence.length && tainan.reviewed_bindings.some(r=>r.valid_through < "2040-01-02"));
   if (!(await json("dist/arrival-models.json")).length) assert.equal(period.totals.capabilities.app_estimate.visits,0);
+});
+
+
+test("a withdrawn visit remains in the public snapshot and leaves current counts and city-estimate coverage", async t => {
+  const stage = await mkdtemp(join(tmpdir(), "elise-withdrawn-coverage-"));
+  t.after(() => rm(stage, {recursive:true, force:true}));
+  await cp("dist/data", join(stage, "data"), {recursive:true});
+  for (const name of ["arrival-models.json", "location-boundaries.json"])
+    await cp("dist/" + name, join(stage, name));
+  const guide = await json(join(stage, "data/guide.json"));
+  const city = guide.areas.find(a => a.id === "kaohsiung");
+  const url = join(stage, "data/snapshots", city.schedule_source + ".json");
+  const snapshot = await json(url);
+  const registered = city.city_estimate_scopes[0].visits[0];
+  const row = snapshot.records.find(r => r.id === registered);
+  row.time_basis = "superseded";
+  await writeFile(url, JSON.stringify(snapshot));
+  const withdrawn = await buildTruckCoverage(stage, "2026-12-04");
+  const county = withdrawn.areas.find(a => a.id === "kaohsiung");
+  assert.equal(withdrawn.totals.scheduled_visits, period.totals.scheduled_visits - 1);
+  assert.equal(county.schedule.district_counts[row.district].visits, kaohsiung.schedule.district_counts[row.district].visits - 1);
+  assert.equal(county.capabilities.city_estimate.visits, kaohsiung.capabilities.city_estimate.visits - 1);
+  assert.deepEqual(county.field_evidence, kaohsiung.field_evidence);
+  assert.equal((await json(url)).records.find(r => r.id === registered).time, row.time);
 });

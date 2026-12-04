@@ -2,9 +2,9 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {createECDH, randomBytes, hkdfSync, createDecipheriv} from "node:crypto";
 import {execFileSync} from "node:child_process";
-import {readFile, mkdtemp, rm} from "node:fs/promises";
+import {mkdir, readFile, mkdtemp, rm, writeFile} from "node:fs/promises";
 import {tmpdir} from "node:os";
-import {join} from "node:path";
+import {join, resolve} from "node:path";
 import {setTimeout as delay} from "node:timers/promises";
 import {Miniflare, convertV4MiniflareOptions} from "miniflare";
 import {bucket} from "./bucket.mjs";
@@ -28,6 +28,38 @@ test("a weekly reminder uses the released stop and Taiwan calendar, including ex
   assert.equal(nextOccurrence({pickup: first, minutes: 5}, first + 2 * 604800), first + 3 * 604800);
 });
 
+const retired = ["moenv-Z21020001-2-1f2782304fbe", "moenv-Z21020001-3-a55a2644eb5a"];
+const sibling = "moenv-Z20920001-8-bdf34989bc6b";
+
+test("rebuilding reminder assets drops the two retired Beigan visits even when they share a shard", async t => {
+  const dir = await mkdtemp(join(tmpdir(), "elise-reminder-index-"));
+  t.after(() => rm(dir, {recursive:true, force:true}));
+  const data = join(dir, "dist/data");
+  await mkdir(join(data, "snapshots"), {recursive:true});
+  const source = "lienchiang-reviewed-stop-schedule";
+  const guide = {areas:[{id:"lienchiang", schedule_source:source}], calendars:{lienchiang:{}}};
+  await writeFile(join(data, "guide.json"), JSON.stringify(guide));
+  const published = JSON.parse(await readFile("data/snapshots/" + source + ".json"));
+  const rows = [sibling, ...retired].map(id => {
+    const row = {...published.records.find(r => r.id === id)};
+    assert.equal(row.id, id);
+    delete row.time_basis;
+    return row;
+  });
+  const snapshot = join(data, "snapshots", source + ".json");
+  const build = () => execFileSync(process.execPath, [resolve("cloudflare/build-index.mjs")], {cwd:dir});
+  const shard = id => join(dir, "dist/reminder-data/lienchiang", "stop-" + bucket(id) + ".json");
+  await writeFile(snapshot, JSON.stringify({records:rows}));
+  build();
+  for (const id of retired) assert.ok(JSON.parse(await readFile(shard(id))).some(r => r.id === id));
+  for (const row of rows.slice(1)) row.time_basis = "superseded";
+  await writeFile(snapshot, JSON.stringify({records:rows}));
+  build();
+  assert.deepEqual(JSON.parse(await readFile(shard(retired[0]))).map(row => row.id), [sibling]);
+  await assert.rejects(readFile(shard(retired[1])), {code:"ENOENT"});
+  assert.equal(JSON.parse(await readFile(snapshot)).records.length, 3);
+});
+
 test("Worker persists an alarm through restart, cancels another and sends readable Web Push", {timeout: 45000}, async () => {
   const receiver = createECDH("prime256v1");
   const publicKey = receiver.generateKeys();
@@ -40,12 +72,20 @@ test("Worker persists an alarm through restart, cancels another and sends readab
       {type: "ESModule", path: "test-entry.mjs", contents: `
         import worker, {PickupReminder as Sender} from "./bundle.mjs";
         export class PickupReminder extends Sender {
+          // Seed an existing recurring reminder due now and run the actual alarm handler.
+          async replay(job) {
+            await this.ctx.storage.put("job", job);
+            await this.alarm();
+            return this.inspect();
+          }
           async inspect() {
             return {job: await this.ctx.storage.get("job"), alarm: await this.ctx.storage.getAlarm()};
           }
         }
         export default {fetch(request, env) {
           const url = new URL(request.url);
+          if (url.pathname === "/replay") return request.json().then(job =>
+            env.REMINDERS.getByName(job.token).replay(job)).then(Response.json);
           if (url.pathname === "/inspect") return env.REMINDERS.getByName(url.searchParams.get("id")).inspect().then(Response.json);
           return worker.fetch(request, env);
         }};
@@ -54,7 +94,12 @@ test("Worker persists an alarm through restart, cancels another and sends readab
     ], compatibilityDate: "2026-11-29",
     durableObjects: {REMINDERS: {className: "PickupReminder", useSQLite: true}},
     resourcePersistencePath: dir, bindings: {VAPID: vapid},
-    serviceBindings: {ASSETS: () => new Response(null, {status: 404})},
+    serviceBindings: {ASSETS: request => {
+      const path = new URL(request.url).pathname;
+      if (path === "/reminder-data/lienchiang/calendar.json") return Response.json({calendars:{lienchiang:{}}});
+      if (path === "/reminder-data/lienchiang/stop-" + bucket(sibling) + ".json") return Response.json([{id:sibling}]);
+      return new Response(null, {status:404});
+    }},
     outboundService: async req => {
       received.push({body: Buffer.from(await req.arrayBuffer()), headers: req.headers});
       return new Response(null, {status: 201});
@@ -70,6 +115,18 @@ test("Worker persists an alarm through restart, cancels another and sends readab
         endpoint: "https://fcm.googleapis.com/fcm/send/local-test",
         keys: {p256dh: publicKey.toString("base64url"), auth: auth.toString("base64url")}
       }};
+    for (const id of retired) {
+      const weekly = {area:"lienchiang",kind:"stop",stop:id};
+      const token = randomBytes(16).toString("hex");
+      assert.equal((await post("", {...r, token, weekly})).status, 422);
+      const pickup = Math.floor(Date.now()/60000)*60;
+      const checked = await (await mf.dispatchFetch("https://elise.test/replay", {
+        method:"POST", body:JSON.stringify({...r, token, pickup, minutes:0, weekly}),
+      })).json();
+      assert.equal(checked.job.pickup, pickup + 604800);
+      assert.equal(checked.alarm, checked.job.pickup * 1000);
+    }
+    assert.equal(received.length, 0);
     assert.equal((await post("", {...r, weekly: {area: "missing", kind: "stop", stop: "abc"}})).status, 422);
     assert.equal((await post("", r)).status, 200);
     const other = {...r, token: randomBytes(16).toString("hex")};
