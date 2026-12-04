@@ -21,6 +21,10 @@ async function audit() {
   await wait(()=>one("#stop-list-details [data-track-pickup]"));
   const visitLinks = [...document.querySelectorAll("#stop-list-details [data-track-pickup]")];
   if (!visitLinks.every(link=>new URLSearchParams(link.hash.split("?")[1]).get("line")==="234038")) throw Error("Timetable includes another line");
+  one('#stream input[value="recycling"]').click();
+  await wait(()=>one("#live-box").textContent.includes("apply to general garbage") && !one("#live-list"));
+  one('#stream input[value="general"]').click();
+  await wait(()=>one("#live-list")?.textContent.includes("TEST-ONE"));
   one("[data-all-truck-routes]").click();
   await wait(()=>one("#live-list")?.textContent.includes("TEST-ONE") && one("#live-list").textContent.includes("TEST-TWO"));
   const route = [...document.querySelectorAll("#live-list [data-vehicle-route]")].find(a=>a.textContent==="234038");

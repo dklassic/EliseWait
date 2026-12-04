@@ -111,8 +111,14 @@ function vehicleRouteLabel(p, line) {
   const href = route("trucks", {area:p.area.id, district:"", line, date:today(), stream:"general"});
   return `<a data-vehicle-route href="${esc(href)}">${esc(line)}</a>`;
 }
+function routeFleetStatus(p) {
+  if (!p.line) return "";
+  if (p.date !== today()) return "different_day";
+  if (p.stream && !["general","garbage"].includes(p.stream)) return "different_material";
+  return "";
+}
 function watchPlaceFleet(p) {
-  const feed = p.line && p.date !== today() ? null : p.feed;
+  const feed = routeFleetStatus(p) ? null : p.feed;
   gps.attach(feed, info => {
     if (active === p) {
       p.live = info;
@@ -123,7 +129,8 @@ function watchPlaceFleet(p) {
 function drawLive(refit = false) {
   const p = active;
   if (!p || p.isBins) return;
-  const info = p.line && p.date !== today() ? {status:"different_day"} : p.live ?? { status: "unavailable" },
+  const scopedStatus = routeFleetStatus(p);
+  const info = scopedStatus ? {status:scopedStatus} : p.live ?? { status: "unavailable" },
     rows = info.rows || [],
     now = Date.now();
   const fresh = (row) =>
@@ -140,6 +147,7 @@ function drawLive(refit = false) {
     paused: t("已暫停更新", "Updates paused"),
     failed: t("暫時無法讀取即時車況", "Live feed temporarily unavailable"),
     unavailable: t("本站無即時位置", "Live positions unavailable here"),
+    different_material: t("此路線的車輛回報僅適用一般垃圾。", "Vehicle reports on this line apply to general garbage."),
     different_day: t("即時位置適用於今天的收運。", "Live positions are available for today’s service."),
     ok: !rows.length
       ? t("目前無回報車輛", "No reporting vehicles")
@@ -357,6 +365,7 @@ async function loadMode(p, id = generation) {
     if ($("stream"))
       $("stream").onchange = (e) => {
         p.stream = e.target.value;
+        if (p.line) watchPlaceFleet(p);
         p.days = [];
         p.refreshDirectoryVisits?.();
         p.page = 0;
