@@ -9,6 +9,7 @@ from pathlib import Path
 import re
 from urllib.parse import urljoin
 
+from capture_ministry_routes import Pager
 from ministry_route_weekdays import normalize_place, schedule
 from ministry_stop_cards import ID, ROOT, ROUTE, TIME, load_card_edition, route_identity
 
@@ -31,8 +32,12 @@ class PublishedTimetable(schedule.RouteTable):
 
 def certified_page(raw, dbid, checked, diagram):
     table = PublishedTimetable()
-    table.feed(raw.decode("utf-8-sig"))
+    html = raw.decode("utf-8-sig")
+    table.feed(html)
     table.close()
+    pager = Pager(dbid)
+    pager.feed(html)
+    pager.close()
     if not diagram or not diagram.get("repeated_numbers") or diagram.get("unavailable"):
         raise ValueError("A checked diagram with separately identifiable repeated numbers is required")
     observed = date.fromisoformat(checked)
@@ -49,6 +54,7 @@ def certified_page(raw, dbid, checked, diagram):
             for k, v in fields.items()
         )
         or (table.current_page, table.last_page) != (1, 1)
+        or set(pager.links) - {1}
         or table.rows.count(schedule.COLUMNS) != 1
     ):
         raise ValueError("The route identity and complete single-page timetable must agree")

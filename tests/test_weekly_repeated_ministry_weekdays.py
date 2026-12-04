@@ -46,6 +46,9 @@ class RepeatedWeekdayReviewTest(unittest.TestCase):
             (raw.replace("公園".encode(), "公所".encode()), self.info),
             (raw.replace(b"08:00", b"08:01"), self.info),
             (raw + b'<a data-page="2"></a>', self.info),
+            # The visible URL alone can identify a second page even when the data-page attribute is absent.
+            (raw + b'<a class="page-link" href="/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&amp;dbid=111&amp;p=2">2</a>', self.info),
+            (raw + b'<a class="page-link" href="https://elsewhere.example/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&amp;dbid=111&amp;p=1">1</a>', self.info),
             (raw.replace(b"dbid=111", b"dbid=222"), self.info),
             (raw.replace(b'href="?', b'href="https://elsewhere.example/?'), self.info),
             (raw.replace(b"R1", b"R2"), self.info),
