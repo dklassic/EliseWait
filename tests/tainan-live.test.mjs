@@ -79,8 +79,34 @@ test("Rende's signed windows and national plate assignment serve the same Wednes
     x: 120.230690, y: 22.930803}]}, "tainan_positions");
   assert.equal(see(second, "14:30:00")?.vehicle.id, "AAQ-008");
   assert.equal(see(second, "14:36:36"), null);
+  const fourth = observations({success: true, data: [{car: "AAQ-008", linid: "976594385", time: "2026-12-04 14:44:58", x: 120.217863, y: 22.917998}]}, "tainan_positions");
+  assert.equal(see(fourth, "14:45:00")?.vehicle.id, "AAQ-008");
+  assert.equal(see(fourth, "14:48:16"), null);
   // These two source fixes are over ten minutes apart, with an intervening
   // road sighting. They validate the assignment without yielding a stop count.
   assert.equal(see([...first, ...second], "14:30:00"), null);
   assert.equal(see(first.map(r => ({...r,id: "SUBSTITUTE"})), "14:19:30"), null);
+});
+
+test("Jiali resolves the first departure, touching dwell boundaries and its own plate", () => {
+  const rows = snapshot.records.filter(r => r.route_id === "佳里區-153").sort((a, b) => a.sequence - b.sequence);
+  const run = tainanTrip(area, rows[6], rows, date);
+  assert.equal(run.plate, "089-UT");
+  assert.equal(run.stops.length, 22);
+  assert.equal(run.stops[18].end_time, run.stops[19].time);
+  assert.deepEqual(run.stops.slice(2, 4).map(r => [r.time, r.end_time]), [["14:28","14:35"],["14:38","14:43"]]);
+  assert.equal(run.source_url, "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6971490533&ddsPageID=LINEINFO");
+  assert.ok(run.sources[0].endsWith("#page=15"));
+  const bad = area.assigned_trips.map(record => record.route_id !== run.route_id ? record :
+    {...record, visits: record.visits.map((v,i) => i === 18 ? {...v,end:"16:25"} : v)});
+  assert.equal(tainanTrip({...area, assigned_trips: bad}, rows[6], rows, date), null);
+  assert.equal(tainanTrip(area, rows[6], rows, "2026-12-10"), null);
+  for (const [row, receipt] of [
+    [{car: "089-UT", linid: "976586469", time: "2026-12-04 14:29:50", x: 120.161537, y: 23.157742}, "14:36:36"],
+    [{car: "089-UT", linid: "976586469", time: "2026-12-04 14:44:50", x: 120.175942, y: 23.158608}, "14:48:16"],
+  ]) {
+    const fix = observations({success: true, data: [row]}, "tainan_positions");
+    assert.equal(tainanObservation(run, rows[6], date, fix, fix[0].when, 300)?.vehicle.id, "089-UT");
+    assert.equal(tainanObservation(run, rows[6], date, fix, local(receipt), 300), null);
+  }
 });

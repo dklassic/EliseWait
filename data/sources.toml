@@ -1144,9 +1144,11 @@ adapter = "chiayi_city_positions"
 resources = { observations = "https://cleaner.web.cycepb.gov.tw/Car.ashx?SAVE=Y" }
 
 [source.browser_live]
-status = "test_origin_only"
+status = "verified"
+verified_origin = "https://elise-wait.chosenconcept.workers.dev"
+allow_loopback = true
 resource = "observations"
 checked = 2026-12-04
 min_interval_seconds = 300
-evidence = "The EPB specifies this five-minute JSON exchange in its public response of 2 June 2018. On 4 December 2026 at 14:33 Taiwan time the download returned 41 timestamped vehicle reports."
+evidence = "The EPB specifies this five-minute JSON exchange in its public response of 2 June 2018. The direct HTTPS download returned 41 vehicle reports at 14:33 on 4 December 2026. At 14:51:00 Taiwan time Chrome on the deployed app origin read 35 recent vehicles from its same-origin fleet relay. The newest device timestamp was 14:49:54."
 fallback_url = "https://cleaner.web.cycepb.gov.tw/"

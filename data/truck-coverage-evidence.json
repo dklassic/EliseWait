@@ -294,6 +294,45 @@
         "distance_m": 5,
         "reference": "tests/tainan-live.test.mjs",
         "source": "https://data.tainan.gov.tw/DataSet/Detail/de3c0118-9334-476a-bf3e-b64b107765d8"
+      },
+      {
+        "date": "2026-12-04",
+        "kind": "archived_gps_stale_at_receipt",
+        "stream": "garbage",
+        "visits": [
+          "仁德區-461-4"
+        ],
+        "observed_at": "2026-12-04T14:44:58+08:00",
+        "retrieved_at": "2026-12-04T14:48:16.285+08:00",
+        "distance_m": 12,
+        "reference": "tests/tainan-live.test.mjs",
+        "source": "https://data.tainan.gov.tw/DataSet/Detail/de3c0118-9334-476a-bf3e-b64b107765d8"
+      },
+      {
+        "date": "2026-12-04",
+        "kind": "archived_gps_stale_at_receipt",
+        "stream": "garbage",
+        "visits": [
+          "佳里區-153-3"
+        ],
+        "observed_at": "2026-12-04T14:29:50+08:00",
+        "retrieved_at": "2026-12-04T14:36:36.152+08:00",
+        "distance_m": 18,
+        "reference": "tests/tainan-live.test.mjs",
+        "source": "https://data.tainan.gov.tw/DataSet/Detail/de3c0118-9334-476a-bf3e-b64b107765d8"
+      },
+      {
+        "date": "2026-12-04",
+        "kind": "archived_gps_stale_at_receipt",
+        "stream": "garbage",
+        "visits": [
+          "佳里區-153-5"
+        ],
+        "observed_at": "2026-12-04T14:44:50+08:00",
+        "retrieved_at": "2026-12-04T14:48:16.285+08:00",
+        "distance_m": 29,
+        "reference": "tests/tainan-live.test.mjs",
+        "source": "https://data.tainan.gov.tw/DataSet/Detail/de3c0118-9334-476a-bf3e-b64b107765d8"
       }
     ],
     "kaohsiung": [
@@ -349,6 +388,15 @@
         "source": "https://cleaner.web.cycepb.gov.tw/Car.ashx?SAVE=Y",
         "assignment_source": "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6731345156&ddsPageID=LINEINFO",
         "address_source": "https://data.gov.tw/dataset/179401"
+      },
+      {
+        "kind": "production_fleet_read",
+        "date": "2026-12-04",
+        "vehicles": 35,
+        "retrieved_at": "2026-12-04T14:51:00.458+08:00",
+        "newest_observed_at": "2026-12-04T14:49:54+08:00",
+        "source": "https://cleaner.web.cycepb.gov.tw/Car.ashx?SAVE=Y",
+        "reference": "https://elise-wait.chosenconcept.workers.dev/api/trucks/chiayi-city"
       }
     ]
   },
@@ -384,7 +432,8 @@
         "kind": "simulated_gps_and_clock",
         "routes": [
           "北區-28",
-          "仁德區-461"
+          "仁德區-461",
+          "佳里區-153"
         ],
         "reference": "tests/tainan-preview-acceptance.mjs"
       }
@@ -403,6 +452,15 @@
           "kaohsiung-64656a1ca102b5f69542"
         ],
         "reference": "tests/xiaogang-preview-acceptance.mjs"
+      }
+    ],
+    "chiayi-city": [
+      {
+        "kind": "recorded_gps_with_replayed_clock",
+        "visits": [
+          "moenv-II20027-1-b78f44597f76"
+        ],
+        "reference": "tests/chiayi-preview-acceptance.mjs"
       }
     ]
   }

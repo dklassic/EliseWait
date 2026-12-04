@@ -4911,6 +4911,21 @@ app_updated = 2026-12-04
 app_checked = 2026-12-04
 
 [[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6971490533&ddsPageID=LINEINFO"
+title = "全國垃圾車清運路線查詢網－臺南市佳里區 D72210011 清運及車輛表"
+publisher = "環境部環境管理署、佳里區清潔隊"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://w3fs.tainan.gov.tw/001/Upload/159/ckfile/5ab961e9-d326-45a4-8190-4832b146de55.pdf#page=15"
+title = "臺南市佳里區準時垃圾不落地清運服務停留點、時間一覽表（第六線第一車次）"
+publisher = "臺南市政府環境保護局"
+publisher_published = 2024-01-30
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
 url = "https://data.kcg.gov.tw/"
 title = "高雄市政府資料開放平台－各區垃圾清運路線及時間"
 publisher = "高雄市政府環境保護局"

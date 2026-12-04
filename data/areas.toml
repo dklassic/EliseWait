@@ -186,6 +186,43 @@ visits = [
   { stop = "仁德區-461-22", address = "中正路二段801號(仁佑骨外科)", start = "18:15", end = "18:20", lat = 22.963181, lon = 120.253447 },
 ]
 
+[[area.assigned_trips]]
+enabled = true
+route_id = "佳里區-153"
+district = "佳里區"
+label = "佳里-6 第一車次"
+plate = "089-UT"
+first_sequence = 1
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6971490533&ddsPageID=LINEINFO"
+sources = ["https://w3fs.tainan.gov.tw/001/Upload/159/ckfile/5ab961e9-d326-45a4-8190-4832b146de55.pdf#page=15"]
+reviewed = 2026-12-04
+review_until = 2027-01-03
+weekdays = [1, 2, 3, 5, 6]
+visits = [
+  { stop = "佳里區-153-1", address = "光華街130巷27號(雷安宮)", start = "14:07", end = "14:12", lat = 23.166001, lon = 120.170391 },
+  { stop = "佳里區-153-2", address = "佳安東路8號(多摩市)", start = "14:15", end = "14:25", lat = 23.161251, lon = 120.158880 },
+  { stop = "佳里區-153-3", address = "安西120之128號(台北小城)", start = "14:28", end = "14:35", lat = 23.157754, lon = 120.161363 },
+  { stop = "佳里區-153-4", address = "光復路127巷27號(太子宮)", start = "14:38", end = "14:43", lat = 23.158821, lon = 120.173933 },
+  { stop = "佳里區-153-5", address = "中和街19號前", start = "14:46", end = "14:47", lat = 23.158851, lon = 120.175834 },
+  { stop = "佳里區-153-6", address = "光復路57號", start = "14:50", end = "14:55", lat = 23.156842, lon = 120.175031 },
+  { stop = "佳里區-153-7", address = "四維二街220巷2號", start = "14:58", end = "15:10", lat = 23.150739, lon = 120.176530 },
+  { stop = "佳里區-153-8", address = "鎮山街131號", start = "15:12", end = "15:22", lat = 23.148596, lon = 120.182494 },
+  { stop = "佳里區-153-9", address = "鎮山72之50號", start = "15:25", end = "15:28", lat = 23.153645, lon = 120.182967 },
+  { stop = "佳里區-153-10", address = "忠仁街108號", start = "15:31", end = "15:45", lat = 23.159250, lon = 120.180055 },
+  { stop = "佳里區-153-11", address = "延平路408號", start = "15:48", end = "15:58", lat = 23.163530, lon = 120.178323 },
+  { stop = "佳里區-153-12", address = "延平路586號(水利會)", start = "16:00", end = "16:02", lat = 23.168354, lon = 120.178814 },
+  { stop = "佳里區-153-13", address = "六安街141號", start = "16:03", end = "16:10", lat = 23.169473, lon = 120.179517 },
+  { stop = "佳里區-153-14", address = "六順路23號(消防隊)", start = "16:13", end = "16:14", lat = 23.171089, lon = 120.175620 },
+  { stop = "佳里區-153-15", address = "安北路116號(圖書館)", start = "16:15", end = "16:16", lat = 23.168867, lon = 120.177091 },
+  { stop = "佳里區-153-16", address = "忠孝路17號(稅捐處)", start = "16:17", end = "16:18", lat = 23.165446, lon = 120.176169 },
+  { stop = "佳里區-153-17", address = "忠孝路5號(區公所)", start = "16:19", end = "16:20", lat = 23.165442, lon = 120.177305 },
+  { stop = "佳里區-153-18", address = "中山路417號(地政)", start = "16:21", end = "16:22", lat = 23.164686, lon = 120.177377 },
+  { stop = "佳里區-153-19", address = "進學路159號(衛生所)", start = "16:23", end = "16:24", lat = 23.163916, lon = 120.177822 },
+  { stop = "佳里區-153-20", address = "進學路139號(自來水)", start = "16:24", end = "16:25", lat = 23.163835, lon = 120.178939 },
+  { stop = "佳里區-153-21", address = "進學路240號(漁會、中華電信)", start = "16:26", end = "16:27", lat = 23.164180, lon = 120.176274 },
+  { stop = "佳里區-153-22", address = "忠孝路296巷1號", start = "16:35", end = "16:37", lat = 23.170746, lon = 120.168685 },
+]
+
 [[area]]
 id = "kaohsiung"
 clothing_bins_source = "kaohsiung-clothing-bins"

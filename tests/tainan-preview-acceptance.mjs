@@ -21,12 +21,13 @@ async function audit() {
   const snapshot = await (await realFetch("./data/snapshots/" + area.schedule_source + ".json")).json();
   const stops = snapshot.records.filter(r => r.route_id === "北區-28").sort((a, b) => a.sequence - b.sequence);
   const rende = snapshot.records.filter(r => r.route_id === "仁德區-461").sort((a, b) => a.sequence - b.sequence);
-  let afternoon = false;
+  let afternoon = false, jialiVisit;
   window.fetch = (url, options) => {
     if (url !== guide.live[area.live_source].url) return realFetch(url, options);
-    const row = afternoon ? rende[reads - 1] : stops[7 + reads];
+    const row = jialiVisit || (afternoon ? rende[reads - 1] : stops[7 + reads]);
     reads++;
-    return Promise.resolve(Response.json({success: true, errorCode: 0, data: [{car: afternoon ? "AAQ-008" : "498-N3", linid: afternoon ? "976594385" : "976473977",
+    return Promise.resolve(Response.json({success: true, errorCode: 0, data: [{car: jialiVisit ? "089-UT" : afternoon ? "AAQ-008" : "498-N3",
+      linid: jialiVisit ? "976586469" : afternoon ? "976594385" : "976473977",
       time: new actual(now).toISOString(), x: row.lon, y: row.lat}]}));
   };
   location.hash = pickupUrl(area.id, stops[9], date, "general");
@@ -51,6 +52,13 @@ async function audit() {
   document.dispatchEvent(new Event("visibilitychange"));
   await waitFor(() => /2 stops? remaining/.test(one("[data-preview-live]")?.textContent), "Rende stop progress");
   if (one(".city-estimate,.app-estimate")) throw Error("Unexpected Rende ETA");
+  jialiVisit = snapshot.records.find(r => r.id === "佳里區-153-4");
+  now = actual.parse(date + "T14:41:00+08:00");
+  location.hash = pickupUrl(area.id, jialiVisit, date, "general");
+  await waitFor(() => one("[data-preview-live]")?.textContent.includes("089-UT"), "Jiali regular vehicle");
+  if (one(".pickup-time strong").textContent !== "14:38–14:43" || document.querySelectorAll(".pickup-order li").length !== 22)
+    throw Error("Jiali departure windows or reviewed visit count changed");
+  if (one("[data-preview-live]").textContent.includes("AAQ-008")) throw Error("Rende vehicle shown in Jiali");
   return {reads};
 }
 try {

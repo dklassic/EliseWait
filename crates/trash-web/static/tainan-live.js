@@ -39,7 +39,7 @@ export function tainanTrip(area, selected, routeStops, date) {
     const row = matches[0];
     if (matches.length !== 1 || row.id !== visit.stop || row.time !== visit.start ||
         !clock(visit.start) || !clock(visit.end) || visit.start > visit.end ||
-        (i && trip.visits[i - 1].end >= visit.start) ||
+        (i && trip.visits[i - 1].end > visit.start) ||
         !street(visit.address) || !street(row.addr).includes(street(visit.address)) ||
         ![row.lat, row.lon, visit.lat, visit.lon].every(Number.isFinite) ||
         distance(row.lat, row.lon, visit.lat, visit.lon) > 15 ||
