@@ -16,12 +16,19 @@ async function openVisit(area, row, date) {
   throw Error("Could not open " + area.id + " visit " + row.id);
 }
 async function audit() {
+  // Deep links inherit the active language. Wait for the app to apply the
+  // incoming English route before constructing the first resident link.
+  const startup = performance.now() + 5000;
+  while (!document.querySelector("#place-panel") || document.documentElement.lang !== "en") {
+    if (performance.now() > startup) throw Error("English app did not finish initialization");
+    await new Promise(resolve => setTimeout(resolve, 15));
+  }
   let visited = 0, scoped = 0, operators = 0, providerTowns = 0;
   for (const area of guide.areas) {
     check(area.schedule && area.schedule_source, "Missing timetable for " + area.id);
     const snapshot = await (await fetch("/data/snapshots/" + area.schedule_source + ".json")).json();
     const row = snapshot.records.find(r => r.days?.garbage?.length) || snapshot.records[0];
-    const day = row.days?.garbage?.[0] || 1;
+    const day = row.days?.garbage?.[0] ?? 1;
     const date = "2026-12-" + String(6 + day).padStart(2, "0");
     const panel = await openVisit(area, row, date);
     check(panel.querySelector(".pickup-time strong")?.textContent.includes(row.time), area.id + " published time missing");
@@ -50,9 +57,10 @@ async function audit() {
       check(!!handoff === supported.includes(town.name), area.id + " wrong external coverage for " + town.name);
       if (!handoff) continue;
       const name = map.menu_names[town.name] || town.name;
-      check(handoff.textContent.includes(name) && handoff.textContent.includes("search icon") &&
-        [...template.querySelectorAll("a")].filter(a => a.href === map.url).length === 1,
-        "Missing or duplicate provider link for " + name);
+      check(handoff.textContent.includes(name) && handoff.textContent.includes("search icon"),
+        "Missing provider picker instructions for " + name + ": " + handoff.textContent);
+      check([...template.querySelectorAll("a")].filter(a => a.href === map.url).length === 1,
+        "Expected a single provider link for " + name);
       providerTowns++;
     }
     visited++;
