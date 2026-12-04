@@ -8,7 +8,7 @@ const name = value => (value || "").normalize("NFKC").trim().replaceAll("台", "
 const road = /^[\p{Script=Han}0-9]{1,16}?(?:大道|路|街)(?:[一二三四五六七八九十0-9]+段)?(?:[0-9]+巷)?(?:[0-9]+弄)?$/u;
 const sections = ["", "一", "二", "三", "四", "五", "六", "七", "八", "九", "十"];
 const roadName = value => name(value).replace(/([0-9]+)段/g, (section, digit) => sections[Number(digit)] ? sections[Number(digit)] + "段" : section);
-const routeInstructions = /號|對面|右轉|左轉|轉進|回轉|沿線|沿路|經過|旁邊|[路街巷弄段0-9][至到往]/u;
+const routeInstructions = /號|對面|右轉|左轉|轉進|回轉|沿線|沿路|經過|旁邊|[路街巷弄段口0-9][至到往]/u;
 const junctionEnd = /(?:交叉路口|交叉口|交會處|十字路口|口)$/u;
 
 // Only complete road pairs and the mouth of an explicitly numbered lane have a precise lookup.
@@ -34,6 +34,15 @@ export function junctionStreets(stop, areaId) {
   if (options.length === 1) return options[0];
   const lane = pair.match(/^(.*?)([0-9]+[巷弄])$/u);
   return !options.length && lane && road.test(lane[1]) && road.test(pair) ? [lane[1], pair] : null;
+}
+
+export function ministryJunction(area, district, card) {
+  const info = card[4];
+  if (info?.local || info?.variants || info?.prefer_local) return null;
+  const cityIndex = ["hsinchu-city", "chiayi-city"].includes(area.id) && name(district) === name(area.name_zh) + "環保局";
+  const stop = {addr:card[1], district:cityIndex ? "" : district};
+  const streets = junctionStreets(stop, area.id);
+  return streets ? {district:stop.district, streets} : null;
 }
 
 async function records(path, root, tag, signal) {

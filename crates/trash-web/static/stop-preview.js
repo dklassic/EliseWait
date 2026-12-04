@@ -1,3 +1,4 @@
+import {createPickupMap, markPickupJunction} from "./truck-map.js";
 import { areaName, esc, exception, icon, local, route, t, today, url, weekday, weekdayLabel } from "./common.js";
 import { cleanbusRouteStatus, hsinchuStopStatus, tainanStopStatus, keelungRouteStatus, countyRoutePicker, pickupTrackerLinks, taoyuanStopPicker } from "./pickup-services.js";
 import { districtCalendar } from "./collection-days.js";
@@ -56,10 +57,7 @@ function mapRoute(element, stops, selected, ordered, hasMapOverlay, linkTimetabl
     element.hidden = true;
     return {};
   }
-  const map = L.map(element, {scrollWheelZoom: false, preferCanvas: true});
-  if (navigator.onLine) L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-    maxZoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>',
-  }).addTo(map);
+  const map = createPickupMap(element);
   const bounds = L.latLngBounds([]);
   let timetableLine, streetLine;
   if (mapped.length && linkTimetable) {
@@ -83,12 +81,7 @@ function mapRoute(element, stops, selected, ordered, hasMapOverlay, linkTimetabl
   const olderReports = L.layerGroup().addTo(map);
   return {
     junction(point, label) {
-      const center = [point.lat, point.lon];
-      element.hidden = false;
-      map.invalidateSize();
-      junctionMarker = L.circleMarker(center, {radius:8, weight:3, color:"#68428c", fillColor:"#e5cdf8", fillOpacity:1})
-        .addTo(map).bindTooltip(esc(label));
-      map.setView(center, 17, {animate:false});
+      junctionMarker = markPickupJunction(map, point, label);
     },
     street(geometry) {
       streetLine = L.geoJSON(geometry, {style: {color:"#275f46", weight:4, opacity:0.85}, interactive:false}).addTo(map);

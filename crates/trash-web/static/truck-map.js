@@ -1,5 +1,23 @@
-import { icon, t } from "./common.js";
+import { esc, icon, t } from "./common.js";
 import { houseReferenceNote } from "./stop-schedules.js";
+
+export function createPickupMap(element) {
+  const map = L.map(element, {scrollWheelZoom: false, preferCanvas: true});
+  if (navigator.onLine) L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    maxZoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>',
+  }).addTo(map);
+  return map;
+}
+
+export function markPickupJunction(map, point, label) {
+  const center = [point.lat, point.lon];
+  map.getContainer().hidden = false;
+  map.invalidateSize();
+  const marker = L.circleMarker(center, {radius:8, weight:3, color:"#68428c", fillColor:"#e5cdf8", fillOpacity:1})
+    .addTo(map).bindTooltip(esc(label));
+  map.setView(center, 17, {animate:false});
+  return marker;
+}
 
 const size = { vehicle: 30, stop: 16 };
 function markerIcon(kind) {

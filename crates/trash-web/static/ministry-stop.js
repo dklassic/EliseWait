@@ -1,3 +1,5 @@
+import {bindJunctionLookup, junctionControl, ministryJunction} from "./junction-lookup.js";
+import {createPickupMap, markPickupJunction} from "./truck-map.js";
 import {areaName, esc, exception, local, route, t, today, url, weekday, weekdayLabel} from "./common.js";
 import {districtCalendar} from "./collection-days.js";
 import {bindPickupShare, loadPlaceSnapshot, relativeWindow} from "./stop-schedules.js";
@@ -62,7 +64,7 @@ function materialTable(daysByMaterial, details, stream) {
 }
 
 export function showMinistryStop(container, guide, area, selection) {
-  let disposed = false, clock;
+  let disposed = false, clock, cancelJunction, junctionMap;
   container.onclick = null;
   const {stop, date, days} = selection;
   const selectedMaterial = selection.stream === "garbage" ? "general" : selection.stream;
@@ -88,6 +90,7 @@ export function showMinistryStop(container, guide, area, selection) {
       const diagramUrl = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEPIC&dbid=" + dbid;
       const tableUrl = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=" + dbid;
       const [sequence, address, at, card, info = {}] = cards[index];
+      const junction = ministryJunction(area, district, cards[index]);
       const link = (id, d = date, material = stream) => ministryVisitUrl(area.id, dbid, id, d, material, days, district);
       const calendar = guide.calendars[area.id];
       const notice = exception(districtCalendar(calendar, district), date) || exception(calendar, date);
@@ -124,6 +127,7 @@ export function showMinistryStop(container, guide, area, selection) {
         <header><span class="eyebrow">${esc(areaName(area))} · ${esc(district)}</span><h1>${esc(address)}</h1><p>${esc(name || code)} · ${esc(code)} · ${t(`第 ${sequence} 站`, `Stop ${sequence}`)}</p></header>
         <label>${t("收運日期（臺灣時間）", "Service date (Taiwan time)")} <input data-preview-date type="date" value="${esc(date)}"></label> ${weekdayLabel(weekday(date))}
         ${timing}
+        ${junction ? junctionControl() + `<div class="map pickup-map" hidden aria-label="${t("班表所列路口參考位置", "Published junction reference location")}"></div>` : ""}
         ${localVisits ? `<p>${localVisits}</p>` : ""}
         <p><a data-ministry-source href="${table ? esc(tableUrl) : ministryStopCard(card)}">${table ? t("官方路線班表", "Official route timetable") : t("本站各類收運官方班表", "Official timetable for this stop")} ↗</a> · <a data-operator-lookup href="${url(tracker)}">${esc(trackerLabel)} ↗</a></p>
         ${date === today() && !notice ? pickupTrackerLinks(guide, area, district, tracker) : ""}
@@ -146,6 +150,11 @@ export function showMinistryStop(container, guide, area, selection) {
         update();
         clock = setInterval(update, 15000);
       }
+      if (junction) cancelJunction = bindJunctionLookup(panel, area, junction, junction.streets, (point, label) => {
+        if (!globalThis.L) return;
+        junctionMap = createPickupMap(panel.querySelector(".pickup-map"));
+        markPickupJunction(junctionMap, point, label);
+      });
       bindPickupShare(panel, link(card));
       panel.querySelector("[data-preview-date]").onchange = event => {
         if (event.target.validity.valid && event.target.value) location.hash = link(card, event.target.value);
@@ -157,5 +166,5 @@ export function showMinistryStop(container, guide, area, selection) {
     }
   }
   void load();
-  return () => { disposed = true; clearInterval(clock); };
+  return () => { disposed = true; clearInterval(clock); cancelJunction?.(); junctionMap?.remove(); };
 }

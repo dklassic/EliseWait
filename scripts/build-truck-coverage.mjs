@@ -3,7 +3,7 @@ import {readFile, writeFile} from "node:fs/promises";
 import {join} from "node:path";
 import {pathToFileURL} from "node:url";
 import {offsetDate, weekday} from "../crates/trash-web/static/common.js";
-import {junctionStreets} from "../crates/trash-web/static/junction-lookup.js";
+import {junctionStreets, ministryJunction} from "../crates/trash-web/static/junction-lookup.js";
 import {eligible} from "../crates/trash-web/static/stop-schedules.js";
 import {newTaipeiOrderedRun, sameReviewedNewTaipeiRun} from "../crates/trash-web/static/new-taipei-live.js";
 import {tainanTrip, tainanAssignments} from "../crates/trash-web/static/tainan-live.js";
@@ -287,6 +287,7 @@ export async function buildTruckCoverage(stage, asOf) {
     const tableStops = tableRoutes.flatMap(row => row[6]);
     areas.push({id:area.id,name:area.name_en,authority:{name:contact.name,url:contact.url}, schedule,
       ministry_diagrams:ministryDiagramCoverage(ministryRoutes),
+      ministry_junction_candidates:ministryRoutes.reduce((n, row) => n + (row[6] || []).filter(card => ministryJunction(area, row[0], card)).length, 0),
       ministry_route_tables:{routes:tableRoutes.length, stops:tableStops.length,
         stops_with_weekdays:tableStops.filter(stop => stop[4]?.material_days).length,
         partial_routes:tableRoutes.filter(row => row[9].pages < row[9].total_pages).length},
@@ -320,6 +321,7 @@ export async function buildTruckCoverage(stage, asOf) {
     ministry_diagrams_with_stops:sum(a=>a.ministry_diagrams.routes_with_stops),
     ministry_stops_with_route_weekdays:sum(a=>a.ministry_diagrams.stops_with_route_weekdays),
     ministry_stops_with_individual_timetables:sum(a=>a.ministry_diagrams.stops_with_individual_timetables),
+    ministry_junction_candidates:sum(a=>a.ministry_junction_candidates),
     ministry_table_routes:sum(a=>a.ministry_route_tables.routes),
     ministry_table_stops:sum(a=>a.ministry_route_tables.stops),
     ministry_published_stop_cards:sum(a=>a.ministry_published_stop_cards),

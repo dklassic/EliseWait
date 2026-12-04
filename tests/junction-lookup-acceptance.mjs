@@ -26,6 +26,14 @@ async function audit() {
       pending = true;
       options.signal.addEventListener("abort", () => { aborted = true; reject(new DOMException("Aborted", "AbortError")); });
     });
+    if (mode === "ministry") {
+      if (path === "/other/ListCounty") return new Response(county.replace("桃園市","新竹縣").replace(">H<",">J<"));
+      if (path === "/other/ListTown1/J") return new Response(town.replace("中壢區","竹北市").replace("H03","J01"));
+      const roads = ["文田街","三民路"];
+      const first = roads.indexOf(path.split("/").pop());
+      check(first >= 0, "Unexpected Ministry road lookup");
+      return new Response("<crossRoads><crossRoad><name>"+roads[1-first]+"</name><x>121.01538445055584</x><y>24.83290395081769</y></crossRoad></crossRoads>");
+    }
     if (path === "/other/ListCounty") return new Response(county);
     if (path === "/other/ListTown1/H") return new Response(town);
     const first = path === "/idc/ListRoadCross/H/H03/榮民路";
@@ -67,6 +75,15 @@ async function audit() {
   await until(() => pending);
   location.hash = "#guide?area=taoyuan&lang=en";
   await until(() => aborted && !section());
+  mode = "ministry";
+  const previous = calls.length;
+  location.hash = "#trucks?area=hsinchu-county&stop=ministry-6471449788-7452646587&lang=en&date=2026-12-11";
+  await until(() => section()?.querySelector("button"));
+  check(document.querySelector(".pickup-preview h1").textContent === "文田街與三民路交叉路口" && calls.length === previous, "Ministry selected stop or lookup activation changed");
+  button().click();
+  await until(() => section().querySelector("a"));
+  check(new URL(section().querySelector("a").href).searchParams.get("destination") === "24.83290395081769,121.01538445055584", "Wrong Ministry junction");
+  check(!document.querySelector(".pickup-map").hidden && !document.querySelector(".tracker-vehicle,.city-estimate,.app-estimate"), "Ministry reference shown as live tracking");
   return {verified:true};
 }
 try { await fetch("/__result", {method:"POST", body:JSON.stringify(await audit())}); }
