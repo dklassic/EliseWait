@@ -72,7 +72,16 @@ def review_deadlines(data, today):
     results = {}
     horizon = today + timedelta(days=35)
     areas = tomllib.loads((data / "areas.toml").read_text())["area"]
+    map_reviews = {}
+
+    def map_deadline(area, route, expires, feature, source):
+        deadline = date.fromisoformat(str(expires))
+        if deadline <= horizon:
+            map_reviews.setdefault((area, route, deadline), set()).add((feature, source))
+
     for area in areas:
+        for picker in area.get("official_stop_pickers", []):
+            map_deadline(area["id"], picker["route"], picker["review_through"], "official stop picker", area["tracker_url"])
         trips = area.get("assigned_trips", []) + [area.get("assigned_trip", {}), area.get("chiayi_trip", {})]
         for trip in trips:
             expires = trip.get("review_until")
@@ -81,6 +90,14 @@ def review_deadlines(data, today):
                 results[f"{area['id']}-assignment-{name}"] = {
                     "status": "review_required", "detail": f"Verify the municipal vehicle assignment before {expires}.",
                     "source": trip.get("source_url")}
+    for path in sorted((data / "street-shapes").glob("*.json")):
+        shape = read_json(path)
+        map_deadline(shape["area"], shape["route"], shape["valid_through"], "street shape", shape["source_url"])
+    for (area, route, deadline), items in sorted(map_reviews.items()):
+        features = " and ".join(sorted({feature for feature, _ in items}))
+        results[f"{area}-route-{route}-{deadline}"] = {
+            "status": "review_required", "detail": f"Recheck the {features} for route {route} by {deadline}.",
+            "sources": sorted({source for _, source in items})}
     for path in sorted((data / "calendars").glob("*.toml")):
         calendar = tomllib.loads(path.read_text())
         def announced(node):

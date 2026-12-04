@@ -1,6 +1,6 @@
 """Offline release acceptance for language, geometry, catalogue metadata and review deadlines."""
 from contextlib import ExitStack, redirect_stdout
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from io import BytesIO, StringIO
 import json
 from pathlib import Path
@@ -404,6 +404,43 @@ review_until = 2027-01-09
         notices = catalog.review_deadlines(self.data, date(2026, 12, 4))
         self.assertEqual(set(notices), {"example-assignment-expired", "example-assignment-due", "due-calendar", "empty-calendar"})
         self.assertIn("2026-12-10", notices["due-calendar"]["detail"])
+
+    def test_taoyuan_picker_and_shape_share_one_notice_per_route_and_deadline(self):
+        published = catalog.ROOT / "data"
+        areas = (published / "areas.toml").read_bytes()
+        (self.data / "areas.toml").write_bytes(areas)
+        taoyuan = next(a for a in tomllib.loads(areas.decode())["area"] if a["id"] == "taoyuan")
+        shapes = self.data / "street-shapes"
+        shapes.mkdir()
+        self.assertTrue({"H33420001", "H33620005"} <= {p["route"] for p in taoyuan["official_stop_pickers"]})
+        for picker in taoyuan["official_stop_pickers"]:
+            route = picker["route"]
+            path = shapes / f"taoyuan-{route}-{picker['stream']}.json"
+            shape = json.loads((published / "street-shapes" / path.name).read_bytes())
+            path.write_text(json.dumps(shape))
+            shape_date = date.fromisoformat(shape["valid_through"])
+            shape_notice = catalog.review_deadlines(self.data, shape_date)[f"taoyuan-route-{route}-{shape_date}"]
+            self.assertIn("street shape", shape_notice["detail"])
+
+            # Exercise both joint and independent renewals even after their published dates diverge.
+            deadline = date.fromisoformat(picker["review_through"])
+            shape["valid_through"] = str(deadline)
+            path.write_text(json.dumps(shape))
+            key = f"taoyuan-route-{route}-{deadline}"
+            first_notice = deadline - timedelta(days=35)
+            self.assertNotIn(key, catalog.review_deadlines(self.data, first_notice - timedelta(days=1)))
+            notice = catalog.review_deadlines(self.data, first_notice)[key]
+            self.assertEqual(notice["status"], "review_required")
+            self.assertIn("official stop picker and street shape", notice["detail"])
+            self.assertEqual(notice["sources"], [taoyuan["tracker_url"]])
+
+            # Renew only the shape. The picker still needs its own check this week.
+            shape["valid_through"] = str(deadline + timedelta(days=7))
+            path.write_text(json.dumps(shape))
+            due = catalog.review_deadlines(self.data, first_notice)
+            self.assertIn("official stop picker", due[key]["detail"])
+            self.assertNotIn("street shape", due[key]["detail"])
+            self.assertEqual([k for k in due if k.startswith(f"taoyuan-route-{route}-")], [key])
 
 
 if __name__ == "__main__":
