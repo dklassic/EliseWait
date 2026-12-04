@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import {canReadNewTaipeiRoute, newTaipeiObservation} from "../crates/trash-web/static/new-taipei-live.js";
+import {canReadNewTaipeiRoute, newTaipeiObservation, reportedOnNewTaipeiLine} from "../crates/trash-web/static/new-taipei-live.js";
 
 const date = "2026-12-04", now = Date.parse(date + "T12:57:15+08:00");
 const stop = {lat: 25.0068, lon: 121.5227, time: "12:57"};
@@ -44,4 +44,12 @@ test("selected pickup opens the exact line’s vehicles and visits, then the cit
     return true;
   });
   assert.equal(audit.routes,2);
+});
+
+test("a route view at midnight uses fixes from the selected Taiwan service day", () => {
+  const fix = {route:"234038",when:Date.parse("2026-12-04T23:59:59+08:00")};
+  assert.equal(reportedOnNewTaipeiLine(fix,fix.route,"2026-12-05"),false);
+  fix.when += 1000;
+  assert.equal(reportedOnNewTaipeiLine(fix,fix.route,"2026-12-05"),true);
+  assert.equal(reportedOnNewTaipeiLine(fix,"234039","2026-12-05"),false);
 });

@@ -8,6 +8,10 @@ const minute = 60000;
 const localDay = ms => new Date(ms + 8 * 60 * minute).toISOString().slice(0, 10);
 const urlFor = id => "/api/trucks/new-taipei/" + id;
 
+export function reportedOnNewTaipeiLine(fix, line, date) {
+  return fix.route === line && Number.isFinite(fix.when) && localDay(fix.when) === date;
+}
+
 function authorized(feed, page) {
   if (!feed || !/^\d{6}$/.test(feed.routeId) || !feed.routes?.includes(feed.routeId) ||
     feed.url !== urlFor(feed.routeId) || !Number.isSafeInteger(feed.min_interval_seconds) ||

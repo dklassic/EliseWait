@@ -23,7 +23,7 @@ import { trackedLayer } from "./truck-map.js";
 import { distance, eligible, houseReferenceNote, loadPlaceSnapshot, mappedStopSegments, nearestScheduledWindow, pickupUrl, readSavedStops, setStopSaved, trackPickupLink, timetableQualifier, walkingDirections } from "./stop-schedules.js";
 import { bindRouteDirectory } from "./route-directory.js";
 import { pickupServices } from "./pickup-services.js";
-import { canReadNewTaipeiRoute, sameReviewedNewTaipeiRun } from "./new-taipei-live.js";
+import { canReadNewTaipeiRoute, reportedOnNewTaipeiLine, sameReviewedNewTaipeiRun } from "./new-taipei-live.js";
 import { chiayiTrips, chiayiVisit } from "./chiayi-live.js";
 import { scopedCityEstimate } from "./gushan-live.js";
 import { tainanAssignments } from "./tainan-live.js";
@@ -137,7 +137,7 @@ function drawLive(refit = false) {
     gps.freshObservation(row, p.feed?.min_interval_seconds || 600, now);
   const query = p.liveQuery.trim().toLowerCase();
   const matching = rows.filter(
-    (r) => (!p.line || r.route === p.line) && (!query ||
+    (r) => (!p.line || reportedOnNewTaipeiLine(r, p.line, p.date)) && (!query ||
       [r.id, r.route, r.address].join(" ").toLowerCase().includes(query)),
   );
   p.liveMarkers = matching.filter(fresh);
