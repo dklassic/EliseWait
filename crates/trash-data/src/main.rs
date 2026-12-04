@@ -17,11 +17,12 @@ mod yilan_stops;
 use anyhow::{bail, ensure, Context, Result};
 use registry::Registry;
 use serde_json::Value;
-use std::{env, fs, path::Path};
+use std::{collections::BTreeMap, env, fs, path::Path};
+use trash_core::{rules::RuleFile, Item, SearchIndex, ZhuyinConfig};
 
 fn main() -> Result<()> {
     let args: Vec<String> = env::args().skip(1).collect();
-    let usage = "trash-data catalog | build-catalog | apply-locations SOURCE | validate [GUIDE_BINDINGS_OUTPUT] | build-index [OUTPUT] | refresh (--weekly | --source SNAPSHOT_ID) [--report PATH]";
+    let usage = "trash-data catalog | build-catalog | apply-locations SOURCE | validate [GUIDE_BINDINGS_OUTPUT] | build-index [OUTPUT] | validate-city-items INDEX CATALOG | refresh (--weekly | --source SNAPSHOT_ID) [--report PATH]";
     if args.is_empty() || args == ["--help"] || args == ["-h"] {
         println!("{usage}");
         return Ok(());
@@ -70,6 +71,9 @@ fn main() -> Result<()> {
             refresh::write(path, &bytes)?;
             println!("Built {} items at {}", index.items().len(), path.display());
         }
+        "validate-city-items" if args.len() == 3 => {
+            validate_city_items(Path::new(&args[1]), Path::new(&args[2]))?;
+        }
         "refresh" => {
             let (id, tail, default_report) = match &args[1..] {
                 [flag, tail @ ..] if flag == "--weekly" => {
@@ -94,6 +98,46 @@ fn main() -> Result<()> {
             refresh::run(&reg, snapshots, report, id)?
         }
         _ => bail!("{usage}"),
+    }
+    Ok(())
+}
+
+/// Use the same schema and search validation as the resident's offline WASM dictionary.
+fn validate_city_items(index_path: &Path, catalog_path: &Path) -> Result<()> {
+    #[derive(serde::Deserialize)]
+    struct Base {
+        items: Vec<Item>,
+        zhuyin: ZhuyinConfig,
+    }
+    #[derive(serde::Deserialize)]
+    struct Catalog {
+        area: String,
+        items: Vec<Item>,
+        rules: Vec<trash_core::rules::Rule>,
+        reviewed: trash_core::rules::LocalDate,
+    }
+    let base: Base = serde_json::from_slice(&fs::read(index_path)?)?;
+    let catalog: Catalog = serde_json::from_slice(&fs::read(catalog_path)?)?;
+    let mut items: BTreeMap<_, _> = base.items.into_iter().map(|i| (i.id.clone(), i)).collect();
+    for item in catalog.items {
+        items.insert(item.id.clone(), item);
+    }
+    let index =
+        SearchIndex::new(items.into_values().collect(), base.zhuyin).map_err(anyhow::Error::msg)?;
+    let file = RuleFile {
+        schema_version: 1,
+        area: catalog.area,
+        reviewed: catalog.reviewed,
+        covers_subareas: true,
+        rule: catalog.rules,
+    };
+    file.validate().map_err(anyhow::Error::msg)?;
+    for rule in &file.rule {
+        ensure!(
+            index.item(&rule.item).is_some(),
+            "Unknown municipal item {}",
+            rule.item
+        );
     }
     Ok(())
 }

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import test from "node:test";
-import { itemPickupPlan } from "../crates/trash-web/static/item-days.js";
+import { itemPickupPlan, itemPickupSummary, pickupService } from "../crates/trash-web/static/item-days.js";
 
 const calendar = {
   weekdays: [1, 2, 4, 5, 6],
@@ -14,6 +14,27 @@ const calendar = {
 };
 const pickup = { action_kind: "pickup", stream: "recycling", days: [1, 5] };
 const options = { date: "2026-02-16", calendar };
+
+test("the LED lamp uses the recycling crew's timetable while fan parts use separate services", () => {
+  const routes = { weekdays: [["garbage"], ["recycling"], [], [], [], [], []], districts: {} };
+  const args = { routes, date: "2026-12-07" };
+  const lamp = { stream: "general", action_kind: "pickup", pickup_stream: "recycling" };
+  const lampPlan = itemPickupPlan([lamp], args);
+  assert.equal(pickupService(lamp), "recycling");
+  assert.deepEqual(lampPlan.days, [2]);
+  assert.equal(lampPlan.next, "2026-12-08");
+  assert.match(itemPickupSummary(lampPlan), /資源回收車/);
+  const fan = { stream: "general", action_kind: "components", steps: [
+    { label: { en: "Fan body", "zh-Hant-TW": "扇身" }, action_kind: "pickup", pickup_stream: "general" },
+    { label: { en: "Battery", "zh-Hant-TW": "電池" }, action_kind: "pickup", pickup_stream: "recycling" },
+  ] };
+  const fanPlan = itemPickupPlan([fan], args);
+  assert.equal(pickupService(fan), undefined);
+  assert.equal(fanPlan.kind, "components");
+  assert.deepEqual(fanPlan.steps.map(s => [s.label.en, s.plan.stream, s.plan.days]),
+    [["Fan body", "general", [1]], ["Battery", "recycling", [2]]]);
+  assert.equal(pickupService({ stream: "recycling", action_kind: "dropoff" }), undefined);
+});
 
 test("dates use material-specific regular weekdays, including confirmed exceptions and rule dates", () => {
   const flat = itemPickupPlan([pickup], options);

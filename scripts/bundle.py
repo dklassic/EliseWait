@@ -16,7 +16,8 @@ from urllib.parse import parse_qs, urlsplit
 from bulky_updates import SOURCES as BULKY_FEEDS, merge_channels
 from cleanbus_routes import route_pages
 from bundle_validation import bilingual_text, https_link, validate_calendar
-from source_records import source_records
+from source_records import source_records, taiwan_date
+from new_taipei_catalog import build_overlay
 from street_shapes import bundle_shapes
 from ministry_stop_cards import attach_cards, load_card_edition
 from ministry_route_weekdays import attach_weekdays, load_weekday_tables
@@ -537,6 +538,20 @@ checks = json.loads(checks_path.read_text()) if checks_path.exists() else {}
 records = source_records(Path("data"), catalog, checks)
 for source in sources["source"]:
     records[source["catalog"]].setdefault("publisher", source["publisher"])
+ntpc_area = next(area for area in areas if area["id"] == "new-taipei")
+ntpc_area["item_catalog"] = "data/new-taipei-items.json"
+base_items = json.loads((stage / "data/search.json").read_text())["items"]
+municipal_items = build_overlay(Path("."), base_items, ntpc_area)
+write(stage / ntpc_area["item_catalog"], municipal_items)
+item_source = records[ntpc_area["guide_url"]]
+photo_state = json.loads(Path("data/weekly/new-taipei-recycling-photos.json").read_text())
+item_source["app_updated"] = max(item_source["app_updated"], date.fromisoformat(municipal_items["reviewed"]))
+item_source["app_checked"] = max(item_source["app_checked"], item_source["app_updated"],
+                                 taiwan_date(photo_state["catalog_last_ok"]) if photo_state.get("catalog_last_ok") else date.min)
+item_source["license"] = sources["reuse"]["new_taipei_editorial"]["license"]
+item_source["license_url"] = sources["reuse"]["new_taipei_editorial"]["terms"]
+subprocess.run(["cargo", "run", "--quiet", "--locked", "-p", "trash-data", "--", "validate-city-items",
+                stage / "data/search.json", stage / ntpc_area["item_catalog"]], check=True)
 write(stage / "data/guide.json", {
     "areas": areas,
     "source_records": records,
@@ -566,7 +581,7 @@ if sys.argv[2:] == ["--check-data"]:
     sys.exit(0)
 # Cache the dictionary and shell together. Geographic snapshots are cached on first use.
 files = [p for p in sorted(stage.rglob("*")) if p.is_file() and
-         "snapshots" not in p.parts and p.name not in ("sw.js", "location-boundaries.json")]
+         "snapshots" not in p.parts and "media" not in p.relative_to(stage).parts and p.name not in ("sw.js", "location-boundaries.json")]
 digest = hashlib.sha256()
 for path in files + sorted((stage / "data/snapshots").glob("*.json")) + [stage / "location-boundaries.json", stage / "sw.js"]:
     digest.update(path.relative_to(stage).as_posix().encode())

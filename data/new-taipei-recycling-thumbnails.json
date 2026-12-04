@@ -1,0 +1,18 @@
+{
+  "publisher": "新北市政府環境保護局",
+  "source": "https://recycle.ntpc.gov.tw/Article/Index/category16",
+  "terms": "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpCp.aspx?ddsPageID=POLICY",
+  "reviewed": "2026-12-04",
+  "thumbnails": {
+    "https://recycle.ntpc.gov.tw/Upload/22b1df13-7c01-4057-aab0-8b6e9d72a8f1.jpg": {
+      "path": "/media/new-taipei/364827dbc6fe55c1dd969529e8b3fdb6221087caf23c05f5fb4896fe4fd305da.jpg",
+      "sha256": "364827dbc6fe55c1dd969529e8b3fdb6221087caf23c05f5fb4896fe4fd305da",
+      "original_sha256": "364827dbc6fe55c1dd969529e8b3fdb6221087caf23c05f5fb4896fe4fd305da"
+    },
+    "https://recycle.ntpc.gov.tw/Upload/c9d95ba6-e18d-4c4e-a680-eb98661e7a5a.jpg": {
+      "path": "/media/new-taipei/f7bdb5f4d355dad2e33897a46c0b616f12b3dc7e204f3ccc01e962c46128297f.jpg",
+      "sha256": "f7bdb5f4d355dad2e33897a46c0b616f12b3dc7e204f3ccc01e962c46128297f",
+      "original_sha256": "f7bdb5f4d355dad2e33897a46c0b616f12b3dc7e204f3ccc01e962c46128297f"
+    }
+  }
+}

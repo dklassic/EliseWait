@@ -5,18 +5,19 @@ export function matchedItemTags(item, rule, choice) {
 
 // Each item refers back to the same source and wording as the municipal guide.
 // Expand only the selected area, keeping the offline bundle compact.
-export function municipalRules(guide, area) {
+export function municipalRules(guide, area, catalogRules = []) {
   const local = guide.sorting_guides[area.id];
   const choices = new Map([...guide.national_choices, ...local].map(c => [c.id, c]));
   const authored = guide.rules[area.id];
   const rules = [...(authored?.rule || [])];
+  for (const row of catalogRules) rules.push({ ...row, catalog: true });
   for (const binding of guide.guide_bindings[area.id]) {
     const choice = choices.get(binding.choice);
     const action = choice.action_kind || (choice.action === "bulky" ? "booking" : "pickup");
     const template = {
       effective_from: choice.id.startsWith("national-") ? guide.national_verdicts_from : guide.guide_dates[area.id].verdicts_from,
       guide_choice: choice.id, district: choice.district, covers_subareas: true,
-      stream: choice.stream, instructions: choice.guidance, source_url: choice.source_url,
+      stream: choice.stream, pickup_stream: choice.pickup_stream, instructions: choice.guidance, source_url: choice.source_url,
       action_kind: action, action_url: action === "pickup" ? area.tracker_url : choice.source_url,
       condition: choice.condition, condition_names: choice.condition_names,
     };

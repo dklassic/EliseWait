@@ -1,0 +1,691 @@
+{
+  "為不可回收物品，若袋子髒污或破損請裝專用垃圾袋交給循線垃圾車；惟物品狀況乾淨無破損，可整理後交給清潔隊做為reBAG回收再利用。": {
+    "action_kind": "consult",
+    "pickup_stream": null,
+    "steps": [],
+    "action_url": "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpCp.aspx?ddsPageID=CONTACT"
+  },
+  "1.複合材質紙類，可回收的再利用比例低且影響再生產品品質，故為一般垃圾。 2.丟棄前請先將電池取出，電池部分屬乾電池類，請妥善分類後，分開單獨交付交給清潔隊循線回收車。": {
+    "action_kind": "components",
+    "pickup_stream": null,
+    "steps": [
+      {
+        "label": {
+          "zh-Hant-TW": "複合材質燈籠，裝專用垃圾袋",
+          "en": "Mixed-material lantern in a designated garbage bag"
+        },
+        "action_kind": "pickup",
+        "pickup_stream": "general"
+      },
+      {
+        "label": {
+          "zh-Hant-TW": "取出的電池，單獨交資源回收車",
+          "en": "Removed battery, separately to the recycling crew"
+        },
+        "action_kind": "pickup",
+        "pickup_stream": "recycling"
+      }
+    ],
+    "action_url": "https://recycle.ntpc.gov.tw/Article/Index/category16"
+  },
+  "1.若體積較大，請於丟出前先與清潔隊約定時間收運。 2.預約收運電話可洽(各區清潔隊聯絡電話(另開新視窗)": {
+    "action_kind": "consult",
+    "pickup_stream": null,
+    "steps": [],
+    "action_url": "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpCp.aspx?ddsPageID=CONTACT"
+  },
+  "丟棄時請將氣泡水機專用鋼瓶拆除，氣泡水機專用鋼瓶為逆向回收物，請交由生產或販賣業者逆向回收。": {
+    "action_kind": "components",
+    "pickup_stream": null,
+    "steps": [
+      {
+        "label": {
+          "zh-Hant-TW": "手動氣泡水機本體，裝專用垃圾袋",
+          "en": "Manual soda maker body in a designated garbage bag"
+        },
+        "action_kind": "pickup",
+        "pickup_stream": "general"
+      },
+      {
+        "label": {
+          "zh-Hant-TW": "拆下鋼瓶交生產或販賣業者",
+          "en": "Detached cylinder returned to the producer or retailer"
+        },
+        "action_kind": "dropoff",
+        "action_url": "https://recycle.ntpc.gov.tw/Article/Index/category16"
+      }
+    ],
+    "action_url": "https://recycle.ntpc.gov.tw/Article/Index/category16"
+  },
+  "菜籃推車回收時，請優先將購物車袋拆除，購物車袋部分為一般垃圾，請使用專用垃圾袋盛裝後交付垃圾車；推車架為廢金屬類，請妥善分類，交給清潔隊循線回收車。": {
+    "action_kind": "components",
+    "pickup_stream": null,
+    "steps": [
+      {
+        "label": {
+          "zh-Hant-TW": "金屬推車架",
+          "en": "Metal trolley frame"
+        },
+        "action_kind": "pickup",
+        "pickup_stream": "recycling"
+      },
+      {
+        "label": {
+          "zh-Hant-TW": "拆下的購物車袋，裝專用垃圾袋",
+          "en": "Detached shopping bag in a designated garbage bag"
+        },
+        "action_kind": "pickup",
+        "pickup_stream": "general"
+      }
+    ],
+    "action_url": "https://recycle.ntpc.gov.tw/Article/Index/category16"
+  },
+  "1.蠟為不可回收物品，請用專用垃圾袋交給循線垃圾車。 2.外殼材質若為金屬，請歸類於廢金屬容器；若為塑膠，請歸類於廢塑膠容器。": {
+    "action_kind": "components",
+    "pickup_stream": null,
+    "steps": [
+      {
+        "label": {
+          "zh-Hant-TW": "車蠟，裝專用垃圾袋",
+          "en": "Wax in a designated garbage bag"
+        },
+        "action_kind": "pickup",
+        "pickup_stream": "general"
+      },
+      {
+        "label": {
+          "zh-Hant-TW": "清空的金屬或塑膠外殼，依材質分類",
+          "en": "Empty casing, sorted as metal or plastic"
+        },
+        "action_kind": "pickup",
+        "pickup_stream": "recycling"
+      }
+    ],
+    "action_url": "https://recycle.ntpc.gov.tw/Article/Index/category16"
+  },
+  "須拆除濾心，濾心部分為一般垃圾，請裝專用垃圾袋交給循線垃圾車。": {
+    "action_kind": "components",
+    "pickup_stream": null,
+    "steps": [
+      {
+        "label": {
+          "zh-Hant-TW": "拆下濾心的開飲機",
+          "en": "Water dispenser with cartridge removed"
+        },
+        "action_kind": "pickup",
+        "pickup_stream": "recycling"
+      },
+      {
+        "label": {
+          "zh-Hant-TW": "濾心，裝專用垃圾袋",
+          "en": "Filter cartridge in a designated garbage bag"
+        },
+        "action_kind": "pickup",
+        "pickup_stream": "general"
+      }
+    ],
+    "action_url": "https://recycle.ntpc.gov.tw/Article/Index/category16"
+  },
+  "砂包如有破損或不堪使用，請將外袋與內容物(砂土)分開，內容物(砂土)請少量分批排出，並使用專用垃圾袋盛裝後交付垃圾車。": {
+    "action_kind": "consult",
+    "pickup_stream": null,
+    "steps": [],
+    "action_url": "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpCp.aspx?ddsPageID=CONTACT"
+  },
+  "1.若單一物件大小超過25公升，免用專用垃圾袋，直接丟垃圾車，倘為體積較大，以巨大垃圾方式先洽清潔隊預約。 2.預約收運電話可洽(各區清潔隊聯絡電話(另開新視窗)": {
+    "action_kind": "consult",
+    "pickup_stream": null,
+    "steps": [],
+    "action_url": "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpCp.aspx?ddsPageID=CONTACT"
+  },
+  "1.如非家戶排出，應由施工廠商或合格的清除業者進行清除。 2.若體積較大，請於丟出前與清潔隊約定時間收運。 3.預約收運電話可洽(各區清潔隊聯絡電話(另開新視窗)": {
+    "action_kind": "consult",
+    "pickup_stream": null,
+    "steps": [],
+    "action_url": "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpCp.aspx?ddsPageID=CONTACT"
+  },
+  "若屬廢紙以外之複合性材質，為不可回收物品，請裝專用垃圾袋交給循線垃圾車，惟若確認有回收標誌或可回收材質部分經現場人員判定後即可回收。": {
+    "action_kind": "consult",
+    "pickup_stream": null,
+    "steps": [],
+    "action_url": "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpCp.aspx?ddsPageID=CONTACT"
+  },
+  "1.請裁切於30公分以下，裝專用垃圾袋交給循線垃圾車；如無法裁切請直接交付循線垃圾車處理。倘若數量較多時請事先向清潔隊電話預約大型垃圾清運。 2.預約收運電話可洽(各區清潔隊聯絡電話(另開新視窗)": {
+    "action_kind": "consult",
+    "pickup_stream": null,
+    "steps": [],
+    "action_url": "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpCp.aspx?ddsPageID=CONTACT"
+  },
+  "若含有金屬柄桿等非屬單一塑膠之複合性材質，則屬一般垃圾，為不可回收物品，請裝專用垃圾袋交給循線垃圾車。": {
+    "action_kind": "consult",
+    "pickup_stream": null,
+    "steps": [],
+    "action_url": "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpCp.aspx?ddsPageID=CONTACT"
+  },
+  "乳液、洗髮精、牙膏、粉底液等化粧品內容物，屬一般垃圾，請以吸水性報紙、布等材質吸收後，使用專用垃圾袋盛裝後交付循線垃圾車。": {
+    "action_kind": "components",
+    "pickup_stream": null,
+    "steps": [
+      {
+        "label": {
+          "zh-Hant-TW": "空的塑膠瓶罐或軟管，簡易清潔",
+          "en": "Empty, rinsed plastic bottle, jar or tube"
+        },
+        "action_kind": "pickup",
+        "pickup_stream": "recycling"
+      },
+      {
+        "label": {
+          "zh-Hant-TW": "以報紙或布吸附的殘餘內容物，裝專用垃圾袋",
+          "en": "Residue absorbed in paper or cloth, in a designated garbage bag"
+        },
+        "action_kind": "pickup",
+        "pickup_stream": "general"
+      }
+    ],
+    "action_url": "https://recycle.ntpc.gov.tw/Article/Index/category16"
+  },
+  "為複合性材質，無法回收，惟丟棄前請先將電池取出，電池部分屬乾電池類，請妥善分類後，分開單獨交付清潔隊循線回收車。": {
+    "action_kind": "components",
+    "pickup_stream": null,
+    "steps": [
+      {
+        "label": {
+          "zh-Hant-TW": "本體，專用垃圾袋交垃圾車",
+          "en": "Item body in a designated bag for the garbage truck"
+        },
+        "action_kind": "pickup",
+        "pickup_stream": "general"
+      },
+      {
+        "label": {
+          "zh-Hant-TW": "取出的電池，單獨交資源回收車",
+          "en": "Removed battery, separately to the recycling crew"
+        },
+        "action_kind": "pickup",
+        "pickup_stream": "recycling"
+      }
+    ],
+    "action_url": "https://recycle.ntpc.gov.tw/Article/Index/category16"
+  },
+  "惟丟棄前請先將電池取出，電池部分屬乾電池類，請妥善分類後，分開單獨交付清潔隊循線回收車。": {
+    "action_kind": "components",
+    "pickup_stream": null,
+    "steps": [
+      {
+        "label": {
+          "zh-Hant-TW": "包好水晶裝飾本體，交資源回收車",
+          "en": "Wrapped ornament (noncombustible waste, handed to the recycling crew)"
+        },
+        "action_kind": "pickup",
+        "pickup_stream": "recycling"
+      },
+      {
+        "label": {
+          "zh-Hant-TW": "取出的電池，單獨交資源回收車",
+          "en": "Removed battery, separately to the recycling crew"
+        },
+        "action_kind": "pickup",
+        "pickup_stream": "recycling"
+      }
+    ],
+    "action_url": "https://recycle.ntpc.gov.tw/Article/Index/category16"
+  },
+  "惟若確認有回收標誌或可回收材質部分經現場人員判定後即可回收。": {
+    "action_kind": "consult",
+    "pickup_stream": null,
+    "steps": [],
+    "action_url": "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpCp.aspx?ddsPageID=CONTACT"
+  },
+  "1.體積較大，請於丟出前先與清潔隊約定時間收運。 2.預約收運電話可洽(各區清潔隊聯絡電話(另開新視窗)": {
+    "action_kind": "booking",
+    "pickup_stream": null,
+    "steps": [],
+    "action_url": "https://hfas.ntpc.gov.tw/"
+  },
+  "1.燈泡若為可回收材質，請妥善防破包裝後，分開單獨交付清潔隊循線回收車。 2.軌道部分若為廢金屬材質，體積較大，請於丟出前先與清潔隊約定時間收運。 3.預約收運電話可洽(各區清潔隊聯絡電話(另開新視窗)": {
+    "action_kind": "components",
+    "pickup_stream": null,
+    "steps": [
+      {
+        "label": {
+          "zh-Hant-TW": "包妥不可燃燈具部分，交資源回收車",
+          "en": "Wrapped nonrecyclable fixture (noncombustible waste, handed to the recycling crew)"
+        },
+        "action_kind": "pickup",
+        "pickup_stream": "recycling"
+      },
+      {
+        "label": {
+          "zh-Hant-TW": "可回收燈泡，防破包裝後單獨交付",
+          "en": "Recyclable bulb, protected against breakage and handed over separately"
+        },
+        "action_kind": "pickup",
+        "pickup_stream": "recycling"
+      },
+      {
+        "label": {
+          "zh-Hant-TW": "大型金屬軌道，先預約",
+          "en": "Book collection for a large metal track"
+        },
+        "action_kind": "booking",
+        "action_url": "https://hfas.ntpc.gov.tw/"
+      }
+    ],
+    "action_url": "https://recycle.ntpc.gov.tw/Article/Index/category16"
+  },
+  "外瓶若屬於廢塑膠容器類，回收前應將內容物排出，交給清潔隊循線回收車。": {
+    "action_kind": "components",
+    "pickup_stream": null,
+    "steps": [
+      {
+        "label": {
+          "zh-Hant-TW": "以吸水材質吸附並防漏包裝的燃料膏，裝專用垃圾袋",
+          "en": "Residual fuel gel absorbed and securely bagged against leaks"
+        },
+        "action_kind": "pickup",
+        "pickup_stream": "general"
+      },
+      {
+        "label": {
+          "zh-Hant-TW": "排空的可回收塑膠外瓶",
+          "en": "Empty recyclable plastic bottle"
+        },
+        "action_kind": "pickup",
+        "pickup_stream": "recycling"
+      }
+    ],
+    "action_url": "https://recycle.ntpc.gov.tw/Article/Index/category16"
+  },
+  "1.若為醫療院所(醫院、診所)、長照機構、養護機構、護理機構所產生或與病人血液接觸均為醫療廢棄物，請自行委託合格清除處理廠商處理。 2.排出時不可以含針頭，以避免收運人員受傷。": {
+    "action_kind": "consult",
+    "pickup_stream": null,
+    "steps": [],
+    "action_url": "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpCp.aspx?ddsPageID=CONTACT"
+  },
+  "建議使用寬口罐(牛奶罐或硬塑膠罐)盛裝針頭後，帶至醫療院所回收，若為醫療院所產生為醫療廢棄物，請自行委託合格清除處理廠商處理。": {
+    "action_kind": "dropoff",
+    "pickup_stream": null,
+    "steps": [],
+    "action_url": "https://recycle.ntpc.gov.tw/Article/Index/category16"
+  },
+  "1.請折疊收起再交付回收，倘為體積較大之巨大金屬回收物，請先洽清潔隊預約。 2.預約收運電話可洽(各區清潔隊聯絡電話(另開新視窗)": {
+    "action_kind": "consult",
+    "pickup_stream": null,
+    "steps": [],
+    "action_url": "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpCp.aspx?ddsPageID=CONTACT"
+  },
+  "防蚊掛片內部之防蚊片則為不可回收物品，請裝專用垃圾袋交給循線垃圾車": {
+    "action_kind": "components",
+    "pickup_stream": null,
+    "steps": [
+      {
+        "label": {
+          "zh-Hant-TW": "防蚊掛片外殼",
+          "en": "Plastic mosquito repellent holder"
+        },
+        "action_kind": "pickup",
+        "pickup_stream": "recycling"
+      },
+      {
+        "label": {
+          "zh-Hant-TW": "內部防蚊片，裝專用垃圾袋",
+          "en": "Repellent insert in a designated garbage bag"
+        },
+        "action_kind": "pickup",
+        "pickup_stream": "general"
+      }
+    ],
+    "action_url": "https://recycle.ntpc.gov.tw/Article/Index/category16"
+  },
+  "需去除修正帶內帶，內帶為一般垃圾，請裝專用垃圾袋丟垃圾車。": {
+    "action_kind": "components",
+    "pickup_stream": null,
+    "steps": [
+      {
+        "label": {
+          "zh-Hant-TW": "修正帶塑膠外殼",
+          "en": "Plastic correction tape dispenser casing"
+        },
+        "action_kind": "pickup",
+        "pickup_stream": "recycling"
+      },
+      {
+        "label": {
+          "zh-Hant-TW": "拆下的內帶，裝專用垃圾袋",
+          "en": "Used correction ribbon in a designated garbage bag"
+        },
+        "action_kind": "pickup",
+        "pickup_stream": "general"
+      }
+    ],
+    "action_url": "https://recycle.ntpc.gov.tw/Article/Index/category16"
+  },
+  "1.乾淨才能再利用，請分開單獨回收。 2.回收前去除雜質(如：膠帶、貼紙等污染物)，若含有雜質或嚴重汙染則無法回收，請裝專用垃圾袋丟垃圾車。 3.未分開單獨回收，違者處以罰鍰。": {
+    "action_kind": "consult",
+    "pickup_stream": null,
+    "steps": [],
+    "action_url": "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpCp.aspx?ddsPageID=CONTACT"
+  },
+  "1.家用瓦斯鋼瓶不屬於公告回收資源物質，亦非一般垃圾，垃圾車及資源回收車均無法代為清運。 2.瓦斯鋼瓶所有權歸屬瓦斯業者，消費者在訂購桶裝瓦斯時已繳納租瓶費，因此須由瓦斯行逆向回收。 3.若有瓦斯鋼瓶回收問題可洽詢新北市液化氣體燃料商業同業公會(02-29612421)。": {
+    "action_kind": "dropoff",
+    "pickup_stream": null,
+    "steps": [],
+    "action_url": "https://recycle.ntpc.gov.tw/Article/Index/category16"
+  },
+  "1.大型電器請事先預約收運。 2.預約收運電話可洽(各區清潔隊聯絡電話(另開新視窗)": {
+    "action_kind": "consult",
+    "pickup_stream": null,
+    "steps": [],
+    "action_url": "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpCp.aspx?ddsPageID=CONTACT"
+  },
+  "1.乾淨才能再利用，請分開單獨回收。 2.回收時不得含有鐵條、鐵絲、鐵釘、混凝土、泥土、油垢、青苔、膠帶等雜質，若沾染髒污請裝專用垃圾袋丟垃圾車。 3.未分開單獨回收，違者處以罰鍰。": {
+    "action_kind": "consult",
+    "pickup_stream": null,
+    "steps": [],
+    "action_url": "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpCp.aspx?ddsPageID=CONTACT"
+  },
+  "比照滅火器處理。": {
+    "action_kind": "dropoff",
+    "pickup_stream": null,
+    "steps": [],
+    "action_url": "https://recycle.ntpc.gov.tw/Article/Content/a211b6be603544378d6dd4ac71e0bcdd"
+  },
+  "1.若為家中進行裝潢(修)後所產生的PVC硬水管，請施工廠商或合格得清除業者進行清除。 2.清除處理機構查詢系統(另開新視窗)": {
+    "action_kind": "consult",
+    "pickup_stream": null,
+    "steps": [],
+    "action_url": "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpCp.aspx?ddsPageID=CONTACT"
+  },
+  "丟棄前將電池取出分開回收，因公告應回收之照明光源無此項目，且應為照明用，所以不可回收。": {
+    "action_kind": "components",
+    "pickup_stream": null,
+    "steps": [
+      {
+        "label": {
+          "zh-Hant-TW": "不可回收的燈泡，包好後交資源回收車",
+          "en": "Wrapped nonrecyclable lantern bulb (noncombustible waste, handed to the recycling crew)"
+        },
+        "action_kind": "pickup",
+        "pickup_stream": "recycling"
+      },
+      {
+        "label": {
+          "zh-Hant-TW": "取出的電池，單獨交資源回收車",
+          "en": "Removed battery, separately to the recycling crew"
+        },
+        "action_kind": "pickup",
+        "pickup_stream": "recycling"
+      }
+    ],
+    "action_url": "https://recycle.ntpc.gov.tw/Article/Index/category16"
+  },
+  "特殊藥物(如針劑、抗腫瘤藥物、抗生素、荷爾蒙藥物、管制藥品)，請交由醫療機構或藥局進行回收處理。": {
+    "action_kind": "dropoff",
+    "pickup_stream": null,
+    "steps": [],
+    "action_url": "https://recycle.ntpc.gov.tw/Article/Index/category16"
+  },
+  "1.請妥善包裝，若體積較大，請於丟出前先與清潔隊約定時間收運。 2.預約收運電話可洽(各區清潔隊聯絡電話(另開新視窗)": {
+    "action_kind": "consult",
+    "pickup_stream": null,
+    "steps": [],
+    "action_url": "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpCp.aspx?ddsPageID=CONTACT"
+  },
+  "1.若內容物乾掉無法清出時，連同容器用報紙包妥裝專用垃圾袋丟垃圾車；量多時，請逆向回收或委託合法的清除處理業者處理。 2.清除處理機構查詢系統(另開新視窗)": {
+    "action_kind": "consult",
+    "pickup_stream": null,
+    "steps": [],
+    "action_url": "https://wcds.moenv.gov.tw/WCDS/default.aspx"
+  },
+  "1.量多時，請逆向回收或委託合法的清除處理業者處理。 2.清除處理機構查詢系統(另開新視窗)": {
+    "action_kind": "consult",
+    "pickup_stream": null,
+    "steps": [],
+    "action_url": "https://wcds.moenv.gov.tw/WCDS/default.aspx"
+  },
+  "1.倘為民眾或社區自行修剪之廢樹枝係為巨大垃圾，請於丟出前先與清潔隊約定時間收運，並事先裁剪成小於30公分。 2.預約收運電話可洽(各區清潔隊聯絡電話(另開新視窗)或(巨大家具線上預約清運系統(另開新視窗)。 3.若民眾或社區委外修剪樹枝則需請合格清除業者清運(另開新視窗)。": {
+    "action_kind": "consult",
+    "pickup_stream": null,
+    "steps": [],
+    "action_url": "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpCp.aspx?ddsPageID=CONTACT"
+  },
+  "1.為複合性材質，無法回收，惟丟棄前請先將電池取出，電池部分屬乾電池類，請妥善分類後，分開單獨交付清潔隊循線回收車。 2.若單一物件大小超過25公升，免用專用垃圾袋，直接丟垃圾車，倘為體積較大，以巨大垃圾方式先洽清潔隊預約。 3.預約收運電話可洽(各區清潔隊聯絡電話(另開新視窗)": {
+    "action_kind": "components",
+    "pickup_stream": null,
+    "steps": [
+      {
+        "label": {
+          "zh-Hant-TW": "玩具車身，視大小交垃圾車或預約",
+          "en": "Toy body, with garbage or booked collection depending on size"
+        },
+        "action_kind": "consult",
+        "action_url": "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpCp.aspx?ddsPageID=CONTACT"
+      },
+      {
+        "label": {
+          "zh-Hant-TW": "取出的電池，單獨交資源回收車",
+          "en": "Removed battery, separately to the recycling crew"
+        },
+        "action_kind": "pickup",
+        "pickup_stream": "recycling"
+      }
+    ],
+    "action_url": "https://recycle.ntpc.gov.tw/Article/Index/category16"
+  },
+  "1.若單一物件大小超過25公升，免用專用垃圾袋，直接丟垃圾車，倘為體積較大，以巨大垃圾方式先洽清潔隊預約。 2.預約收運電話可洽各區清潔隊(聯絡電話)": {
+    "action_kind": "consult",
+    "pickup_stream": null,
+    "steps": [],
+    "action_url": "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpCp.aspx?ddsPageID=CONTACT"
+  },
+  "1.若單一物件大小超過25公升，免用專用垃圾袋，直接丟垃圾車，倘為體積較大，以巨大垃圾方式先洽清潔隊預約。 2.預約收運電話可洽各區清潔隊(聯絡電話)。 3.如非家戶排出或屬裝潢廢棄物，應由施工廠商或合格的清除業者進行清除。": {
+    "action_kind": "consult",
+    "pickup_stream": null,
+    "steps": [],
+    "action_url": "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpCp.aspx?ddsPageID=CONTACT"
+  },
+  "若物品狀況仍可再使用，可整理後交給清潔隊做為reBAG回收再利用。": {
+    "action_kind": "consult",
+    "pickup_stream": null,
+    "steps": [],
+    "action_url": "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpCp.aspx?ddsPageID=CONTACT"
+  },
+  "家戶產生之榴槤殼、椰子殼若無法裁切，請先對剖後，裝專用垃圾袋交給循線垃圾車。": {
+    "action_kind": "consult",
+    "pickup_stream": null,
+    "steps": [],
+    "action_url": "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpCp.aspx?ddsPageID=CONTACT"
+  },
+  "家戶產生之甘蔗皮若無法裁切，請裝專用垃圾袋交給循線垃圾車。": {
+    "action_kind": "consult",
+    "pickup_stream": null,
+    "steps": [],
+    "action_url": "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpCp.aspx?ddsPageID=CONTACT"
+  },
+  "丟棄前請先將電池取出，電池部分屬乾電池類，請妥善分類後，分開單獨交付清潔隊循線回收車。": {
+    "action_kind": "components",
+    "pickup_stream": null,
+    "steps": [
+      {
+        "label": {
+          "zh-Hant-TW": "拆除電池後的本體",
+          "en": "Device body after removing the battery"
+        },
+        "action_kind": "pickup",
+        "pickup_stream": "recycling"
+      },
+      {
+        "label": {
+          "zh-Hant-TW": "取出的電池，單獨交資源回收車",
+          "en": "Removed battery, separately to the recycling crew"
+        },
+        "action_kind": "pickup",
+        "pickup_stream": "recycling"
+      }
+    ],
+    "action_url": "https://recycle.ntpc.gov.tw/Article/Index/category16"
+  },
+  "丟棄前請先將電池取出，電池屬乾電池類，請妥善分類後，分開單獨交付清潔隊循線回收車。": {
+    "action_kind": "components",
+    "pickup_stream": null,
+    "steps": [
+      {
+        "label": {
+          "zh-Hant-TW": "拆除電池後的本體",
+          "en": "Device body after removing the battery"
+        },
+        "action_kind": "pickup",
+        "pickup_stream": "recycling"
+      },
+      {
+        "label": {
+          "zh-Hant-TW": "取出的電池，單獨交資源回收車",
+          "en": "Removed battery, separately to the recycling crew"
+        },
+        "action_kind": "pickup",
+        "pickup_stream": "recycling"
+      }
+    ],
+    "action_url": "https://recycle.ntpc.gov.tw/Article/Index/category16"
+  },
+  "若體積較大，請於丟出前先與清潔隊約定時間收運。": {
+    "action_kind": "consult",
+    "pickup_stream": null,
+    "steps": [],
+    "action_url": "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpCp.aspx?ddsPageID=CONTACT"
+  },
+  "1.大型電器請事先預約收運 2.預約收運電話可洽(各區清潔隊聯絡電話(另開新視窗)": {
+    "action_kind": "consult",
+    "pickup_stream": null,
+    "steps": [],
+    "action_url": "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpCp.aspx?ddsPageID=CONTACT"
+  },
+  "1.若體積較大之可回收物，請先洽清潔隊預約。 2.預約收運電話可洽(各區清潔隊聯絡電話(另開新視窗)": {
+    "action_kind": "consult",
+    "pickup_stream": null,
+    "steps": [],
+    "action_url": "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpCp.aspx?ddsPageID=CONTACT"
+  },
+  "錄音帶回收前請自行拆解，其中可回收材質是塑膠類(外殼卡匣)，卡匣內的膠卷則不能回收為一般垃圾，請裝專用垃圾袋丟垃圾車。": {
+    "action_kind": "components",
+    "pickup_stream": null,
+    "steps": [
+      {
+        "label": {
+          "zh-Hant-TW": "塑膠外殼卡匣",
+          "en": "Plastic cassette shell"
+        },
+        "action_kind": "pickup",
+        "pickup_stream": "recycling"
+      },
+      {
+        "label": {
+          "zh-Hant-TW": "膠卷，裝專用垃圾袋",
+          "en": "Inner tape in a designated garbage bag"
+        },
+        "action_kind": "pickup",
+        "pickup_stream": "general"
+      }
+    ],
+    "action_url": "https://recycle.ntpc.gov.tw/Article/Index/category16"
+  },
+  "安全帽回收時，請優先將安全帽內襯拆除，內襯部分為一般垃圾，請使用專用垃圾袋盛裝後交付垃圾車；安全帽外殼則為其他塑膠類，請妥善分類後交付清潔隊循線回收車回收處理。": {
+    "action_kind": "components",
+    "pickup_stream": null,
+    "steps": [
+      {
+        "label": {
+          "zh-Hant-TW": "拆掉內襯的安全帽塑膠外殼",
+          "en": "Helmet shell after removing the lining"
+        },
+        "action_kind": "pickup",
+        "pickup_stream": "recycling"
+      },
+      {
+        "label": {
+          "zh-Hant-TW": "拆下的內襯，裝專用垃圾袋",
+          "en": "Helmet lining in a designated garbage bag"
+        },
+        "action_kind": "pickup",
+        "pickup_stream": "general"
+      }
+    ],
+    "action_url": "https://recycle.ntpc.gov.tw/Article/Index/category16"
+  },
+  "需去除筆芯，筆芯為一般垃圾，請裝專用垃圾袋丟垃圾車。": {
+    "action_kind": "components",
+    "pickup_stream": null,
+    "steps": [
+      {
+        "label": {
+          "zh-Hant-TW": "筆桿，依材質交回收車",
+          "en": "Empty pen barrel, sorted by material"
+        },
+        "action_kind": "pickup",
+        "pickup_stream": "recycling"
+      },
+      {
+        "label": {
+          "zh-Hant-TW": "拆下的筆芯，裝專用垃圾袋",
+          "en": "Pen refill in a designated garbage bag"
+        },
+        "action_kind": "pickup",
+        "pickup_stream": "general"
+      }
+    ],
+    "action_url": "https://recycle.ntpc.gov.tw/Article/Index/category16"
+  },
+  "膠水屬一般垃圾，請以吸水性報紙、布等材質吸收後，使用專用垃圾袋盛裝後交付循線垃圾車。": {
+    "action_kind": "components",
+    "pickup_stream": null,
+    "steps": [
+      {
+        "label": {
+          "zh-Hant-TW": "清空並簡易清潔的膠水瓶",
+          "en": "Empty, rinsed glue bottle"
+        },
+        "action_kind": "pickup",
+        "pickup_stream": "recycling"
+      },
+      {
+        "label": {
+          "zh-Hant-TW": "以報紙或布吸附的殘膠，裝專用垃圾袋",
+          "en": "Glue absorbed in paper or cloth, in a designated garbage bag"
+        },
+        "action_kind": "pickup",
+        "pickup_stream": "general"
+      }
+    ],
+    "action_url": "https://recycle.ntpc.gov.tw/Article/Index/category16"
+  },
+  "1.務必妥善包裝防穿破，再交給清潔隊，若為大型玻璃，請另外與清潔隊預約收運。 2.請勿將玻璃類丟入垃圾車，避免造成噴濺危險！ 3.預約收運電話可洽(各區清潔隊聯絡電話(另開新視窗)": {
+    "action_kind": "consult",
+    "pickup_stream": null,
+    "steps": [],
+    "action_url": "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpCp.aspx?ddsPageID=CONTACT"
+  },
+  "掃把頭、拖把頭為一般垃圾。": {
+    "action_kind": "components",
+    "pickup_stream": null,
+    "steps": [
+      {
+        "label": {
+          "zh-Hant-TW": "金屬柄",
+          "en": "Metal handle"
+        },
+        "action_kind": "pickup",
+        "pickup_stream": "recycling"
+      },
+      {
+        "label": {
+          "zh-Hant-TW": "掃把頭或拖把頭，裝專用垃圾袋",
+          "en": "Broom or mop head in a designated garbage bag"
+        },
+        "action_kind": "pickup",
+        "pickup_stream": "general"
+      }
+    ],
+    "action_url": "https://recycle.ntpc.gov.tw/Article/Index/category16"
+  }
+}

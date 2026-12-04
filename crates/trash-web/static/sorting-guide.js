@@ -50,7 +50,8 @@ export function sortingGuide(area, choices, stepUrl, localGuide, help, returnUrl
   if (action === "bulky") {
     nextPage = esc(route("bulky", {district: current.action_district || state.district}));
   } else if (action === "trucks") {
-    nextPage = area.schedule ? esc(route("trucks", {district: state.district, date: state.date})) : url(area.tracker_url);
+    nextPage = area.schedule ? esc(route("trucks", {district: state.district, date: state.date,
+      stream: current.pickup_stream})) : url(area.tracker_url);
   }
   return `<div class="sort-panel">
     <div class="row"><span class="smallcap">${esc(areaName(area))}</span>

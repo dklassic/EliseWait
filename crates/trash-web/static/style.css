@@ -1319,6 +1319,10 @@ section[hidden] {
 .sort-support details[open] { flex-basis: 100%; }
 .sort-support summary, .item-sources summary, .match-chooser summary { width: fit-content; cursor: pointer; color: var(--green); }
 .item-sources { margin: .75rem 0; }
+.reference-photos figure { margin: .75rem 0 .25rem; }
+.reference-photos img { max-width: min(100%, 18rem); max-height: 14rem; object-fit: contain; }
+.handoff-steps li { margin-block: .75rem; }
+.detail .disposal-instruction { white-space: pre-line; }
 
 .tag-line, .browse-tag-filter {
   display: flex;

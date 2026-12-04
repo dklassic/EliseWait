@@ -15,6 +15,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install the weekly photo decoder
+        run: python -m pip install -r <(grep -E '^Pillow==' scripts/weekly-requirements.txt)
       - name: Test publisher imports
         run: python3 -m unittest discover -s tests -p 'test_*.py'
       - name: Test Rust and validate the checked-in catalogue

@@ -1,0 +1,8546 @@
+{
+  "木梯": {
+    "id": "ntpc-wooden-ladder",
+    "en": "Wooden ladder",
+    "aliases_zh": [
+      "木梯子"
+    ],
+    "aliases_en": [
+      "timber ladder"
+    ]
+  },
+  "寵物推車": {
+    "id": "ntpc-pet-stroller",
+    "en": "Pet stroller",
+    "aliases_zh": [
+      "狗推車",
+      "寵物手推車"
+    ],
+    "aliases_en": [
+      "dog stroller",
+      "cat stroller",
+      "pet pram"
+    ]
+  },
+  "塑膠膜": {
+    "id": "ntpc-plastic-film",
+    "en": "Plastic film",
+    "aliases_zh": [],
+    "aliases_en": [
+      "plastic wrapping film"
+    ]
+  },
+  "生物可分解塑膠袋": {
+    "id": "ntpc-biodegradable-plastic-bag",
+    "en": "Biodegradable plastic bag",
+    "aliases_zh": [
+      "可生物分解塑膠袋",
+      "可分解塑膠袋"
+    ],
+    "aliases_en": [
+      "compostable plastic bag",
+      "bioplastic bag"
+    ]
+  },
+  "生物可分解塑膠免洗餐具、PLA免洗餐具": {
+    "id": "ntpc-biodegradable-or-pla-disposable-tableware",
+    "en": "Biodegradable or PLA disposable tableware",
+    "aliases_zh": [
+      "生物可分解塑膠免洗餐具",
+      "PLA免洗餐具",
+      "PLA餐具",
+      "生物可分解餐具"
+    ],
+    "aliases_en": [
+      "PLA cutlery",
+      "PLA utensils",
+      "compostable tableware",
+      "biodegradable disposable utensils"
+    ]
+  },
+  "甘蔗纖維吸管": {
+    "id": "ntpc-sugarcane-fiber-straw",
+    "en": "Sugarcane-fiber straw",
+    "aliases_zh": [],
+    "aliases_en": [
+      "bagasse straw"
+    ]
+  },
+  "沙拉油空桶": {
+    "id": "ntpc-empty-cooking-oil-drum",
+    "en": "Empty cooking oil drum",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "刮刮樂": {
+    "id": "ntpc-scratch-off-lottery-ticket",
+    "en": "Scratch-off lottery ticket",
+    "aliases_zh": [
+      "刮刮卡"
+    ],
+    "aliases_en": [
+      "scratch card",
+      "scratch ticket"
+    ]
+  },
+  "杯刷、奶瓶刷": {
+    "id": "ntpc-cup-or-baby-bottle-brush",
+    "en": "Cup or baby bottle brush",
+    "aliases_zh": [
+      "杯刷",
+      "奶瓶刷",
+      "奶瓶刷子"
+    ],
+    "aliases_en": [
+      "baby bottle brush",
+      "cup cleaning brush"
+    ]
+  },
+  "PP合成紙提燈": {
+    "id": "ntpc-polypropylene-synthetic-paper-lantern",
+    "en": "Polypropylene synthetic-paper lantern",
+    "aliases_zh": [],
+    "aliases_en": [
+      "PP lantern"
+    ]
+  },
+  "蛙鏡": {
+    "id": "ntpc-swimming-goggles",
+    "en": "Swimming goggles",
+    "aliases_zh": [
+      "游泳眼鏡"
+    ],
+    "aliases_en": [
+      "swim goggles"
+    ]
+  },
+  "正脊坐墊": {
+    "id": "ntpc-posture-support-seat-cushion",
+    "en": "Posture support seat cushion",
+    "aliases_zh": [],
+    "aliases_en": [
+      "orthopedic seat cushion"
+    ]
+  },
+  "拉桿書包": {
+    "id": "ntpc-wheeled-schoolbag",
+    "en": "Wheeled schoolbag",
+    "aliases_zh": [
+      "拉桿式書包"
+    ],
+    "aliases_en": [
+      "trolley school bag",
+      "rolling school backpack"
+    ]
+  },
+  "未烹煮之生肉、生內臟": {
+    "id": "meat-scraps",
+    "en": "Uncooked meat or offal",
+    "aliases_zh": [
+      "未烹煮之生肉",
+      "生內臟",
+      "未煮熟生肉",
+      "未烹煮生肉"
+    ],
+    "aliases_en": [
+      "raw meat",
+      "raw offal",
+      "uncooked organ meat"
+    ]
+  },
+  "自動貓砂機": {
+    "id": "ntpc-automatic-cat-litter-box",
+    "en": "Automatic cat litter box",
+    "aliases_zh": [
+      "電動貓砂盆",
+      "自動貓砂盆"
+    ],
+    "aliases_en": [
+      "self-cleaning litter box",
+      "automatic litter tray"
+    ]
+  },
+  "自動鉛筆筆芯盒": {
+    "id": "ntpc-mechanical-pencil-lead-case",
+    "en": "Mechanical pencil lead case",
+    "aliases_zh": [],
+    "aliases_en": [
+      "lead refill case"
+    ]
+  },
+  "小便斗": {
+    "id": "ntpc-urinal",
+    "en": "Urinal",
+    "aliases_zh": [],
+    "aliases_en": [
+      "restroom urinal"
+    ]
+  },
+  "同軸電纜線": {
+    "id": "ntpc-coaxial-cable",
+    "en": "Coaxial cable",
+    "aliases_zh": [],
+    "aliases_en": [
+      "coax cable",
+      "TV aerial cable"
+    ]
+  },
+  "手動氣泡水機": {
+    "id": "ntpc-manual-soda-maker",
+    "en": "Manual soda maker",
+    "aliases_zh": [
+      "手動汽泡水機"
+    ],
+    "aliases_en": [
+      "hand-powered carbonator",
+      "manual sparkling water maker"
+    ]
+  },
+  "嘔吐物": {
+    "id": "ntpc-vomit",
+    "en": "Vomit",
+    "aliases_zh": [],
+    "aliases_en": [
+      "throw-up"
+    ]
+  },
+  "羽毛": {
+    "id": "ntpc-feathers",
+    "en": "Feathers",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "假髮": {
+    "id": "ntpc-wig",
+    "en": "Wig",
+    "aliases_zh": [],
+    "aliases_en": [
+      "hairpiece"
+    ]
+  },
+  "不鏽鋼衣架": {
+    "id": "metal-hanger",
+    "en": "Stainless steel clothes hanger",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "金屬菜籃推車、買菜購物車": {
+    "id": "ntpc-metal-shopping-trolley",
+    "en": "Metal shopping trolley",
+    "aliases_zh": [
+      "金屬菜籃推車",
+      "買菜購物車",
+      "菜籃推車",
+      "買菜推車"
+    ],
+    "aliases_en": [
+      "grocery trolley",
+      "shopping cart with a bag"
+    ]
+  },
+  "浴室鏡櫃、衛浴鏡櫃": {
+    "id": "ntpc-mirrored-bathroom-cabinet",
+    "en": "Mirrored bathroom cabinet",
+    "aliases_zh": [
+      "浴室鏡櫃",
+      "衛浴鏡櫃"
+    ],
+    "aliases_en": [
+      "bathroom medicine cabinet"
+    ]
+  },
+  "電動沙發": {
+    "id": "ntpc-power-reclining-sofa",
+    "en": "Power reclining sofa",
+    "aliases_zh": [],
+    "aliases_en": [
+      "electric recliner sofa"
+    ]
+  },
+  "車蠟容器": {
+    "id": "ntpc-car-wax-container",
+    "en": "Car wax container",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "機車排氣管": {
+    "id": "ntpc-motorcycle-exhaust-pipe",
+    "en": "Motorcycle exhaust pipe",
+    "aliases_zh": [
+      "機車消音管"
+    ],
+    "aliases_en": [
+      "scooter muffler",
+      "motorcycle silencer"
+    ]
+  },
+  "電動床、電動彈簧床": {
+    "id": "ntpc-electric-adjustable-bed",
+    "en": "Electric adjustable bed",
+    "aliases_zh": [
+      "電動床",
+      "電動彈簧床"
+    ],
+    "aliases_en": [
+      "adjustable electric bed",
+      "electric hospital bed"
+    ]
+  },
+  "包裝紙盒、禮盒": {
+    "id": "plain-paper-gift-box",
+    "en": "Cardboard packaging or gift box",
+    "aliases_zh": [
+      "包裝紙盒",
+      "禮盒"
+    ],
+    "aliases_en": [
+      "cardboard gift box"
+    ]
+  },
+  "洗碗機": {
+    "id": "ntpc-dishwasher",
+    "en": "Dishwasher",
+    "aliases_zh": [],
+    "aliases_en": [
+      "dishwashing machine"
+    ]
+  },
+  "大理石桌、石桌、大理石椅": {
+    "id": "ntpc-marble-or-stone-table-or-chair",
+    "en": "Marble or stone table or chair",
+    "aliases_zh": [
+      "大理石桌",
+      "石桌",
+      "大理石椅",
+      "石椅",
+      "大理石家具"
+    ],
+    "aliases_en": [
+      "stone furniture",
+      "marble table",
+      "stone chair"
+    ]
+  },
+  "木筷、木製餐具": {
+    "id": "ntpc-wooden-chopsticks-or-cutlery",
+    "en": "Wooden chopsticks or cutlery",
+    "aliases_zh": [
+      "木筷",
+      "木製餐具"
+    ],
+    "aliases_en": [
+      "wooden tableware",
+      "wooden utensils",
+      "wooden chopsticks"
+    ]
+  },
+  "塑膠積木、樂高": {
+    "id": "ntpc-plastic-building-bricks-or-lego",
+    "en": "Plastic building bricks or LEGO",
+    "aliases_zh": [
+      "塑膠積木",
+      "樂高",
+      "樂高積木"
+    ],
+    "aliases_en": [
+      "Lego blocks",
+      "toy construction bricks"
+    ]
+  },
+  "塑膠臉盆": {
+    "id": "washbasin",
+    "en": "Plastic washbasin",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "插座、插頭、壁插": {
+    "id": "ntpc-electrical-outlet-or-plug",
+    "en": "Electrical outlet or plug",
+    "aliases_zh": [
+      "插座",
+      "插頭",
+      "壁插",
+      "電源插座",
+      "電源插頭",
+      "牆壁插座"
+    ],
+    "aliases_en": [
+      "wall socket",
+      "electrical socket",
+      "power plug",
+      "wall outlet"
+    ]
+  },
+  "PP塑膠筷": {
+    "id": "ntpc-polypropylene-chopsticks",
+    "en": "Polypropylene chopsticks",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "鐵筷、鐵湯匙、不鏽鋼餐具": {
+    "id": "ntpc-steel-chopsticks-spoon-or-cutlery",
+    "en": "Steel chopsticks, spoon or cutlery",
+    "aliases_zh": [
+      "鐵筷",
+      "鐵湯匙",
+      "不鏽鋼餐具"
+    ],
+    "aliases_en": [
+      "steel spoon",
+      "metal chopsticks",
+      "stainless steel utensils"
+    ],
+    "also_ids": [
+      "metal-spoon"
+    ]
+  },
+  "塑膠洗衣球外殼": {
+    "id": "ntpc-plastic-laundry-ball-casing",
+    "en": "Plastic laundry ball casing",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "機車大鎖": {
+    "id": "ntpc-motorcycle-lock",
+    "en": "Motorcycle lock",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "充氣加油棒": {
+    "id": "ntpc-inflatable-cheering-sticks",
+    "en": "Inflatable cheering sticks",
+    "aliases_zh": [],
+    "aliases_en": [
+      "thundersticks",
+      "inflatable clappers"
+    ]
+  },
+  "除濕器": {
+    "id": "dehumidifier",
+    "en": "Electric dehumidifying device",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "廚下型開飲機": {
+    "id": "ntpc-under-sink-water-dispenser",
+    "en": "Under-sink water dispenser",
+    "aliases_zh": [
+      "廚下飲水機"
+    ],
+    "aliases_en": [
+      "under-counter water dispenser"
+    ]
+  },
+  "汽車點菸器": {
+    "id": "ntpc-car-cigarette-lighter",
+    "en": "Car cigarette lighter",
+    "aliases_zh": [],
+    "aliases_en": [
+      "dashboard cigarette lighter"
+    ]
+  },
+  "折疊床墊": {
+    "id": "mattress",
+    "en": "Folding mattress",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "吐司": {
+    "id": "ntpc-sliced-bread-or-toast",
+    "en": "Sliced bread or toast",
+    "aliases_zh": [],
+    "aliases_en": [
+      "toast bread"
+    ]
+  },
+  "塑膠網袋、塑膠網套": {
+    "id": "ntpc-plastic-mesh-bag-or-sleeve",
+    "en": "Plastic mesh bag or sleeve",
+    "aliases_zh": [
+      "塑膠網袋",
+      "塑膠網套"
+    ],
+    "aliases_en": [
+      "mesh produce bag"
+    ]
+  },
+  "彩券": {
+    "id": "ntpc-lottery-ticket",
+    "en": "Lottery ticket",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "發霉食品": {
+    "id": "ntpc-moldy-food",
+    "en": "Moldy food",
+    "aliases_zh": [],
+    "aliases_en": [
+      "mouldy food",
+      "spoiled moldy food"
+    ]
+  },
+  "過期食品、剩菜剩飯(不含未烹煮之生肉、生內臟)": {
+    "id": "ntpc-expired-food-or-leftovers-excluding-raw-meat-and-offal",
+    "en": "Expired food or leftovers excluding raw meat and offal",
+    "aliases_zh": [
+      "剩菜剩飯",
+      "剩菜",
+      "過期食物"
+    ],
+    "aliases_en": [
+      "cooked leftovers",
+      "expired food excluding raw meat",
+      "leftover rice or meals"
+    ]
+  },
+  "CD棉套": {
+    "id": "ntpc-soft-cd-sleeve",
+    "en": "Soft CD sleeve",
+    "aliases_zh": [],
+    "aliases_en": [
+      "CD wallet sleeve"
+    ]
+  },
+  "無熔絲開關、無熔絲斷路器": {
+    "id": "ntpc-circuit-breaker",
+    "en": "Circuit breaker",
+    "aliases_zh": [
+      "無熔絲開關",
+      "無熔絲斷路器"
+    ],
+    "aliases_en": [
+      "no-fuse breaker"
+    ]
+  },
+  "砂包、防汛砂包": {
+    "id": "ntpc-flood-control-sandbag",
+    "en": "Flood control sandbag",
+    "aliases_zh": [
+      "砂包",
+      "防汛砂包",
+      "防洪沙包"
+    ],
+    "aliases_en": [
+      "sand bag",
+      "flood barrier sandbag"
+    ]
+  },
+  "科技沙包": {
+    "id": "ntpc-water-absorbing-flood-bag",
+    "en": "Water-absorbing flood bag",
+    "aliases_zh": [
+      "吸水沙包",
+      "科技砂包"
+    ],
+    "aliases_en": [
+      "instant sandbag",
+      "water-activated flood bag"
+    ]
+  },
+  "轉印紙": {
+    "id": "ntpc-transfer-paper",
+    "en": "Transfer paper",
+    "aliases_zh": [],
+    "aliases_en": [
+      "heat transfer paper"
+    ]
+  },
+  "感熱紙(電子發票、傳真用或電圖紙)": {
+    "id": "ntpc-thermal-receipt-fax-or-chart-paper",
+    "en": "Thermal receipt, fax or chart paper",
+    "aliases_zh": [
+      "心電圖紙",
+      "感熱傳真紙"
+    ],
+    "aliases_en": [
+      "thermal fax paper",
+      "ECG paper",
+      "cash register receipt"
+    ],
+    "also_ids": [
+      "thermal-fax-paper",
+      "thermal-receipt"
+    ]
+  },
+  "扭蛋殼": {
+    "id": "ntpc-plastic-capsule-toy-shell",
+    "en": "Plastic capsule toy shell",
+    "aliases_zh": [
+      "轉蛋殼",
+      "轉蛋空殼"
+    ],
+    "aliases_en": [
+      "gachapon capsule",
+      "gashapon ball"
+    ]
+  },
+  "碎紙": {
+    "id": "ntpc-shredded-paper",
+    "en": "Shredded paper",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "影印紙": {
+    "id": "office-paper",
+    "en": "Copier paper",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "衛生紙捲筒、紙管、紙芯、紙套筒、紙筒管": {
+    "id": "tissue-roll-core",
+    "en": "Cardboard roll or tube",
+    "aliases_zh": [
+      "衛生紙捲筒",
+      "紙管",
+      "紙芯",
+      "紙套筒",
+      "紙筒管"
+    ],
+    "aliases_en": [
+      "toilet paper tube",
+      "paper towel tube",
+      "cardboard core"
+    ]
+  },
+  "電動麻將桌": {
+    "id": "ntpc-electric-mahjong-table",
+    "en": "Electric mahjong table",
+    "aliases_zh": [
+      "自動麻將桌"
+    ],
+    "aliases_en": [
+      "automatic mahjong table"
+    ]
+  },
+  "書櫃、木櫃、三層櫃、櫃子": {
+    "id": "cabinet",
+    "en": "Bookcase or storage cabinet",
+    "aliases_zh": [
+      "書櫃",
+      "木櫃",
+      "三層櫃",
+      "櫃子"
+    ],
+    "aliases_en": [
+      "bookshelf",
+      "book cabinet"
+    ]
+  },
+  "搖椅": {
+    "id": "ntpc-rocking-chair",
+    "en": "Rocking chair",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "通便器、馬桶疏通器、搋子、馬桶吸盤": {
+    "id": "ntpc-toilet-plunger",
+    "en": "Toilet plunger",
+    "aliases_zh": [
+      "通便器",
+      "馬桶疏通器",
+      "搋子",
+      "馬桶吸盤"
+    ],
+    "aliases_en": [
+      "drain plunger",
+      "toilet suction cup"
+    ]
+  },
+  "壁畫、掛畫、裝飾畫": {
+    "id": "ntpc-wall-art-or-decorative-painting",
+    "en": "Wall art or decorative painting",
+    "aliases_zh": [
+      "壁畫",
+      "掛畫",
+      "裝飾畫"
+    ],
+    "aliases_en": []
+  },
+  "平板燈": {
+    "id": "ntpc-flat-panel-light",
+    "en": "Flat panel light",
+    "aliases_zh": [
+      "平板燈具"
+    ],
+    "aliases_en": [
+      "LED panel light",
+      "flat ceiling panel light"
+    ]
+  },
+  "紙質拼圖": {
+    "id": "ntpc-cardboard-jigsaw-puzzle",
+    "en": "Cardboard jigsaw puzzle",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "石膏像": {
+    "id": "ntpc-plaster-statue",
+    "en": "Plaster statue",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "宣紙": {
+    "id": "ntpc-calligraphy-paper",
+    "en": "Calligraphy paper",
+    "aliases_zh": [],
+    "aliases_en": [
+      "xuan paper",
+      "rice paper for calligraphy"
+    ]
+  },
+  "木頭棧板": {
+    "id": "ntpc-wooden-pallet",
+    "en": "Wooden pallet",
+    "aliases_zh": [],
+    "aliases_en": [
+      "shipping pallet"
+    ]
+  },
+  "曬衣竹竿": {
+    "id": "ntpc-bamboo-drying-pole",
+    "en": "Bamboo drying pole",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "PE塑膠水管": {
+    "id": "ntpc-polyethylene-water-pipe",
+    "en": "Polyethylene water pipe",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "塑膠畚箕、塑膠畚斗": {
+    "id": "ntpc-plastic-dustpan",
+    "en": "Plastic dustpan",
+    "aliases_zh": [
+      "塑膠畚箕",
+      "塑膠畚斗"
+    ],
+    "aliases_en": []
+  },
+  "金屬曬衣夾、金屬晾衣夾、不鏽鋼曬衣夾、不鏽鋼晾衣夾": {
+    "id": "ntpc-metal-clothes-pegs",
+    "en": "Metal clothes pegs",
+    "aliases_zh": [
+      "金屬曬衣夾",
+      "金屬晾衣夾",
+      "不鏽鋼曬衣夾",
+      "不鏽鋼晾衣夾"
+    ],
+    "aliases_en": [
+      "metal clothespin",
+      "stainless steel clothes pin"
+    ]
+  },
+  "夾腳拖、人字拖、拖鞋": {
+    "id": "ntpc-flip-flops-or-slippers",
+    "en": "Flip-flops or slippers",
+    "aliases_zh": [
+      "夾腳拖",
+      "人字拖",
+      "拖鞋",
+      "人字拖鞋"
+    ],
+    "aliases_en": [
+      "thong sandals",
+      "flip flops"
+    ]
+  },
+  "牙線塑膠盒、捲式牙線塑膠外盒": {
+    "id": "ntpc-plastic-dental-floss-dispenser",
+    "en": "Plastic dental floss dispenser",
+    "aliases_zh": [
+      "牙線塑膠盒",
+      "捲式牙線塑膠外盒"
+    ],
+    "aliases_en": []
+  },
+  "木頭床架": {
+    "id": "ntpc-wooden-bed-frame",
+    "en": "Wooden bed frame",
+    "aliases_zh": [],
+    "aliases_en": [
+      "wood bedstead"
+    ]
+  },
+  "游泳圈": {
+    "id": "ntpc-inflatable-swim-ring",
+    "en": "Inflatable swim ring",
+    "aliases_zh": [],
+    "aliases_en": [
+      "pool ring",
+      "rubber swim ring"
+    ]
+  },
+  "紗窗紗網": {
+    "id": "ntpc-window-screen-mesh",
+    "en": "Window screen mesh",
+    "aliases_zh": [],
+    "aliases_en": [
+      "insect screen",
+      "flyscreen mesh"
+    ]
+  },
+  "金屬床架、鐵床架": {
+    "id": "ntpc-metal-bed-frame",
+    "en": "Metal bed frame",
+    "aliases_zh": [
+      "金屬床架",
+      "鐵床架"
+    ],
+    "aliases_en": []
+  },
+  "筍皮、竹筍殼": {
+    "id": "bamboo-shoot-husk",
+    "en": "Bamboo shoot husk",
+    "aliases_zh": [
+      "筍皮",
+      "竹筍殼"
+    ],
+    "aliases_en": [
+      "bamboo shoot peel"
+    ]
+  },
+  "陶瓷保溫瓶、陶瓷保溫杯": {
+    "id": "ntpc-ceramic-insulated-bottle-or-cup",
+    "en": "Ceramic insulated bottle or cup",
+    "aliases_zh": [
+      "陶瓷保溫瓶",
+      "陶瓷保溫杯"
+    ],
+    "aliases_en": []
+  },
+  "薯條盒、漢堡紙盒": {
+    "id": "ntpc-paper-fries-carton-or-burger-box",
+    "en": "Paper fries carton or burger box",
+    "aliases_zh": [
+      "薯條盒",
+      "漢堡紙盒"
+    ],
+    "aliases_en": [
+      "fry carton",
+      "burger box"
+    ]
+  },
+  "笛音壺、燒水壺、不鏽鋼水壺、金屬煮水壺、不鏽鋼茶壺": {
+    "id": "ntpc-metal-stovetop-kettle",
+    "en": "Metal stovetop kettle",
+    "aliases_zh": [
+      "笛音壺",
+      "燒水壺",
+      "不鏽鋼水壺",
+      "金屬煮水壺",
+      "不鏽鋼茶壺"
+    ],
+    "aliases_en": [
+      "whistling kettle",
+      "stainless steel kettle"
+    ]
+  },
+  "(眼霜、眼膠、護手霜、護足霜等)塑膠瓶罐": {
+    "id": "ntpc-plastic-eye-hand-or-foot-cream-container",
+    "en": "Plastic eye, hand or foot cream container",
+    "aliases_zh": [
+      "眼霜塑膠罐",
+      "護手霜塑膠瓶",
+      "護足霜塑膠罐"
+    ],
+    "aliases_en": [
+      "hand cream jar",
+      "eye cream bottle",
+      "foot cream jar"
+    ]
+  },
+  "(化妝油、面霜乳液、乳霜、凝膠、 剃鬍水、剃鬍膏、止汗制臭劑、粉底液、粉底霜)塑膠瓶罐": {
+    "id": "ntpc-plastic-container-for-cosmetics-shaving-products-or-deodorant",
+    "en": "Plastic container for cosmetics, shaving products or deodorant",
+    "aliases_zh": [
+      "粉底液塑膠瓶",
+      "刮鬍水塑膠瓶",
+      "乳霜塑膠罐"
+    ],
+    "aliases_en": [
+      "plastic foundation bottle",
+      "shaving lotion bottle",
+      "deodorant container"
+    ]
+  },
+  "比薩盒、Pizza盒": {
+    "id": "ntpc-pizza-box",
+    "en": "Pizza box",
+    "aliases_zh": [
+      "比薩盒",
+      "Pizza盒"
+    ],
+    "aliases_en": []
+  },
+  "炸雞桶、爆米花桶": {
+    "id": "ntpc-fried-chicken-or-popcorn-bucket",
+    "en": "Fried chicken or popcorn bucket",
+    "aliases_zh": [
+      "炸雞桶",
+      "爆米花桶"
+    ],
+    "aliases_en": [
+      "popcorn tub",
+      "fried chicken bucket"
+    ]
+  },
+  "寵物拉桿背包、竉物外出包、竉物背包": {
+    "id": "ntpc-pet-carrier-backpack-or-rolling-bag",
+    "en": "Pet carrier backpack or rolling bag",
+    "aliases_zh": [
+      "寵物拉桿背包",
+      "竉物外出包",
+      "竉物背包",
+      "寵物外出包",
+      "寵物背包"
+    ],
+    "aliases_en": [
+      "wheeled pet carrier",
+      "pet backpack"
+    ]
+  },
+  "塑膠化工桶、原料桶、食品桶、圓桶、化工用品塑膠桶、消防泡沫原液桶": {
+    "id": "ntpc-plastic-drum-for-chemicals-food-or-firefighting-foam-concentrate",
+    "en": "Plastic drum for chemicals, food or firefighting foam concentrate",
+    "aliases_zh": [
+      "塑膠化工桶",
+      "原料桶",
+      "食品桶",
+      "圓桶",
+      "化工用品塑膠桶",
+      "消防泡沫原液桶"
+    ],
+    "aliases_en": []
+  },
+  "木椅、藤椅、餐椅、書桌椅": {
+    "id": "ntpc-wooden-or-rattan-dining-or-desk-chair",
+    "en": "Wooden or rattan dining or desk chair",
+    "aliases_zh": [
+      "木椅",
+      "藤椅",
+      "餐椅",
+      "書桌椅"
+    ],
+    "aliases_en": [
+      "wooden dining chair",
+      "rattan chair"
+    ]
+  },
+  "塑膠文件夾(L夾、U型夾)、資料夾、檔案夾、透明夾、易見夾": {
+    "id": "ntpc-plastic-document-folder",
+    "en": "Plastic document folder",
+    "aliases_zh": [
+      "塑膠文件夾(L夾、U型夾)",
+      "資料夾",
+      "檔案夾",
+      "透明夾",
+      "易見夾",
+      "L夾",
+      "U型夾"
+    ],
+    "aliases_en": [
+      "clear document folder",
+      "L-folder",
+      "U-folder"
+    ]
+  },
+  "滾輪工作椅、吧檯椅、旋轉升降椅、高腳椅、活動輪吧台椅": {
+    "id": "ntpc-swivel-office-chair-or-bar-stool",
+    "en": "Swivel office chair or bar stool",
+    "aliases_zh": [
+      "吧台椅",
+      "旋轉椅",
+      "滾輪椅"
+    ],
+    "aliases_en": [
+      "wheeled task chair",
+      "swivel bar chair",
+      "barstool"
+    ]
+  },
+  "洗衣網、洗衣袋、洗衣袋布、洗衣網(布)袋、內衣清洗網袋、衣物收納袋": {
+    "id": "ntpc-mesh-laundry-bag-or-garment-storage-bag",
+    "en": "Mesh laundry bag or garment storage bag",
+    "aliases_zh": [
+      "洗衣網",
+      "洗衣袋",
+      "洗衣袋布",
+      "洗衣網(布)袋",
+      "內衣清洗網袋",
+      "衣物收納袋"
+    ],
+    "aliases_en": [
+      "lingerie bag",
+      "mesh wash bag"
+    ]
+  },
+  "腹膜透析藥水空袋": {
+    "id": "ntpc-empty-peritoneal-dialysis-fluid-bag",
+    "en": "Empty peritoneal dialysis fluid bag",
+    "aliases_zh": [],
+    "aliases_en": [
+      "dialysis solution bag"
+    ]
+  },
+  "智慧(能)、運動、電子、腕錶、機械型手錶(表)、智慧穿戴裝置": {
+    "id": "ntpc-smartwatch-sports-watch-or-wristwatch",
+    "en": "Smartwatch, sports watch or wristwatch",
+    "aliases_zh": [
+      "智慧手錶",
+      "智能手錶",
+      "電子錶",
+      "運動手錶",
+      "機械手錶",
+      "智慧手環"
+    ],
+    "aliases_en": [
+      "fitness watch",
+      "fitness tracker",
+      "electronic watch",
+      "mechanical watch"
+    ]
+  },
+  "塑膠盒": {
+    "id": "ntpc-plastic-box",
+    "en": "Plastic box",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "護手霜、護足霜等鋁製軟管瓶罐": {
+    "id": "ntpc-aluminum-tube-for-hand-or-foot-cream",
+    "en": "Aluminum tube for hand or foot cream",
+    "aliases_zh": [
+      "護手霜",
+      "護足霜等鋁製軟管瓶罐"
+    ],
+    "aliases_en": [
+      "metal hand cream tube"
+    ]
+  },
+  "(鋁製、鋁合金)棒球棒、鋁棒": {
+    "id": "ntpc-aluminum-baseball-bat",
+    "en": "Aluminum baseball bat",
+    "aliases_zh": [
+      "鋁製球棒",
+      "鋁合金棒球棒"
+    ],
+    "aliases_en": []
+  },
+  "冷凍櫃(直立式、臥式、變頻)、冰櫃": {
+    "id": "ntpc-chest-or-upright-freezer",
+    "en": "Chest or upright freezer",
+    "aliases_zh": [
+      "臥式冷凍櫃",
+      "直立式冷凍櫃"
+    ],
+    "aliases_en": [
+      "chest freezer",
+      "upright freezer",
+      "deep freezer"
+    ]
+  },
+  "水晶球音樂盒、水晶球擺飾": {
+    "id": "ntpc-snow-globe-or-musical-snow-globe",
+    "en": "Snow globe or musical snow globe",
+    "aliases_zh": [
+      "水晶球音樂盒",
+      "水晶球擺飾"
+    ],
+    "aliases_en": [
+      "snow globe",
+      "music box snow globe"
+    ]
+  },
+  "木製棒球棒": {
+    "id": "ntpc-wooden-baseball-bat",
+    "en": "Wooden baseball bat",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "(棒球、棒壘、壘球)手套": {
+    "id": "ntpc-baseball-or-softball-glove",
+    "en": "Baseball or softball glove",
+    "aliases_zh": [
+      "棒球手套",
+      "壘球手套"
+    ],
+    "aliases_en": [
+      "baseball mitt"
+    ]
+  },
+  "棒球": {
+    "id": "ntpc-baseball",
+    "en": "Baseball",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "飯匙、飯杓、不沾飯匙": {
+    "id": "ntpc-rice-paddle",
+    "en": "Rice paddle",
+    "aliases_zh": [
+      "飯匙",
+      "飯杓",
+      "不沾飯匙"
+    ],
+    "aliases_en": [
+      "rice scoop"
+    ]
+  },
+  "(捲式、真空、立體、免抽氣、防水、旅行)壓縮袋、防塵袋、收納袋": {
+    "id": "ntpc-vacuum-compression-bag-or-dust-cover",
+    "en": "Vacuum compression bag or dust cover",
+    "aliases_zh": [
+      "真空壓縮袋"
+    ],
+    "aliases_en": [
+      "vacuum storage bag",
+      "compression packing bag"
+    ]
+  },
+  "(防水、噴墨、雷射、彩色)相片紙、照片紙": {
+    "id": "photographic-print",
+    "en": "Photo printing paper",
+    "aliases_zh": [],
+    "aliases_en": [
+      "inkjet photo paper",
+      "glossy photo paper",
+      "laser photo paper"
+    ]
+  },
+  "刮鬍刀、(拋棄式)手動刮鬍刀": {
+    "id": "ntpc-disposable-or-manual-razor",
+    "en": "Disposable or manual razor",
+    "aliases_zh": [
+      "刮鬍刀",
+      "(拋棄式)手動刮鬍刀",
+      "手動刮鬍刀",
+      "拋棄式刮鬍刀"
+    ],
+    "aliases_en": [
+      "safety razor",
+      "disposable razor"
+    ]
+  },
+  "水波爐": {
+    "id": "ntpc-steam-oven",
+    "en": "Steam oven",
+    "aliases_zh": [],
+    "aliases_en": [
+      "superheated steam oven"
+    ]
+  },
+  "金屬門簾伸縮桿(伸縮桿、浴簾桿、曬衣桿、窗簾桿)": {
+    "id": "ntpc-telescopic-metal-curtain-or-drying-rod",
+    "en": "Telescopic metal curtain or drying rod",
+    "aliases_zh": [
+      "浴簾伸縮桿",
+      "窗簾伸縮桿"
+    ],
+    "aliases_en": [
+      "shower tension rod",
+      "curtain tension rod"
+    ]
+  },
+  "水晶寶寶(魔晶土、水晶土、吸水珠)": {
+    "id": "ntpc-water-beads-or-crystal-soil",
+    "en": "Water beads or crystal soil",
+    "aliases_zh": [],
+    "aliases_en": [
+      "water absorbing beads",
+      "hydrogel beads"
+    ]
+  },
+  "(戶外、防水、防潮、折疊、萬用)野餐墊、海灘墊、露營野餐墊": {
+    "id": "ntpc-picnic-or-beach-mat",
+    "en": "Picnic or beach mat",
+    "aliases_zh": [
+      "野餐墊"
+    ],
+    "aliases_en": [
+      "beach blanket",
+      "camping mat"
+    ]
+  },
+  "玻璃碗、玻璃餐碗、玻璃杯、玻璃盤": {
+    "id": "glass-tableware",
+    "en": "Glass bowl, cup or plate",
+    "aliases_zh": [
+      "玻璃碗",
+      "玻璃餐碗",
+      "玻璃杯",
+      "玻璃盤"
+    ],
+    "aliases_en": []
+  },
+  "筆記型電腦": {
+    "id": "laptop",
+    "en": "Laptop",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "矽藻土粉": {
+    "id": "ntpc-diatomaceous-earth-powder",
+    "en": "Diatomaceous earth powder",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "工地安全帽": {
+    "id": "ntpc-construction-hard-hat",
+    "en": "Construction hard hat",
+    "aliases_zh": [],
+    "aliases_en": [
+      "builder's helmet",
+      "hardhat"
+    ]
+  },
+  "塑膠PP編織米袋": {
+    "id": "ntpc-woven-polypropylene-rice-sack",
+    "en": "Woven polypropylene rice sack",
+    "aliases_zh": [],
+    "aliases_en": [
+      "polypropylene grain sack"
+    ]
+  },
+  "軌道燈": {
+    "id": "ntpc-track-light",
+    "en": "Track light",
+    "aliases_zh": [
+      "軌道式燈具"
+    ],
+    "aliases_en": [
+      "track lighting fixture"
+    ]
+  },
+  "米袋、麻布袋": {
+    "id": "ntpc-rice-sack-or-burlap-bag",
+    "en": "Rice sack or burlap bag",
+    "aliases_zh": [
+      "米袋",
+      "麻布袋"
+    ],
+    "aliases_en": [
+      "hessian sack",
+      "burlap sack"
+    ]
+  },
+  "酒精膏、燃料膏、保溫膏": {
+    "id": "ntpc-alcohol-fuel-gel",
+    "en": "Alcohol fuel gel",
+    "aliases_zh": [
+      "酒精膏",
+      "燃料膏",
+      "保溫膏",
+      "固體酒精"
+    ],
+    "aliases_en": [
+      "chafing fuel",
+      "gel fuel"
+    ]
+  },
+  "兒童彩球、(彩色)塑膠球": {
+    "id": "ntpc-children-s-play-ball",
+    "en": "Children's play ball",
+    "aliases_zh": [
+      "兒童彩球",
+      "(彩色)塑膠球"
+    ],
+    "aliases_en": [
+      "ball pit ball"
+    ]
+  },
+  "大型多功能事務機(彩色影印機、高速複合機、雷射影印機、影印機、掃描機、傳真機、列印機)": {
+    "id": "ntpc-large-multifunction-copier-or-printer",
+    "en": "Large multifunction copier or printer",
+    "aliases_zh": [],
+    "aliases_en": [
+      "office copier",
+      "large combination printer"
+    ]
+  },
+  "動力音波微霧護髮機、蒸氣護髮機、髮廊護髮機": {
+    "id": "ntpc-salon-hair-steamer",
+    "en": "Salon hair steamer",
+    "aliases_zh": [
+      "動力音波微霧護髮機",
+      "蒸氣護髮機",
+      "髮廊護髮機"
+    ],
+    "aliases_en": [
+      "steam hair treatment machine"
+    ]
+  },
+  "各式家用病毒、驗孕(棒)、排卵、快篩(試紙、試劑)自我快速檢測套組": {
+    "id": "ntpc-home-diagnostic-test-kit-or-test-strip",
+    "en": "Home diagnostic test kit or test strip",
+    "aliases_zh": [
+      "驗孕棒",
+      "排卵試紙",
+      "快篩試劑",
+      "家用快篩"
+    ],
+    "aliases_en": [
+      "pregnancy test",
+      "ovulation test",
+      "rapid antigen test",
+      "home test kit"
+    ]
+  },
+  "點滴(軟)管、輸液(套)管、點滴輸液器": {
+    "id": "ntpc-iv-tubing-or-infusion-set",
+    "en": "IV tubing or infusion set",
+    "aliases_zh": [
+      "點滴管",
+      "輸液管"
+    ],
+    "aliases_en": [
+      "IV drip line",
+      "intravenous infusion tubing"
+    ]
+  },
+  "針頭、胰島素採血針、針灸針": {
+    "id": "ntpc-hypodermic-needle-lancet-or-acupuncture-needle",
+    "en": "Hypodermic needle, lancet or acupuncture needle",
+    "aliases_zh": [
+      "針頭",
+      "胰島素採血針",
+      "針灸針",
+      "採血針",
+      "血糖針"
+    ],
+    "aliases_en": [
+      "insulin needle",
+      "lancet",
+      "acupuncture needle",
+      "sharps"
+    ],
+    "action": {
+      "action_kind": "dropoff",
+      "pickup_stream": null,
+      "steps": [],
+      "action_url": "https://recycle.ntpc.gov.tw/Article/Index/category16",
+      "en": "Keep used sharps in a wide-mouth rigid container and take them to a medical facility. The city also lists producer or retailer take-back."
+    }
+  },
+  "生理食鹽水瓶、生理緩衝液瓶、(注射液)點滴瓶": {
+    "id": "ntpc-saline-or-iv-solution-bottle",
+    "en": "Saline or IV solution bottle",
+    "aliases_zh": [
+      "生理食鹽水瓶",
+      "生理緩衝液瓶",
+      "(注射液)點滴瓶"
+    ],
+    "aliases_en": [
+      "saline bottle",
+      "IV bottle"
+    ]
+  },
+  "鋁合金、金屬、不鏽鋼曬衣架(桿)": {
+    "id": "ntpc-metal-clothes-drying-rack-or-rod",
+    "en": "Metal clothes drying rack or rod",
+    "aliases_zh": [
+      "金屬曬衣架",
+      "不鏽鋼曬衣架"
+    ],
+    "aliases_en": [
+      "metal drying stand"
+    ]
+  },
+  "削鉛筆機、電動削鉛筆機、削鉛筆器": {
+    "id": "ntpc-pencil-sharpener",
+    "en": "Pencil sharpener",
+    "aliases_zh": [
+      "削鉛筆機",
+      "電動削鉛筆機",
+      "削鉛筆器"
+    ],
+    "aliases_en": [
+      "electric pencil sharpener",
+      "manual pencil sharpener"
+    ]
+  },
+  "飲料封口膜、封口邊料": {
+    "id": "plastic-cup-sealing-film",
+    "en": "Plastic drink cup sealing film",
+    "aliases_zh": [
+      "飲料封口膜",
+      "封口邊料",
+      "手搖飲封膜"
+    ],
+    "aliases_en": []
+  },
+  "滑板": {
+    "id": "ntpc-skateboard",
+    "en": "Skateboard",
+    "aliases_zh": [],
+    "aliases_en": [
+      "skateboard deck"
+    ]
+  },
+  "衝浪板": {
+    "id": "ntpc-surfboard",
+    "en": "Surfboard",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "吸頂燈、燈飾、燈具": {
+    "id": "ntpc-ceiling-light-or-light-fixture",
+    "en": "Ceiling light or light fixture",
+    "aliases_zh": [
+      "吸頂燈",
+      "燈飾",
+      "燈具"
+    ],
+    "aliases_en": [
+      "ceiling fixture",
+      "ceiling lamp",
+      "light fitting"
+    ]
+  },
+  "酒精自動感應噴霧機、酒精消毒噴霧器、智能酒精自動感應噴霧機、壁掛式酒精消毒機": {
+    "id": "ntpc-automatic-alcohol-spray-dispenser",
+    "en": "Automatic alcohol spray dispenser",
+    "aliases_zh": [
+      "酒精自動感應噴霧機",
+      "酒精消毒噴霧器",
+      "智能酒精自動感應噴霧機",
+      "壁掛式酒精消毒機",
+      "自動酒精噴霧器"
+    ],
+    "aliases_en": [
+      "automatic sanitizer spray",
+      "alcohol mist dispenser"
+    ]
+  },
+  "給皂機": {
+    "id": "ntpc-soap-dispenser",
+    "en": "Soap dispenser",
+    "aliases_zh": [],
+    "aliases_en": [
+      "liquid soap dispenser"
+    ]
+  },
+  "木箱、木條箱": {
+    "id": "ntpc-wooden-crate",
+    "en": "Wooden crate",
+    "aliases_zh": [
+      "木箱",
+      "木條箱"
+    ],
+    "aliases_en": []
+  },
+  "防蚊掛片外殼": {
+    "id": "ntpc-hanging-mosquito-repellent-holder",
+    "en": "Hanging mosquito repellent holder",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "傳統安定器內藏式螢光燈": {
+    "id": "compact-fluorescent",
+    "en": "Self-ballasted fluorescent lamp",
+    "aliases_zh": [
+      "安定器內藏式螢光燈"
+    ],
+    "aliases_en": [
+      "compact fluorescent lamp with ballast"
+    ]
+  },
+  "傳統直管": {
+    "id": "fluorescent-tube",
+    "en": "Traditional straight fluorescent tube",
+    "aliases_zh": [],
+    "aliases_en": [
+      "linear fluorescent lamp"
+    ]
+  },
+  "鉛筆、水彩筆": {
+    "id": "ntpc-pencil-or-watercolor-brush",
+    "en": "Pencil or watercolor brush",
+    "aliases_zh": [
+      "鉛筆",
+      "水彩筆"
+    ],
+    "aliases_en": [
+      "paintbrush",
+      "watercolour brush"
+    ]
+  },
+  "蠟筆、粉蠟筆": {
+    "id": "ntpc-crayon-or-oil-pastel",
+    "en": "Crayon or oil pastel",
+    "aliases_zh": [
+      "蠟筆",
+      "粉蠟筆"
+    ],
+    "aliases_en": [
+      "pastel crayon",
+      "oil pastel"
+    ]
+  },
+  "硬殼類(貝殼、牡蠣殼、蛤殼、蛤蜊殼、龍蝦殼、螃蟹殼)": {
+    "id": "ntpc-hard-shell-from-shellfish-crab-or-lobster",
+    "en": "Hard shell from shellfish, crab or lobster",
+    "aliases_zh": [
+      "蛤蜊殼",
+      "螃蟹殼",
+      "牡蠣殼",
+      "龍蝦殼",
+      "貝殼"
+    ],
+    "aliases_en": [
+      "lobster shell",
+      "oyster shell",
+      "clam shell",
+      "crab shell"
+    ],
+    "also_ids": [
+      "clam-shell",
+      "oyster-shell",
+      "crab-shell"
+    ]
+  },
+  "摺疊和室(座)椅、懶人沙發椅、沙發坐墊、椅墊": {
+    "id": "ntpc-floor-chair-lounge-seat-or-seat-cushion",
+    "en": "Floor chair, lounge seat or seat cushion",
+    "aliases_zh": [
+      "摺疊和室(座)椅",
+      "懶人沙發椅",
+      "沙發坐墊",
+      "椅墊"
+    ],
+    "aliases_en": [
+      "floor sofa",
+      "floor seat"
+    ]
+  },
+  "摺疊(棉麻、不織布、牛津布)收納箱": {
+    "id": "ntpc-folding-fabric-storage-box",
+    "en": "Folding fabric storage box",
+    "aliases_zh": [],
+    "aliases_en": [
+      "folding fabric box"
+    ]
+  },
+  "空氣清淨機": {
+    "id": "air-purifier",
+    "en": "Air purifier",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "修正帶外殼、立可帶外殼": {
+    "id": "ntpc-correction-tape-dispenser-casing",
+    "en": "Correction tape dispenser casing",
+    "aliases_zh": [
+      "修正帶外殼",
+      "立可帶外殼"
+    ],
+    "aliases_en": [
+      "correction tape case"
+    ]
+  },
+  "塑膠瓶蓋拉環、(醬)油瓶蓋拉環": {
+    "id": "ntpc-plastic-bottle-seal-pull-ring",
+    "en": "Plastic bottle seal pull ring",
+    "aliases_zh": [
+      "塑膠瓶蓋拉環",
+      "(醬)油瓶蓋拉環"
+    ],
+    "aliases_en": [
+      "oil bottle pull ring",
+      "tamper seal ring"
+    ]
+  },
+  "EPE珍珠棉(布)、舒服多、舒美袋(布)": {
+    "id": "ntpc-expanded-polyethylene-foam-sheet-or-sleeve",
+    "en": "Expanded polyethylene foam sheet or sleeve",
+    "aliases_zh": [
+      "EPE珍珠棉(布)",
+      "舒服多",
+      "舒美袋(布)"
+    ],
+    "aliases_en": [
+      "EPE sheet",
+      "foam wrap"
+    ]
+  },
+  "烤網、烤肉網": {
+    "id": "barbecue-grate",
+    "en": "Barbecue grate",
+    "aliases_zh": [
+      "烤網",
+      "烤肉網"
+    ],
+    "aliases_en": []
+  },
+  "活性碳": {
+    "id": "ntpc-activated-carbon",
+    "en": "Activated carbon",
+    "aliases_zh": [],
+    "aliases_en": [
+      "activated charcoal"
+    ]
+  },
+  "桶裝瓦斯鋼瓶、不鏽鋼瓦斯鋼瓶、瓦斯桶、瓦斯瓶": {
+    "id": "ntpc-household-lpg-cylinder",
+    "en": "Household LPG cylinder",
+    "aliases_zh": [
+      "桶裝瓦斯鋼瓶",
+      "不鏽鋼瓦斯鋼瓶",
+      "瓦斯桶",
+      "瓦斯瓶",
+      "家用瓦斯桶",
+      "桶裝瓦斯"
+    ],
+    "aliases_en": [
+      "bottled gas cylinder",
+      "domestic LPG bottle",
+      "propane tank"
+    ],
+    "action": {
+      "action_kind": "dropoff",
+      "pickup_stream": null,
+      "steps": [],
+      "action_url": "https://recycle.ntpc.gov.tw/Article/Index/category16",
+      "en": "Return the rented cylinder to the gas dealer. The garbage and recycling trucks do not collect household LPG cylinders."
+    }
+  },
+  "電動代步車、四輪代步車": {
+    "id": "ntpc-mobility-scooter",
+    "en": "Mobility scooter",
+    "aliases_zh": [
+      "電動代步車",
+      "四輪代步車"
+    ],
+    "aliases_en": [
+      "electric mobility scooter"
+    ]
+  },
+  "摺疊浴缸(桶)、折疊泡澡(沐浴)桶、摺疊澡盆、伸縮浴盆": {
+    "id": "ntpc-folding-bathtub",
+    "en": "Folding bathtub",
+    "aliases_zh": [
+      "摺疊浴缸(桶)",
+      "折疊泡澡(沐浴)桶",
+      "摺疊澡盆",
+      "伸縮浴盆"
+    ],
+    "aliases_en": [
+      "collapsible bath tub"
+    ]
+  },
+  "衛生紙購物包裝袋": {
+    "id": "ntpc-toilet-paper-retail-carry-bag",
+    "en": "Toilet paper retail carry bag",
+    "aliases_zh": [],
+    "aliases_en": [
+      "toilet paper carrying bag"
+    ]
+  },
+  "水蒸式滅蹣滅蟑劑、水煙式殺蟲劑": {
+    "id": "ntpc-water-activated-insect-fogger",
+    "en": "Water-activated insect fogger",
+    "aliases_zh": [
+      "水蒸式滅蹣滅蟑劑",
+      "水煙式殺蟲劑"
+    ],
+    "aliases_en": [
+      "insect fogger",
+      "bug bomb"
+    ]
+  },
+  "導航機、汽車衛星導航(GPS)、車用衛星導航": {
+    "id": "ntpc-car-gps-navigator",
+    "en": "Car GPS navigator",
+    "aliases_zh": [
+      "導航機",
+      "汽車衛星導航(GPS)",
+      "車用衛星導航"
+    ],
+    "aliases_en": [
+      "sat nav",
+      "satnav",
+      "GPS navigation device"
+    ]
+  },
+  "行車紀錄器、汽車行車記錄器": {
+    "id": "ntpc-dashcam",
+    "en": "Dashcam",
+    "aliases_zh": [
+      "行車紀錄器",
+      "汽車行車記錄器"
+    ],
+    "aliases_en": [
+      "dashboard camera"
+    ]
+  },
+  "藍芽喇叭、充電式喇叭": {
+    "id": "ntpc-bluetooth-or-rechargeable-speaker",
+    "en": "Bluetooth or rechargeable speaker",
+    "aliases_zh": [
+      "藍芽喇叭",
+      "充電式喇叭"
+    ],
+    "aliases_en": [
+      "portable wireless speaker"
+    ]
+  },
+  "保麗龍生鮮托盤": {
+    "id": "foam-food-tray",
+    "en": "Polystyrene fresh food tray",
+    "aliases_zh": [],
+    "aliases_en": [
+      "foam meat tray",
+      "Styrofoam food tray"
+    ]
+  },
+  "食品分隔襯墊、塑膠內襯盒、塑膠襯墊": {
+    "id": "ntpc-plastic-protective-food-tray-insert",
+    "en": "Plastic protective food tray insert",
+    "aliases_zh": [
+      "食品分隔襯墊",
+      "塑膠內襯盒",
+      "塑膠襯墊",
+      "生鮮塑膠內襯"
+    ],
+    "aliases_en": [
+      "food packaging insert",
+      "plastic food liner"
+    ]
+  },
+  "塑膠泡殼、玩具包裝外罩、牙刷包裝": {
+    "id": "plastic-blister-shell",
+    "en": "Plastic blister packaging",
+    "aliases_zh": [
+      "塑膠泡殼",
+      "玩具包裝外罩",
+      "牙刷包裝"
+    ],
+    "aliases_en": [
+      "blister pack",
+      "clamshell toy packaging"
+    ]
+  },
+  "碎玻璃、廢玻璃": {
+    "id": "ntpc-broken-glass",
+    "en": "Broken glass",
+    "aliases_zh": [
+      "碎玻璃",
+      "廢玻璃",
+      "玻璃碎片"
+    ],
+    "aliases_en": [
+      "glass shards",
+      "glass pieces"
+    ]
+  },
+  "保麗龍粒(泡粒)、懶骨頭填充發泡球": {
+    "id": "ntpc-expanded-polystyrene-beads-or-beanbag-filling",
+    "en": "Expanded polystyrene beads or beanbag filling",
+    "aliases_zh": [
+      "保麗龍粒(泡粒)",
+      "懶骨頭填充發泡球"
+    ],
+    "aliases_en": [
+      "bean bag beads",
+      "styrofoam pellets"
+    ]
+  },
+  "貓抓板、貓抓窩、瓦楞紙抓板": {
+    "id": "ntpc-corrugated-cardboard-cat-scratcher",
+    "en": "Corrugated cardboard cat scratcher",
+    "aliases_zh": [
+      "貓抓板",
+      "貓抓窩",
+      "瓦楞紙抓板"
+    ],
+    "aliases_en": [
+      "cardboard scratching post"
+    ]
+  },
+  "金屬置物網、鐵網": {
+    "id": "ntpc-metal-storage-grid",
+    "en": "Metal storage grid",
+    "aliases_zh": [
+      "金屬置物網",
+      "鐵網"
+    ],
+    "aliases_en": []
+  },
+  "鑰匙": {
+    "id": "metal-key",
+    "en": "Metal key",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "貓跳台、貓爬架": {
+    "id": "ntpc-cat-tree",
+    "en": "Cat tree",
+    "aliases_zh": [
+      "貓跳台",
+      "貓爬架"
+    ],
+    "aliases_en": [
+      "cat climbing tower"
+    ]
+  },
+  "兒童腳踏車": {
+    "id": "ntpc-child-s-bicycle",
+    "en": "Child's bicycle",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "小朋友螃蟹車、學步車": {
+    "id": "ntpc-baby-walker",
+    "en": "Baby walker",
+    "aliases_zh": [
+      "小朋友螃蟹車",
+      "學步車"
+    ],
+    "aliases_en": [
+      "infant walker"
+    ]
+  },
+  "掛鐘": {
+    "id": "ntpc-wall-clock",
+    "en": "Wall clock",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "手持電扇、USB隨身手持電風扇、手持(摺疊)風扇、小風扇": {
+    "id": "ntpc-handheld-usb-fan",
+    "en": "Handheld USB fan",
+    "aliases_zh": [
+      "手持電扇",
+      "USB隨身手持電風扇",
+      "手持(摺疊)風扇",
+      "小風扇",
+      "手持風扇",
+      "手持電風扇",
+      "迷你風扇",
+      "USB風扇",
+      "隨身風扇",
+      "小電扇",
+      "手持扇"
+    ],
+    "aliases_en": [
+      "portable electric fan",
+      "handheld fan",
+      "hand held fan",
+      "mini fan",
+      "USB fan",
+      "battery-powered fan",
+      "folding handheld fan"
+    ],
+    "action": {
+      "action_kind": "components",
+      "pickup_stream": null,
+      "steps": [
+        {
+          "label": {
+            "zh-Hant-TW": "扇身裝專用垃圾袋交垃圾車",
+            "en": "Fan body in a designated garbage bag for the garbage truck"
+          },
+          "action_kind": "pickup",
+          "pickup_stream": "general"
+        },
+        {
+          "label": {
+            "zh-Hant-TW": "取出的電池單獨交資源回收車",
+            "en": "Removed battery, handed separately to the recycling truck"
+          },
+          "action_kind": "pickup",
+          "pickup_stream": "recycling"
+        }
+      ],
+      "action_url": "https://recycle.ntpc.gov.tw/Article/Index/category16"
+    }
+  },
+  "粽葉、粽子葉": {
+    "id": "dumpling-leaf",
+    "en": "Bamboo dumpling leaf",
+    "aliases_zh": [
+      "粽葉",
+      "粽子葉"
+    ],
+    "aliases_en": []
+  },
+  "水果醋飲、即飲果醋、果凍飲、能量果凍汁飲料軟袋": {
+    "id": "ntpc-squeezable-drink-or-jelly-pouch",
+    "en": "Squeezable drink or jelly pouch",
+    "aliases_zh": [
+      "水果醋飲",
+      "即飲果醋",
+      "果凍飲",
+      "能量果凍汁飲料軟袋",
+      "果凍飲軟袋",
+      "飲料軟袋"
+    ],
+    "aliases_en": [
+      "spouted drink pouch",
+      "energy gel pouch"
+    ]
+  },
+  "竹籃": {
+    "id": "ntpc-bamboo-basket",
+    "en": "Bamboo basket",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "浮板、浮板材料、八字游泳夾腳": {
+    "id": "ntpc-swim-kickboard-or-pull-buoy",
+    "en": "Swim kickboard or pull buoy",
+    "aliases_zh": [
+      "浮板",
+      "浮板材料",
+      "八字游泳夾腳"
+    ],
+    "aliases_en": []
+  },
+  "動物(鳥禽、貓、魚)飼料(含罐裝)": {
+    "id": "ntpc-animal-feed-or-pet-food",
+    "en": "Animal feed or pet food",
+    "aliases_zh": [
+      "寵物飼料",
+      "鳥飼料",
+      "魚飼料",
+      "貓飼料"
+    ],
+    "aliases_en": [
+      "pet feed",
+      "bird feed",
+      "fish food",
+      "canned pet food"
+    ]
+  },
+  "廚餘機處理後之產物": {
+    "id": "ntpc-processed-material-from-a-food-waste-machine",
+    "en": "Processed material from a food waste machine",
+    "aliases_zh": [],
+    "aliases_en": [
+      "food recycler output",
+      "dehydrated food waste residue"
+    ]
+  },
+  "掃地機器人、掃拖機器人": {
+    "id": "ntpc-robot-vacuum-or-mop",
+    "en": "Robot vacuum or mop",
+    "aliases_zh": [
+      "掃地機器人",
+      "掃拖機器人"
+    ],
+    "aliases_en": [
+      "robot hoover",
+      "robot mop",
+      "robot vacuum cleaner"
+    ]
+  },
+  "擦窗機器人": {
+    "id": "ntpc-window-cleaning-robot",
+    "en": "Window cleaning robot",
+    "aliases_zh": [],
+    "aliases_en": [
+      "robotic window cleaner"
+    ]
+  },
+  "無線對講機、迷你對講機、無線電對講機": {
+    "id": "ntpc-two-way-radio",
+    "en": "Two-way radio",
+    "aliases_zh": [
+      "無線對講機",
+      "迷你對講機",
+      "無線電對講機",
+      "對講機"
+    ],
+    "aliases_en": [
+      "walkie-talkie",
+      "two way radio"
+    ]
+  },
+  "碎紙機": {
+    "id": "ntpc-paper-shredder",
+    "en": "Paper shredder",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "免洗刀叉、塑膠刀叉": {
+    "id": "ntpc-disposable-plastic-knife-or-fork",
+    "en": "Disposable plastic knife or fork",
+    "aliases_zh": [
+      "免洗刀叉",
+      "塑膠刀叉"
+    ],
+    "aliases_en": [
+      "plastic knife",
+      "plastic fork"
+    ]
+  },
+  "CD外殼、CD盒、光碟盒": {
+    "id": "ntpc-cd-case",
+    "en": "CD case",
+    "aliases_zh": [
+      "CD外殼",
+      "CD盒",
+      "光碟盒"
+    ],
+    "aliases_en": [
+      "CD jewel case"
+    ]
+  },
+  "摺疊椅、摺疊躺椅、露營椅": {
+    "id": "ntpc-folding-chair-recliner-or-camp-chair",
+    "en": "Folding chair, recliner or camp chair",
+    "aliases_zh": [
+      "摺疊椅",
+      "摺疊躺椅",
+      "露營椅"
+    ],
+    "aliases_en": [
+      "folding camp chair",
+      "deckchair"
+    ]
+  },
+  "高爾夫球桿": {
+    "id": "ntpc-golf-club",
+    "en": "Golf club",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "金爐、金紙桶、金桶": {
+    "id": "ntpc-joss-paper-burner",
+    "en": "Joss paper burner",
+    "aliases_zh": [
+      "金爐",
+      "金紙桶",
+      "金桶"
+    ],
+    "aliases_en": [
+      "incense paper burner"
+    ]
+  },
+  "矽利康空瓶": {
+    "id": "ntpc-empty-silicone-sealant-cartridge",
+    "en": "Empty silicone sealant cartridge",
+    "aliases_zh": [],
+    "aliases_en": [
+      "silicone caulk tube",
+      "sealant tube"
+    ]
+  },
+  "打蛋器、攪拌器": {
+    "id": "ntpc-whisk-or-mixer",
+    "en": "Whisk or mixer",
+    "aliases_zh": [
+      "打蛋器",
+      "攪拌器"
+    ],
+    "aliases_en": [
+      "egg whisk",
+      "hand whisk"
+    ]
+  },
+  "刨絲刀、刨刀、削皮刀": {
+    "id": "ntpc-grater-or-vegetable-peeler",
+    "en": "Grater or vegetable peeler",
+    "aliases_zh": [
+      "刨絲刀",
+      "刨刀",
+      "削皮刀"
+    ],
+    "aliases_en": [
+      "vegetable peeler",
+      "shredder grater"
+    ]
+  },
+  "相機腳架": {
+    "id": "ntpc-camera-tripod",
+    "en": "Camera tripod",
+    "aliases_zh": [],
+    "aliases_en": [
+      "tripod"
+    ]
+  },
+  "汽車晴雨窗": {
+    "id": "ntpc-car-window-rain-guard",
+    "en": "Car window rain guard",
+    "aliases_zh": [],
+    "aliases_en": [
+      "car rain deflector",
+      "car window visor"
+    ]
+  },
+  "浪板(除石綿外)": {
+    "id": "ntpc-corrugated-roofing-sheet-excluding-asbestos",
+    "en": "Corrugated roofing sheet excluding asbestos",
+    "aliases_zh": [],
+    "aliases_en": [
+      "corrugated roof panel without asbestos"
+    ]
+  },
+  "耐熱餐盒、冷凍餐盒、微波餐盒、塑膠餐盒": {
+    "id": "ntpc-microwaveable-or-freezer-safe-plastic-meal-box",
+    "en": "Microwaveable or freezer-safe plastic meal box",
+    "aliases_zh": [
+      "耐熱餐盒",
+      "冷凍餐盒",
+      "微波餐盒",
+      "塑膠餐盒"
+    ],
+    "aliases_en": [
+      "microwavable meal tray",
+      "freezer meal container"
+    ]
+  },
+  "麻將、象棋": {
+    "id": "ntpc-mahjong-tiles-or-chinese-chess-pieces",
+    "en": "Mahjong tiles or Chinese chess pieces",
+    "aliases_zh": [
+      "麻將",
+      "象棋"
+    ],
+    "aliases_en": [
+      "mahjong set",
+      "Chinese chess set"
+    ]
+  },
+  "蠟燭": {
+    "id": "ntpc-candle",
+    "en": "Candle",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "塑膠軟氣槍彈(BB彈)": {
+    "id": "ntpc-plastic-airsoft-bbs",
+    "en": "Plastic airsoft BBs",
+    "aliases_zh": [],
+    "aliases_en": [
+      "airsoft pellets",
+      "BB pellets"
+    ]
+  },
+  "塑膠蔬果包裝(菜)盒、塑膠沙拉盒、塑膠餐盒、水果盒": {
+    "id": "rigid-plastic-food-tray",
+    "en": "Plastic produce, salad or meal tray",
+    "aliases_zh": [
+      "塑膠蔬果包裝(菜)盒",
+      "塑膠沙拉盒",
+      "塑膠餐盒",
+      "水果盒"
+    ],
+    "aliases_en": [
+      "fruit punnet",
+      "salad box",
+      "plastic vegetable tray"
+    ]
+  },
+  "中提琴、大提琴、吉他": {
+    "id": "ntpc-viola-cello-or-guitar",
+    "en": "Viola, cello or guitar",
+    "aliases_zh": [
+      "中提琴",
+      "大提琴",
+      "吉他"
+    ],
+    "aliases_en": [
+      "guitar",
+      "viola",
+      "cello"
+    ]
+  },
+  "小提琴": {
+    "id": "ntpc-violin",
+    "en": "Violin",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "直笛": {
+    "id": "ntpc-recorder-flute",
+    "en": "Recorder flute",
+    "aliases_zh": [],
+    "aliases_en": [
+      "school recorder"
+    ]
+  },
+  "烤箱": {
+    "id": "ntpc-oven",
+    "en": "Oven",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "塑膠椅子": {
+    "id": "ntpc-plastic-chair",
+    "en": "Plastic chair",
+    "aliases_zh": [],
+    "aliases_en": [
+      "plastic stool chair"
+    ]
+  },
+  "家用金屬置物架、鍍鉻層架、鐵架": {
+    "id": "ntpc-metal-household-shelving",
+    "en": "Metal household shelving",
+    "aliases_zh": [
+      "家用金屬置物架",
+      "鍍鉻層架",
+      "鐵架"
+    ],
+    "aliases_en": []
+  },
+  "未燒製陶土": {
+    "id": "ntpc-unfired-pottery-clay",
+    "en": "Unfired pottery clay",
+    "aliases_zh": [],
+    "aliases_en": [
+      "pottery clay",
+      "unfired clay"
+    ]
+  },
+  "石雕": {
+    "id": "ntpc-stone-carving",
+    "en": "Stone carving",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "石敢當": {
+    "id": "ntpc-stone-guardian-tablet",
+    "en": "Stone guardian tablet",
+    "aliases_zh": [],
+    "aliases_en": [
+      "Shigandang stone"
+    ]
+  },
+  "玉珮": {
+    "id": "ntpc-jade-pendant",
+    "en": "Jade pendant",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "結晶鹽、鹽燈、塩燈": {
+    "id": "ntpc-salt-crystal-or-salt-lamp",
+    "en": "Salt crystal or salt lamp",
+    "aliases_zh": [
+      "結晶鹽",
+      "鹽燈",
+      "塩燈"
+    ],
+    "aliases_en": [
+      "Himalayan salt lamp",
+      "salt crystals"
+    ]
+  },
+  "水晶洞": {
+    "id": "ntpc-crystal-geode",
+    "en": "Crystal geode",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "風水石": {
+    "id": "ntpc-feng-shui-stone",
+    "en": "Feng shui stone",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "石頭": {
+    "id": "ntpc-stone",
+    "en": "Stone",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "花土": {
+    "id": "ntpc-potting-soil-from-flowerpots",
+    "en": "Potting soil from flowerpots",
+    "aliases_zh": [],
+    "aliases_en": [
+      "flowerpot soil"
+    ]
+  },
+  "培養土": {
+    "id": "ntpc-potting-mix",
+    "en": "Potting mix",
+    "aliases_zh": [],
+    "aliases_en": [
+      "potting compost"
+    ]
+  },
+  "排油煙管/通風管": {
+    "id": "ntpc-range-hood-or-ventilation-duct",
+    "en": "Range hood or ventilation duct",
+    "aliases_zh": [
+      "排油煙管",
+      "通風管"
+    ],
+    "aliases_en": []
+  },
+  "充氣床": {
+    "id": "ntpc-air-bed",
+    "en": "Air bed",
+    "aliases_zh": [],
+    "aliases_en": [
+      "air mattress",
+      "inflatable bed"
+    ]
+  },
+  "帳篷": {
+    "id": "ntpc-tent",
+    "en": "Tent",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "高爾夫球袋": {
+    "id": "ntpc-golf-bag",
+    "en": "Golf bag",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "手推車": {
+    "id": "ntpc-handcart",
+    "en": "Handcart",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "寵物智能飲水機、寵物循環活水機": {
+    "id": "ntpc-electric-pet-water-fountain",
+    "en": "Electric pet water fountain",
+    "aliases_zh": [
+      "寵物智能飲水機",
+      "寵物循環活水機"
+    ],
+    "aliases_en": [
+      "pet drinking fountain"
+    ]
+  },
+  "衛生紙產品袋": {
+    "id": "ntpc-inner-toilet-paper-wrapper",
+    "en": "Inner toilet paper wrapper",
+    "aliases_zh": [
+      "衛生紙內包裝袋"
+    ],
+    "aliases_en": [
+      "toilet tissue inner bag"
+    ]
+  },
+  "衛生棉(條)包裝袋": {
+    "id": "ntpc-menstrual-pad-or-tampon-wrapper",
+    "en": "Menstrual pad or tampon wrapper",
+    "aliases_zh": [],
+    "aliases_en": [
+      "sanitary product wrapper"
+    ]
+  },
+  "書法水寫布": {
+    "id": "ntpc-reusable-water-calligraphy-mat",
+    "en": "Reusable water calligraphy mat",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "懶骨頭(抱枕)": {
+    "id": "ntpc-beanbag-or-oversized-cushion",
+    "en": "Beanbag or oversized cushion",
+    "aliases_zh": [],
+    "aliases_en": [
+      "bean bag cushion"
+    ]
+  },
+  "葉片式電暖器": {
+    "id": "ntpc-oil-filled-radiator",
+    "en": "Oil-filled radiator",
+    "aliases_zh": [],
+    "aliases_en": [
+      "oil radiator heater",
+      "oil-filled space heater"
+    ]
+  },
+  "活動式金屬洗手槽/洗手台/洗衣槽/洗衣台/水槽": {
+    "id": "ntpc-freestanding-metal-sink-or-laundry-tub",
+    "en": "Freestanding metal sink or laundry tub",
+    "aliases_zh": [
+      "活動式金屬洗手槽",
+      "洗手台",
+      "洗衣槽",
+      "洗衣台",
+      "水槽"
+    ],
+    "aliases_en": []
+  },
+  "直管日光燈金屬燈座/燈具": {
+    "id": "ntpc-metal-fluorescent-tube-fixture",
+    "en": "Metal fluorescent tube fixture",
+    "aliases_zh": [
+      "直管日光燈金屬燈座",
+      "燈具"
+    ],
+    "aliases_en": [
+      "fluorescent tube housing",
+      "metal light fitting"
+    ]
+  },
+  "LED崁燈": {
+    "id": "ntpc-recessed-led-light",
+    "en": "Recessed LED light",
+    "aliases_zh": [
+      "LED嵌燈"
+    ],
+    "aliases_en": [
+      "LED downlight"
+    ]
+  },
+  "LED檯燈": {
+    "id": "ntpc-led-desk-lamp",
+    "en": "LED desk lamp",
+    "aliases_zh": [
+      "LED台燈",
+      "LED臺燈",
+      "LED桌燈",
+      "LED閱讀燈"
+    ],
+    "aliases_en": [
+      "LED table lamp",
+      "LED reading lamp",
+      "LED desk light"
+    ]
+  },
+  "LED支架燈": {
+    "id": "ntpc-led-batten-light",
+    "en": "LED batten light",
+    "aliases_zh": [],
+    "aliases_en": [
+      "LED strip fixture",
+      "LED tube fixture"
+    ]
+  },
+  "LED緊急照明光源": {
+    "id": "ntpc-led-emergency-light",
+    "en": "LED emergency light",
+    "aliases_zh": [],
+    "aliases_en": [
+      "LED emergency lighting unit"
+    ]
+  },
+  "LED手電筒": {
+    "id": "ntpc-led-flashlight",
+    "en": "LED flashlight",
+    "aliases_zh": [
+      "LED手電"
+    ],
+    "aliases_en": [
+      "LED torch"
+    ]
+  },
+  "紅外線燈泡": {
+    "id": "ntpc-infrared-bulb",
+    "en": "Infrared bulb",
+    "aliases_zh": [],
+    "aliases_en": [
+      "infrared lamp bulb"
+    ]
+  },
+  "白熾燈泡【燈帽直徑為2.6公分以下】": {
+    "id": "ntpc-incandescent-bulb-with-cap-up-to-2-6-cm",
+    "en": "Incandescent bulb with cap up to 2.6 cm",
+    "aliases_zh": [
+      "小燈帽白熾燈泡"
+    ],
+    "aliases_en": [
+      "small-base incandescent light bulb"
+    ]
+  },
+  "UVA螺旋燈泡": {
+    "id": "ntpc-spiral-uva-bulb",
+    "en": "Spiral UVA bulb",
+    "aliases_zh": [
+      "紫外線UVA燈泡"
+    ],
+    "aliases_en": [
+      "UVA light bulb"
+    ]
+  },
+  "紫黑管、紫黑燈管": {
+    "id": "ntpc-blacklight-tube",
+    "en": "Blacklight tube",
+    "aliases_zh": [
+      "紫黑管",
+      "紫黑燈管"
+    ],
+    "aliases_en": [
+      "UV blacklight tube"
+    ]
+  },
+  "碳纖維球拍": {
+    "id": "ntpc-carbon-fiber-racket",
+    "en": "Carbon fiber racket",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "EPE泡棉、EPE緩衝包材": {
+    "id": "ntpc-expanded-polyethylene-cushioning-foam",
+    "en": "Expanded polyethylene cushioning foam",
+    "aliases_zh": [
+      "EPE泡棉",
+      "EPE緩衝包材"
+    ],
+    "aliases_en": [
+      "EPE packing foam"
+    ]
+  },
+  "地貼、石塑地板": {
+    "id": "ntpc-peel-and-stick-or-stone-plastic-flooring",
+    "en": "Peel-and-stick or stone-plastic flooring",
+    "aliases_zh": [
+      "地貼",
+      "石塑地板"
+    ],
+    "aliases_en": [
+      "vinyl floor tile",
+      "stone plastic composite flooring"
+    ]
+  },
+  "飲水機RO儲水壓力桶": {
+    "id": "ntpc-reverse-osmosis-water-pressure-tank",
+    "en": "Reverse osmosis water pressure tank",
+    "aliases_zh": [],
+    "aliases_en": [
+      "RO pressure tank",
+      "reverse osmosis reservoir"
+    ]
+  },
+  "製圖桌繪圖桌": {
+    "id": "ntpc-drafting-table",
+    "en": "Drafting table",
+    "aliases_zh": [],
+    "aliases_en": [
+      "drawing table",
+      "architect's drafting desk"
+    ]
+  },
+  "不鏽鋼包覆瓦斯管": {
+    "id": "ntpc-stainless-steel-clad-gas-hose",
+    "en": "Stainless steel clad gas hose",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "酒精槍": {
+    "id": "ntpc-alcohol-spray-gun",
+    "en": "Alcohol spray gun",
+    "aliases_zh": [
+      "噴酒精槍"
+    ],
+    "aliases_en": [
+      "alcohol mist spray gun"
+    ]
+  },
+  "國畫布、油畫布": {
+    "id": "ntpc-chinese-painting-or-oil-painting-canvas",
+    "en": "Chinese painting or oil painting canvas",
+    "aliases_zh": [
+      "國畫布",
+      "油畫布"
+    ],
+    "aliases_en": [
+      "artist canvas"
+    ]
+  },
+  "塑膠膠囊咖啡": {
+    "id": "ntpc-plastic-coffee-capsule",
+    "en": "Plastic coffee capsule",
+    "aliases_zh": [
+      "塑膠咖啡膠囊"
+    ],
+    "aliases_en": [
+      "plastic coffee pod"
+    ]
+  },
+  "塑膠杯蓋、塑膠碗蓋": {
+    "id": "ntpc-plastic-cup-or-bowl-lid",
+    "en": "Plastic cup or bowl lid",
+    "aliases_zh": [
+      "塑膠杯蓋",
+      "塑膠碗蓋"
+    ],
+    "aliases_en": [
+      "plastic drink lid",
+      "plastic bowl cover"
+    ]
+  },
+  "奶球盒": {
+    "id": "ntpc-single-serve-creamer-cup",
+    "en": "Single-serve creamer cup",
+    "aliases_zh": [],
+    "aliases_en": [
+      "coffee creamer tub"
+    ]
+  },
+  "PVC塑膠水管": {
+    "id": "ntpc-pvc-water-pipe",
+    "en": "PVC water pipe",
+    "aliases_zh": [],
+    "aliases_en": [
+      "rigid PVC water pipe"
+    ]
+  },
+  "鋁製膠囊咖啡、鋁膠囊": {
+    "id": "ntpc-aluminum-coffee-capsule",
+    "en": "Aluminum coffee capsule",
+    "aliases_zh": [
+      "鋁製膠囊咖啡",
+      "鋁膠囊",
+      "鋁咖啡膠囊"
+    ],
+    "aliases_en": [
+      "aluminium coffee pod",
+      "Nespresso aluminum capsule"
+    ]
+  },
+  "連身鏡": {
+    "id": "ntpc-full-length-mirror",
+    "en": "Full-length mirror",
+    "aliases_zh": [],
+    "aliases_en": [
+      "standing mirror"
+    ]
+  },
+  "畫凳": {
+    "id": "ntpc-artist-s-stool",
+    "en": "Artist's stool",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "畫板、畫架": {
+    "id": "ntpc-drawing-board-or-easel",
+    "en": "Drawing board or easel",
+    "aliases_zh": [
+      "畫板",
+      "畫架"
+    ],
+    "aliases_en": [
+      "artist easel",
+      "drawing board"
+    ]
+  },
+  "畫夾": {
+    "id": "ntpc-drawing-portfolio-folder",
+    "en": "Drawing portfolio folder",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "畫袋": {
+    "id": "ntpc-art-portfolio-bag",
+    "en": "Art portfolio bag",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "各式海綿": {
+    "id": "ntpc-sponge",
+    "en": "Sponge",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "燈籠燈泡": {
+    "id": "ntpc-lantern-bulb",
+    "en": "Lantern bulb",
+    "aliases_zh": [],
+    "aliases_en": [
+      "paper lantern bulb"
+    ]
+  },
+  "塑膠組合櫃、組合收納櫃之隔板與卡扣": {
+    "id": "ntpc-plastic-modular-cabinet-panel-or-clip",
+    "en": "Plastic modular cabinet panel or clip",
+    "aliases_zh": [
+      "塑膠組合櫃",
+      "組合收納櫃之隔板與卡扣"
+    ],
+    "aliases_en": [
+      "modular plastic shelf clips",
+      "plastic wardrobe divider"
+    ]
+  },
+  "塑膠壓條、PVC塑膠壓條(指定材質)": {
+    "id": "ntpc-plastic-trim-strip-including-specified-pvc",
+    "en": "Plastic trim strip including specified PVC",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "汽車烤漆紙": {
+    "id": "ntpc-automotive-paint-masking-paper",
+    "en": "Automotive paint masking paper",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "車頭燈、廣告燈": {
+    "id": "ntpc-car-headlight-or-advertising-light",
+    "en": "Car headlight or advertising light",
+    "aliases_zh": [
+      "車頭燈",
+      "廣告燈"
+    ],
+    "aliases_en": [
+      "automotive headlamp",
+      "illuminated advertisement light"
+    ]
+  },
+  "電纜": {
+    "id": "ntpc-heavy-electrical-cable",
+    "en": "Heavy electrical cable",
+    "aliases_zh": [],
+    "aliases_en": [
+      "power cable"
+    ]
+  },
+  "照片顯影劑": {
+    "id": "ntpc-photographic-developer",
+    "en": "Photographic developer",
+    "aliases_zh": [],
+    "aliases_en": [
+      "photo developing fluid"
+    ]
+  },
+  "汽車輪胎": {
+    "id": "ntpc-car-tire",
+    "en": "Car tire",
+    "aliases_zh": [],
+    "aliases_en": [
+      "automobile tire",
+      "car tyre"
+    ]
+  },
+  "特殊規格大型輪胎、實心胎": {
+    "id": "ntpc-oversized-specialty-or-solid-tire",
+    "en": "Oversized specialty or solid tire",
+    "aliases_zh": [
+      "特殊規格大型輪胎",
+      "實心胎"
+    ],
+    "aliases_en": [
+      "solid tyre"
+    ]
+  },
+  "機具胎": {
+    "id": "ntpc-machinery-tire",
+    "en": "Machinery tire",
+    "aliases_zh": [],
+    "aliases_en": [
+      "equipment tyre"
+    ]
+  },
+  "汽車擋風玻璃": {
+    "id": "ntpc-car-windshield",
+    "en": "Car windshield",
+    "aliases_zh": [],
+    "aliases_en": [
+      "automobile windscreen"
+    ]
+  },
+  "汽車防撞保險桿": {
+    "id": "ntpc-car-bumper",
+    "en": "Car bumper",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "隔間拉門": {
+    "id": "ntpc-sliding-partition-door",
+    "en": "Sliding partition door",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "磚頭": {
+    "id": "ntpc-brick",
+    "en": "Brick",
+    "aliases_zh": [],
+    "aliases_en": [
+      "masonry brick"
+    ]
+  },
+  "鋁門窗外框": {
+    "id": "ntpc-aluminum-door-or-window-frame",
+    "en": "Aluminum door or window frame",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "流理台": {
+    "id": "ntpc-kitchen-counter-unit",
+    "en": "Kitchen counter unit",
+    "aliases_zh": [],
+    "aliases_en": [
+      "kitchen sink worktop"
+    ]
+  },
+  "水塔": {
+    "id": "ntpc-water-storage-tank",
+    "en": "Water storage tank",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "石棉瓦": {
+    "id": "ntpc-asbestos-roofing-tile",
+    "en": "Asbestos roofing tile",
+    "aliases_zh": [],
+    "aliases_en": [
+      "asbestos cement roof tile"
+    ]
+  },
+  "馬桶": {
+    "id": "ntpc-toilet",
+    "en": "Toilet",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "浴室陶瓷洗手台、洗臉盆": {
+    "id": "ntpc-fixed-ceramic-bathroom-sink",
+    "en": "Fixed ceramic bathroom sink",
+    "aliases_zh": [
+      "浴室陶瓷洗手台",
+      "洗臉盆",
+      "固定式陶瓷洗手台"
+    ],
+    "aliases_en": [
+      "ceramic washbasin",
+      "ceramic bathroom basin"
+    ]
+  },
+  "磁磚、磚、瓦": {
+    "id": "ntpc-ceramic-tile-brick-or-roof-tile",
+    "en": "Ceramic tile, brick or roof tile",
+    "aliases_zh": [
+      "磁磚"
+    ],
+    "aliases_en": [
+      "roof tiles",
+      "floor tiles"
+    ]
+  },
+  "強化玻璃窗戶": {
+    "id": "ntpc-tempered-glass-window",
+    "en": "Tempered glass window",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "壁櫃、系統櫃": {
+    "id": "ntpc-wall-cabinet-or-fitted-cabinet",
+    "en": "Wall cabinet or fitted cabinet",
+    "aliases_zh": [
+      "壁櫃",
+      "系統櫃"
+    ],
+    "aliases_en": []
+  },
+  "電視牆": {
+    "id": "ntpc-tv-feature-wall",
+    "en": "TV feature wall",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "門板": {
+    "id": "ntpc-door-panel",
+    "en": "Door panel",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "鋼筋、混凝土": {
+    "id": "ntpc-rebar-or-concrete",
+    "en": "Rebar or concrete",
+    "aliases_zh": [
+      "鋼筋",
+      "混凝土"
+    ],
+    "aliases_en": [
+      "reinforcing steel",
+      "concrete rubble"
+    ]
+  },
+  "浴缸": {
+    "id": "ntpc-bathtub",
+    "en": "Bathtub",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "沉水馬達": {
+    "id": "ntpc-submersible-pump",
+    "en": "Submersible pump",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "吊扇": {
+    "id": "ntpc-ceiling-fan",
+    "en": "Ceiling fan",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "門窗玻璃": {
+    "id": "ntpc-door-or-window-glass",
+    "en": "Door or window glass",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "鐵窗、鐵門": {
+    "id": "ntpc-iron-window-grille-or-door",
+    "en": "Iron window grille or door",
+    "aliases_zh": [
+      "鐵窗",
+      "鐵門"
+    ],
+    "aliases_en": []
+  },
+  "屋頂鐵皮": {
+    "id": "ntpc-sheet-metal-roofing",
+    "en": "Sheet metal roofing",
+    "aliases_zh": [],
+    "aliases_en": [
+      "metal roof panel"
+    ]
+  },
+  "玻璃水晶燈": {
+    "id": "ntpc-crystal-chandelier",
+    "en": "Crystal chandelier",
+    "aliases_zh": [],
+    "aliases_en": [
+      "crystal light fixture"
+    ]
+  },
+  "儲熱式熱水器": {
+    "id": "ntpc-storage-water-heater",
+    "en": "Storage water heater",
+    "aliases_zh": [],
+    "aliases_en": [
+      "hot water storage tank"
+    ]
+  },
+  "組合式電動自行車電池、電動機車電池": {
+    "id": "ntpc-battery-pack-for-an-electric-bicycle-or-scooter",
+    "en": "Battery pack for an electric bicycle or scooter",
+    "aliases_zh": [
+      "組合式電動自行車電池",
+      "電動機車電池"
+    ],
+    "aliases_en": [
+      "e-bike battery pack",
+      "electric scooter traction battery"
+    ]
+  },
+  "太陽能板": {
+    "id": "ntpc-solar-panel",
+    "en": "Solar panel",
+    "aliases_zh": [],
+    "aliases_en": [
+      "photovoltaic panel",
+      "PV panel"
+    ]
+  },
+  "消防水帶": {
+    "id": "ntpc-fire-hose",
+    "en": "Fire hose",
+    "aliases_zh": [],
+    "aliases_en": [
+      "fire service hose"
+    ]
+  },
+  "保齡球": {
+    "id": "ntpc-bowling-ball",
+    "en": "Bowling ball",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "爵士鼓": {
+    "id": "ntpc-drum-kit",
+    "en": "Drum kit",
+    "aliases_zh": [],
+    "aliases_en": [
+      "drum set"
+    ]
+  },
+  "鋼琴": {
+    "id": "ntpc-piano",
+    "en": "Piano",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "OA辦公桌屏風": {
+    "id": "ntpc-office-cubicle-partition",
+    "en": "Office cubicle partition",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "特殊藥物(針劑、抗癌藥、抗腫瘤、抗生素、荷爾蒙藥、管制藥)": {
+    "id": "ntpc-special-medicines-including-injectables-chemotherapy-antibiotics-hormones-or-controlled-drugs",
+    "en": "Special medicines including injectables, chemotherapy, antibiotics, hormones or controlled drugs",
+    "aliases_zh": [
+      "抗生素",
+      "抗癌藥",
+      "管制藥品",
+      "荷爾蒙藥物",
+      "針劑藥品"
+    ],
+    "aliases_en": [
+      "prescription injections",
+      "chemotherapy medicine",
+      "antibiotics",
+      "hormonal medicines",
+      "controlled medicine"
+    ],
+    "action": {
+      "action_kind": "dropoff",
+      "pickup_stream": null,
+      "steps": [],
+      "action_url": "https://recycle.ntpc.gov.tw/Article/Index/category16",
+      "en": "Take these medicines to a medical facility or pharmacy for disposal."
+    }
+  },
+  "浴用熱水器": {
+    "id": "ntpc-bath-water-heater",
+    "en": "Bath water heater",
+    "aliases_zh": [],
+    "aliases_en": [
+      "domestic bath heater"
+    ]
+  },
+  "商業冰箱": {
+    "id": "ntpc-commercial-refrigerator",
+    "en": "Commercial refrigerator",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "電動輔助自行車": {
+    "id": "ntpc-pedal-assist-electric-bicycle",
+    "en": "Pedal-assist electric bicycle",
+    "aliases_zh": [],
+    "aliases_en": [
+      "pedelec",
+      "electric assist bicycle"
+    ]
+  },
+  "電動自行車": {
+    "id": "ntpc-electric-bicycle",
+    "en": "Electric bicycle",
+    "aliases_zh": [],
+    "aliases_en": [
+      "e-bike",
+      "ebike"
+    ]
+  },
+  "瓦斯爐": {
+    "id": "ntpc-gas-stove",
+    "en": "Gas stove",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "抽油煙機": {
+    "id": "ntpc-range-hood",
+    "en": "Range hood",
+    "aliases_zh": [
+      "排油煙機"
+    ],
+    "aliases_en": [
+      "kitchen extractor hood"
+    ]
+  },
+  "滅火器": {
+    "id": "ntpc-fire-extinguisher",
+    "en": "Fire extinguisher",
+    "aliases_zh": [],
+    "aliases_en": [
+      "portable fire extinguisher"
+    ]
+  },
+  "氣體鋼瓶、高壓鋼瓶": {
+    "id": "ntpc-compressed-gas-cylinder",
+    "en": "Compressed gas cylinder",
+    "aliases_zh": [
+      "氣體鋼瓶",
+      "高壓鋼瓶"
+    ],
+    "aliases_en": [
+      "high pressure cylinder"
+    ]
+  },
+  "碳粉匣": {
+    "id": "toner-cartridge",
+    "en": "Toner cartridge",
+    "aliases_zh": [
+      "雷射印表機碳粉匣"
+    ],
+    "aliases_en": []
+  },
+  "保險箱(有水泥夾層)": {
+    "id": "ntpc-safe-with-concrete-lining",
+    "en": "Safe with concrete lining",
+    "aliases_zh": [],
+    "aliases_en": [
+      "concrete-filled safe"
+    ]
+  },
+  "磁鐵": {
+    "id": "ntpc-magnet",
+    "en": "Magnet",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "陶瓷容器": {
+    "id": "ntpc-ceramic-container",
+    "en": "Ceramic container",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "陶瓷食器": {
+    "id": "ntpc-ceramic-dishware",
+    "en": "Ceramic dishware",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "陶瓷保鮮盒": {
+    "id": "ntpc-ceramic-food-storage-box",
+    "en": "Ceramic food storage box",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "陶鍋、砂鍋": {
+    "id": "ntpc-earthenware-or-clay-pot",
+    "en": "Earthenware or clay pot",
+    "aliases_zh": [
+      "陶鍋",
+      "砂鍋"
+    ],
+    "aliases_en": [
+      "clay casserole",
+      "earthenware pot"
+    ]
+  },
+  "瓷器茶壺": {
+    "id": "ntpc-porcelain-teapot",
+    "en": "Porcelain teapot",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "陶笛": {
+    "id": "ntpc-ocarina",
+    "en": "Ocarina",
+    "aliases_zh": [],
+    "aliases_en": [
+      "ceramic flute"
+    ]
+  },
+  "珪藻土地墊、珪藻土物品": {
+    "id": "ntpc-diatomaceous-bath-mat-or-household-item",
+    "en": "Diatomaceous bath mat or household item",
+    "aliases_zh": [
+      "珪藻土地墊",
+      "珪藻土物品"
+    ],
+    "aliases_en": [
+      "diatomite bath mat"
+    ]
+  },
+  "陶瓷花瓶、陶瓷花盆、陶瓷盆栽": {
+    "id": "ntpc-ceramic-vase-or-flowerpot",
+    "en": "Ceramic vase or flowerpot",
+    "aliases_zh": [
+      "陶瓷花瓶",
+      "陶瓷花盆",
+      "陶瓷盆栽"
+    ],
+    "aliases_en": []
+  },
+  "陶瓷餐具(杯碗盤碟)": {
+    "id": "ntpc-ceramic-cup-bowl-or-plate",
+    "en": "Ceramic cup, bowl or plate",
+    "aliases_zh": [],
+    "aliases_en": [
+      "ceramic cup",
+      "ceramic plate",
+      "ceramic bowl"
+    ]
+  },
+  "咖啡陶瓷杯、馬克杯": {
+    "id": "ntpc-ceramic-coffee-mug",
+    "en": "Ceramic coffee mug",
+    "aliases_zh": [
+      "咖啡陶瓷杯",
+      "馬克杯"
+    ],
+    "aliases_en": [
+      "coffee mug"
+    ]
+  },
+  "指甲油": {
+    "id": "ntpc-nail-polish",
+    "en": "Nail polish",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "油漆、農藥、去光水、去漬油等污染性內容物": {
+    "id": "ntpc-polluting-contents-such-as-paint-pesticide-polish-remover-or-cleaning-solvent",
+    "en": "Polluting contents such as paint, pesticide, polish remover or cleaning solvent",
+    "aliases_zh": [
+      "油漆",
+      "農藥",
+      "去光水",
+      "去漬油等污染性內容物"
+    ],
+    "aliases_en": [
+      "paint residue",
+      "pesticide residue",
+      "nail polish remover"
+    ],
+    "action": {
+      "action_kind": "consult",
+      "pickup_stream": null,
+      "steps": [],
+      "action_url": "https://wcds.moenv.gov.tw/WCDS/default.aspx"
+    }
+  },
+  "懷爐油、酒精、汽油、柴油、煤油": {
+    "id": "ntpc-hand-warmer-fuel-alcohol-gasoline-diesel-or-kerosene",
+    "en": "Hand warmer fuel, alcohol, gasoline, diesel or kerosene",
+    "aliases_zh": [
+      "懷爐油",
+      "酒精",
+      "汽油",
+      "柴油",
+      "煤油"
+    ],
+    "aliases_en": [
+      "lighter fluid for hand warmers",
+      "kerosene fuel"
+    ]
+  },
+  "硫酸、硝酸": {
+    "id": "ntpc-sulfuric-or-nitric-acid",
+    "en": "Sulfuric or nitric acid",
+    "aliases_zh": [
+      "硫酸",
+      "硝酸"
+    ],
+    "aliases_en": []
+  },
+  "洗廁劑、鹽酸": {
+    "id": "ntpc-toilet-cleaner-or-hydrochloric-acid",
+    "en": "Toilet cleaner or hydrochloric acid",
+    "aliases_zh": [
+      "洗廁劑",
+      "鹽酸"
+    ],
+    "aliases_en": []
+  },
+  "水銀血壓計": {
+    "id": "ntpc-mercury-blood-pressure-monitor",
+    "en": "Mercury blood pressure monitor",
+    "aliases_zh": [],
+    "aliases_en": [
+      "mercury sphygmomanometer"
+    ]
+  },
+  "水銀體溫計": {
+    "id": "ntpc-mercury-thermometer",
+    "en": "Mercury thermometer",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "輪椅": {
+    "id": "ntpc-wheelchair",
+    "en": "Wheelchair",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "便盆洗澡椅、沐浴椅": {
+    "id": "ntpc-bath-or-commode-chair",
+    "en": "Bath or commode chair",
+    "aliases_zh": [
+      "便盆洗澡椅",
+      "沐浴椅"
+    ],
+    "aliases_en": [
+      "commode chair",
+      "shower stool"
+    ]
+  },
+  "塑膠溜滑梯": {
+    "id": "ntpc-plastic-playground-slide",
+    "en": "Plastic playground slide",
+    "aliases_zh": [],
+    "aliases_en": [
+      "kids' play slide"
+    ]
+  },
+  "泡澡桶、檜木桶、原木泡澡桶": {
+    "id": "ntpc-wooden-soaking-tub",
+    "en": "Wooden soaking tub",
+    "aliases_zh": [
+      "泡澡桶",
+      "檜木桶",
+      "原木泡澡桶"
+    ],
+    "aliases_en": [
+      "wooden bath barrel"
+    ]
+  },
+  "木製呼拉圈、塑膠呼拉圈": {
+    "id": "ntpc-wooden-or-plastic-hula-hoop",
+    "en": "Wooden or plastic hula hoop",
+    "aliases_zh": [
+      "木製呼拉圈",
+      "塑膠呼拉圈"
+    ],
+    "aliases_en": [
+      "hula hoop"
+    ]
+  },
+  "廢樹枝、樹幹(木頭)": {
+    "id": "ntpc-pruned-branches-or-tree-trunks",
+    "en": "Pruned branches or tree trunks",
+    "aliases_zh": [
+      "廢樹枝",
+      "樹幹(木頭)"
+    ],
+    "aliases_en": [
+      "tree prunings",
+      "tree branches",
+      "tree trunk"
+    ]
+  },
+  "竹蓆(草蓆)床墊": {
+    "id": "ntpc-bamboo-or-straw-sleeping-mat",
+    "en": "Bamboo or straw sleeping mat",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "健身(器)車、健身椅、跑步機、重量訓練機(重訓機)、飛輪車、健腹機、仰臥起坐板等大型健身器材": {
+    "id": "ntpc-large-exercise-machine-or-treadmill",
+    "en": "Large exercise machine or treadmill",
+    "aliases_zh": [
+      "健身(器)車",
+      "健身椅",
+      "跑步機",
+      "重量訓練機(重訓機)",
+      "飛輪車",
+      "健腹機",
+      "仰臥起坐板等大型健身器材"
+    ],
+    "aliases_en": [
+      "exercise bike",
+      "treadmill",
+      "weight machine",
+      "spin bike"
+    ]
+  },
+  "電腦桌": {
+    "id": "ntpc-computer-desk",
+    "en": "Computer desk",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "兒童餐椅、兒童高腳椅": {
+    "id": "ntpc-child-s-high-chair",
+    "en": "Child's high chair",
+    "aliases_zh": [
+      "兒童餐椅",
+      "兒童高腳椅"
+    ],
+    "aliases_en": [
+      "high chair",
+      "baby feeding chair"
+    ]
+  },
+  "彈簧床墊": {
+    "id": "mattress",
+    "en": "Spring mattress",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "沙發、木沙發": {
+    "id": "sofa",
+    "en": "Sofa or wooden sofa",
+    "aliases_zh": [
+      "沙發",
+      "木沙發"
+    ],
+    "aliases_en": []
+  },
+  "電腦椅、辦公椅、電競椅": {
+    "id": "office-chair",
+    "en": "Office chair or gaming chair",
+    "aliases_zh": [
+      "電腦椅",
+      "辦公椅",
+      "電競椅"
+    ],
+    "aliases_en": []
+  },
+  "家具、傢俱": {
+    "id": "ntpc-furniture",
+    "en": "Furniture",
+    "aliases_zh": [
+      "家具",
+      "傢俱"
+    ],
+    "aliases_en": []
+  },
+  "按摩椅": {
+    "id": "ntpc-massage-chair",
+    "en": "Massage chair",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "嬰兒床、兒童床、嬰兒搖籃、兒童搖籃": {
+    "id": "ntpc-crib-child-s-bed-or-cradle",
+    "en": "Crib, child's bed or cradle",
+    "aliases_zh": [
+      "嬰兒床",
+      "兒童床",
+      "嬰兒搖籃",
+      "兒童搖籃"
+    ],
+    "aliases_en": [
+      "baby's crib",
+      "cot",
+      "cradle"
+    ]
+  },
+  "兒童推車、嬰兒推車、娃娃車、嬰兒車": {
+    "id": "ntpc-baby-stroller-or-pram",
+    "en": "Baby stroller or pram",
+    "aliases_zh": [
+      "兒童推車",
+      "嬰兒推車",
+      "娃娃車",
+      "嬰兒車"
+    ],
+    "aliases_en": [
+      "pushchair",
+      "pram"
+    ]
+  },
+  "25公升(19吋)以上硬殼旅行箱、硬殼行李箱": {
+    "id": "ntpc-hard-shell-suitcase-of-25-l-19-inches-or-larger",
+    "en": "Hard-shell suitcase of 25 L (19 inches) or larger",
+    "aliases_zh": [
+      "大型硬殼行李箱"
+    ],
+    "aliases_en": [
+      "large hard suitcase",
+      "large hardside luggage"
+    ],
+    "also_ids": [
+      "suitcase"
+    ],
+    "action": {
+      "action_kind": "booking",
+      "pickup_stream": null,
+      "steps": [],
+      "action_url": "https://hfas.ntpc.gov.tw/"
+    }
+  },
+  "兒童圍欄": {
+    "id": "ntpc-playpen",
+    "en": "Playpen",
+    "aliases_zh": [],
+    "aliases_en": [
+      "baby play yard"
+    ]
+  },
+  "安全汽座、兒童汽車座椅": {
+    "id": "ntpc-child-safety-car-seat",
+    "en": "Child safety car seat",
+    "aliases_zh": [
+      "安全汽座",
+      "兒童汽車座椅"
+    ],
+    "aliases_en": [
+      "child restraint seat",
+      "carseat"
+    ]
+  },
+  "鞭炮、炮竹、仙女棒": {
+    "id": "ntpc-firecrackers-or-sparklers",
+    "en": "Firecrackers or sparklers",
+    "aliases_zh": [
+      "鞭炮",
+      "炮竹",
+      "仙女棒",
+      "煙火",
+      "爆竹"
+    ],
+    "aliases_en": [
+      "fireworks",
+      "sparklers"
+    ]
+  },
+  "金紙灰、香灰": {
+    "id": "ntpc-joss-paper-or-incense-ash",
+    "en": "Joss paper or incense ash",
+    "aliases_zh": [
+      "金紙灰",
+      "香灰"
+    ],
+    "aliases_en": [
+      "incense ash",
+      "joss paper ashes"
+    ]
+  },
+  "金紙、紙錢": {
+    "id": "ntpc-joss-paper",
+    "en": "Joss paper",
+    "aliases_zh": [
+      "金紙",
+      "紙錢"
+    ],
+    "aliases_en": [
+      "spirit money",
+      "hell money"
+    ]
+  },
+  "魚缸過濾器": {
+    "id": "ntpc-aquarium-filter",
+    "en": "Aquarium filter",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "機車車殼": {
+    "id": "ntpc-motorcycle-body-panel",
+    "en": "Motorcycle body panel",
+    "aliases_zh": [],
+    "aliases_en": [
+      "scooter fairing"
+    ]
+  },
+  "咖啡豆袋子": {
+    "id": "ntpc-coffee-bean-bag",
+    "en": "Coffee bean bag",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "兒童汽車增高墊": {
+    "id": "ntpc-child-s-car-booster-seat",
+    "en": "Child's car booster seat",
+    "aliases_zh": [],
+    "aliases_en": [
+      "booster cushion",
+      "child booster seat"
+    ]
+  },
+  "偵煙探測器": {
+    "id": "ntpc-smoke-detector",
+    "en": "Smoke detector",
+    "aliases_zh": [
+      "火災偵煙器"
+    ],
+    "aliases_en": [
+      "smoke alarm"
+    ]
+  },
+  "插電及免插電免治馬桶蓋及座墊": {
+    "id": "ntpc-bidet-toilet-seat",
+    "en": "Bidet toilet seat",
+    "aliases_zh": [],
+    "aliases_en": [
+      "washlet",
+      "bidet seat attachment"
+    ]
+  },
+  "蚊帳": {
+    "id": "ntpc-mosquito-net",
+    "en": "Mosquito net",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "馬桶蓋及其座墊": {
+    "id": "ntpc-toilet-seat-and-lid",
+    "en": "Toilet seat and lid",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "裝飾燈條、LED燈條": {
+    "id": "ntpc-decorative-or-led-strip-lights",
+    "en": "Decorative or LED strip lights",
+    "aliases_zh": [
+      "裝飾燈條",
+      "LED燈條",
+      "LED燈帶"
+    ],
+    "aliases_en": [
+      "LED light strip",
+      "rope lights"
+    ]
+  },
+  "家具白色包裝袋、家電白色包裝袋、家具白色保護袋": {
+    "id": "ntpc-white-protective-bag-for-furniture-or-appliances",
+    "en": "White protective bag for furniture or appliances",
+    "aliases_zh": [
+      "家具白色包裝袋",
+      "家電白色包裝袋",
+      "家具白色保護袋"
+    ],
+    "aliases_en": [
+      "white appliance protection wrap"
+    ]
+  },
+  "溜冰鞋": {
+    "id": "ntpc-roller-skates",
+    "en": "Roller skates",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "玩具車輪胎": {
+    "id": "ntpc-toy-vehicle-tire",
+    "en": "Toy vehicle tire",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "雨傘": {
+    "id": "ntpc-umbrella",
+    "en": "Umbrella",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "塑膠氣泡紙、泡泡紙、氣泡布、氣泡膜": {
+    "id": "bubble-wrap",
+    "en": "Bubble wrap",
+    "aliases_zh": [
+      "塑膠氣泡紙",
+      "泡泡紙",
+      "氣泡布",
+      "氣泡膜"
+    ],
+    "aliases_en": []
+  },
+  "寵物便盆": {
+    "id": "ntpc-pet-litter-tray",
+    "en": "Pet litter tray",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "塑膠嬰兒餐桌": {
+    "id": "ntpc-plastic-baby-feeding-table",
+    "en": "Plastic baby feeding table",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "雨鞋": {
+    "id": "rain-boots",
+    "en": "Rain boots",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "直排輪": {
+    "id": "ntpc-inline-skates",
+    "en": "Inline skates",
+    "aliases_zh": [],
+    "aliases_en": [
+      "roller blades",
+      "rollerblades"
+    ]
+  },
+  "塑膠玩具、塑膠兒童玩具": {
+    "id": "ntpc-plastic-children-s-toy",
+    "en": "Plastic children's toy",
+    "aliases_zh": [
+      "塑膠玩具",
+      "塑膠兒童玩具"
+    ],
+    "aliases_en": []
+  },
+  "牙線、牙線棒": {
+    "id": "ntpc-dental-floss-or-floss-pick",
+    "en": "Dental floss or floss pick",
+    "aliases_zh": [
+      "牙線",
+      "牙線棒"
+    ],
+    "aliases_en": [],
+    "also_ids": [
+      "dental-floss",
+      "floss-pick"
+    ]
+  },
+  "塑膠洗衣板": {
+    "id": "ntpc-plastic-washboard",
+    "en": "Plastic washboard",
+    "aliases_zh": [],
+    "aliases_en": [
+      "plastic scrubbing board"
+    ]
+  },
+  "一般雨衣": {
+    "id": "raincoat",
+    "en": "Standard raincoat",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "眼鏡": {
+    "id": "ntpc-eyeglasses",
+    "en": "Eyeglasses",
+    "aliases_zh": [],
+    "aliases_en": [
+      "spectacles",
+      "glasses"
+    ]
+  },
+  "口紅外殼": {
+    "id": "ntpc-lipstick-casing",
+    "en": "Lipstick casing",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "兒童玩具汽車、電動玩具車": {
+    "id": "ntpc-children-s-ride-on-toy-car",
+    "en": "Children's ride-on toy car",
+    "aliases_zh": [
+      "兒童玩具汽車",
+      "電動玩具車"
+    ],
+    "aliases_en": [
+      "battery-operated ride-on car"
+    ]
+  },
+  "汗蒸箱、桑拿屋": {
+    "id": "ntpc-home-sauna-or-steam-enclosure",
+    "en": "Home sauna or steam enclosure",
+    "aliases_zh": [
+      "汗蒸箱",
+      "桑拿屋"
+    ],
+    "aliases_en": []
+  },
+  "電子琴": {
+    "id": "ntpc-electronic-musical-keyboard",
+    "en": "Electronic musical keyboard",
+    "aliases_zh": [],
+    "aliases_en": [
+      "digital piano keyboard"
+    ]
+  },
+  "記憶卡": {
+    "id": "ntpc-memory-card",
+    "en": "Memory card",
+    "aliases_zh": [],
+    "aliases_en": [
+      "SD card",
+      "microSD card"
+    ]
+  },
+  "牙刷、竹牙刷": {
+    "id": "ntpc-toothbrush-or-bamboo-toothbrush",
+    "en": "Toothbrush or bamboo toothbrush",
+    "aliases_zh": [
+      "牙刷",
+      "竹牙刷"
+    ],
+    "aliases_en": []
+  },
+  "濾褂袋": {
+    "id": "ntpc-drip-coffee-filter-bag",
+    "en": "Drip coffee filter bag",
+    "aliases_zh": [
+      "濾掛咖啡袋",
+      "濾掛袋"
+    ],
+    "aliases_en": [
+      "pour-over filter bag",
+      "drip coffee bag"
+    ]
+  },
+  "泡棉珍珠板": {
+    "id": "ntpc-foam-board",
+    "en": "Foam board",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "桌上型燙衣板": {
+    "id": "ntpc-tabletop-ironing-board",
+    "en": "Tabletop ironing board",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "空氣清淨機濾網": {
+    "id": "ntpc-air-purifier-filter",
+    "en": "Air purifier filter",
+    "aliases_zh": [],
+    "aliases_en": [
+      "HEPA purifier filter"
+    ]
+  },
+  "木頭踏板、木板、木質(仿木)腳踏板": {
+    "id": "ntpc-wooden-board-step-or-decking-tile",
+    "en": "Wooden board, step or decking tile",
+    "aliases_zh": [
+      "木頭踏板",
+      "木板",
+      "木質(仿木)腳踏板"
+    ],
+    "aliases_en": []
+  },
+  "竹籤": {
+    "id": "ntpc-bamboo-skewer",
+    "en": "Bamboo skewer",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "快遞物流袋、網購破壞袋": {
+    "id": "ntpc-tamper-evident-shipping-mailer",
+    "en": "Tamper-evident shipping mailer",
+    "aliases_zh": [
+      "快遞物流袋",
+      "網購破壞袋"
+    ],
+    "aliases_en": [
+      "courier mailer",
+      "tear-seal mailer bag"
+    ]
+  },
+  "蒸氣熱敷眼罩": {
+    "id": "ntpc-steam-eye-mask",
+    "en": "Steam eye mask",
+    "aliases_zh": [],
+    "aliases_en": [
+      "steam eye patch"
+    ]
+  },
+  "暖暖包": {
+    "id": "ntpc-disposable-hand-warmer",
+    "en": "Disposable hand warmer",
+    "aliases_zh": [],
+    "aliases_en": [
+      "heat pack",
+      "handwarming packet"
+    ]
+  },
+  "藥水袋": {
+    "id": "ntpc-liquid-medicine-pouch",
+    "en": "Liquid medicine pouch",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "3.5吋磁片、2.5吋磁片": {
+    "id": "ntpc-floppy-disk",
+    "en": "Floppy disk",
+    "aliases_zh": [
+      "3.5吋磁片",
+      "2.5吋磁片"
+    ],
+    "aliases_en": [
+      "diskette",
+      "floppy"
+    ]
+  },
+  "壁紙": {
+    "id": "ntpc-wallpaper",
+    "en": "Wallpaper",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "飲料罐外塑膠收縮膜": {
+    "id": "ntpc-plastic-shrink-sleeve-from-a-drink-can",
+    "en": "Plastic shrink sleeve from a drink can",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "不織布袋、手提帆布袋、手提環保袋": {
+    "id": "ntpc-nonwoven-shopping-bag-or-canvas-tote",
+    "en": "Nonwoven shopping bag or canvas tote",
+    "aliases_zh": [
+      "不織布袋",
+      "手提帆布袋",
+      "手提環保袋"
+    ],
+    "aliases_en": [
+      "reusable tote bag",
+      "non-woven bag"
+    ]
+  },
+  "口罩、布口罩": {
+    "id": "ntpc-disposable-or-cloth-face-mask",
+    "en": "Disposable or cloth face mask",
+    "aliases_zh": [
+      "口罩",
+      "布口罩",
+      "拋棄式口罩"
+    ],
+    "aliases_en": [
+      "cloth mask",
+      "disposable mask"
+    ]
+  },
+  "獎盃(座)": {
+    "id": "ntpc-trophy-or-trophy-base",
+    "en": "Trophy or trophy base",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "ABS塑鋼": {
+    "id": "ntpc-abs-engineering-plastic",
+    "en": "ABS engineering plastic",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "一般藥物(膠囊、藥水、錠劑)": {
+    "id": "ntpc-ordinary-medicine-capsule-liquid-or-tablet",
+    "en": "Ordinary medicine, capsule, liquid or tablet",
+    "aliases_zh": [
+      "一般藥品",
+      "一般藥錠"
+    ],
+    "aliases_en": [
+      "ordinary tablets",
+      "liquid medicine",
+      "capsules"
+    ]
+  },
+  "木炭": {
+    "id": "ntpc-charcoal",
+    "en": "Charcoal",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "魚骨頭、魚刺": {
+    "id": "fish-bones",
+    "en": "Fish bones",
+    "aliases_zh": [
+      "魚骨頭",
+      "魚刺"
+    ],
+    "aliases_en": [
+      "fish spines"
+    ]
+  },
+  "狗便": {
+    "id": "ntpc-dog-droppings",
+    "en": "Dog droppings",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "蟑螂屋、黏鼠板": {
+    "id": "ntpc-cockroach-trap-or-rodent-glue-board",
+    "en": "Cockroach trap or rodent glue board",
+    "aliases_zh": [
+      "蟑螂屋",
+      "黏鼠板"
+    ],
+    "aliases_en": [
+      "roach motel",
+      "mouse sticky trap"
+    ]
+  },
+  "乾燥劑": {
+    "id": "ntpc-desiccant",
+    "en": "Desiccant",
+    "aliases_zh": [],
+    "aliases_en": [
+      "silica gel packet"
+    ]
+  },
+  "寵物繩": {
+    "id": "ntpc-pet-leash",
+    "en": "Pet leash",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "寵物床、墊": {
+    "id": "ntpc-pet-bed-or-mat",
+    "en": "Pet bed or mat",
+    "aliases_zh": [
+      "寵物床"
+    ],
+    "aliases_en": []
+  },
+  "手機殼": {
+    "id": "phone-case",
+    "en": "Phone case",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "模型公仔": {
+    "id": "ntpc-figurine",
+    "en": "Figurine",
+    "aliases_zh": [],
+    "aliases_en": [
+      "collectible action figure"
+    ]
+  },
+  "肉骨頭": {
+    "id": "animal-bones",
+    "en": "Meat bones",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "絨毛玩具、絨毛娃娃、絨毛玩偶": {
+    "id": "stuffed-toy",
+    "en": "Stuffed toy",
+    "aliases_zh": [
+      "絨毛玩具",
+      "絨毛娃娃",
+      "絨毛玩偶"
+    ],
+    "aliases_en": []
+  },
+  "書包": {
+    "id": "ntpc-schoolbag",
+    "en": "Schoolbag",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "崁燈": {
+    "id": "ntpc-recessed-light",
+    "en": "Recessed light",
+    "aliases_zh": [
+      "嵌燈"
+    ],
+    "aliases_en": [
+      "recessed downlight"
+    ]
+  },
+  "投射燈": {
+    "id": "ntpc-spotlight",
+    "en": "Spotlight",
+    "aliases_zh": [],
+    "aliases_en": [
+      "spot lamp"
+    ]
+  },
+  "各式皮包、背包": {
+    "id": "ntpc-handbag-or-backpack",
+    "en": "Handbag or backpack",
+    "aliases_zh": [
+      "各式皮包",
+      "背包"
+    ],
+    "aliases_en": []
+  },
+  "逃生指示照明燈具": {
+    "id": "ntpc-emergency-exit-sign-light",
+    "en": "Emergency exit sign light",
+    "aliases_zh": [],
+    "aliases_en": [
+      "exit sign",
+      "emergency exit light"
+    ]
+  },
+  "泡麵袋": {
+    "id": "ntpc-instant-noodle-packet",
+    "en": "Instant noodle packet",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "聖誕燈飾": {
+    "id": "ntpc-christmas-lights",
+    "en": "Christmas lights",
+    "aliases_zh": [],
+    "aliases_en": [
+      "fairy lights",
+      "holiday lights"
+    ]
+  },
+  "緩衝粒料": {
+    "id": "ntpc-loose-fill-packing-material",
+    "en": "Loose-fill packing material",
+    "aliases_zh": [],
+    "aliases_en": [
+      "loose fill",
+      "packing peanuts"
+    ]
+  },
+  "電毯": {
+    "id": "ntpc-electric-blanket",
+    "en": "Electric blanket",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "掌上型電動玩具、WILL、電視遊樂機": {
+    "id": "ntpc-handheld-game-device-or-video-game-console",
+    "en": "Handheld game device or video game console",
+    "aliases_zh": [
+      "掌上型電動玩具",
+      "WILL",
+      "電視遊樂機",
+      "Wii",
+      "遊戲主機",
+      "掌上型遊戲機"
+    ],
+    "aliases_en": [
+      "video game console",
+      "handheld gaming device",
+      "Nintendo Wii"
+    ]
+  },
+  "濕紙巾外包裝袋": {
+    "id": "ntpc-wet-wipe-package",
+    "en": "Wet wipe package",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "錄影帶內帶": {
+    "id": "ntpc-vhs-tape-ribbon",
+    "en": "VHS tape ribbon",
+    "aliases_zh": [],
+    "aliases_en": [
+      "video cassette tape ribbon"
+    ]
+  },
+  "布偶": {
+    "id": "ntpc-fabric-doll",
+    "en": "Fabric doll",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "選舉背心": {
+    "id": "ntpc-campaign-vest",
+    "en": "Campaign vest",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "貓砂": {
+    "id": "ntpc-cat-litter",
+    "en": "Cat litter",
+    "aliases_zh": [],
+    "aliases_en": [
+      "used kitty litter"
+    ]
+  },
+  "貓毛": {
+    "id": "ntpc-cat-fur",
+    "en": "Cat fur",
+    "aliases_zh": [],
+    "aliases_en": [
+      "cat hair"
+    ]
+  },
+  "糖果包裝紙": {
+    "id": "ntpc-candy-wrapper",
+    "en": "Candy wrapper",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "橡膠管": {
+    "id": "ntpc-rubber-hose",
+    "en": "Rubber hose",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "鐵製印台": {
+    "id": "ntpc-metal-ink-pad",
+    "en": "Metal ink pad",
+    "aliases_zh": [],
+    "aliases_en": [
+      "ink pad tin"
+    ]
+  },
+  "橡皮擦": {
+    "id": "ntpc-eraser",
+    "en": "Eraser",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "護貝膠膜": {
+    "id": "ntpc-laminating-pouch",
+    "en": "Laminating pouch",
+    "aliases_zh": [],
+    "aliases_en": [
+      "lamination film"
+    ]
+  },
+  "護貝紙": {
+    "id": "ntpc-laminated-paper",
+    "en": "Laminated paper",
+    "aliases_zh": [],
+    "aliases_en": [
+      "laminated document"
+    ]
+  },
+  "襪子": {
+    "id": "socks",
+    "en": "Socks",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "蠟紙": {
+    "id": "waxed-paper",
+    "en": "Waxed paper",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "扇子": {
+    "id": "ntpc-hand-fan",
+    "en": "Hand fan",
+    "aliases_zh": [],
+    "aliases_en": [
+      "folding hand fan"
+    ]
+  },
+  "鏡子": {
+    "id": "ntpc-mirror",
+    "en": "Mirror",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "寵物項圈": {
+    "id": "ntpc-pet-collar",
+    "en": "Pet collar",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "橡皮筋": {
+    "id": "rubber-band",
+    "en": "Rubber band",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "濾水濾心、淨水器濾心": {
+    "id": "ntpc-water-filter-cartridge",
+    "en": "Water filter cartridge",
+    "aliases_zh": [
+      "濾水濾心",
+      "淨水器濾心"
+    ],
+    "aliases_en": [
+      "water purifier filter"
+    ]
+  },
+  "擴音器、大聲公": {
+    "id": "ntpc-megaphone",
+    "en": "Megaphone",
+    "aliases_zh": [
+      "擴音器",
+      "大聲公"
+    ],
+    "aliases_en": []
+  },
+  "隱形眼鏡": {
+    "id": "ntpc-contact-lens",
+    "en": "Contact lens",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "縫針等針類": {
+    "id": "ntpc-sewing-needle",
+    "en": "Sewing needle",
+    "aliases_zh": [
+      "縫衣針"
+    ],
+    "aliases_en": [
+      "sewing pins"
+    ]
+  },
+  "環保矽膠耐冷耐熱食物保鮮密封袋": {
+    "id": "ntpc-reusable-silicone-food-storage-bag",
+    "en": "Reusable silicone food storage bag",
+    "aliases_zh": [],
+    "aliases_en": [
+      "silicone zip bag"
+    ]
+  },
+  "環保拋棄式馬桶座墊": {
+    "id": "ntpc-disposable-toilet-seat-cover",
+    "en": "Disposable toilet seat cover",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "嬰幼兒坐便器": {
+    "id": "ntpc-toddler-potty",
+    "en": "Toddler potty",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "壓克力板": {
+    "id": "acrylic-sheet",
+    "en": "Acrylic sheet",
+    "aliases_zh": [],
+    "aliases_en": [
+      "plexiglass sheet",
+      "Perspex sheet"
+    ]
+  },
+  "錄音帶內帶": {
+    "id": "ntpc-audio-cassette-tape-ribbon",
+    "en": "Audio cassette tape ribbon",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "選舉旗幟": {
+    "id": "ntpc-campaign-flag",
+    "en": "Campaign flag",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "腰帶": {
+    "id": "ntpc-waist-belt",
+    "en": "Waist belt",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "腮紅": {
+    "id": "ntpc-blush-makeup",
+    "en": "Blush makeup",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "免洗竹筷子": {
+    "id": "disposable-chopsticks",
+    "en": "Disposable bamboo chopsticks",
+    "aliases_zh": [],
+    "aliases_en": [
+      "disposable chopsticks"
+    ]
+  },
+  "碎布": {
+    "id": "ntpc-fabric-scraps",
+    "en": "Fabric scraps",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "睫毛膏": {
+    "id": "ntpc-mascara",
+    "en": "Mascara",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "瑜珈墊、瑜珈按摩滾輪": {
+    "id": "ntpc-yoga-mat-or-foam-roller",
+    "en": "Yoga mat or foam roller",
+    "aliases_zh": [
+      "瑜珈墊",
+      "瑜珈按摩滾輪"
+    ],
+    "aliases_en": [
+      "yoga roller",
+      "exercise mat"
+    ]
+  },
+  "機車坐墊": {
+    "id": "ntpc-motorcycle-seat",
+    "en": "Motorcycle seat",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "滑鼠墊": {
+    "id": "ntpc-mouse-pad",
+    "en": "Mouse pad",
+    "aliases_zh": [],
+    "aliases_en": [
+      "computer mouse mat"
+    ]
+  },
+  "鋁箔、紙等複合性材質塑膠袋": {
+    "id": "ntpc-laminated-plastic-bag-with-foil-or-paper",
+    "en": "Laminated plastic bag with foil or paper",
+    "aliases_zh": [
+      "鋁箔",
+      "紙等複合性材質塑膠袋"
+    ],
+    "aliases_en": []
+  },
+  "複寫紙": {
+    "id": "carbon-paper",
+    "en": "Carbon paper",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "衛浴設備": {
+    "id": "ntpc-bathroom-fixtures",
+    "en": "Bathroom fixtures",
+    "aliases_zh": [],
+    "aliases_en": [
+      "sanitaryware fixtures"
+    ]
+  },
+  "衛生棉": {
+    "id": "ntpc-sanitary-pad",
+    "en": "Sanitary pad",
+    "aliases_zh": [],
+    "aliases_en": [
+      "menstrual pad"
+    ]
+  },
+  "衛生紙": {
+    "id": "tissue",
+    "en": "Tissue paper",
+    "aliases_zh": [],
+    "aliases_en": [
+      "toilet tissue",
+      "facial tissue"
+    ]
+  },
+  "膠帶": {
+    "id": "ntpc-adhesive-tape",
+    "en": "Adhesive tape",
+    "aliases_zh": [],
+    "aliases_en": [],
+    "also_ids": [
+      "packing-tape"
+    ]
+  },
+  "緞帶": {
+    "id": "ntpc-ribbon",
+    "en": "Ribbon",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "熱感應紙": {
+    "id": "ntpc-thermal-paper",
+    "en": "Thermal paper",
+    "aliases_zh": [],
+    "aliases_en": [],
+    "also_ids": [
+      "thermal-fax-paper",
+      "thermal-receipt"
+    ]
+  },
+  "標籤貼紙": {
+    "id": "adhesive-sticker",
+    "en": "Adhesive label",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "撥水矽膠雨刷": {
+    "id": "ntpc-silicone-windshield-wiper",
+    "en": "Silicone windshield wiper",
+    "aliases_zh": [],
+    "aliases_en": [
+      "silicone wiper blade"
+    ]
+  },
+  "彈性矽膠台式鍵盤保護膜": {
+    "id": "ntpc-silicone-desktop-keyboard-cover",
+    "en": "Silicone desktop keyboard cover",
+    "aliases_zh": [],
+    "aliases_en": [
+      "silicone keyboard skin"
+    ]
+  },
+  "網路線": {
+    "id": "ethernet-cable",
+    "en": "Ethernet cable",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "磁扣": {
+    "id": "ntpc-magnetic-key-fob",
+    "en": "Magnetic key fob",
+    "aliases_zh": [
+      "感應磁扣"
+    ],
+    "aliases_en": [
+      "magnetic access token"
+    ]
+  },
+  "睡衣": {
+    "id": "ntpc-pajamas",
+    "en": "Pajamas",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "座墊": {
+    "id": "ntpc-seat-pad",
+    "en": "Seat pad",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "電子發票": {
+    "id": "thermal-receipt",
+    "en": "Thermal e-invoice receipt",
+    "aliases_zh": [],
+    "aliases_en": [
+      "e-invoice printout"
+    ]
+  },
+  "過期藥丸": {
+    "id": "ntpc-expired-pills",
+    "en": "Expired pills",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "腳踏墊": {
+    "id": "ntpc-floor-mat",
+    "en": "Floor mat",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "塑膠繩": {
+    "id": "ntpc-plastic-rope",
+    "en": "Plastic rope",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "捲尺.布尺": {
+    "id": "ntpc-tape-measure",
+    "en": "Tape measure",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "悠遊卡": {
+    "id": "ntpc-easycard-transit-card",
+    "en": "EasyCard transit card",
+    "aliases_zh": [],
+    "aliases_en": [
+      "stored-value transit card"
+    ]
+  },
+  "黑膠唱片": {
+    "id": "ntpc-vinyl-record",
+    "en": "Vinyl record",
+    "aliases_zh": [],
+    "aliases_en": [
+      "LP record",
+      "phonograph record"
+    ]
+  },
+  "蚊香": {
+    "id": "ntpc-mosquito-coil",
+    "en": "Mosquito coil",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "茶葉包裝袋": {
+    "id": "ntpc-tea-packaging-bag",
+    "en": "Tea packaging bag",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "紙尿褲": {
+    "id": "diaper",
+    "en": "Disposable diaper pants",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "桌巾": {
+    "id": "ntpc-table-runner-or-table-linen",
+    "en": "Table runner or table linen",
+    "aliases_zh": [],
+    "aliases_en": [
+      "table linen"
+    ]
+  },
+  "紙尿布": {
+    "id": "diaper",
+    "en": "Disposable diaper",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "相框": {
+    "id": "ntpc-picture-frame",
+    "en": "Picture frame",
+    "aliases_zh": [],
+    "aliases_en": [
+      "photo frame"
+    ]
+  },
+  "塑膠花盆、塑膠盆栽、塑膠花瓶": {
+    "id": "plastic-flowerpot",
+    "en": "Plastic flowerpot or vase",
+    "aliases_zh": [
+      "塑膠花盆",
+      "塑膠盆栽",
+      "塑膠花瓶"
+    ],
+    "aliases_en": [
+      "plastic plant pot"
+    ]
+  },
+  "塑膠光面廢紙": {
+    "id": "laminated-paper",
+    "en": "Plastic-coated glossy paper",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "離心紙、貼紙底襯": {
+    "id": "paper-lined-sticker-backing",
+    "en": "Sticker backing or release paper",
+    "aliases_zh": [
+      "離心紙",
+      "貼紙底襯"
+    ],
+    "aliases_en": [
+      "label backing sheet",
+      "release liner"
+    ]
+  },
+  "絲襪": {
+    "id": "ntpc-pantyhose",
+    "en": "Pantyhose",
+    "aliases_zh": [],
+    "aliases_en": [
+      "tights",
+      "stockings"
+    ]
+  },
+  "童軍繩": {
+    "id": "ntpc-scout-rope",
+    "en": "Scout rope",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "窗簾": {
+    "id": "curtain",
+    "en": "Curtain",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "棉線": {
+    "id": "ntpc-cotton-thread",
+    "en": "Cotton thread",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "棉被套袋": {
+    "id": "ntpc-quilt-storage-bag",
+    "en": "Quilt storage bag",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "紙尿片": {
+    "id": "ntpc-disposable-diaper-insert",
+    "en": "Disposable diaper insert",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "棉被": {
+    "id": "ntpc-quilt",
+    "en": "Quilt",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "提款機列印單": {
+    "id": "ntpc-atm-printout",
+    "en": "ATM printout",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "帽子": {
+    "id": "ntpc-hat",
+    "en": "Hat",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "圍裙": {
+    "id": "ntpc-apron",
+    "en": "Apron",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "圍巾": {
+    "id": "ntpc-scarf",
+    "en": "Scarf",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "軟布類鉛筆盒": {
+    "id": "ntpc-soft-fabric-pencil-case",
+    "en": "Soft fabric pencil case",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "組合式地墊、巧拼、塑膠地墊、兒童塑膠地墊": {
+    "id": "foam-puzzle-mat",
+    "en": "Interlocking foam or plastic floor mat",
+    "aliases_zh": [
+      "組合式地墊",
+      "巧拼",
+      "塑膠地墊",
+      "兒童塑膠地墊"
+    ],
+    "aliases_en": [
+      "puzzle mat",
+      "foam tiles"
+    ]
+  },
+  "眼鏡盒": {
+    "id": "ntpc-eyeglass-case",
+    "en": "Eyeglass case",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "眼影": {
+    "id": "ntpc-eye-shadow",
+    "en": "Eye shadow",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "竹柄/木柄/塑膠掃把、竹柄/木柄/塑膠拖把/塑膠柄地板刷、塑膠柄浴室刷、塑膠柄玻璃刷": {
+    "id": "ntpc-broom-mop-or-brush-with-wood-bamboo-or-plastic-handle",
+    "en": "Broom, mop or brush with wood, bamboo or plastic handle",
+    "aliases_zh": [
+      "竹柄",
+      "木柄",
+      "塑膠掃把",
+      "塑膠拖把",
+      "塑膠柄地板刷",
+      "塑膠柄浴室刷",
+      "塑膠柄玻璃刷"
+    ],
+    "aliases_en": [
+      "broom handle",
+      "plastic-handled mop"
+    ]
+  },
+  "粉餅": {
+    "id": "ntpc-pressed-face-powder",
+    "en": "Pressed face powder",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "木頭洗衣板": {
+    "id": "ntpc-wooden-washboard",
+    "en": "Wooden washboard",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "洋芋片、乖乖或康寶濃湯等餅乾包裝袋": {
+    "id": "snack-wrapper",
+    "en": "Snack or instant soup wrapper",
+    "aliases_zh": [
+      "洋芋片",
+      "乖乖或康寶濃湯等餅乾包裝袋"
+    ],
+    "aliases_en": [
+      "chip packet",
+      "soup powder packet"
+    ]
+  },
+  "按摩梳": {
+    "id": "ntpc-massage-hairbrush",
+    "en": "Massage hairbrush",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "信用卡": {
+    "id": "ntpc-credit-card",
+    "en": "Credit card",
+    "aliases_zh": [],
+    "aliases_en": [
+      "bank credit card"
+    ]
+  },
+  "保鮮膜": {
+    "id": "plastic-cling-film",
+    "en": "Plastic cling film",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "矽膠攪拌刮刀": {
+    "id": "ntpc-silicone-mixing-spatula",
+    "en": "Silicone mixing spatula",
+    "aliases_zh": [],
+    "aliases_en": [
+      "silicone scraper"
+    ]
+  },
+  "粉底液": {
+    "id": "ntpc-liquid-foundation-makeup",
+    "en": "Liquid foundation makeup",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "破損衣服": {
+    "id": "ntpc-damaged-clothing",
+    "en": "Damaged clothing",
+    "aliases_zh": [],
+    "aliases_en": [
+      "torn clothing"
+    ]
+  },
+  "矽膠鍋鏟": {
+    "id": "ntpc-silicone-turner",
+    "en": "Silicone turner",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "木質砧板、橡膠砧板": {
+    "id": "ntpc-wooden-or-rubber-cutting-board",
+    "en": "Wooden or rubber cutting board",
+    "aliases_zh": [
+      "木質砧板",
+      "橡膠砧板"
+    ],
+    "aliases_en": []
+  },
+  "浴簾": {
+    "id": "ntpc-shower-curtain",
+    "en": "Shower curtain",
+    "aliases_zh": [],
+    "aliases_en": [
+      "bath curtain"
+    ]
+  },
+  "浴巾": {
+    "id": "ntpc-bath-towel",
+    "en": "Bath towel",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "桌墊": {
+    "id": "ntpc-desk-mat",
+    "en": "Desk mat",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "桌布": {
+    "id": "ntpc-tablecloth",
+    "en": "Tablecloth",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "書套": {
+    "id": "ntpc-book-cover",
+    "en": "Book cover",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "軟殼布面旅行箱、行李箱": {
+    "id": "ntpc-soft-sided-fabric-suitcase",
+    "en": "Soft-sided fabric suitcase",
+    "aliases_zh": [
+      "軟殼布面旅行箱",
+      "行李箱"
+    ],
+    "aliases_en": [
+      "soft suitcase",
+      "fabric luggage"
+    ],
+    "also_ids": [
+      "suitcase"
+    ]
+  },
+  "旅行袋、帆布袋": {
+    "id": "ntpc-travel-bag-or-canvas-bag",
+    "en": "Travel bag or canvas bag",
+    "aliases_zh": [
+      "旅行袋",
+      "帆布袋"
+    ],
+    "aliases_en": []
+  },
+  "原子筆筆芯": {
+    "id": "ballpoint-pen-refill",
+    "en": "Ballpoint pen refill",
+    "aliases_zh": [],
+    "aliases_en": [
+      "pen cartridge"
+    ]
+  },
+  "矽膠錶帶": {
+    "id": "ntpc-silicone-watch-strap",
+    "en": "Silicone watch strap",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "修正液瓶、立可白瓶": {
+    "id": "ntpc-correction-fluid-bottle",
+    "en": "Correction fluid bottle",
+    "aliases_zh": [
+      "修正液瓶",
+      "立可白瓶"
+    ],
+    "aliases_en": [
+      "Wite-Out bottle",
+      "correction white bottle"
+    ]
+  },
+  "鋁箔紙": {
+    "id": "ntpc-aluminum-foil",
+    "en": "Aluminum foil",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "食品包裝袋(含鋁塑複合材)、餅乾袋": {
+    "id": "snack-wrapper",
+    "en": "Food wrapper or foil-lined cookie bag",
+    "aliases_zh": [
+      "食品包裝袋(含鋁塑複合材)",
+      "餅乾袋"
+    ],
+    "aliases_en": [
+      "chip bag",
+      "foil-lined snack pouch"
+    ]
+  },
+  "食物袋-Pockeat食物袋": {
+    "id": "ntpc-pockeat-reusable-food-bag",
+    "en": "Pockeat reusable food bag",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "耐熱矽膠刷": {
+    "id": "ntpc-heat-resistant-silicone-brush",
+    "en": "Heat-resistant silicone brush",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "美耐皿餐具": {
+    "id": "melamine-tableware",
+    "en": "Melamine dishware",
+    "aliases_zh": [],
+    "aliases_en": [
+      "melamine bowl",
+      "melamine plate"
+    ]
+  },
+  "砂紙": {
+    "id": "ntpc-sandpaper",
+    "en": "Sandpaper",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "眉筆": {
+    "id": "ntpc-eyebrow-pencil",
+    "en": "Eyebrow pencil",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "相片紙": {
+    "id": "photographic-print",
+    "en": "Photo paper",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "洗衣精補充包(袋)": {
+    "id": "detergent-refill-pouch",
+    "en": "Detergent refill pouch",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "矽膠鞋": {
+    "id": "ntpc-silicone-shoes",
+    "en": "Silicone shoes",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "防水浴帽": {
+    "id": "ntpc-waterproof-shower-cap",
+    "en": "Waterproof shower cap",
+    "aliases_zh": [],
+    "aliases_en": [
+      "bathing cap"
+    ]
+  },
+  "床單、毛毯": {
+    "id": "ntpc-bedsheet-or-blanket",
+    "en": "Bedsheet or blanket",
+    "aliases_zh": [
+      "床單",
+      "毛毯"
+    ],
+    "aliases_en": [
+      "blanket",
+      "bed sheets"
+    ],
+    "also_ids": [
+      "bedsheet"
+    ]
+  },
+  "吸管": {
+    "id": "ntpc-drinking-straw",
+    "en": "Drinking straw",
+    "aliases_zh": [],
+    "aliases_en": [],
+    "also_ids": [
+      "plastic-straw"
+    ]
+  },
+  "吸油面紙": {
+    "id": "oil-blotting-paper",
+    "en": "Oil blotting paper",
+    "aliases_zh": [],
+    "aliases_en": [
+      "face blotting sheet"
+    ]
+  },
+  "衣夾、曬衣夾、晾衣夾": {
+    "id": "ntpc-clothes-peg",
+    "en": "Clothes peg",
+    "aliases_zh": [
+      "衣夾",
+      "曬衣夾",
+      "晾衣夾"
+    ],
+    "aliases_en": [
+      "clothespin",
+      "laundry peg"
+    ]
+  },
+  "行李箱吊牌(矽膠)": {
+    "id": "ntpc-silicone-luggage-tag",
+    "en": "Silicone luggage tag",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "矽膠製冰造型模具": {
+    "id": "ntpc-silicone-ice-mold",
+    "en": "Silicone ice mold",
+    "aliases_zh": [],
+    "aliases_en": [
+      "silicone ice cube tray"
+    ]
+  },
+  "矽膠摺疊收納保鮮盒": {
+    "id": "ntpc-folding-silicone-storage-container",
+    "en": "Folding silicone storage container",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "矽膠食物容器": {
+    "id": "ntpc-silicone-food-container",
+    "en": "Silicone food container",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "矽膠杯蓋": {
+    "id": "ntpc-silicone-cup-lid",
+    "en": "Silicone cup lid",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "矽膠折疊杯": {
+    "id": "ntpc-collapsible-silicone-cup",
+    "en": "Collapsible silicone cup",
+    "aliases_zh": [],
+    "aliases_en": [
+      "collapsible cup"
+    ]
+  },
+  "矽膠吸管": {
+    "id": "ntpc-silicone-straw",
+    "en": "Silicone straw",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "矽膠耳塞": {
+    "id": "ntpc-silicone-earplugs",
+    "en": "Silicone earplugs",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "矽膠手環": {
+    "id": "ntpc-silicone-wristband",
+    "en": "Silicone wristband",
+    "aliases_zh": [],
+    "aliases_en": [
+      "silicone bracelet"
+    ]
+  },
+  "矽膠手機殼": {
+    "id": "ntpc-silicone-phone-case",
+    "en": "Silicone phone case",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "自動鉛筆筆芯": {
+    "id": "ntpc-mechanical-pencil-lead",
+    "en": "Mechanical pencil lead",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "泳裝、泳褲、泳衣": {
+    "id": "ntpc-swimsuit-or-swim-trunks",
+    "en": "Swimsuit or swim trunks",
+    "aliases_zh": [
+      "泳裝",
+      "泳褲",
+      "泳衣"
+    ],
+    "aliases_en": [
+      "bathing suit",
+      "swimming costume"
+    ]
+  },
+  "泡棉": {
+    "id": "ntpc-foam",
+    "en": "Foam",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "枕頭": {
+    "id": "pillow",
+    "en": "Pillow",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "枕套、枕頭套": {
+    "id": "ntpc-pillowcase",
+    "en": "Pillowcase",
+    "aliases_zh": [
+      "枕套",
+      "枕頭套"
+    ],
+    "aliases_en": [
+      "pillow slip"
+    ]
+  },
+  "板擦": {
+    "id": "ntpc-chalkboard-eraser",
+    "en": "Chalkboard eraser",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "抹布": {
+    "id": "ntpc-cleaning-rag",
+    "en": "Cleaning rag",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "抱枕": {
+    "id": "ntpc-throw-pillow",
+    "en": "Throw pillow",
+    "aliases_zh": [],
+    "aliases_en": [
+      "decorative cushion"
+    ]
+  },
+  "底片、底片捲": {
+    "id": "ntpc-photographic-film-or-film-roll",
+    "en": "Photographic film or film roll",
+    "aliases_zh": [
+      "底片",
+      "底片捲"
+    ],
+    "aliases_en": []
+  },
+  "呼叫器": {
+    "id": "ntpc-pager",
+    "en": "Pager",
+    "aliases_zh": [],
+    "aliases_en": [
+      "beeper"
+    ]
+  },
+  "刷子": {
+    "id": "ntpc-brush",
+    "en": "Brush",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "耳罩": {
+    "id": "ntpc-earmuffs",
+    "en": "Earmuffs",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "手推車輪胎": {
+    "id": "ntpc-handcart-tire",
+    "en": "Handcart tire",
+    "aliases_zh": [],
+    "aliases_en": [
+      "trolley tyre"
+    ]
+  },
+  "手套": {
+    "id": "ntpc-gloves",
+    "en": "Gloves",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "化妝包": {
+    "id": "ntpc-cosmetic-bag",
+    "en": "Cosmetic bag",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "內衣褲": {
+    "id": "ntpc-underwear",
+    "en": "Underwear",
+    "aliases_zh": [],
+    "aliases_en": [
+      "undergarments"
+    ]
+  },
+  "點滴袋": {
+    "id": "ntpc-iv-fluid-bag",
+    "en": "IV fluid bag",
+    "aliases_zh": [
+      "點滴軟袋"
+    ],
+    "aliases_en": [
+      "intravenous drip bag"
+    ]
+  },
+  "針筒": {
+    "id": "ntpc-syringe",
+    "en": "Syringe",
+    "aliases_zh": [],
+    "aliases_en": [
+      "hypodermic syringe"
+    ]
+  },
+  "食品袋、食品米袋(含塑膠複合材)、布米袋": {
+    "id": "ntpc-composite-food-bag-or-cloth-rice-sack",
+    "en": "Composite food bag or cloth rice sack",
+    "aliases_zh": [
+      "食品袋",
+      "食品米袋(含塑膠複合材)",
+      "布米袋"
+    ],
+    "aliases_en": []
+  },
+  "竹蓆(草蓆)椅墊": {
+    "id": "ntpc-bamboo-or-straw-seat-mat",
+    "en": "Bamboo or straw seat mat",
+    "aliases_zh": [],
+    "aliases_en": [
+      "bamboo chair mat"
+    ]
+  },
+  "小星砂": {
+    "id": "ntpc-star-sand",
+    "en": "Star sand",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "百葉窗": {
+    "id": "ntpc-venetian-blinds",
+    "en": "Venetian blinds",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "地毯": {
+    "id": "ntpc-carpet",
+    "en": "Carpet",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "各種球類": {
+    "id": "ntpc-sports-balls",
+    "en": "Sports balls",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "各式鞋子(球鞋、布鞋)": {
+    "id": "shoes",
+    "en": "Shoes including sneakers and canvas shoes",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "皮帶": {
+    "id": "ntpc-leather-belt",
+    "en": "Leather belt",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "白板": {
+    "id": "ntpc-whiteboard",
+    "en": "Whiteboard",
+    "aliases_zh": [],
+    "aliases_en": [
+      "dry erase board"
+    ]
+  },
+  "布條": {
+    "id": "ntpc-fabric-banner",
+    "en": "Fabric banner",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "巧克力造型模具(矽膠)": {
+    "id": "ntpc-silicone-chocolate-mold",
+    "en": "Silicone chocolate mold",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "口香糖包裝紙": {
+    "id": "gum-wrapper",
+    "en": "Gum wrapper",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "尼龍繩": {
+    "id": "ntpc-nylon-rope",
+    "en": "Nylon rope",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "奶嘴": {
+    "id": "ntpc-pacifier",
+    "en": "Pacifier",
+    "aliases_zh": [],
+    "aliases_en": [
+      "baby's dummy",
+      "soother"
+    ]
+  },
+  "可伸縮矽膠餐具、摺疊矽膠餐具": {
+    "id": "ntpc-collapsible-silicone-tableware",
+    "en": "Collapsible silicone tableware",
+    "aliases_zh": [
+      "可伸縮矽膠餐具",
+      "摺疊矽膠餐具"
+    ],
+    "aliases_en": []
+  },
+  "包裝用蝴蝶結": {
+    "id": "ntpc-gift-bow",
+    "en": "Gift bow",
+    "aliases_zh": [],
+    "aliases_en": [
+      "gift wrap bow"
+    ]
+  },
+  "牙籤": {
+    "id": "toothpick",
+    "en": "Toothpick",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "毛線": {
+    "id": "ntpc-yarn",
+    "en": "Yarn",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "毛巾": {
+    "id": "towel",
+    "en": "Towel",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "止滑墊": {
+    "id": "ntpc-non-slip-mat",
+    "en": "Non-slip mat",
+    "aliases_zh": [],
+    "aliases_en": [
+      "anti-slip mat"
+    ]
+  },
+  "木製音箱": {
+    "id": "ntpc-wooden-speaker-cabinet",
+    "en": "Wooden speaker cabinet",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "木片便當盒": {
+    "id": "wooden-lunch-box",
+    "en": "Thin wooden lunch box",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "美工刀片": {
+    "id": "ntpc-utility-knife-blade",
+    "en": "Utility knife blade",
+    "aliases_zh": [],
+    "aliases_en": [
+      "box cutter blade",
+      "craft knife blade"
+    ]
+  },
+  "VCD光碟片": {
+    "id": "compact-disc",
+    "en": "Video CD",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "DVD光碟片": {
+    "id": "compact-disc",
+    "en": "DVD disc",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "CD光碟片": {
+    "id": "compact-disc",
+    "en": "Compact disc",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "堅果果仁、核桃仁、瓜子仁等": {
+    "id": "ntpc-nut-kernels-and-shelled-seeds",
+    "en": "Nut kernels and shelled seeds",
+    "aliases_zh": [
+      "堅果果仁",
+      "核桃仁",
+      "瓜子仁等"
+    ],
+    "aliases_en": [
+      "nut meat",
+      "shelled sunflower seeds"
+    ]
+  },
+  "麵條、麵包及各式麵粉製品": {
+    "id": "ntpc-noodles-bread-or-other-flour-based-food",
+    "en": "Noodles, bread or other flour-based food",
+    "aliases_zh": [
+      "麵條",
+      "麵包及各式麵粉製品",
+      "麵包",
+      "剩麵條"
+    ],
+    "aliases_en": [],
+    "also_ids": [
+      "noodles"
+    ]
+  },
+  "各類米糧、白飯及麥片": {
+    "id": "ntpc-grains-cooked-rice-or-oats",
+    "en": "Grains, cooked rice or oats",
+    "aliases_zh": [
+      "各類米糧",
+      "白飯及麥片"
+    ],
+    "aliases_en": [
+      "leftover rice",
+      "oatmeal"
+    ],
+    "also_ids": [
+      "cooked-rice"
+    ]
+  },
+  "豬油、牛油、雞油、動物油": {
+    "id": "ntpc-lard-tallow-or-other-animal-cooking-fat",
+    "en": "Lard, tallow or other animal cooking fat",
+    "aliases_zh": [
+      "豬油",
+      "牛油",
+      "雞油",
+      "動物油"
+    ],
+    "aliases_en": [
+      "beef tallow",
+      "chicken fat",
+      "cooking lard"
+    ],
+    "also_ids": [
+      "cooking-oil"
+    ]
+  },
+  "烹煮熟肉": {
+    "id": "meat-scraps",
+    "en": "Cooked meat",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "熟食類廚餘": {
+    "id": "ntpc-cooked-food-scraps",
+    "en": "Cooked food scraps",
+    "aliases_zh": [],
+    "aliases_en": [
+      "cooked leftovers"
+    ]
+  },
+  "零食餅乾、糖果、巧克力等": {
+    "id": "ntpc-snack-foods-cookies-candy-or-chocolate",
+    "en": "Snack foods, cookies, candy or chocolate",
+    "aliases_zh": [
+      "零食餅乾",
+      "糖果",
+      "巧克力等"
+    ],
+    "aliases_en": [
+      "biscuits",
+      "sweets",
+      "chocolate"
+    ]
+  },
+  "果醬": {
+    "id": "ntpc-jam",
+    "en": "Jam",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "豆腐、豆花、豆渣等各類豆製品等": {
+    "id": "ntpc-tofu-soy-pudding-or-soy-pulp",
+    "en": "Tofu, soy pudding or soy pulp",
+    "aliases_zh": [
+      "豆腐",
+      "豆花",
+      "豆渣等各類豆製品等"
+    ],
+    "aliases_en": [
+      "bean curd",
+      "soybean pulp",
+      "tofu pudding"
+    ],
+    "also_ids": [
+      "tofu"
+    ]
+  },
+  "各式罐頭食品內容物": {
+    "id": "ntpc-canned-food-contents",
+    "en": "Canned food contents",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "各式調味品(糖、鹽巴、胡椒粉)": {
+    "id": "ntpc-sugar-salt-pepper-or-seasonings",
+    "en": "Sugar, salt, pepper or seasonings",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "各式粉末狀可食品": {
+    "id": "ntpc-powdered-food",
+    "en": "Powdered food",
+    "aliases_zh": [],
+    "aliases_en": [
+      "powdered edible ingredients"
+    ]
+  },
+  "奶粉、麵粉、番薯粉": {
+    "id": "ntpc-milk-powder-flour-or-sweet-potato-starch",
+    "en": "Milk powder, flour or sweet potato starch",
+    "aliases_zh": [
+      "奶粉",
+      "麵粉",
+      "番薯粉"
+    ],
+    "aliases_en": [],
+    "also_ids": [
+      "milk-powder"
+    ]
+  },
+  "椰子殼、榴槤殼": {
+    "id": "ntpc-coconut-or-durian-husk",
+    "en": "Coconut or durian husk",
+    "aliases_zh": [
+      "椰子殼",
+      "榴槤殼"
+    ],
+    "aliases_en": [
+      "durian shell",
+      "coconut shell"
+    ],
+    "also_ids": [
+      "durian-rind",
+      "coconut-shell"
+    ]
+  },
+  "葉菜、花菜及地瓜等根莖類蔬菜": {
+    "id": "ntpc-leafy-vegetables-cauliflower-or-root-vegetables",
+    "en": "Leafy vegetables, cauliflower or root vegetables",
+    "aliases_zh": [
+      "葉菜",
+      "花菜及地瓜等根莖類蔬菜"
+    ],
+    "aliases_en": [],
+    "also_ids": [
+      "cauliflower",
+      "bok-choy",
+      "broccoli",
+      "cabbage",
+      "spinach"
+    ]
+  },
+  "花材、樹葉及草本植物之根莖葉": {
+    "id": "ntpc-cut-flowers-leaves-or-herbaceous-stems-and-roots",
+    "en": "Cut flowers, leaves or herbaceous stems and roots",
+    "aliases_zh": [
+      "花材",
+      "樹葉及草本植物之根莖葉"
+    ],
+    "aliases_en": [
+      "leaves",
+      "flower stems",
+      "flower trimmings"
+    ]
+  },
+  "瓜子殼、花生殼、菱角殼、水果殼": {
+    "id": "ntpc-melon-seed-peanut-water-caltrop-or-fruit-shells",
+    "en": "Melon seed, peanut, water caltrop or fruit shells",
+    "aliases_zh": [
+      "瓜子殼",
+      "花生殼",
+      "菱角殼",
+      "水果殼"
+    ],
+    "aliases_en": [],
+    "also_ids": [
+      "peanut-shell"
+    ]
+  },
+  "生菜葉、生菜心": {
+    "id": "ntpc-vegetable-leaves-or-cores",
+    "en": "Vegetable leaves or cores",
+    "aliases_zh": [
+      "生菜葉",
+      "生菜心"
+    ],
+    "aliases_en": [],
+    "also_ids": [
+      "vegetable-leaves"
+    ]
+  },
+  "軟質果皮": {
+    "id": "ntpc-soft-fruit-peel",
+    "en": "Soft fruit peel",
+    "aliases_zh": [],
+    "aliases_en": [
+      "soft fruit skin"
+    ]
+  },
+  "蛋殼": {
+    "id": "eggshell",
+    "en": "Eggshell",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "荔枝殼、龍眼殼": {
+    "id": "ntpc-lychee-or-longan-peel",
+    "en": "Lychee or longan peel",
+    "aliases_zh": [
+      "荔枝殼",
+      "龍眼殼"
+    ],
+    "aliases_en": []
+  },
+  "茶渣、咖啡渣": {
+    "id": "ntpc-tea-leaves-or-coffee-grounds",
+    "en": "Tea leaves or coffee grounds",
+    "aliases_zh": [
+      "茶渣",
+      "咖啡渣",
+      "茶葉渣"
+    ],
+    "aliases_en": [
+      "coffee grounds",
+      "spent tea"
+    ],
+    "also_ids": [
+      "tea-leaves",
+      "coffee-grounds"
+    ]
+  },
+  "香蕉皮": {
+    "id": "banana-peel",
+    "en": "Banana peel",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "甘蔗皮、甘蔗渣": {
+    "id": "sugarcane-pulp",
+    "en": "Sugarcane peel or bagasse",
+    "aliases_zh": [
+      "甘蔗皮",
+      "甘蔗渣"
+    ],
+    "aliases_en": []
+  },
+  "玉米心(殼)、玉米葉": {
+    "id": "ntpc-corn-cob-or-husk",
+    "en": "Corn cob or husk",
+    "aliases_zh": [
+      "玉米心(殼)",
+      "玉米葉"
+    ],
+    "aliases_en": [],
+    "also_ids": [
+      "corn-cob",
+      "corn-husk"
+    ]
+  },
+  "中藥渣": {
+    "id": "ntpc-spent-chinese-medicinal-herbs",
+    "en": "Spent Chinese medicinal herbs",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "水果及果核、爛掉的水果": {
+    "id": "ntpc-fruit-fruit-pits-or-rotten-fruit",
+    "en": "Fruit, fruit pits or rotten fruit",
+    "aliases_zh": [
+      "水果及果核",
+      "爛掉的水果"
+    ],
+    "aliases_en": [
+      "rotten fruit",
+      "fruit stones"
+    ]
+  },
+  "蘋果皮": {
+    "id": "ntpc-apple-peel",
+    "en": "Apple peel",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "軟殼類(蝦頭、蝦殼)，不含龍蝦殼": {
+    "id": "ntpc-shrimp-heads-or-shells-excluding-lobster",
+    "en": "Shrimp heads or shells excluding lobster",
+    "aliases_zh": [
+      "蝦頭",
+      "蝦殼",
+      "蝦子殼"
+    ],
+    "aliases_en": [
+      "prawn shell",
+      "shrimp head"
+    ],
+    "also_ids": [
+      "shrimp-shell"
+    ]
+  },
+  "蔬菜菜籽": {
+    "id": "ntpc-vegetable-seeds",
+    "en": "Vegetable seeds",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "鳳梨頭、鳳梨皮": {
+    "id": "ntpc-pineapple-crown-or-peel",
+    "en": "Pineapple crown or peel",
+    "aliases_zh": [
+      "鳳梨頭",
+      "鳳梨皮"
+    ],
+    "aliases_en": [
+      "pineapple top",
+      "pineapple skin"
+    ],
+    "also_ids": [
+      "pineapple-crown"
+    ]
+  },
+  "植物果核、種子": {
+    "id": "ntpc-plant-pits-or-seeds",
+    "en": "Plant pits or seeds",
+    "aliases_zh": [
+      "植物果核",
+      "種子"
+    ],
+    "aliases_en": [
+      "fruit pit",
+      "fruit seed"
+    ]
+  },
+  "乾淨透明包裝袋": {
+    "id": "ntpc-clean-clear-packaging-bag",
+    "en": "Clean clear packaging bag",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "夾鏈袋": {
+    "id": "ntpc-zip-top-bag",
+    "en": "Zip-top bag",
+    "aliases_zh": [],
+    "aliases_en": [
+      "ziplock bag",
+      "resealable plastic bag"
+    ]
+  },
+  "乾淨塑膠袋、乾淨黑色塑膠袋": {
+    "id": "plastic-bag",
+    "en": "Clean plastic bag including black bags",
+    "aliases_zh": [
+      "乾淨塑膠袋",
+      "乾淨黑色塑膠袋"
+    ],
+    "aliases_en": []
+  },
+  "洗衣店套袋、蔬果包裝袋": {
+    "id": "ntpc-dry-cleaning-or-produce-bag",
+    "en": "Dry-cleaning or produce bag",
+    "aliases_zh": [
+      "洗衣店套袋",
+      "蔬果包裝袋"
+    ],
+    "aliases_en": []
+  },
+  "泡麵綜合包外層袋": {
+    "id": "ntpc-outer-bag-from-instant-noodle-multipack",
+    "en": "Outer bag from instant noodle multipack",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "褲子": {
+    "id": "ntpc-trousers",
+    "en": "Trousers",
+    "aliases_zh": [],
+    "aliases_en": [],
+    "also_ids": [
+      "trousers"
+    ]
+  },
+  "短裙": {
+    "id": "skirt",
+    "en": "Short skirt",
+    "aliases_zh": [],
+    "aliases_en": [
+      "miniskirt"
+    ]
+  },
+  "洋裝": {
+    "id": "dress",
+    "en": "Dress",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "長褲": {
+    "id": "trousers",
+    "en": "Long trousers",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "西裝": {
+    "id": "ntpc-suit",
+    "en": "Suit",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "外套": {
+    "id": "jacket",
+    "en": "Jacket or coat",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "牛仔褲": {
+    "id": "ntpc-jeans",
+    "en": "Jeans",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "T恤、上衣": {
+    "id": "ntpc-t-shirt-or-top",
+    "en": "T-shirt or top",
+    "aliases_zh": [
+      "T恤",
+      "上衣"
+    ],
+    "aliases_en": [
+      "tee shirt"
+    ],
+    "also_ids": [
+      "t-shirt"
+    ]
+  },
+  "嬰兒衣服、寶寶衣服": {
+    "id": "ntpc-baby-clothes",
+    "en": "Baby clothes",
+    "aliases_zh": [
+      "嬰兒衣服",
+      "寶寶衣服"
+    ],
+    "aliases_en": []
+  },
+  "皮衣、皮褲": {
+    "id": "ntpc-leather-jacket-or-trousers",
+    "en": "Leather jacket or trousers",
+    "aliases_zh": [
+      "皮衣",
+      "皮褲"
+    ],
+    "aliases_en": []
+  },
+  "沙拉油(大豆油)、橄欖油、葡萄籽油、葵花油、花生油、麻油、茶籽油、苦茶油": {
+    "id": "ntpc-vegetable-cooking-oils",
+    "en": "Vegetable cooking oils",
+    "aliases_zh": [
+      "大豆油",
+      "橄欖油",
+      "芝麻油"
+    ],
+    "aliases_en": [
+      "soybean oil",
+      "olive oil",
+      "peanut oil",
+      "sesame oil",
+      "sunflower oil"
+    ],
+    "also_ids": [
+      "cooking-oil"
+    ]
+  },
+  "食用油": {
+    "id": "cooking-oil",
+    "en": "Cooking oil",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "回鍋油": {
+    "id": "cooking-oil",
+    "en": "Used frying oil",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "塑膠製農藥容器": {
+    "id": "ntpc-plastic-pesticide-container",
+    "en": "Plastic pesticide container",
+    "aliases_zh": [],
+    "aliases_en": [
+      "pesticide bottle"
+    ]
+  },
+  "環境消毒藥空瓶": {
+    "id": "ntpc-empty-environmental-disinfectant-bottle",
+    "en": "Empty environmental disinfectant bottle",
+    "aliases_zh": [],
+    "aliases_en": [
+      "household biocide container"
+    ]
+  },
+  "燃油機車": {
+    "id": "ntpc-gasoline-motorcycle-or-scooter",
+    "en": "Gasoline motorcycle or scooter",
+    "aliases_zh": [],
+    "aliases_en": [
+      "petrol scooter",
+      "gas motorcycle"
+    ]
+  },
+  "汽車": {
+    "id": "ntpc-car",
+    "en": "Car",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "電動機車(掛牌)": {
+    "id": "ntpc-registered-electric-motorcycle",
+    "en": "Registered electric motorcycle",
+    "aliases_zh": [],
+    "aliases_en": [
+      "plated electric scooter"
+    ]
+  },
+  "廢潤滑油(機油)": {
+    "id": "ntpc-used-lubricating-or-motor-oil",
+    "en": "Used lubricating or motor oil",
+    "aliases_zh": [],
+    "aliases_en": [
+      "used engine oil",
+      "waste lubricant"
+    ]
+  },
+  "廢機車輪胎": {
+    "id": "ntpc-motorcycle-tire",
+    "en": "Motorcycle tire",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "廢腳踏車輪胎": {
+    "id": "ntpc-bicycle-tire",
+    "en": "Bicycle tire",
+    "aliases_zh": [],
+    "aliases_en": [
+      "bike tyre"
+    ]
+  },
+  "腳踏車內胎": {
+    "id": "ntpc-bicycle-inner-tube",
+    "en": "Bicycle inner tube",
+    "aliases_zh": [],
+    "aliases_en": [
+      "bike inner tube"
+    ]
+  },
+  "魚缸沉水馬達": {
+    "id": "ntpc-submersible-aquarium-pump",
+    "en": "Submersible aquarium pump",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "鬧鐘、時鐘": {
+    "id": "ntpc-alarm-clock-or-clock",
+    "en": "Alarm clock or clock",
+    "aliases_zh": [
+      "鬧鐘",
+      "時鐘"
+    ],
+    "aliases_en": []
+  },
+  "遙控器": {
+    "id": "ntpc-remote-control",
+    "en": "Remote control",
+    "aliases_zh": [],
+    "aliases_en": [
+      "remote handset"
+    ]
+  },
+  "電子溫度計": {
+    "id": "ntpc-digital-thermometer",
+    "en": "Digital thermometer",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "溫熱按摩枕": {
+    "id": "ntpc-heated-massage-pillow",
+    "en": "Heated massage pillow",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "腿部按摩機、腳底按摩機": {
+    "id": "ntpc-leg-or-foot-massager",
+    "en": "Leg or foot massager",
+    "aliases_zh": [
+      "腿部按摩機",
+      "腳底按摩機"
+    ],
+    "aliases_en": [
+      "foot massager",
+      "calf massager"
+    ]
+  },
+  "按摩槍、筋膜槍": {
+    "id": "ntpc-massage-gun",
+    "en": "Massage gun",
+    "aliases_zh": [
+      "按摩槍",
+      "筋膜槍"
+    ],
+    "aliases_en": [
+      "percussion massager"
+    ]
+  },
+  "按摩頸枕": {
+    "id": "ntpc-neck-massage-pillow",
+    "en": "Neck massage pillow",
+    "aliases_zh": [],
+    "aliases_en": [
+      "neck massager"
+    ]
+  },
+  "按摩眼罩、眼部按摩器": {
+    "id": "ntpc-eye-massager",
+    "en": "Eye massager",
+    "aliases_zh": [
+      "按摩眼罩",
+      "眼部按摩器"
+    ],
+    "aliases_en": []
+  },
+  "按摩椅墊、按摩座墊": {
+    "id": "ntpc-massage-seat-cushion",
+    "en": "Massage seat cushion",
+    "aliases_zh": [
+      "按摩椅墊",
+      "按摩座墊"
+    ],
+    "aliases_en": []
+  },
+  "電子血壓計": {
+    "id": "ntpc-digital-blood-pressure-monitor",
+    "en": "Digital blood pressure monitor",
+    "aliases_zh": [],
+    "aliases_en": [
+      "electronic sphygmomanometer"
+    ]
+  },
+  "奶瓶消毒鍋": {
+    "id": "ntpc-baby-bottle-sterilizer",
+    "en": "Baby bottle sterilizer",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "奶泡機": {
+    "id": "ntpc-milk-frother",
+    "en": "Milk frother",
+    "aliases_zh": [],
+    "aliases_en": [
+      "electric milk foamer"
+    ]
+  },
+  "影音光碟機": {
+    "id": "dvd-player",
+    "en": "CD or DVD player",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "音響、家庭劇院": {
+    "id": "ntpc-stereo-or-home-theater-system",
+    "en": "Stereo or home theater system",
+    "aliases_zh": [
+      "音響",
+      "家庭劇院"
+    ],
+    "aliases_en": [
+      "home cinema",
+      "hi-fi system"
+    ]
+  },
+  "計算機": {
+    "id": "ntpc-calculator",
+    "en": "Calculator",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "相機": {
+    "id": "ntpc-camera",
+    "en": "Camera",
+    "aliases_zh": [],
+    "aliases_en": [
+      "digital camera"
+    ]
+  },
+  "收錄音機": {
+    "id": "ntpc-radio-cassette-recorder",
+    "en": "Radio cassette recorder",
+    "aliases_zh": [],
+    "aliases_en": [
+      "cassette radio"
+    ]
+  },
+  "wifi機": {
+    "id": "ntpc-wi-fi-device",
+    "en": "Wi-Fi device",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "體重機、體重計": {
+    "id": "ntpc-bathroom-scale",
+    "en": "Bathroom scale",
+    "aliases_zh": [
+      "體重機",
+      "體重計"
+    ],
+    "aliases_en": [
+      "weighing scale"
+    ]
+  },
+  "加濕器、香薰機、香氛機、擴香機、水氧機": {
+    "id": "ntpc-humidifier-or-aroma-diffuser",
+    "en": "Humidifier or aroma diffuser",
+    "aliases_zh": [
+      "加濕器",
+      "香薰機",
+      "香氛機",
+      "擴香機",
+      "水氧機"
+    ],
+    "aliases_en": [
+      "aroma diffuser",
+      "ultrasonic humidifier"
+    ]
+  },
+  "懸浮滑板": {
+    "id": "ntpc-hoverboard",
+    "en": "Hoverboard",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "寵物用小電剪": {
+    "id": "ntpc-pet-grooming-clippers",
+    "en": "Pet grooming clippers",
+    "aliases_zh": [
+      "寵物電剪"
+    ],
+    "aliases_en": [
+      "animal hair trimmer"
+    ]
+  },
+  "鬆餅機": {
+    "id": "waffle-maker",
+    "en": "Waffle maker",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "離子夾": {
+    "id": "ntpc-hair-straightener",
+    "en": "Hair straightener",
+    "aliases_zh": [],
+    "aliases_en": [
+      "flat iron",
+      "hair straightening iron"
+    ]
+  },
+  "檯燈": {
+    "id": "ntpc-desk-lamp",
+    "en": "Desk lamp",
+    "aliases_zh": [
+      "台燈",
+      "臺燈",
+      "桌燈",
+      "閱讀燈",
+      "書桌燈"
+    ],
+    "aliases_en": [
+      "table lamp",
+      "reading lamp",
+      "desk light",
+      "study lamp"
+    ]
+  },
+  "壓力電鍋、壓力電子鍋": {
+    "id": "ntpc-electric-pressure-cooker",
+    "en": "Electric pressure cooker",
+    "aliases_zh": [
+      "壓力電鍋",
+      "壓力電子鍋"
+    ],
+    "aliases_en": [
+      "electric pressure rice cooker"
+    ]
+  },
+  "優格機": {
+    "id": "ntpc-yogurt-maker",
+    "en": "Yogurt maker",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "磨豆機": {
+    "id": "ntpc-coffee-grinder",
+    "en": "Coffee grinder",
+    "aliases_zh": [],
+    "aliases_en": [
+      "coffee bean grinder"
+    ]
+  },
+  "熨斗、蒸汽掛燙機": {
+    "id": "electric-iron",
+    "en": "Iron or garment steamer",
+    "aliases_zh": [
+      "熨斗",
+      "蒸汽掛燙機"
+    ],
+    "aliases_en": [
+      "clothes iron",
+      "fabric steamer"
+    ]
+  },
+  "水冷扇": {
+    "id": "ntpc-evaporative-cooling-fan",
+    "en": "Evaporative cooling fan",
+    "aliases_zh": [],
+    "aliases_en": [
+      "air cooler",
+      "swamp cooler"
+    ]
+  },
+  "碳素電暖器": {
+    "id": "ntpc-carbon-heater",
+    "en": "Carbon heater",
+    "aliases_zh": [],
+    "aliases_en": [
+      "carbon space heater"
+    ]
+  },
+  "電熱水瓶": {
+    "id": "hot-water-dispenser",
+    "en": "Electric hot water dispenser",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "電磁爐": {
+    "id": "induction-cooker",
+    "en": "Induction cooker",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "電暖爐": {
+    "id": "electric-heater",
+    "en": "Electric heater",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "電棒捲、電捲棒、電棒": {
+    "id": "ntpc-curling-iron",
+    "en": "Curling iron",
+    "aliases_zh": [
+      "電棒捲",
+      "電捲棒",
+      "電棒"
+    ],
+    "aliases_en": []
+  },
+  "電動滑板車": {
+    "id": "ntpc-electric-kick-scooter",
+    "en": "Electric kick scooter",
+    "aliases_zh": [],
+    "aliases_en": [
+      "e-scooter",
+      "electric stand-up scooter"
+    ]
+  },
+  "電動理髮刀": {
+    "id": "hair-clipper",
+    "en": "Electric hair clippers",
+    "aliases_zh": [],
+    "aliases_en": [
+      "hair trimmer"
+    ]
+  },
+  "電動修鬍刀、電動刮鬍刀、電鬍刀": {
+    "id": "electric-shaver",
+    "en": "Electric shaver",
+    "aliases_zh": [
+      "電動修鬍刀",
+      "電動刮鬍刀",
+      "電鬍刀"
+    ],
+    "aliases_en": []
+  },
+  "電動拌料機": {
+    "id": "ntpc-electric-food-mixer",
+    "en": "Electric food mixer",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "手電筒": {
+    "id": "ntpc-flashlight",
+    "en": "Flashlight",
+    "aliases_zh": [
+      "手電"
+    ],
+    "aliases_en": [
+      "torch",
+      "hand torch"
+    ]
+  },
+  "電動吸乳器、電動擠奶器": {
+    "id": "ntpc-electric-breast-pump",
+    "en": "Electric breast pump",
+    "aliases_zh": [
+      "電動吸乳器",
+      "電動擠奶器",
+      "電動集乳器"
+    ],
+    "aliases_en": [
+      "electric milk pump"
+    ]
+  },
+  "電動牙刷": {
+    "id": "ntpc-electric-toothbrush",
+    "en": "Electric toothbrush",
+    "aliases_zh": [],
+    "aliases_en": [
+      "power toothbrush"
+    ]
+  },
+  "電烤盤": {
+    "id": "ntpc-electric-griddle",
+    "en": "Electric griddle",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "電風扇、桌扇、立扇、壁扇、窗扇、大廈扇、循環扇、通風扇": {
+    "id": "electric-fan",
+    "en": "Electric fan",
+    "aliases_zh": [
+      "電風扇",
+      "桌扇",
+      "立扇",
+      "壁扇",
+      "窗扇",
+      "大廈扇",
+      "循環扇",
+      "通風扇",
+      "桌上型電扇",
+      "直立電扇",
+      "家用電風扇"
+    ],
+    "aliases_en": [
+      "desk fan",
+      "standing fan",
+      "wall fan",
+      "window fan",
+      "tower fan",
+      "air circulator",
+      "ventilation fan"
+    ]
+  },
+  "電火鍋": {
+    "id": "ntpc-electric-hot-pot",
+    "en": "Electric hot pot",
+    "aliases_zh": [],
+    "aliases_en": [
+      "electric hotpot",
+      "hot pot cooker"
+    ]
+  },
+  "電子鍋": {
+    "id": "rice-cooker",
+    "en": "Electronic rice cooker",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "電子秤": {
+    "id": "ntpc-electronic-scale",
+    "en": "Electronic scale",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "微波爐": {
+    "id": "microwave-oven",
+    "en": "Microwave oven",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "家用飲水機": {
+    "id": "ntpc-household-water-dispenser",
+    "en": "Household water dispenser",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "手持式攪拌料理棒": {
+    "id": "ntpc-immersion-blender",
+    "en": "Immersion blender",
+    "aliases_zh": [
+      "手持攪拌棒"
+    ],
+    "aliases_en": [
+      "stick blender"
+    ]
+  },
+  "舒肥機": {
+    "id": "ntpc-sous-vide-cooker",
+    "en": "Sous vide cooker",
+    "aliases_zh": [],
+    "aliases_en": [
+      "immersion circulator"
+    ]
+  },
+  "無葉扇": {
+    "id": "ntpc-bladeless-fan",
+    "en": "Bladeless fan",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "健身抖抖機、踏步機、氣血循環機等小型健身器材": {
+    "id": "ntpc-compact-exercise-machine-stepper-or-vibration-plate",
+    "en": "Compact exercise machine, stepper or vibration plate",
+    "aliases_zh": [
+      "健身抖抖機",
+      "踏步機",
+      "氣血循環機等小型健身器材"
+    ],
+    "aliases_en": []
+  },
+  "乾果機": {
+    "id": "ntpc-food-dehydrator",
+    "en": "Food dehydrator",
+    "aliases_zh": [],
+    "aliases_en": [
+      "fruit dryer",
+      "food dryer"
+    ]
+  },
+  "除濕機": {
+    "id": "dehumidifier",
+    "en": "Dehumidifier",
+    "aliases_zh": [
+      "電除濕機"
+    ],
+    "aliases_en": []
+  },
+  "計時器": {
+    "id": "ntpc-timer",
+    "en": "Timer",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "真空保鮮機": {
+    "id": "ntpc-vacuum-food-sealer",
+    "en": "Vacuum food sealer",
+    "aliases_zh": [],
+    "aliases_en": [
+      "vacuum packing machine"
+    ]
+  },
+  "烤吐司機": {
+    "id": "toaster",
+    "en": "Pop-up toaster",
+    "aliases_zh": [
+      "烤麵包機"
+    ],
+    "aliases_en": []
+  },
+  "烘碗機": {
+    "id": "dish-dryer",
+    "en": "Dish dryer",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "氣炸鍋": {
+    "id": "ntpc-air-fryer",
+    "en": "Air fryer",
+    "aliases_zh": [],
+    "aliases_en": [
+      "airfryer"
+    ]
+  },
+  "大同電鍋": {
+    "id": "rice-cooker",
+    "en": "Tatung electric rice cooker",
+    "aliases_zh": [],
+    "aliases_en": [
+      "Tatung cooker"
+    ]
+  },
+  "氣泡水機": {
+    "id": "ntpc-soda-maker",
+    "en": "Soda maker",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "捕蚊燈": {
+    "id": "bug-zapper",
+    "en": "Electric bug zapper",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "食物調理機、破壁機": {
+    "id": "ntpc-food-processor-or-high-speed-blender",
+    "en": "Food processor or high-speed blender",
+    "aliases_zh": [
+      "食物調理機",
+      "破壁機"
+    ],
+    "aliases_en": []
+  },
+  "美容儀": {
+    "id": "ntpc-beauty-device",
+    "en": "Beauty device",
+    "aliases_zh": [],
+    "aliases_en": [
+      "beauty appliance"
+    ]
+  },
+  "洗臉機": {
+    "id": "ntpc-electric-facial-cleanser",
+    "en": "Electric facial cleanser",
+    "aliases_zh": [],
+    "aliases_en": [
+      "facial cleansing brush"
+    ]
+  },
+  "封口機": {
+    "id": "ntpc-bag-sealer",
+    "en": "Bag sealer",
+    "aliases_zh": [],
+    "aliases_en": [
+      "heat sealer"
+    ]
+  },
+  "空氣淨化器、空氣清淨機": {
+    "id": "air-purifier",
+    "en": "Air cleaner or air purifier",
+    "aliases_zh": [
+      "空氣淨化器",
+      "空氣清淨機"
+    ],
+    "aliases_en": []
+  },
+  "泡腳機": {
+    "id": "ntpc-foot-spa",
+    "en": "Foot spa",
+    "aliases_zh": [],
+    "aliases_en": [
+      "foot bath massager"
+    ]
+  },
+  "榨汁機、果汁機": {
+    "id": "ntpc-juicer-or-blender",
+    "en": "Juicer or blender",
+    "aliases_zh": [
+      "榨汁機",
+      "果汁機"
+    ],
+    "aliases_en": [],
+    "also_ids": [
+      "juicer",
+      "blender"
+    ]
+  },
+  "定型燙睫毛器": {
+    "id": "ntpc-heated-eyelash-curler",
+    "en": "Heated eyelash curler",
+    "aliases_zh": [],
+    "aliases_en": [
+      "electric eyelash curler"
+    ]
+  },
+  "三明治機、熱壓吐司機": {
+    "id": "sandwich-maker",
+    "en": "Sandwich press",
+    "aliases_zh": [
+      "三明治機",
+      "熱壓吐司機"
+    ],
+    "aliases_en": [
+      "toastie maker",
+      "panini press"
+    ]
+  },
+  "咖啡機": {
+    "id": "coffee-maker",
+    "en": "Coffee maker",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "豆漿機": {
+    "id": "ntpc-soy-milk-maker",
+    "en": "Soy milk maker",
+    "aliases_zh": [],
+    "aliases_en": [
+      "soya milk machine"
+    ]
+  },
+  "快煮壺、快煮鍋": {
+    "id": "ntpc-electric-kettle-or-quick-cooker",
+    "en": "Electric kettle or quick cooker",
+    "aliases_zh": [
+      "快煮壺",
+      "快煮鍋"
+    ],
+    "aliases_en": []
+  },
+  "吹風機": {
+    "id": "hair-dryer",
+    "en": "Hair dryer",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "(無線、有線、手提)吸塵機(器)、濕拖吸塵器": {
+    "id": "vacuum-cleaner",
+    "en": "Household vacuum or wet vacuum",
+    "aliases_zh": [
+      "(無線、有線、手提)吸塵機(器)",
+      "濕拖吸塵器",
+      "吸塵器",
+      "無線吸塵器",
+      "有線吸塵器"
+    ],
+    "aliases_en": []
+  },
+  "刨冰機": {
+    "id": "ntpc-ice-shaver",
+    "en": "Ice shaver",
+    "aliases_zh": [],
+    "aliases_en": [
+      "shaved ice machine"
+    ]
+  },
+  "耳溫槍": {
+    "id": "ntpc-ear-thermometer",
+    "en": "Ear thermometer",
+    "aliases_zh": [],
+    "aliases_en": [
+      "ear temperature gun"
+    ]
+  },
+  "紅外線加熱器": {
+    "id": "ntpc-infrared-heater",
+    "en": "Infrared heater",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "冰淇淋機": {
+    "id": "ntpc-ice-cream-maker",
+    "en": "Ice cream maker",
+    "aliases_zh": [],
+    "aliases_en": [
+      "ice cream machine"
+    ]
+  },
+  "打氣幫浦": {
+    "id": "ntpc-air-pump",
+    "en": "Air pump",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "電蚊拍": {
+    "id": "ntpc-electric-mosquito-racket",
+    "en": "Electric mosquito racket",
+    "aliases_zh": [],
+    "aliases_en": [
+      "electric fly swatter",
+      "bug racket"
+    ]
+  },
+  "電視機": {
+    "id": "television",
+    "en": "Television",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "電冰箱、冷凍箱、冷藏箱、冷凍冷藏箱": {
+    "id": "refrigerator",
+    "en": "Refrigerator or freezer",
+    "aliases_zh": [
+      "電冰箱",
+      "冷凍箱",
+      "冷藏箱",
+      "冷凍冷藏箱"
+    ],
+    "aliases_en": []
+  },
+  "脫水機": {
+    "id": "ntpc-spin-dryer",
+    "en": "Spin dryer",
+    "aliases_zh": [],
+    "aliases_en": [
+      "spin extractor"
+    ]
+  },
+  "烘被機": {
+    "id": "ntpc-quilt-dryer",
+    "en": "Quilt dryer",
+    "aliases_zh": [],
+    "aliases_en": [
+      "futon dryer",
+      "bedding dryer"
+    ]
+  },
+  "烘乾機、烘衣機、乾衣機": {
+    "id": "ntpc-clothes-dryer",
+    "en": "Clothes dryer",
+    "aliases_zh": [
+      "烘乾機",
+      "烘衣機",
+      "乾衣機"
+    ],
+    "aliases_en": [
+      "tumble dryer",
+      "laundry dryer"
+    ]
+  },
+  "洗衣機": {
+    "id": "washing-machine",
+    "en": "Washing machine",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "冷氣機、暖氣機": {
+    "id": "air-conditioner",
+    "en": "Air conditioner or heat pump",
+    "aliases_zh": [
+      "冷氣機",
+      "暖氣機"
+    ],
+    "aliases_en": []
+  },
+  "滑鼠": {
+    "id": "mouse",
+    "en": "Computer mouse",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "傳輸線": {
+    "id": "ntpc-data-transfer-cable",
+    "en": "Data transfer cable",
+    "aliases_zh": [],
+    "aliases_en": [
+      "USB data cable"
+    ]
+  },
+  "手寫筆、觸控筆、逗貓激光筆、光筆": {
+    "id": "ntpc-stylus-light-pen-or-laser-cat-pointer",
+    "en": "Stylus, light pen or laser cat pointer",
+    "aliases_zh": [
+      "觸控筆",
+      "雷射逗貓筆"
+    ],
+    "aliases_en": [
+      "touchscreen pen",
+      "laser pet pointer"
+    ]
+  },
+  "耳機": {
+    "id": "ntpc-headphones",
+    "en": "Headphones",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "電腦介面卡(網路卡、顯示卡、音效卡、記憶體)": {
+    "id": "ntpc-computer-expansion-card-or-memory-module",
+    "en": "Computer expansion card or memory module",
+    "aliases_zh": [
+      "網路卡",
+      "顯示卡",
+      "音效卡",
+      "記憶體"
+    ],
+    "aliases_en": [
+      "graphics card",
+      "network card",
+      "sound card",
+      "RAM module"
+    ]
+  },
+  "電話機": {
+    "id": "landline-telephone",
+    "en": "Landline telephone",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "掃描器、掃描機": {
+    "id": "ntpc-scanner",
+    "en": "Scanner",
+    "aliases_zh": [
+      "掃描器",
+      "掃描機"
+    ],
+    "aliases_en": [
+      "document scanner"
+    ]
+  },
+  "充電線": {
+    "id": "charging-cable",
+    "en": "Charging cable",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "電腦線": {
+    "id": "ntpc-computer-cable",
+    "en": "Computer cable",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "延長線": {
+    "id": "power-strip",
+    "en": "Extension cord or power strip",
+    "aliases_zh": [],
+    "aliases_en": [
+      "extension lead"
+    ]
+  },
+  "手機(智慧型手機、3C手機、行動電話)": {
+    "id": "mobile-phone",
+    "en": "Mobile phone",
+    "aliases_zh": [
+      "智慧型手機",
+      "行動電話"
+    ],
+    "aliases_en": []
+  },
+  "桌上型複合事務印表機": {
+    "id": "printer",
+    "en": "Desktop multifunction printer",
+    "aliases_zh": [],
+    "aliases_en": [
+      "all-in-one printer"
+    ]
+  },
+  "平板電腦": {
+    "id": "tablet",
+    "en": "Tablet",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "主機板": {
+    "id": "computer-motherboard",
+    "en": "Computer motherboard",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "MP3播放器、隨身聽": {
+    "id": "ntpc-mp3-player-or-portable-music-player",
+    "en": "MP3 player or portable music player",
+    "aliases_zh": [
+      "MP3播放器",
+      "隨身聽"
+    ],
+    "aliases_en": [
+      "portable audio player",
+      "Walkman"
+    ]
+  },
+  "GoPro": {
+    "id": "ntpc-gopro-action-camera",
+    "en": "GoPro action camera",
+    "aliases_zh": [],
+    "aliases_en": [
+      "action cam"
+    ]
+  },
+  "電腦機殼": {
+    "id": "computer-case",
+    "en": "Computer case",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "電源器": {
+    "id": "computer-power-supply",
+    "en": "Computer power supply",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "硬式磁碟機": {
+    "id": "hard-drive",
+    "en": "Hard disk drive",
+    "aliases_zh": [],
+    "aliases_en": [
+      "HDD"
+    ]
+  },
+  "隨身碟、USB": {
+    "id": "ntpc-usb-flash-drive",
+    "en": "USB flash drive",
+    "aliases_zh": [
+      "隨身碟",
+      "USB"
+    ],
+    "aliases_en": [
+      "thumb drive",
+      "memory stick",
+      "USB stick"
+    ]
+  },
+  "鍵盤": {
+    "id": "keyboard",
+    "en": "Keyboard",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "螢幕(顯示器)": {
+    "id": "computer-monitor",
+    "en": "Computer display",
+    "aliases_zh": [],
+    "aliases_en": [
+      "display monitor"
+    ]
+  },
+  "桌上型複合事務影印機": {
+    "id": "ntpc-desktop-multifunction-copier",
+    "en": "Desktop multifunction copier",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "監視器": {
+    "id": "computer-monitor",
+    "en": "Monitor",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "電視盒子": {
+    "id": "ntpc-tv-box",
+    "en": "TV box",
+    "aliases_zh": [],
+    "aliases_en": [
+      "TV streaming box",
+      "set-top box"
+    ]
+  },
+  "路由器": {
+    "id": "ntpc-router",
+    "en": "Router",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "傳真機": {
+    "id": "fax-machine",
+    "en": "Fax machine",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "無線耳機、藍芽耳機": {
+    "id": "ntpc-wireless-or-bluetooth-headphones",
+    "en": "Wireless or Bluetooth headphones",
+    "aliases_zh": [
+      "無線耳機",
+      "藍芽耳機"
+    ],
+    "aliases_en": [
+      "wireless earbuds",
+      "Bluetooth headset"
+    ]
+  },
+  "行動電話充電器": {
+    "id": "phone-charger",
+    "en": "Mobile phone charger",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "電腦喇叭": {
+    "id": "ntpc-computer-speakers",
+    "en": "Computer speakers",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "LED燈泡、LED燈管": {
+    "id": "ntpc-led-bulb-or-led-tube",
+    "en": "LED bulb or LED tube",
+    "aliases_zh": [
+      "LED燈泡",
+      "LED燈管"
+    ],
+    "aliases_en": [
+      "LED light bulb",
+      "LED tube lamp"
+    ],
+    "also_ids": [
+      "led-tube"
+    ]
+  },
+  "環管日光燈、省電燈泡": {
+    "id": "ntpc-circular-fluorescent-tube-or-compact-fluorescent-bulb",
+    "en": "Circular fluorescent tube or compact fluorescent bulb",
+    "aliases_zh": [
+      "環管日光燈",
+      "省電燈泡"
+    ],
+    "aliases_en": [
+      "ring fluorescent tube",
+      "low energy fluorescent bulb"
+    ],
+    "also_ids": [
+      "compact-fluorescent"
+    ]
+  },
+  "廢螺旋燈管、廢U型燈管": {
+    "id": "compact-fluorescent",
+    "en": "Spiral or U-shaped fluorescent tube",
+    "aliases_zh": [
+      "廢螺旋燈管",
+      "廢U型燈管"
+    ],
+    "aliases_en": []
+  },
+  "直管日光燈管": {
+    "id": "fluorescent-tube",
+    "en": "Straight fluorescent tube",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "白熾燈泡【燈帽直徑為2.6公分(含)以上】": {
+    "id": "ntpc-incandescent-bulb-with-cap-of-at-least-2-6-cm",
+    "en": "Incandescent bulb with cap of at least 2.6 cm",
+    "aliases_zh": [
+      "大燈帽白熾燈泡"
+    ],
+    "aliases_en": [
+      "large-base incandescent light bulb"
+    ]
+  },
+  "水銀燈泡": {
+    "id": "ntpc-mercury-vapor-bulb",
+    "en": "Mercury vapor bulb",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "日光燈管": {
+    "id": "fluorescent-tube",
+    "en": "Fluorescent tube",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "小燈泡": {
+    "id": "ntpc-miniature-bulb",
+    "en": "Miniature bulb",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "鉛蓄電池": {
+    "id": "ntpc-lead-acid-battery",
+    "en": "Lead-acid battery",
+    "aliases_zh": [],
+    "aliases_en": [
+      "lead storage battery"
+    ]
+  },
+  "二次鋰電池(充電式鋰電池)": {
+    "id": "ntpc-rechargeable-lithium-battery",
+    "en": "Rechargeable lithium battery",
+    "aliases_zh": [],
+    "aliases_en": [
+      "lithium-ion battery",
+      "Li-ion rechargeable battery"
+    ]
+  },
+  "行動電源、行充": {
+    "id": "power-bank",
+    "en": "Power bank",
+    "aliases_zh": [
+      "行動電源",
+      "行充"
+    ],
+    "aliases_en": []
+  },
+  "鹼性電池": {
+    "id": "alkaline-battery",
+    "en": "Alkaline battery",
+    "aliases_zh": [
+      "鹼性乾電池"
+    ],
+    "aliases_en": []
+  },
+  "鎳鎘電池": {
+    "id": "ntpc-nickel-cadmium-battery",
+    "en": "Nickel-cadmium battery",
+    "aliases_zh": [],
+    "aliases_en": [
+      "NiCd battery"
+    ]
+  },
+  "鎳氫電池": {
+    "id": "ntpc-nickel-metal-hydride-battery",
+    "en": "Nickel-metal hydride battery",
+    "aliases_zh": [],
+    "aliases_en": [
+      "NiMH battery"
+    ]
+  },
+  "錳鋅電池": {
+    "id": "ntpc-zinc-manganese-battery",
+    "en": "Zinc-manganese battery",
+    "aliases_zh": [],
+    "aliases_en": [
+      "zinc-carbon battery"
+    ]
+  },
+  "鋰電池": {
+    "id": "ntpc-lithium-battery",
+    "en": "Lithium battery",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "鈕釦型鋰電池": {
+    "id": "ntpc-lithium-button-cell",
+    "en": "Lithium button cell",
+    "aliases_zh": [
+      "鋰鈕扣電池"
+    ],
+    "aliases_en": [
+      "lithium coin cell"
+    ]
+  },
+  "鈕釦型電池": {
+    "id": "button-battery",
+    "en": "Button cell",
+    "aliases_zh": [
+      "鈕扣電池"
+    ],
+    "aliases_en": [
+      "coin cell",
+      "button battery"
+    ]
+  },
+  "筒型鹼錳電池": {
+    "id": "ntpc-cylindrical-alkaline-manganese-battery",
+    "en": "Cylindrical alkaline manganese battery",
+    "aliases_zh": [],
+    "aliases_en": [
+      "alkaline manganese dry cell"
+    ]
+  },
+  "充電電池": {
+    "id": "rechargeable-battery",
+    "en": "Rechargeable battery",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "乾電池": {
+    "id": "ntpc-dry-cell-battery",
+    "en": "Dry-cell battery",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "點火器": {
+    "id": "ntpc-spark-igniter",
+    "en": "Spark igniter",
+    "aliases_zh": [],
+    "aliases_en": [
+      "gas igniter"
+    ]
+  },
+  "打火機": {
+    "id": "ntpc-lighter",
+    "en": "Lighter",
+    "aliases_zh": [],
+    "aliases_en": [
+      "cigarette lighter"
+    ]
+  },
+  "萬能網、萬用網、萬年網": {
+    "id": "ntpc-multipurpose-mesh-panel",
+    "en": "Multipurpose mesh panel",
+    "aliases_zh": [
+      "萬能網",
+      "萬用網",
+      "萬年網"
+    ],
+    "aliases_en": []
+  },
+  "攜帶式保冷箱、釣魚冰箱、行動冰桶、行動冰箱(無需插電)": {
+    "id": "ntpc-non-electric-portable-cooler-or-fishing-icebox",
+    "en": "Non-electric portable cooler or fishing icebox",
+    "aliases_zh": [
+      "攜帶式保冷箱",
+      "釣魚冰箱",
+      "行動冰桶",
+      "行動冰箱(無需插電)"
+    ],
+    "aliases_en": [
+      "ice chest",
+      "picnic cool box"
+    ]
+  },
+  "保麗龍泡麵碗": {
+    "id": "ntpc-polystyrene-instant-noodle-bowl",
+    "en": "Polystyrene instant noodle bowl",
+    "aliases_zh": [],
+    "aliases_en": [
+      "Styrofoam noodle bowl"
+    ]
+  },
+  "生鮮托盤": {
+    "id": "rigid-plastic-food-tray",
+    "en": "Fresh food tray",
+    "aliases_zh": [],
+    "aliases_en": [
+      "produce tray",
+      "rigid food tray"
+    ]
+  },
+  "牙刷塑膠外殼": {
+    "id": "plastic-blister-shell",
+    "en": "Plastic toothbrush blister cover",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "塑膠類免洗餐具": {
+    "id": "ntpc-disposable-plastic-tableware",
+    "en": "Disposable plastic tableware",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "塑膠餐盤": {
+    "id": "ntpc-plastic-plate",
+    "en": "Plastic plate",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "塑膠保鮮盒": {
+    "id": "plastic-food-box",
+    "en": "Plastic food storage container",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "塑膠水杯": {
+    "id": "ntpc-plastic-drinking-cup",
+    "en": "Plastic drinking cup",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "蛋盒": {
+    "id": "plastic-egg-carton",
+    "en": "Egg carton",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "優格盒": {
+    "id": "ntpc-yogurt-cup",
+    "en": "Yogurt cup",
+    "aliases_zh": [
+      "優酪乳杯",
+      "優格杯"
+    ],
+    "aliases_en": []
+  },
+  "保麗龍杯": {
+    "id": "ntpc-polystyrene-cup",
+    "en": "Polystyrene cup",
+    "aliases_zh": [],
+    "aliases_en": [
+      "Styrofoam cup"
+    ]
+  },
+  "PVC軟水管": {
+    "id": "plastic-hose",
+    "en": "Flexible PVC hose",
+    "aliases_zh": [],
+    "aliases_en": [
+      "vinyl hose",
+      "flexible plastic hose"
+    ]
+  },
+  "塑膠水桶": {
+    "id": "plastic-bucket",
+    "en": "Plastic bucket",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "塑膠防潮箱": {
+    "id": "ntpc-plastic-dry-box",
+    "en": "Plastic dry box",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "錄音帶外殼卡匣": {
+    "id": "ntpc-audio-cassette-shell",
+    "en": "Audio cassette shell",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "文具塑膠三角板": {
+    "id": "ntpc-plastic-set-square",
+    "en": "Plastic set square",
+    "aliases_zh": [],
+    "aliases_en": [
+      "triangle ruler",
+      "drafting triangle"
+    ]
+  },
+  "塑膠瓦楞板、塑膠珍珠板": {
+    "id": "ntpc-corrugated-plastic-sheet-or-plastic-foam-board",
+    "en": "Corrugated plastic sheet or plastic foam board",
+    "aliases_zh": [
+      "塑膠瓦楞板",
+      "塑膠珍珠板"
+    ],
+    "aliases_en": [
+      "corrugated polypropylene board"
+    ]
+  },
+  "免洗碗、免洗湯匙、塑膠碗、塑膠湯匙": {
+    "id": "ntpc-disposable-or-plastic-bowl-or-spoon",
+    "en": "Disposable or plastic bowl or spoon",
+    "aliases_zh": [
+      "免洗碗",
+      "免洗湯匙",
+      "塑膠碗",
+      "塑膠湯匙"
+    ],
+    "aliases_en": []
+  },
+  "塑膠透明資料袋": {
+    "id": "ntpc-clear-plastic-document-sleeve",
+    "en": "Clear plastic document sleeve",
+    "aliases_zh": [],
+    "aliases_en": [
+      "clear file sleeve"
+    ]
+  },
+  "塑膠拖鞋架、塑膠鞋架": {
+    "id": "ntpc-plastic-shoe-or-slipper-rack",
+    "en": "Plastic shoe or slipper rack",
+    "aliases_zh": [
+      "塑膠拖鞋架",
+      "塑膠鞋架"
+    ],
+    "aliases_en": []
+  },
+  "輕便雨衣": {
+    "id": "ntpc-lightweight-rain-poncho",
+    "en": "Lightweight rain poncho",
+    "aliases_zh": [],
+    "aliases_en": [
+      "disposable rain poncho"
+    ]
+  },
+  "塑膠衣架": {
+    "id": "plastic-clothes-hanger",
+    "en": "Plastic clothes hanger",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "塑膠砧板": {
+    "id": "ntpc-plastic-cutting-board",
+    "en": "Plastic cutting board",
+    "aliases_zh": [],
+    "aliases_en": [
+      "plastic chopping board"
+    ]
+  },
+  "塑膠寵物籠": {
+    "id": "ntpc-plastic-pet-cage",
+    "en": "Plastic pet cage",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "嬰幼兒塑膠浴盆": {
+    "id": "ntpc-plastic-baby-bathtub",
+    "en": "Plastic baby bathtub",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "塑膠籃": {
+    "id": "ntpc-plastic-basket",
+    "en": "Plastic basket",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "安全帽": {
+    "id": "ntpc-motorcycle-helmet",
+    "en": "Motorcycle helmet",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "布丁杯、布丁盒": {
+    "id": "pudding-cup",
+    "en": "Pudding cup",
+    "aliases_zh": [
+      "布丁杯",
+      "布丁盒"
+    ],
+    "aliases_en": [
+      "dessert pudding pot"
+    ]
+  },
+  "塑膠蓮蓬頭": {
+    "id": "plastic-showerhead",
+    "en": "Plastic showerhead",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "塑膠資料櫃、塑膠收納盒": {
+    "id": "ntpc-plastic-file-cabinet-or-storage-case",
+    "en": "Plastic file cabinet or storage case",
+    "aliases_zh": [
+      "塑膠資料櫃",
+      "塑膠收納盒"
+    ],
+    "aliases_en": [
+      "plastic drawer organizer"
+    ]
+  },
+  "塑膠掛勾": {
+    "id": "plastic-hook",
+    "en": "Plastic hook",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "軟片盒、光碟桶、光碟盒": {
+    "id": "ntpc-film-canister-disc-spindle-or-disc-case",
+    "en": "Film canister, disc spindle or disc case",
+    "aliases_zh": [
+      "軟片盒",
+      "光碟桶",
+      "光碟盒",
+      "底片盒",
+      "CD桶"
+    ],
+    "aliases_en": [
+      "film box",
+      "CD spindle"
+    ],
+    "also_ids": [
+      "plastic-film-canister"
+    ]
+  },
+  "寶特瓶蓋": {
+    "id": "bottle-cap",
+    "en": "PET bottle cap",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "泡沫紅茶杯、手搖飲料杯": {
+    "id": "plastic-drink-cup",
+    "en": "Plastic takeaway drink cup",
+    "aliases_zh": [
+      "泡沫紅茶杯",
+      "手搖飲料杯"
+    ],
+    "aliases_en": []
+  },
+  "彩色筆、奇異筆、麥克筆、白板筆、螢光筆塑膠外殼筆桿": {
+    "id": "ntpc-plastic-marker-or-highlighter-barrel",
+    "en": "Plastic marker or highlighter barrel",
+    "aliases_zh": [
+      "彩色筆",
+      "奇異筆",
+      "麥克筆",
+      "白板筆",
+      "螢光筆塑膠外殼筆桿"
+    ],
+    "aliases_en": [
+      "highlighter pen body",
+      "felt-tip pen barrel"
+    ]
+  },
+  "原子筆的外殼筆桿、自動鉛筆外殼筆桿": {
+    "id": "ntpc-ballpoint-or-mechanical-pencil-barrel",
+    "en": "Ballpoint or mechanical pencil barrel",
+    "aliases_zh": [
+      "原子筆的外殼筆桿",
+      "自動鉛筆外殼筆桿"
+    ],
+    "aliases_en": [
+      "empty ballpoint pen casing",
+      "mechanical pencil casing"
+    ],
+    "also_ids": [
+      "ballpoint-pen-barrel"
+    ]
+  },
+  "塑膠洗衣籃、洗衣籃": {
+    "id": "plastic-laundry-basket",
+    "en": "Plastic laundry basket",
+    "aliases_zh": [
+      "塑膠洗衣籃",
+      "洗衣籃"
+    ],
+    "aliases_en": [
+      "clothes hamper"
+    ]
+  },
+  "塑膠肥皂盒": {
+    "id": "ntpc-plastic-soap-dish",
+    "en": "Plastic soap dish",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "PET塑鋼帶、PET打包帶、封箱帶、PP打包帶": {
+    "id": "ntpc-pet-or-polypropylene-packing-strap",
+    "en": "PET or polypropylene packing strap",
+    "aliases_zh": [
+      "PET塑鋼帶",
+      "PET打包帶",
+      "封箱帶",
+      "PP打包帶"
+    ],
+    "aliases_en": [
+      "PET strapping",
+      "PP packaging strap"
+    ]
+  },
+  "塑膠收納箱": {
+    "id": "plastic-storage-box",
+    "en": "Plastic storage bin",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "牙刷蓋": {
+    "id": "ntpc-toothbrush-cap",
+    "en": "Toothbrush cap",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "水果網袋、水果泡棉": {
+    "id": "fruit-foam-net",
+    "en": "Foam fruit net",
+    "aliases_zh": [
+      "水果網袋",
+      "水果泡棉"
+    ],
+    "aliases_en": []
+  },
+  "乾淨保麗龍": {
+    "id": "packing-foam",
+    "en": "Clean polystyrene foam",
+    "aliases_zh": [],
+    "aliases_en": [
+      "clean Styrofoam"
+    ]
+  },
+  "廢包裝用發泡塑膠": {
+    "id": "packing-foam",
+    "en": "Expanded plastic packaging foam",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "保麗龍蛋糕盒": {
+    "id": "ntpc-polystyrene-cake-box",
+    "en": "Polystyrene cake box",
+    "aliases_zh": [],
+    "aliases_en": [
+      "Styrofoam cake carton"
+    ]
+  },
+  "包裝用保麗龍": {
+    "id": "packing-foam",
+    "en": "Polystyrene packing foam",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "塑膠糖果罐": {
+    "id": "ntpc-plastic-candy-jar",
+    "en": "Plastic candy jar",
+    "aliases_zh": [],
+    "aliases_en": [
+      "plastic sweet jar"
+    ]
+  },
+  "清潔劑瓶": {
+    "id": "ntpc-detergent-bottle",
+    "en": "Detergent bottle",
+    "aliases_zh": [],
+    "aliases_en": [],
+    "also_ids": [
+      "detergent-bottle",
+      "dish-soap-bottle"
+    ]
+  },
+  "防曬乳瓶": {
+    "id": "ntpc-sunscreen-bottle",
+    "en": "Sunscreen bottle",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "沙拉油瓶": {
+    "id": "plastic-oil-bottle",
+    "en": "Cooking oil bottle",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "沐浴乳瓶": {
+    "id": "body-wash-bottle",
+    "en": "Body wash bottle",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "塑膠奶瓶": {
+    "id": "ntpc-plastic-baby-feeding-bottle",
+    "en": "Plastic baby feeding bottle",
+    "aliases_zh": [],
+    "aliases_en": [
+      "plastic feeding bottle"
+    ]
+  },
+  "塑膠牛奶瓶": {
+    "id": "plastic-milk-bottle",
+    "en": "Plastic milk bottle",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "牙膏(洗面乳、乳液沐浴乳、洗髮精、卸妝乳)軟管、塑膠軟管、PE軟管": {
+    "id": "ntpc-plastic-squeeze-tube-for-toothpaste-or-toiletries",
+    "en": "Plastic squeeze tube for toothpaste or toiletries",
+    "aliases_zh": [
+      "牙膏(洗面乳、乳液沐浴乳、洗髮精、卸妝乳)軟管",
+      "塑膠軟管",
+      "PE軟管"
+    ],
+    "aliases_en": [
+      "toothpaste tube",
+      "toiletry squeeze tube"
+    ],
+    "also_ids": [
+      "toothpaste-tube"
+    ]
+  },
+  "一般藥品空罐、成藥罐、一般處方藥罐": {
+    "id": "ntpc-empty-ordinary-medicine-bottle",
+    "en": "Empty ordinary medicine bottle",
+    "aliases_zh": [
+      "一般藥品空罐",
+      "成藥罐",
+      "一般處方藥罐"
+    ],
+    "aliases_en": [
+      "empty pill bottle",
+      "prescription bottle"
+    ]
+  },
+  "礦泉水瓶、寶特瓶": {
+    "id": "pet-bottle",
+    "en": "PET water or drink bottle",
+    "aliases_zh": [
+      "礦泉水瓶",
+      "寶特瓶"
+    ],
+    "aliases_en": []
+  },
+  "養樂多瓶": {
+    "id": "probiotic-drink-bottle",
+    "en": "Probiotic drink bottle",
+    "aliases_zh": [],
+    "aliases_en": [
+      "Yakult bottle"
+    ]
+  },
+  "膠水瓶": {
+    "id": "ntpc-glue-bottle",
+    "en": "Glue bottle",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "潤髮乳瓶": {
+    "id": "ntpc-conditioner-bottle",
+    "en": "Conditioner bottle",
+    "aliases_zh": [],
+    "aliases_en": [
+      "hair conditioner bottle"
+    ]
+  },
+  "漂白水容器": {
+    "id": "bleach-bottle",
+    "en": "Bleach container",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "塑膠透明桶罐": {
+    "id": "ntpc-clear-plastic-tub-or-jar",
+    "en": "Clear plastic tub or jar",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "(洗髮精、洗髮乳、洗髮霜、洗面乳、洗面霜、護髮乳、護髮霜、染髮劑、燙髮劑、化粧水)塑膠瓶罐": {
+    "id": "ntpc-plastic-shampoo-face-wash-hair-treatment-or-toner-bottle",
+    "en": "Plastic shampoo, face wash, hair treatment or toner bottle",
+    "aliases_zh": [
+      "洗髮精塑膠瓶",
+      "洗面乳塑膠瓶"
+    ],
+    "aliases_en": [
+      "shampoo bottle",
+      "facial cleanser bottle"
+    ],
+    "also_ids": [
+      "shampoo-bottle"
+    ]
+  },
+  "乳液瓶": {
+    "id": "ntpc-lotion-bottle",
+    "en": "Lotion bottle",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "紙漿模塑包材": {
+    "id": "ntpc-molded-pulp-packaging",
+    "en": "Molded pulp packaging",
+    "aliases_zh": [],
+    "aliases_en": [
+      "molded paper pulp tray"
+    ]
+  },
+  "乾淨咖啡濾紙": {
+    "id": "ntpc-clean-coffee-filter-paper",
+    "en": "Clean coffee filter paper",
+    "aliases_zh": [],
+    "aliases_en": [
+      "unused coffee filter",
+      "unsoiled coffee paper filter"
+    ]
+  },
+  "飲料杯紙套、杯套": {
+    "id": "ntpc-paper-drink-cup-sleeve",
+    "en": "Paper drink cup sleeve",
+    "aliases_zh": [
+      "飲料杯紙套",
+      "杯套"
+    ],
+    "aliases_en": [
+      "coffee cup sleeve"
+    ]
+  },
+  "信封宣傳單": {
+    "id": "ntpc-envelopes-or-advertising-flyers",
+    "en": "Envelopes or advertising flyers",
+    "aliases_zh": [],
+    "aliases_en": [],
+    "also_ids": [
+      "paper-envelope",
+      "paper-flyer"
+    ]
+  },
+  "保鮮膜中的滾筒": {
+    "id": "ntpc-cardboard-cling-film-roll-core",
+    "en": "Cardboard cling film roll core",
+    "aliases_zh": [],
+    "aliases_en": [
+      "cardboard cling wrap tube"
+    ]
+  },
+  "便條紙": {
+    "id": "ntpc-note-paper",
+    "en": "Note paper",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "便利貼": {
+    "id": "sticky-note",
+    "en": "Sticky note",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "名片": {
+    "id": "business-card",
+    "en": "Business card",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "再生紙": {
+    "id": "ntpc-recycled-paper",
+    "en": "Recycled paper",
+    "aliases_zh": [],
+    "aliases_en": [
+      "recycled writing paper"
+    ]
+  },
+  "瓦楞紙箱、瓦楞紙板": {
+    "id": "cardboard-box",
+    "en": "Corrugated cardboard box or board",
+    "aliases_zh": [
+      "瓦楞紙箱",
+      "瓦楞紙板"
+    ],
+    "aliases_en": []
+  },
+  "月曆、日曆": {
+    "id": "paper-calendar",
+    "en": "Wall or desk calendar",
+    "aliases_zh": [
+      "月曆",
+      "日曆"
+    ],
+    "aliases_en": []
+  },
+  "雜誌": {
+    "id": "magazine",
+    "en": "Magazine",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "購物紙袋": {
+    "id": "paper-bag",
+    "en": "Paper shopping bag",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "電話簿": {
+    "id": "phone-book",
+    "en": "Phone book",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "電腦報表紙": {
+    "id": "ntpc-continuous-computer-paper",
+    "en": "Continuous computer paper",
+    "aliases_zh": [],
+    "aliases_en": [
+      "dot matrix printer paper",
+      "tractor-feed paper"
+    ]
+  },
+  "筆記紙": {
+    "id": "ntpc-writing-paper",
+    "en": "Writing paper",
+    "aliases_zh": [],
+    "aliases_en": [
+      "notepaper"
+    ]
+  },
+  "報紙": {
+    "id": "newspaper",
+    "en": "Newspaper",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "茶葉紙罐、紙製茶葉罐": {
+    "id": "paper-tea-canister",
+    "en": "Paper tea canister",
+    "aliases_zh": [
+      "茶葉紙罐",
+      "紙製茶葉罐"
+    ],
+    "aliases_en": []
+  },
+  "紙箱、紙板": {
+    "id": "cardboard-box",
+    "en": "Cardboard box or board",
+    "aliases_zh": [
+      "紙箱",
+      "紙板"
+    ],
+    "aliases_en": []
+  },
+  "書籍、書本、漫畫書、字典": {
+    "id": "book",
+    "en": "Book, comic or dictionary",
+    "aliases_zh": [
+      "書籍",
+      "書本",
+      "漫畫書",
+      "字典"
+    ],
+    "aliases_en": []
+  },
+  "香菸紙盒、菸盒": {
+    "id": "cigarette-pack",
+    "en": "Cigarette pack",
+    "aliases_zh": [
+      "香菸紙盒",
+      "菸盒"
+    ],
+    "aliases_en": []
+  },
+  "一般紙提袋、紙袋": {
+    "id": "paper-bag",
+    "en": "Paper carrier bag",
+    "aliases_zh": [
+      "一般紙提袋",
+      "紙袋"
+    ],
+    "aliases_en": []
+  },
+  "福隆便當紙盒": {
+    "id": "paper-lunch-box",
+    "en": "Fulong-style paper lunch box",
+    "aliases_zh": [],
+    "aliases_en": [
+      "Fulong railway lunch box"
+    ]
+  },
+  "便當紙盒、紙碗、紙餐盒": {
+    "id": "ntpc-paper-lunch-box-or-bowl",
+    "en": "Paper lunch box or bowl",
+    "aliases_zh": [
+      "便當紙盒",
+      "紙碗",
+      "紙餐盒"
+    ],
+    "aliases_en": [],
+    "also_ids": [
+      "paper-lunch-box",
+      "paper-bowl"
+    ]
+  },
+  "泡麵紙碗": {
+    "id": "ntpc-paper-instant-noodle-bowl",
+    "en": "Paper instant noodle bowl",
+    "aliases_zh": [],
+    "aliases_en": [
+      "ramen paper bowl"
+    ]
+  },
+  "飲料紙盒包、飲料包": {
+    "id": "ntpc-paper-drink-carton",
+    "en": "Paper drink carton",
+    "aliases_zh": [
+      "飲料紙盒包",
+      "飲料包"
+    ],
+    "aliases_en": [
+      "juice carton",
+      "beverage carton"
+    ],
+    "also_ids": [
+      "drink-carton"
+    ]
+  },
+  "飲料紙杯": {
+    "id": "paper-cup",
+    "en": "Paper drink cup",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "紙餐具": {
+    "id": "ntpc-paper-tableware",
+    "en": "Paper tableware",
+    "aliases_zh": [],
+    "aliases_en": [
+      "paper plates",
+      "paper cutlery"
+    ]
+  },
+  "紙容器": {
+    "id": "ntpc-paper-container",
+    "en": "Paper container",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "牛奶盒、新鮮屋": {
+    "id": "milk-carton",
+    "en": "Milk carton or gable-top carton",
+    "aliases_zh": [
+      "牛奶盒",
+      "新鮮屋"
+    ],
+    "aliases_en": []
+  },
+  "鋁箔包": {
+    "id": "drink-carton",
+    "en": "Foil-lined beverage carton",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "玻璃鍋蓋": {
+    "id": "ntpc-glass-pot-lid",
+    "en": "Glass pot lid",
+    "aliases_zh": [],
+    "aliases_en": [
+      "glass saucepan lid"
+    ]
+  },
+  "蠟燭玻璃罐": {
+    "id": "glass-candle-jar",
+    "en": "Glass candle jar",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "調味罐": {
+    "id": "ntpc-seasoning-jar",
+    "en": "Seasoning jar",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "煤油燈(玻璃)": {
+    "id": "ntpc-glass-kerosene-lamp",
+    "en": "Glass kerosene lamp",
+    "aliases_zh": [],
+    "aliases_en": [
+      "glass oil lamp"
+    ]
+  },
+  "魚缸": {
+    "id": "glass-aquarium",
+    "en": "Glass aquarium",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "玻璃桌墊": {
+    "id": "ntpc-glass-tabletop-protector",
+    "en": "Glass tabletop protector",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "隔熱玻璃": {
+    "id": "ntpc-heat-insulating-glass",
+    "en": "Heat-insulating glass",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "康寧鍋(玻璃鍋)": {
+    "id": "glass-cooking-pot",
+    "en": "Glass cookware",
+    "aliases_zh": [],
+    "aliases_en": [
+      "Corning glass pot"
+    ]
+  },
+  "醬菜瓶": {
+    "id": "glass-jar",
+    "en": "Glass pickle jar",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "醬料罐": {
+    "id": "glass-sauce-bottle",
+    "en": "Glass sauce jar",
+    "aliases_zh": [],
+    "aliases_en": [
+      "condiment jar"
+    ]
+  },
+  "橄欖油罐": {
+    "id": "glass-oil-bottle",
+    "en": "Glass olive oil bottle",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "酒玻璃瓶、酒瓶": {
+    "id": "glass-bottle",
+    "en": "Glass alcohol bottle",
+    "aliases_zh": [
+      "酒玻璃瓶",
+      "酒瓶"
+    ],
+    "aliases_en": [
+      "glass beer bottle",
+      "glass wine bottle"
+    ]
+  },
+  "香水玻璃瓶": {
+    "id": "perfume-glass-bottle",
+    "en": "Glass perfume bottle",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "玻璃容器": {
+    "id": "ntpc-glass-container",
+    "en": "Glass container",
+    "aliases_zh": [],
+    "aliases_en": [
+      "glass packaging container"
+    ]
+  },
+  "玻璃保鮮盒": {
+    "id": "glass-food-container",
+    "en": "Glass food storage container",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "玻璃奶瓶": {
+    "id": "glass-baby-bottle",
+    "en": "Glass baby bottle",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "果醬罐": {
+    "id": "glass-jar",
+    "en": "Glass jam jar",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "鐵櫃": {
+    "id": "ntpc-steel-cabinet",
+    "en": "Steel cabinet",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "鋁梯": {
+    "id": "ntpc-aluminum-ladder",
+    "en": "Aluminum ladder",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "鐵製桌椅、鐵桌、鐵椅": {
+    "id": "ntpc-steel-table-or-chair",
+    "en": "Steel table or chair",
+    "aliases_zh": [
+      "鐵製桌椅",
+      "鐵桌",
+      "鐵椅"
+    ],
+    "aliases_en": [
+      "metal desk",
+      "iron chair"
+    ]
+  },
+  "腳踏車、自行車": {
+    "id": "bicycle",
+    "en": "Bicycle",
+    "aliases_zh": [
+      "腳踏車",
+      "自行車"
+    ],
+    "aliases_en": []
+  },
+  "水龍頭": {
+    "id": "ntpc-faucet",
+    "en": "Faucet",
+    "aliases_zh": [],
+    "aliases_en": [
+      "water tap"
+    ]
+  },
+  "助行器": {
+    "id": "ntpc-walking-frame",
+    "en": "Walking frame",
+    "aliases_zh": [],
+    "aliases_en": [
+      "walking aid",
+      "walker"
+    ]
+  },
+  "彩色筆、奇異筆、麥克筆、白板筆金屬外殼筆桿": {
+    "id": "ntpc-metal-marker-barrel",
+    "en": "Metal marker barrel",
+    "aliases_zh": [
+      "彩色筆",
+      "奇異筆",
+      "麥克筆",
+      "白板筆金屬外殼筆桿"
+    ],
+    "aliases_en": []
+  },
+  "啞鈴": {
+    "id": "ntpc-dumbbell",
+    "en": "Dumbbell",
+    "aliases_zh": [],
+    "aliases_en": [
+      "hand weight"
+    ]
+  },
+  "鐵製防潮箱": {
+    "id": "ntpc-steel-dry-cabinet",
+    "en": "Steel dry cabinet",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "鐵製寵物籠、鐵籠": {
+    "id": "ntpc-metal-pet-cage",
+    "en": "Metal pet cage",
+    "aliases_zh": [
+      "鐵製寵物籠",
+      "鐵籠"
+    ],
+    "aliases_en": []
+  },
+  "包銅線電線、包銅電線": {
+    "id": "ntpc-copper-core-electrical-wire",
+    "en": "Copper-core electrical wire",
+    "aliases_zh": [
+      "包銅線電線",
+      "包銅電線"
+    ],
+    "aliases_en": [
+      "copper electrical cable"
+    ]
+  },
+  "金屬柄掃把、金屬柄拖把、金屬柄地板刷、金屬柄玻璃刷、金屬柄浴室刷": {
+    "id": "ntpc-metal-handled-broom-mop-or-cleaning-brush",
+    "en": "Metal-handled broom, mop or cleaning brush",
+    "aliases_zh": [
+      "金屬柄掃把",
+      "金屬柄拖把",
+      "金屬柄地板刷",
+      "金屬柄玻璃刷",
+      "金屬柄浴室刷"
+    ],
+    "aliases_en": []
+  },
+  "金屬釘書機": {
+    "id": "ntpc-metal-stapler",
+    "en": "Metal stapler",
+    "aliases_zh": [],
+    "aliases_en": [
+      "steel stapler"
+    ]
+  },
+  "鐵鍋": {
+    "id": "ntpc-iron-cooking-pot",
+    "en": "Iron cooking pot",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "鐵箱": {
+    "id": "ntpc-metal-box",
+    "en": "Metal box",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "鐵製鉛筆盒": {
+    "id": "ntpc-metal-pencil-case",
+    "en": "Metal pencil case",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "鐵絲、鐵條、鐵鍊、鐵塊、鐵杯": {
+    "id": "ntpc-iron-wire-bar-chain-block-or-cup",
+    "en": "Iron wire, bar, chain, block or cup",
+    "aliases_zh": [
+      "鐵絲",
+      "鐵條",
+      "鐵鍊",
+      "鐵塊",
+      "鐵杯"
+    ],
+    "aliases_en": []
+  },
+  "鐵棍": {
+    "id": "ntpc-iron-rod",
+    "en": "Iron rod",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "鐵叉子": {
+    "id": "metal-fork",
+    "en": "Steel fork",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "寵物指甲剪": {
+    "id": "ntpc-pet-nail-clippers",
+    "en": "Pet nail clippers",
+    "aliases_zh": [],
+    "aliases_en": [
+      "animal claw clippers"
+    ]
+  },
+  "鎖頭": {
+    "id": "ntpc-padlock",
+    "en": "Padlock",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "舊門把手": {
+    "id": "ntpc-door-handle",
+    "en": "Door handle",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "韓國烤盤": {
+    "id": "ntpc-korean-barbecue-grill-pan",
+    "en": "Korean barbecue grill pan",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "壓力鍋/快鍋": {
+    "id": "ntpc-stovetop-pressure-cooker",
+    "en": "Stovetop pressure cooker",
+    "aliases_zh": [
+      "壓力鍋",
+      "快鍋"
+    ],
+    "aliases_en": [
+      "pressure pan"
+    ]
+  },
+  "鋁鍋": {
+    "id": "aluminum-pot",
+    "en": "Aluminum pot",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "鋁盆": {
+    "id": "aluminum-basin",
+    "en": "Aluminum basin",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "摩卡咖啡壺": {
+    "id": "ntpc-stovetop-moka-pot",
+    "en": "Stovetop moka pot",
+    "aliases_zh": [],
+    "aliases_en": [
+      "moka coffee pot",
+      "stovetop espresso maker"
+    ]
+  },
+  "銅鍋": {
+    "id": "copper-pot",
+    "en": "Copper pot",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "銅線電線": {
+    "id": "ntpc-copper-electrical-wire",
+    "en": "Copper electrical wire",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "金屬樂器": {
+    "id": "ntpc-metal-musical-instrument",
+    "en": "Metal musical instrument",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "金屬蒸籠": {
+    "id": "ntpc-metal-steamer-basket",
+    "en": "Metal steamer basket",
+    "aliases_zh": [],
+    "aliases_en": [
+      "metal steaming basket"
+    ]
+  },
+  "金屬網球拍": {
+    "id": "ntpc-metal-tennis-racket",
+    "en": "Metal tennis racket",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "菜刀刀身": {
+    "id": "ntpc-kitchen-knife-blade",
+    "en": "Kitchen knife blade",
+    "aliases_zh": [],
+    "aliases_en": [
+      "cleaver blade"
+    ]
+  },
+  "喇叭鎖": {
+    "id": "ntpc-knob-lock",
+    "en": "Knob lock",
+    "aliases_zh": [],
+    "aliases_en": [
+      "doorknob lock"
+    ]
+  },
+  "雪平鍋(鋁鍋)": {
+    "id": "ntpc-aluminum-yukihira-saucepan",
+    "en": "Aluminum yukihira saucepan",
+    "aliases_zh": [],
+    "aliases_en": [
+      "Japanese aluminum saucepan"
+    ]
+  },
+  "金屬晒衣桿": {
+    "id": "ntpc-metal-clothes-drying-pole",
+    "en": "Metal clothes drying pole",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "料理夾": {
+    "id": "metal-tongs",
+    "en": "Kitchen tongs",
+    "aliases_zh": [],
+    "aliases_en": [
+      "food tongs"
+    ]
+  },
+  "金屬雨傘骨架": {
+    "id": "umbrella-frame",
+    "en": "Metal umbrella frame",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "門鎖": {
+    "id": "ntpc-door-lock",
+    "en": "Door lock",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "金屬湯匙": {
+    "id": "metal-spoon",
+    "en": "Metal spoon",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "金屬剪刀": {
+    "id": "metal-scissors",
+    "en": "Metal scissors",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "咖啡不鏽鋼濾網": {
+    "id": "ntpc-stainless-steel-coffee-filter",
+    "en": "Stainless steel coffee filter",
+    "aliases_zh": [],
+    "aliases_en": [
+      "metal coffee dripper filter"
+    ]
+  },
+  "曬衣架": {
+    "id": "ntpc-clothes-drying-rack",
+    "en": "Clothes drying rack",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "金屬羽球拍": {
+    "id": "ntpc-metal-badminton-racket",
+    "en": "Metal badminton racket",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "生鐵鍋": {
+    "id": "cast-iron-pan",
+    "en": "Cast iron pan",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "卡式爐": {
+    "id": "ntpc-portable-butane-stove",
+    "en": "Portable butane stove",
+    "aliases_zh": [],
+    "aliases_en": [
+      "cassette gas stove",
+      "camping butane stove"
+    ]
+  },
+  "平底鍋": {
+    "id": "ntpc-frying-pan",
+    "en": "Frying pan",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "不鏽鋼密漏勺": {
+    "id": "steel-skimmer",
+    "en": "Stainless steel skimmer",
+    "aliases_zh": [],
+    "aliases_en": [
+      "mesh skimming spoon"
+    ]
+  },
+  "不銹鋼鍋": {
+    "id": "stainless-steel-pot",
+    "en": "Stainless steel pot",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "不銹鋼保鮮盒": {
+    "id": "steel-food-container",
+    "en": "Stainless steel food container",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "不沾鍋": {
+    "id": "nonstick-frying-pan",
+    "en": "Nonstick pan",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "金屬(不鏽鋼)保溫瓶、金屬(不鏽鋼)保溫杯": {
+    "id": "stainless-steel-flask",
+    "en": "Stainless steel vacuum flask or insulated cup",
+    "aliases_zh": [
+      "金屬(不鏽鋼)保溫瓶",
+      "金屬(不鏽鋼)保溫杯"
+    ],
+    "aliases_en": [],
+    "action": {
+      "action_kind": "pickup",
+      "pickup_stream": "recycling"
+    }
+  },
+  "養魚的氧氣瓶": {
+    "id": "ntpc-aquarium-oxygen-cylinder",
+    "en": "Aquarium oxygen cylinder",
+    "aliases_zh": [],
+    "aliases_en": [
+      "fish tank oxygen cartridge"
+    ]
+  },
+  "噴漆罐": {
+    "id": "ntpc-spray-paint-can",
+    "en": "Spray paint can",
+    "aliases_zh": [],
+    "aliases_en": [
+      "spray paint aerosol"
+    ]
+  },
+  "髮膠噴罐、髮膠噴霧、髮香噴霧": {
+    "id": "ntpc-aerosol-hairspray-can",
+    "en": "Aerosol hairspray can",
+    "aliases_zh": [
+      "髮膠噴罐",
+      "髮膠噴霧",
+      "髮香噴霧"
+    ],
+    "aliases_en": [
+      "hairspray aerosol"
+    ]
+  },
+  "殺蟲劑罐": {
+    "id": "ntpc-insecticide-aerosol-can",
+    "en": "Insecticide aerosol can",
+    "aliases_zh": [],
+    "aliases_en": [
+      "bug spray aerosol"
+    ]
+  },
+  "殺蟑劑罐": {
+    "id": "ntpc-cockroach-spray-can",
+    "en": "Cockroach spray can",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "卡式爐瓦斯罐、高壓瓶罐(家用)、卡式瓦斯罐(高壓容器)": {
+    "id": "ntpc-butane-cartridge-or-household-pressurized-canister",
+    "en": "Butane cartridge or household pressurized canister",
+    "aliases_zh": [
+      "卡式爐瓦斯罐",
+      "高壓瓶罐(家用)",
+      "卡式瓦斯罐(高壓容器)"
+    ],
+    "aliases_en": [
+      "portable stove gas canister",
+      "gas cartridge"
+    ]
+  },
+  "罐頭": {
+    "id": "steel-food-can",
+    "en": "Food can",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "鐵罐": {
+    "id": "ntpc-steel-can",
+    "en": "Steel can",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "餅乾鐵罐、餅乾罐": {
+    "id": "steel-biscuit-tin",
+    "en": "Metal biscuit tin",
+    "aliases_zh": [
+      "餅乾鐵罐",
+      "餅乾罐"
+    ],
+    "aliases_en": []
+  },
+  "飲料鐵鋁罐": {
+    "id": "ntpc-steel-or-aluminum-drink-can",
+    "en": "Steel or aluminum drink can",
+    "aliases_zh": [],
+    "aliases_en": [
+      "beverage can",
+      "aluminium drinks can"
+    ]
+  },
+  "金屬蚊香罐": {
+    "id": "ntpc-metal-mosquito-coil-tin",
+    "en": "Metal mosquito coil tin",
+    "aliases_zh": [],
+    "aliases_en": [
+      "mosquito coil holder tin"
+    ]
+  },
+  "金屬茶葉罐": {
+    "id": "ntpc-metal-tea-tin",
+    "en": "Metal tea tin",
+    "aliases_zh": [],
+    "aliases_en": []
+  },
+  "油漆桶罐、油漆罐": {
+    "id": "ntpc-paint-can",
+    "en": "Paint can",
+    "aliases_zh": [
+      "油漆桶罐",
+      "油漆罐"
+    ],
+    "aliases_en": [
+      "empty paint tin"
+    ]
+  },
+  "易拉罐、易開罐、鋁罐": {
+    "id": "aluminum-can",
+    "en": "Aluminum pull-tab can",
+    "aliases_zh": [
+      "易拉罐",
+      "易開罐",
+      "鋁罐"
+    ],
+    "aliases_en": []
+  },
+  "奶粉鐵罐、奶粉罐": {
+    "id": "milk-powder-tin",
+    "en": "Milk powder tin",
+    "aliases_zh": [
+      "奶粉鐵罐",
+      "奶粉罐"
+    ],
+    "aliases_en": []
+  }
+}

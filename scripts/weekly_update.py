@@ -43,6 +43,8 @@ def steps():
         ("Municipal timetables", script("weekly_routes")),
         ("Clothing inventories", script("weekly_clothing")),
         ("Booking services and public notices", script("weekly_services")),
+        ("New Taipei recycling items and photos", script("weekly_recycling")),
+        ("New Taipei deployed photo cards", ["node", "scripts/weekly_recycling_browser.mjs"]),
         ("Catalogues and review dates", script("weekly_catalog")),
     ]
 

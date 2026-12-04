@@ -192,6 +192,8 @@ label = { zh-Hant-TW = "陶瓷碎片", en = "Ceramic fragments" }
 guidance = { zh-Hant-TW = "家戶陶瓷不進資源回收原料，包妥後交循線回收車另行收運。", en = "Wrap household ceramic fragments securely and hand them to the recycling crew for separate noncombustible waste collection." }
 source_url = "https://recycle.ntpc.gov.tw/Article/Index/category16"
 stream = "general"
+pickup_stream = "recycling"
+action = "trucks"
 items = ["ceramic-shards"]
 
 [[choice]]

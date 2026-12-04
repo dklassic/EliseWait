@@ -176,11 +176,16 @@ impl Registry {
             }
             if s.weekly == "reference" {
                 ensure!(
-                    s.adapter == "cns_readings"
-                        && access.automated == "permitted"
-                        && s.resources.len() == 2
-                        && s.resources.contains_key("unicode")
-                        && s.resources.contains_key("zhuyin"),
+                    match s.adapter.as_str() {
+                        "cns_readings" =>
+                            access.automated == "permitted"
+                                && s.resources.len() == 2
+                                && s.resources.contains_key("unicode")
+                                && s.resources.contains_key("zhuyin"),
+                        "new_taipei_recycling_items" =>
+                            s.resources.len() == 1 && s.resources.contains_key("lookup"),
+                        _ => false,
+                    },
                     "invalid weekly reference source {}",
                     s.id
                 );

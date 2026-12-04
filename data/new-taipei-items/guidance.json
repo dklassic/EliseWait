@@ -1,0 +1,552 @@
+{
+  "巨大垃圾，請於丟出前先與清潔隊約定時間收運。": {
+    "en": "Arrange bulky waste collection with the district cleaning team before putting the item outside.",
+    "stream": "bulky",
+    "action_kind": "booking",
+    "action_url": "https://hfas.ntpc.gov.tw/"
+  },
+  "為不可回收物品，請裝專用垃圾袋交給循線垃圾車。": {
+    "en": "Put the item in a designated city garbage bag and give it to the garbage truck.",
+    "stream": "general",
+    "action_kind": "pickup",
+    "pickup_stream": "general"
+  },
+  "一般垃圾": {
+    "en": "Treat this as general waste. Check the city's reuse conditions below.",
+    "stream": "general",
+    "action_kind": "pickup",
+    "pickup_stream": "general"
+  },
+  "廢金屬類，請妥善分類，交給清潔隊循線回收車。": {
+    "en": "Sort with scrap metal and give it to the recycling truck crew.",
+    "stream": "recycling",
+    "action_kind": "pickup",
+    "pickup_stream": "recycling"
+  },
+  "廢紙類，請妥善分類後，交給清潔隊循線回收車。": {
+    "en": "Sort with paper and give it to the recycling truck crew.",
+    "stream": "recycling",
+    "action_kind": "pickup",
+    "pickup_stream": "recycling"
+  },
+  "廢電子電器類，請妥善分類後，交給清潔隊循線回收車": {
+    "en": "Sort with discarded electrical appliances and give it to the recycling truck crew.",
+    "stream": "recycling",
+    "action_kind": "pickup",
+    "pickup_stream": "recycling"
+  },
+  "廢其他塑膠類，請排空內容物並妥善分類，交給清潔隊循線回收車。": {
+    "en": "Empty it, sort with other recyclable plastics and give it to the recycling truck crew.",
+    "stream": "recycling",
+    "action_kind": "pickup",
+    "pickup_stream": "recycling"
+  },
+  "為裝潢廢棄物，應由施工廠商或合格的清除業者進行清除。": {
+    "en": "Have the renovation contractor or a licensed waste hauler remove this construction waste.",
+    "stream": "check",
+    "action_kind": "consult",
+    "action_url": "https://wcds.moenv.gov.tw/WCDS/default.aspx"
+  },
+  "廢資訊物品類，請妥善分類後，交給清潔隊循線回收車。": {
+    "en": "Sort with discarded computer and electronic equipment and give it to the recycling truck crew.",
+    "stream": "recycling",
+    "action_kind": "pickup",
+    "pickup_stream": "recycling"
+  },
+  "為不可回收物品，請將嘔吐物以吸水性材質吸附，再丟入夾鏈袋或塑膠袋包妥避免液體噴濺，並使用專用垃圾袋盛裝後交付循線垃圾車。": {
+    "en": "Absorb the liquid, then seal the material in a zipper bag or wrap it in a plastic bag to prevent splashing. Put it in a designated city garbage bag and give it to the garbage truck.",
+    "stream": "general",
+    "action_kind": "pickup",
+    "pickup_stream": "general"
+  },
+  "為逆向回收物，請優先交由生產或販賣業者逆向回收或自行洽詢清除業者清除。": {
+    "en": "Ask the manufacturer or retailer to take it back first. Alternatively, arrange removal with a waste hauler.",
+    "stream": "check",
+    "action_kind": "dropoff"
+  },
+  "廢金屬容器類，請排空內容物，簡易清潔並妥善分類，交給清潔隊循線回收車。": {
+    "en": "Empty and rinse the metal container. Sort it and give it to the recycling truck crew.",
+    "stream": "recycling",
+    "action_kind": "pickup",
+    "pickup_stream": "recycling"
+  },
+  "為逆向回收物，非公告應回收物，請交由機車行、生產或販賣業者逆向回收。": {
+    "en": "Return the exhaust pipe to a motorcycle shop, manufacturer or retailer. It falls outside the mandatory recycling program.",
+    "stream": "check",
+    "action_kind": "dropoff"
+  },
+  "廢電子電器類，請妥善分類後，交給清潔隊循線回收車。": {
+    "en": "Sort with discarded electrical appliances and give it to the recycling truck crew.",
+    "stream": "recycling",
+    "action_kind": "pickup",
+    "pickup_stream": "recycling"
+  },
+  "為不可回收物品亦無法焚化，請優先二手再利用、二手家具拍賣或洽詢本局幸福小站是否有媒合需求。如無法再利用，請自行委託合格的清除業者清運處理。": {
+    "en": "This item cannot be recycled or incinerated. Try second-hand use or sale, or ask the city's Happiness Station about matching it to a recipient. If reuse is impossible, hire a licensed hauler.",
+    "stream": "check",
+    "action_kind": "consult",
+    "action_url": "https://blessedsta.ntpc.gov.tw/"
+  },
+  "廢其他塑膠類，請妥善分類，交給清潔隊循線回收車。": {
+    "en": "Sort with other recyclable plastics and give it to the recycling truck crew.",
+    "stream": "recycling",
+    "action_kind": "pickup",
+    "pickup_stream": "recycling"
+  },
+  "廚餘，請瀝乾水分後交付循線垃圾車廚餘桶。": {
+    "en": "Drain off liquid and put the scraps in the food waste bin on the garbage truck.",
+    "stream": "food",
+    "action_kind": "pickup",
+    "pickup_stream": "food"
+  },
+  "為逆向回收物，非公告應回收物，請洽詢領取砂包之原單位進行回收處理。": {
+    "en": "Contact the organization that issued the flood sandbag to return it. It falls outside the mandatory recycling program.",
+    "stream": "check",
+    "action_kind": "dropoff"
+  },
+  "為不可回收物品，建議可重複使用或贈與需要的人再次使用，內容物(吸水樹脂)請少量分批排出，並使用專用垃圾袋盛裝後交付垃圾車。": {
+    "en": "Reuse it or pass it on if possible. For disposal, put the absorbent filling out in small batches in designated city garbage bags for the garbage truck.",
+    "stream": "general",
+    "action_kind": "pickup",
+    "pickup_stream": "general"
+  },
+  "為不可回收物品，但因不可焚化，請妥善包裝後交給循線回收車。": {
+    "en": "Wrap it securely and hand it to the recycling truck crew as noncombustible waste. The city classifies this item as nonrecyclable.",
+    "stream": "general",
+    "action_kind": "pickup",
+    "pickup_stream": "recycling"
+  },
+  "為事業廢棄物，請自行委託合法的清除處理業者清運處理。": {
+    "en": "Commission a licensed waste collection or treatment operator to handle this business waste.",
+    "stream": "check",
+    "action_kind": "consult",
+    "action_url": "https://wcds.moenv.gov.tw/WCDS/default.aspx"
+  },
+  "為不可回收物品，裝專用垃圾袋交給循線垃圾車": {
+    "en": "Put the item in a designated city garbage bag and give it to the garbage truck.",
+    "stream": "general",
+    "action_kind": "pickup",
+    "pickup_stream": "general"
+  },
+  "廢金屬類，但因體積較大，請於丟出前先與清潔隊約定時間收運。": {
+    "en": "Book collection with the district cleaning team before putting this bulky scrap metal outside.",
+    "stream": "recycling",
+    "action_kind": "booking",
+    "action_url": "https://hfas.ntpc.gov.tw/"
+  },
+  "陶瓷類，為不可回收物品，但因無法焚化，妥善包裝後交給循線回收車。": {
+    "en": "Wrap ceramics securely and hand them to the recycling truck crew. The city classifies them as nonrecyclable, noncombustible waste.",
+    "stream": "general",
+    "action_kind": "pickup",
+    "pickup_stream": "recycling"
+  },
+  "廢紙容器，請排空內容物，簡易清潔與壓扁後交給清潔隊循線回收車": {
+    "en": "Empty, rinse and flatten the paper container. Give it to the recycling truck crew.",
+    "stream": "recycling",
+    "action_kind": "pickup",
+    "pickup_stream": "recycling"
+  },
+  "廢金屬類，請妥善分類，交給循線回收車": {
+    "en": "Sort with scrap metal and give it to the recycling truck crew.",
+    "stream": "recycling",
+    "action_kind": "pickup",
+    "pickup_stream": "recycling"
+  },
+  "廢塑膠瓶罐容器類，請簡易清潔後，交給清潔隊循線回收車。": {
+    "en": "Rinse the plastic bottle or jar and give it to the recycling truck crew.",
+    "stream": "recycling",
+    "action_kind": "pickup",
+    "pickup_stream": "recycling"
+  },
+  "廢紙容器類，請排空內容物，簡易清潔與壓扁後交給清潔隊循線回收車。": {
+    "en": "Empty, rinse and flatten the paper container. Give it to the recycling truck crew.",
+    "stream": "recycling",
+    "action_kind": "pickup",
+    "pickup_stream": "recycling"
+  },
+  "為一般垃圾，不可回收物品，請裝專用垃圾袋交給循線垃圾車": {
+    "en": "Put the item in a designated city garbage bag and give it to the garbage truck.",
+    "stream": "general",
+    "action_kind": "pickup",
+    "pickup_stream": "general"
+  },
+  "為逆向回收物，非公告應回收物，請交由生產或販賣業者逆向回收，或是二手再利用。": {
+    "en": "Return it to the producer or retailer, or pass it on for reuse. It falls outside the mandatory recycling program.",
+    "stream": "check",
+    "action_kind": "dropoff"
+  },
+  "為一般垃圾，不可回收物品，請裝專用垃圾袋交給循線垃圾車。": {
+    "en": "Put the item in a designated city garbage bag and give it to the garbage truck.",
+    "stream": "general",
+    "action_kind": "pickup",
+    "pickup_stream": "general"
+  },
+  "為大型電子電器類，優先交由經銷商逆向回收，如非汰換新機可電洽清潔隊約定收運時間。": {
+    "en": "Use retailer take-back when replacing a large appliance. If you are disposing of it without buying a replacement, call the district cleaning team to arrange collection.",
+    "stream": "recycling",
+    "action_kind": "consult",
+    "pickup_stream": null,
+    "steps": [],
+    "action_url": "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpCp.aspx?ddsPageID=CONTACT"
+  },
+  "廢玻璃類，請妥善包裝防穿破，再交給清潔隊循線回收車。": {
+    "en": "Use puncture-resistant wrapping for the glass. Hand it directly to the recycling truck crew.",
+    "stream": "recycling",
+    "action_kind": "pickup",
+    "pickup_stream": "recycling"
+  },
+  "為不可回收物，建議您提供給有需要的親朋好友二手再利用": {
+    "en": "The city recommends passing this nonrecyclable material to someone who can use it.",
+    "stream": "check",
+    "action_kind": "consult",
+    "pickup_stream": null,
+    "steps": [],
+    "action_url": "https://recycle.ntpc.gov.tw/Article/Index/category16"
+  },
+  "工地安全帽若為家戶產生，則為廢其他塑膠類，請妥善分類，交給清潔隊循線回收車。": {
+    "en": "For a household hard hat, sort it with other recyclable plastics and give it to the recycling truck crew.",
+    "stream": "recycling",
+    "action_kind": "pickup",
+    "pickup_stream": "recycling"
+  },
+  "為一般垃圾，為不可回收物品，請裝專用垃圾袋交給循線垃圾車或建議您提供給有需要的親朋好友二手再利用。": {
+    "en": "Pass it on for reuse or put it in a designated city garbage bag for the garbage truck.",
+    "stream": "general",
+    "action_kind": "pickup",
+    "pickup_stream": "general"
+  },
+  "為不可回收物品，請使用完畢或排空內容物，倘若未使用完畢，請以吸水性報紙、布等材質吸收，妥善防破防漏包裝後，裝專用垃圾袋交給循線垃圾車。": {
+    "en": "Use up or empty the contents first. Absorb any remainder in newspaper or cloth, wrap to prevent breaks and leaks, and put it in a designated city garbage bag for the garbage truck.",
+    "stream": "general",
+    "action_kind": "pickup",
+    "pickup_stream": "general"
+  },
+  "為逆向回收物，非公告應回收物，請交由生產或販賣業者逆向回收。": {
+    "en": "Return this item through the manufacturer or retailer. It falls outside the mandatory recycling program. See the item-specific instructions for other handoff options.",
+    "stream": "check",
+    "action_kind": "dropoff"
+  },
+  "廢塑膠瓶罐容器類，請簡易清潔與壓扁後，交給清潔隊循線回收車。": {
+    "en": "Rinse and flatten the plastic bottle or jar. Give it to the recycling truck crew.",
+    "stream": "recycling",
+    "action_kind": "pickup",
+    "pickup_stream": "recycling"
+  },
+  "為一般垃圾，不可回收物品，請裝專用垃圾袋交給循線垃圾車，惟若確認有回收標誌或可回收材質部分經現場人員判定後即可回收。": {
+    "en": "Put it in a designated city garbage bag for the garbage truck. The crew may accept marked items or recyclable parts after inspection.",
+    "stream": "general",
+    "action_kind": "consult",
+    "pickup_stream": null,
+    "steps": [],
+    "action_url": "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpCp.aspx?ddsPageID=CONTACT"
+  },
+  "為不可回收物品，裝專用垃圾袋交給循線垃圾車。": {
+    "en": "Put the item in a designated city garbage bag and give it to the garbage truck.",
+    "stream": "general",
+    "action_kind": "pickup",
+    "pickup_stream": "general"
+  },
+  "其他廢塑膠類，請妥善分類後，交給清潔隊循線回收車。": {
+    "en": "Sort with other recyclable plastics and give it to the recycling truck crew.",
+    "stream": "recycling",
+    "action_kind": "pickup",
+    "pickup_stream": "recycling"
+  },
+  "廢照明光源類，請妥善防破包裝後，分開單獨交付清潔隊循線回收車。": {
+    "en": "Protect the light source against breakage and hand it separately to the recycling truck crew.",
+    "stream": "recycling",
+    "action_kind": "pickup",
+    "pickup_stream": "recycling"
+  },
+  "為不可回收物品，請裝專用垃圾袋交給循線垃圾車，若單一物件大小超過25公升，免用專用垃圾袋，直接丟垃圾車，若體積較大，請於丟出前先與清潔隊約定時間收運。": {
+    "en": "Use a designated city garbage bag for the garbage truck. An individual item over 25 L may go directly to the truck without a bag. For a bulky item, book with the team before putting it out.",
+    "stream": "general",
+    "action_kind": "consult",
+    "pickup_stream": null,
+    "steps": [],
+    "action_url": "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpCp.aspx?ddsPageID=CONTACT"
+  },
+  "為不可回收物品，裝專用垃圾袋交給循線垃圾車，惟若確認有回收標誌或可回收材質部分經現場人員判定後即可回收。": {
+    "en": "Put it in a designated city garbage bag for the garbage truck. The crew may accept marked items or recyclable parts after inspection.",
+    "stream": "general",
+    "action_kind": "consult",
+    "pickup_stream": null,
+    "steps": [],
+    "action_url": "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpCp.aspx?ddsPageID=CONTACT"
+  },
+  "廢發泡塑膠類(泡粒)，請清潔後，妥善分類以乾淨袋子盛裝，分開單獨交付清潔隊循線回收車。": {
+    "en": "Clean the foam, collect it in a clean bag and give it separately to the recycling truck crew.",
+    "stream": "recycling",
+    "action_kind": "pickup",
+    "pickup_stream": "recycling"
+  },
+  "廢乾淨塑膠袋類，請確認乾淨無髒污後打包，妥善分類，分開單獨交付清潔隊循線回收車。": {
+    "en": "Check that the bags are clean and free of residue. Bundle them and hand them separately to the recycling truck crew.",
+    "stream": "recycling",
+    "action_kind": "pickup",
+    "pickup_stream": "recycling"
+  },
+  "廢農藥容器類，請妥善分類，並排空內容物，單獨交給清潔隊循線回收車。": {
+    "en": "Empty the pesticide container, sort it and hand it separately to the recycling truck crew.",
+    "stream": "recycling",
+    "action_kind": "pickup",
+    "pickup_stream": "recycling"
+  },
+  "廢玻璃類，請妥善包裝防穿破，再交給清潔隊循線回收車，若為大型玻璃，請另外與清潔隊預約收運。": {
+    "en": "Wrap the glass against breakage and punctures and give it to the recycling truck crew. Book separately with the district cleaning team for large glass.",
+    "stream": "recycling",
+    "action_kind": "consult",
+    "pickup_stream": null,
+    "steps": [],
+    "action_url": "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpCp.aspx?ddsPageID=CONTACT"
+  },
+  "為不可回收物品，請裝專用垃圾袋交給循線垃圾車，丟棄前將電池取出，交給清潔隊循線回收車。惟若確認有回收標誌或可回收材質部分經現場人員判定後即可回收。": {
+    "en": "Remove the battery and hand it separately to the recycling crew. Put the fan body in a designated city garbage bag for the garbage truck. The recycling crew may accept marked items or recyclable parts after inspection.",
+    "stream": "general",
+    "action_kind": "components",
+    "steps": [
+      {
+        "label": {
+          "zh-Hant-TW": "扇身裝專用垃圾袋交垃圾車",
+          "en": "Fan body in a designated garbage bag for the garbage truck"
+        },
+        "action_kind": "pickup",
+        "pickup_stream": "general"
+      },
+      {
+        "label": {
+          "zh-Hant-TW": "取出的電池單獨交資源回收車",
+          "en": "Removed battery, handed separately to the recycling truck"
+        },
+        "action_kind": "pickup",
+        "pickup_stream": "recycling"
+      }
+    ]
+  },
+  "為不可回收物，建議您提供給需要的親朋好友二手再利用或裝專用垃圾袋交給循線垃圾車。": {
+    "en": "Pass it on for reuse or put it in a designated city garbage bag for the garbage truck.",
+    "stream": "general",
+    "action_kind": "pickup",
+    "pickup_stream": "general"
+  },
+  "為不可回收物品，請裝專用垃圾袋交給循線垃圾車。惟若確認有回收標誌或可回收材質部分經現場人員判定後即可回收。": {
+    "en": "Put it in a designated city garbage bag for the garbage truck. The crew may accept marked items or recyclable parts after inspection.",
+    "stream": "general",
+    "action_kind": "consult",
+    "pickup_stream": null,
+    "steps": [],
+    "action_url": "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpCp.aspx?ddsPageID=CONTACT"
+  },
+  "為不可回收物亦無法焚化，建議您提供給有需要的親朋好友二手再利用": {
+    "en": "The item cannot be recycled or incinerated. The city recommends passing it to someone who can use it.",
+    "stream": "check",
+    "action_kind": "consult",
+    "pickup_stream": null,
+    "steps": [],
+    "action_url": "https://recycle.ntpc.gov.tw/Article/Index/category16"
+  },
+  "為不可回收物，建議可重複使用或贈與需要的人再次使用，倘少量可用專用垃圾袋盛裝後交付垃圾車。": {
+    "en": "Reuse it or give it to someone who can use it. Small amounts may go in designated city garbage bags for the garbage truck.",
+    "stream": "general",
+    "action_kind": "pickup",
+    "pickup_stream": "general"
+  },
+  "廢發泡塑膠類，請清潔後，妥善分類，分開單獨交付清潔隊循線回收車。": {
+    "en": "Clean the foam and deliver it separately to the recycling truck crew.",
+    "stream": "recycling",
+    "action_kind": "pickup",
+    "pickup_stream": "recycling"
+  },
+  "廢其他塑膠類，請排空內容物，簡易清潔並妥善分類，交給清潔隊循線回收車。": {
+    "en": "Empty and rinse the plastic, sort it, and give it to the recycling truck crew.",
+    "stream": "recycling",
+    "action_kind": "pickup",
+    "pickup_stream": "recycling"
+  },
+  "廢其他塑膠類，請裁切於30公分並妥善分類，交給清潔隊循線回收車。": {
+    "en": "Cut the plastic pipe into 30 cm lengths, sort it, and hand it to the recycling truck crew.",
+    "stream": "recycling",
+    "action_kind": "pickup",
+    "pickup_stream": "recycling"
+  },
+  "為逆向回收物，請交由生產或販賣業者逆向回收。": {
+    "en": "Return the battery to the producer or retailer for take-back.",
+    "stream": "check",
+    "action_kind": "dropoff"
+  },
+  "為逆向回收物，非公告應回收物，可至內政部消防署或消防局網站查詢「本市滅火器性能檢查及藥劑更換充填作業專業廠商查專區」，委託其實施滅火器性能檢查、藥劑更換充填或回收作業。": {
+    "en": "Use the fire department's list of licensed extinguisher service providers to arrange inspection, refill or recycling.",
+    "stream": "check",
+    "action_kind": "dropoff",
+    "action_url": "https://www.fire.ntpc.gov.tw/PageDoc/Detail?fid=361&id=2343"
+  },
+  "為有害垃圾，非公告應回收物，請以吸水性報紙、布等材質吸收後，妥善防破防漏包裝並標示，裝專用垃圾袋給循線垃圾車。": {
+    "en": "Absorb the household waste in newspaper or cloth. Wrap against punctures and leaks, label it, and put it in a designated city garbage bag for the garbage truck. For large quantities, follow the return or licensed disposal instructions.",
+    "stream": "general",
+    "action_kind": "pickup",
+    "pickup_stream": "general"
+  },
+  "為有害垃圾，請使用完畢或排空內容物，空瓶經簡易清潔並妥善分類，交給清潔隊回收。": {
+    "en": "Use up or empty the hazardous contents first. Rinse and sort the empty container for the recycling crew. See the item-specific instructions for residue that will not come out.",
+    "stream": "general",
+    "action_kind": "pickup",
+    "pickup_stream": "recycling"
+  },
+  "為有害物質，非公告應回收物，請妥善防破防漏包裝並標示後交給清潔隊循線回收車。": {
+    "en": "Wrap against breakage and leaks, label the package, and hand it to the recycling truck crew as hazardous material.",
+    "stream": "general",
+    "action_kind": "pickup",
+    "pickup_stream": "recycling"
+  },
+  "家戶排出巨大垃圾，請於丟出前先與清潔隊約定時間收運。": {
+    "en": "Book household bulky waste collection with the district cleaning team before putting it out.",
+    "stream": "bulky",
+    "action_kind": "booking",
+    "action_url": "https://hfas.ntpc.gov.tw/"
+  },
+  "請優先交由生產或販賣業者逆向回收，如須交付清潔隊，請於丟出前先與清潔隊約定時間收運。": {
+    "en": "Ask the producer or retailer to take it back first. If using municipal collection, book with the district cleaning team before putting it out.",
+    "stream": "bulky",
+    "action_kind": "booking",
+    "action_url": "https://hfas.ntpc.gov.tw/"
+  },
+  "為不可回收物品，請確認熄滅並混水浸泡，裝專用垃圾袋交給循線垃圾車。": {
+    "en": "Verify that the material is fully extinguished and soak it in water. Use a designated city garbage bag for the garbage truck.",
+    "stream": "general",
+    "action_kind": "pickup",
+    "pickup_stream": "general"
+  },
+  "為不可回收物品，若有焚燒，請適度澆水、維持濕潤狀態，裝專用垃圾袋交給循線垃圾車。": {
+    "en": "If burned, wet the material and keep it damp. Put it in a designated city garbage bag for the garbage truck.",
+    "stream": "general",
+    "action_kind": "pickup",
+    "pickup_stream": "general"
+  },
+  "為不可回收物品，請裝專用垃圾袋交給循線垃圾車，惟若確認有回收標誌或可回收材質部分經現場人員判定後即可回收。": {
+    "en": "Put it in a designated city garbage bag for the garbage truck. The crew may accept marked items or recyclable parts after inspection.",
+    "stream": "general",
+    "action_kind": "consult",
+    "pickup_stream": null,
+    "steps": [],
+    "action_url": "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpCp.aspx?ddsPageID=CONTACT"
+  },
+  "廢光碟片類，請妥善分類後，交給清潔隊循線回收車。": {
+    "en": "Sort with discarded optical discs and give it to the recycling truck crew.",
+    "stream": "recycling",
+    "action_kind": "pickup",
+    "pickup_stream": "recycling"
+  },
+  "廢食用油類，請用容器裝妥，交給清潔隊循線回收車。": {
+    "en": "Secure the used cooking oil in a container and hand it to the recycling truck crew.",
+    "stream": "recycling",
+    "action_kind": "pickup",
+    "pickup_stream": "recycling"
+  },
+  "廚餘，請混水後交付循線垃圾車廚餘桶。": {
+    "en": "Mix the food with water and put it in the food waste bin on the garbage truck.",
+    "stream": "food",
+    "action_kind": "pickup",
+    "pickup_stream": "food"
+  },
+  "廚餘，請瀝乾水分後，並裁切到10公分*10公分以下，交付循線垃圾車廚餘桶。": {
+    "en": "Drain it and cut it into pieces no larger than 10 by 10 cm before putting it in the food waste bin on the garbage truck.",
+    "stream": "food",
+    "action_kind": "pickup",
+    "pickup_stream": "food"
+  },
+  "廚餘，請瀝乾水分後，並裁切至10公分*10公分以下，交付循線垃圾車廚餘桶。": {
+    "en": "Drain it and cut it into pieces no larger than 10 by 10 cm before putting it in the food waste bin on the garbage truck.",
+    "stream": "food",
+    "action_kind": "pickup",
+    "pickup_stream": "food"
+  },
+  "舊衣類，清洗整理後，可送給慈善團體、投入本局核准的舊衣回收箱或是交給清潔隊循線回收車。損壞者為不可回收物品，裝專用垃圾袋交給循線垃圾車。": {
+    "en": "Wash and sort usable clothing. Give it to a charity, an approved used-clothing bin or the recycling truck. Put damaged clothing in a designated city garbage bag for the garbage truck.",
+    "stream": "recycling",
+    "action_kind": "pickup",
+    "pickup_stream": "recycling"
+  },
+  "廢食用油類，請用容器裝妥，交給清潔隊循線回收車": {
+    "en": "Secure the used cooking oil in a container and hand it to the recycling truck crew.",
+    "stream": "recycling",
+    "action_kind": "pickup",
+    "pickup_stream": "recycling"
+  },
+  "廢農藥容器類，農藥廢容器先以清水沖洗後倒出清洗液，如此重複清洗3次後，再晾乾拴緊瓶蓋，單獨分開交由清潔隊循線回收車、農會、回收商或農藥販售點回收，清洗液則可再噴灑於農地。": {
+    "en": "Rinse the empty pesticide container three times with clean water, pouring out each rinse. The city says the rinse water may be applied to the field. Air-dry, cap it tightly, and hand it over separately to the recycling truck, farmers' association, recycler or pesticide retailer.",
+    "stream": "recycling",
+    "action_kind": "pickup",
+    "pickup_stream": "recycling"
+  },
+  "民眾回收廢車，可透過「廢車回收一站通」平台，申辦車體回收及車牌報廢，並可於該平台下載報廢回收證明聯單。亦可經由應回收廢棄物回收業者協助回收。車輛已完成回收及報廢，汽車車齡達10年以上（含），機車車齡達7年以上（含），可申請廢車回收獎勵金。": {
+    "en": "Use the national vehicle recycling service to arrange vehicle and plate deregistration and download the recycling certificate, or contact an authorized recycler. After recycling and deregistration, cars at least 10 years old and motorcycles at least 7 years old may qualify for an incentive.",
+    "stream": "check",
+    "action_kind": "dropoff",
+    "action_url": "https://recyclecar.moenv.gov.tw/people/RecycleProcess.aspx"
+  },
+  "廢潤滑油類，請優先交由機車行、汽車維修廠及加油站等所設置之廢潤滑油回收站進行回收。": {
+    "en": "Take used motor oil to a collection point at a motorcycle shop, auto repair shop or petrol station.",
+    "stream": "check",
+    "action_kind": "dropoff",
+    "action_url": "https://recycle.ntpc.gov.tw/Article/Content/93a7a7d3922b4007b818e23ed3ad8d6c"
+  },
+  "廢輪胎類，為機車維修業之廢棄物，請優先交由機車維修業妥善處理。": {
+    "en": "This tire is motorcycle repair waste. Give it to a motorcycle repair shop for disposal.",
+    "stream": "check",
+    "action_kind": "dropoff"
+  },
+  "廢輪胎類，請妥善分類後，交給清潔隊循線回收車。": {
+    "en": "Sort the tire and give it to the recycling truck crew.",
+    "stream": "recycling",
+    "action_kind": "pickup",
+    "pickup_stream": "recycling"
+  },
+  "廢鉛蓄電池類，請交由生產或販賣業者逆向回收，或妥善分類後分開單獨交付清潔隊循線回收車。": {
+    "en": "Return the battery to the manufacturer or retailer, or sort it and hand it separately to the recycling truck crew.",
+    "stream": "recycling",
+    "action_kind": "pickup",
+    "pickup_stream": "recycling"
+  },
+  "廢乾電池類，請妥善分類後，分開單獨交付清潔隊循線回收車。": {
+    "en": "Sort the batteries and hand them separately to the recycling truck crew.",
+    "stream": "recycling",
+    "action_kind": "pickup",
+    "pickup_stream": "recycling"
+  },
+  "廢乾電池類，請妥善分類後，交給清潔隊循線回收車。": {
+    "en": "Sort the power bank with discarded batteries and hand it to the recycling truck crew.",
+    "stream": "recycling",
+    "action_kind": "pickup",
+    "pickup_stream": "recycling"
+  },
+  "廢其他塑膠類，惟可能易燃，請與其他資收物分開交給清潔隊循線回收車。": {
+    "en": "Keep this potentially flammable plastic item separate from other recyclables and hand it directly to the recycling truck crew.",
+    "stream": "recycling",
+    "action_kind": "pickup",
+    "pickup_stream": "recycling"
+  },
+  "廢其他塑膠類，惟高壓氣體可能易燃，回收前應先至空曠處將內容物排出，並與其他資收物分開交給清潔隊循線回收車。": {
+    "en": "The pressurized contents may be flammable. Follow the city's instructions to empty it outdoors in an open area before handing it separately to the recycling truck crew.",
+    "stream": "recycling",
+    "action_kind": "pickup",
+    "pickup_stream": "recycling"
+  },
+  "廢紙容器類，請排空內容物，簡易清潔與壓扁後，交給清潔隊循線回收車。": {
+    "en": "Empty, rinse and flatten the paper container. Give it to the recycling truck crew.",
+    "stream": "recycling",
+    "action_kind": "pickup",
+    "pickup_stream": "recycling"
+  },
+  "廢玻璃容器類，請排空內容物，簡易清洗後並妥善包裝，分開單獨交付清潔隊循線回收車。": {
+    "en": "Empty and rinse the glass container. Wrap it securely and give it separately to the recycling truck crew.",
+    "stream": "recycling",
+    "action_kind": "pickup",
+    "pickup_stream": "recycling"
+  },
+  "廢金屬容器類，惟高壓氣體可能易燃或高溫引爆，回收前應先至空曠處將內容物排出，並妥善分類，單獨交給清潔隊循線回收車。": {
+    "en": "The city warns that pressurized gas can ignite or explode when heated. Follow its instructions to empty the container outdoors in an open area and hand it separately to the recycling truck crew.",
+    "stream": "recycling",
+    "action_kind": "pickup",
+    "pickup_stream": "recycling"
+  }
+}

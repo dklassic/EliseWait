@@ -21,4 +21,5 @@ test("instructions preserve original wording and safely mark each mentioned type
   assert.deepEqual([...html.matchAll(/data-waste-type="([^"]+)"/g)].map(m => m[1]), ["food", "recycling", "general"]);
   assert.equal(html.replace(/<[^>]+>/g, ""), "Separate FOOD SCRAPS &lt;&amp;&gt; 資源回收物、一般垃圾。");
   assert.equal(wasteText("垃圾車 · trash truck"), "垃圾車 · trash truck");
+  assert.deepEqual([...wasteText("不可回收物").matchAll(/data-waste-type="([^"]+)"/g)].map(m => m[1]), ["general"]);
 });

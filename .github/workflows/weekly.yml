@@ -32,7 +32,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Install pinned geographic data readers
+      - name: Install pinned data and image readers
         run: python -m pip install -r scripts/weekly-requirements.txt
       - name: Update publisher data and validate the resident-facing bundle
         id: refresh

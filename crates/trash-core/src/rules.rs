@@ -80,6 +80,8 @@ pub struct Rule {
     pub guide_choice: Option<String>,
     #[serde(default)]
     pub listed: bool,
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub catalog: bool,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub district: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -95,12 +97,63 @@ pub struct Rule {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub condition_names: Option<Localized<String>>,
     pub stream: String,
+    /// Collection service when it differs from the material's disposal category.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub pickup_stream: Option<String>,
     pub instructions: Localized<String>,
     pub action_kind: String,
     pub action_url: String,
     pub source_url: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub official_status: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub official_category: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub official_category_en: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub source_name: Option<String>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub photos: Vec<CatalogPhoto>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub source_links: Vec<SourceLink>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub steps: Vec<HandoffStep>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub days: Vec<u8>,
+}
+
+#[derive(Clone, Debug, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct HandoffStep {
+    pub label: Localized<String>,
+    pub action_kind: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub pickup_stream: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub action_url: Option<String>,
+}
+
+#[derive(Clone, Debug, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct CatalogPhoto {
+    pub url: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub thumbnail: Option<String>,
+}
+
+#[derive(Clone, Debug, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct SourceLink {
+    pub label: String,
+    pub url: String,
+}
+
+pub fn is_pickup_stream(value: &str) -> bool {
+    matches!(value, "general" | "food" | "recycling")
+}
+
+fn valid_action(kind: &str) -> bool {
+    matches!(kind, "pickup" | "booking" | "dropoff" | "consult")
 }
 
 #[derive(Clone, Copy, Debug)]
@@ -150,13 +203,65 @@ impl RuleFile {
             if !matches!(
                 rule.stream.as_str(),
                 "general" | "food" | "recycling" | "bulky" | "check"
-            ) || !matches!(
-                rule.action_kind.as_str(),
-                "pickup" | "booking" | "dropoff" | "consult"
-            ) || !rule.action_url.starts_with("https://")
+            ) || !(rule.action_kind == "components" || valid_action(&rule.action_kind))
+                || !rule.action_url.starts_with("https://")
                 || !rule.source_url.starts_with("https://")
             {
                 return Err(invalid("invalid stream, handoff or source"));
+            }
+            if (rule.catalog && rule.action_kind == "pickup" && rule.pickup_stream.is_none())
+                || rule
+                    .pickup_stream
+                    .as_deref()
+                    .is_some_and(|s| rule.action_kind != "pickup" || !is_pickup_stream(s))
+            {
+                return Err(invalid("invalid pickup service"));
+            }
+            if rule.photos.iter().any(|p| {
+                !p.url.starts_with("https://")
+                    || p.thumbnail.as_deref().is_some_and(|path| {
+                        path.strip_prefix("./media/new-taipei/")
+                            .and_then(|name| name.strip_suffix(".jpg"))
+                            .is_none_or(|hash| {
+                                hash.is_empty() || !hash.bytes().all(|c| c.is_ascii_hexdigit())
+                            })
+                    })
+            }) || [
+                &rule.official_status,
+                &rule.official_category,
+                &rule.official_category_en,
+                &rule.source_name,
+            ]
+            .into_iter()
+            .flatten()
+            .any(|s| s.trim().is_empty())
+            {
+                return Err(invalid("invalid publisher metadata"));
+            }
+            if (rule.action_kind == "components") == rule.steps.is_empty()
+                || rule.steps.iter().any(|step| {
+                    !bilingual(&step.label)
+                        || !valid_action(&step.action_kind)
+                        || (step.action_kind == "pickup") != step.pickup_stream.is_some()
+                        || step
+                            .pickup_stream
+                            .as_deref()
+                            .is_some_and(|s| !is_pickup_stream(s))
+                        || step
+                            .action_url
+                            .as_deref()
+                            .is_some_and(|s| !s.starts_with("https://"))
+                })
+            {
+                return Err(invalid("invalid component handoff"));
+            }
+            let mut links = std::collections::BTreeSet::new();
+            if rule.source_links.iter().any(|link| {
+                link.label.trim().is_empty()
+                    || !link.url.starts_with("https://")
+                    || !links.insert(link.url.as_str())
+            }) {
+                return Err(invalid("invalid or repeated source link"));
             }
             let mut days = [false; 7];
             for &day in &rule.days {
@@ -221,6 +326,30 @@ impl Rule {
             return false;
         }
         let narrower_scope = self.district != broader.district || self.village != broader.village;
+        // A dated city catalog replaces the old citywide answer only in the
+        // same scope. Other conditions stay available until the resident chooses.
+        if !narrower_scope && self.catalog != broader.catalog {
+            if self.condition == broader.condition {
+                // A later municipal revision or temporary exception takes effect on its
+                // own dates even when the catalog still carries its earlier general advice.
+                let (catalog, prior) = if self.catalog {
+                    (self, broader)
+                } else {
+                    (broader, self)
+                };
+                if prior.effective_from > catalog.effective_from
+                    || prior
+                        .effective_to
+                        .is_some_and(|end| catalog.effective_to.is_none_or(|until| end < until))
+                {
+                    return !self.catalog;
+                }
+                return self.catalog;
+            }
+            return broader.condition.is_none()
+                && self.condition.is_some()
+                && self.condition.as_deref() == query.condition;
+        }
         if !narrower_scope && self.guide_choice.is_none() != broader.guide_choice.is_none() {
             // A publisher's applicable item rule takes precedence at the same locality,
             // including when the resident still needs to choose an item condition.

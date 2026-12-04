@@ -52,6 +52,8 @@ On your first visit, the dashboard shows Taipei. Select the map pin or place nam
 
 The same 246 household items are searchable in all 22 cities and counties. Browse by a material or item tag in English or Traditional Chinese, or select an item to see its verdict. Tag links show related items and guide sections for the selected jurisdiction. The detail explains which material, condition or township determined the result. Where municipal evidence runs out, the answer identifies the national reference and links to the local authority for handoff details. Unlisted items can still be sorted by following the local guide. [Municipal sorting survey](docs/municipal-sorting-survey.md) · [Municipal sorting guides](data/sorting-guides) · [Editable item dictionary](data/items)
 
+New Taipei also includes the city’s 970 published recycling entries, with English and Chinese instructions and reference photos. The city’s classification and the receiving service are shown separately. For example, an LED desk lamp is nonrecyclable and goes to the recycling truck for separate collection. [New Taipei item catalog](docs/new-taipei-recycling-catalog-plan.md)
+
 | Area | Integrated coverage |
 | --- | --- |
 | Taipei | 4,012 scheduled stop visits, 633 city-managed pedestrian-bin records, 130 venue-managed records, and 30 timed household drop-offs. |

@@ -10,6 +10,7 @@ pub struct Classification {
     #[serde(default)]
     pub match_tags: Vec<String>,
     pub stream: Option<String>,
+    pub pickup_stream: Option<String>,
     pub action_kind: Option<String>,
     pub district: Option<String>,
     pub condition: Option<String>,
@@ -58,6 +59,14 @@ impl Classification {
                 .as_deref()
                 .is_none_or(|s| matches!(s, "general" | "recycling" | "bulky" | "food" | "check")),
             "unknown stream"
+        );
+        ensure!(
+            self.pickup_stream.as_deref().is_none_or(|s| {
+                leaf && self.stream.is_some()
+                    && self.action_kind.as_deref().unwrap_or("pickup") == "pickup"
+                    && trash_core::rules::is_pickup_stream(s)
+            }),
+            "invalid pickup service"
         );
         ensure!(
             !populated || (leaf && self.stream.is_some()),

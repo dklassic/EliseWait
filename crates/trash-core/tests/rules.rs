@@ -31,6 +31,94 @@ fn scoped(template: &Rule, district: Option<&str>, village: Option<&str>, name: 
     rule
 }
 
+parity_test!(
+    catalog_overlays_only_the_matching_scope_condition_and_dates,
+    {
+        let mut file = city();
+        let mut original = file.rule[0].clone();
+        original.effective_from = None;
+        original.effective_to = None;
+        let current = Rule {
+            catalog: true,
+            effective_from: Some("2026-12-04".parse().unwrap()),
+            ..scoped(&original, None, None, "catalog")
+        };
+        let district = scoped(&original, Some("District"), None, "district");
+        let mut special = scoped(&original, None, None, "other material");
+        special.condition = Some("special".into());
+        special.condition_names = Some(original.instructions.clone());
+        let future = Rule {
+            effective_from: Some("2026-12-08".parse().unwrap()),
+            ..scoped(&original, None, None, "later")
+        };
+        let q = query(&original.item);
+        let today = RuleQuery {
+            date: "2026-12-04".parse().unwrap(),
+            ..q
+        };
+        file.rule = vec![original.clone(), current, district, special];
+        let answers = |q| {
+            file.resolve(q)
+                .unwrap()
+                .into_iter()
+                .map(|r| r.instructions.en.as_str())
+                .collect::<Vec<_>>()
+        };
+        assert!(answers(q).contains(&original.instructions.en.as_str()));
+        assert!(!answers(q).contains(&"catalog"));
+        assert!(answers(today).contains(&"catalog"));
+        assert!(!answers(today).contains(&original.instructions.en.as_str()));
+        assert_eq!(
+            answers(RuleQuery {
+                district: Some("District"),
+                condition: Some("other-condition"),
+                ..today
+            }),
+            ["district"]
+        );
+        assert!(answers(RuleQuery {
+            condition: Some("special"),
+            ..today
+        })
+        .contains(&"other material"));
+        file.rule.push(future);
+        let resolved = file
+            .resolve(RuleQuery {
+                date: "2026-12-09".parse().unwrap(),
+                ..today
+            })
+            .unwrap();
+        assert!(resolved.iter().any(|r| r.instructions.en == "later"));
+        assert!(!resolved.iter().any(|r| r.catalog));
+    }
+);
+
+parity_test!(validate_component_handoffs_and_photo_metadata, {
+    use trash_core::rules::{CatalogPhoto, HandoffStep};
+    let mut file = city();
+    file.rule.truncate(1);
+    let label = file.rule[0].instructions.clone();
+    let step = HandoffStep {
+        label,
+        action_kind: "pickup".into(),
+        pickup_stream: Some("recycling".into()),
+        action_url: None,
+    };
+    file.rule[0].action_kind = "components".into();
+    file.rule[0].steps = vec![step];
+    file.rule[0].photos = vec![CatalogPhoto {
+        url: "https://example.org/item.jpg".into(),
+        thumbnail: Some("./media/new-taipei/abc123.jpg".into()),
+    }];
+    file.validate().unwrap();
+    file.rule[0].steps[0].pickup_stream = None;
+    assert!(file.validate().is_err());
+    file.rule[0].steps[0].action_kind = "dropoff".into();
+    file.validate().unwrap();
+    file.rule[0].photos[0].thumbnail = Some("./media/new-taipei/../other.jpg".into());
+    assert!(file.validate().is_err());
+});
+
 parity_test!(published_areas_dates_and_conditions, {
     let rules = city();
     rules.validate().unwrap();

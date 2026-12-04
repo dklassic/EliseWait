@@ -48,6 +48,13 @@ evidence = "https://data.gov.tw/dataset/5961"
 hosts = ["data.cns11643.gov.tw"]
 reviewed = 2026-12-03
 
+[access.new_taipei_recycling_lookup]
+automated = "permitted"
+scope = "Use the public household lookup form with its empty query. Check each distinct original image under the same site's /Upload/ directory once per weekly run."
+evidence = "https://recycle.ntpc.gov.tw/Article/Index/category16"
+hosts = ["recycle.ntpc.gov.tw"]
+reviewed = 2026-12-04
+
 [access.new_taipei_editorial]
 automated = "unverified"
 scope = "The publisher describes attributed reuse of covered content. No documented machine feed for this article has been identified."
@@ -109,6 +116,18 @@ attribution = "Credit 澎湖縣政府環境保護局 for the public site list."
 license = "高雄市環保局政府網站資料開放宣告"
 terms = "https://ksepb.kcg.gov.tw/StaticPage/opendata"
 attribution = "Credit 高雄市政府環境保護局 for the permit list."
+
+[[source]]
+id = "new-taipei-recycling-items"
+area = "新北市"
+publisher = "新北市政府環境保護局"
+title = "回收物品易查通"
+catalog = "https://recycle.ntpc.gov.tw/Article/Index/category16"
+access = "new_taipei_recycling_lookup"
+reuse = "new_taipei_editorial"
+weekly = "reference"
+adapter = "new_taipei_recycling_items"
+resources = { lookup = "https://recycle.ntpc.gov.tw/Article/AjaxSearch" }
 
 [[source]]
 id = "taipei-stop-schedule"
