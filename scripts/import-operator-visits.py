@@ -12,6 +12,8 @@ from collections import defaultdict
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
+from street_shapes import validate as validate_street_shape
+
 ROOT = Path(__file__).resolve().parents[1]
 TAIWAN = timezone(timedelta(hours=8))
 STREAMS = {"garbage", "recycling", "food"}
@@ -142,6 +144,16 @@ def load_packet(packet, snapshots):
         by_stop = {row["id"]: row for row in snap["records"]}
         active = {d for row in by_stop.values() for d in row["days"][stream]}
         require(all(day.isoweekday() in active for day in dates), "No scheduled visits for a service date")
+        if "street_shape" in run:
+            original = snapshots.get(run["schedule_source"])
+            require(original and run.get("schedule_sha256") == original[1] and "stops" not in run,
+                    "A published street shape requires its exact --schedule file")
+            shape = validate_street_shape(run["street_shape"], packet["area"], run["schedule_source"], original[1], snap["records"])
+            require(shape["route"] == run["route"] and shape["stream"] == run["stream"]
+                    and shape["evidence_kind"] == kind, "Street shape differs from packet run, material or evidence kind")
+            require(any(shape["valid_from"] <= d.isoformat() <= shape["valid_through"] and
+                        d.isoweekday() in shape["weekdays"] for d in dates), "Street shape does not serve any packet date")
+            run["street_shape"] = shape
         runs[key] = (run, snap, dates, by_stop)
     require(runs, "Missing runs")
     spans = defaultdict(list)
@@ -227,6 +239,9 @@ def write_outputs(stage, packet, runs, outcomes, export_digest):
         entry = {"id": key, "route": run["route"], "stream": run["stream"], "calendar": run["calendar"],
                  "snapshot": f"run-{number}.snapshot.json"}
         save(entry["snapshot"], snap)
+        if "street_shape" in run:
+            entry["street_shape"] = f"run-{number}.street-shape.json"
+            save(entry["street_shape"], run["street_shape"])
         entry["schedule_ref"] = run["schedule_ref"]
         if "schedule_sha256" in run:
             entry["source_snapshot_sha256"] = run["schedule_sha256"]

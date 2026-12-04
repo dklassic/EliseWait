@@ -17,9 +17,37 @@ const localTime = ms => new Intl.DateTimeFormat("en-GB", {
   timeZone: "Asia/Taipei", hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23",
 }).format(ms);
 
-function mapRoute(element, stops, selected, ordered, vehicleOnly) {
+export function publishedStreetShape(snapshot, area, stop, stream, date) {
+  const digest = snapshot.street_shape_schedule_sha256;
+  if (!/^[0-9a-f]{64}$/.test(digest || "") || !Array.isArray(snapshot.street_shapes)) return null;
+  const matches = snapshot.street_shapes.filter(s => s?.area === area.id && s.schedule_source === snapshot.source_id &&
+    s.schedule_source === area.schedule_source && s.schedule_sha256 === digest && s.route === stop.route_id &&
+    s.run === (stop.run || "") && s.stream === (stream === "general" ? "garbage" : stream) &&
+    s.valid_from <= date && date <= s.valid_through && Array.isArray(s.weekdays) && s.weekdays.includes(weekday(date)) &&
+    ["operator_verified", "public_sample"].includes(s.evidence_kind) &&
+    /^street-shape-[0-9a-f]{64}$/.test(s.asset) && s.attribution && url(s.source_url) !== "#" && url(s.license_url) !== "#");
+  return matches.length === 1 ? matches[0] : null;
+}
+
+export function publishedStreetGeometry(entry, asset) {
+  for (const field of ["version", "area", "schedule_source", "schedule_sha256", "evidence_kind", "route", "run",
+    "stream", "valid_from", "valid_through", "source_url", "license_url", "attribution"]) {
+    if (asset?.[field] !== entry[field]) return null;
+  }
+  if (!asset || JSON.stringify(asset.weekdays) !== JSON.stringify(entry.weekdays)) return null;
+  const geometry = asset.geometry;
+  const parts = geometry?.type === "LineString" ? [geometry.coordinates] :
+    geometry?.type === "MultiLineString" ? geometry.coordinates : null;
+  if (!Array.isArray(parts) || !parts.length || parts.some(line => !Array.isArray(line) || line.length < 2 ||
+    line.some(p => !Array.isArray(p) || p.length !== 2 || !p.every(Number.isFinite) ||
+      p[0] < 116 || p[0] > 124 || p[1] < 20 || p[1] > 27) ||
+    !line.some(p => p[0] !== line[0][0] || p[1] !== line[0][1]))) return null;
+  return geometry;
+}
+
+function mapRoute(element, stops, selected, ordered, hasMapOverlay) {
   const mapped = stops.filter(hasPoint);
-  if (!globalThis.L || (!mapped.length && !vehicleOnly)) {
+  if (!globalThis.L || (!mapped.length && !hasMapOverlay)) {
     element.hidden = true;
     return {};
   }
@@ -28,8 +56,9 @@ function mapRoute(element, stops, selected, ordered, vehicleOnly) {
     maxZoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>',
   }).addTo(map);
   const bounds = L.latLngBounds([]);
+  let timetableLine, streetLine;
   if (mapped.length && ordered && selected.route_complete !== false) {
-    L.polyline(mappedStopSegments(stops), {color: "#426b59", weight: 2, dashArray: "5 6", interactive: false}).addTo(map);
+    timetableLine = L.polyline(mappedStopSegments(stops), {color: "#426b59", weight: 2, dashArray: "5 6", interactive: false}).addTo(map);
   }
   let selectedMarker;
   for (const row of mapped) {
@@ -48,6 +77,14 @@ function mapRoute(element, stops, selected, ordered, vehicleOnly) {
   let vehicleMarker, drawn;
   const olderReports = L.layerGroup().addTo(map);
   return {
+    street(geometry) {
+      streetLine = L.geoJSON(geometry, {style: {color:"#275f46", weight:4, opacity:0.85}, interactive:false}).addTo(map);
+      streetLine.bringToBack();
+      timetableLine?.remove();
+      element.hidden = false;
+      map.invalidateSize();
+      map.fitBounds(bounds.extend(streetLine.getBounds()), {padding:[18, 18], maxZoom:16, animate:false});
+    },
     vehicle(fix, reports) {
       if (drawn !== reports) {
         drawn = reports;
@@ -60,7 +97,7 @@ function mapRoute(element, stops, selected, ordered, vehicleOnly) {
       if (!fix) {
         vehicleMarker?.remove();
         vehicleMarker = undefined;
-        if (!mapped.length) element.hidden = true;
+        if (!mapped.length && !streetLine) element.hidden = true;
         return;
       }
       const point = [fix.lat, fix.lon];
@@ -153,12 +190,14 @@ export function showStopPreview(container, guide, area, selection) {
     const onlinePilot = date === today() && !notice && pilot && choices.includes(stream) &&
       (stream === "general" || stream === "recycling");
     const segment = row.visit_kind === "segment";
-    const mapLegend = [
-      row.house_reference ? t("橘色為參考門牌。", "Orange marks the reference house.") + " " + esc(houseReferenceNote(row)) :
+    const street = scheduled && !notice && publishedStreetShape(snapshot, area, row, stream, date);
+    const selectedLegend = row.house_reference ? t("橘色為參考門牌。", "Orange marks the reference house.") + " " + houseReferenceNote(row) :
       row.point_basis === "house_number" ? t("橘色為門牌參考位置，候車請依班表所列路側。", "Orange marks the approximate house-number location. Follow the timetable address for the pickup side of the street.") :
       hasPoint(row) ? t("橘色為選取站點。", "Orange marks your stop.") :
-        t("所選站點的座標待確認。", "The selected stop’s coordinates are unverified."),
-      shownStops.some(r => r !== row && r.house_reference) ? t("其他門牌圖釘請依站名所列路側候車。", "For other house-number pins, use the pickup side in the stop name.") : "",
+        t("所選站點的座標待確認。", "The selected stop’s coordinates are unverified.");
+    const pointLegend = [selectedLegend, shownStops.some(r => r !== row && r.house_reference)
+      ? t("其他門牌圖釘請依站名所列路側候車。", "For other house-number pins, use the pickup side in the stop name.") : ""].filter(Boolean).join(" ");
+    const mapLegend = [esc(pointLegend),
       ordered && row.route_complete !== false && shownStops.some((r, i) => i > 0 && hasPoint(r) && hasPoint(shownStops[i - 1]))
         ? t("虛線示意班表站序。", "Dashed lines show scheduled stop order.") : "",
     ].filter(Boolean).join(" ");
@@ -201,7 +240,7 @@ export function showStopPreview(container, guide, area, selection) {
       ${date === today() && !notice ? pickupTrackerLinks(guide, area, row.district) : ""}
       <section>${ordered ? `<h2>${routeHeading}</h2>` : ""}
       <div class="map pickup-map" aria-label="${t("路線站點與選取站點", "Route stops and selected stop")}"></div>
-      <p class="meta">${shownStops.some(hasPoint) ? mapLegend :
+      <p class="meta" data-map-legend>${shownStops.some(hasPoint) ? mapLegend :
         segment ? t("此班表未提供路段座標。", "The timetable does not supply segment coordinates.") :
         t("此班表未提供站點座標。", "The timetable does not supply stop coordinates.")}</p>
       <details data-recent-positions hidden><summary>${t("最近回報的車輛位置", "Recently reported truck positions")}</summary><ol></ol></details>
@@ -222,7 +261,20 @@ export function showStopPreview(container, guide, area, selection) {
       }
     };
     const live = panel.querySelector("[data-preview-live]");
-    stopMap = mapRoute(panel.querySelector(".pickup-map"), shownStops, row, ordered, !!chiayi);
+    stopMap = mapRoute(panel.querySelector(".pickup-map"), shownStops, row, ordered, !!(chiayi || street));
+    if (street && stopMap.street) {
+      const owner = stopMap;
+      loadPlaceSnapshot(street.asset).then(asset => {
+        if (disposed || stopMap !== owner) return;
+        const geometry = publishedStreetGeometry(street, asset);
+        if (!geometry) return;
+        owner.street(geometry);
+        panel.querySelector("[data-map-legend]").innerHTML = esc(pointLegend) + " " +
+          t("實線為清運單位公布的行駛路線。", "The solid line shows the operator’s published street route.") +
+          ' <a href="' + url(street.source_url) + '">' + esc(street.attribution) + '</a> · <a href="' +
+          url(street.license_url) + '">' + t("授權條款", "Reuse terms") + '</a>';
+      }).catch(() => {}); // Keep the timetable when this optional geometry is unavailable offline.
+    }
     const elapsed = panel.querySelector("[data-preview-elapsed]");
     if (scheduled && !notice && /^(?:[01]\d|2[0-4]):[0-5]\d$/.test(timedVisit.end_time || timedVisit.time)) {
       const [hour, minute] = (timedVisit.end_time || timedVisit.time).split(":").map(Number);

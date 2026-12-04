@@ -14,6 +14,7 @@ import tomllib
 
 from bundle_validation import bilingual_text, https_link, validate_calendar
 from source_records import source_records
+from street_shapes import bundle_shapes
 
 stage = Path(sys.argv[1])
 
@@ -264,6 +265,8 @@ for area in areas:
         nearby_bounds[facility_id] = place_bounds(json.loads((output / (facility_id + ".json")).read_text()))
     if area.get("schedule") and area.get("schedule_source"):
         snapshot = json.loads((output / (area["schedule_source"] + ".json")).read_text())
+        if "street_shapes" in snapshot or "street_shape_schedule_sha256" in snapshot:
+            raise ValueError("Street route references must come from reviewed shape publications")
         enabled_routes = set(area.get("arrival_routes", [])) | set(area.get("route_relay", {}).get("routes", []))
         if enabled_routes - {row["route_id"] for row in snapshot["records"]}:
             raise ValueError(f"Unknown tracking route in {area['id']}")
@@ -291,6 +294,8 @@ for area in areas:
 
 for calendar in calendars:
     validate_calendar(calendar, area_ids)
+
+bundle_shapes(Path("data/street-shapes"), output, areas)
 
 # The Worker consults this small release asset before requesting a municipal fleet.
 new_taipei = next(area for area in areas if area["id"] == "new-taipei")

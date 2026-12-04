@@ -45,6 +45,22 @@ Run the importer against the delivered export, then retain the original and the 
 python3 scripts/import-operator-visits.py municipal-export.json --out private-replay
 ```
 
+## Publish an operator street path
+
+A run may carry an optional `street_shape` document when its operator publishes the street route and permits republication. Supply the complete original schedule with `--schedule` and the run’s `schedule_sha256`. The importer writes `run-N.street-shape.json` beside the private run manifest. Geometry is independent of observed truck positions and arrival evaluation.
+
+| Fields in `street_shape` | Meaning |
+| --- | --- |
+| `version`, `area`, `schedule_source`, `schedule_sha256` | Integer 1, the municipal area ID, the schedule source ID and the SHA-256 digest of the complete original snapshot file. |
+| `route`, `run`, `stream` | The timetable's exact `route_id`, departure's `run` string (empty when omitted), and material. |
+| `valid_from`, `valid_through`, `weekdays` | Inclusive Taiwan civil dates and sorted ISO weekdays when the operator uses this variant. |
+| `source_url`, `license_url`, `attribution`, `evidence_kind` | Public source and reuse links, attribution text, and the packet’s evidence classification. |
+| `geometry` | Publisher-supplied WGS84 GeoJSON `LineString` or `MultiLineString` with `[longitude, latitude]` pairs. Preserve separate parts and gaps. |
+
+To release a reviewed file, put that single document in `data/street-shapes/` and register its public source in `data/source-records.toml`. The build checks the release’s exact timetable revision, scoped departures and weekdays, provenance, geometry and overlapping variants. Synthetic geometry stays in tests. For a renewed timetable, review the publisher’s geometry and applicability before updating the digest. [Release validator](../scripts/street_shapes.py)
+
+A matching stop preview loads its shape on demand, labels the solid line with operator attribution and links to the source and terms. The versioned service worker keeps the downloaded file for offline visits. A missing shape leaves the existing timetable view available. Each municipality’s coverage report lists the published variants with their route, departure, material, service dates and weekdays. [Coverage field definitions](truck-coverage.md)
+
 ## Use observed arrivals for evaluation
 
 The manifest records the input checksum and the generated timetable checksum for each run. The activity file retains every submitted arrival. For a complete operator-verified or synthetic service register with a full start/end timetable, a separate evidence file lists independently confirmed outcomes at eligible downstream stops. Missing outcomes and forecasts remain missing. Dates with missing observations remain in the denominator.

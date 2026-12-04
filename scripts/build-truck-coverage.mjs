@@ -186,6 +186,14 @@ function verifiedFeed(guide, area, available) {
   return {source: id, catalog: feed.catalog, delivery, ...(available ? {published_feed:available} : {}), checked: feed.checked, browser_status: feed.status,
     in_app_fleet_map: direct, route_scoped_relay: relay, source_read_evidence: feed.evidence};
 }
+export function streetPathCoverage(entries, dates) {
+  const paths = entries.map(({route,run,stream,weekdays,valid_from,valid_through,source_url}) =>
+      ({route,run,stream,weekdays,valid_from,valid_through,source_url}));
+  const currentPaths = paths.filter(path => dates.some(date => date >= path.valid_from && date <= path.valid_through &&
+      path.weekdays.includes(new Date(date + "T12:00:00+08:00").getUTCDay() || 7)));
+  return {variants:paths.length, variants_in_period:currentPaths.length, scopes:paths};
+}
+
 export async function buildTruckCoverage(stage, asOf) {
   const data = join(stage, "data"), guide = await read(join(data, "guide.json"));
   const metadata = await read(new URL("../data/truck-coverage-evidence.json", import.meta.url));
@@ -226,6 +234,7 @@ export async function buildTruckCoverage(stage, asOf) {
         geographic_eligible_visits:Object.fromEntries(modes.map(mode => [mode,local.filter(r=>visitSets[mode].visits.has(r.id)).length]))};
     });
     areas.push({id:area.id,name:area.name_en,authority:{name:contact.name,url:contact.url}, schedule,
+      published_street_paths:streetPathCoverage(snap?.street_shapes || [],dates),
       fleet:verifiedFeed(guide,area,metadata.available_fleets?.[area.id]), capabilities, scopes,
       reviewed_bindings:reviewedBindings(area,models,obs), field_evidence:obs,
       interface_replays:metadata.replays[area.id] || [],
@@ -235,7 +244,8 @@ export async function buildTruckCoverage(stage, asOf) {
         ...(contact.rights_evidence ? {rights_evidence:contact.rights_evidence} : {})}});
   }
   const sum = f => areas.reduce((n,a) => n + f(a), 0);
-  const totals = {municipalities:areas.length, published_fleet_sources:sum(a=>Number(!!a.fleet)),
+  const totals = {municipalities:areas.length, published_street_path_variants:sum(a=>a.published_street_paths.variants),
+    street_path_variants_in_period:sum(a=>a.published_street_paths.variants_in_period), published_fleet_sources:sum(a=>Number(!!a.fleet)),
     in_app_fleet_maps:sum(a=>Number(a.fleet?.in_app_fleet_map === true)), scheduled_visits:sum(a=>a.schedule.visits), route_ids:sum(a=>a.schedule.route_ids),
     mapped_visits:sum(a=>a.schedule.mapped_visits), house_number_visits:sum(a=>a.schedule.house_number_visits),
     resident_vehicle_map_districts:sum(a=>a.resident_vehicle_map_districts.length),

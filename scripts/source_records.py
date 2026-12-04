@@ -55,6 +55,9 @@ def source_uses(data, catalog):
             add(operator.get("source_url"), area["id"], "directory")
         for key in ("evidence_url", "guide_url", "lookup_url", "tracker_url", "authority_url", "clothing_bins_url"):
             add(area.get(key), area["id"], "directory")
+    for path in sorted((data / "street-shapes").glob("*.json")):
+        shape = json.loads(path.read_text())
+        add(shape["source_url"], shape["area"], "dataset")
     for path in sorted((data / "stop-locations").glob("*.json")):
         if path.stem not in area_ids.values():
             raise ValueError(f"Unknown municipality in stop-location index {path.name}")
