@@ -40,6 +40,7 @@ async function audit() {
     displayed()[0].querySelector("[data-route]").click();
     require(get("route-info").querySelectorAll("ol li").length >= 1, "missing ordered route stops");
     require(get("live-box").textContent.includes("Live positions unavailable") && get("live-box").querySelector("a").textContent.includes("Official tracker"), "Taipei schedules appeared as GPS");
+    require(get("live-box").querySelector("a").href === "https://www.dep-trash-can.gov.taipei/tcr/", "Taipei must open the city’s public collection-route search");
     get("switch-mode").click();
     await waitFor(() => get("place-panel").querySelector("h2")?.textContent === "Timed household drop-offs", "timed facilities");
     require(displayed().length > 0 && !get("bin-kind"), "household drop-off view contains litter bins");

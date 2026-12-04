@@ -317,10 +317,10 @@ app_updated = 2026-12-03
 app_checked = 2026-12-03
 
 [[source]]
-url = "https://garbage.gov.taipei/"
-title = "臺北市 · 地方清運資訊（garbage.gov.taipei）"
-app_updated = 2026-12-03
-app_checked = 2026-12-03
+url = "https://www.dep-trash-can.gov.taipei/tcr/"
+title = "臺北市環境保護局 · 垃圾清運路線查詢"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
 
 [[source]]
 url = "https://green-cycle.klcg.gov.tw/"

@@ -64,7 +64,7 @@ facilities_source = "taipei-timed-facilities"
 name_en = "Taipei City"
 name_zh = "臺北市"
 guide_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx"
-tracker_url = "https://garbage.gov.taipei/"
+tracker_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 evidence_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=ROUTELINK"
 rules = true
 schedule = true

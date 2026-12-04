@@ -9,7 +9,7 @@ item = "pet-bottle"
 tags = ["plastic-bottles"]
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://www.gov.taipei/News_Content.aspx?n=EEC70A4186D4C828&s=6054691617332AA6"
 days = [2, 4, 6]
 [rule.instructions]
@@ -21,7 +21,7 @@ item = "bottle-cap"
 tags = ["components", "plastic"]
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
 days = [2, 4, 6]
 [rule.instructions]
@@ -33,7 +33,7 @@ item = "washbasin"
 tags = ["rigid-plastic-goods", "plastic"]
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
 days = [2, 4, 6]
 [rule.instructions]
@@ -45,7 +45,7 @@ item = "shampoo-bottle"
 tags = ["plastic-bottles"]
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://www.gov.taipei/News_Content.aspx?n=EEC70A4186D4C828&s=6054691617332AA6"
 days = [2, 4, 6]
 [rule.instructions]
@@ -57,7 +57,7 @@ item = "body-wash-bottle"
 tags = ["plastic-bottles"]
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://www.gov.taipei/News_Content.aspx?n=EEC70A4186D4C828&s=6054691617332AA6"
 days = [2, 4, 6]
 [rule.instructions]
@@ -69,7 +69,7 @@ item = "plastic-milk-bottle"
 tags = ["plastic-bottles"]
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://www.gov.taipei/News_Content.aspx?n=EEC70A4186D4C828&s=6054691617332AA6"
 days = [2, 4, 6]
 [rule.instructions]
@@ -81,7 +81,7 @@ item = "plastic-egg-carton"
 tags = ["plastic-trays"]
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
 days = [2, 4, 6]
 [rule.instructions]
@@ -93,7 +93,7 @@ item = "aluminum-can"
 tags = ["metal-cans"]
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://www.gov.taipei/News_Content.aspx?n=EEC70A4186D4C828&s=6054691617332AA6"
 days = [2, 4, 6]
 [rule.instructions]
@@ -105,7 +105,7 @@ item = "steel-food-can"
 tags = ["metal-cans"]
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://www.gov.taipei/News_Content.aspx?n=EEC70A4186D4C828&s=6054691617332AA6"
 days = [2, 4, 6]
 [rule.instructions]
@@ -117,7 +117,7 @@ item = "glass-bottle"
 tags = ["food-glass-bottles"]
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://www.dep.gov.taipei/News_Content.aspx?n=ACEFA960B5A4ACD7&s=37625B7E10B981DC"
 days = [2, 4, 6]
 [rule.instructions]
@@ -129,7 +129,7 @@ item = "glass-jar"
 tags = ["food-glass-bottles"]
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://www.dep.gov.taipei/News_Content.aspx?n=ACEFA960B5A4ACD7&s=37625B7E10B981DC"
 days = [2, 4, 6]
 [rule.instructions]
@@ -141,7 +141,7 @@ item = "drink-carton"
 tags = ["drink-cartons"]
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://www.dep.gov.taipei/News_Content.aspx?n=ACEFA960B5A4ACD7&s=252B16B10D3CA3F9"
 days = [2, 4, 6]
 [rule.instructions]
@@ -153,7 +153,7 @@ item = "milk-carton"
 tags = ["drink-cartons"]
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://www.dep.gov.taipei/News_Content.aspx?n=ACEFA960B5A4ACD7&s=252B16B10D3CA3F9"
 days = [2, 4, 6]
 [rule.instructions]
@@ -165,7 +165,7 @@ item = "paper-cup"
 tags = ["paper-tableware"]
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://www.dep.gov.taipei/News_Content.aspx?n=ACEFA960B5A4ACD7&s=252B16B10D3CA3F9"
 days = [2, 4, 6]
 [rule.instructions]
@@ -177,7 +177,7 @@ item = "paper-lunch-box"
 tags = ["paper-tableware"]
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://www.dep.gov.taipei/News_Content.aspx?n=ACEFA960B5A4ACD7&s=252B16B10D3CA3F9"
 days = [2, 4, 6]
 [rule.instructions]
@@ -189,7 +189,7 @@ item = "paper-bowl"
 tags = ["paper-tableware"]
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://www.dep.gov.taipei/News_Content.aspx?n=ACEFA960B5A4ACD7&s=252B16B10D3CA3F9"
 days = [2, 4, 6]
 [rule.instructions]
@@ -201,7 +201,7 @@ item = "newspaper"
 tags = ["plain-paper"]
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
 days = [1, 5]
 [rule.instructions]
@@ -213,7 +213,7 @@ item = "magazine"
 tags = ["plain-paper"]
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
 days = [1, 5]
 [rule.instructions]
@@ -225,7 +225,7 @@ item = "office-paper"
 tags = ["plain-paper"]
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
 days = [1, 5]
 [rule.instructions]
@@ -237,7 +237,7 @@ item = "cardboard-box"
 tags = ["plain-paper"]
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
 days = [1, 5]
 [rule.instructions]
@@ -249,7 +249,7 @@ item = "paper-bag"
 tags = ["plain-paper"]
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
 days = [1, 5]
 [rule.instructions]
@@ -261,7 +261,7 @@ item = "book"
 tags = ["plain-paper"]
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
 days = [1, 5]
 [rule.instructions]
@@ -273,7 +273,7 @@ item = "plastic-bag"
 tags = ["film", "plastic"]
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
 days = [1, 5]
 condition = "clean"
@@ -287,7 +287,7 @@ item = "plastic-bag"
 tags = ["film", "plastic"]
 stream = "general"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
 days = [1, 2, 4, 5, 6]
 condition = "soiled"
@@ -301,7 +301,7 @@ item = "packing-foam"
 tags = ["foam", "plastic"]
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
 days = [2, 4, 6]
 [rule.instructions]
@@ -313,7 +313,7 @@ item = "mobile-phone"
 tags = ["communication-equipment"]
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
 days = [2, 4, 6]
 [rule.instructions]
@@ -325,7 +325,7 @@ item = "tablet"
 tags = ["computers"]
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
 days = [2, 4, 6]
 [rule.instructions]
@@ -337,7 +337,7 @@ item = "computer-monitor"
 tags = ["computers"]
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
 days = [2, 4, 6]
 [rule.instructions]
@@ -349,7 +349,7 @@ item = "keyboard"
 tags = ["computers"]
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
 days = [2, 4, 6]
 [rule.instructions]
@@ -361,7 +361,7 @@ item = "mouse"
 tags = ["computer-accessory"]
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
 days = [2, 4, 6]
 [rule.instructions]
@@ -373,7 +373,7 @@ item = "printer"
 tags = ["computers"]
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
 days = [2, 4, 6]
 [rule.instructions]
@@ -385,7 +385,7 @@ item = "hair-dryer"
 tags = ["small-appliances"]
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
 days = [2, 4, 6]
 [rule.instructions]
@@ -397,7 +397,7 @@ item = "vacuum-cleaner"
 tags = ["small-appliances"]
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
 days = [2, 4, 6]
 [rule.instructions]
@@ -409,7 +409,7 @@ item = "alkaline-battery"
 tags = ["batteries"]
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
 days = [1, 2, 4, 5, 6]
 [rule.instructions]
@@ -421,7 +421,7 @@ item = "button-battery"
 tags = ["batteries"]
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
 days = [1, 2, 4, 5, 6]
 [rule.instructions]
@@ -433,7 +433,7 @@ item = "rechargeable-battery"
 tags = ["batteries"]
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
 days = [1, 2, 4, 5, 6]
 [rule.instructions]
@@ -445,7 +445,7 @@ item = "power-bank"
 tags = ["electrical-accessory"]
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://www.tldep.gov.taipei/Public/News/TpeDep_Detail.aspx?SN=9733505"
 days = [1, 2, 4, 5, 6]
 [rule.instructions]
@@ -457,7 +457,7 @@ item = "fluorescent-tube"
 tags = ["lamps"]
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://www.dep.gov.taipei/News_Content.aspx?n=ACEFA960B5A4ACD7&s=37625B7E10B981DC"
 days = [1, 2, 4, 5, 6]
 [rule.instructions]
@@ -469,7 +469,7 @@ item = "compact-fluorescent"
 tags = ["lamps"]
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://www.dep.gov.taipei/News_Content.aspx?n=ACEFA960B5A4ACD7&s=37625B7E10B981DC"
 days = [1, 2, 4, 5, 6]
 [rule.instructions]
@@ -481,7 +481,7 @@ item = "cooking-oil"
 tags = ["oil"]
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
 days = [1, 2, 4, 5, 6]
 [rule.instructions]
@@ -493,7 +493,7 @@ item = "compact-disc"
 tags = ["optical-media"]
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
 days = [1, 2, 4, 5, 6]
 [rule.instructions]
@@ -505,7 +505,7 @@ item = "t-shirt"
 tags = ["wearable-clothes"]
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
 days = [1, 5]
 condition = "wearable"
@@ -519,7 +519,7 @@ item = "t-shirt"
 tags = ["wearable-clothes"]
 stream = "general"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
 days = [1, 2, 4, 5, 6]
 condition = "damaged"
@@ -533,7 +533,7 @@ item = "jacket"
 tags = ["wearable-clothes"]
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
 days = [1, 5]
 condition = "wearable"
@@ -547,7 +547,7 @@ item = "jacket"
 tags = ["wearable-clothes"]
 stream = "general"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
 days = [1, 2, 4, 5, 6]
 condition = "damaged"
@@ -561,7 +561,7 @@ item = "trousers"
 tags = ["wearable-clothes"]
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
 days = [1, 5]
 condition = "wearable"
@@ -575,7 +575,7 @@ item = "trousers"
 tags = ["wearable-clothes"]
 stream = "general"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
 days = [1, 2, 4, 5, 6]
 condition = "damaged"
@@ -589,7 +589,7 @@ item = "diaper"
 tags = ["hygiene-products"]
 stream = "general"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
 days = [1, 2, 4, 5, 6]
 [rule.instructions]
@@ -601,7 +601,7 @@ item = "tissue"
 tags = ["hygiene-products", "paper"]
 stream = "general"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
 days = [1, 2, 4, 5, 6]
 [rule.instructions]
@@ -613,7 +613,7 @@ item = "snack-wrapper"
 tags = ["film", "plastic"]
 stream = "general"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
 days = [1, 2, 4, 5, 6]
 [rule.instructions]
@@ -625,7 +625,7 @@ item = "bamboo-shoot-husk"
 tags = ["plant-fiber"]
 stream = "food"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://www.dep.gov.taipei/News_Content.aspx?n=D2AB82D610F8791F&s=7639C0E0E67DAFFE"
 days = [1, 2, 4, 5, 6]
 effective_from = 2026-01-01
@@ -638,7 +638,7 @@ item = "orange-peel"
 tags = ["fruit-peel"]
 stream = "food"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://www.dep.gov.taipei/News_Content.aspx?n=D2AB82D610F8791F&s=7639C0E0E67DAFFE"
 days = [1, 2, 4, 5, 6]
 effective_from = 2026-01-01
@@ -651,7 +651,7 @@ item = "watermelon-rind"
 tags = ["fruit-peel"]
 stream = "food"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://www.dep.gov.taipei/News_Content.aspx?n=D2AB82D610F8791F&s=7639C0E0E67DAFFE"
 days = [1, 2, 4, 5, 6]
 effective_from = 2026-01-01
@@ -664,7 +664,7 @@ item = "cooked-rice"
 tags = ["cooked-food"]
 stream = "food"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://www.dep.gov.taipei/News_Content.aspx?n=D2AB82D610F8791F&s=7639C0E0E67DAFFE"
 days = [1, 2, 4, 5, 6]
 effective_from = 2026-01-01
@@ -677,7 +677,7 @@ item = "noodles"
 tags = ["cooked-food"]
 stream = "food"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://www.dep.gov.taipei/News_Content.aspx?n=D2AB82D610F8791F&s=7639C0E0E67DAFFE"
 days = [1, 2, 4, 5, 6]
 effective_from = 2026-01-01
@@ -690,7 +690,7 @@ item = "vegetable-leaves"
 tags = ["raw-leaves"]
 stream = "food"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://www.dep.gov.taipei/News_Content.aspx?n=D2AB82D610F8791F&s=7639C0E0E67DAFFE"
 days = [1, 2, 4, 5, 6]
 effective_from = 2026-01-01
@@ -703,7 +703,7 @@ item = "coffee-grounds"
 tags = ["brewing-grounds"]
 stream = "food"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://www.dep.gov.taipei/News_Content.aspx?n=D2AB82D610F8791F&s=7639C0E0E67DAFFE"
 days = [1, 2, 4, 5, 6]
 effective_from = 2026-01-01
@@ -716,7 +716,7 @@ item = "tea-leaves"
 tags = ["brewing-grounds"]
 stream = "food"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://www.dep.gov.taipei/News_Content.aspx?n=D2AB82D610F8791F&s=7639C0E0E67DAFFE"
 days = [1, 2, 4, 5, 6]
 effective_from = 2026-01-01
@@ -784,7 +784,7 @@ item = "acrylic-sheet"
 tags = ["rigid-plastic-goods", "plastic"]
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
 days = [2, 4, 6]
 [rule.instructions]
@@ -807,7 +807,7 @@ item = "aluminum-basin"
 tags = ["metal-wares"]
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
 days = [2, 4, 6]
 [rule.instructions]
@@ -819,7 +819,7 @@ item = "aluminum-pot"
 tags = ["metal-wares"]
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
 days = [2, 4, 6]
 [rule.instructions]
@@ -831,7 +831,7 @@ item = "bedsheet"
 tags = ["bedding", "textile"]
 stream = "general"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
 days = [1, 2, 4, 5, 6]
 [rule.instructions]
@@ -843,7 +843,7 @@ item = "bra"
 tags = ["clothing", "textile"]
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
 days = [1, 5]
 condition = "elastic-intact"
@@ -857,7 +857,7 @@ item = "bra"
 tags = ["clothing", "textile"]
 stream = "general"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
 days = [1, 2, 4, 5, 6]
 condition = "unusable"
@@ -871,7 +871,7 @@ item = "bug-zapper"
 tags = ["small-appliances"]
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
 days = [2, 4, 6]
 [rule.instructions]
@@ -883,7 +883,7 @@ item = "carbon-paper"
 tags = ["treated-paper"]
 stream = "general"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
 days = [1, 2, 4, 5, 6]
 [rule.instructions]
@@ -895,7 +895,7 @@ item = "cast-iron-pan"
 tags = ["metal-wares"]
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
 days = [2, 4, 6]
 [rule.instructions]
@@ -907,7 +907,7 @@ item = "cigarette-pack"
 tags = ["plain-paper"]
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
 days = [1, 5]
 [rule.instructions]
@@ -919,7 +919,7 @@ item = "clam-shell"
 tags = ["seafood-shell"]
 stream = "food"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://www.dep.gov.taipei/News_Content.aspx?n=D2AB82D610F8791F&s=7639C0E0E67DAFFE"
 days = [1, 2, 4, 5, 6]
 effective_from = 2026-01-01
@@ -932,7 +932,7 @@ item = "coconut-shell"
 tags = ["shells"]
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://www.dep.gov.taipei/News_Content.aspx?n=D2AB82D610F8791F&s=7639C0E0E67DAFFE"
 days = [1, 2, 4, 5, 6]
 effective_from = 2026-01-01
@@ -945,7 +945,7 @@ item = "coffee-maker"
 tags = ["small-appliances"]
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=80"
 days = [2, 4, 6]
 [rule.instructions]
@@ -957,7 +957,7 @@ item = "copper-pot"
 tags = ["metal-wares"]
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
 days = [2, 4, 6]
 [rule.instructions]
@@ -969,7 +969,7 @@ item = "corn-husk"
 tags = ["plant-fiber"]
 stream = "food"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://www.dep.gov.taipei/News_Content.aspx?n=D2AB82D610F8791F&s=7639C0E0E67DAFFE"
 days = [1, 2, 4, 5, 6]
 effective_from = 2026-01-01
@@ -982,7 +982,7 @@ item = "desktop-computer"
 tags = ["computers"]
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=102"
 days = [2, 4, 6]
 [rule.instructions]
@@ -994,7 +994,7 @@ item = "detergent-refill-pouch"
 tags = ["film", "plastic"]
 stream = "general"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
 days = [1, 2, 4, 5, 6]
 [rule.instructions]
@@ -1006,7 +1006,7 @@ item = "dish-dryer"
 tags = ["small-appliances"]
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=80"
 days = [2, 4, 6]
 [rule.instructions]
@@ -1018,7 +1018,7 @@ item = "dress"
 tags = ["wearable-clothes"]
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
 days = [1, 5]
 condition = "wearable"
@@ -1032,7 +1032,7 @@ item = "dress"
 tags = ["wearable-clothes"]
 stream = "general"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
 days = [1, 2, 4, 5, 6]
 condition = "damaged"
@@ -1046,7 +1046,7 @@ item = "dumpling-leaf"
 tags = ["plant-fiber"]
 stream = "general"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://www.dep.gov.taipei/News_Content.aspx?n=D2AB82D610F8791F&s=7639C0E0E67DAFFE"
 days = [1, 2, 4, 5, 6]
 effective_from = 2026-01-01
@@ -1059,7 +1059,7 @@ item = "durian-rind"
 tags = ["fruit-peel"]
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://www.dep.gov.taipei/News_Content.aspx?n=D2AB82D610F8791F&s=7639C0E0E67DAFFE"
 days = [1, 2, 4, 5, 6]
 effective_from = 2026-01-01
@@ -1072,7 +1072,7 @@ item = "dvd-player"
 tags = ["small-appliances"]
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=80"
 days = [2, 4, 6]
 [rule.instructions]
@@ -1084,7 +1084,7 @@ item = "eggshell"
 tags = ["shells"]
 stream = "food"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
 days = [1, 2, 4, 5, 6]
 effective_from = 2026-01-01
@@ -1097,7 +1097,7 @@ item = "electric-fan"
 tags = ["small-appliances"]
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=80"
 days = [2, 4, 6]
 condition = "portable"
@@ -1124,7 +1124,7 @@ item = "foam-food-tray"
 tags = ["foam", "plastic"]
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
 days = [2, 4, 6]
 [rule.instructions]
@@ -1136,7 +1136,7 @@ item = "foam-puzzle-mat"
 tags = ["foam", "plastic"]
 stream = "general"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
 days = [1, 2, 4, 5, 6]
 [rule.instructions]
@@ -1148,7 +1148,7 @@ item = "fruit-foam-net"
 tags = ["foam", "plastic"]
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
 days = [2, 4, 6]
 [rule.instructions]
@@ -1160,7 +1160,7 @@ item = "hot-water-dispenser"
 tags = ["small-appliances"]
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=102"
 days = [2, 4, 6]
 [rule.instructions]
@@ -1172,7 +1172,7 @@ item = "induction-cooker"
 tags = ["small-appliances"]
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=102"
 days = [2, 4, 6]
 [rule.instructions]
@@ -1184,7 +1184,7 @@ item = "laminated-paper"
 tags = ["treated-paper"]
 stream = "general"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
 days = [1, 2, 4, 5, 6]
 [rule.instructions]
@@ -1196,7 +1196,7 @@ item = "laptop"
 tags = ["computers"]
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=102"
 days = [2, 4, 6]
 [rule.instructions]
@@ -1208,7 +1208,7 @@ item = "meat-scraps"
 tags = ["meat"]
 stream = "food"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://www.dep.gov.taipei/News_Content.aspx?n=D2AB82D610F8791F&s=7639C0E0E67DAFFE"
 days = [1, 2, 4, 5, 6]
 effective_from = 2026-01-01
@@ -1221,7 +1221,7 @@ item = "microwave-oven"
 tags = ["small-appliances"]
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=102"
 days = [2, 4, 6]
 [rule.instructions]
@@ -1233,7 +1233,7 @@ item = "milk-powder-tin"
 tags = ["metal-cans"]
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
 days = [2, 4, 6]
 [rule.instructions]
@@ -1245,7 +1245,7 @@ item = "oyster-shell"
 tags = ["seafood-shell"]
 stream = "food"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://www.dep.gov.taipei/News_Content.aspx?n=D2AB82D610F8791F&s=7639C0E0E67DAFFE"
 days = [1, 2, 4, 5, 6]
 effective_from = 2026-01-01
@@ -1258,7 +1258,7 @@ item = "paper-calendar"
 tags = ["plain-paper"]
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
 days = [1, 5]
 [rule.instructions]
@@ -1270,7 +1270,7 @@ item = "paper-envelope"
 tags = ["plain-paper"]
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
 days = [1, 5]
 [rule.instructions]
@@ -1282,7 +1282,7 @@ item = "paper-flyer"
 tags = ["plain-paper"]
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
 days = [1, 5]
 [rule.instructions]
@@ -1294,7 +1294,7 @@ item = "paper-lined-sticker-backing"
 tags = ["treated-paper"]
 stream = "general"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
 days = [1, 2, 4, 5, 6]
 [rule.instructions]
@@ -1306,7 +1306,7 @@ item = "perfume-glass-bottle"
 tags = ["glass-packaging", "glass"]
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://www.dep.gov.taipei/News_Content.aspx?n=ACEFA960B5A4ACD7&s=37625B7E10B981DC"
 days = [2, 4, 6]
 [rule.instructions]
@@ -1318,7 +1318,7 @@ item = "phone-book"
 tags = ["plain-paper"]
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
 days = [1, 5]
 [rule.instructions]
@@ -1330,7 +1330,7 @@ item = "photographic-print"
 tags = ["paper"]
 stream = "general"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
 days = [1, 2, 4, 5, 6]
 [rule.instructions]
@@ -1342,7 +1342,7 @@ item = "plastic-clothes-hanger"
 tags = ["rigid-plastic-goods", "plastic"]
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
 days = [2, 4, 6]
 [rule.instructions]
@@ -1354,7 +1354,7 @@ item = "plastic-drink-cup"
 tags = ["food-packaging", "plastic"]
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
 days = [2, 4, 6]
 [rule.instructions]
@@ -1366,7 +1366,7 @@ item = "plastic-film-canister"
 tags = ["rigid-plastic-goods", "plastic"]
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
 days = [2, 4, 6]
 [rule.instructions]
@@ -1378,7 +1378,7 @@ item = "plastic-hook"
 tags = ["rigid-plastic-goods", "plastic"]
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
 days = [2, 4, 6]
 [rule.instructions]
@@ -1390,7 +1390,7 @@ item = "plastic-hose"
 tags = ["plastic"]
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
 days = [2, 4, 6]
 [rule.instructions]
@@ -1402,7 +1402,7 @@ item = "plastic-laundry-basket"
 tags = ["rigid-plastic-goods", "plastic"]
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
 days = [2, 4, 6]
 [rule.instructions]
@@ -1414,7 +1414,7 @@ item = "plastic-oil-bottle"
 tags = ["plastic-bottles"]
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
 days = [2, 4, 6]
 [rule.instructions]
@@ -1426,7 +1426,7 @@ item = "plastic-storage-box"
 tags = ["rigid-plastic-goods", "plastic"]
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
 days = [2, 4, 6]
 [rule.instructions]
@@ -1438,7 +1438,7 @@ item = "pomelo-peel"
 tags = ["fruit-peel"]
 stream = "food"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://www.dep.gov.taipei/News_Content.aspx?n=D2AB82D610F8791F&s=7639C0E0E67DAFFE"
 days = [1, 2, 4, 5, 6]
 effective_from = 2026-01-01
@@ -1451,7 +1451,7 @@ item = "probiotic-drink-bottle"
 tags = ["plastic-bottles"]
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
 days = [2, 4, 6]
 [rule.instructions]
@@ -1463,7 +1463,7 @@ item = "rain-boots"
 tags = ["footwear"]
 stream = "general"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
 days = [1, 2, 4, 5, 6]
 [rule.instructions]
@@ -1486,7 +1486,7 @@ item = "rice-cooker"
 tags = ["small-appliances"]
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=102"
 days = [2, 4, 6]
 [rule.instructions]
@@ -1498,7 +1498,7 @@ item = "rigid-plastic-food-tray"
 tags = ["plastic-trays"]
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
 days = [2, 4, 6]
 [rule.instructions]
@@ -1510,7 +1510,7 @@ item = "shoes"
 tags = ["footwear"]
 stream = "general"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
 days = [1, 2, 4, 5, 6]
 [rule.instructions]
@@ -1522,7 +1522,7 @@ item = "shrimp-shell"
 tags = ["seafood-shell"]
 stream = "food"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://www.dep.gov.taipei/News_Content.aspx?n=D2AB82D610F8791F&s=7639C0E0E67DAFFE"
 days = [1, 2, 4, 5, 6]
 effective_from = 2026-01-01
@@ -1535,7 +1535,7 @@ item = "skirt"
 tags = ["wearable-clothes"]
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
 days = [1, 5]
 condition = "wearable"
@@ -1549,7 +1549,7 @@ item = "skirt"
 tags = ["wearable-clothes"]
 stream = "general"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
 days = [1, 2, 4, 5, 6]
 condition = "damaged"
@@ -1563,7 +1563,7 @@ item = "socks"
 tags = ["clothing", "textile"]
 stream = "general"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
 days = [1, 2, 4, 5, 6]
 [rule.instructions]
@@ -1575,7 +1575,7 @@ item = "stainless-steel-pot"
 tags = ["metal-wares"]
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
 days = [2, 4, 6]
 [rule.instructions]
@@ -1587,7 +1587,7 @@ item = "steel-food-container"
 tags = ["metal-wares"]
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
 days = [2, 4, 6]
 [rule.instructions]
@@ -1599,7 +1599,7 @@ item = "steel-skimmer"
 tags = ["metal-wares"]
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
 days = [2, 4, 6]
 [rule.instructions]
@@ -1611,7 +1611,7 @@ item = "stuffed-toy"
 tags = ["textile"]
 stream = "general"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
 days = [1, 2, 4, 5, 6]
 [rule.instructions]
@@ -1645,7 +1645,7 @@ item = "towel"
 tags = ["household-textiles", "textile"]
 stream = "general"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
 days = [1, 2, 4, 5, 6]
 [rule.instructions]
@@ -1668,7 +1668,7 @@ item = "wooden-lunch-box"
 tags = ["food-packaging", "wood"]
 stream = "general"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
 days = [1, 2, 4, 5, 6]
 [rule.instructions]
@@ -1681,7 +1681,7 @@ tags = ["film", "plastic"]
 effective_from = 2026-12-03
 stream = "general"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=29"
 [rule.instructions]
 zh-Hant-TW = "裝入臺北市專用垃圾袋，交垃圾車。"
@@ -1693,7 +1693,7 @@ tags = ["hygiene-products"]
 effective_from = 2026-12-03
 stream = "general"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=29"
 [rule.instructions]
 zh-Hant-TW = "裝入臺北市專用垃圾袋，交垃圾車。"
@@ -1705,7 +1705,7 @@ tags = ["hygiene-products"]
 effective_from = 2026-12-03
 stream = "general"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=29"
 [rule.instructions]
 zh-Hant-TW = "裝入臺北市專用垃圾袋，交垃圾車。"
@@ -1717,7 +1717,7 @@ tags = ["bones"]
 effective_from = 2026-12-03
 stream = "general"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=32"
 [rule.instructions]
 zh-Hant-TW = "裝入臺北市專用垃圾袋，交垃圾車。"
@@ -1729,7 +1729,7 @@ tags = ["bones"]
 effective_from = 2026-12-03
 stream = "general"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=32"
 [rule.instructions]
 zh-Hant-TW = "裝入臺北市專用垃圾袋，交垃圾車。"
@@ -1741,7 +1741,7 @@ tags = ["treated-paper"]
 effective_from = 2026-12-03
 stream = "general"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=35"
 [rule.instructions]
 zh-Hant-TW = "裝入臺北市專用垃圾袋，交垃圾車。"
@@ -1753,7 +1753,7 @@ tags = ["food-utensil", "wood"]
 effective_from = 2026-12-03
 stream = "general"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=37"
 [rule.instructions]
 zh-Hant-TW = "裝入臺北市專用垃圾袋，交垃圾車。"
@@ -1765,7 +1765,7 @@ tags = ["adhesive"]
 effective_from = 2026-12-03
 stream = "general"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=37"
 [rule.instructions]
 zh-Hant-TW = "裝入臺北市專用垃圾袋，交垃圾車。"
@@ -1777,7 +1777,7 @@ tags = ["adhesive"]
 effective_from = 2026-12-03
 stream = "general"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=38"
 [rule.instructions]
 zh-Hant-TW = "裝入臺北市專用垃圾袋，交垃圾車。"
@@ -1789,7 +1789,7 @@ tags = ["treated-paper"]
 effective_from = 2026-12-03
 stream = "general"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=38"
 [rule.instructions]
 zh-Hant-TW = "裝入臺北市專用垃圾袋，交垃圾車。"
@@ -1801,7 +1801,7 @@ tags = ["treated-paper"]
 effective_from = 2026-12-03
 stream = "general"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=38"
 [rule.instructions]
 zh-Hant-TW = "裝入臺北市專用垃圾袋，交垃圾車。"
@@ -1813,7 +1813,7 @@ tags = ["film", "plastic"]
 effective_from = 2026-12-03
 stream = "general"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=42"
 [rule.instructions]
 zh-Hant-TW = "裝入臺北市專用垃圾袋，交垃圾車。"
@@ -1825,7 +1825,7 @@ tags = ["stationery"]
 effective_from = 2026-12-03
 stream = "general"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=43"
 [rule.instructions]
 zh-Hant-TW = "裝入臺北市專用垃圾袋，交垃圾車。"
@@ -1837,7 +1837,7 @@ tags = ["plastic"]
 effective_from = 2026-12-03
 stream = "general"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=44"
 [rule.instructions]
 zh-Hant-TW = "裝入臺北市專用垃圾袋，交垃圾車。"
@@ -1849,7 +1849,7 @@ tags = ["hygiene-products", "paper"]
 effective_from = 2026-12-03
 stream = "general"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=45"
 [rule.instructions]
 zh-Hant-TW = "裝入臺北市專用垃圾袋，交垃圾車。"
@@ -1861,7 +1861,7 @@ tags = ["flexible-packaging"]
 effective_from = 2026-12-03
 stream = "general"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=48"
 [rule.instructions]
 zh-Hant-TW = "裝入臺北市專用垃圾袋，交垃圾車。"
@@ -1873,7 +1873,7 @@ tags = ["cable"]
 effective_from = 2026-12-03
 stream = "general"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=77"
 [rule.instructions]
 zh-Hant-TW = "裝入臺北市專用垃圾袋，交垃圾車。"
@@ -1885,7 +1885,7 @@ tags = ["components"]
 effective_from = 2026-12-03
 stream = "general"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=79"
 [rule.instructions]
 zh-Hant-TW = "裝入臺北市專用垃圾袋，交垃圾車。"
@@ -1897,7 +1897,7 @@ tags = ["food-utensil", "plastic"]
 effective_from = 2026-12-03
 stream = "general"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=81"
 [rule.instructions]
 zh-Hant-TW = "裝入臺北市專用垃圾袋，交垃圾車。"
@@ -1909,7 +1909,7 @@ tags = ["film", "plastic"]
 effective_from = 2026-12-03
 stream = "general"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=81"
 [rule.instructions]
 zh-Hant-TW = "裝入臺北市專用垃圾袋，交垃圾車。"
@@ -1921,7 +1921,7 @@ tags = ["small-appliances"]
 effective_from = 2026-12-03
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=9"
 days = [2, 4, 6]
 [rule.instructions]
@@ -1934,7 +1934,7 @@ tags = ["plastic"]
 effective_from = 2026-12-03
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=11"
 days = [2, 4, 6]
 [rule.instructions]
@@ -1947,7 +1947,7 @@ tags = ["small-appliances"]
 effective_from = 2026-12-03
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=59"
 days = [2, 4, 6]
 [rule.instructions]
@@ -1960,7 +1960,7 @@ tags = ["small-appliances"]
 effective_from = 2026-12-03
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=59"
 days = [2, 4, 6]
 [rule.instructions]
@@ -1973,7 +1973,7 @@ tags = ["small-appliances"]
 effective_from = 2026-12-03
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=60"
 days = [2, 4, 6]
 [rule.instructions]
@@ -1986,7 +1986,7 @@ tags = ["rigid-plastic-goods", "plastic"]
 effective_from = 2026-12-03
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=67"
 days = [2, 4, 6]
 [rule.instructions]
@@ -1999,7 +1999,7 @@ tags = ["components", "plastic"]
 effective_from = 2026-12-03
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=67"
 days = [2, 4, 6]
 [rule.instructions]
@@ -2012,7 +2012,7 @@ tags = ["personal-care"]
 effective_from = 2026-12-03
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=69"
 days = [2, 4, 6]
 [rule.instructions]
@@ -2025,7 +2025,7 @@ tags = ["metal-wares"]
 effective_from = 2026-12-03
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=76"
 days = [2, 4, 6]
 [rule.instructions]
@@ -2038,7 +2038,7 @@ tags = ["cable"]
 effective_from = 2026-12-03
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=77"
 days = [2, 4, 6]
 [rule.instructions]
@@ -2051,7 +2051,7 @@ tags = ["glass-packaging", "glass"]
 effective_from = 2026-12-03
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=71"
 days = [2, 4, 6]
 [rule.instructions]
@@ -2064,7 +2064,7 @@ tags = ["glassware", "glass"]
 effective_from = 2026-12-03
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=71"
 days = [2, 4, 6]
 [rule.instructions]
@@ -2077,7 +2077,7 @@ tags = ["glassware", "glass"]
 effective_from = 2026-12-03
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=72"
 days = [2, 4, 6]
 [rule.instructions]
@@ -2090,7 +2090,7 @@ tags = ["glassware", "glass"]
 effective_from = 2026-12-03
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=79"
 days = [2, 4, 6]
 [rule.instructions]
@@ -2103,7 +2103,7 @@ tags = ["glassware", "glass"]
 effective_from = 2026-12-03
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=89"
 days = [2, 4, 6]
 [rule.instructions]
@@ -2116,7 +2116,7 @@ tags = ["glassware", "glass"]
 effective_from = 2026-12-03
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=89"
 days = [2, 4, 6]
 [rule.instructions]
@@ -2129,7 +2129,7 @@ tags = ["food-scrap"]
 effective_from = 2026-12-03
 stream = "food"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=50"
 days = [1, 2, 4, 5, 6]
 [rule.instructions]
@@ -2142,7 +2142,7 @@ tags = ["fruit-peel"]
 effective_from = 2026-12-03
 stream = "food"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=51"
 days = [1, 2, 4, 5, 6]
 [rule.instructions]
@@ -2155,7 +2155,7 @@ tags = ["shells"]
 effective_from = 2026-12-03
 stream = "food"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=51"
 days = [1, 2, 4, 5, 6]
 [rule.instructions]
@@ -2168,7 +2168,7 @@ tags = ["plant-fiber"]
 effective_from = 2026-12-03
 stream = "food"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=51"
 days = [1, 2, 4, 5, 6]
 [rule.instructions]
@@ -2181,7 +2181,7 @@ tags = ["plant-fiber"]
 effective_from = 2026-12-03
 stream = "food"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=52"
 days = [1, 2, 4, 5, 6]
 [rule.instructions]
@@ -2194,7 +2194,7 @@ tags = ["plant-fiber"]
 effective_from = 2026-12-03
 stream = "food"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=52"
 days = [1, 2, 4, 5, 6]
 [rule.instructions]
@@ -2207,7 +2207,7 @@ tags = ["metal-wares"]
 effective_from = 2026-12-03
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=10"
 days = [2, 4, 6]
 [rule.instructions]
@@ -2220,7 +2220,7 @@ tags = ["small-appliances"]
 effective_from = 2026-12-03
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=56"
 days = [2, 4, 6]
 [rule.instructions]
@@ -2233,7 +2233,7 @@ tags = ["small-appliances"]
 effective_from = 2026-12-03
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=57"
 days = [2, 4, 6]
 [rule.instructions]
@@ -2246,7 +2246,7 @@ tags = ["small-appliances"]
 effective_from = 2026-12-03
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=57"
 days = [2, 4, 6]
 [rule.instructions]
@@ -2259,7 +2259,7 @@ tags = ["small-appliances"]
 effective_from = 2026-12-03
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=57"
 days = [2, 4, 6]
 [rule.instructions]
@@ -2272,7 +2272,7 @@ tags = ["small-appliances"]
 effective_from = 2026-12-03
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=60"
 days = [2, 4, 6]
 [rule.instructions]
@@ -2285,7 +2285,7 @@ tags = ["computers"]
 effective_from = 2026-12-03
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=63"
 days = [2, 4, 6]
 [rule.instructions]
@@ -2298,7 +2298,7 @@ tags = ["metal-wares"]
 effective_from = 2026-12-03
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=75"
 days = [2, 4, 6]
 [rule.instructions]
@@ -2311,7 +2311,7 @@ tags = ["metal-wares"]
 effective_from = 2026-12-03
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=81"
 days = [2, 4, 6]
 [rule.instructions]
@@ -2324,7 +2324,7 @@ tags = ["small-appliances"]
 effective_from = 2026-12-03
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=86"
 days = [2, 4, 6]
 [rule.instructions]
@@ -2337,7 +2337,7 @@ tags = ["rigid-plastic-goods", "plastic"]
 effective_from = 2026-12-03
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=93"
 days = [2, 4, 6]
 [rule.instructions]
@@ -2350,7 +2350,7 @@ tags = ["metal-wares"]
 effective_from = 2026-12-03
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=95"
 days = [2, 4, 6]
 [rule.instructions]
@@ -2363,7 +2363,7 @@ tags = ["small-appliances"]
 effective_from = 2026-12-03
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=17"
 days = [2, 4, 6]
 [rule.instructions]
@@ -2388,7 +2388,7 @@ tags = ["food-glass-bottles"]
 effective_from = 2026-12-03
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=71"
 days = [2, 4, 6]
 [rule.instructions]
@@ -2401,7 +2401,7 @@ tags = ["plain-paper", "adhesive"]
 effective_from = 2026-12-03
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=70"
 days = [1, 5]
 [rule.instructions]
@@ -2414,7 +2414,7 @@ tags = ["plain-paper"]
 effective_from = 2026-12-03
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=70"
 days = [1, 5]
 [rule.instructions]
@@ -2427,7 +2427,7 @@ tags = ["ceramic"]
 effective_from = 2026-12-03
 stream = "general"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=25"
 days = [1, 2, 4, 5, 6]
 [rule.instructions]
@@ -2442,7 +2442,7 @@ condition_names = { zh-Hant-TW = "一般厚雨衣", en = "Ordinary reusable rain
 effective_from = 2026-12-03
 stream = "general"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=29"
 [rule.instructions]
 zh-Hant-TW = "裝入臺北市專用垃圾袋，交垃圾車。"
@@ -2456,7 +2456,7 @@ condition_names = { zh-Hant-TW = "單一塑膠輕便雨衣", en = "Single-materi
 effective_from = 2026-12-03
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=89"
 days = [1, 5]
 [rule.instructions]
@@ -2471,7 +2471,7 @@ condition_names = { zh-Hant-TW = "一至兩只", en = "One or two cases" }
 effective_from = 2026-12-03
 stream = "recycling"
 action_kind = "pickup"
-action_url = "https://garbage.gov.taipei/"
+action_url = "https://www.dep-trash-can.gov.taipei/tcr/"
 source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=101"
 days = [1, 2, 4, 5, 6]
 [rule.instructions]
