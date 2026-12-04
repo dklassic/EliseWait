@@ -17,6 +17,8 @@ async function audit() {
   const requests = [];
   window.fetch = (input, options) => {
     const url = new URL(input, location);
+    if (url.origin === location.origin && url.pathname === "/api/trucks/new-taipei/fleet")
+      return Promise.resolve(Response.json({source:"new-taipei-truck-positions",vehicles:[]}));
     if (url.origin === location.origin) return realFetch(input, options);
     const reply = Promise.withResolvers();
     requests.push({host: url.hostname, options, reply});
@@ -95,8 +97,8 @@ async function audit() {
   await waitFor(() => text().includes("Live feed temporarily unavailable"), "publisher error");
   require(!text().includes("No reporting vehicles"), "Application error was interpreted as an empty result");
   location.hash = "trucks?area=new-taipei&lang=en";
-  await waitFor(() => text().includes("Live positions unavailable") && get("live-box")?.querySelector("a")?.textContent.includes("Official tracker") && get("listing")?.querySelector("h3"), "New Taipei schedule and tracker");
-  require(requests.length === 4, "A blocked-origin feed triggered a request");
+  await waitFor(() => text().includes("No reporting vehicles") && get("live-box")?.querySelector("a")?.textContent.includes("Official tracker") && get("listing")?.querySelector("h3"), "New Taipei empty fleet, schedule and tracker");
+  require(requests.length === 4, "The citywide relay attempted a direct cross-origin request");
   return {hosts: requests.map(r => r.host)};
 }
 
