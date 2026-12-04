@@ -43,7 +43,16 @@ test("offline replay matches each stream and preserves successive fixes across f
   assert.equal(report.streams.garbage.fleet_receipts_with_last_city_assigned_plate, 2);
   assert.equal(report.streams.recycling.fleet_receipts_with_last_city_assigned_plate, 0);
   assert.equal(report.streams.garbage.unique_displayed_fixes.length, 2);
+  assert.equal(report.streams.garbage.distinct_device_fixes_seen, 2);
+  assert.deepEqual(report.streams.garbage.unique_stop_sequences, [1, 2]);
   assert.equal(report.streams.garbage.confirmed_progress[0].sequence, 2);
+});
+
+test("later dwell receipts keep a count without becoming additional advances", () => {
+  const report = reviewService(stops, [c, f1, f2, fleet(1, "16:11:00")], date);
+  assert.equal(report.receipts.at(-1).garbage.confirmed_progress[0].sequence, 2);
+  assert.equal(report.streams.garbage.confirmed_progress.length, 1);
+  assert.equal(report.streams.garbage.confirmed_progress[0].device_time, "2026-12-04T16:10:00.000+08:00");
 });
 
 test("a missing or failed intermediate fleet read breaks the chain; prior estimates must still be fresh", () => {
@@ -65,6 +74,28 @@ test("the citywide assignment index suppresses a near fix shared by an overlappi
   const checked = reviewService(stops, [city, f1, f2], date).receipts.at(-1);
   assert.equal(checked.garbage.matching_fleet_fixes.length, 1);
   assert.deepEqual(checked.garbage.displayed_truck_pins, []);
+});
+
+test("a withdrawn plate remains in the fleet evidence without receiving a pin or progress", () => {
+  const removal = raw("estimates", clock("16:09:00"), cityRows.filter(row => row.task === "資收"));
+  const report = reviewService(stops, [c, f1, removal, f2], date);
+  const after = report.receipts.at(-1).garbage;
+  assert.deepEqual(after.last_city_assignments, []);
+  assert.deepEqual(after.matching_fleet_fixes, []);
+  assert.equal(after.previously_assigned_fleet_fixes[0].plate, "G");
+  assert.deepEqual(after.displayed_truck_pins, []);
+  assert.deepEqual(after.confirmed_progress, []);
+  assert.equal(report.streams.garbage.fleet_receipts_with_withdrawn_plate, 1);
+});
+
+test("the report records colliding nearby stops and the supplied caption without assigning a pin", () => {
+  const overlapping = [stops[0], {...stops[1], lat: stops[0].lat + 0.00028, lon: stops[0].lon}, stops[2]];
+  const fix = fleet(0, "16:06:30");
+  fix.payload.data[0].location = overlapping[1].addr;
+  const row = reviewService(overlapping, [c, fix], date).receipts.at(-1).garbage;
+  assert.deepEqual(row.matching_fleet_fixes[0].stops_within_45m, [{sequence: 1, meters: 0}, {sequence: 2, meters: 31}]);
+  assert.equal(row.matching_fleet_fixes[0].address, overlapping[1].addr);
+  assert.deepEqual(row.displayed_truck_pins, []);
 });
 
 test("midnight compares received files and matched stops separately and yields no service-period views", () => {

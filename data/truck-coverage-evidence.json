@@ -383,6 +383,333 @@
         "address": "九如四路1400號前",
         "reference": "docs/municipal-feed-access.md",
         "source": "https://data.gov.tw/dataset/117726"
+      },
+      {
+        "date": "2026-12-04",
+        "kind": "field_service_period_replay",
+        "route": "鼓山區-三-1",
+        "timezone": "Asia/Taipei",
+        "source": "https://data.gov.tw/dataset/117726",
+        "gps_source": "https://data.gov.tw/dataset/138256",
+        "reference": "docs/gushan-service-review.md",
+        "matcher_revision": "c1266d0383a259c5659619b710cbdf6bd6331cc5",
+        "register_sha256": "617ebca66ec002270f18c6e7c913c66d23701d8ff9afdd9322f372572d371f7a",
+        "first_receipt": "15:53:04",
+        "last_receipt": "16:47:54",
+        "city_receipts": 6,
+        "fleet_receipts": 54,
+        "failed_reads": 0,
+        "fleet_digest_series_sha256": "d04255653635fd08eb281c215b6b682172d163ba999bdaff8f53d26589d44334",
+        "publications": [
+          {
+            "received": "15:53:04",
+            "citywide_rows": 24022,
+            "sha256": "ab6de375abee458cf3d88eac52498f94b69a2cc3db84eec416a7b6cf1bb2a021",
+            "matched_visits_sha256": "896cfd09d009542b69f7d4937231f5f4d7d33883b2625f4e21167c811c36c4ca",
+            "matched_run_visits": {
+              "garbage": 9,
+              "recycling": 9
+            }
+          },
+          {
+            "received": "16:03:04",
+            "citywide_rows": 21181,
+            "sha256": "075d9fda8af1a67af80704f75f663809ebfa69a4f64c72695b174abf2654ef10",
+            "matched_visits_sha256": "d3ff1b50ac61ead1e5ed87299275e41840ead889fc33cce93160061ae2027b16",
+            "matched_run_visits": {
+              "garbage": 9,
+              "recycling": 0
+            }
+          },
+          {
+            "received": "16:13:06",
+            "citywide_rows": 21181,
+            "sha256": "c96f7f67130bb2da55f6c41fc95fef7c441c8c916a214a4bcc0bc6dab668ed72",
+            "matched_visits_sha256": "d3ff1b50ac61ead1e5ed87299275e41840ead889fc33cce93160061ae2027b16",
+            "matched_run_visits": {
+              "garbage": 9,
+              "recycling": 0
+            }
+          },
+          {
+            "received": "16:23:20",
+            "citywide_rows": 21181,
+            "sha256": "da851b225df263184c4968530030bbed835bc93048bf18c7bce30e7ff449b4d7",
+            "matched_visits_sha256": "d3ff1b50ac61ead1e5ed87299275e41840ead889fc33cce93160061ae2027b16",
+            "matched_run_visits": {
+              "garbage": 9,
+              "recycling": 0
+            }
+          },
+          {
+            "received": "16:33:23",
+            "citywide_rows": 21181,
+            "sha256": "71a4fbf4e695aae771339a305c69e07a91542b3eedbcfe151c92acf3700830bd",
+            "matched_visits_sha256": "169674ede047aeae3d16aa351aca8eb803e32a07ee288be2f44ec31decf803a2",
+            "matched_run_visits": {
+              "garbage": 9,
+              "recycling": 0
+            }
+          },
+          {
+            "received": "16:43:18",
+            "citywide_rows": 21181,
+            "sha256": "7d910f98b1b262064c8d48bf7a30455203572d82be50d36b047ae0a7ca63eb0c",
+            "matched_visits_sha256": "d74b476ca9655df894cc1f424626de27e9e99f41828279915f24417fdb805c12",
+            "matched_run_visits": {
+              "garbage": 9,
+              "recycling": 0
+            }
+          }
+        ],
+        "windows_by_matched_visits_sha256": {
+          "896cfd09d009542b69f7d4937231f5f4d7d33883b2625f4e21167c811c36c4ca": {
+            "garbage": {
+              "1": "16:04–16:07",
+              "2": "16:09–16:11",
+              "3": "16:12–16:14",
+              "4": "16:15–16:17",
+              "5": "16:18–16:21",
+              "6": "16:22–16:23",
+              "7": "16:24–16:25",
+              "8": "16:26–16:29",
+              "9": "16:31–16:34"
+            },
+            "recycling": {
+              "1": "16:05–16:08",
+              "2": "16:10–16:12",
+              "3": "16:13–16:15",
+              "4": "16:16–16:18",
+              "5": "16:19–16:22",
+              "6": "16:23–16:24",
+              "7": "16:25–16:26",
+              "8": "16:27–16:30",
+              "9": "16:32–16:35"
+            }
+          },
+          "d3ff1b50ac61ead1e5ed87299275e41840ead889fc33cce93160061ae2027b16": {
+            "garbage": {
+              "1": "16:05–16:08",
+              "2": "16:10–16:12",
+              "3": "16:13–16:15",
+              "4": "16:16–16:18",
+              "5": "16:19–16:22",
+              "6": "16:23–16:24",
+              "7": "16:25–16:26",
+              "8": "16:27–16:30",
+              "9": "16:32–16:35"
+            },
+            "recycling": {}
+          },
+          "169674ede047aeae3d16aa351aca8eb803e32a07ee288be2f44ec31decf803a2": {
+            "garbage": {
+              "1": "16:03–16:06",
+              "2": "16:08–16:10",
+              "3": "16:11–16:13",
+              "4": "16:14–16:16",
+              "5": "16:17–16:20",
+              "6": "16:21–16:22",
+              "7": "16:23–16:24",
+              "8": "16:25–16:28",
+              "9": "16:30–16:33"
+            },
+            "recycling": {}
+          },
+          "d74b476ca9655df894cc1f424626de27e9e99f41828279915f24417fdb805c12": {
+            "garbage": {
+              "1": "16:02–16:05",
+              "2": "16:07–16:09",
+              "3": "16:10–16:12",
+              "4": "16:13–16:15",
+              "5": "16:16–16:19",
+              "6": "16:20–16:21",
+              "7": "16:22–16:23",
+              "8": "16:24–16:27",
+              "9": "16:29–16:32"
+            },
+            "recycling": {}
+          }
+        },
+        "streams": {
+          "garbage": {
+            "city_assigned_plate": [
+              "KEF-5687"
+            ],
+            "fleet_receipts_with_assignment": 54,
+            "fleet_receipts_with_withdrawn_plate": 0,
+            "distinct_device_fixes_seen": 54,
+            "distinct_displayed_device_fixes": 19,
+            "distinct_fixes_at_unique_stops": 16,
+            "distinct_fixes_on_street_after_an_observed_stop": 3,
+            "unique_stop_sequences": [
+              1,
+              3,
+              4,
+              7,
+              8,
+              9
+            ],
+            "confirmed_advances": [
+              {
+                "sequence_reached": 4,
+                "device_time": "16:17:00",
+                "first_renderable": "16:17:24",
+                "from_sequence": 3,
+                "remaining_by_selected_sequence": {
+                  "1": 0,
+                  "2": 0,
+                  "3": 0,
+                  "4": 0,
+                  "5": 1,
+                  "6": 2,
+                  "7": 3,
+                  "8": 4,
+                  "9": 5
+                },
+                "already_passed_sequences": [
+                  1,
+                  2,
+                  3
+                ]
+              },
+              {
+                "sequence_reached": 8,
+                "device_time": "16:28:00",
+                "first_renderable": "16:28:35",
+                "from_sequence": 7,
+                "remaining_by_selected_sequence": {
+                  "1": 0,
+                  "2": 0,
+                  "3": 0,
+                  "4": 0,
+                  "5": 0,
+                  "6": 0,
+                  "7": 0,
+                  "8": 0,
+                  "9": 1
+                },
+                "already_passed_sequences": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ]
+              }
+            ],
+            "fleet_receipts_showing_confirmed_order": 5,
+            "city_windows_visible_at_sequences": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "app_prediction_count": 0
+          },
+          "recycling": {
+            "city_assigned_plate": [
+              "KEH-6336"
+            ],
+            "fleet_receipts_with_assignment": 9,
+            "fleet_receipts_with_withdrawn_plate": 43,
+            "distinct_device_fixes_seen": 51,
+            "distinct_displayed_device_fixes": 0,
+            "distinct_fixes_at_unique_stops": 0,
+            "distinct_fixes_on_street_after_an_observed_stop": 0,
+            "unique_stop_sequences": [],
+            "confirmed_advances": [],
+            "fleet_receipts_showing_confirmed_order": 0,
+            "city_windows_visible_at_sequences": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "app_prediction_count": 0
+          }
+        },
+        "ambiguous_observation": {
+          "device_time": "16:11:00",
+          "device_caption": "前峰里 九如四路口1339巷口(九如四路1337號)",
+          "stops_within_45_meters": [
+            {
+              "sequence": 2,
+              "meters": 11
+            },
+            {
+              "sequence": 6,
+              "meters": 44
+            }
+          ],
+          "device_caption_named_sequence": 6,
+          "rendered_pin": false
+        },
+        "first_stop_assignment_boundary": {
+          "receipts": [
+            "16:05:12",
+            "16:06:13"
+          ],
+          "device_times": [
+            "16:05:00",
+            "16:06:00"
+          ],
+          "distance_meters": 15,
+          "before_revision": "f37eb9a84501bfb9343bd60d061022f183851083",
+          "before_displayed_positions": 0,
+          "fixed_revision": "39f32e0821c7750169c9d060773f5098d00cf6f7",
+          "fixed_displayed_positions": 2
+        },
+        "resident_stop_nine_browser_replay": {
+          "selected_visit": "gushan-deccc361cd53aee28e05",
+          "source_gps_device_time": "16:28:00",
+          "source_estimate_retrieved": "16:23:20",
+          "scheduled_window": [
+            "16:32",
+            "16:35"
+          ],
+          "city_window": [
+            "16:32",
+            "16:35"
+          ],
+          "stops_remaining": 1,
+          "app_estimate_displayed": false
+        },
+        "final_stop_observation": {
+          "sequence": 9,
+          "device_time": "16:34:00",
+          "observed_near_meters": 22,
+          "first_renderable": "16:34:41",
+          "latest_city_received": "16:33:23",
+          "latest_city_window": [
+            "16:30",
+            "16:33"
+          ],
+          "published_schedule": [
+            "16:32",
+            "16:35"
+          ],
+          "earlier_city_received": "16:23:20",
+          "earlier_city_window": [
+            "16:32",
+            "16:35"
+          ],
+          "latest_forecast_displayed_at_gps_receipt": false,
+          "gps_marker_displayed": true,
+          "route_order_advance_confirmed": false
+        },
+        "independently_timestamped_pickup_events": 0
       }
     ],
     "chiayi-city": [
