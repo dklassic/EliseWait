@@ -1,87 +1,19 @@
 # 愛麗絲，小等一下！ · Elise, Wait!
 
-See what is scheduled for collection today where you live in Taiwan. From the home page, check the next two months in a day-by-day collection list, open the sorting guide, track a garbage truck, find a public litter bin, or arrange pickup for bulky household waste. The guide works in Taiwan Traditional Chinese and English. You can search in either language regardless of the interface language.
+**愛麗絲，小等一下！**是一個滑坡過頭的小專案。
 
-## Run locally
+本來目的只是要寫一個可以在 Telegram 提醒我自己什麼時候要倒垃圾的小工具，以及想要有一個很方便可以判斷怎麼丟垃圾的輔助工具，但反正都弄了就直接弄滿全國，然後又滑坡到把提醒工具本身直接寫在裡面。
 
-Install Rust through rustup, Python 3.11 or later, Node.js 24, and the matching WebAssembly binding generator. Node runs the same township boundary checks during data validation that the browser uses for location lookup. Run these commands from the root of the `EliseWait` repository.
+目前資料包含：
+- 各縣市分類依據，處理為 tag 邏輯
+- 廣大的有 tag 的物品清單
+- 各縣市公開的垃圾搜集位置資料與垃圾車動態
+- 各縣市公開的公共垃圾桶位置
+- 各縣市公開的舊衣回收箱位置
 
-```sh
-cargo install --locked wasm-bindgen-cli --version "$(python3 scripts/wasm-bindgen-version.py)"
-./scripts/build-web.sh
-cargo run --locked -p trash-api
-```
+目前功能包含：
+- 可以設定位置，自動在首頁顯示最近的垃圾搜集點時間資訊
+- 可以儲存垃圾搜集點
+- 可以替垃圾搜集點設定提前通知，理論上 web app 通知系統會運作
 
-Open [the local guide](http://127.0.0.1:8080/). The toolchain file pins Rust and its browser target. The build uses the checked-in municipal snapshots. The resulting `dist/` also works on a static HTTPS host, including a project subdirectory. A service worker caches the search, rules, and interface after the first successful online load. Maps require online tiles. Previously opened geographic snapshots can be used offline.
-
-## Deploy from GitHub to Cloudflare
-
-The GitHub Actions workflow publishes the tested site and reminder API together on Workers Free. A SQLite-backed Durable Object holds each reminder and schedules its next alarm. The sender checks weekly pickups against stop data built from the same release. The hosted Worker serves the web app and its reminder API; the optional Rust geographic API is available with the local/server deployment.
-
-1. In Cloudflare **Workers & Pages**, register a `workers.dev` subdomain for your account. Copy the account ID and create an API token using **Edit Cloudflare Workers**, scoped to this account. [Cloudflare CI credentials](https://developers.cloudflare.com/workers/ci-cd/external-cicd/github-actions/)
-2. Create an empty GitHub repository and enable Actions. Under **Settings → Environments**, create `production`. Add environment secrets named `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN`, and `VAPID`. The workflow also accepts repository Actions secrets with those names if your plan uses repository-level secrets.
-3. For a first deployment, generate the VAPID JSON once on your computer with Node 24. Use your operator email in the command below. Save the file outside the repository, keep a private backup, and use the entire JSON as the value of `VAPID` for every release. If you already have a deployed Worker, reuse its existing keys.
-
-   ```sh
-   (umask 077; set -C; node cloudflare/generate-vapid.mjs mailto:you@example.com > ~/elise-wait-vapid.json)
-   gh secret set VAPID --repo OWNER/REPO --env production < ~/elise-wait-vapid.json
-   ```
-
-4. Push `main` to the empty repository. Pull requests run tests and a Wrangler dry run. A successful push to `main` deploys the verified assets, provisions the reminder namespace, and checks the public homepage and push key. Open the URL in the **Validate Elise, Wait! → deploy** job summary. To retry after correcting a secret, rerun the failed job or run the workflow manually on `main`.
-5. On the live site, save a home point, allow notifications, schedule a reminder and close the page. Confirm delivery on your phone, then try updating and cancelling a weekly reminder. On iOS, open the installed Home Screen app to enable push. A changed pickup schedule takes effect when the updated data is merged and deployed.
-
-For a local release check, run `npm ci`, `npm run build:cloudflare`, and `npm run test:cloudflare` after installing the Rust build prerequisites above. The Worker tests generate disposable keys and use a local push receiver. Production uses the stable key from the GitHub secret.
-
-## Try the guide
-
-On your first visit, the dashboard shows Taipei. Select the map pin or place name in the top bar to open location settings. Choose your city or county and an optional district, or use **使用目前位置 / Use my location** to find your municipality on the device. After you save, the top bar shows your selection and your browser remembers it. A shared link can show another municipality for that visit. [Administrative boundary data](data/location/README.md)
-
-- The home page uses the current date in Taiwan. In Taipei it shows the day's recycling categories and any recorded service changes. In New Taipei, select a district to see which materials appear on at least one stop's timetable, then open the truck map for your stop. Areas without a verified schedule link to the local authority.
-- Choose **設定住家位置 / Set home location** on the dashboard. Search for a Taiwanese address, street, or landmark, select a result, and check the pin before saving. Online searches send the text you submit to Photon. Matching collection stops can also appear from locally available municipal data. You can also enter coordinates, use your current position, or drag the map or pin onto your home. Today’s collection overview shows the daily materials alongside the next pickup time, countdown and stop address. It features one pickup and lists up to three more under **其他站點 / Other stops**. Upcoming pickups at saved stops get the first slots in time order. With a home pin, nearby sites fill the remaining slots, starting within 50 metres and expanding as needed. Without a pin, the remaining slots use the selected district or municipality’s timetable. The full list shows today’s pickups in time order. You can hide past pickups, sort by distance from home, and adjust the search radius. Pickups with a scheduled window stay visible through its end time. Walking times use straight-line distance at 80 metres per minute from your current position when requested, or from home. Select an address for walking directions. You can change or remove your saved point on this device.
-- Open **收運日程 / Agenda** for a scrollable two-month list beginning today in Taiwan. Each day shows its materials and service changes. Jump to a month or follow the links for that day’s sources and eligible stops. Choose a district or township where local schedules differ. In Taoyuan District, downtown stops list recycling on Monday, Tuesday, Thursday, Friday and Saturday. Fuxing has separate mountain routes.
-- Open **大型廢棄物 / Bulky waste pickup** to see who handles a sofa or mattress, what to prepare, and when and where to put it out. Select a district or township for local phone numbers and exceptions. Each city or county entry identifies the verified online, phone and counter services, with links to the official evidence. [Municipal pickup guides](data/bulky) · [Bulky waste source survey](docs/bulky-waste.md)
-- Search for `芭樂`, `菝仔`, `pua̍t-á`, `拔辣` or Hakka `朳仔`. Each finds **芭樂 / Guava** in either interface language. Romanized input also accepts plain letters and tone numbers such as `puat8-a2`. [Taiwanese and Hakka lookup](docs/item-search.md#taiwanese-and-hakka-lookup)
-- Search for `寶特貧` or `ㄅㄠˇ ㄊㄜˋ ㄆㄧㄣˊ`. The guide suggests **寶特瓶 / PET bottle**. Search for `臉棚` or `ㄌㄧㄢˇ ㄆㄥˊ` and it suggests **臉盆 / Plastic washbasin**. The symmetric ㄣ/ㄥ rule preserves the initial and medial, including ㄧ. An exact name or alias outranks a phonetic suggestion. Choose a result to read the local instructions. [Editable phonetic pairs](data/search/zhuyin.toml)
-- Select **筍殼 / Bamboo shoot husks** in Taipei, then switch to New Taipei. The same item changes from food scraps to general waste. Search results show the applicable weekdays and next scheduled date when verified. Its pickup link selects the corresponding stream and days. Booked items identify the reservation step. Items such as clothing ask about condition before showing instructions. [Taipei rules](data/rules/taipei.toml) · [New Taipei rules](data/rules/new-taipei.toml)
-- On the homepage, open **收運通知設定 / Pickup notification settings** beside a stop. Choose a day in the seven-day collection schedule, then a pickup time. Choose a one-time reminder or repeat on that weekday. Set the lead time with the + and − buttons, type whole minutes, or choose 5, 10, 15 or 30 minutes. Check the reminder date and time in Taiwan, then choose **設定提醒通知 / Set reminder**. You can update or cancel the reminder at the stop. Weekly reminders also appear under **每週收運提醒 / Weekly pickup reminders** on the homepage and skip weeks without a confirmed pickup. Background delivery uses the [Cloudflare deployment](#deploy-from-github-to-cloudflare) or the [self-hosted push sender](crates/trash-api/README.md#homepage-pickup-notifications).
-- The truck view opens on a map. Zoom into a numbered group and select a vehicle for its plate, route and last GPS time, or a scheduled stop for its timetable, route, save and reminder controls. The text lists open on demand. Choose a district, route, address, or date to narrow the scheduled stops. The calendar uses Taiwan time. Published date exceptions suppress the regular timetable and reminders for the affected date. [Calendar and municipal notices](data/calendars/taipei.toml)
-- In Taipei's public-bin view, browse either inventory, sort by a point on the map or your device location, and get walking directions. Addresses, facility names and publisher notes retain their original Chinese. Timed household drop-offs are a separate layer in the truck view. [Taipei's bin inventory](https://data.taipei/dataset/detail?id=a835f3ba-7f50-4b0d-91a6-9df128632d1c)
-- Open **舊衣回收箱 / Clothing bins** or search the disposal guide for `舊衣回收箱` or `clothing bin`. In Taipei, search placements by district, street, operator or permit. Use your location or tap the map to rank the mapped bins by straight-line distance. Addresses whose coordinates need review remain searchable. Other areas link to official clothing recycling information. [Taipei permit inventory](https://data.taipei/dataset/detail?id=33de0950-24df-463d-b199-da3fbf612ef1) · [Coverage survey](docs/clothing-bin-survey.md)
-
-## Coverage
-
-The same 246 household items are searchable in all 22 cities and counties. Browse by a material or item tag in English or Traditional Chinese, or select an item to see its verdict. Tag links show related items and guide sections for the selected jurisdiction. The detail explains which material, condition or township determined the result. Where municipal evidence runs out, the answer identifies the national reference and links to the local authority for handoff details. Unlisted items can still be sorted by following the local guide. [Municipal sorting survey](docs/municipal-sorting-survey.md) · [Municipal sorting guides](data/sorting-guides) · [Editable item dictionary](data/items)
-
-| Area | Integrated coverage |
-| --- | --- |
-| Taipei | 4,012 scheduled stop visits, 633 city-managed pedestrian-bin records, 130 venue-managed records, and 30 timed household drop-offs. |
-| New Taipei | 26,521 scheduled stop visits with stream-specific weekdays. The city’s live map opens separately because its feed rejected credentialless cross-origin reads from the tested browser origin. |
-| Hsinchu City | Regular curbside days, route-specific recycling groups and Sunday fixed-point collection. |
-| Tainan, Taichung and Kaohsiung | The truck page requests observations directly from each municipal host on verified origins. All three feeds have loopback verification. A hosted origin must be checked and recorded before enabling it there. |
-| Tainan, Keelung and Yilan | 14,190, 1,868 and 3,008 mapped stop visits, respectively. Choose “All dates” to browse even when the publisher omits material weekdays. |
-| All 22 cities and counties | Sourced household collection calendars and municipal sorting guidance. A named route or stop is identified when published days apply only there. Conflicting or missing days are marked unverified. |
-
-[Municipal schedule survey and gaps](docs/collection-calendar-survey.md) · [Editable calendars](data/calendars)
-
-The browser requests vehicle GPS only while the truck page is visible and online. A last observed position carries its municipal timestamp. Stale fixes are labeled in the list and excluded from the current-position map. The browser keeps observations in memory. The server supplies static data, geographic searches and schedules. [Municipal access survey](docs/municipal-feed-access.md) · [Browser GPS policy and source permissions](data/sources.toml) · [API and optional PostGIS setup](crates/trash-api/README.md)
-
-## Maintain the data
-
-**資料來源與授權 / Sources & licenses** lets readers find official evidence by municipality, topic, title or URL. Each entry distinguishes the publisher’s revision date, when the guide last adopted or changed the information and when it last checked the source. For example, New Taipei published its classification table on 2019-12-18 and revised it on 2026-07-28. Pages without a verifiable revision date display “Unconfirmed”. [Editable source records](data/source-records.toml) · [New Taipei classification table](https://recycle.ntpc.gov.tw/Article/Index/category15)
-
-Each item has its own TOML file with a stable ID, both ground-truth names, aliases and common misspellings. Municipal rules are independent of names and carry source links. The browser and validator share the Rust search engine. A build with `GITHUB_REPOSITORY=owner/EliseWait` links each item to its GitHub editor. Local builds link to the TOML source. [Contribution guide](CONTRIBUTING.md) · [PET bottle entry](data/items/pet-bottle.toml) · [CNS reading-table attribution](data/search/CNS.md)
-
-```sh
-cargo test --workspace --locked
-cargo run --locked -p trash-data -- validate
-cargo run --locked -p trash-data -- build-index target/search-index.json
-cargo run --locked -p trash-data -- refresh --weekly --report target/weekly-report.json
-```
-
-The GitHub workflow schedules a Monday 03:17 Asia/Taipei refresh. The registry names the allowed host, resource, machine-access evidence, reuse terms, and weekly mode. Only approved static sources produce snapshots. A weekly GPS health sample produces diagnostics only. The workflow proposes updated snapshots and successful check times for review. An unchanged snapshot keeps its original import time. Scheduling takes effect when the workflow is enabled on a GitHub default branch. The repository’s Actions settings must allow the workflow to create pull requests. [GitHub repository settings](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository) [Weekly workflow](.github/workflows/weekly.yml) · [Source registry](data/sources.toml)
-
-The project license for original code and community entries is undecided. Imported data and vendored software retain their respective terms. The sources screen credits the municipal publishers, CNS11643, Leaflet, and OpenStreetMap.
-
-## Research and design
-
-The municipal data survey identifies sources for truck schedules, public bins, and disposal rules. The search guide explains how the bilingual index ranks names, aliases, and phonetic suggestions. [Municipal data survey](docs/survey.md) · [Search behavior and release checks](docs/item-search.md) · [Implementation design](docs/implementation.md)
+[目前有公開掛在一個 Cloudflare Worker 上](https://elise-wait.chosenconcept.workers.dev/)，想要自架或對額外細節有興趣的話請洽[詳細版 readme](README-full.md)。
