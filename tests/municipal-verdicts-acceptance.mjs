@@ -1,6 +1,7 @@
 import init, { resolve_rules } from "/pkg/trash_web.js";
 import { municipalRules } from "/guide-rules.js";
 import { districtsForArea } from "/location-boundaries.js";
+import { readRoute } from "/common.js";
 
 const assert = {
   ok(value, msg) { if (!value) throw Error(msg || "expected a result"); },
@@ -108,6 +109,8 @@ function auditExceptions() {
     assert.ok(item.tags.includes("pressure-container") && !item.tags.includes("metal-cans"));
     assert.ok(taichung.resolve(id).every(rule => rule.guide_choice !== tinRule.guide_choice));
   }
+  const bicycleRules = municipality("kaohsiung").resolve("bicycle");
+  assert.ok(bicycleRules.every(rule => rule.stream === "recycling"), "A group source must preserve bicycle recycling");
   const yilan = municipality("yilan");
   for (const id of ["ntpc-radio-cassette-recorder", "municipal-b647bfedb7a19daa19a6"]) {
     const [rule] = yilan.resolve(id);
@@ -148,11 +151,7 @@ async function auditInterface() {
     }
   };
   const answer = document.querySelector("#answer");
-  location.hash = "#guide?area=taichung&lang=zh-Hant-TW&date=2026-12-04&item=" + glassCup;
-  await until(() => answer.querySelector(".badge")?.textContent === "資源回收"
-    && answer.querySelector('[data-tags="matched"] a[data-tag="glass-tableware"]')
-    && answer.querySelector('.verdict-basis a[data-sort-step="glass-container"]')
-    && answer.querySelector(".disposal-instruction")?.textContent.includes("家戶玻璃瓶、碗、杯可回收"), "Taichung glass cup recycling card");
+  await auditGlassGroup(until, answer);
   const tin = items.find(item => item.names["zh-Hant-TW"] === "八寶粥鐵罐");
   location.hash = "#guide?area=taichung&lang=zh-Hant-TW&date=2026-12-04&item=" + tin.id;
   await until(() => answer.querySelector('[data-tags="matched"]')?.textContent.includes("金屬包裝罐")
@@ -173,6 +172,27 @@ async function auditInterface() {
   answer.querySelector(".verdict-basis a").click();
   await until(() => document.querySelector("#sort-question")?.textContent.includes("生"), "linked guide step");
   await auditTagBrowsing(until);
+}
+
+async function auditGlassGroup(until, answer) {
+  const context = { area: "taichung", district: "西區", lang: "zh-Hant-TW", date: "2026-12-05" };
+  const oldGroup = "municipal-5caec25df646b29534fb";
+  location.hash = "#guide?" + new URLSearchParams({ ...context, item: oldGroup });
+  await until(() => readRoute().params.get("item") === "glass-tableware" && answer.querySelector(".group-members a"), "redirected glass tableware group");
+  const members = [...answer.querySelectorAll(".group-members a")];
+  for (const name of ["玻璃杯", "玻璃碗", "玻璃盤"]) assert.ok(members.some(link => link.textContent === name), "missing member " + name);
+  members.find(link => link.textContent === "玻璃杯").click();
+  await until(() => readRoute().params.get("item") === glassCup && answer.querySelector("h2")?.textContent === "玻璃杯"
+    && answer.querySelector(".badge")?.textContent === "資源回收"
+    && answer.querySelector('[data-tags="matched"] a[data-tag="glass-tableware"]')
+    && answer.querySelector('.verdict-basis a[data-sort-step="glass-container"]')
+    && answer.querySelector(".disposal-instruction")?.textContent.includes("家戶玻璃瓶、碗、杯可回收"), "Taichung glass cup recycling card");
+  for (const [key, value] of Object.entries(context)) assert.equal(readRoute().params.get(key), value, "glass cup lost " + key);
+
+  const query = document.querySelector("#query");
+  query.value = "飲水玻璃杯";
+  query.dispatchEvent(new Event("input", { bubbles: true }));
+  await until(() => readRoute().params.get("query") === "飲水玻璃杯" && document.querySelector("#matches [data-item]")?.dataset.item === glassCup, "specific glass cup alias as first search result");
 }
 
 async function auditTagBrowsing(until) {

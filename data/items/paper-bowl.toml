@@ -7,8 +7,8 @@ en = "Paper bowl"
 zh-Hant-TW = "紙碗"
 
 [aliases]
-en = ["paper noodle bowl", "instant noodle paper bowl"]
-zh-Hant-TW = ["泡麵紙碗", "紙湯碗"]
+en = ["paper noodle bowl"]
+zh-Hant-TW = ["紙湯碗"]
 
 [common_typos]
 en = []

@@ -7,7 +7,7 @@ en = "Plastic bottle cap"
 zh-Hant-TW = "寶特瓶蓋"
 
 [aliases]
-en = ["bottle cap", "water bottle lid", "plastic bottle caps"]
+en = ["water bottle lid", "plastic bottle caps"]
 zh-Hant-TW = ["塑膠瓶蓋", "飲料瓶蓋", "PET瓶蓋"]
 
 [common_typos]

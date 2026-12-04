@@ -7,8 +7,8 @@ en = "Alkaline battery"
 zh-Hant-TW = "鹼性電池"
 
 [aliases]
-en = ["AA battery", "AAA battery", "dry cell", "battery", "batteries"]
-zh-Hant-TW = ["乾電池", "電池", "三號電池", "四號電池"]
+en = ["AA battery", "AAA battery", "battery", "batteries"]
+zh-Hant-TW = ["電池", "三號電池", "四號電池"]
 
 [common_typos]
 en = []

@@ -46,6 +46,35 @@ class SharedItemsTests(unittest.TestCase):
                     self.assertNotIn("published_handoff", projected[0])
                 self.assertEqual(areas[1]["rules"], [])
 
+    def test_split_preserves_group_and_scopes_member_evidence_to_the_reviewed_edition(self):
+        group = identity("tableware", "杯與碗", "Cup and bowl")
+        group["aliases"][LANG] = ["玻璃杯"]
+        cup = identity("cup", "玻璃杯", "Glass cup")
+        row = {"key": "table-glass", "name": "杯與碗", "instructions": "請分開包裝"}
+        rule = {"item": "tableware", "source_name": "杯與碗", "district": "甲區",
+                "condition": "broken", "published_handoff": True}
+        bowl = {"names": {LANG: "玻璃碗", "en": "Glass bowl"}, "tags": ["glass"]}
+        plan = {"groups": {"tableware": {"members": ["cup", "bowl"], "sources": {
+            "taipei": [{"name": row["name"], "digest": digest_row(row)}]}}},
+                "new_items": {"bowl": bowl}}
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            for rows, expected in (([row], True), ([{**row, "instructions": "修訂"}], False),
+                                   ([row, {**row, "key": "changed", "instructions": "其他情形"}], False)):
+                write_json(root, "municipal-items/taipei.json", rows)
+                areas = [{"area": "taipei", "items": [group], "rules": [rule.copy()]},
+                         {"area": "taichung", "items": [group], "rules": [rule.copy()]}]
+                items, redirects = build_shared_items(root, [group, cup], areas, plan)
+                self.assertEqual({i["id"] for i in items}, {"tableware", "cup", "bowl"})
+                self.assertEqual(redirects, {})
+                self.assertEqual(areas[1]["rules"], [rule])
+                children = [r for r in areas[0]["rules"] if r["item"] != group["id"]]
+                self.assertEqual({r["item"] for r in children}, {"cup", "bowl"} if expected else set())
+                for child in children:
+                    self.assertEqual((child["district"], child["condition"]), ("甲區", "broken"))
+                    self.assertNotIn("published_handoff", child)
+                self.assertIn(rule, areas[0]["rules"])
+
     def test_pending_source_names_do_not_publish_local_instructions_before_review(self):
         name = "未審物品"
         provisional = pending_id(name)
@@ -65,6 +94,17 @@ class SharedItemsTests(unittest.TestCase):
                     "rules": [{"item": i["id"], "source_name": name} for i in [first, secondary]]}
             _, links = build_shared_items(root, [], [area])
             self.assertEqual(links[provisional], "reviewed")
+
+    def test_published_individual_preserves_its_city_row_when_a_group_shares_its_alias(self):
+        name = "燈具"
+        original = item_id({"name": name}, {})
+        individual = identity(original, name, "Light fixture")
+        group = identity("ntpc-ceiling-light-or-light-fixture", "吸頂燈、燈飾、燈具", "Ceiling lights and fixtures")
+        group["aliases"][LANG] = [name]
+        history = {original: individual}
+        self.assertEqual(item_id({"name": name}, name_index([group], history)), original)
+        named = identity("light-fixture", name, "Light fixture")
+        self.assertEqual(item_id({"name": name}, name_index([group, named], history)), named["id"])
 
     def test_new_exact_primary_spelling_preserves_old_municipal_bookmark(self):
         name = "獨特物品"

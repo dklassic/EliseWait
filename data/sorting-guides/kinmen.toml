@@ -17,7 +17,7 @@ label = { zh-Hant-TW = "紙碗、便當盒或紙杯", en = "Paper bowl, lunch bo
 guidance = { zh-Hant-TW = "去除非紙附件，將容器稍微沖洗、壓扁，再與普通廢紙分開回收。", en = "Remove other materials, rinse and flatten the food container, then recycle it separately from ordinary paper." }
 source_url = "https://kepb.kinmen.gov.tw/cp.aspx?n=72B1C2142CAF66CB"
 stream = "recycling"
-listed_items = ["paper-bowl", "paper-lunch-box", "paper-cup", "drink-carton"]
+listed_items = ["paper-bowl", "paper-lunch-box", "paper-cup", "drink-carton", "municipal-26c7273ebacc826e2fa5"]
 match_tags = ["drink-cartons"]
 
 [[choice]]

@@ -7,8 +7,8 @@ en = "Raincoat"
 zh-Hant-TW = "雨衣"
 
 [aliases]
-en = ["reusable raincoat", "reusable rain jacket", "disposable rain poncho", "lightweight raincoat", "poncho"]
-zh-Hant-TW = ["厚雨衣", "一般雨衣", "輕便雨衣", "一次性雨衣", "拋棄式雨衣"]
+en = ["reusable raincoat", "reusable rain jacket", "poncho"]
+zh-Hant-TW = ["厚雨衣", "一般雨衣"]
 
 [common_typos]
 en = []

@@ -332,7 +332,7 @@ label = { zh-Hant-TW = "純金屬器具及鐵鋁罐", en = "Metal household arti
 guidance = { zh-Hant-TW = "市表收鐵鋁罐、鐵鍋、鋁鍋、鋁盆、不鏽鋼製品、鑰匙及金屬傘架。拆除異材質零件後回收。", en = "The table accepts cans, iron and aluminium pans, aluminium basins, stainless articles, keys and metal umbrella frames. Remove fittings made from another material." }
 source_url = "https://w3fs.tainan.gov.tw/Download.ashx?n=6LOH5rqQ5Zue5pS25a6j5bCOLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvMTE3L3JlbGZpbGUvMTI0ODMvMTI3ODg2L2NkN2FlZWMzLTQxY2ItNDA5ZC05YjgxLWZmZWE3YzNjYzUwOC5wZGY%3D"
 stream = "recycling"
-listed_items = ["umbrella-frame", "metal-key", "aluminum-pot", "aluminum-basin", "steel-biscuit-tin"]
+listed_items = ["umbrella-frame", "metal-key", "aluminum-pot", "aluminum-basin", "steel-biscuit-tin", "municipal-d7f1d2df6ba1f313656f"]
 match_tags = ["metal-wares"]
 
 [[choice]]

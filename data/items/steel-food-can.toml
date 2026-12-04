@@ -7,8 +7,8 @@ en = "Steel food can"
 zh-Hant-TW = "鐵罐頭罐"
 
 [aliases]
-en = ["tin can", "food can", "steel can"]
-zh-Hant-TW = ["鐵罐", "罐頭鐵罐"]
+en = ["tin can", "food can"]
+zh-Hant-TW = ["罐頭鐵罐"]
 
 [common_typos]
 en = []

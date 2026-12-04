@@ -7,7 +7,7 @@ en = "Metal kitchen tongs"
 zh-Hant-TW = "金屬食物夾"
 
 [aliases]
-en = ["stainless steel tongs", "barbecue tongs"]
+en = ["stainless steel tongs", "metal barbecue tongs"]
 zh-Hant-TW = ["金屬烤肉夾", "不鏽鋼食物夾"]
 
 [common_typos]

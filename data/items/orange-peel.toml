@@ -7,7 +7,7 @@ en = "Orange peel"
 zh-Hant-TW = "橘子皮"
 
 [aliases]
-en = ["orange rind", "citrus peel"]
+en = ["orange rind"]
 zh-Hant-TW = ["橘皮", "柳丁皮"]
 
 [common_typos]

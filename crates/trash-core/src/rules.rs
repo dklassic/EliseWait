@@ -372,7 +372,12 @@ impl RuleFile {
                         return result;
                     }
                 }
-                let baseline = tag.or(local);
+                // A generic tag fallback must not mask an applicable item-specific
+                // instruction when the city's grouped entry supplies only evidence.
+                let baseline = tag
+                    .filter(|r| r.guide_choice.as_deref() != Some("local-confirmation"))
+                    .or(local)
+                    .or(tag);
                 let relation = record.relation(baseline);
                 if let Some(base) = baseline.filter(|_| {
                     matches!(

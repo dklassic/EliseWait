@@ -7,7 +7,7 @@ import re
 import tomllib
 
 from municipal_item_catalog import item_id, load, records
-from new_taipei_catalog import LANG, bilingual, item_aliases, search_key
+from new_taipei_catalog import LANG, bilingual, item_aliases, review_digest, search_key
 
 
 # A local decision, pickup channel or township does not identify an object.
@@ -56,7 +56,7 @@ def item_tags(item, categories, review):
     return sorted(broad) or ["directory-item"]
 
 
-def project_examples(overlay, source_rows, items, member_review, redirects, covered, english):
+def project_examples(overlay, source_rows, items, member_review, redirects, covered, english, split_sources, specific):
     """Expose a reviewed physical member in this city with its complete source qualifications."""
     area = overlay["area"]
     existing = {r["item"] for r in overlay["rules"]}
@@ -64,6 +64,7 @@ def project_examples(overlay, source_rows, items, member_review, redirects, cove
     for rule in overlay["rules"]:
         by_source[rule.get("source_name")].append(rule)
     proposals = defaultdict(list)
+    memberships = []
     for key, binding in member_review.get(area, {}).items():
         source = source_rows.get(key)
         if source is None or digest_row(source) != binding["digest"]:
@@ -79,17 +80,28 @@ def project_examples(overlay, source_rows, items, member_review, redirects, cove
                 if not names:
                     raise ValueError(f"Missing reviewed physical example {member} in {area}/{key}")
                 items[ident] = identity(ident, *names)
-            if binding.get("identity_only") or ident in existing or ident in covered:
-                continue
-            for rule in by_source[source["name"]]:
-                member_rule = {**rule, "item": ident}
-                member_rule.pop("published_handoff", None)
-                member_rule.pop("restricts_pickup", None)
-                proposals[ident].append(member_rule)
+            if not binding.get("identity_only"):
+                memberships.append((ident, by_source[source["name"]], member != ident))
+    for group, source_name, members in split_sources:
+        group_rules = [rule for rule in by_source[source_name] if rule["item"] == group]
+        # The original group remains readable. A broader publisher example
+        # must not displace the city's dedicated entry for the child.
+        memberships.extend((member, group_rules, False) for member in members if member not in specific)
+    for ident, rules, merged in memberships:
+        # A redirected member may already carry a different city record.
+        # Preserve the original member’s reviewed local evidence as well.
+        if not merged and (ident in existing or ident in covered):
+            continue
+        for rule in rules:
+            member_rule = {**rule, "item": ident}
+            member_rule.pop("published_handoff", None)
+            member_rule.pop("restricts_pickup", None)
+            proposals[ident].append(member_rule)
     for ident, proposals_for_item in sorted(proposals.items()):
         # When two source rows mention the same item, keep their scope and
         # expose distinct source labels if necessary, just as for directory rows.
-        qualify_variants(proposals_for_item, english)
+        existing_rows = [r for r in overlay["rules"] if r["item"] == ident] if ident in existing else []
+        qualify_variants([*existing_rows, *proposals_for_item], english)
         overlay["rules"].extend(proposals_for_item)
 
 
@@ -104,12 +116,33 @@ def qualify_variants(rules, english):
             rule["condition_names"] = bilingual(name, english.get(name) or name)
 
 
-def build_shared_items(root, base_items, overlays):
+def split_sources_for_area(area, splits, redirects, rows):
+    # A group describes physical objects nationwide. Its instructions belong
+    # only to the publisher and edition that actually listed those objects.
+    by_name = defaultdict(list)
+    for row in rows:
+        by_name[row["name"]].append(row)
+    digest = review_digest if area == "new-taipei" else digest_row
+    for group, split in splits.get("groups", {}).items():
+        members = [redirects.get(i, i) for i in split["members"]]
+        reviewed = defaultdict(set)
+        for source in split.get("sources", {}).get(area, []):
+            reviewed[source["name"]].add(source["digest"])
+        for name, approved in reviewed.items():
+            # Retain district and condition variants when every live row under
+            # this publisher name was reviewed. A new variant needs review.
+            if by_name[name] and all(digest(row) in approved for row in by_name[name]):
+                yield redirects.get(group, group), name, members
+
+
+def build_shared_items(root, base_items, overlays, splits=None):
     """Return sorted nationwide items and old→current IDs. Local rules stay in their overlays."""
     data = root / "data"
     review = read_review(data / "shared-item-review.toml")
     tag_review = read_review(data / "shared-item-tags.toml")
     member_review = read_review(data / "shared-guide-members.toml")
+    if splits is None:
+        splits = load(data / "shared-item-splits.json", {})
     authored = {i["id"]: deepcopy(i) for i in base_items}
     items = dict(authored)
     areas = sorted(overlays, key=lambda a: (a["area"] != "new-taipei", a["area"]))
@@ -152,9 +185,26 @@ def build_shared_items(root, base_items, overlays):
             combine_names(items[owner], obj, include_aliases)
         categories[owner].update(categories[ident])
 
-    for ident, aliases in review.get("aliases_zh", {}).items():
-        if ident in items:
-            item_aliases(items[ident], LANG, aliases)
+    for ident, entry in splits.get("new_items", {}).items():
+        if ident in redirects:
+            raise ValueError(f"Split member redirects to another object: {ident}")
+        child = items.get(ident)
+        if child is None:
+            child = identity(ident, entry["names"][LANG], entry["names"]["en"])
+        elif search_key(child["names"][LANG]) != search_key(entry["names"][LANG]):
+            raise ValueError(f"Unrelated split member ID already in use: {ident}")
+        # A later city edition can independently list a previously split object.
+        child["tags"] = sorted(set(child.get("tags", [])) | set(entry["tags"]))
+        old_names = child["names"]
+        child["names"] = dict(entry["names"])
+        for lang in (LANG, "en"):
+            # Keep publisher spellings alongside the reviewed bilingual name.
+            aliases = [old_names[lang], *child["aliases"][lang]]
+            child["aliases"][lang] = []
+            item_aliases(child, lang, aliases)
+        for lang, aliases in entry.get("aliases", {}).items():
+            item_aliases(child, lang, aliases)
+        items[ident] = child
 
     for area in areas:
         area_names = {i["id"]: i["names"]["en"] for i in area["items"]}
@@ -175,7 +225,14 @@ def build_shared_items(root, base_items, overlays):
                 qualify_variants(grouped_rules[ident], english)
         guide = read_review(data / "sorting-guides" / (area["area"] + ".toml"))
         covered = {member for c in guide.get("choice", []) for member in c.get("listed_items", [])}
-        project_examples(area, sources[area["area"]], items, member_review, redirects, covered, english)
+        code = area["area"]
+        rows = sources[code].values()
+        if code == "new-taipei" and splits.get("groups"):
+            rows = load(data / "snapshots/new-taipei-recycling-items.json", {"records": []})["records"]
+        split_sources = split_sources_for_area(code, splits, redirects, rows)
+        specific = {r["item"] for r in read_review(data / "rules" / (code + ".toml")).get("rule", [])}
+        specific.update(i for c in guide.get("choice", []) for i in c.get("items", []))
+        project_examples(area, sources[code], items, member_review, redirects, covered, english, split_sources, specific)
 
         seen = set()
         unique_rules = []
@@ -237,6 +294,19 @@ def build_shared_items(root, base_items, overlays):
         targets = primary[search_key(name)]
         if len(targets) == 1 and old == item_id({"name": name}, {}):
             redirects[old] = next(iter(targets))
+
+    # Some physical items exist only as reviewed examples inside city lists.
+    # Apply spelling reviews after all those identities have been assembled.
+    for lang, key in ((LANG, "aliases_zh"), ("en", "aliases_en")):
+        for ident, aliases in review.get(key, {}).items():
+            owner = redirects.get(ident, ident)
+            if owner in items:
+                item_aliases(items[owner], lang, aliases)
+        for ident, aliases in review.get("exclude_" + key, {}).items():
+            if ident in items:
+                excluded = {search_key(alias) for alias in aliases}
+                items[ident]["aliases"][lang] = [alias for alias in items[ident]["aliases"][lang]
+                                                if search_key(alias) not in excluded]
 
     for ident, obj in items.items():
         if not obj.get("tags"):

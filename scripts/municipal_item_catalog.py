@@ -57,13 +57,21 @@ def validate_rows(rows):
                 raise ValueError(f"Invalid township instructions: {r['key']}")
 
 
-def name_index(items):
+def name_index(items, published_items=None):
     priorities = [defaultdict(set) for _ in range(4)]
     for item in items:
         local = item["id"].startswith("ntpc-")
         priorities[1 if local else 0][search_key(item["names"][LANG])].add(item["id"])
         for name in item["aliases"][LANG]:
             priorities[3 if local else 2][search_key(name)].add(item["id"])
+    # A previously independent municipal headword outranks an alias from an
+    # overlapping group. An exact authored or New Taipei headword still wins.
+    published = {}
+    for ident, obj in (published_items or {}).items():
+        name = obj["names"][LANG]
+        if ident.startswith("municipal-") and ident == item_id({"name": name}, {}):
+            published[search_key(name)] = {ident}
+    priorities.insert(2, published)
     return {k: ids for layer in reversed(priorities) for k, ids in layer.items()}
 
 
@@ -176,6 +184,24 @@ def municipal_variants(groups):
     return result
 
 
+def source_classification(area, row, scope):
+    classification = scope.get("classification", row.get("classification", "other"))
+    if area == "changhua" and scope is not row and "classification" not in scope:
+        # The county recommendation is a separate column from each township's decision.
+        explicit = re.search(r"列為(資源回收物|一般垃圾|生廚餘|熟廚餘)(?=[。，、；]|$)", scope["instructions"])
+        if explicit:
+            if "請分開" in scope["instructions"]:
+                return "other"
+            return {"資源回收物": "recycling", "一般垃圾": "general",
+                    "生廚餘": "food", "熟廚餘": "food"}[explicit[1]]
+    if (area == "taipei" and classification == "other" and scope.get("handoff") == "recycling"
+            and row.get("recycling_status", "").startswith("不可回收")
+            and "無法焚化" in scope["instructions"]):
+        # Taipei sends this non-incinerable residual waste to the recycling crew for handling.
+        return "general"
+    return classification
+
+
 def qualified_handoff(instructions):
     # Some directories give multiple destinations or require a special service.
     # This only recognizes a constraint: never guess a single truck from that prose.
@@ -219,9 +245,12 @@ def build_municipal_overlay(root, area, known, names, dates, inline_checks):
                     "schema_version": 1, "id": ident, "names": bilingual(name, row.get("name_en") or name),
                     "aliases": {LANG: [], "en": []}, "common_typos": {LANG: [], "en": []}}
             item = items[ident]
-            item_aliases(item, LANG, [n for n in [name, *row.get("aliases", [])] if 0 < len(search_key(n)) <= 160])
-            if row.get("name_en") and len(search_key(row["name_en"])) <= 160:
-                item_aliases(item, "en", [row["name_en"]])
+            # One city card can cover distinct objects. Its handoff applies to
+            # each reviewed member, but a sibling's name is not a synonym.
+            if len(ids) == 1:
+                item_aliases(item, LANG, [n for n in [name, *row.get("aliases", [])] if 0 < len(search_key(n)) <= 160])
+                if row.get("name_en") and len(search_key(row["name_en"])) <= 160:
+                    item_aliases(item, "en", [row["name_en"]])
             revised = dates.get(code, {}).get(row["key"], FIRST_REVIEW)
             date.fromisoformat(revised)
             variant_rules = []
@@ -258,7 +287,7 @@ def build_municipal_overlay(root, area, known, names, dates, inline_checks):
                 common["photos"] = photos
             def add(scope, district=None):
                 handoff = scope.get("handoff")
-                classification = scope.get("classification", row.get("classification", "other"))
+                classification = source_classification(code, row, scope)
                 action = {"bulky": "booking", **{k: "pickup" for k in ("general", "food", "recycling")}}.get(handoff, "consult")
                 advice = scope["instructions"]
                 channels = row.get("channels", "").strip()

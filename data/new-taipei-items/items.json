@@ -1699,7 +1699,7 @@
     "aliases_zh": [
       "食品分隔襯墊",
       "塑膠內襯盒",
-      "塑膠襯墊",
+      "食品包裝塑膠襯墊",
       "生鮮塑膠內襯"
     ],
     "aliases_en": [
@@ -2180,7 +2180,7 @@
     "aliases_zh": [
       "家用金屬置物架",
       "鍍鉻層架",
-      "鐵架"
+      "鐵製置物架"
     ],
     "aliases_en": []
   },
@@ -2365,11 +2365,11 @@
     "en": "Metal fluorescent tube fixture",
     "aliases_zh": [
       "直管日光燈金屬燈座",
-      "燈具"
+      "直管日光燈金屬燈具"
     ],
     "aliases_en": [
       "fluorescent tube housing",
-      "metal light fitting"
+      "metal fluorescent light fitting"
     ]
   },
   "LED崁燈": {
@@ -4271,9 +4271,7 @@
     "id": "disposable-chopsticks",
     "en": "Disposable bamboo chopsticks",
     "aliases_zh": [],
-    "aliases_en": [
-      "disposable chopsticks"
-    ]
+    "aliases_en": []
   },
   "碎布": {
     "id": "ntpc-fabric-scraps",
@@ -4783,7 +4781,7 @@
     "en": "Soft-sided fabric suitcase",
     "aliases_zh": [
       "軟殼布面旅行箱",
-      "行李箱"
+      "軟殼行李箱"
     ],
     "aliases_en": [
       "soft suitcase",
@@ -5840,7 +5838,7 @@
     "en": "Plastic pesticide container",
     "aliases_zh": [],
     "aliases_en": [
-      "pesticide bottle"
+      "plastic pesticide bottle"
     ]
   },
   "環境消毒藥空瓶": {
@@ -7284,9 +7282,13 @@
   "輕便雨衣": {
     "id": "ntpc-lightweight-rain-poncho",
     "en": "Lightweight rain poncho",
-    "aliases_zh": [],
+    "aliases_zh": [
+      "一次性雨衣",
+      "拋棄式雨衣"
+    ],
     "aliases_en": [
-      "disposable rain poncho"
+      "disposable rain poncho",
+      "lightweight raincoat"
     ]
   },
   "塑膠衣架": {
@@ -7559,11 +7561,10 @@
     "en": "Plastic squeeze tube for toothpaste or toiletries",
     "aliases_zh": [
       "牙膏(洗面乳、乳液沐浴乳、洗髮精、卸妝乳)軟管",
-      "塑膠軟管",
-      "PE軟管"
+      "塑膠擠壓包裝軟管",
+      "PE擠壓包裝軟管"
     ],
     "aliases_en": [
-      "toothpaste tube",
       "toiletry squeeze tube"
     ],
     "also_ids": [
@@ -7697,7 +7698,9 @@
     "id": "ntpc-note-paper",
     "en": "Note paper",
     "aliases_zh": [],
-    "aliases_en": []
+    "aliases_en": [
+      "paper memo note"
+    ]
   },
   "便利貼": {
     "id": "sticky-note",
@@ -7852,7 +7855,8 @@
     "en": "Paper instant noodle bowl",
     "aliases_zh": [],
     "aliases_en": [
-      "ramen paper bowl"
+      "ramen paper bowl",
+      "instant noodle paper bowl"
     ]
   },
   "飲料紙盒包、飲料包": {
@@ -8105,7 +8109,7 @@
     "en": "Metal pet cage",
     "aliases_zh": [
       "鐵製寵物籠",
-      "鐵籠"
+      "寵物鐵籠"
     ],
     "aliases_en": []
   },

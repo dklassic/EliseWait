@@ -7,7 +7,7 @@ en = "Disposable bamboo chopsticks"
 zh-Hant-TW = "免洗竹筷"
 
 [aliases]
-en = ["takeaway bamboo chopsticks", "disposable chopsticks"]
+en = ["takeaway bamboo chopsticks"]
 zh-Hant-TW = ["竹製免洗筷", "衛生筷", "竹筷"]
 
 [common_typos]

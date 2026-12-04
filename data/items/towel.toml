@@ -7,8 +7,8 @@ en = "Towel"
 zh-Hant-TW = "毛巾"
 
 [aliases]
-en = ["bath towel", "hand towel"]
-zh-Hant-TW = ["浴巾", "擦手巾"]
+en = ["hand towel"]
+zh-Hant-TW = ["擦手巾"]
 
 [common_typos]
 en = []

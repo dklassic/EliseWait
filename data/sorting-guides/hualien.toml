@@ -224,7 +224,7 @@ label = { zh-Hant-TW = "混入廚餘的雜物", en = "Non-food objects in food s
 guidance = { zh-Hant-TW = "圖卡提醒將牙籤、竹筷及橡皮筋挑出。這些物品無法按廚餘處理，交一般垃圾。", en = "Pick toothpicks, bamboo chopsticks and rubber bands out before collection. The food plant cannot process them. Bag them with general garbage." }
 source_url = "https://www.hlepb.gov.tw/cht/index.php?article_id=864&code=list&flag=detail&ids=68"
 stream = "general"
-listed_items = ["toothpick", "rubber-band", "disposable-chopsticks"]
+listed_items = ["toothpick", "rubber-band", "disposable-chopsticks", "municipal-0b0741c3cd0cc3dd23e8"]
 
 [[choice]]
 id = "small-bones"

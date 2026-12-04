@@ -7,8 +7,8 @@ en = "Paper sticky note"
 zh-Hant-TW = "便利貼"
 
 [aliases]
-en = ["paper memo note"]
-zh-Hant-TW = ["便條紙", "便條貼"]
+en = ["self-adhesive memo note"]
+zh-Hant-TW = ["黏貼便條紙", "便條貼"]
 
 [common_typos]
 en = []

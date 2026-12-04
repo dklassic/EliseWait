@@ -78,6 +78,27 @@ class MunicipalVariantTests(unittest.TestCase):
                          {("擋風玻璃", None), ("滅火器", "花壇鄉"), ("滅火器", "芬園鄉")})
         self.assertTrue(next(r for r in rules if r["source_name"] == "大型家電")["published_handoff"])
 
+    def test_published_township_classification_and_nonrecyclable_ceramics(self):
+        root = Path(__file__).resolve().parents[1]
+        with tempfile.TemporaryDirectory() as tmp:
+            data = Path(tmp) / "data/municipal-items"
+            data.mkdir(parents=True)
+            source = json.loads((root / "data/municipal-items/changhua.json").read_text())["records"]
+            names = {"便條紙、便利貼", "茶包"}
+            (data / "changhua.json").write_text(json.dumps([r for r in source if r["name"] in names]))
+            rules = build_municipal_overlay(Path(tmp), {**AREA, "id": "changhua"}, {}, {}, {}, {})["rules"]
+        notes = {r.get("district"): r for r in rules if r["source_name"] == "便條紙、便利貼"}
+        self.assertEqual((notes["田尾鄉"]["stream"], notes["田尾鄉"]["pickup_stream"]), ("recycling", "recycling"))
+        self.assertEqual((notes["彰化市"]["stream"], notes["彰化市"]["pickup_stream"]), ("general", "general"))
+        tea = next(r for r in rules if r["source_name"] == "茶包" and r.get("district") == "田尾鄉")
+        self.assertEqual((tea["stream"], tea["action_kind"]), ("check", "consult"))
+        taipei = build_municipal_overlay(root, {**AREA, "id": "taipei"}, {}, {}, {}, {})["rules"]
+        names = {"陶瓷花瓶、陶瓷花盆、陶瓷盆栽、陶瓷碗盤", "陶/砂鍋"}
+        ceramics = [r for r in taipei if r["source_name"] in names]
+        self.assertEqual({r["source_name"] for r in ceramics}, names)
+        self.assertTrue(all((r["stream"], r["action_kind"], r["pickup_stream"])
+                            == ("general", "pickup", "recycling") for r in ceramics))
+
     def test_real_mixer_and_different_range_hood_entries(self):
         root = Path(__file__).resolve().parents[1]
         mixers = build_municipal_overlay(root, AREA, {}, {}, {}, {})["rules"]

@@ -405,7 +405,10 @@ function guidePickupLookup(file) {
   };
 }
 function listItem(item, pickup, condition) {
-  const label = itemDisposalLabel(pickup(item, condition));
+  const result = pickup(item, condition);
+  const chooseMember = guide.item_members?.[item.id] && result.records.length === 1
+    && result.records[0].guide_choice === "local-confirmation";
+  const label = chooseMember ? t("選擇個別物品", "Choose an individual item") : itemDisposalLabel(result);
   return `<button class="item" data-item="${esc(item.id)}"${condition ? ` data-item-condition="${esc(condition)}"` : ""}>
     <strong>${esc(local(item.names))}</strong> <small>${label}</small></button>`;
 }
@@ -765,6 +768,16 @@ function renderAnswer(pickup) {
       content += `<p><a class="button" href="${bulkyUrl}">${t("查看當地大型物品處理方式", "Check local bulky-item options")}</a></p>`;
   }
   content = verdict ? verdict + pickupLine + content : content + pickupLine;
+  const members = guide.item_members?.[item.id];
+  if (members?.length) {
+    const links = members.map(id => {
+      const name = local(itemMap.get(id).names);
+      const href = route("guide", {...context(), item: id, query: name, condition: "", step: "", tag: "", category: ""});
+      return `<li><a href="${esc(href)}">${wasteText(name)}</a></li>`;
+    });
+    if (r?.guide_choice === "local-confirmation" && !r.catalog_evidence) content = "";
+    content = `<nav class="group-members" aria-label="${t("選擇個別物品", "Choose an individual item")}"><strong>${t("選擇個別物品", "Choose an individual item")}</strong><ul>${links.join("")}</ul></nav>` + content;
+  }
   content += renderTags("item", item.tags);
   const sourcePath = "data/items/" + encodeURIComponent(item.id) + ".toml";
   const editUrl = guide.repository

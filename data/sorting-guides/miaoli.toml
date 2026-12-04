@@ -89,7 +89,7 @@ guidance = { zh-Hant-TW = "冰箱、洗衣機、冷暖氣機或電視，先洽�
 source_url = "https://law.miaoli.gov.tw/GLRSNEWSOUT/LawContent.aspx?id=FL033541&media=print"
 action = "bulky"
 stream = "recycling"
-listed_items = ["refrigerator", "washing-machine", "television", "air-conditioner"]
+listed_items = ["refrigerator", "washing-machine", "television", "air-conditioner", "municipal-39c099be443244517f15"]
 action_kind = "booking"
 
 [[choice]]

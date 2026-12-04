@@ -75,7 +75,7 @@ label = { zh-Hant-TW = "用過的乾電池", en = "Spent household battery" }
 guidance = { zh-Hant-TW = "廢乾電池另外收集，交給回收車或設有電池回收點的商店。", en = "Keep spent batteries separate and give them to the recycling truck or a shop with a battery collection point." }
 source_url = "https://recycledpt.com/index.php/about-recycle"
 stream = "recycling"
-listed_items = ["alkaline-battery", "rechargeable-battery", "button-battery"]
+listed_items = ["alkaline-battery", "rechargeable-battery", "button-battery", "ntpc-dry-cell-battery"]
 
 [[choice]]
 id = "bulky"

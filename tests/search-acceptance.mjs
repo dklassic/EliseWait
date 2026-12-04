@@ -292,7 +292,7 @@ async function audit() {
         const recyclingTruck = en ? "Recycling truck" : "資源回收車";
         checkResultCard("compact-fluorescent", en ? "Compact fluorescent bulb" : "省電燈泡", recyclingTruck);
         checkResultCard("ntpc-desk-lamp", en ? "Desk lamp" : "檯燈", recyclingTruck);
-        checkResultCard("ntpc-led-bulb-or-led-tube", en ? "LED bulb or LED tube" : "LED燈泡、LED燈管", recyclingTruck);
+        checkResultCard("led-tube", en ? "LED tube light" : "LED燈管", recyclingTruck);
         checkResultCard("ntpc-led-desk-lamp", en ? "LED desk lamp" : "LED檯燈", recyclingTruck);
     }
     await checkSourceDirectory();

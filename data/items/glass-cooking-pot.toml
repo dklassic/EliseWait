@@ -7,8 +7,8 @@ en = "Glass cooking pot"
 zh-Hant-TW = "玻璃鍋"
 
 [aliases]
-en = ["glass saucepan", "heatproof glass pot", "glass pot lid"]
-zh-Hant-TW = ["康寧玻璃鍋", "康寧鍋", "玻璃鍋蓋"]
+en = ["glass saucepan", "heatproof glass pot"]
+zh-Hant-TW = ["康寧玻璃鍋", "康寧鍋"]
 
 [common_typos]
 en = []

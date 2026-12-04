@@ -8,7 +8,7 @@ zh-Hant-TW = "紙尿褲"
 
 [aliases]
 en = ["nappy", "disposable nappy", "diaper"]
-zh-Hant-TW = ["尿布", "紙尿片"]
+zh-Hant-TW = ["尿布"]
 
 [common_typos]
 en = []

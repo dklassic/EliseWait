@@ -7,8 +7,8 @@ en = "Trousers"
 zh-Hant-TW = "長褲"
 
 [aliases]
-en = ["pants", "jeans"]
-zh-Hant-TW = ["牛仔褲", "外褲"]
+en = ["pants"]
+zh-Hant-TW = ["外褲"]
 
 [common_typos]
 en = []

@@ -7,8 +7,8 @@ en = "Glass bottle"
 zh-Hant-TW = "玻璃瓶"
 
 [aliases]
-en = ["wine bottle", "glass beverage bottle", "glass bottles"]
-zh-Hant-TW = ["酒瓶", "玻璃酒瓶"]
+en = ["glass bottles"]
+zh-Hant-TW = ["酒瓶"]
 
 [common_typos]
 en = []

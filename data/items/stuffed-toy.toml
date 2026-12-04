@@ -8,7 +8,7 @@ zh-Hant-TW = "絨毛玩具"
 
 [aliases]
 en = ["plush toy", "teddy bear", "stuffed animal"]
-zh-Hant-TW = ["布偶", "填充玩具", "玩偶"]
+zh-Hant-TW = ["填充玩具", "玩偶"]
 
 [common_typos]
 en = []

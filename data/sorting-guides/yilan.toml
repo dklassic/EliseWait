@@ -323,7 +323,7 @@ label = { zh-Hant-TW = "影音光碟機", en = "DVD player" }
 guidance = { zh-Hant-TW = "縣府小家電分類表將影音光碟機排除於小家電回收。請先洽鄉鎮清潔隊確認交付方式。", en = "The county table excludes optical-disc players from its small-appliance collection. Contact the local crew about disposal." }
 source_url = "https://opendata.e-land.gov.tw/dataset/117011-2016-12-20-1482211887"
 stream = "general"
-listed_items = ["dvd-player", "municipal-6d73f9d110e65ea0e242"] # VCD/DVD players
+listed_items = ["dvd-player"] # VCD/DVD players
 action_kind = "consult"
 
 [[choice]]

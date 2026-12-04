@@ -948,7 +948,7 @@
 "煮熟的飯麵、肉或海鮮" = ["cooked-leftovers", "food", "food-scrap"]
 "熟廚餘" = ["cooked-leftovers", "food", "food-scrap"]
 "熟食與豆製品" = ["food", "food-scrap"]
-"熟食類廚餘" = ["cooked-food", "food"]
+"熟食類廚餘" = ["cooked-food", "cooked-leftovers", "food", "food-scrap"]
 "熟飯麵或去骨熟肉" = ["cooked-leftovers", "food", "food-scrap"]
 "熱感應紙" = ["paper", "treated-paper"]
 "熱感紙發票或貼紙底紙" = ["paper", "treated-paper"]

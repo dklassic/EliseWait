@@ -564,7 +564,7 @@ for source in sources["source"]:
     records[source["catalog"]].setdefault("publisher", source["publisher"])
 ntpc_area = next(area for area in areas if area["id"] == "new-taipei")
 search_path = stage / "data/search.json"
-index, overlays, history, changes = compile_catalog(Path("."), areas)
+index, overlays, history, changes, groups = compile_catalog(Path("."), areas)
 shared = index["items"]
 item_source = records[ntpc_area["guide_url"]]
 photo_state = json.loads(Path("data/weekly/new-taipei-recycling-photos.json").read_text())
@@ -588,6 +588,7 @@ bindings = load(bindings_path)
 write(stage / "data/guide.json", {
     "areas": areas,
     "item_redirects": history["redirects"],
+    "item_members": groups,
     "authored_item_ids": sorted(p.stem for p in Path("data/items").glob("*.toml")),
     "source_records": records,
     "sorting_help": sorting_help,

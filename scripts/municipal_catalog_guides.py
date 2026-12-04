@@ -204,9 +204,14 @@ def reviewed_rows(area):
             extra["district"] = district
         aliases = []
         for item in choice["listed_items"]:
-            identity = (shared[item] if item in shared else
-                        tomllib.loads((DATA / "items" / (item + ".toml")).read_text()))["names"]
-            aliases.extend((identity[ZH], identity["en"]))
+            entry = shared.get(item)
+            if entry is None:
+                entry = tomllib.loads((DATA / "items" / (item + ".toml")).read_text())
+            elif all(label[lang] in [entry["names"][lang], *entry["aliases"][lang]] for lang in (ZH, "en")):
+                # A merged whole-heading identity points back to this row.
+                # Only its physical examples belong in the row’s alias list.
+                continue
+            aliases.extend((entry["names"][ZH], entry["names"]["en"]))
         # The shared authored item bindings already preserve conditional service
         # actions. These supplemental name groups only expose the source prose.
         rows.append(record("reviewed-" + choice["id"], name, label[ZH], note[ZH],
