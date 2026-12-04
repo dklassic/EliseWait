@@ -77,6 +77,9 @@ def source_uses(data, catalog):
         area = area_ids.get(entry["area"], "national")
         add(entry["catalog"], area, topic)
         if entry.get("adapter") == "kaohsiung_district_schedules" and entry["id"] in published:
+            local_stops = json.loads((data / "reviewed-stops/kaohsiung.json").read_text())
+            for source in local_stops["sources"].values():
+                add(source["url"], area, "calendars")
             for member in entry["resources"]:
                 dataset, _ = member.split("-", 1)
                 add(f"https://data.gov.tw/dataset/{dataset}", area, "calendars")

@@ -5581,3 +5581,46 @@ url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEIN
 title = "嘉義市 II20039 PM11062路線｜全國垃圾車清運路線查詢網"
 app_updated = 2026-12-04
 app_checked = 2026-12-04
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6091474927&ddsPageID=LINEINFO"
+title = "環境部清運班表｜E84620002"
+publisher = "環境部環境管理署、地方清潔隊"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6971474939&ddsPageID=LINEINFO"
+title = "環境部清運班表｜E84620003"
+publisher = "環境部環境管理署、地方清潔隊"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6231475008&ddsPageID=LINEINFO"
+title = "環境部清運班表｜E84920003"
+publisher = "環境部環境管理署、地方清潔隊"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6111475010&ddsPageID=LINEINFO"
+title = "環境部清運班表｜E84920004"
+publisher = "環境部環境管理署、地方清潔隊"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://maolin.kcg.gov.tw/Content_List.aspx?n=94B7354EE1023163"
+title = "茂林區清潔隊季節清運時間與路線"
+publisher = "高雄市茂林區公所清潔隊"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://tauyuan.kcg.gov.tw/News_Content.aspx?n=7798FAE536E46054&s=92311934BB33DB9E&sms=6AA55A85D10DF9F8"
+title = "桃源區清潔隊垃圾車、資源回收車清運時間表"
+publisher = "高雄市桃源區公所清潔隊"
+publisher_updated = 2025-11-11
+app_updated = 2026-12-04
+app_checked = 2026-12-04

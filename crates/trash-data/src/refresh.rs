@@ -182,6 +182,7 @@ pub fn validate_snapshot(reg: &Registry, s: &Source, snap: &Value) -> Result<()>
     ensure!(parts.len() == s.resources.len(), "resource count changed");
     if s.adapter == "kaohsiung_district_schedules" {
         crate::kaohsiung_stops::validate_members(&s.resources, parts, rows)?;
+        crate::kaohsiung_stops::validate_townships(snap, rows)?;
     }
     if s.weekly == "manual_snapshot" {
         let mut visits = BTreeSet::new();
@@ -507,6 +508,13 @@ fn import(
             "newest_observation":out.observation_times.iter().max().and_then(|t|t.and_local_timezone(tz).single()).map(|t|t.to_rfc3339())}),
         );
     }
+    let mut meta = snapshot_meta(reg, s);
+    if s.adapter == "kaohsiung_district_schedules" {
+        let edition = crate::kaohsiung_stops::township_edition()?;
+        meta["reviewed_sources"] = edition.sources;
+        out.missing_coordinates += edition.records.len();
+        out.records.extend(edition.records);
+    }
     if let Some(path) = stop_corrections(&s.adapter) {
         crate::stop_updates::apply(&mut out.records, path)?;
     }
@@ -523,7 +531,6 @@ fn import(
         .iter()
         .filter(|(k, v)| old.get(*k).is_some_and(|prev| prev != *v))
         .count();
-    let mut meta = snapshot_meta(reg, s);
     let reattributed = meta
         .as_object()
         .unwrap()

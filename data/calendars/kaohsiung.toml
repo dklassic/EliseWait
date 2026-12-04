@@ -348,8 +348,8 @@ weekdays = [1, 3, 5]
 streams = ["garbage", "recycling"]
 route_dependent = true
 partial_week = true
-source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6611474965&ddsPageID=LINEINFO"
-scope = { zh-Hant-TW = "僅限 E84820001「梅山里」07:00 的班表，其他路線請另查。本區路線表與全市例行班表不同，遇週三、日請先確認當日班次。", en = "Published entry for 梅山里 at 07:00 on route E84820001. Check other routes separately. This local table differs from the city’s usual week. Confirm Wednesday or Sunday service before leaving." }
+source_url = "https://tauyuan.kcg.gov.tw/News_Content.aspx?n=7798FAE536E46054&s=92311934BB33DB9E&sms=6AA55A85D10DF9F8"
+scope = { zh-Hant-TW = "區公所班表分別標示各站週一、三、五的最早清運時間。梅山里籃球場僅週一、五，青年活動中心週一、三、五皆為 07:00。", en = "The district lists each stop’s earliest time for Monday, Wednesday and Friday. The Meishan basketball court serves Monday and Friday. The youth activity center serves all three days at 07:00." }
 
 [[district]]
 name = "梓官區"

@@ -219,6 +219,62 @@ pub fn normalize(part: &str, bytes: &[u8], out: &mut Import) -> Result<()> {
     Ok(())
 }
 
+/// Locally reviewed publications have separate provenance and no weekly download.
+#[derive(Deserialize)]
+pub struct TownshipEdition {
+    pub sources: Value,
+    pub records: Vec<Value>,
+}
+
+pub fn township_edition() -> Result<TownshipEdition> {
+    let edition: TownshipEdition =
+        serde_json::from_slice(&std::fs::read("data/reviewed-stops/kaohsiung.json")?)?;
+    let mut counts = BTreeMap::new();
+    let mut ids = BTreeSet::new();
+    for row in &edition.records {
+        let key = row["reviewed_source"]
+            .as_str()
+            .context("missing township publication")?;
+        let source = edition
+            .sources
+            .get(key)
+            .context("unknown township publication")?;
+        ensure!(
+            row["source_url"] == source["url"]
+                && row["source_part"].is_null()
+                && row["lat"].is_null()
+                && row["lon"].is_null()
+                && ids.insert(row["id"].as_str().context("missing township visit ID")?),
+            "incorrect township visit provenance or duplicate visit"
+        );
+        *counts.entry(key).or_insert(0_u64) += 1;
+    }
+    for (key, source) in edition
+        .sources
+        .as_object()
+        .context("missing township sources")?
+    {
+        ensure!(
+            counts.get(key.as_str()).copied() == source["count"].as_u64()
+                && source["license_url"]
+                    .as_str()
+                    .is_some_and(|url| url.starts_with("https://")),
+            "incorrect township source evidence for {key}"
+        );
+    }
+    Ok(edition)
+}
+
+pub fn validate_townships(snapshot: &Value, rows: &[Value]) -> Result<()> {
+    let edition = township_edition()?;
+    let actual = rows.iter().filter(|r| r.get("reviewed_source").is_some());
+    ensure!(
+        snapshot["reviewed_sources"] == edition.sources && actual.eq(&edition.records),
+        "reviewed district timetables changed; reimport Kaohsiung"
+    );
+    Ok(())
+}
+
 /// Verify the release's per-member attribution and retained visit counts against
 /// the source registry, including the official service-team / township split.
 pub fn validate_members(
@@ -227,7 +283,10 @@ pub fn validate_members(
     rows: &[Value],
 ) -> Result<()> {
     let mut counts = BTreeMap::new();
-    for row in rows {
+    for row in rows
+        .iter()
+        .filter(|row| row.get("reviewed_source").is_none())
+    {
         let part = row["source_part"]
             .as_str()
             .context("district visit missing source member")?;

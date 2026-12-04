@@ -66,19 +66,31 @@ async function audit() {
   check(!one(".city-estimate") && !one(".pickup-map .tracker-vehicle") &&
     one(".pickup-order [aria-current] a")?.hash.includes("stop=" + qianjin.id), "Outside-pilot route/link contaminated");
   window.fetch = realFetch;
-  location.hash = "trucks?" + new URLSearchParams({area:area.id, date, lang:"en"});
+  location.hash = "trucks?" + new URLSearchParams({area:area.id, date:"2026-12-11", stream:"general", lang:"en"});
   await waitFor(() => one("#district option[value='鼓山區']"), "district selector startup");
   const select = one("#district");
   check(select.value === "" && select.options.length === 39, "All districts must offer 38 Kaohsiung districts");
-  for (const district of ["杉林區", "桃源區", "茂林區", "那瑪夏區"]) {
+  for (const [district, count] of Object.entries({"杉林區":79, "桃源區":104, "茂林區":1, "那瑪夏區":6})) {
     const official = guide.calendars[area.id].district.find(entry => entry.name === district).source_url;
     select.value = district;
     check(select.value === district, "Missing district option " + district);
     select.dispatchEvent(new Event("change"));
     await waitFor(() => [...document.querySelectorAll(".pickup-services a")].some(a => a.href === official), district + " official timetable");
-    check(!area.schedule_districts.includes(district) && one("#stop-count")?.textContent === "0",
-      "Official-only district showed embedded stops");
+    await waitFor(() => area.schedule_districts.includes(district) && Number(one("#stop-count")?.textContent) === count,
+      district + " missing locally published pickups");
   }
+  const court = records.find(r => r.district === "桃源區" && r.village === "梅山里" && r.addr === "籃球場");
+  location.hash = pickupUrl(area.id, court, "2026-12-11", "general");
+  await waitFor(() => one(".pickup-preview h1")?.textContent === court.addr, "Taoyuan fixed site");
+  check(one(".pickup-time span")?.textContent === "Earliest fixed-stop pickup" &&
+    one(".pickup-preview header")?.textContent.includes(court.village) && !one(".pickup-order") && one(".pickup-map").hidden,
+    "Taoyuan earliest time, village or map scope");
+  const winter = records.find(r => r.id === "khml-winter");
+  location.hash = pickupUrl(area.id, winter, "2026-12-11", "general");
+  await waitFor(() => one(".pickup-preview h1")?.textContent === winter.addr, "Maolin whole route");
+  check(one(".pickup-time span")?.textContent === "Full route, November–March" &&
+    one(".pickup-time strong")?.textContent === "15:00–18:00" &&
+    !one(".pickup-order,.tracker-vehicle,.city-estimate") && one(".pickup-map").hidden, "Maolin window scope");
   return {gpsReads, estimateReads};
 }
 try {

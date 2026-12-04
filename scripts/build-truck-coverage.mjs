@@ -26,7 +26,7 @@ function group(rows, key) {
 function hasRoute(area, row) {
   // Taichung's IDs hash address/plate/service groups. A Kaohsiung zone with an
   // empty trip also cannot identify a scheduled run.
-  return area.id !== "taichung" && !!row.route_id && (area.id !== "kaohsiung" || !!row.run);
+  return area.id !== "taichung" && !!row.route_id && (area.id !== "kaohsiung" || !!row.run || /^E\d{8}$/.test(row.route_id));
 }
 function counts(area, rows) {
   return {visits: rows.length, route_ids: new Set(rows.filter(r => hasRoute(area, r)).map(r => r.route_id)).size,

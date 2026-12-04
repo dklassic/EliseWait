@@ -1,7 +1,7 @@
 import { areaName, esc, exception, icon, local, route, t, today, url, weekday, weekdayLabel } from "./common.js";
 import { pickupTrackerLinks } from "./pickup-services.js";
 import { districtCalendar } from "./collection-days.js";
-import { eligible, houseReferenceNote, loadPlaceSnapshot, mappedStopSegments, pickupUrl, walkingDirections } from "./stop-schedules.js";
+import { eligible, houseReferenceNote, loadPlaceSnapshot, mappedStopSegments, pickupUrl, timetableQualifier, walkingDirections } from "./stop-schedules.js";
 import { recentPositions } from "./run-observations.js";
 import { wasteLabel } from "./waste-types.js";
 import { chiayiVisit, watchChiayiVisit } from "./chiayi-live.js";
@@ -210,11 +210,13 @@ export function showStopPreview(container, guide, area, selection) {
     const correction = row.days_correction?.[material];
     const dayRecord = correction && date < (correction.published || correction.verified_from)
       ? correction.original_days : row.days?.[material];
-    const available = scheduled ? "" : dayRecord?.length && !dayRecord.includes(serviceDay)
+    const outsideSeason = row.service_months && !row.service_months.includes(Number(date.slice(5, 7)));
+    const available = scheduled ? "" : outsideSeason ? t("所選日期不在此班表適用季節。", "This date is outside this timetable’s operating season.") : dayRecord?.length && !dayRecord.includes(serviceDay)
       ? t("此日期未排定此類收運。", "This collection type is outside its published schedule on this date.")
       : t("此日期的收運班次尚未確認。", "Service on this date is unconfirmed for this pickup.");
-    const title = notice ? t("收運異動", "Service change") : scheduled ? (segment ? t("預定行經", "Scheduled passage") :
-      t("預定收運", "Scheduled pickup")) : t("班表所列時間", "Timetable window");
+    const qualifier = timetableQualifier(row);
+    const title = notice ? t("收運異動", "Service change") : qualifier || (scheduled ? (segment ? t("預定行經", "Scheduled passage") :
+      t("預定收運", "Scheduled pickup")) : t("班表所列時間", "Timetable window"));
     const timetable = `<div class="pickup-time"><span>${title}</span>${notice ? `<strong>${esc(local(notice.note))}</strong><a href="${url(notice.source_url)}">${t("官方公告", "Service notice")}</a>` :
       `<strong>${esc(schedule)}</strong>${available ? `<small>${available}</small>` : ""}`}</div>`;
     const options = choices.map(key => `<a class="button" href="${esc(pickupUrl(area.id, row, date, key, days))}" ${key === stream ? 'aria-current="true"' : ""}>${wasteLabel(key)}</a>`).join("");
@@ -233,7 +235,7 @@ export function showStopPreview(container, guide, area, selection) {
     const links = [...sources].filter(([href]) => href).map(([href, label]) => `<a href="${url(href)}">${esc(label)}</a>`);
     const list = shownStops.map(r => `<li data-visit-id="${esc(r.id)}" value="${esc(r.sequence)}"${r.id === row.id ? ' aria-current="step"' : ""}><a href="${esc(pickupUrl(area.id, r, date, stream, days))}"><time>${esc(windowOf(r.time, r.end_time))}</time> ${esc(r.addr)}</a></li>`).join("");
     const sequenceLabel = segment ? t(`第 ${row.sequence} 個路段`, `Segment ${row.sequence}`) : t(`第 ${row.sequence} 站`, `Stop ${row.sequence}`);
-    panel.innerHTML = `<div class="pickup-nav">${back}<button data-copy-pickup>${t("複製班次連結", "Copy pickup link")}</button></div><div data-share-feedback role="status"></div><header><span class="eyebrow">${[locationName, esc(row.district)].filter(Boolean).join(" · ")}</span><h1>${esc(row.addr)}</h1><p>${esc(routeLabel)}${ordered ? " · " + esc(sequenceLabel) : ""}</p></header>
+    panel.innerHTML = `<div class="pickup-nav">${back}<button data-copy-pickup>${t("複製班次連結", "Copy pickup link")}</button></div><div data-share-feedback role="status"></div><header><span class="eyebrow">${[locationName, esc(row.district), row.time_basis === "earliest" && esc(row.village)].filter(Boolean).join(" · ")}</span><h1>${esc(row.addr)}</h1><p>${esc(routeLabel)}${ordered ? " · " + esc(sequenceLabel) : ""}</p></header>
       <div class="pickup-filters"><label>${t("收運日期（臺灣時間）", "Service date (Taiwan time)")}<input data-preview-date type="date" value="${esc(date)}"></label><span>${weekdayLabel(serviceDay)}</span></div>
       ${options || stream ? `<div class="pickup-materials" aria-label="${t("收運類型", "Collection type")}">${options}${stream && !choices.includes(stream) ? wasteLabel(stream) : ""}</div>` : ""}
       ${timetable}${segment ? `<p class="meta">${t("班表僅列行經這段路線的時間，各地點的抵達時間待確認。", "The published time applies to the whole segment. Arrival times at individual landmarks are unconfirmed.")}</p>` : ""}<p data-preview-elapsed class="meta" hidden></p><div data-preview-live role="status"></div>

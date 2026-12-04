@@ -119,7 +119,19 @@ export function stopAnnotation(row, calendar) {
   return found;
 }
 
+export function timetableQualifier(row) {
+  if (row.time_basis === "route_window")
+    return row.service_months.includes(4) ? t("4–10 月全線清運時段", "Full route, April–October")
+      : t("11–3 月全線清運時段", "Full route, November–March");
+  if (row.time_basis === "earliest")
+    return row.visit_kind === "curbside" ? t("沿街清運最早抵達", "Earliest curbside passage")
+      : t("定點清運最早抵達", "Earliest fixed-stop pickup");
+  if (row.visit_kind === "locality") return t("社區清運參考時間", "Published time for this locality");
+  return "";
+}
+
 export function eligible(r, date, stream, itemDays, cal, reportedStreams) {
+  if (r.service_months && !r.service_months.includes(Number(date.slice(5, 7)))) return false;
   if (exception(districtCalendar(cal, r.district), date) || exception(cal, date)) return false;
   const day = weekday(date);
   if (itemDays.length && !itemDays.includes(day)) return false;
