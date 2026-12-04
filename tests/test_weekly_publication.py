@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from weekly_publication import validate_base
+from weekly_publication import publication_plan, validate_base
 
 
 class PublicationTests(unittest.TestCase):
@@ -86,3 +86,49 @@ if Path("data/stop-estimate-reviews/kaohsiung.json").read_text() != "compatible\
         self.git("reset", "--hard", replacement)
         with self.assertRaises(subprocess.CalledProcessError):
             validate_base(self.checkout, self.original, replacement, self.patch)
+
+
+class PublicationPlanTests(unittest.TestCase):
+    def setUp(self):
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.patch = Path(directory.name) / "data.patch"
+        self.patch.write_bytes(b"validated data patch")
+        self.source = "a" * 40
+        self.checked = "b" * 40
+        self.newer = "c" * 40
+
+    def plan(self, examined, certified, current, validated=True, failures=None):
+        return publication_plan({"validated": validated, "failed_steps": failures or []}, self.patch,
+                                self.source, examined, certified, current, "123", "2")
+
+    def test_same_and_certified_advanced_bases_use_existing_ready_branches(self):
+        self.assertEqual(self.plan(self.source, self.source, self.source), ("codex/weekly-data-refresh", ""))
+        self.assertEqual(self.plan(self.checked, self.checked, self.checked, failures=["one city"]),
+                         ("codex/weekly-partial-123", ""))
+
+    def test_incompatible_and_raced_bases_preserve_original_data_as_isolated_draft(self):
+        for examined, certified, current in [(self.checked, "", self.checked),
+                                             (self.checked, self.checked, self.newer),
+                                             (self.checked, "", self.newer)]:
+            with self.subTest(certified=certified, current=current):
+                branch, notice = self.plan(examined, certified, current)
+                self.assertEqual(branch, "codex/weekly-reconcile-123-2")
+                for revision in (self.source, examined, current):
+                    self.assertIn(revision, notice)
+                self.assertIn("rerun the affected publisher checks", notice)
+
+    def test_invalid_original_report_missing_patch_or_base_lookup_produces_no_plan(self):
+        with self.assertRaisesRegex(ValueError, "original weekly report"):
+            self.plan(self.checked, "", self.newer, validated=False)
+        for examined, certified, current in [("", "", self.newer), (self.checked, "", ""),
+                                             (self.checked, self.newer, self.checked)]:
+            with self.subTest(examined=examined, certified=certified, current=current):
+                with self.assertRaises(ValueError):
+                    self.plan(examined, certified, current)
+        self.patch.write_bytes(b"")
+        with self.assertRaisesRegex(ValueError, "patch"):
+            self.plan(self.checked, "", self.newer)
+        self.patch.unlink()
+        with self.assertRaisesRegex(ValueError, "patch"):
+            self.plan(self.checked, "", self.newer)
