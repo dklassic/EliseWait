@@ -166,9 +166,6 @@ def source_records(data, catalog, checks):
         raise ValueError(f"Government sources missing verification records: {sorted(missing)}")
     # A contributor may retain historical evidence after replacing a link.
     records = {url: {**records[url], **usage} for url, usage in uses.items()}
-    if "nlsc-township-boundaries" in checks:
-        record = records[boundary["catalog"]]
-        record["app_checked"] = max(record["app_checked"], taiwan_date(checks["nlsc-township-boundaries"]))
     catalog_checks = data / "weekly/catalog.json"
     if catalog_checks.exists():
         for key, metadata in json.loads(catalog_checks.read_text()).items():

@@ -7,10 +7,12 @@ import io
 import json
 from pathlib import Path
 import re
+import socket
 import subprocess
 import sys
 import tempfile
 import tomllib
+from urllib.error import HTTPError, URLError
 from urllib.parse import unquote, urlsplit
 from zipfile import ZipFile
 
@@ -115,10 +117,60 @@ def regional(tmp):
     return language_tables(tmp, "regional-readings", releases, DATA / "search/regional-characters.tsv", build)
 
 
+BOUNDARY_ASSETS = ("location-boundaries.json", "location-districts.js")
+NLSC_OID = "2.16.886.101.20003.20001.20053"
+
+
+def boundary_proof(meta, source, folder):
+    areas = tomllib.loads((DATA / "areas.toml").read_text())["area"]
+    names = {area["name_zh"]: area["id"] for area in areas}
+    requirements = (ROOT / "scripts/weekly-requirements.txt").read_text().splitlines()
+    return {
+        "catalogue": {"id": int(meta["datasetId"]), "publisher_oid": meta["publisherOID"], "licence": meta["license"],
+                      "modified": meta["modifiedDate"], "shp": source["resource"]},
+        "archive_sha256": source["sha256"], "layer": source["layer"], "supplementary_layer": source["supplementary_layer"],
+        "source_catalogue": source["catalog"], "source_licence": source["license_url"],
+        "generator_sha256": digest((ROOT / "scripts/build-location-boundaries.py").read_bytes()),
+        "geometry_requirements": sorted(line for line in requirements if line.startswith(("pyshp==", "shapely=="))),
+        "municipality_names_sha256": digest(json_bytes(names)),
+        "assets": {name: digest((folder / name).read_bytes()) for name in BOUNDARY_ASSETS},
+    }
+
+
+def boundary_origin_unavailable(error):
+    if isinstance(error, HTTPError):
+        return error.code in {403, 408, 429, 500, 502, 503, 504}
+    cause = error.reason if isinstance(error, URLError) else error
+    return isinstance(cause, (TimeoutError, ConnectionError, socket.gaierror))
+
+
+def retained_boundaries(meta, source, url, proof, errors):
+    # A missing release, a bad download and an unavailable host have different meanings.
+    for _, error in errors:
+        if not boundary_origin_unavailable(error):
+            raise error
+    if (not proof or url != source["resource"] or meta["modifiedDate"][:10] != str(source["publisher_updated"])
+            or proof != boundary_proof(meta, source, STATIC)):
+        raise ValueError("Archive unavailable; catalogue release, generator inputs or local outputs lack a matching verified edition")
+    last = read_json(DATA / "weekly/reference-checks.json", {}).get("township-geometry", {}).get("checked")
+    if not last:
+        raise ValueError("Missing last full boundary archive verification date")
+    return {"status": "retained_verified_edition", "resource": url, "archive_verified_on": last,
+            "unavailable": {origin: str(error) for origin, error in errors},
+            "detail": f"Catalogue revision and both local outputs match the verified edition. "
+                      f"Archive downloads unavailable; last full archive verification {last}."}
+
+
 def boundaries(tmp):
     path = DATA / "location/source.toml"
     source = tomllib.loads(path.read_text())
     meta = catalogue(7441)
+    if str(meta.get("datasetId")) != "7441" or meta.get("publisherOID") != NLSC_OID:
+        raise ValueError("Unexpected township catalogue dataset or publisher")
+    if source["catalog"] != "https://data.gov.tw/dataset/7441" or source["license_url"] != "https://data.gov.tw/license":
+        raise ValueError("Unexpected boundary catalogue or licence in the accepted source record")
+    proof_path = DATA / "weekly/township-geometry.json"
+    previous_proof = read_json(proof_path)
     resource = single(distributions(meta, "SHP"), "national township shapefile")["resourceDownloadUrl"]
     hosts = {"www.tgos.tw"}
     url = checked_url(resource, hosts)
@@ -136,13 +188,19 @@ def boundaries(tmp):
         original = ("https://www.tgos.tw/tgos/VirtualDir/Product/"
                     "3fe61d4a-ca23-4f45-8aca-4a536f40f290/鄉(鎮、市、區)界線1140318.zip")
         if meta["modifiedDate"] != "2025-12-24 13:40:01" or unquote(url) != original:
-            raise ValueError("TGOS unavailable for this edition; verify its current NLSC e-store archive") from exc
+            return retained_boundaries(meta, source, url, previous_proof, [(url, exc)])
         transport = ("https://whgis-nlsc.moi.gov.tw/DownlaodFiles.ashx?"
                      "DownloadGuid=4DEBBC76-1592-4F54-8148-6E62CA0220B5&DownloadType=OpendataFiles")
-        archive = download(transport, {"whgis-nlsc.moi.gov.tw"}, 96 << 20)
+        try:
+            archive = download(transport, {"whgis-nlsc.moi.gov.tw"}, 96 << 20)
+        except (OSError, IncompleteRead) as mirror_error:
+            return retained_boundaries(meta, source, url, previous_proof, [(url, exc), (transport, mirror_error)])
         if digest(archive) != "c5dc6c0f9a8cc1aad6758a0a6fb81b203718b37f42c5aa8e684262ca24a7d9dd":
             raise ValueError("NLSC e-store archive differs from the verified TGOS release")
     checksum = digest(archive)
+    if (previous_proof and previous_proof["catalogue"]["modified"] == meta["modifiedDate"]
+            and previous_proof["catalogue"]["shp"] == url and previous_proof["archive_sha256"] != checksum):
+        raise ValueError("Township archive digest changed under the same catalogue edition")
     same_edition = (unquote(source["resource"]) == unquote(url) and source["sha256"] == checksum
                     and source["publisher_updated"] == revised)
     with ZipFile(io.BytesIO(archive)) as z:
@@ -162,15 +220,17 @@ def boundaries(tmp):
     (tmp / "source.zip").write_bytes(archive)
     run(sys.executable, ROOT / "scripts/build-location-boundaries.py", tmp / "source.zip",
         "--source", tmp / "source.toml", "--output", tmp)
-    generated = ["location-boundaries.json", "location-districts.js"]
+    proof = boundary_proof(meta, tomllib.loads(spec), tmp)
     if same_edition and all((STATIC / name).is_file() and (STATIC / name).read_bytes() == (tmp / name).read_bytes()
-                            for name in generated):
+                            for name in BOUNDARY_ASSETS):
+        write(proof_path, json_bytes(proof))
         return {"status": "unchanged", "resource": url, "retrieved_from": transport,
                 "detail": "Verified the archive, licence and both generated boundary files."}
-    with preserve_on_error([path] + [STATIC / name for name in generated]):
-        for name in generated:
+    with preserve_on_error([path, proof_path] + [STATIC / name for name in BOUNDARY_ASSETS]):
+        for name in BOUNDARY_ASSETS:
             write(STATIC / name, (tmp / name).read_bytes())
         write(path, spec.encode())
+        write(proof_path, json_bytes(proof))
         # A new geometry cannot invalidate the published district for an existing map pin.
         run("cargo", "run", "--quiet", "--locked", "-p", "trash-data", "--", "validate")
     return {"status":"changed", "resource": url, "retrieved_from": transport,
