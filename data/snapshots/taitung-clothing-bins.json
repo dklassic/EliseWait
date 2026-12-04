@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "adapter_version": 1,
+  "area": "臺東縣",
+  "source_id": "taitung-clothing-bins",
+  "publisher": "UNIQLO 台灣、臺東市公所",
+  "title": "臺東市門市舊衣回收箱",
+  "catalog": "https://www.uniqlo.com/tw/zh/special-feature/sustainability/re-uniqlo",
+  "license": "公開地點事實 / Published location facts",
+  "license_url": "https://www.tipo.gov.tw/tw/copyright/692-13878.html",
+  "attribution": "Use factual site names, addresses and access conditions. Write original descriptions, attribute the source, and exclude its graphics and photographs.",
+  "release_year": 2026,
+  "retrieved_at": "2026-12-04T05:29:21Z",
+  "resources": {},
+  "source_urls": [
+    {
+      "title": "RE.UNIQLO 設箱與收件條件",
+      "url": "https://www.uniqlo.com/tw/zh/special-feature/sustainability/re-uniqlo"
+    },
+    {
+      "title": "UNIQLO 臺東秀泰門市與開放時間",
+      "url": "https://www.uniqlo.com/tw/zh_TW/stores.html"
+    },
+    {
+      "title": "臺東市公所舊衣改隨車回收（第 15 頁）",
+      "url": "https://www.taitungcity.gov.tw/archive/article/9/56ysMTPlsYbnrKwy5qyh56ys5pyf5pyD5pa95pS-57i95aCx5ZGKLjAyODAzNzU4MA%3D%3D.pdf#page=15"
+    },
+    {
+      "title": "台東秀泰影城位置",
+      "url": "https://www.showtimes.com.tw/cinemas/7/"
+    },
+    {
+      "title": "同址秀泰廣場商場地圖定位",
+      "url": "https://www.owndays.com/tw/zh_tw/shops/1013"
+    }
+  ],
+  "coverage": {
+    "en": "One public, brand-restricted store bin in Taitung City. Since April 2023 the city has directed residents to give other clean, wearable clothing to recycling trucks. Coverage of other townships is unconfirmed.",
+    "zh-Hant-TW": "臺東市有一處限品牌的門市回收箱。市公所自 2023 年 4 月起改以資源回收車收取可穿用的乾淨舊衣褲，其他鄉鎮的設箱情形仍待確認。"
+  },
+  "records": [
+    {"addr":"新生路93號1樓（台東秀泰廣場 UNIQLO）","district":"臺東市","id":"uniqlo-taitung-showtime","kind":"clothing_bin","lat":22.7518509,"lon":121.1481972,"note":{"en":"Clean UNIQLO and GU clothing only. Daily 11:00–22:00, subject to mall hours. The pin marks the shopping centre.","zh-Hant-TW":"僅收洗淨的 UNIQLO 及 GU 品牌衣物。每日 11:00–22:00，以商場營業時間為準。點位標示秀泰廣場位置。"},"operator":"UNIQLO 台東秀泰廣場店","permit":"","village":""}
+  ]
+}

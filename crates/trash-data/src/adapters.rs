@@ -364,7 +364,7 @@ pub fn validate_record(adapter: &str, v: &Value) -> Result<()> {
         }
         "taipei_bins" | "taipei_facilities" => &["district", "addr", "operator", "kind"],
         "taipei_clothing_bins" => &["district", "addr", "operator", "kind", "permit"],
-        "reviewed_clothing_bins" => &["district", "addr", "kind"],
+        "reviewed_clothing_bins" => &["addr", "kind"],
         "taipei_recycling" => &["category", "subcategory", "description", "collection"],
         _ => bail!("unsupported static snapshot: {adapter}"),
     };
@@ -431,6 +431,13 @@ pub fn validate_record(adapter: &str, v: &Value) -> Result<()> {
         ensure!(
             v["kind"] == "clothing_bin",
             "wrong clothing-bin record type"
+        );
+        let district = v["district"]
+            .as_str()
+            .context("invalid clothing-bin district")?;
+        ensure!(
+            !district.trim().is_empty() || v["lat"].is_null(),
+            "a mapped clothing bin needs a district"
         );
         if let Some(note) = v.get("note") {
             ensure!(

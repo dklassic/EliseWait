@@ -1,6 +1,7 @@
 """Join reviewed government publications to their uses in the offline guide."""
 from collections import defaultdict
 from datetime import date, datetime
+import json
 import tomllib
 from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo
@@ -11,7 +12,7 @@ def read_toml(path):
         return tomllib.load(handle)
 
 
-def source_uses(data):
+def source_uses(data, catalog):
     """Actions such as tel: and municipal forms are only evidence when cited as such."""
     uses = defaultdict(lambda: {"areas": set(), "topics": set()})
 
@@ -44,9 +45,15 @@ def source_uses(data):
             citations(read_toml(path), path.stem, {"sorting-guides": "rules", "stop-corrections": "calendars"}.get(directory, directory))
     citations(read_toml(data / "national-sorting.toml"), "national", "rules")
     citations(read_toml(data / "bulky-types.toml"), "national", "bulky")
+    published = {s["id"] for s in catalog["sources"]}
     for entry in read_toml(data / "sources.toml")["source"]:
         topic = entry.get("topic") or ("dataset" if entry.get("adapter") else "rules")
-        add(entry["catalog"], area_ids.get(entry["area"], "national"), topic)
+        area = area_ids.get(entry["area"], "national")
+        add(entry["catalog"], area, topic)
+        if entry["weekly"] == "manual" and entry["id"] in published:
+            snapshot = json.loads((data / "snapshots" / (entry["id"] + ".json")).read_text())
+            for citation in snapshot["source_urls"]:
+                add(citation["url"], area, topic)
     return {url: {key: sorted(values) for key, values in record.items()}
             for url, record in sorted(uses.items())}
 
@@ -65,7 +72,7 @@ def taiwan_date(stamp):
 
 
 def source_records(data, catalog, checks):
-    uses = source_uses(data)
+    uses = source_uses(data, catalog)
     records = {}
     boundary = read_toml(data / "location/source.toml")
     rows = read_toml(data / "source-records.toml")["source"]

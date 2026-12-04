@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "adapter_version": 1,
+  "area": "新竹市",
+  "source_id": "hsinchu-city-clothing-bins",
+  "publisher": "H&M、遠東百貨",
+  "title": "新竹巨城門市舊衣回收箱",
+  "catalog": "https://www2.hm.com/zh_asia3/customer-service/shopping-at-hm/store-locator/%E5%8F%B0%E7%81%A3%E5%9C%B0%E5%8D%80/hsinchu/%E6%96%B0%E7%AB%B9%E5%B7%A8%E5%9F%8E%E5%BA%97/tw0511.html",
+  "license": "公開地點事實 / Published location facts",
+  "license_url": "https://www.tipo.gov.tw/tw/copyright/692-13878.html",
+  "attribution": "Use factual site names, addresses and access conditions. Write original descriptions, attribute the source, and exclude its graphics and photographs.",
+  "release_year": 2026,
+  "retrieved_at": "2026-12-04T05:23:41Z",
+  "resources": {},
+  "source_urls": [
+    {
+      "title": "H&M 新竹巨城店（台灣）",
+      "url": "https://www2.hm.com/zh_asia3/customer-service/shopping-at-hm/store-locator/%E5%8F%B0%E7%81%A3%E5%9C%B0%E5%8D%80/hsinchu/%E6%96%B0%E7%AB%B9%E5%B7%A8%E5%9F%8E%E5%BA%97/tw0511.html"
+    },
+    {
+      "title": "H&M 新竹巨城店座標與交通（英文）",
+      "url": "https://www2.hm.com/en_ca/customer-service/shopping-at-hm/local-store.TW0511.html"
+    },
+    {
+      "title": "遠東百貨・H&M 全台門市舊衣回收箱",
+      "url": "https://origin.feds.com.tw/tw/1/Event/Detail/31180"
+    },
+    {
+      "title": "H&M 衣物收集與回收",
+      "url": "https://www2.hm.com/zh_asia1/customer-service/product-and-quality/garment-collecting-reycling.html"
+    },
+    {
+      "title": "市環保局其他舊衣回收管道",
+      "url": "https://hccepb.ihc-recycle.com.tw/clothing_drop_boxes/"
+    }
+  ],
+  "coverage": {
+    "en": "One public in-store bin at H&M Big City, checked Dec 4, 2026. The city also lists staffed charities and recycling trucks.",
+    "zh-Hant-TW": "2026 年 12 月 4 日核對 1 處對外開放的店內回收箱。其他管道可查市環保局的社福團體收受時間及資源回收車。"
+  },
+  "records": [
+    {"addr":"中央路229號1至3樓（遠東巨城 H&M）","district":"東區","id":"hm-tw0511","kind":"clothing_bin","lat":24.80956,"lon":120.97475,"note":{"en":"Bring clean clothing or textiles of any brand during store hours. The pin marks the store.","zh-Hant-TW":"門市營業時間可投入各品牌乾淨衣物或紡織品，地圖點位標示門市位置。"},"operator":"H&M 新竹巨城店","permit":"","village":""}
+  ]
+}

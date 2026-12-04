@@ -57,11 +57,25 @@ fn metadata(dir: &Path) -> Result<Metadata> {
     let data = dir
         .parent()
         .context("snapshot directory must have a parent")?;
+    let sources = read_json(&dir.join("catalog.json"))?;
     let bundled = data.join("guide.json");
     let mut meta = if bundled.is_file() {
         serde_json::from_value(read_json(&bundled)?)?
     } else {
-        let areas: Areas = toml::from_str(&fs::read_to_string(data.join("areas.toml"))?)?;
+        let mut areas: Areas = toml::from_str(&fs::read_to_string(data.join("areas.toml"))?)?;
+        let published = sources["sources"]
+            .as_array()
+            .context("missing source catalogue")?;
+        // Authored areas keep their source ID after the publisher withdraws an inventory.
+        for area in &mut areas.area {
+            if area
+                .clothing_bins_source
+                .as_ref()
+                .is_some_and(|id| !published.iter().any(|source| source["id"] == *id))
+            {
+                area.clothing_bins_source = None;
+            }
+        }
         let mut calendars = BTreeMap::new();
         for entry in fs::read_dir(data.join("calendars"))? {
             let path = entry?.path();
@@ -81,7 +95,7 @@ fn metadata(dir: &Path) -> Result<Metadata> {
             sources: Value::Null,
         }
     };
-    meta.sources = read_json(&dir.join("catalog.json"))?;
+    meta.sources = sources;
     Ok(meta)
 }
 
@@ -212,6 +226,49 @@ pub fn load(dir: &Path) -> Result<Dataset> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn authored_areas_only_load_published_clothing_inventories() -> Result<()> {
+        let unique = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)?
+            .as_nanos();
+        let data = std::env::temp_dir().join(format!("trash-api-{}-{unique}", std::process::id()));
+        let dir = data.join("snapshots");
+        fs::create_dir_all(&dir)?;
+        fs::create_dir(data.join("calendars"))?;
+        fs::write(
+            data.join("areas.toml"),
+            r#"[[area]]
+id = "test"
+name_zh = "測試市"
+clothing_bins_source = "test-clothing-bins"
+"#,
+        )?;
+        let path = dir.join("test-clothing-bins.json");
+        fs::write(&path, b"retired file")?;
+        let catalog = dir.join("catalog.json");
+        fs::write(&catalog, r#"{"sources":[]}"#)?;
+        let retired = load(&dir)?;
+        assert!(retired.facilities.is_empty());
+        assert!(retired.meta.areas[0].clothing_bins_source.is_none());
+
+        fs::write(
+            &catalog,
+            r#"{"sources":[{"id":"test-clothing-bins","count":1}]}"#,
+        )?;
+        assert!(load(&dir).is_err());
+        fs::remove_file(&path)?;
+        assert!(load(&dir).is_err());
+        fs::write(
+            path,
+            r#"{"schema_version":1,"source_id":"test-clothing-bins","area":"測試市","records":[{"id":"one","kind":"clothing_bin"}]}"#,
+        )?;
+        let published = load(&dir)?;
+        assert_eq!(published.facilities.len(), 1);
+        assert_eq!(published.facilities[0]["source_id"], "test-clothing-bins");
+        fs::remove_dir_all(data)?;
+        Ok(())
+    }
 
     #[test]
     fn enriches_only_uniform_calendars_and_respects_stream_overrides() {

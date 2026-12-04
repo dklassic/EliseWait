@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "adapter_version": 1,
+  "area": "雲林縣",
+  "source_id": "yunlin-clothing-bins",
+  "publisher": "環境部資源循環署、雲林縣環境保護局",
+  "title": "雲林縣舊衣回收箱設置點",
+  "catalog": "https://recycle.moenv.gov.tw/utmap/stations?class=8",
+  "license": "環境部地圖 CC BY 4.0",
+  "license_url": "https://www.moenv.gov.tw/announcement/publicdeclare/913.html",
+  "attribution": "Attribute Ministry map facts to 環境部資源循環署. Credit each additional local publication separately.",
+  "release_year": 2026,
+  "retrieved_at": "2026-12-04T05:22:01Z",
+  "resources": {},
+  "source_urls": [
+    {
+      "title": "環境部舊衣回收箱地圖",
+      "url": "https://recycle.moenv.gov.tw/utmap/stations?class=8"
+    },
+    {
+      "title": "環境部實體站點資料",
+      "url": "https://recycle.moenv.gov.tw/utmap/api/Store/IndexList"
+    },
+    {
+      "title": "雲林縣環保局核准單位及設置名單",
+      "url": "https://www.ylepb.gov.tw/form/index-1.asp?Parser=3,6,62,,,,1703,1092"
+    }
+  ],
+  "coverage": {
+    "en": "Roadside placements in Douliu and Beigang match the county’s 2023 operator list. Taixi and Sihu have photographed bins, and two Yuanchang placements were listed in June 2026.",
+    "zh-Hant-TW": "斗六、北港路旁設置點與縣府 2023 年業者名單相符。臺西及四湖有箱體照片，元長有兩處於 2026 年 6 月登錄。"
+  },
+  "records": [
+    {"addr":"下寮村湖內路29號（湖內路29號對面）","district":"元長鄉","id":"yunlin-e4d532e3-29e4-4db2-02a7-08decaa6d9be","kind":"clothing_bin","lat":23.6089,"lon":120.3271,"operator":"社團法人雲林縣脊髓損傷者協會","permit":"1133606164","village":""},
+    {"addr":"鹿北村明鹿路79號（鹿北社區發展協會對面）","district":"元長鄉","id":"yunlin-f3e251d3-7b76-4191-02a6-08decaa6d9be","kind":"clothing_bin","lat":23.647,"lon":120.377,"operator":"社團法人雲林縣脊髓損傷者協會","permit":"1133606164","village":""},
+    {"addr":"勤儉街、慶華街路口","district":"北港鎮","id":"yunlin-6a60e505-71e5-456b-a194-08dcfc71b417","kind":"clothing_bin","lat":23.582922,"lon":120.304877,"operator":"社團法人雲林縣復健青年協進會","permit":"府環廢二字第1123609125號","village":"新街里"},
+    {"addr":"口庄19-1號旁","district":"北港鎮","id":"yunlin-0fb4d036-ef1b-4247-a1c0-08dcfc71b417","kind":"clothing_bin","lat":23.597899,"lon":120.284121,"operator":"社團法人雲林縣復健青年協進會","permit":"府環廢二字第1123609125號","village":"好收里"},
+    {"addr":"口庄76-1號旁行聖宮對面","district":"北港鎮","id":"yunlin-b5b7b06b-03c1-44c6-a1bf-08dcfc71b417","kind":"clothing_bin","lat":23.595737,"lon":120.28255,"operator":"社團法人雲林縣復健青年協進會","permit":"府環廢二字第1123609125號","village":"好收里"},
+    {"addr":"大同路635號前","district":"北港鎮","id":"yunlin-b8bf8f94-6626-4950-a1b5-08dcfc71b417","kind":"clothing_bin","lat":23.575358,"lon":120.289734,"operator":"社團法人雲林縣復健青年協進會","permit":"府環廢二字第1123609125號","village":"樹腳里"},
+    {"addr":"大庄42號對面","district":"北港鎮","id":"yunlin-9e00cc67-4d6f-4046-a1b8-08dcfc71b417","kind":"clothing_bin","lat":23.575661,"lon":120.276078,"operator":"社團法人雲林縣復健青年協進會","permit":"府環廢二字第1123609125號","village":"樹腳里"},
+    {"addr":"大庄5號旁","district":"北港鎮","id":"yunlin-c2507f2e-5144-414c-a1b7-08dcfc71b417","kind":"clothing_bin","lat":23.577891,"lon":120.276131,"operator":"社團法人雲林縣復健青年協進會","permit":"府環廢二字第1123609125號","village":"樹腳里"},
+    {"addr":"後溝45號前","district":"北港鎮","id":"yunlin-050ab3de-b920-4b32-a1b4-08dcfc71b417","kind":"clothing_bin","lat":23.586839,"lon":120.32263,"operator":"社團法人雲林縣復健青年協進會","permit":"府環廢二字第1123609125號","village":"後溝里"},
+    {"addr":"後溝61號對面","district":"北港鎮","id":"yunlin-4258f3a4-a130-43b0-a1b3-08dcfc71b417","kind":"clothing_bin","lat":23.585414,"lon":120.32313,"operator":"社團法人雲林縣復健青年協進會","permit":"府環廢二字第1123609125號","village":"後溝里"},
+    {"addr":"懷仁街20巷1號旁","district":"北港鎮","id":"yunlin-348f19f8-ccdf-4f73-a1bc-08dcfc71b417","kind":"clothing_bin","lat":23.576642,"lon":120.292329,"operator":"社團法人雲林縣復健青年協進會","permit":"府環廢二字第1123609125號","village":"樹腳里"},
+    {"addr":"文仁路124號對面","district":"北港鎮","id":"yunlin-14d6adfb-650f-40ac-a191-08dcfc71b417","kind":"clothing_bin","lat":23.578996,"lon":120.301616,"operator":"社團法人雲林縣復健青年協進會","permit":"府環廢二字第1123609125號","village":"新街里"},
+    {"addr":"文仁路423號對面","district":"北港鎮","id":"yunlin-74f4bbc8-74dd-4353-a1b9-08dcfc71b417","kind":"clothing_bin","lat":23.573984,"lon":120.292863,"operator":"社團法人雲林縣復健青年協進會","permit":"府環廢二字第1123609125號","village":"樹腳里"},
+    {"addr":"東榮國小53號前","district":"北港鎮","id":"yunlin-5d343e10-2303-40b2-a1c3-08dcfc71b417","kind":"clothing_bin","lat":23.613252,"lon":120.294577,"operator":"社團法人雲林縣復健青年協進會","permit":"府環廢二字第1123609125號","village":"溝皂里"},
+    {"addr":"灣內社區入庄路口旁","district":"北港鎮","id":"yunlin-4e71432a-86ef-45a8-a1b2-08dcfc71b417","kind":"clothing_bin","lat":23.578053,"lon":120.318467,"operator":"社團法人雲林縣復健青年協進會","permit":"府環廢二字第1123609125號","village":"後溝里"},
+    {"addr":"裕民街22號旁","district":"北港鎮","id":"yunlin-b191b4c6-835a-4438-a1bd-08dcfc71b417","kind":"clothing_bin","lat":23.576245,"lon":120.291634,"operator":"社團法人雲林縣復健青年協進會","permit":"府環廢二字第1123609125號","village":"樹腳里"},
+    {"addr":"陽明街、宗聖街42號路口對面","district":"北港鎮","id":"yunlin-9de81542-2067-467a-a1ba-08dcfc71b417","kind":"clothing_bin","lat":23.574846,"lon":120.290808,"operator":"社團法人雲林縣復健青年協進會","permit":"府環廢二字第1123609125號","village":"樹腳里"},
+    {"addr":"中華路47之1號(大發超市對面巷子路旁)","district":"四湖鄉","id":"yunlin-e85c3350-8a0c-424a-5a0d-08ddb7b93bcd","kind":"clothing_bin","lat":23.673045,"lon":120.1782,"operator":"社團法人雲林縣脊髓損傷者協會","permit":"府環廢二字第1133606164","village":""},
+    {"addr":"桂林路19之1號(路口電線桿後方)","district":"四湖鄉","id":"yunlin-d3abd76f-cf88-4bdc-5a0e-08ddb7b93bcd","kind":"clothing_bin","lat":23.671075,"lon":120.179784,"operator":"社團法人雲林縣脊髓損傷者協會","permit":"府環廢二字第1133606164","village":""},
+    {"addr":"桂林路87之5號(對面電線桿旁)","district":"四湖鄉","id":"yunlin-30e5413d-d8e7-4d03-5a0c-08ddb7b93bcd","kind":"clothing_bin","lat":23.673248,"lon":120.179212,"operator":"社團法人雲林縣脊髓損傷者協會","permit":"府環廢二字第1133606164","village":""},
+    {"addr":"中堅西路710號對面","district":"斗六市","id":"yunlin-20cb3a02-d9f0-48b7-a143-08dcfc71b417","kind":"clothing_bin","lat":23.702396,"lon":120.532024,"operator":"社團法人雲林縣復健青年協進會","permit":"府環廢二字第1123609125號","village":"鎮西里"},
+    {"addr":"同德街142號對面","district":"斗六市","id":"yunlin-8fe62654-55da-4523-a145-08dcfc71b417","kind":"clothing_bin","lat":23.704547,"lon":120.53587,"operator":"社團法人雲林縣復健青年協進會","permit":"府環廢二字第1123609125號","village":"鎮西里"},
+    {"addr":"同德街43號對面牌下","district":"斗六市","id":"yunlin-098d6498-d57b-4634-a13b-08dcfc71b417","kind":"clothing_bin","lat":23.702529,"lon":120.534544,"operator":"社團法人雲林縣復健青年協進會","permit":"府環廢二字第1123609125號","village":"鎮西里"},
+    {"addr":"安和街73號對面","district":"斗六市","id":"yunlin-f1aba6c2-b932-4d9d-a146-08dcfc71b417","kind":"clothing_bin","lat":23.702072,"lon":120.53419,"operator":"社團法人雲林縣復健青年協進會","permit":"府環廢二字第1123609125號","village":"鎮西里"},
+    {"addr":"永昌西街+同德街牌下對面","district":"斗六市","id":"yunlin-d4f833fe-f103-48ec-a139-08dcfc71b417","kind":"clothing_bin","lat":23.70363,"lon":120.535232,"operator":"社團法人雲林縣復健青年協進會","permit":"府環廢二字第1123609125號","village":"鎮西里"},
+    {"addr":"永昌西街109號旁(同德街口)","district":"斗六市","id":"yunlin-08570f15-cb2e-48af-a144-08dcfc71b417","kind":"clothing_bin","lat":null,"lon":null,"operator":"社團法人雲林縣復健青年協進會","permit":"府環廢二字第1123609125號","village":"鎮西里"},
+    {"addr":"永昌西街149號對面","district":"斗六市","id":"yunlin-5b540f2c-0edc-4bd6-a13a-08dcfc71b417","kind":"clothing_bin","lat":null,"lon":null,"operator":"社團法人雲林縣復健青年協進會","permit":"府環廢二字第1123609125號","village":"鎮西里"},
+    {"addr":"鎮西路24號對面","district":"斗六市","id":"yunlin-324a70b3-b339-4753-a142-08dcfc71b417","kind":"clothing_bin","lat":23.70482,"lon":120.532554,"operator":"社團法人雲林縣復健青年協進會","permit":"府環廢二字第1123609125號","village":"鎮西里"},
+    {"addr":"雲南街34號對面","district":"斗六市","id":"yunlin-3ace8501-a519-4599-a141-08dcfc71b417","kind":"clothing_bin","lat":23.704152,"lon":120.535392,"operator":"社團法人雲林縣復健青年協進會","permit":"府環廢二字第1123609125號","village":"鎮西里"},
+    {"addr":"台西鄉民族路30巷30號（仁一診所旁空地）","district":"臺西鄉","id":"yunlin-eb5c5b2f-eac9-44fb-4b7f-08de36fa9061","kind":"clothing_bin","lat":23.697381,"lon":120.196191,"operator":"社團法人雲林縣脊髓損傷者協會","permit":"雲環廢字第1140012200號","village":""},
+    {"addr":"文化路230號（全聯福利中心台西文化店斜對面）","district":"臺西鄉","id":"yunlin-b0b96e51-6689-45d7-4b81-08de36fa9061","kind":"clothing_bin","lat":23.699845,"lon":120.19597,"operator":"社團法人雲林縣脊髓損傷者協會","permit":"雲環廢字第1140012200號","village":""},
+    {"addr":"民族路30巷11號（台西鄉民族路30巷凸面鏡旁）","district":"臺西鄉","id":"yunlin-a31f12de-10a4-4b16-4b80-08de36fa9061","kind":"clothing_bin","lat":23.698878,"lon":120.196759,"operator":"社團法人雲林縣脊髓損傷者協會","permit":"雲環廢字第1140012200號","village":""}
+  ]
+}

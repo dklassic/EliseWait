@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "adapter_version": 1,
+  "area": "基隆市",
+  "source_id": "keelung-clothing-bins",
+  "publisher": "基隆市環境保護局、環境部資源循環署",
+  "title": "基隆市舊衣回收箱位置表",
+  "catalog": "https://www.klepb.klcg.gov.tw/tw/klepb1/3879-265704.html",
+  "license": "環境部地圖 CC BY 4.0",
+  "license_url": "https://www.moenv.gov.tw/announcement/publicdeclare/913.html",
+  "attribution": "Attribute Ministry map facts to 環境部資源循環署. Credit each additional local publication separately.",
+  "release_year": 2026,
+  "retrieved_at": "2026-12-04T05:23:19Z",
+  "resources": {},
+  "source_urls": [
+    {
+      "title": "環保局舊衣回收箱查詢",
+      "url": "https://www.klepb.klcg.gov.tw/tw/klepb1/3879-265704.html"
+    },
+    {
+      "title": "115 年 10 月 5 日位置表",
+      "url": "https://www.klepb.klcg.gov.tw/wSite/public/Attachment/02610/f1791165444809.pdf"
+    },
+    {
+      "title": "環境部全國不用品藏寶地圖・舊衣回收箱",
+      "url": "https://recycle.moenv.gov.tw/utmap/stations?class=8"
+    },
+    {
+      "title": "基隆市網站資料開放宣告",
+      "url": "https://www.klepb.klcg.gov.tw/tw/klepb1/4023-265092.html"
+    },
+    {
+      "title": "環境部政府網站資料開放宣告",
+      "url": "https://www.moenv.gov.tw/announcement/publicdeclare/913.html"
+    }
+  ],
+  "coverage": {
+    "en": "The city roster of Oct 5, 2026 lists 59 street placements in Qidu, Nuannuan, Anle and Zhongshan. Two are searchable by address only.",
+    "zh-Hant-TW": "基隆市 2026 年 10 月 5 日清冊列有七堵、暖暖、安樂、中山四區共 59 處，其中 2 處僅提供地址查詢。"
+  },
+  "records": [
+    {"addr":"大華一路103-1號旁","district":"七堵區","id":"kl-qi-ai-30","kind":"clothing_bin","lat":25.101689,"lon":121.71307,"operator":"","permit":"七礙-30","village":"自強里"},
+    {"addr":"大華一路127號對面","district":"七堵區","id":"kl-qi-ai-31","kind":"clothing_bin","lat":25.101416,"lon":121.712197,"operator":"","permit":"七礙-31","village":"自強里"},
+    {"addr":"大華一路57巷口對面","district":"七堵區","id":"kl-qi-ai-33","kind":"clothing_bin","lat":25.101816,"lon":121.716566,"operator":"","permit":"七礙-33","village":"八德里"},
+    {"addr":"崇信街5號對面兩電桿中間","district":"七堵區","id":"kl-qi-ai-22","kind":"clothing_bin","lat":25.097249,"lon":121.713257,"operator":"","permit":"七礙-22","village":"永平里"},
+    {"addr":"崇孝街32號旁兩電桿中間","district":"七堵區","id":"kl-qi-ai-4","kind":"clothing_bin","lat":25.098409,"lon":121.709783,"operator":"","permit":"七礙-04","village":"永安里"},
+    {"addr":"崇智街13-1號永平里民大會堂旁","district":"七堵區","id":"kl-qi-ai-24","kind":"clothing_bin","lat":25.099723,"lon":121.713297,"operator":"","permit":"七礙-24","village":"永平里"},
+    {"addr":"崇智街27巷26-2號兩電線桿旁","district":"七堵區","id":"kl-qi-ai-23","kind":"clothing_bin","lat":25.099765,"lon":121.712441,"operator":"","permit":"七礙-23","village":"永平里"},
+    {"addr":"崇義街138號對面電桿旁","district":"七堵區","id":"kl-qi-ai-25","kind":"clothing_bin","lat":25.100405,"lon":121.71482,"operator":"","permit":"七礙-25","village":"富民里"},
+    {"addr":"崇義街1號(舊火車站對面)","district":"七堵區","id":"kl-qi-ai-34","kind":"clothing_bin","lat":25.097893,"lon":121.715755,"operator":"","permit":"七礙-34","village":"正光里"},
+    {"addr":"明德一路102號電箱旁","district":"七堵區","id":"kl-qi-ai-28","kind":"clothing_bin","lat":25.098885,"lon":121.716245,"operator":"","permit":"七礙-28","village":"富民里"},
+    {"addr":"明德一路158號何嘉仁空地旁","district":"七堵區","id":"kl-qi-ai-26","kind":"clothing_bin","lat":25.10183,"lon":121.713883,"operator":"","permit":"七礙-26","village":"富民里"},
+    {"addr":"明德一路2巷12號電桿旁","district":"七堵區","id":"kl-qi-ai-27","kind":"clothing_bin","lat":25.100311,"lon":121.717307,"operator":"","permit":"七礙-27","village":"富民里"},
+    {"addr":"明德一路30號電桿旁","district":"七堵區","id":"kl-qi-ai-35","kind":"clothing_bin","lat":25.09988,"lon":121.717702,"operator":"","permit":"七礙-35","village":"正光里"},
+    {"addr":"東新街22號路口對面(基隆商工)","district":"七堵區","id":"kl-qi-ai-18","kind":"clothing_bin","lat":25.094317,"lon":121.717224,"operator":"","permit":"七礙-18","village":"長興里"},
+    {"addr":"東新街37巷之16對面","district":"七堵區","id":"kl-qi-ai-19","kind":"clothing_bin","lat":25.095525,"lon":121.718764,"operator":"","permit":"七礙-19","village":"長興里"},
+    {"addr":"東新街39號對面","district":"七堵區","id":"kl-qi-ai-20","kind":"clothing_bin","lat":25.095014,"lon":121.71878,"operator":"","permit":"七礙-20","village":"長興里"},
+    {"addr":"東新街4巷61號對面電桿旁","district":"七堵區","id":"kl-qi-ai-15","kind":"clothing_bin","lat":25.092297,"lon":121.714229,"operator":"","permit":"七礙-15","village":"百福里"},
+    {"addr":"東新街6巷59-9號對面電箱旁","district":"七堵區","id":"kl-qi-ai-17","kind":"clothing_bin","lat":25.092943,"lon":121.715767,"operator":"","permit":"七礙-17","village":"長興里"},
+    {"addr":"東新街6巷9號前電桿中間","district":"七堵區","id":"kl-qi-ai-16","kind":"clothing_bin","lat":25.092642,"lon":121.715062,"operator":"","permit":"七礙-16","village":"長興里"},
+    {"addr":"東新街91號對面電桿旁","district":"七堵區","id":"kl-qi-ai-21","kind":"clothing_bin","lat":25.094842,"lon":121.721296,"operator":"","permit":"七礙-21","village":"長興里"},
+    {"addr":"永富路208巷號對面電線桿旁","district":"七堵區","id":"kl-qi-ai-3","kind":"clothing_bin","lat":null,"lon":null,"note":{"en":"The city lists Lane 208 without a house number. The ministry gives a different street description.","zh-Hant-TW":"市府清冊標為永富路 208 巷，未列門牌；環境部地圖的地址描述不同。"},"operator":"","permit":"七礙-03","village":"永安里"},
+    {"addr":"百七街30號對面","district":"七堵區","id":"kl-qi-ai-13","kind":"clothing_bin","lat":25.086615,"lon":121.695376,"operator":"","permit":"七礙-13","village":"百福里"},
+    {"addr":"百七街福五街口","district":"七堵區","id":"kl-qi-ai-14","kind":"clothing_bin","lat":25.087041,"lon":121.69788,"operator":"","permit":"七礙-14","village":"百福里"},
+    {"addr":"百二街134號空地旁","district":"七堵區","id":"kl-qi-ai-6","kind":"clothing_bin","lat":25.081823,"lon":121.700044,"operator":"","permit":"七礙-6","village":"實踐里"},
+    {"addr":"百二街164號對面","district":"七堵區","id":"kl-qi-ai-7","kind":"clothing_bin","lat":25.082906,"lon":121.699827,"operator":"","permit":"七礙-7","village":"實踐里"},
+    {"addr":"百二街75巷口","district":"七堵區","id":"kl-qi-ai-5","kind":"clothing_bin","lat":25.081038,"lon":121.697319,"operator":"","permit":"七礙-5","village":"實踐里"},
+    {"addr":"百六街與福五街口電桿旁","district":"七堵區","id":"kl-qi-ai-12","kind":"clothing_bin","lat":25.085761,"lon":121.698263,"operator":"","permit":"七礙-12","village":"百福里"},
+    {"addr":"福一街136號花埔內","district":"七堵區","id":"kl-qi-ai-8","kind":"clothing_bin","lat":25.083628,"lon":121.6953,"operator":"","permit":"七礙-8","village":"實踐里"},
+    {"addr":"福一街與百六街口街角樹下","district":"七堵區","id":"kl-qi-ai-9","kind":"clothing_bin","lat":25.084977,"lon":121.694665,"operator":"","permit":"七礙-09","village":"堵北里"},
+    {"addr":"福五街10號斜對面四維堂","district":"七堵區","id":"kl-qi-ai-10","kind":"clothing_bin","lat":25.082982,"lon":121.699219,"operator":"","permit":"七礙-10","village":"堵北里"},
+    {"addr":"福五街202號對面停車場","district":"七堵區","id":"kl-qi-ai-11","kind":"clothing_bin","lat":25.08862,"lon":121.697652,"operator":"","permit":"七礙-11","village":"百福里"},
+    {"addr":"自強路與大華一路路口電桿旁","district":"七堵區","id":"kl-qi-ai-29","kind":"clothing_bin","lat":25.101655,"lon":121.712914,"operator":"","permit":"七礙-29","village":"自強里"},
+    {"addr":"自治街與光明路口火車站前","district":"七堵區","id":"kl-qi-ai-36","kind":"clothing_bin","lat":25.09543,"lon":121.713496,"operator":"","permit":"七礙-36","village":"光明里"},
+    {"addr":"中和路164巷口","district":"中山區","id":"kl-qi-ai-61","kind":"clothing_bin","lat":25.148975,"lon":121.718274,"operator":"","permit":"七礙-61","village":"和慶里"},
+    {"addr":"中和路168巷13弄1號電信箱旁","district":"中山區","id":"kl-qi-ai-59","kind":"clothing_bin","lat":25.150398,"lon":121.713924,"operator":"","permit":"七礙-59","village":"和慶里"},
+    {"addr":"中和路168巷7弄40號對面電桿旁","district":"中山區","id":"kl-qi-ai-60","kind":"clothing_bin","lat":null,"lon":null,"operator":"","permit":"七礙-60","village":"和慶里"},
+    {"addr":"中和路8-3號對面電箱旁公佈欄後面","district":"中山區","id":"kl-qi-ai-57","kind":"clothing_bin","lat":25.143996,"lon":121.724503,"operator":"","permit":"七礙-57","village":"中和里"},
+    {"addr":"中平街80號右邊停車場旁","district":"中山區","id":"kl-qi-ai-58","kind":"clothing_bin","lat":25.142672,"lon":121.722671,"operator":"","permit":"七礙-58","village":"中和里"},
+    {"addr":"復興路399號對面候車亭旁","district":"中山區","id":"kl-qi-ai-56","kind":"clothing_bin","lat":25.151876,"lon":121.728418,"operator":"","permit":"七礙-56","village":"德安里"},
+    {"addr":"西定路219號旁巷口牆邊聖心斜對面","district":"中山區","id":"kl-qi-ai-62","kind":"clothing_bin","lat":25.135679,"lon":121.733262,"operator":"","permit":"七礙-62","village":"西華里"},
+    {"addr":"基金一路129巷1-1號停車場","district":"安樂區","id":"kl-qi-ai-49","kind":"clothing_bin","lat":25.139662,"lon":121.712539,"operator":"","permit":"七礙-49","village":"外寮里"},
+    {"addr":"安和一街4巷口電桿旁","district":"安樂區","id":"kl-qi-ai-51","kind":"clothing_bin","lat":25.123046,"lon":121.724437,"operator":"","permit":"七礙-51","village":"七賢里"},
+    {"addr":"安樂路一段232號公車亭後面","district":"安樂區","id":"kl-qi-ai-54","kind":"clothing_bin","lat":25.127857,"lon":121.732282,"operator":"","permit":"七礙-54","village":"嘉仁里"},
+    {"addr":"安樂路二段96號候車亭旁","district":"安樂區","id":"kl-qi-ai-50","kind":"clothing_bin","lat":25.123112,"lon":121.72534,"operator":"","permit":"七礙-50","village":"鶯歌里"},
+    {"addr":"崇德路113號旁","district":"安樂區","id":"kl-qi-ai-55","kind":"clothing_bin","lat":25.126438,"lon":121.731623,"operator":"","permit":"七礙-55","village":"嘉仁里"},
+    {"addr":"樂利三街58號公車總站旁","district":"安樂區","id":"kl-qi-ai-48","kind":"clothing_bin","lat":25.127,"lon":121.713,"operator":"","permit":"七礙-48","village":"六合里"},
+    {"addr":"麥金路11巷口富景天下對面公車站旁","district":"安樂區","id":"kl-qi-ai-52","kind":"clothing_bin","lat":25.116671,"lon":121.725713,"operator":"","permit":"七礙-52","village":"鶯安里"},
+    {"addr":"麥金路202號對面公車站牌旁","district":"安樂區","id":"kl-qi-ai-53","kind":"clothing_bin","lat":25.119859,"lon":121.723191,"operator":"","permit":"七礙-53","village":"鶯安里"},
+    {"addr":"八堵火車站對面","district":"暖暖區","id":"kl-qi-ai-47","kind":"clothing_bin","lat":25.108546,"lon":121.729044,"operator":"","permit":"七礙-47","village":"八南里"},
+    {"addr":"暖暖街263號電桿旁","district":"暖暖區","id":"kl-qi-ai-37","kind":"clothing_bin","lat":25.097254,"lon":121.73453,"operator":"","permit":"七礙-37","village":"暖暖里"},
+    {"addr":"暖暖街323號十勝川社區對面","district":"暖暖區","id":"kl-qi-ai-44","kind":"clothing_bin","lat":25.09518,"lon":121.734892,"operator":"","permit":"七礙-44","village":"暖西里"},
+    {"addr":"暖暖街499號對面電線桿旁","district":"暖暖區","id":"kl-qi-ai-43","kind":"clothing_bin","lat":25.093242,"lon":121.737816,"operator":"","permit":"七礙-43","village":"暖西里"},
+    {"addr":"暖暖街538號電箱旁","district":"暖暖區","id":"kl-qi-ai-45","kind":"clothing_bin","lat":25.092833,"lon":121.735969,"operator":"","permit":"七礙-45","village":"暖西里"},
+    {"addr":"暖暖街570巷口凸透鏡旁","district":"暖暖區","id":"kl-qi-ai-46","kind":"clothing_bin","lat":25.092488,"lon":121.737958,"operator":"","permit":"七礙-46","village":"暖西里"},
+    {"addr":"東勢街26巷106號對面電桿旁","district":"暖暖區","id":"kl-qi-ai-42","kind":"clothing_bin","lat":25.096504,"lon":121.738213,"operator":"","permit":"七礙-42","village":"暖西里"},
+    {"addr":"東勢街26巷43號兩支電桿旁","district":"暖暖區","id":"kl-qi-ai-41","kind":"clothing_bin","lat":25.094667,"lon":121.738107,"operator":"","permit":"七礙-41","village":"暖西里"},
+    {"addr":"東勢街6-13號對面電線桿旁","district":"暖暖區","id":"kl-qi-ai-39","kind":"clothing_bin","lat":25.098489,"lon":121.738225,"operator":"","permit":"七礙-39","village":"暖西里"},
+    {"addr":"東勢街6-59號瑞光商店旁電桿","district":"暖暖區","id":"kl-qi-ai-40","kind":"clothing_bin","lat":25.095204,"lon":121.738835,"operator":"","permit":"七礙-40","village":"暖西里"},
+    {"addr":"水源路18號將軍宮公布欄旁","district":"暖暖區","id":"kl-qi-ai-38","kind":"clothing_bin","lat":25.106162,"lon":121.73425,"operator":"","permit":"七礙-38","village":"八堵里"}
+  ]
+}

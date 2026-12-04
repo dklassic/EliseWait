@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "adapter_version": 1,
+  "area": "宜蘭縣",
+  "source_id": "yilan-clothing-bins",
+  "publisher": "環境部資源循環署",
+  "title": "全國不用品藏寶地圖・宜蘭縣舊衣回收箱",
+  "catalog": "https://recycle.moenv.gov.tw/utmap/stations?class=8",
+  "license": "環境部地圖 CC BY 4.0",
+  "license_url": "https://www.moenv.gov.tw/announcement/publicdeclare/913.html",
+  "attribution": "Attribute Ministry map facts to 環境部資源循環署. Credit each additional local publication separately.",
+  "release_year": 2026,
+  "retrieved_at": "2026-12-04T05:22:01Z",
+  "resources": {},
+  "source_urls": [
+    {
+      "title": "環境部全國不用品藏寶地圖・舊衣回收箱",
+      "url": "https://recycle.moenv.gov.tw/utmap/stations?class=8"
+    },
+    {
+      "title": "員山鄉公所舊衣回收說明",
+      "url": "https://www.yuanshan.gov.tw/News_Content.aspx?n=5321&s=247357"
+    },
+    {
+      "title": "環境部政府網站資料開放宣告",
+      "url": "https://www.moenv.gov.tw/announcement/publicdeclare/913.html"
+    }
+  ],
+  "coverage": {
+    "en": "The ministry listed 19 available bins in ten townships on Dec 4, 2026. Its two Luodong listings say collection is suspended. Some addresses have only coarse coordinates.",
+    "zh-Hant-TW": "2026 年 12 月 4 日查閱環境部地圖，收錄 10 個鄉鎮的 19 處回收箱。羅東鎮 2 處公告暫停收受。部分地址的原始座標精度較低，僅供地址查詢。"
+  },
+  "records": [
+    {"addr":"中山路一段181號（三星鄉公有零售市場）","district":"三星鄉","id":"moenv-e5156f27-052e-40d7-1bfb-08ddb9443322","kind":"clothing_bin","lat":null,"lon":null,"note":{"en":"Open all day.","zh-Hant-TW":"全天開放。"},"operator":"","permit":"","village":""},
+    {"addr":"集慶村集慶八路41巷6號（三星清潔隊）","district":"三星鄉","id":"moenv-6b774c42-8875-4547-9344-a46f5e6d6a5c","kind":"clothing_bin","lat":24.665031,"lon":121.653397,"operator":"","permit":"","village":""},
+    {"addr":"三吉中路115巷105號（五結清潔隊）","district":"五結鄉","id":"moenv-3b71f562-079a-497b-ec26-08dcc807ad2b","kind":"clothing_bin","lat":24.702166,"lon":121.79078,"note":{"en":"Mon–Fri 08:00–17:00.","zh-Hant-TW":"週一至週五 08:00–17:00。"},"operator":"","permit":"","village":""},
+    {"addr":"五結路三段360號（五結慈濟資收小站）","district":"五結鄉","id":"moenv-8b9ccea9-dab9-4a94-2df5-08de0a052bbb","kind":"clothing_bin","lat":24.68403,"lon":121.78543,"note":{"en":"Daily 08:00–18:00.","zh-Hant-TW":"每日 08:00–18:00。"},"operator":"","permit":"","village":""},
+    {"addr":"冬山路100號（冬山清潔隊）","district":"冬山鄉","id":"moenv-8da48c55-0a1c-444c-ec25-08dcc807ad2b","kind":"clothing_bin","lat":24.634291,"lon":121.793046,"note":{"en":"Mon–Fri 08:00–17:00.","zh-Hant-TW":"週一至週五 08:00–17:00。"},"operator":"","permit":"","village":""},
+    {"addr":"廣安路195號（冬山鄉廣安社區活動中心）","district":"冬山鄉","id":"moenv-351ee18e-db17-4cba-e73e-08de00cb17df","kind":"clothing_bin","lat":24.67129,"lon":121.74592,"note":{"en":"Mon–Fri 08:00–17:00.","zh-Hant-TW":"週一至週五 08:00–17:00。"},"operator":"","permit":"","village":""},
+    {"addr":"蘇花路二段165號（南澳7-11金玉門市）","district":"南澳鄉","id":"moenv-a6af40d6-841e-4f19-709a-08dcf8b2bf72","kind":"clothing_bin","lat":24.463891,"lon":121.797879,"operator":"","permit":"","village":""},
+    {"addr":"蘇花路二段381號（南澳鄉公所）","district":"南澳鄉","id":"moenv-e8df6611-4102-4b3e-2df4-08de0a052bbb","kind":"clothing_bin","lat":24.46628,"lon":121.80383,"note":{"en":"Mon–Fri 08:00–17:00.","zh-Hant-TW":"週一至週五 08:00–17:00。"},"operator":"","permit":"","village":""},
+    {"addr":"員山路一段322號（員山清潔隊）","district":"員山鄉","id":"moenv-97920022-a19d-4575-bd50-08dccc892cce","kind":"clothing_bin","lat":24.743427,"lon":121.723363,"operator":"","permit":"","village":""},
+    {"addr":"古亭村古亭路48-16號（壯圍古亭社區活動中心）","district":"壯圍鄉","id":"moenv-367312c2-4f1c-4686-7eb4-08ddcefd1c28","kind":"clothing_bin","lat":null,"lon":null,"note":{"en":"Open all day.","zh-Hant-TW":"全天開放。"},"operator":"","permit":"","village":""},
+    {"addr":"壯志路62號（壯圍清潔隊）","district":"壯圍鄉","id":"moenv-f99813a8-ed85-421c-4027-08dc964d62b7","kind":"clothing_bin","lat":24.745831,"lon":121.785048,"note":{"en":"Collection stops when the bin is full.","zh-Hant-TW":"回收桶收滿即停止收受。"},"operator":"","permit":"","village":""},
+    {"addr":"忠孝村順和路47之4號（壯圍順和社區活動中心）","district":"壯圍鄉","id":"moenv-698cd530-3cac-49fc-4cdb-08ddbf55dec1","kind":"clothing_bin","lat":24.76276,"lon":121.80149,"note":{"en":"Open all day. The community center is directly in front of Shunhe Xietian Temple.","zh-Hant-TW":"全天開放。活動中心位於順和協天廟正前方。"},"operator":"","permit":"","village":""},
+    {"addr":"崙埤村朝陽38號（大同鄉公所）","district":"大同鄉","id":"moenv-56aee2bd-04a0-4e0a-54a9-08de022ba26b","kind":"clothing_bin","lat":24.67756,"lon":121.60941,"note":{"en":"08:00–17:00.","zh-Hant-TW":"08:00–17:00。"},"operator":"","permit":"","village":""},
+    {"addr":"中山路二段3號（礁溪鄉清潔隊）","district":"礁溪鄉","id":"moenv-37082d10-1f87-457d-4cd9-08ddbf55dec1","kind":"clothing_bin","lat":null,"lon":null,"note":{"en":"Mon–Fri 08:00–12:00 and 13:00–17:00.","zh-Hant-TW":"週一至週五 08:00–12:00、13:00–17:00。"},"operator":"","permit":"","village":""},
+    {"addr":"興農路266號（礁溪巨大家俱修繕廠）","district":"礁溪鄉","id":"moenv-d908ea93-a72f-4405-0552-08dcdd099ca5","kind":"clothing_bin","lat":24.816615,"lon":121.781872,"operator":"","permit":"","village":""},
+    {"addr":"福德路177巷25號（蘇澳鎮龍德社區活動中心）","district":"蘇澳鎮","id":"moenv-8e40a7fa-a8e6-4762-1bfc-08ddb9443322","kind":"clothing_bin","lat":null,"lon":null,"note":{"en":"Open all day.","zh-Hant-TW":"全天開放。"},"operator":"","permit":"","village":""},
+    {"addr":"頂寮路2號（頂寮社區活動中心）","district":"蘇澳鎮","id":"moenv-528fb7a2-a9d6-4151-7099-08dcf8b2bf72","kind":"clothing_bin","lat":24.641466,"lon":121.833954,"operator":"","permit":"","village":""},
+    {"addr":"頂埔路1段178巷50號（頭城清潔隊）","district":"頭城鎮","id":"moenv-a25e913f-b30d-4a74-ec23-08dcc807ad2b","kind":"clothing_bin","lat":24.847198,"lon":121.815676,"note":{"en":"Mon–Fri 08:00–17:00, closed at lunchtime.","zh-Hant-TW":"週一至週五 08:00–17:00，中午休息。"},"operator":"","permit":"","village":""},
+    {"addr":"頂埔路二段116號（頭城鎮頂埔社區活動中心）","district":"頭城鎮","id":"moenv-6759a083-8fae-4445-4cda-08ddbf55dec1","kind":"clothing_bin","lat":null,"lon":null,"note":{"en":"Mon–Fri 09:00–12:00.","zh-Hant-TW":"週一至週五 09:00–12:00。"},"operator":"","permit":"","village":""}
+  ]
+}

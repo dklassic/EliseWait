@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "adapter_version": 1,
+  "area": "嘉義縣",
+  "source_id": "chiayi-county-clothing-bins",
+  "publisher": "環境部資源循環署",
+  "title": "嘉義縣舊衣回收箱街道設置點",
+  "catalog": "https://recycle.moenv.gov.tw/utmap/stations?class=8",
+  "license": "環境部地圖 CC BY 4.0",
+  "license_url": "https://www.moenv.gov.tw/announcement/publicdeclare/913.html",
+  "attribution": "Attribute Ministry map facts to 環境部資源循環署. Credit each additional local publication separately.",
+  "release_year": 2026,
+  "retrieved_at": "2026-12-04T05:22:01Z",
+  "resources": {},
+  "source_urls": [
+    {
+      "title": "環境部舊衣回收箱地圖",
+      "url": "https://recycle.moenv.gov.tw/utmap/stations?class=8"
+    },
+    {
+      "title": "環境部實體站點資料",
+      "url": "https://recycle.moenv.gov.tw/utmap/api/Store/IndexList"
+    },
+    {
+      "title": "嘉義縣環境保護局資源回收資訊",
+      "url": "https://cyepb.cyhg.gov.tw/cp.aspx?n=3992"
+    }
+  ],
+  "coverage": {
+    "en": "Outdoor boxes named on the ministry map in Dalin, Taibao, Shuishang and Xingang. These placements were entered in 2024–2025.",
+    "zh-Hant-TW": "收錄環境部地圖於 2024 至 2025 年登錄的大林、太保、水上及新港戶外舊衣箱。"
+  },
+  "records": [
+    {"addr":"民權路80號(民族路邊)（平林里平林國小(民族路)）","district":"大林鎮","id":"chiayi-county-7726281e-effc-49da-7222-08de3317af1d","kind":"clothing_bin","lat":23.60001,"lon":120.46213,"operator":"","permit":"","village":""},
+    {"addr":"甘蔗崙72號(朝傳宮旁)（明和里朝傳宮）","district":"大林鎮","id":"chiayi-county-fc5670e8-ada9-4b51-721e-08de3317af1d","kind":"clothing_bin","lat":23.60947,"lon":120.44629,"operator":"","permit":"","village":""},
+    {"addr":"太保22號(對面)（太保市戶政事務所）","district":"太保市","id":"chiayi-county-89d6c27b-f432-4998-0e54-08de33a19c6d","kind":"clothing_bin","lat":23.45392,"lon":120.33204,"operator":"","permit":"","village":""},
+    {"addr":"太保三路及祥和二路交界處","district":"太保市","id":"chiayi-county-35f7ee70-bb77-481e-0e55-08de33a19c6d","kind":"clothing_bin","lat":23.45748,"lon":120.29669,"operator":"","permit":"","village":""},
+    {"addr":"太保二路（早安山丘對面）","district":"太保市","id":"chiayi-county-248f996f-b21e-4f32-0e52-08de33a19c6d","kind":"clothing_bin","lat":23.45447,"lon":120.29482,"operator":"","permit":"","village":""},
+    {"addr":"崙頂里崙子頂30之30號附近","district":"太保市","id":"chiayi-county-0f18039f-d214-4ced-0e53-08de33a19c6d","kind":"clothing_bin","lat":23.45727,"lon":120.31111,"operator":"","permit":"","village":""},
+    {"addr":"南崙熊貓彩繪公車站牌附近","district":"新港鄉","id":"chiayi-county-4be908b1-e69c-4ab7-a261-d0a4117ebc71","kind":"clothing_bin","lat":23.59205,"lon":120.3555,"operator":"","permit":"","village":""},
+    {"addr":"古民村2之1前","district":"新港鄉","id":"chiayi-county-10891de2-8733-43ac-8d88-dee4acc093c5","kind":"clothing_bin","lat":23.57022,"lon":120.3302,"operator":"","permit":"","village":""},
+    {"addr":"嘉朴路158號斜對面","district":"水上鄉","id":"chiayi-county-1a48f124-4625-4ba7-bbb6-c9886d80b8e1","kind":"clothing_bin","lat":23.43485,"lon":120.39464,"operator":"","permit":"","village":""},
+    {"addr":"寬士村崎仔頭1-41號對面","district":"水上鄉","id":"chiayi-county-471a0034-a037-42c7-a962-340ed825c0d7","kind":"clothing_bin","lat":23.44994,"lon":120.42906,"operator":"","permit":"","village":""},
+    {"addr":"柳子林1194號附近","district":"水上鄉","id":"chiayi-county-23fba4a0-6455-4ba8-984f-18720bb11591","kind":"clothing_bin","lat":23.42996,"lon":120.40889,"operator":"","permit":"","village":""},
+    {"addr":"柳子林181-1號附近","district":"水上鄉","id":"chiayi-county-c5a636cb-ec4e-4af4-b14d-91a4ea3e6751","kind":"clothing_bin","lat":23.44023,"lon":120.41875,"operator":"","permit":"","village":""},
+    {"addr":"柳鄉村柳子林185號斜對面","district":"水上鄉","id":"chiayi-county-c427c134-7cd9-4aa6-8a3f-ef4faf1fa938","kind":"clothing_bin","lat":23.44013,"lon":120.41811,"operator":"","permit":"","village":""},
+    {"addr":"粗溪村30-12號附近(協和汽車保修廠附近)","district":"水上鄉","id":"chiayi-county-0b040b0d-3be1-4d01-ba80-19451397c087","kind":"clothing_bin","lat":23.4355,"lon":120.39723,"operator":"","permit":"","village":""}
+  ]
+}

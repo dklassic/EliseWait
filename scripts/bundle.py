@@ -260,7 +260,7 @@ checks_path = snapshot_dir / "checks.json"
 checks = json.loads(checks_path.read_text()) if checks_path.exists() else {}
 records = source_records(Path("data"), catalog, checks)
 for source in sources["source"]:
-    records[source["catalog"]]["publisher"] = source["publisher"]
+    records[source["catalog"]].setdefault("publisher", source["publisher"])
 write(stage / "data/guide.json", {
     "areas": areas,
     "source_records": records,

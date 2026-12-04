@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "adapter_version": 1,
+  "area": "臺中市",
+  "source_id": "taichung-clothing-bins",
+  "publisher": "環境部資源循環署",
+  "title": "臺中市公園舊衣回收箱",
+  "catalog": "https://recycle.moenv.gov.tw/utmap/stations?class=8",
+  "license": "環境部地圖 CC BY 4.0",
+  "license_url": "https://www.moenv.gov.tw/announcement/publicdeclare/913.html",
+  "attribution": "Attribute Ministry map facts to 環境部資源循環署. Credit each additional local publication separately.",
+  "release_year": 2026,
+  "retrieved_at": "2026-12-04T05:22:01Z",
+  "resources": {},
+  "source_urls": [
+    {
+      "title": "環境部舊衣回收箱地圖",
+      "url": "https://recycle.moenv.gov.tw/utmap/stations?class=8"
+    },
+    {
+      "title": "環境部實體站點資料",
+      "url": "https://recycle.moenv.gov.tw/utmap/api/Store/IndexList"
+    },
+    {
+      "title": "臺中市環保局舊衣回收指引",
+      "url": "https://recycle.epb.taichung.gov.tw/recying/recying_07.asp"
+    }
+  ],
+  "coverage": {
+    "en": "The ministry lists a public park placement in Dali and one in Shengang, both entered in October 2025.",
+    "zh-Hant-TW": "環境部 2025 年 10 月登錄的大里區及神岡區公園舊衣回收點。"
+  },
+  "records": [
+    {"addr":"大里公園（東榮路55巷）","district":"大里區","id":"taichung-a4bfcced-6b16-4168-a3c9-08de1109d843","kind":"clothing_bin","lat":24.10946,"lon":120.68775,"operator":"","permit":"","village":""},
+    {"addr":"社口福德親慈公園（民權二街與文昌街交叉口）","district":"神岡區","id":"taichung-e3591cb2-9d51-43f0-c925-08de0d263ec7","kind":"clothing_bin","lat":null,"lon":null,"operator":"","permit":"","village":""}
+  ]
+}

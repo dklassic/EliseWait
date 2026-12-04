@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "adapter_version": 1,
+  "area": "彰化縣",
+  "source_id": "changhua-clothing-bins",
+  "publisher": "環境部資源循環署",
+  "title": "彰化縣舊衣回收箱街道設置點",
+  "catalog": "https://recycle.moenv.gov.tw/utmap/stations?class=8",
+  "license": "環境部地圖 CC BY 4.0",
+  "license_url": "https://www.moenv.gov.tw/announcement/publicdeclare/913.html",
+  "attribution": "Attribute Ministry map facts to 環境部資源循環署. Credit each additional local publication separately.",
+  "release_year": 2026,
+  "retrieved_at": "2026-12-04T05:22:01Z",
+  "resources": {},
+  "source_urls": [
+    {
+      "title": "環境部舊衣回收箱地圖",
+      "url": "https://recycle.moenv.gov.tw/utmap/stations?class=8"
+    },
+    {
+      "title": "環境部實體站點資料",
+      "url": "https://recycle.moenv.gov.tw/utmap/api/Store/IndexList"
+    },
+    {
+      "title": "彰化縣環保局舊衣回收指引",
+      "url": "https://www.chepb.gov.tw/Custom/z6Recycle.aspx?pagen=20"
+    }
+  ],
+  "coverage": {
+    "en": "Named roadside and intersection placements in Tianzhong and Hemei, entered on the ministry map in 2025. Hemei has address-only listings.",
+    "zh-Hant-TW": "收錄環境部 2025 年登錄的田中鎮、和美鎮路旁與路口設置點。和美鎮提供地址查詢。"
+  },
+  "records": [
+    {"addr":"信義路78號(德美公園旁)","district":"和美鎮","id":"changhua-92be268a-72ab-41cd-712f-08dd764991d3","kind":"clothing_bin","lat":null,"lon":null,"operator":"","permit":"","village":""},
+    {"addr":"信義路與和潭路交叉口","district":"和美鎮","id":"changhua-54857b0c-3b98-47d7-7113-08dd764991d3","kind":"clothing_bin","lat":null,"lon":null,"operator":"","permit":"","village":""},
+    {"addr":"和卿路138號(道東書院側邊)","district":"和美鎮","id":"changhua-14fa5a52-6649-4c9b-7134-08dd764991d3","kind":"clothing_bin","lat":null,"lon":null,"operator":"","permit":"","village":""},
+    {"addr":"和厝路一段154號 (KYMCO斜對面)","district":"和美鎮","id":"changhua-eb6f1aea-33bf-49dd-7117-08dd764991d3","kind":"clothing_bin","lat":null,"lon":null,"operator":"","permit":"","village":""},
+    {"addr":"和厝路一段213號斜對面","district":"和美鎮","id":"changhua-7ac8c9ec-637b-4742-7118-08dd764991d3","kind":"clothing_bin","lat":null,"lon":null,"operator":"","permit":"","village":""},
+    {"addr":"和線路118號對面","district":"和美鎮","id":"changhua-b4f9abe6-9bdf-4dab-711d-08dd764991d3","kind":"clothing_bin","lat":null,"lon":null,"operator":"","permit":"","village":""},
+    {"addr":"孝倫路131號對面","district":"和美鎮","id":"changhua-b8721ae3-c1ed-48bf-710f-08dd764991d3","kind":"clothing_bin","lat":null,"lon":null,"operator":"","permit":"","village":""},
+    {"addr":"彰和路二段324號前","district":"和美鎮","id":"changhua-e2b859eb-1068-4958-712a-08dd764991d3","kind":"clothing_bin","lat":null,"lon":null,"operator":"","permit":"","village":""},
+    {"addr":"彰新路三段212號對面","district":"和美鎮","id":"changhua-b1622145-3f9c-4ece-712c-08dd764991d3","kind":"clothing_bin","lat":null,"lon":null,"operator":"","permit":"","village":""},
+    {"addr":"彰草路二段303號 與鎮南路交叉口","district":"和美鎮","id":"changhua-ec72433d-fac9-4863-7109-08dd764991d3","kind":"clothing_bin","lat":null,"lon":null,"operator":"","permit":"","village":""},
+    {"addr":"德美路101號對面","district":"和美鎮","id":"changhua-f7e03a39-7407-4f94-710d-08dd764991d3","kind":"clothing_bin","lat":null,"lon":null,"operator":"","permit":"","village":""},
+    {"addr":"德美路432號 與惠安街交叉口","district":"和美鎮","id":"changhua-6b4ecd0f-87bf-44a6-7111-08dd764991d3","kind":"clothing_bin","lat":null,"lon":null,"operator":"","permit":"","village":""},
+    {"addr":"德美路520號(消防局旁)","district":"和美鎮","id":"changhua-16cce505-4e77-460c-7115-08dd764991d3","kind":"clothing_bin","lat":null,"lon":null,"operator":"","permit":"","village":""},
+    {"addr":"德美路忠誠路口","district":"和美鎮","id":"changhua-ea3f87c3-3ce4-4343-712d-08dd764991d3","kind":"clothing_bin","lat":null,"lon":null,"operator":"","permit":"","village":""},
+    {"addr":"愛國路135號(近佳佳樂大賣場後門)","district":"和美鎮","id":"changhua-4ccfba94-d2c3-4ba4-7125-08dd764991d3","kind":"clothing_bin","lat":null,"lon":null,"operator":"","permit":"","village":""},
+    {"addr":"愛惜路10號(近星巴客側門)","district":"和美鎮","id":"changhua-24da833e-8630-4c7c-7135-08dd764991d3","kind":"clothing_bin","lat":null,"lon":null,"operator":"","permit":"","village":""},
+    {"addr":"美寮路二段與孝慈路交叉口 孝慈路22號","district":"和美鎮","id":"changhua-44144953-af79-439a-710e-08dd764991d3","kind":"clothing_bin","lat":null,"lon":null,"operator":"","permit":"","village":""},
+    {"addr":"義美路41號斜對面","district":"和美鎮","id":"changhua-14321a49-9967-4da0-7112-08dd764991d3","kind":"clothing_bin","lat":null,"lon":null,"operator":"","permit":"","village":""},
+    {"addr":"西川路與和港路的交介(民治橋)","district":"和美鎮","id":"changhua-729da51b-5069-4912-7133-08dd764991d3","kind":"clothing_bin","lat":null,"lon":null,"operator":"","permit":"","village":""},
+    {"addr":"道周路788號 (新統意饗宴對面)","district":"和美鎮","id":"changhua-38382860-1d0b-4f01-711c-08dd764991d3","kind":"clothing_bin","lat":null,"lon":null,"operator":"","permit":"","village":""},
+    {"addr":"中南路三段319號對面路口","district":"田中鎮","id":"changhua-be5debbf-3848-41a1-0335-08de445a8665","kind":"clothing_bin","lat":23.85386,"lon":120.59439,"operator":"","permit":"","village":""},
+    {"addr":"中南路三段與中新路口","district":"田中鎮","id":"changhua-a16564d3-c0e0-49d7-0337-08de445a8665","kind":"clothing_bin","lat":23.85328,"lon":120.58995,"operator":"","permit":"","village":""},
+    {"addr":"中南路三段與新庄街口","district":"田中鎮","id":"changhua-baf53198-7706-4396-0336-08de445a8665","kind":"clothing_bin","lat":23.85336,"lon":120.59892,"operator":"","permit":"","village":""},
+    {"addr":"中新一街與中新二街口","district":"田中鎮","id":"changhua-cf4600fc-69d0-4727-0333-08de445a8665","kind":"clothing_bin","lat":23.85722,"lon":120.58943,"operator":"","permit":"","village":""},
+    {"addr":"中正路與斗中路一段口","district":"田中鎮","id":"changhua-de871bf1-b08f-4218-0334-08de445a8665","kind":"clothing_bin","lat":23.86056,"lon":120.583,"operator":"","permit":"","village":""},
+    {"addr":"中洲路二段360號對面","district":"田中鎮","id":"changhua-d539636b-e3ac-41a3-0339-08de445a8665","kind":"clothing_bin","lat":23.85366,"lon":120.57489,"operator":"","permit":"","village":""},
+    {"addr":"中洲路二段與沙崙路口","district":"田中鎮","id":"changhua-50287286-916b-4b6f-0338-08de445a8665","kind":"clothing_bin","lat":23.85669,"lon":120.58034,"operator":"","permit":"","village":""},
+    {"addr":"中路街85-6號對面","district":"田中鎮","id":"changhua-3232ec42-aa21-496d-0332-08de445a8665","kind":"clothing_bin","lat":23.8601,"lon":120.58833,"operator":"","permit":"","village":""},
+    {"addr":"公館路與一心街口","district":"田中鎮","id":"changhua-e2a83e56-e90f-4c7e-0331-08de445a8665","kind":"clothing_bin","lat":23.85372,"lon":120.5853,"operator":"","permit":"","village":""},
+    {"addr":"公館路與三多街口","district":"田中鎮","id":"changhua-372e98a7-ccda-4dbc-0330-08de445a8665","kind":"clothing_bin","lat":23.85255,"lon":120.58627,"operator":"","permit":"","village":""},
+    {"addr":"同安路與大安路口","district":"田中鎮","id":"changhua-b353899b-fd5c-4d8c-0340-08de445a8665","kind":"clothing_bin","lat":23.84012,"lon":120.59419,"operator":"","permit":"","village":""},
+    {"addr":"員集路一段854號對面","district":"田中鎮","id":"changhua-3b2f9356-967f-4820-032c-08de445a8665","kind":"clothing_bin","lat":23.85114,"lon":120.59014,"operator":"","permit":"","village":""},
+    {"addr":"員集路一段大安路路口左前方","district":"田中鎮","id":"changhua-17f2f4e9-663e-43ca-032f-08de445a8665","kind":"clothing_bin","lat":23.84353,"lon":120.5963,"operator":"","permit":"","village":""},
+    {"addr":"員集路三段與東閔路三段口","district":"田中鎮","id":"changhua-6d8582ea-7b3c-4cf8-032e-08de445a8665","kind":"clothing_bin","lat":23.87328,"lon":120.58737,"operator":"","permit":"","village":""},
+    {"addr":"山腳路三段與山腳路三段158 巷路口旁","district":"田中鎮","id":"changhua-654db4bf-3107-4af9-033d-08de445a8665","kind":"clothing_bin","lat":23.85613,"lon":120.60315,"operator":"","permit":"","village":""},
+    {"addr":"山腳路五段233巷口","district":"田中鎮","id":"changhua-616d68d2-bfe3-4e0d-033e-08de445a8665","kind":"clothing_bin","lat":23.8744,"lon":120.60477,"operator":"","permit":"","village":""},
+    {"addr":"山腳路四段10巷2弄口","district":"田中鎮","id":"changhua-000be148-8c8b-496b-033f-08de445a8665","kind":"clothing_bin","lat":23.86394,"lon":120.60307,"operator":"","permit":"","village":""},
+    {"addr":"崁頂巷25號(晉天宮旁)","district":"田中鎮","id":"changhua-8c226e4f-acf5-4114-032d-08de445a8665","kind":"clothing_bin","lat":23.87218,"lon":120.58916,"operator":"","permit":"","village":""},
+    {"addr":"復興路與東閔路二段口","district":"田中鎮","id":"changhua-fc74ebdd-9c87-4318-033a-08de445a8665","kind":"clothing_bin","lat":23.86226,"lon":120.59331,"operator":"","permit":"","village":""},
+    {"addr":"斗中路一段與梅州街口","district":"田中鎮","id":"changhua-d64f1a9d-1803-4a6a-032b-08de445a8665","kind":"clothing_bin","lat":23.86145,"lon":120.57982,"operator":"","permit":"","village":""},
+    {"addr":"斗中路二段71巷口","district":"田中鎮","id":"changhua-a746d180-9220-4ab5-032a-08de445a8665","kind":"clothing_bin","lat":23.86303,"lon":120.57195,"operator":"","permit":"","village":""},
+    {"addr":"新生街211巷口","district":"田中鎮","id":"changhua-ef200016-969f-47e2-0342-08de445a8665","kind":"clothing_bin","lat":23.86252,"lon":120.58532,"operator":"","permit":"","village":""},
+    {"addr":"東閔路二段與新聖路口","district":"田中鎮","id":"changhua-74632f91-6637-4ab2-033b-08de445a8665","kind":"clothing_bin","lat":23.85475,"lon":120.59719,"operator":"","permit":"","village":""},
+    {"addr":"沙崙路與同安路380巷巷口","district":"田中鎮","id":"changhua-5b50627f-06c5-415f-0345-08de445a8665","kind":"clothing_bin","lat":23.84403,"lon":120.58985,"operator":"","permit":"","village":""},
+    {"addr":"福安路270巷口","district":"田中鎮","id":"changhua-991d5fd7-843e-42f8-0341-08de445a8665","kind":"clothing_bin","lat":23.86326,"lon":120.58801,"operator":"","permit":"","village":""},
+    {"addr":"興工路555號對面","district":"田中鎮","id":"changhua-8c14225f-d9cb-414d-0344-08de445a8665","kind":"clothing_bin","lat":23.8576,"lon":120.59087,"operator":"","permit":"","village":""},
+    {"addr":"鎮政街與鎮政六街","district":"田中鎮","id":"changhua-10659c7a-87af-4966-0343-08de445a8665","kind":"clothing_bin","lat":23.85907,"lon":120.58089,"operator":"","permit":"","village":""}
+  ]
+}

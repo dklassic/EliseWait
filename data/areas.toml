@@ -30,6 +30,7 @@ live = false
 
 [[area]]
 id = "new-taipei"
+clothing_bins_source = "new-taipei-clothing-bins"
 clothing_bins_url = "https://recycle.ntpc.gov.tw/Home/ClothesRecyclingBank"
 schedule_source = "new-taipei-stop-schedule"
 fallback_live_source = "new-taipei-truck-positions"
@@ -45,6 +46,7 @@ live = false
 
 [[area]]
 id = "taoyuan"
+clothing_bins_source = "taoyuan-clothing-bins"
 clothing_bins_url = "https://recycle.tyoem.gov.tw/A_Activity_Page.aspx?id=71"
 name_en = "Taoyuan City"
 name_zh = "桃園市"
@@ -58,6 +60,7 @@ live = false
 
 [[area]]
 id = "taichung"
+clothing_bins_source = "taichung-clothing-bins"
 clothing_bins_url = "https://recycle.epb.taichung.gov.tw/recying/recying_07.asp"
 name_en = "Taichung City"
 name_zh = "臺中市"
@@ -72,6 +75,7 @@ live_source = "taichung-truck-positions"
 
 [[area]]
 id = "tainan"
+clothing_bins_source = "tainan-clothing-bins"
 clothing_bins_url = "https://recycle.tnepb.gov.tw/mode03_view.aspx?item=20210408161835247"
 live_source = "tainan-truck-positions"
 schedule_source = "tainan-stop-schedule"
@@ -87,6 +91,7 @@ live = true
 
 [[area]]
 id = "kaohsiung"
+clothing_bins_source = "kaohsiung-clothing-bins"
 clothing_bins_url = "https://ksepb.kcg.gov.tw/FileList/form?SubCategoryID=ee1300fe-36ef-415a-99ac-99bb4ebf4884"
 name_en = "Kaohsiung City"
 name_zh = "高雄市"
@@ -101,6 +106,7 @@ live_source = "kaohsiung-truck-positions"
 
 [[area]]
 id = "keelung"
+clothing_bins_source = "keelung-clothing-bins"
 clothing_bins_url = "https://www.klepb.klcg.gov.tw/tw/klepb1/3879-265704.html"
 schedule_source = "keelung-stop-schedule"
 name_en = "Keelung City"
@@ -115,6 +121,7 @@ live = false
 
 [[area]]
 id = "hsinchu-city"
+clothing_bins_source = "hsinchu-city-clothing-bins"
 clothing_bins_url = "https://hccepb.ihc-recycle.com.tw/clothing_drop_boxes"
 name_en = "Hsinchu City"
 name_zh = "新竹市"
@@ -128,6 +135,7 @@ live = false
 
 [[area]]
 id = "chiayi-city"
+clothing_bins_source = "chiayi-city-clothing-bins"
 name_en = "Chiayi City"
 name_zh = "嘉義市"
 guide_url = "https://www.gpes.cy.edu.tw/uploads/1569829153385ZTyBmXKM.pdf"
@@ -140,6 +148,7 @@ live = false
 
 [[area]]
 id = "yilan"
+clothing_bins_source = "yilan-clothing-bins"
 schedule_source = "yilan-stop-schedule"
 name_en = "Yilan County"
 name_zh = "宜蘭縣"
@@ -153,6 +162,7 @@ live = false
 
 [[area]]
 id = "hsinchu-county"
+clothing_bins_source = "hsinchu-county-clothing-bins"
 name_en = "Hsinchu County"
 name_zh = "新竹縣"
 guide_url = "https://www.esco-reduction.com/%E8%AA%8D%E8%AD%98%E5%9B%9E%E6%94%B6/"
@@ -165,6 +175,7 @@ live = false
 
 [[area]]
 id = "miaoli"
+clothing_bins_source = "miaoli-clothing-bins"
 name_en = "Miaoli County"
 name_zh = "苗栗縣"
 guide_url = "https://law.miaoli.gov.tw/GLRSNEWSOUT/LawContent.aspx?id=FL033541"
@@ -177,6 +188,7 @@ live = false
 
 [[area]]
 id = "changhua"
+clothing_bins_source = "changhua-clothing-bins"
 name_en = "Changhua County"
 name_zh = "彰化縣"
 guide_url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx"
@@ -189,6 +201,7 @@ live = false
 
 [[area]]
 id = "nantou"
+clothing_bins_source = "nantou-clothing-bins"
 name_en = "Nantou County"
 name_zh = "南投縣"
 guide_url = "https://www.ntepb.gov.tw/sub/news/Details.aspx?Parser=9,19,333,320,,,15730"
@@ -201,6 +214,7 @@ live = false
 
 [[area]]
 id = "yunlin"
+clothing_bins_source = "yunlin-clothing-bins"
 name_en = "Yunlin County"
 name_zh = "雲林縣"
 guide_url = "https://www.ylepb.gov.tw/form/index-1.asp?Parser=3,3,24,,,,4233,1156,,,2"
@@ -213,6 +227,7 @@ live = false
 
 [[area]]
 id = "chiayi-county"
+clothing_bins_source = "chiayi-county-clothing-bins"
 name_en = "Chiayi County"
 name_zh = "嘉義縣"
 guide_url = "https://cyepb.cyhg.gov.tw/cp.aspx?n=3992"
@@ -225,6 +240,7 @@ live = false
 
 [[area]]
 id = "pingtung"
+clothing_bins_source = "pingtung-clothing-bins"
 name_en = "Pingtung County"
 name_zh = "屏東縣"
 guide_url = "https://recycledpt.com/index.php/about-recycle"
@@ -237,6 +253,7 @@ live = false
 
 [[area]]
 id = "taitung"
+clothing_bins_source = "taitung-clothing-bins"
 name_en = "Taitung County"
 name_zh = "臺東縣"
 guide_url = "https://ttepb.taitung.gov.tw/News.aspx?n=15185&sms=13355"
@@ -249,6 +266,7 @@ live = false
 
 [[area]]
 id = "hualien"
+clothing_bins_source = "hualien-clothing-bins"
 name_en = "Hualien County"
 name_zh = "花蓮縣"
 guide_url = "https://www.hlepb.gov.tw/cht/index.php?article_id=317&code=list&flag=detail&ids=142"
@@ -261,6 +279,7 @@ live = false
 
 [[area]]
 id = "penghu"
+clothing_bins_source = "penghu-clothing-bins"
 name_en = "Penghu County"
 name_zh = "澎湖縣"
 guide_url = "https://www.penghu.gov.tw/phepb/home.jsp?act=view&dataserno=11510220004&id=52"
@@ -273,6 +292,7 @@ live = false
 
 [[area]]
 id = "kinmen"
+clothing_bins_source = "kinmen-clothing-bins"
 name_en = "Kinmen County"
 name_zh = "金門縣"
 guide_url = "https://kepb.kinmen.gov.tw/News_Content.aspx?n=AD685BA70CE9DD0C&s=660F5BAE2FFCFDB9&sms=A2C62D68901B977C"
@@ -285,6 +305,7 @@ live = false
 
 [[area]]
 id = "lienchiang"
+clothing_bins_source = "lienchiang-clothing-bins"
 name_en = "Lienchiang County"
 name_zh = "連江縣"
 guide_url = "https://www.matsu-news.gov.tw/news/article/245380"

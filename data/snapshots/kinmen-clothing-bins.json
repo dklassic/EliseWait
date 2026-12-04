@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "adapter_version": 1,
+  "area": "金門縣",
+  "source_id": "kinmen-clothing-bins",
+  "publisher": "金門縣環境保護局、環境部",
+  "title": "金門縣實體舊衣回收箱",
+  "catalog": "https://kepb.kinmen.gov.tw/cp.aspx?n=984A155F01F0F1BE",
+  "license": "公開地點事實 / Published location facts",
+  "license_url": "https://www.tipo.gov.tw/tw/copyright/692-13878.html",
+  "attribution": "Use factual site names, addresses and access conditions. Write original descriptions, attribute the source, and exclude its graphics and photographs.",
+  "release_year": 2026,
+  "retrieved_at": "2026-12-04T05:29:21Z",
+  "resources": {},
+  "source_urls": [
+    {
+      "title": "金門縣環保局回收箱與回收點名冊",
+      "url": "https://kepb.kinmen.gov.tw/cp.aspx?n=984A155F01F0F1BE"
+    },
+    {
+      "title": "縣府增設五座水獺造型回收箱",
+      "url": "https://kmasd.kinmen.gov.tw/News_Content.aspx?n=C0AA7DA1A318888E&s=7E2D293EAE71E7A2&sms=A2C62D68901B977C"
+    },
+    {
+      "title": "縣環保局金城鎮公所門口設箱公告",
+      "url": "https://kepb.kinmen.gov.tw/News_Content.aspx?n=7D21F5AE88BA5200&s=1BD1F8DA54B3C3D8&sms=A2C62D68901B977C"
+    },
+    {
+      "title": "萬家福金門店現址與營業時間",
+      "url": "https://www.kinmen.travel/zh-tw/shop/details/3832"
+    },
+    {
+      "title": "昇恆昌金湖廣場設箱公告",
+      "url": "https://jinhuhc.kinmen.gov.tw/News_Content.aspx?n=863E6F177FFCBA2D&s=9F8B8C685929C0B4&sms=A2C62D68901B977C"
+    },
+    {
+      "title": "環境部・全國不用品藏寶地圖",
+      "url": "https://recycle.moenv.gov.tw/utmap/stations?class=8"
+    }
+  ],
+  "coverage": {
+    "en": "These public boxes accept clean clothes in very good condition (the county asks for 80% as-new). Site hours vary. The county directory also has staffed collection points.",
+    "zh-Hant-TW": "縣府請民眾投入乾淨、八成新以上的衣物。各箱開放時間不同。其他有人員收件的回收點可查縣環保局名冊。"
+  },
+  "records": [
+    {"addr":"太湖路二段198號（昇恆昌金湖廣場）","district":"金湖鎮","id":"moenv-8526eb73-d43f-4bfe-e8b3-08dce7661113","kind":"clothing_bin","lat":24.43957,"lon":118.418312,"note":{"en":"Daily 09:00–21:00.","zh-Hant-TW":"每日 09:00–21:00。"},"operator":"","permit":"","village":""},
+    {"addr":"瓊林236-1號（瓊林里辦公處）","district":"金湖鎮","id":"moenv-83908506-17e9-4d40-de12-08ddf4dfd100","kind":"clothing_bin","lat":24.45546,"lon":118.37294,"note":{"en":"Open 24 hours.","zh-Hant-TW":"全天開放。"},"operator":"","permit":"","village":""},
+    {"addr":"信義新村200號（信義新村社區發展協會）","district":"金湖鎮","id":"moenv-d6ac7ca7-09d8-47ef-de13-08ddf4dfd100","kind":"clothing_bin","lat":24.43589,"lon":118.41057,"note":{"en":"Weekdays 09:00–11:30 and 14:00–16:30. Closed on public holidays.","zh-Hant-TW":"平日 09:00–11:30、14:00–16:30，國定假日暫停。"},"operator":"","permit":"","village":""},
+    {"addr":"民族路261號（金門縣立體育場）","district":"金城鎮","id":"moenv-8ce89480-6d29-4b8e-de11-08ddf4dfd100","kind":"clothing_bin","lat":24.43013,"lon":118.31367,"note":{"en":"Behind the stadium reviewing stand. Open 24 hours.","zh-Hant-TW":"回收箱位於司令台後方，全天開放。"},"operator":"","permit":"","village":""},
+    {"addr":"古城里大古崗100號（古城國民小學）","district":"金城鎮","id":"moenv-2a47674e-3c24-4b4c-e8ad-08dce7661113","kind":"clothing_bin","lat":24.401816,"lon":118.312303,"note":{"en":"Weekdays 08:30–11:30 and 14:00–16:30. Closed during summer and winter school holidays.","zh-Hant-TW":"平日 08:30–11:30、14:00–16:30，寒暑假暫停。"},"operator":"","permit":"","village":""},
+    {"addr":"中興路146巷18號（佐丹奴）","district":"金城鎮","id":"moenv-070bfea9-1fda-4c3e-330b-08dab724cf9c","kind":"clothing_bin","lat":24.433765,"lon":118.319247,"note":{"en":"Daily 12:00–21:00.","zh-Hant-TW":"每日 12:00–21:00。"},"operator":"","permit":"","village":""},
+    {"addr":"伯玉路二段223號（萬家福金門店，原家樂福）","district":"金寧鄉","id":"moenv-abe94d0f-dae0-4afd-330a-08dab724cf9c","kind":"clothing_bin","lat":24.440228,"lon":118.337813,"note":{"en":"Daily 08:00–22:30. The county’s bin directory uses the former store name, Carrefour. Call 082-312015 to confirm the bin before visiting.","zh-Hant-TW":"每日 08:00–22:30。縣府設箱清冊沿用家樂福舊名，前往前可電 082-312015 確認箱體位置。"},"operator":"","permit":"","village":""},
+    {"addr":"仁愛新村1號（金寧鄉公所）","district":"金寧鄉","id":"moenv-fb42b489-8e22-4084-e8b2-08dce7661113","kind":"clothing_bin","lat":24.451191,"lon":118.335273,"note":{"en":"Open 24 hours.","zh-Hant-TW":"全天開放。"},"operator":"","permit":"","village":""},
+    {"addr":"埔後24號（四埔社區發展協會）","district":"金寧鄉","id":"moenv-fd4829fc-69a5-446d-de16-08ddf4dfd100","kind":"clothing_bin","lat":24.44312,"lon":118.31709,"note":{"en":"Weekdays 08:30–11:30 and 14:00–17:00. Closed on public holidays.","zh-Hant-TW":"平日 08:30–11:30、14:00–17:00，國定假日暫停。"},"operator":"","permit":"","village":""},
+    {"addr":"環島東路一段112號（金沙鎮公所）","district":"金沙鎮","id":"moenv-5da115af-2ac5-4b83-e8b1-08dce7661113","kind":"clothing_bin","lat":24.488976,"lon":118.413765,"note":{"en":"Open 24 hours.","zh-Hant-TW":"全天開放。"},"operator":"","permit":"","village":""},
+    {"addr":"后井40號（烈嶼鄉圖書館）","district":"烈嶼鄉","id":"moenv-622ab42a-abc6-46d4-e8ae-08dce7661113","kind":"clothing_bin","lat":24.429042,"lon":118.242869,"note":{"en":"Weekdays 09:00–12:00 and 13:30–16:00. Closed on public holidays.","zh-Hant-TW":"平日 09:00–12:00、13:30–16:00，國定假日暫停。"},"operator":"","permit":"","village":""},
+    {"addr":"上岐村青岐41-16號（青岐社區發展協會）","district":"烈嶼鄉","id":"moenv-81914107-ee57-4a74-de14-08ddf4dfd100","kind":"clothing_bin","lat":24.41493,"lon":118.2271,"note":{"en":"Weekdays 08:30–16:00. Closed on public holidays.","zh-Hant-TW":"平日 08:30–16:00，國定假日暫停。"},"operator":"","permit":"","village":""},
+    {"addr":"上林80號（上林社區發展協會）","district":"烈嶼鄉","id":"moenv-9ecb90c5-904a-478b-de15-08ddf4dfd100","kind":"clothing_bin","lat":24.42927,"lon":118.23283,"note":{"en":"Weekdays 08:30–16:00. Closed on public holidays.","zh-Hant-TW":"平日 08:30–16:00，國定假日暫停。"},"operator":"","permit":"","village":""},
+    {"addr":"民生路2號（金城鎮公所正門外）","district":"金城鎮","id":"kinmen-jincheng-town-hall","kind":"clothing_bin","lat":null,"lon":null,"note":{"en":"Outside the town hall’s main entrance. Daily 08:00–17:30.","zh-Hant-TW":"鎮公所正門外，每日 08:00–17:30。"},"operator":"","permit":"","village":""}
+  ]
+}

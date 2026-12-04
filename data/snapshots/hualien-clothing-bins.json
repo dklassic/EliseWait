@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "adapter_version": 1,
+  "area": "花蓮縣",
+  "source_id": "hualien-clothing-bins",
+  "publisher": "H&M、UNIQLO 台灣、遠東百貨、環境部",
+  "title": "花蓮遠東百貨店內舊衣回收箱",
+  "catalog": "https://iapc.hl.gov.tw/News_Content.aspx?n=30681&s=210997",
+  "license": "公開地點事實 / Published location facts",
+  "license_url": "https://www.tipo.gov.tw/tw/copyright/692-13878.html",
+  "attribution": "Use factual site names, addresses and access conditions. Write original descriptions, attribute the source, and exclude its graphics and photographs.",
+  "release_year": 2026,
+  "retrieved_at": "2026-12-04T05:29:21Z",
+  "resources": {},
+  "source_urls": [
+    {
+      "title": "花蓮縣政府舊衣回收管道",
+      "url": "https://iapc.hl.gov.tw/News_Content.aspx?n=30681&s=210997"
+    },
+    {
+      "title": "H&M 全台門市舊衣回收箱",
+      "url": "https://origin.feds.com.tw/tw/1/Event/Detail/31180"
+    },
+    {
+      "title": "H&M 門市與開放時間",
+      "url": "https://www2.hm.com/zh_asia3/customer-service/shopping-at-hm/store-locator.html"
+    },
+    {
+      "title": "H&M 收件條件",
+      "url": "https://www2.hm.com/zh_asia1/customer-service/product-and-quality/garment-collecting-reycling.html"
+    },
+    {
+      "title": "RE.UNIQLO 設箱與收件條件",
+      "url": "https://www.uniqlo.com/tw/zh/special-feature/sustainability/re-uniqlo"
+    },
+    {
+      "title": "UNIQLO 門市與開放時間",
+      "url": "https://www.uniqlo.com/tw/zh_TW/stores.html"
+    },
+    {
+      "title": "環境部・全國不用品藏寶地圖",
+      "url": "https://recycle.moenv.gov.tw/utmap/stations?class=8"
+    }
+  ],
+  "coverage": {
+    "en": "Two public bins at Hualien Far Eastern, on different floors. H&M accepts all brands. UNIQLO accepts only UNIQLO and GU. County guidance lists additional ways to donate or recycle.",
+    "zh-Hant-TW": "花蓮遠東百貨不同樓層有兩處對外開放的回收箱。H&M 接受各品牌；UNIQLO 限收 UNIQLO 與 GU。縣府另列其他捐贈及回收管道。"
+  },
+  "records": [
+    {"addr":"和平路581號1至2樓（遠東百貨 H&M）","district":"花蓮市","id":"hm-tw0517","kind":"clothing_bin","lat":23.978382,"lon":121.599729,"note":{"en":"Any brand of clean clothing or textiles. Daily 11:00–21:30, subject to mall hours. The pin marks the department store.","zh-Hant-TW":"可投入各品牌乾淨衣物或紡織品。每日 11:00–21:30，以百貨營業時間為準。地圖點位標示百貨位置。"},"operator":"H&M 花蓮遠百店","permit":"","village":""},
+    {"addr":"和平路581號 B1（遠東百貨 UNIQLO）","district":"花蓮市","id":"uniqlo-hualien-far-eastern","kind":"clothing_bin","lat":23.978382,"lon":121.599729,"note":{"en":"Clean UNIQLO and GU clothing only. Daily 11:00–21:30, subject to mall hours. The pin marks the department store.","zh-Hant-TW":"僅收洗淨的 UNIQLO 及 GU 品牌衣物。每日 11:00–21:30，以百貨營業時間為準。地圖點位標示百貨位置。"},"operator":"UNIQLO 花蓮遠東百貨店","permit":"","village":""}
+  ]
+}

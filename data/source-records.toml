@@ -4477,3 +4477,295 @@ publisher = "臺北市政府環境保護局"
 publisher_updated = 2026-04-24
 app_updated = 2026-12-03
 app_checked = 2026-12-03
+
+[[source]]
+url = "https://data.gov.tw/dataset/52385"
+title = "嘉義市舊衣回收箱核准設置點"
+publisher = "嘉義市政府、環境部資源循環署"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://www2.hm.com/zh_asia3/customer-service/shopping-at-hm/store-locator/%E5%8F%B0%E7%81%A3%E5%9C%B0%E5%8D%80/hsinchu/%E6%96%B0%E7%AB%B9%E5%B7%A8%E5%9F%8E%E5%BA%97/tw0511.html"
+title = "新竹巨城門市舊衣回收箱"
+publisher = "H&M、遠東百貨"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://www.esco-reduction.com/2026/08/%E3%80%90%E8%A1%A3%E6%AB%83%E7%82%B8%E8%A3%82%E4%BA%86%E5%97%8E%EF%BC%9F%E6%96%B0%E7%AB%B9%E7%B8%A312%E8%99%95%E8%88%8A%E8%A1%A3%E6%93%9A%E9%BB%9E%E5%85%A8%E5%85%AC%E9%96%8B%EF%BC%81/"
+title = "新竹縣 12 處舊衣回收據點"
+publisher = "新竹縣政府環境保護局、環境部資源循環署"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://iapc.hl.gov.tw/News_Content.aspx?n=30681&s=210997"
+title = "花蓮遠東百貨店內舊衣回收箱"
+publisher = "H&M、UNIQLO 台灣、遠東百貨、環境部"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://kepb.kinmen.gov.tw/cp.aspx?n=984A155F01F0F1BE"
+title = "金門縣實體舊衣回收箱"
+publisher = "金門縣環境保護局、環境部"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://www.nankan.gov.tw/Chhtml/Detail/2221?mcid=89471"
+title = "馬祖自助式舊衣回收箱"
+publisher = "連江縣環境資源局、南竿鄉公所、環境部"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://www.toufen.gov.tw/News_Content.aspx?n=4927&s=945961"
+title = "頭份市社福團體設置地點與苗栗縣公開舊衣回收箱"
+publisher = "苗栗縣頭份市公所、環境部資源循環署"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://www.penghu.gov.tw/phepb/home.jsp?id=52&act=view&dataserno=11506230004"
+title = "澎湖縣 2026 社區型實體舊衣回收箱"
+publisher = "澎湖縣政府環境保護局、環境部"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://data.tainan.gov.tw/Resource/e2ca280f-f72b-4a69-a8dc-af15e40bda32"
+title = "臺南市核准身障福利團體設置舊衣回收箱"
+publisher = "臺南市政府環境保護局、環境部資源循環署"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://www.uniqlo.com/tw/zh/special-feature/sustainability/re-uniqlo"
+title = "臺東市門市舊衣回收箱"
+publisher = "UNIQLO 台灣、臺東市公所"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://recycle.moenv.gov.tw/utmap/api/Store/IndexList"
+title = "環境部實體站點資料"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://data.chiayi.gov.tw/opendata/api/getResource?oid=f7cc65cd-0248-4382-b39b-4c8dcec5f5ab&rid=2bb687c2-606a-4db9-98b9-4ef49c57ee59"
+title = "嘉義市 113 年度設置點 CSV"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://data.gov.tw/dataset/179401"
+title = "嘉義市門牌位置資料（辨識東區、西區）"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://www.moenv.gov.tw/announcement/publicdeclare/913.html"
+title = "環境部地圖資料授權"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://www2.hm.com/en_ca/customer-service/shopping-at-hm/local-store.TW0511.html"
+title = "H&M 新竹巨城店座標與交通（英文）"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://origin.feds.com.tw/tw/1/Event/Detail/31180"
+title = "遠東百貨・H&M 全台門市舊衣回收箱"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://www2.hm.com/zh_asia1/customer-service/product-and-quality/garment-collecting-reycling.html"
+title = "H&M 衣物收集與回收"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://hccepb.ihc-recycle.com.tw/clothing_drop_boxes/"
+title = "市環保局其他舊衣回收管道"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://www.audit.gov.tw/p/405-1000-10380,c507.php?Lang=zh-tw"
+title = "審計部新竹縣據點上架說明"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://www2.hm.com/zh_asia3/customer-service/shopping-at-hm/store-locator.html"
+title = "H&M 門市與開放時間"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://www.uniqlo.com/tw/zh_TW/stores.html"
+title = "UNIQLO 門市與開放時間"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://ksepb.kcg.gov.tw/FileList/form?SubCategoryID=ee1300fe-36ef-415a-99ac-99bb4ebf4884&ID=46baa1e1-d450-4919-b97d-29a709fd529f&PageIndex=1&PageType=1&FileIndex=1"
+title = "2025 年 4 月 21 日設置地點 PDF"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://www.klepb.klcg.gov.tw/wSite/public/Attachment/02610/f1791165444809.pdf"
+title = "115 年 10 月 5 日位置表"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://www.klepb.klcg.gov.tw/tw/klepb1/4023-265092.html"
+title = "基隆市網站資料開放宣告"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://kmasd.kinmen.gov.tw/News_Content.aspx?n=C0AA7DA1A318888E&s=7E2D293EAE71E7A2&sms=A2C62D68901B977C"
+title = "縣府增設五座水獺造型回收箱"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://kepb.kinmen.gov.tw/News_Content.aspx?n=7D21F5AE88BA5200&s=1BD1F8DA54B3C3D8&sms=A2C62D68901B977C"
+title = "縣環保局金城鎮公所門口設箱公告"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://www.kinmen.travel/zh-tw/shop/details/3832"
+title = "萬家福金門店現址與營業時間"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://jinhuhc.kinmen.gov.tw/News_Content.aspx?n=863E6F177FFCBA2D&s=9F8B8C685929C0B4&sms=A2C62D68901B977C"
+title = "昇恆昌金湖廣場設箱公告"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://www.matsu-news.gov.tw/news/article/65811"
+title = "四鄉五島設箱地標"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://www.matsu-news.gov.tw/forum/article/1981"
+title = "環資局說明北竿設置位置檢討"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://www.matsu-news.gov.tw/news/article/238241"
+title = "2026 年介壽村回收箱使用情形"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://www.ntepb.gov.tw/news/Details.aspx?Parser=9,3,19,,,,16090"
+title = "南投縣環保局南投市設置說明"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://www.epd.ntpc.gov.tw/StaticPage/recycling-channels"
+title = "各區設置清冊"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpCp.aspx?ddsPageID=POLICY"
+title = "市府政府網站資料開放宣告"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://www.penghu.gov.tw/phepb/home.jsp?id=7"
+title = "澎湖縣環保局資料開放宣告"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://data.gov.tw/dataset/170847"
+title = "屏東縣門牌位置資料"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://www.recycledpt.com/index.php/faq.html"
+title = "屏東縣環保局資源回收問答"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://auditreport.audit.gov.tw/ServerFile/Get/638892974860826698d7b0d63bde684feca33288d8ae121c53#page=2"
+title = "審計部屏東縣舊衣回收調查"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://data.tainan.gov.tw/File/ResourceCsvDownload/e2ca280f-f72b-4a69-a8dc-af15e40bda32"
+title = "臺南市設置點 CSV"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://recycle.tnepb.gov.tw/mode01.aspx?boss=20210805114521458"
+title = "臺南市合法舊衣設置地圖"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://www.taitungcity.gov.tw/archive/article/9/56ysMTPlsYbnrKwy5qyh56ys5pyf5pyD5pa95pS-57i95aCx5ZGKLjAyODAzNzU4MA%3D%3D.pdf#page=15"
+title = "臺東市公所舊衣改隨車回收（第 15 頁）"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://www.showtimes.com.tw/cinemas/7/"
+title = "台東秀泰影城位置"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://www.owndays.com/tw/zh_tw/shops/1013"
+title = "同址秀泰廣場商場地圖定位"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://tyoem.tycg.gov.tw/News_Content.aspx?n=21967&s=1594431&sms=19834"
+title = "各區清潔中隊場站資訊"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://recycle.tyoem.gov.tw/K_Website_opendata.aspx"
+title = "市府資料開放宣告"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://www.yuanshan.gov.tw/News_Content.aspx?n=5321&s=247357"
+title = "員山鄉公所舊衣回收說明"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://www.ylepb.gov.tw/form/index-1.asp?Parser=3,6,62,,,,1703,1092"
+title = "雲林縣環保局核准單位及設置名單"
+app_updated = 2026-12-04
+app_checked = 2026-12-04

@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "adapter_version": 1,
+  "area": "桃園市",
+  "source_id": "taoyuan-clothing-bins",
+  "publisher": "桃園市政府環境管理處、環境部資源循環署",
+  "title": "桃園市清潔隊定點設置舊衣回收箱",
+  "catalog": "https://recycle.tyoem.gov.tw/A_Activity_Page.aspx?id=71",
+  "license": "環境部地圖 CC BY 4.0",
+  "license_url": "https://www.moenv.gov.tw/announcement/publicdeclare/913.html",
+  "attribution": "Attribute Ministry map facts to 環境部資源循環署. Credit each additional local publication separately.",
+  "release_year": 2026,
+  "retrieved_at": "2026-12-04T05:22:01Z",
+  "resources": {},
+  "source_urls": [
+    {
+      "title": "市府舊衣回收箱計畫",
+      "url": "https://recycle.tyoem.gov.tw/A_Activity_Page.aspx?id=71"
+    },
+    {
+      "title": "環境部全國不用品藏寶地圖・舊衣回收箱",
+      "url": "https://recycle.moenv.gov.tw/utmap/stations?class=8"
+    },
+    {
+      "title": "各區清潔中隊場站資訊",
+      "url": "https://tyoem.tycg.gov.tw/News_Content.aspx?n=21967&s=1594431&sms=19834"
+    },
+    {
+      "title": "市府資料開放宣告",
+      "url": "https://recycle.tyoem.gov.tw/K_Website_opendata.aspx"
+    },
+    {
+      "title": "環境部政府網站資料開放宣告",
+      "url": "https://www.moenv.gov.tw/announcement/publicdeclare/913.html"
+    }
+  ],
+  "coverage": {
+    "en": "Twelve sanitation depots opened public bins in November 2025. Locations were checked against the ministry map on Dec 4, 2026.",
+    "zh-Hant-TW": "桃園市於 2025 年 11 月在 12 區清潔隊場站設置公用舊衣回收箱，2026 年 12 月 4 日核對環境部點位。"
+  },
+  "records": [
+    {"addr":"華美一路90號","district":"中壢區","id":"moenv-c148cbd6-069a-41fc-26f9-08de2a59c32d","kind":"clothing_bin","lat":24.95452,"lon":121.26116,"operator":"桃園市政府環境管理處・中壢區中隊","permit":"","village":""},
+    {"addr":"興豐路2208號","district":"八德區","id":"moenv-e3f1b41f-cbea-415b-2702-08de2a59c32d","kind":"clothing_bin","lat":24.95297,"lon":121.32553,"operator":"桃園市政府環境管理處・八德區中隊","permit":"","village":""},
+    {"addr":"西濱路二段1166號","district":"大園區","id":"moenv-56e8e2e8-954c-42a1-26ff-08de2a59c32d","kind":"clothing_bin","lat":25.08222,"lon":121.1775,"operator":"桃園市政府環境管理處・大園區中隊","permit":"","village":""},
+    {"addr":"大溪區中隊機具場（台66線高架橋大溪端下方）","district":"大溪區","id":"moenv-1b17f9e2-6ac2-4453-2703-08de2a59c32d","kind":"clothing_bin","lat":24.89849,"lon":121.25794,"operator":"桃園市政府環境管理處・大溪區中隊","permit":"","village":""},
+    {"addr":"陸光路62號","district":"平鎮區","id":"moenv-f7d2ac7f-2e4a-4d8e-26fa-08de2a59c32d","kind":"clothing_bin","lat":24.95394,"lon":121.18676,"operator":"桃園市政府環境管理處・平鎮區中隊","permit":"","village":""},
+    {"addr":"東興路2段870巷20號","district":"新屋區","id":"moenv-81b2fcd6-2c39-44ec-26fe-08de2a59c32d","kind":"clothing_bin","lat":25.00556,"lon":121.04926,"operator":"桃園市政府環境管理處・新屋區中隊","permit":"","village":""},
+    {"addr":"永佳街88號","district":"桃園區","id":"moenv-5adb78ea-55db-45eb-26f8-08de2a59c32d","kind":"clothing_bin","lat":25.008,"lon":121.281,"operator":"桃園市政府環境管理處・桃園區中隊","permit":"","village":""},
+    {"addr":"民有路二段10-1號","district":"楊梅區","id":"moenv-59895239-02a1-4c87-26fb-08de2a59c32d","kind":"clothing_bin","lat":24.94524,"lon":121.10747,"operator":"桃園市政府環境管理處・楊梅區中隊","permit":"","village":""},
+    {"addr":"新南路二段17號(忠信汽車)斜對面1號門","district":"蘆竹區","id":"moenv-a1fbb5c8-00b5-4ef1-2700-08de2a59c32d","kind":"clothing_bin","lat":25.035149,"lon":121.299821,"operator":"桃園市政府環境管理處・蘆竹區中隊","permit":"","village":""},
+    {"addr":"中興路360-1號","district":"觀音區","id":"moenv-77db8524-848e-4789-2701-08de2a59c32d","kind":"clothing_bin","lat":25.04489,"lon":121.078,"operator":"桃園市政府環境管理處・觀音區中隊","permit":"","village":""},
+    {"addr":"神龍路255號","district":"龍潭區","id":"moenv-5fa3854a-ff12-43ee-26fc-08de2a59c32d","kind":"clothing_bin","lat":24.85921,"lon":121.2141,"operator":"桃園市政府環境管理處・龍潭區中隊","permit":"","village":""},
+    {"addr":"中山街26之1號","district":"龜山區","id":"moenv-57647a32-a632-4bcd-26fd-08de2a59c32d","kind":"clothing_bin","lat":24.99253,"lon":121.33782,"operator":"桃園市政府環境管理處・龜山區中隊","permit":"","village":""}
+  ]
+}

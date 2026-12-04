@@ -230,7 +230,7 @@ async function showPlaces(guide, area) {
   }
   $("places").onclick = (e) => clickPlace(e, p);
   if (isClothing && !area.clothing_bins_source) {
-    const guidance = local(area.clothing_bins_guidance) || t("本站尚未收錄此地區的舊衣回收箱。可透過官方資訊查詢收受地點。", "We haven’t added clothing bins for this area yet. Check the official recycling service for local options.");
+    const guidance = t("本站尚未收錄此地區的舊衣回收箱。可透過官方資訊查詢收受地點。", "We haven’t added clothing bins for this area yet. Check the official recycling service for local options.");
     $("place-panel").innerHTML = `<p>${esc(guidance)}</p>${link(p)}`;
     return;
   }
@@ -528,7 +528,9 @@ function updateList(fit = true) {
       (!p.kind || r.kind === p.kind) &&
       (!p.onlySaved || saved?.has(r.id)) &&
       (!query ||
-        [r.addr, r.route, r.route_id, r.operator, r.village, r.district, r.permit, englishDistricts[r.district]]
+        [r.addr, r.route, r.route_id, r.operator, r.village, r.district, r.permit, englishDistricts[r.district],
+          ...(p.isClothing ? [p.area.name_zh + r.addr, p.area.name_zh + r.district + r.addr,
+            p.area.name_zh + r.district + (r.village || "") + r.addr] : [])]
           .join(" ")
           .normalize("NFKC")
           .toLowerCase()

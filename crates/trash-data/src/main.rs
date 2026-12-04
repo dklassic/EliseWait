@@ -13,9 +13,23 @@ use registry::Registry;
 use serde_json::Value;
 use std::{env, fs, path::Path};
 
+fn checked_catalog(reg: &Registry, dir: &Path) -> Result<Value> {
+    let catalog = refresh::catalog(reg, dir)?;
+    let expected = reg
+        .source
+        .iter()
+        .filter(|s| reg.publishes_snapshot(s))
+        .count();
+    ensure!(
+        catalog["sources"].as_array().unwrap().len() == expected,
+        "one or more approved source snapshots missing"
+    );
+    Ok(catalog)
+}
+
 fn main() -> Result<()> {
     let args: Vec<String> = env::args().skip(1).collect();
-    let usage = "trash-data validate [GUIDE_BINDINGS_OUTPUT] | build-index [OUTPUT] | refresh --weekly [--report PATH]";
+    let usage = "trash-data validate [GUIDE_BINDINGS_OUTPUT] | build-index [OUTPUT] | build-catalog | refresh --weekly [--report PATH]";
     if args.is_empty() || args == ["--help"] || args == ["-h"] {
         println!("{usage}");
         return Ok(());
@@ -27,16 +41,7 @@ fn main() -> Result<()> {
             let tags = authored::TagCatalog::load()?;
             let index = authored::index(&tags)?;
             let bindings = authored::validate_rules(&reg, &index, &tags)?;
-            let catalog = refresh::catalog(&reg, snapshots)?;
-            let expected_count = reg
-                .source
-                .iter()
-                .filter(|s| reg.publishes_snapshot(s))
-                .count();
-            ensure!(
-                catalog["sources"].as_array().unwrap().len() == expected_count,
-                "one or more approved source snapshots missing"
-            );
+            let catalog = checked_catalog(&reg, snapshots)?;
             let stored: Value = serde_json::from_slice(
                 &fs::read(snapshots.join("catalog.json")).context("missing snapshot catalog")?,
             )?;
@@ -50,9 +55,16 @@ fn main() -> Result<()> {
             println!(
                 "Validated {} sources, {} snapshots and {} dictionary entries with local rules.",
                 reg.source.len(),
-                expected_count,
+                catalog["sources"].as_array().unwrap().len(),
                 index.items().len()
             );
+        }
+        "build-catalog" if args.len() == 1 => {
+            let catalog = checked_catalog(&reg, snapshots)?;
+            refresh::write(
+                &snapshots.join("catalog.json"),
+                &refresh::json_bytes(&catalog)?,
+            )?;
         }
         "build-index" if args.len() <= 2 => {
             let path = Path::new(

@@ -76,13 +76,39 @@ async function audit() {
     location.hash = "guide?area=taipei&lang=en&item=t-shirt&condition=damaged";
     await waitFor(() => find("#answer .badge")?.textContent === "General waste", "damaged clothing verdict");
     check(!find("#answer " + binLink), "Damaged clothing offered a bin");
-    for (const [area, url] of [["new-taipei", guide.areas.find(a => a.id === "new-taipei").clothing_bins_url],
-                               ["kinmen", guide.clothing_bins.source_url]]) {
-        location.hash = "clothing-bins?area=" + area + "&lang=zh-Hant-TW";
-        await waitFor(() => [...document.querySelectorAll("#place-panel a")].some(a => a.href === url), "official link for " + area);
-        check(!find("#listing") && !find("#place-map"), "Uncovered area displayed Taipei's inventory");
+    let localDirectories = 0;
+    for (const area of guide.areas) {
+        location.hash = "clothing-bins?area=" + area.id + "&lang=en&district=";
+        const source = area.clothing_bins_source;
+        await waitFor(() => find("#places .eyebrow")?.textContent === area.name_en, "selected area " + area.id);
+        if (!source) {
+            const target = area.clothing_bins_url || guide.clothing_bins.source_url;
+            await waitFor(() => !find("#listing") && [...document.querySelectorAll("#place-panel a")].some(a => a.href === target), "official guidance for " + area.id);
+            check(!find("#listing") && !find("#place-map"), "Unexpected inventory in " + area.id);
+            continue;
+        }
+        localDirectories++;
+        const inventory = await (await fetch("./data/snapshots/" + source + ".json")).json();
+        await waitFor(() => total() === inventory.records.length && find("#place-panel .source-line a")?.href === inventory.catalog,
+            "local inventory for " + area.id);
+        if (inventory.coverage) check(find("#place-panel .coverage")?.textContent === inventory.coverage.en, "Missing scope for " + area.id);
+        const hasPins = inventory.records.some(r => Number.isFinite(r.lat) && Number.isFinite(r.lon));
+        check(Boolean(find("#place-map")) === hasPins && Boolean(find("#locate")) === hasPins, "Wrong map controls for " + area.id);
+        const example = inventory.records.find(r => r.note) || inventory.records[0];
+        input("#place-query", example.addr);
+        const result = rows().find(el => el.dataset.binId === example.id);
+        check(result && result.textContent.includes(example.addr), "Placement search failed in " + area.id);
+        if (example.note) check(result.textContent.includes(example.note.en), "Missing site instructions in " + area.id);
+        if (area.id === "new-taipei") {
+            input("#place-query", "新北市三重區溪尾街27巷20號對面");
+            check(rows().some(el => el.textContent.includes("1327")), "Full municipal address omitted permit 1327");
+        }
+        const directions = result.querySelector('a[href*="google.com/maps/dir/"]');
+        check(Boolean(directions) === Number.isFinite(example.lat), "Wrong directions availability in " + area.id);
     }
-    return {listed: snap.records.length, mapped: mapped.length};
+    check(guide.areas.length === 22 && guide.areas.some(a => a.id === "new-taipei" && a.clothing_bins_source),
+        "Missing New Taipei or incomplete municipal coverage audit");
+    return {listed: snap.records.length, mapped: mapped.length, localDirectories, jurisdictions: guide.areas.length};
 }
 
 try {

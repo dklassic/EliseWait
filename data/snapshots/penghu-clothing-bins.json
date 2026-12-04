@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "adapter_version": 1,
+  "area": "澎湖縣",
+  "source_id": "penghu-clothing-bins",
+  "publisher": "澎湖縣政府環境保護局、環境部",
+  "title": "澎湖縣 2026 社區型實體舊衣回收箱",
+  "catalog": "https://www.penghu.gov.tw/phepb/home.jsp?id=52&act=view&dataserno=11506230004",
+  "license": "澎湖縣政府網站資料開放宣告",
+  "license_url": "https://www.penghu.gov.tw/phepb/home.jsp?id=7",
+  "attribution": "Credit 澎湖縣政府環境保護局 for the public site list.",
+  "release_year": 2026,
+  "retrieved_at": "2026-12-04T05:29:21Z",
+  "resources": {},
+  "source_urls": [
+    {
+      "title": "縣環保局 2026 年 6 月公告與六處地址",
+      "url": "https://www.penghu.gov.tw/phepb/home.jsp?id=52&act=view&dataserno=11506230004"
+    },
+    {
+      "title": "環境部・全國不用品藏寶地圖",
+      "url": "https://recycle.moenv.gov.tw/utmap/stations?class=8"
+    },
+    {
+      "title": "澎湖縣環保局資料開放宣告",
+      "url": "https://www.penghu.gov.tw/phepb/home.jsp?id=7"
+    }
+  ],
+  "coverage": {
+    "en": "All six boxes in the county’s June 2026 notice are in Magong. Cleaning teams throughout Penghu also collect bagged clothing on recycling trucks.",
+    "zh-Hant-TW": "縣環保局 2026 年 6 月公告的六處實體箱均在馬公市。全縣清潔隊也可隨資源回收車收受打包好的舊衣。"
+  },
+  "records": [
+    {"addr":"同和路158號（三號港 B1 停車場）","district":"馬公市","id":"moenv-661a71fe-37ad-433a-a747-e95c83fadbb5","kind":"clothing_bin","lat":23.567082,"lon":119.572287,"note":{"en":"B1 car park. The pin marks the shopping centre.","zh-Hant-TW":"回收箱位於 B1 停車場，地圖點位標示商場。"},"operator":"","permit":"","village":""},
+    {"addr":"澎水新村1號（幸福小站）","district":"馬公市","id":"moenv-d195b81b-7e29-43bb-ac0b-08dd92b28910","kind":"clothing_bin","lat":23.573,"lon":119.57,"note":{"en":"Open 08:30–16:30. The pin shows the approximate venue.","zh-Hant-TW":"開放時間 08:30–16:30，點位為場館概略位置。"},"operator":"","permit":"","village":""},
+    {"addr":"六合路21巷18號（朝陽社區活動中心）","district":"馬公市","id":"moenv-738c0dd1-1526-4bf5-ac0c-08dd92b28910","kind":"clothing_bin","lat":23.574,"lon":119.579,"note":{"en":"Open 24 hours. The pin shows the approximate venue.","zh-Hant-TW":"全天開放，點位為場館概略位置。"},"operator":"","permit":"","village":""},
+    {"addr":"重光里52號（重光社區活動中心外側）","district":"馬公市","id":"moenv-b53218f8-cea6-45da-49fd-08dc9fb826f9","kind":"clothing_bin","lat":null,"lon":null,"note":{"en":"Look outside the community centre.","zh-Hant-TW":"回收箱位於社區活動中心外側。"},"operator":"","permit":"","village":""},
+    {"addr":"山水里6號（山水社區活動中心）","district":"馬公市","id":"moenv-a5a037c6-1a0f-483b-ac0d-08dd92b28910","kind":"clothing_bin","lat":null,"lon":null,"note":{"en":"Open 24 hours. The street number is from the county’s 2026 bulletin.","zh-Hant-TW":"全天開放，門牌採縣府 2026 年公告。"},"operator":"","permit":"","village":""},
+    {"addr":"鐵線里4之5號（鐵線社區照顧關懷據點）","district":"馬公市","id":"moenv-046ea347-a2a2-42d4-b32a-08ded0368bbb","kind":"clothing_bin","lat":23.5347,"lon":119.602,"note":{"en":"The pin shows the approximate venue.","zh-Hant-TW":"點位為社區照顧關懷據點概略位置。"},"operator":"","permit":"","village":""}
+  ]
+}

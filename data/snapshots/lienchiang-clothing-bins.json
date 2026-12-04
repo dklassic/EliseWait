@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "adapter_version": 1,
+  "area": "連江縣",
+  "source_id": "lienchiang-clothing-bins",
+  "publisher": "連江縣環境資源局、南竿鄉公所、環境部",
+  "title": "馬祖自助式舊衣回收箱",
+  "catalog": "https://www.nankan.gov.tw/Chhtml/Detail/2221?mcid=89471",
+  "license": "環境部地圖 CC BY 4.0",
+  "license_url": "https://www.moenv.gov.tw/announcement/publicdeclare/913.html",
+  "attribution": "Attribute Ministry map facts to 環境部資源循環署. Credit each additional local publication separately.",
+  "release_year": 2026,
+  "retrieved_at": "2026-12-04T05:29:21Z",
+  "resources": {},
+  "source_urls": [
+    {
+      "title": "南竿鄉公所舊衣回收位置",
+      "url": "https://www.nankan.gov.tw/Chhtml/Detail/2221?mcid=89471"
+    },
+    {
+      "title": "四鄉五島設箱地標",
+      "url": "https://www.matsu-news.gov.tw/news/article/65811"
+    },
+    {
+      "title": "環資局說明北竿設置位置檢討",
+      "url": "https://www.matsu-news.gov.tw/forum/article/1981"
+    },
+    {
+      "title": "2026 年介壽村回收箱使用情形",
+      "url": "https://www.matsu-news.gov.tw/news/article/238241"
+    },
+    {
+      "title": "環境部・全國不用品藏寶地圖",
+      "url": "https://recycle.moenv.gov.tw/utmap/stations?class=8"
+    }
+  ],
+  "coverage": {
+    "en": "Village self-service boxes on the Matsu islands. National map entries date to May 2022. The bureau has reviewed locations since then. For a current location, call 0836-26517.",
+    "zh-Hant-TW": "馬祖四鄉可自行投入的舊衣回收箱。全國地圖點位登錄於 2022 年 5 月，環資局其後曾檢討設箱位置。欲確認現址可電 0836-26517。"
+  },
+  "records": [
+    {"addr":"介壽村156號（介壽村公車站附近）","district":"南竿鄉","id":"moenv-eb78fbcd-da98-461b-a0a0-08da3154d827","kind":"clothing_bin","lat":26.15538,"lon":119.952173,"note":{"en":"Self-service. Check with the Environmental Resources Bureau at 0836-26517 if the bin has moved.","zh-Hant-TW":"可自行投入。若現場位置異動，請洽連江縣環境資源局 0836-26517。"},"operator":"","permit":"","village":"介壽村"},
+    {"addr":"清水村100號（清水村公車站附近）","district":"南竿鄉","id":"moenv-14492892-4082-409e-a0a2-08da3154d827","kind":"clothing_bin","lat":null,"lon":null,"note":{"en":"Self-service. Check with the Environmental Resources Bureau at 0836-26517 if the bin has moved.","zh-Hant-TW":"可自行投入。若現場位置異動，請洽連江縣環境資源局 0836-26517。"},"operator":"","permit":"","village":"清水村"},
+    {"addr":"仁愛村66號（仁愛村公車站附近）","district":"南竿鄉","id":"moenv-787818b8-81eb-4c53-a0a3-08da3154d827","kind":"clothing_bin","lat":26.141548,"lon":119.924234,"note":{"en":"Self-service. Check with the Environmental Resources Bureau at 0836-26517 if the bin has moved.","zh-Hant-TW":"可自行投入。若現場位置異動，請洽連江縣環境資源局 0836-26517。"},"operator":"","permit":"","village":"仁愛村"},
+    {"addr":"馬祖村52-1號（馬港公車站附近）","district":"南竿鄉","id":"moenv-f5201826-c7ba-4e34-1498-08da321c75dd","kind":"clothing_bin","lat":26.159282,"lon":119.918604,"note":{"en":"Self-service. Check with the Environmental Resources Bureau at 0836-26517 if the bin has moved.","zh-Hant-TW":"可自行投入。若現場位置異動，請洽連江縣環境資源局 0836-26517。"},"operator":"","permit":"","village":"馬祖村"},
+    {"addr":"坂里村47號（坂里村活動中心旁）","district":"北竿鄉","id":"moenv-ffdd3e0c-2652-456c-1499-08da321c75dd","kind":"clothing_bin","lat":null,"lon":null,"note":{"en":"Self-service. Check with the Environmental Resources Bureau at 0836-26517 if the bin has moved.","zh-Hant-TW":"可自行投入。若現場位置異動，請洽連江縣環境資源局 0836-26517。"},"operator":"","permit":"","village":"坂里村"},
+    {"addr":"塘岐村160號（惠民市場旁）","district":"北竿鄉","id":"moenv-6540a3da-9346-4b51-149a-08da321c75dd","kind":"clothing_bin","lat":null,"lon":null,"note":{"en":"Self-service. Check with the Environmental Resources Bureau at 0836-26517 if the bin has moved.","zh-Hant-TW":"可自行投入。若現場位置異動，請洽連江縣環境資源局 0836-26517。"},"operator":"","permit":"","village":"塘岐村"},
+    {"addr":"田沃村55號（莒光鄉公所前）","district":"莒光鄉","id":"moenv-a6eb1e68-08d1-4c82-149b-08da321c75dd","kind":"clothing_bin","lat":25.976078,"lon":119.940685,"note":{"en":"Self-service. Check with the Environmental Resources Bureau at 0836-26517 if the bin has moved.","zh-Hant-TW":"可自行投入。若現場位置異動，請洽連江縣環境資源局 0836-26517。"},"operator":"","permit":"","village":"田沃村"},
+    {"addr":"大坪村81-1號（東莒村辦公室前）","district":"莒光鄉","id":"moenv-321032ce-1d69-4ab4-149c-08da321c75dd","kind":"clothing_bin","lat":25.959634,"lon":119.971255,"note":{"en":"Self-service. Check with the Environmental Resources Bureau at 0836-26517 if the bin has moved.","zh-Hant-TW":"可自行投入。若現場位置異動，請洽連江縣環境資源局 0836-26517。"},"operator":"","permit":"","village":"大坪村"},
+    {"addr":"中柳村94號（東引老人活動中心旁）","district":"東引鄉","id":"moenv-3ae4c774-79d4-459d-149d-08da321c75dd","kind":"clothing_bin","lat":26.367919,"lon":120.488451,"note":{"en":"Self-service. Check with the Environmental Resources Bureau at 0836-26517 if the bin has moved.","zh-Hant-TW":"可自行投入。若現場位置異動，請洽連江縣環境資源局 0836-26517。"},"operator":"","permit":"","village":"中柳村"}
+  ]
+}

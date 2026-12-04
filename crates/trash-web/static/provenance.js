@@ -37,7 +37,7 @@ export function showSourceDirectory(container, areas) {
     bulky: t("大型廢棄物", "Bulky waste"), dataset: t("資料集", "Datasets"),
     directory: t("地方服務", "Local services"),
   };
-  container.innerHTML = `<h2>${t("政府資料查核紀錄", "Government source records")}</h2>
+  container.innerHTML = `<h2>${t("資料來源與查核紀錄", "Sources and verification dates")}</h2>
     <details><summary>${t("日期說明", "About these dates")}</summary><p>${t("來源更新指機關修訂日。指南更新指本站採用或修改資料的日期，指南查核指最近核對日期。", "Publisher updated records a source revision. Guide updated records when we added or changed the information. Guide checked records our latest verification.")}</p></details>
     <div class="filters"><label>${t("查詢來源", "Find a source")} <input id="source-query" type="search" /></label>
     <label>${t("地區", "Area")} <select id="source-scope"><option value="area">${esc(areaName(localArea))} + ${t("全國", "national")}</option><option value="all">${t("全臺", "All Taiwan")}</option></select></label></div>

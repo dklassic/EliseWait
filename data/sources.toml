@@ -82,6 +82,34 @@ license = "Publisher site notice for covered content"
 terms = "https://www.dep.gov.taipei/News_Content.aspx?n=E184C1C509CAC820&s=CC1AB747D78F7D15&sms=D3F1D842A6D2B9AD"
 attribution = "Credit the agency and original guidance. Review exclusions for any material being reused."
 
+
+[access.reviewed_bin_publications]
+automated = "unverified"
+scope = "Publish the manually reviewed, attributed local inventory. Recheck its cited publications when updating placements."
+evidence = "https://recycle.moenv.gov.tw/utmap/stations?class=8"
+hosts = []
+reviewed = 2026-12-04
+
+[reuse.moenv_bin_map]
+license = "環境部地圖 CC BY 4.0"
+terms = "https://www.moenv.gov.tw/announcement/publicdeclare/913.html"
+attribution = "Attribute Ministry map facts to 環境部資源循環署. Credit each additional local publication separately."
+
+[reuse.municipal_site_facts]
+license = "公開地點事實 / Published location facts"
+terms = "https://www.tipo.gov.tw/tw/copyright/692-13878.html"
+attribution = "Use factual site names, addresses and access conditions. Write original descriptions, attribute the source, and exclude its graphics and photographs."
+
+[reuse.penghu_clothing_register]
+license = "澎湖縣政府網站資料開放宣告"
+terms = "https://www.penghu.gov.tw/phepb/home.jsp?id=7"
+attribution = "Credit 澎湖縣政府環境保護局 for the public site list."
+
+[reuse.kaohsiung_clothing_register]
+license = "高雄市環保局政府網站資料開放宣告"
+terms = "https://ksepb.kcg.gov.tw/StaticPage/opendata"
+attribution = "Credit 高雄市政府環境保護局 for the permit list."
+
 [[source]]
 id = "taipei-stop-schedule"
 area = "臺北市"
@@ -383,3 +411,234 @@ reuse = "ogdl_v1"
 weekly = "release_check"
 adapter = "nlsc_boundary_catalog"
 resources = { metadata = "https://data.gov.tw/api/v2/rest/dataset/7441" }
+
+[[source]]
+id = "changhua-clothing-bins"
+area = "彰化縣"
+publisher = "環境部資源循環署"
+title = "彰化縣舊衣回收箱街道設置點"
+catalog = "https://recycle.moenv.gov.tw/utmap/stations?class=8"
+access = "reviewed_bin_publications"
+reuse = "moenv_bin_map"
+weekly = "manual"
+adapter = "reviewed_clothing_bins"
+
+[[source]]
+id = "chiayi-city-clothing-bins"
+area = "嘉義市"
+publisher = "嘉義市政府、環境部資源循環署"
+title = "嘉義市舊衣回收箱核准設置點"
+catalog = "https://data.gov.tw/dataset/52385"
+access = "reviewed_bin_publications"
+reuse = "ogdl_v1"
+weekly = "manual"
+adapter = "reviewed_clothing_bins"
+
+[[source]]
+id = "chiayi-county-clothing-bins"
+area = "嘉義縣"
+publisher = "環境部資源循環署"
+title = "嘉義縣舊衣回收箱街道設置點"
+catalog = "https://recycle.moenv.gov.tw/utmap/stations?class=8"
+access = "reviewed_bin_publications"
+reuse = "moenv_bin_map"
+weekly = "manual"
+adapter = "reviewed_clothing_bins"
+
+[[source]]
+id = "hsinchu-city-clothing-bins"
+area = "新竹市"
+publisher = "H&M、遠東百貨"
+title = "新竹巨城門市舊衣回收箱"
+catalog = "https://www2.hm.com/zh_asia3/customer-service/shopping-at-hm/store-locator/%E5%8F%B0%E7%81%A3%E5%9C%B0%E5%8D%80/hsinchu/%E6%96%B0%E7%AB%B9%E5%B7%A8%E5%9F%8E%E5%BA%97/tw0511.html"
+access = "reviewed_bin_publications"
+reuse = "municipal_site_facts"
+weekly = "manual"
+adapter = "reviewed_clothing_bins"
+
+[[source]]
+id = "hsinchu-county-clothing-bins"
+area = "新竹縣"
+publisher = "新竹縣政府環境保護局、環境部資源循環署"
+title = "新竹縣 12 處舊衣回收據點"
+catalog = "https://www.esco-reduction.com/2026/08/%E3%80%90%E8%A1%A3%E6%AB%83%E7%82%B8%E8%A3%82%E4%BA%86%E5%97%8E%EF%BC%9F%E6%96%B0%E7%AB%B9%E7%B8%A312%E8%99%95%E8%88%8A%E8%A1%A3%E6%93%9A%E9%BB%9E%E5%85%A8%E5%85%AC%E9%96%8B%EF%BC%81/"
+access = "reviewed_bin_publications"
+reuse = "moenv_bin_map"
+weekly = "manual"
+adapter = "reviewed_clothing_bins"
+
+[[source]]
+id = "hualien-clothing-bins"
+area = "花蓮縣"
+publisher = "H&M、UNIQLO 台灣、遠東百貨、環境部"
+title = "花蓮遠東百貨店內舊衣回收箱"
+catalog = "https://iapc.hl.gov.tw/News_Content.aspx?n=30681&s=210997"
+access = "reviewed_bin_publications"
+reuse = "municipal_site_facts"
+weekly = "manual"
+adapter = "reviewed_clothing_bins"
+
+[[source]]
+id = "kaohsiung-clothing-bins"
+area = "高雄市"
+publisher = "高雄市政府環境保護局、環境部"
+title = "高雄市許可設置之廢棄舊衣物回收箱"
+catalog = "https://ksepb.kcg.gov.tw/FileList/form?SubCategoryID=ee1300fe-36ef-415a-99ac-99bb4ebf4884"
+access = "reviewed_bin_publications"
+reuse = "kaohsiung_clothing_register"
+weekly = "manual"
+adapter = "reviewed_clothing_bins"
+
+[[source]]
+id = "keelung-clothing-bins"
+area = "基隆市"
+publisher = "基隆市環境保護局、環境部資源循環署"
+title = "基隆市舊衣回收箱位置表"
+catalog = "https://www.klepb.klcg.gov.tw/tw/klepb1/3879-265704.html"
+access = "reviewed_bin_publications"
+reuse = "moenv_bin_map"
+weekly = "manual"
+adapter = "reviewed_clothing_bins"
+
+[[source]]
+id = "kinmen-clothing-bins"
+area = "金門縣"
+publisher = "金門縣環境保護局、環境部"
+title = "金門縣實體舊衣回收箱"
+catalog = "https://kepb.kinmen.gov.tw/cp.aspx?n=984A155F01F0F1BE"
+access = "reviewed_bin_publications"
+reuse = "municipal_site_facts"
+weekly = "manual"
+adapter = "reviewed_clothing_bins"
+
+[[source]]
+id = "lienchiang-clothing-bins"
+area = "連江縣"
+publisher = "連江縣環境資源局、南竿鄉公所、環境部"
+title = "馬祖自助式舊衣回收箱"
+catalog = "https://www.nankan.gov.tw/Chhtml/Detail/2221?mcid=89471"
+access = "reviewed_bin_publications"
+reuse = "moenv_bin_map"
+weekly = "manual"
+adapter = "reviewed_clothing_bins"
+
+[[source]]
+id = "miaoli-clothing-bins"
+area = "苗栗縣"
+publisher = "苗栗縣頭份市公所、環境部資源循環署"
+title = "頭份市社福團體設置地點與苗栗縣公開舊衣回收箱"
+catalog = "https://www.toufen.gov.tw/News_Content.aspx?n=4927&s=945961"
+access = "reviewed_bin_publications"
+reuse = "moenv_bin_map"
+weekly = "manual"
+adapter = "reviewed_clothing_bins"
+
+[[source]]
+id = "nantou-clothing-bins"
+area = "南投縣"
+publisher = "環境部資源循環署、南投縣政府環境保護局"
+title = "南投市舊衣回收箱街道設置點"
+catalog = "https://recycle.moenv.gov.tw/utmap/stations?class=8"
+access = "reviewed_bin_publications"
+reuse = "moenv_bin_map"
+weekly = "manual"
+adapter = "reviewed_clothing_bins"
+
+[[source]]
+id = "new-taipei-clothing-bins"
+area = "新北市"
+publisher = "新北市政府環境保護局"
+title = "新北市舊衣收集再利用設施設置地圖與各區清冊"
+catalog = "https://recycle.ntpc.gov.tw/Home/ClothesRecyclingBank"
+access = "reviewed_bin_publications"
+reuse = "new_taipei_editorial"
+weekly = "manual"
+adapter = "reviewed_clothing_bins"
+
+[[source]]
+id = "penghu-clothing-bins"
+area = "澎湖縣"
+publisher = "澎湖縣政府環境保護局、環境部"
+title = "澎湖縣 2026 社區型實體舊衣回收箱"
+catalog = "https://www.penghu.gov.tw/phepb/home.jsp?id=52&act=view&dataserno=11506230004"
+access = "reviewed_bin_publications"
+reuse = "penghu_clothing_register"
+weekly = "manual"
+adapter = "reviewed_clothing_bins"
+
+[[source]]
+id = "pingtung-clothing-bins"
+area = "屏東縣"
+publisher = "環境部、屏東縣政府民政處"
+title = "屏東縣四鄉鎮對外開放之路邊舊衣回收箱"
+catalog = "https://recycle.moenv.gov.tw/utmap/stations?class=8"
+access = "reviewed_bin_publications"
+reuse = "moenv_bin_map"
+weekly = "manual"
+adapter = "reviewed_clothing_bins"
+
+[[source]]
+id = "taichung-clothing-bins"
+area = "臺中市"
+publisher = "環境部資源循環署"
+title = "臺中市公園舊衣回收箱"
+catalog = "https://recycle.moenv.gov.tw/utmap/stations?class=8"
+access = "reviewed_bin_publications"
+reuse = "moenv_bin_map"
+weekly = "manual"
+adapter = "reviewed_clothing_bins"
+
+[[source]]
+id = "tainan-clothing-bins"
+area = "臺南市"
+publisher = "臺南市政府環境保護局、環境部資源循環署"
+title = "臺南市核准身障福利團體設置舊衣回收箱"
+catalog = "https://data.tainan.gov.tw/Resource/e2ca280f-f72b-4a69-a8dc-af15e40bda32"
+access = "reviewed_bin_publications"
+reuse = "ogdl_v1"
+weekly = "manual"
+adapter = "reviewed_clothing_bins"
+
+[[source]]
+id = "taitung-clothing-bins"
+area = "臺東縣"
+publisher = "UNIQLO 台灣、臺東市公所"
+title = "臺東市門市舊衣回收箱"
+catalog = "https://www.uniqlo.com/tw/zh/special-feature/sustainability/re-uniqlo"
+access = "reviewed_bin_publications"
+reuse = "municipal_site_facts"
+weekly = "manual"
+adapter = "reviewed_clothing_bins"
+
+[[source]]
+id = "taoyuan-clothing-bins"
+area = "桃園市"
+publisher = "桃園市政府環境管理處、環境部資源循環署"
+title = "桃園市清潔隊定點設置舊衣回收箱"
+catalog = "https://recycle.tyoem.gov.tw/A_Activity_Page.aspx?id=71"
+access = "reviewed_bin_publications"
+reuse = "moenv_bin_map"
+weekly = "manual"
+adapter = "reviewed_clothing_bins"
+
+[[source]]
+id = "yilan-clothing-bins"
+area = "宜蘭縣"
+publisher = "環境部資源循環署"
+title = "全國不用品藏寶地圖・宜蘭縣舊衣回收箱"
+catalog = "https://recycle.moenv.gov.tw/utmap/stations?class=8"
+access = "reviewed_bin_publications"
+reuse = "moenv_bin_map"
+weekly = "manual"
+adapter = "reviewed_clothing_bins"
+
+[[source]]
+id = "yunlin-clothing-bins"
+area = "雲林縣"
+publisher = "環境部資源循環署、雲林縣環境保護局"
+title = "雲林縣舊衣回收箱設置點"
+catalog = "https://recycle.moenv.gov.tw/utmap/stations?class=8"
+access = "reviewed_bin_publications"
+reuse = "moenv_bin_map"
+weekly = "manual"
+adapter = "reviewed_clothing_bins"

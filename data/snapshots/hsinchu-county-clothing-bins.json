@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "adapter_version": 1,
+  "area": "新竹縣",
+  "source_id": "hsinchu-county-clothing-bins",
+  "publisher": "新竹縣政府環境保護局、環境部資源循環署",
+  "title": "新竹縣 12 處舊衣回收據點",
+  "catalog": "https://www.esco-reduction.com/2026/08/%E3%80%90%E8%A1%A3%E6%AB%83%E7%82%B8%E8%A3%82%E4%BA%86%E5%97%8E%EF%BC%9F%E6%96%B0%E7%AB%B9%E7%B8%A312%E8%99%95%E8%88%8A%E8%A1%A3%E6%93%9A%E9%BB%9E%E5%85%A8%E5%85%AC%E9%96%8B%EF%BC%81/",
+  "license": "環境部地圖 CC BY 4.0",
+  "license_url": "https://www.moenv.gov.tw/announcement/publicdeclare/913.html",
+  "attribution": "Attribute Ministry map facts to 環境部資源循環署. Credit each additional local publication separately.",
+  "release_year": 2026,
+  "retrieved_at": "2026-12-04T05:22:01Z",
+  "resources": {},
+  "source_urls": [
+    {
+      "title": "縣環保局 2026 年 8 月 25 日據點清單",
+      "url": "https://www.esco-reduction.com/2026/08/%E3%80%90%E8%A1%A3%E6%AB%83%E7%82%B8%E8%A3%82%E4%BA%86%E5%97%8E%EF%BC%9F%E6%96%B0%E7%AB%B9%E7%B8%A312%E8%99%95%E8%88%8A%E8%A1%A3%E6%93%9A%E9%BB%9E%E5%85%A8%E5%85%AC%E9%96%8B%EF%BC%81/"
+    },
+    {
+      "title": "環境部全國不用品藏寶地圖・舊衣回收箱",
+      "url": "https://recycle.moenv.gov.tw/utmap/stations?class=8"
+    },
+    {
+      "title": "審計部新竹縣據點上架說明",
+      "url": "https://www.audit.gov.tw/p/405-1000-10380,c507.php?Lang=zh-tw"
+    },
+    {
+      "title": "環境部政府網站資料開放宣告",
+      "url": "https://www.moenv.gov.tw/announcement/publicdeclare/913.html"
+    }
+  ],
+  "coverage": {
+    "en": "All 12 public bins named by the county on Aug 25, 2026 are listed. Ten ministry coordinates match the township. The other two are searchable by address.",
+    "zh-Hant-TW": "收錄縣府 2026 年 8 月 25 日公布的 12 處民眾用回收箱。10 處座標位於所列鄉鎮，另外 2 處可依地址查找。"
+  },
+  "records": [
+    {"addr":"大隘村12鄰190號之1號（臺灣基督長老教會）","district":"五峰鄉","id":"moenv-33e16578-b9ff-453a-d348-08df030cd85f","kind":"clothing_bin","lat":24.630171,"lon":121.118821,"operator":"","permit":"環管字第1157007043號","village":""},
+    {"addr":"寶新路二段251巷25號（新城風糖新城社區發展協會）","district":"寶山鄉","id":"moenv-1381a5f8-4b01-473a-e8b6-08dce7661113","kind":"clothing_bin","lat":24.741803,"lon":120.977242,"operator":"","permit":"環管字第1130007992號","village":""},
+    {"addr":"新湖路一段270號（元聖宮）","district":"寶山鄉","id":"moenv-dcf7c90b-0bd2-468f-e8b5-08dce7661113","kind":"clothing_bin","lat":24.739504,"lon":121.027288,"operator":"","permit":"環管字第1130007992號","village":""},
+    {"addr":"雙園路二段283號（鄉立圖書館）","district":"寶山鄉","id":"moenv-1bb4ca86-4d69-44a6-4a59-08ddd887bf76","kind":"clothing_bin","lat":24.76672,"lon":120.99308,"operator":"","permit":"環管字第1140009915號","village":""},
+    {"addr":"2鄰2號（峨眉鄉清潔隊辦公室）","district":"峨眉鄉","id":"moenv-096e5539-9723-4359-4a5a-08ddd887bf76","kind":"clothing_bin","lat":24.68987,"lon":121.02164,"operator":"","permit":"環管字第1140009915號","village":""},
+    {"addr":"富興村1鄰33號（富興社區活動中心）","district":"峨眉鄉","id":"moenv-248b2341-c740-43aa-4a5b-08ddd887bf76","kind":"clothing_bin","lat":24.69059,"lon":120.98664,"operator":"","permit":"環管字第1140009915號","village":""},
+    {"addr":"內立里關埔路內立段203巷40號（內立社區發展協會）","district":"新埔鎮","id":"moenv-ae29fa45-62ba-4618-d345-08df030cd85f","kind":"clothing_bin","lat":null,"lon":null,"operator":"","permit":"環管字第1157007043號","village":""},
+    {"addr":"新北里45-3號（新北社區活動中心）","district":"新埔鎮","id":"moenv-fb554350-a72c-4359-d344-08df030cd85f","kind":"clothing_bin","lat":null,"lon":null,"operator":"","permit":"環管字第1157309658號","village":""},
+    {"addr":"福興村圓山子98號（福興社區發展協會）","district":"新豐鄉","id":"moenv-d18962a5-f02b-4eef-d346-08df030cd85f","kind":"clothing_bin","lat":24.930964,"lon":121.037886,"operator":"","permit":"環管字第1157007043號","village":""},
+    {"addr":"上山村綠獅三街6號（上山村活動中心）","district":"芎林鄉","id":"moenv-04b035ef-14f7-480f-d347-08df030cd85f","kind":"clothing_bin","lat":24.783625,"lon":121.074345,"operator":"","permit":"","village":""},
+    {"addr":"北山里8鄰店子岡13號（北山社區發展協會）","district":"關西鎮","id":"moenv-bd72de74-c30b-420b-4a58-08ddd887bf76","kind":"clothing_bin","lat":24.80117,"lon":121.16697,"operator":"","permit":"環管字第1140009915號","village":""},
+    {"addr":"十六張49號後門（東光里蜂收站）","district":"關西鎮","id":"moenv-4a7ddbc7-f559-42db-e8b7-08dce7661113","kind":"clothing_bin","lat":24.780126,"lon":121.179955,"operator":"","permit":"環管字第1130007992號","village":""}
+  ]
+}
