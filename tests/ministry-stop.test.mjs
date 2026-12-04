@@ -138,3 +138,19 @@ test("find a Ministry stop by address, switch service days, follow its route and
   const result = await runBrowserAudit("ministry-stop-acceptance.mjs", "#trucks?area=hsinchu-county&district=竹北市&date=2026-12-11&lang=en");
   assert.equal(result.checked,22);
 });
+
+test("Tanzi's two 07:00 stops with number one retain distinct source cards and confirmed material weekdays", async () => {
+  const routes = await json("dist/data/snapshots/ministry-routes-taichung.json");
+  const route = routes.find(row => row[4] === "6471458585");
+  assert.deepEqual(route[10], [1]);
+  const first = route[6].filter(row => row[0] === 1);
+  assert.deepEqual(first.map(row => [row[1], row[2], row[3]]), [
+    ["臺中市潭子區興華一路243號對面", "07:00", "7652655465"],
+    ["臺中市潭子區潭興路二段332巷30弄2-1號(石牌公園旁公墓)", "07:00", "7752655158"],
+  ]);
+  for (const stop of first) {
+    const review = stop[4].material_days;
+    assert.equal(new URL(review.source).searchParams.get("dbid"), route[4]);
+    for (const stream of ["general", "food", "recycling"]) assert.deepEqual(review.days[stream], [1, 2, 4, 5, 6]);
+  }
+});
