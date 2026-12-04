@@ -13,8 +13,8 @@ const fri = "2026-12-04";
 const show = (row, date=fri, stream="general", now=date) => keelungRouteStatus(area, row, stream, date, now);
 
 test("Published garbage pickups open the exact published city route and name the selected address and window", () => {
-  assert.equal(area.official_status_routes.length, 7);
-  assert.equal(new Set(area.official_status_routes.flatMap(r => r.visits)).size, 205);
+  assert.equal(area.official_status_routes.length, 51);
+  assert.equal(new Set(area.official_status_routes.flatMap(r => r.visits)).size, 830);
   const districts = new Set();
   const serviceDates = ["2026-12-06", "2026-12-07", "2026-12-08", "2026-12-09", "2026-12-10", fri, "2026-12-05"];
   for (const service of area.official_status_routes) {
@@ -45,4 +45,18 @@ test("service date, stream, reviewed visit and run must match the city route", (
   const mismatches = rows.filter(r => ["1-1","29-1"].includes(r.route_id) && !show(r));
   assert.deepEqual(mismatches.map(r => r.addr).sort(),
     ["八堵路127巷","水源路1巷","源遠路27號(八堵國小)","中山路21號巷口","新生路102巷口"].sort());
+});
+
+test("dated weekday restrictions and a conflicting district keep unqualified city links out", () => {
+  const service = area.official_status_routes.find(r => r.route === "24-1");
+  assert.equal(service.visits.length, 8);
+  for (const id of service.visits) {
+    const row = rows.find(r => r.id === id);
+    assert.deepEqual(row.days.garbage, [2, 4, 6]);
+    assert.equal(show(row, fri), "");
+    assert.ok(show(row, "2026-12-05").includes("24-1"));
+  }
+  const discrepancy = rows.filter(r => r.route_id === "42-1");
+  assert.ok(discrepancy.length > 0 && discrepancy.every(r => r.district === "信義區"));
+  assert.ok(discrepancy.every(r => show(r) === ""));
 });

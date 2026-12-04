@@ -15,6 +15,7 @@ DATA = ROOT / 'data'
 TW = timezone(timedelta(hours=8))
 CLOCK = r'(?:[01][0-9]|2[0-3]):[0-5][0-9]'
 WINDOW = re.compile(rf'原訂班表時間： ({CLOCK}) ~ ({CLOCK})')
+DISTRICTS = ('中山區', '中正區', '仁愛區', '信義區', '安樂區', '七堵區', '暖暖區')
 MINISTRY = 'https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid='
 
 
@@ -41,7 +42,13 @@ def timetable(capture, label):
         window = WINDOW.fullmatch(line)
         if not i or not window or window[1] > window[2] or not lines[i - 1]:
             raise ValueError(f'Unrecognized public pickup window in {label}')
-        points.append((lines[i - 1], window[1], window[2]))
+        address = lines[i - 1]
+        # Flutter can expose its first stop's clock before its long, wrapped address.
+        if address in (label, '中心區域定位點'):
+            if points or i + 2 >= len(lines) or lines[i + 2] not in ('已清運', '未清運', '已到站'):
+                raise ValueError(f'Ambiguous first pickup window in {label}')
+            address = lines[i + 1]
+        points.append((address, window[1], window[2]))
     if not points:
         raise ValueError(f'No printed stops on {label}')
     return points
@@ -58,6 +65,10 @@ def matches(code, district, stops, printed, csv_by_id, tables, diagrams):
                 or not re.search(r'(?<![0-9-])' + re.escape(code) + r'(?![0-9-])', table['label'])
                 or len(table['pages']) != table['total_pages']):
             continue
+        # A combined Ministry register can place its second run in another district.
+        named_district = re.search(r'(?<![0-9-])' + re.escape(code) + '(' + '|'.join(DISTRICTS) + ')', table['label'])
+        if named_district and named_district[1] != district:
+            continue
         rows = {r[0]: r for r in table['rows']}
         plotted = {r[0]: r for r in diagram.get('stops', [])}
         if len(rows) != len(table['rows']) or len(plotted) != len(diagram.get('stops', [])):
@@ -66,6 +77,9 @@ def matches(code, district, stops, printed, csv_by_id, tables, diagrams):
             seq = s['sequence']
             key = (s['addr'], s['time'], s.get('end_time'))
             raw = csv_by_id.get(s['id'])
+            # A weekday schedule cannot determine the operator's public-holiday exception.
+            if '遇例假日不收運' in s['addr']:
+                continue
             if (not raw or raw['清運路線名稱'] != s['route'] or raw['順序'] != str(seq)
                     or (raw['清運點'], raw['預估到達時間'], raw['預估離開時間']) != key
                     or not 1 <= seq <= len(printed) or printed[seq - 1] != key or unique[key] != 1 or local_keys[key] != 1):

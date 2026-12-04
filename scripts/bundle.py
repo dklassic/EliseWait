@@ -378,7 +378,15 @@ for area in areas:
                     or set(params) != {"routeName", "routeId"} or params["routeName"] != [service["label"]]
                     or len(params["routeId"]) != 1 or not re.fullmatch(r"[a-f0-9]{24}", params["routeId"][0])):
                 raise ValueError("Invalid Keelung public route status page")
+            approved = service.pop("reviewed_visits", None)
+            if approved is not None:
+                date.fromisoformat(service["reviewed"])
+                if (not approved or len(set(approved)) != len(approved)
+                        or not re.fullmatch(r"[a-f0-9]{64}", service.pop("city_timetable_sha256", ""))):
+                    raise ValueError("Invalid Keelung stop or city timetable evidence")
+                approved = set(approved)
             service["visits"] = [r["id"] for r in snapshot["records"] if r.get("route_id") == service["route"]
+                                 and (approved is None or r["id"] in approved)
                                  and r.get("route") == service["label"] and r.get("days", {}).get("garbage")
                                  and r.get("days_correction", {}).get("garbage", {}).get("source_url") == service["source_url"]]
             if not service["visits"]:

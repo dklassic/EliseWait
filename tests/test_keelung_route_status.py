@@ -25,7 +25,19 @@ class KeelungRouteStatusTest(unittest.TestCase):
         self.assertEqual(matches()['dbid'][0]['days'], [2, 4, 6])
         self.assertFalse(matches(clock='08:00'))
         self.assertFalse(matches(name='13-1測試區'))
+        self.assertFalse(matches(name='3-1中正區測試街3-2測試街'))
         self.assertFalse(matches(material_days=()))
         self.assertFalse(matches(city=[(address, '18:00', '18:03')]))
         self.assertFalse(matches(city=printed + printed))
+        self.assertFalse(matches(name='3-1測試區13-1跨區', city=[('測試街1號(遇例假日不收運)', '18:00', '18:02')]))
         self.assertFalse(matches(city=[('其他停靠點', '17:50', '17:52')] + printed))
+
+
+    def test_wrapped_first_stop_shows_the_same_address_on_both_city_layouts(self):
+        label = '34-1中正區正榮街'
+        address = '東明路77巷(1.2.4.5收運遇例假日不收運)'
+        url = 'https://green-cycle.klcg.gov.tw/#/routesScheduleStopsList?routeId=65fab3f3d8d36e9688b82f69&routeName=' + label
+        for previous in (label, '中心區域定位點'):
+            body = '\n'.join([label, '更新頻率:30 秒', previous, '原訂班表時間： 17:20 ~ 17:25', address, '已清運'])
+            self.assertEqual(review.timetable(dict(title='清運路線/時刻表', url=url, text=body), label),
+                             [(address, '17:20', '17:25')])

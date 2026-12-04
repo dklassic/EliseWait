@@ -559,12 +559,174 @@ url = "https://green-cycle.klcg.gov.tw/#/routesScheduleStopsList?routeName=29-1%
 source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6971441233"
 
 [[area.official_status_routes]]
+route = "2-1"
+label = "2-1暖暖區暖暖街505號"
+url = "https://green-cycle.klcg.gov.tw/#/routesScheduleStopsList?routeName=2-1%E6%9A%96%E6%9A%96%E5%8D%80%E6%9A%96%E6%9A%96%E8%A1%97505%E8%99%9F&routeId=65fab3f3d8d36e9688b82f7e"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6971441433"
+reviewed = "2026-12-04"
+city_timetable_sha256 = "84252170dcda1791510c629f83bc51ebb5f73a6f30efcb86a070c80133c474b4"
+reviewed_visits = [
+  "65f15b315e1fc1c5020f636a", "65f15b315e1fc1c5020f636b", "65f15b315e1fc1c5020f636c", "65f15b315e1fc1c5020f636f",
+  "65f15b315e1fc1c5020f6371", "65f15b315e1fc1c5020f6372", "65f15b315e1fc1c5020f6373", "65f15b315e1fc1c5020f6374",
+  "65f15b315e1fc1c5020f6375", "65f15b315e1fc1c5020f6376", "65f15b315e1fc1c5020f6377", "65f15b315e1fc1c5020f6378",
+  "65f15b315e1fc1c5020f637a", "65f15b315e1fc1c5020f637b", "65f15b315e1fc1c5020f637c", "65f15b315e1fc1c5020f637d",
+  "65f15b315e1fc1c5020f637e", "65f15b315e1fc1c5020f6380",
+]
+
+[[area.official_status_routes]]
+route = "3-1"
+label = "3-1暖暖區東碇路310號"
+url = "https://green-cycle.klcg.gov.tw/#/routesScheduleStopsList?routeName=3-1%E6%9A%96%E6%9A%96%E5%8D%80%E6%9D%B1%E7%A2%87%E8%B7%AF310%E8%99%9F&routeId=65fab3f3d8d36e9688b82f94"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6851441445"
+reviewed = "2026-12-04"
+city_timetable_sha256 = "d3e59f5d2d6cf71b4ec7eefccb1592999461685e577d58042fd22985d788f989"
+reviewed_visits = [
+  "65f15b315e1fc1c5020f6568", "65f15b315e1fc1c5020f6569", "65f15b315e1fc1c5020f656a", "65f15b315e1fc1c5020f656b",
+  "65f15b315e1fc1c5020f6572", "65f15b315e1fc1c5020f6570", "65f15b315e1fc1c5020f656d", "65f15b315e1fc1c5020f656e",
+  "65f15b315e1fc1c5020f656f", "65f15b315e1fc1c5020f6573", "65f15b315e1fc1c5020f6574", "65f15b315e1fc1c5020f6575",
+  "65f15b315e1fc1c5020f6577", "65f15b315e1fc1c5020f6578", "65f15b315e1fc1c5020f6579", "65f15b315e1fc1c5020f657a",
+  "65f15b315e1fc1c5020f657b", "65f15b315e1fc1c5020f657c", "65f15b315e1fc1c5020f657d", "65f15b315e1fc1c5020f657e",
+  "6a7adf7652f2c517220054f3", "65f15b315e1fc1c5020f657f", "65f15b315e1fc1c5020f6580",
+]
+
+[[area.official_status_routes]]
+route = "4-1"
+label = "4-1暖暖區源遠路150之1號巷口"
+url = "https://green-cycle.klcg.gov.tw/#/routesScheduleStopsList?routeName=4-1%E6%9A%96%E6%9A%96%E5%8D%80%E6%BA%90%E9%81%A0%E8%B7%AF150%E4%B9%8B1%E8%99%9F%E5%B7%B7%E5%8F%A3&routeId=65fab3f3d8d36e9688b82fac"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6111441419"
+reviewed = "2026-12-04"
+city_timetable_sha256 = "09a73a5bafa6c972974fe76c0f6c6032f7d91ba5b4f493c2b8fa821a5c3ff42c"
+reviewed_visits = [
+  "65f15b315e1fc1c5020f673b", "65f15b315e1fc1c5020f673c", "65f15b315e1fc1c5020f673d", "65f15b315e1fc1c5020f673e",
+  "65f15b315e1fc1c5020f673f", "65f15b315e1fc1c5020f6740", "65f15b315e1fc1c5020f6741", "65f15b315e1fc1c5020f6742",
+  "65f15b315e1fc1c5020f6743", "65f15b315e1fc1c5020f6744", "65f15b315e1fc1c5020f6745", "65f15b315e1fc1c5020f6746",
+  "65f15b315e1fc1c5020f6747", "65f15b315e1fc1c5020f6749", "65f15b315e1fc1c5020f674a", "65f15b315e1fc1c5020f674b",
+  "65f15b315e1fc1c5020f674c", "65f15b315e1fc1c5020f674d", "65f15b315e1fc1c5020f674e", "65f15b315e1fc1c5020f674f",
+  "65f15b315e1fc1c5020f6750", "65f15b315e1fc1c5020f6751", "65f15b315e1fc1c5020f6752",
+]
+
+[[area.official_status_routes]]
+route = "6-1"
+label = "6-1七堵區實踐路249巷口"
+url = "https://green-cycle.klcg.gov.tw/#/routesScheduleStopsList?routeName=6-1%E4%B8%83%E5%A0%B5%E5%8D%80%E5%AF%A6%E8%B8%90%E8%B7%AF249%E5%B7%B7%E5%8F%A3&routeId=65fab3f3d8d36e9688b82fbb"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6091441526"
+reviewed = "2026-12-04"
+city_timetable_sha256 = "88bac9dea667d23741065b9d6bb41892160cf6399e3ad416d4c3363a9bc9af7e"
+reviewed_visits = [
+  "65f15b315e1fc1c5020f688b", "65f15b315e1fc1c5020f688c", "65f15b315e1fc1c5020f688d", "65f15b315e1fc1c5020f688e",
+  "65f15b315e1fc1c5020f688f", "65f15b315e1fc1c5020f6890", "65f15b315e1fc1c5020f6891", "65f15b315e1fc1c5020f6892",
+  "65f15b315e1fc1c5020f6893", "65f15b315e1fc1c5020f6894", "65f15b315e1fc1c5020f6895", "65f15b315e1fc1c5020f6896",
+  "65f15b315e1fc1c5020f6897", "65f15b315e1fc1c5020f6898", "65f15b315e1fc1c5020f6899", "65f15b315e1fc1c5020f689a",
+  "65f15b315e1fc1c5020f689b", "65f15b315e1fc1c5020f689d", "65f15b315e1fc1c5020f689e", "65f15b315e1fc1c5020f689f",
+  "65f15b315e1fc1c5020f68a0", "65f15b315e1fc1c5020f68a1", "65f15b315e1fc1c5020f68a2", "65f15b315e1fc1c5020f68a3",
+  "65f15b315e1fc1c5020f68a4", "65f15b315e1fc1c5020f68a5", "65f15b315e1fc1c5020f68a6",
+]
+
+[[area.official_status_routes]]
+route = "7-1"
+label = "7-1七堵區堵南街30號"
+url = "https://green-cycle.klcg.gov.tw/#/routesScheduleStopsList?routeName=7-1%E4%B8%83%E5%A0%B5%E5%8D%80%E5%A0%B5%E5%8D%97%E8%A1%9730%E8%99%9F&routeId=65fab3f3d8d36e9688b82fbd"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6111441514"
+reviewed = "2026-12-04"
+city_timetable_sha256 = "3d30603567a6125a0365a8d67e61177c1c2a14c1d1581451e9335cbe8a1353ab"
+reviewed_visits = [
+  "65f15b315e1fc1c5020f68c1", "65f15b315e1fc1c5020f68c2", "65f15b315e1fc1c5020f68c3", "65f15b315e1fc1c5020f68c4",
+  "65f15b315e1fc1c5020f68c5", "65f15b315e1fc1c5020f68c6", "65f15b315e1fc1c5020f68c8", "65f15b315e1fc1c5020f68c9",
+  "65f15b315e1fc1c5020f68ca", "65f15b315e1fc1c5020f68cb", "65f15b315e1fc1c5020f68cc", "65f15b315e1fc1c5020f68cd",
+  "65f15b315e1fc1c5020f68ce", "65f15b315e1fc1c5020f68cf", "65f15b315e1fc1c5020f68d0", "65f15b315e1fc1c5020f68d1",
+  "65f15b315e1fc1c5020f68d3", "65f15b315e1fc1c5020f68d4", "65f15b315e1fc1c5020f68d5", "65f15b315e1fc1c5020f68d6",
+]
+
+[[area.official_status_routes]]
+route = "8-1"
+label = "8-1七堵區泰安路193巷16號"
+url = "https://green-cycle.klcg.gov.tw/#/routesScheduleStopsList?routeName=8-1%E4%B8%83%E5%A0%B5%E5%8D%80%E6%B3%B0%E5%AE%89%E8%B7%AF193%E5%B7%B716%E8%99%9F&routeId=65fab3f3d8d36e9688b82fbf"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6231441502"
+reviewed = "2026-12-04"
+city_timetable_sha256 = "b622dc0eedf233194507acdcad63651f86eaf1a376424efeb55c9eb67e9ee984"
+reviewed_visits = [
+  "65f15b315e1fc1c5020f68f0", "65f15b315e1fc1c5020f68f1", "65f15b315e1fc1c5020f68f3", "65f15b315e1fc1c5020f68f4",
+  "65f15b315e1fc1c5020f68f5", "65f15b315e1fc1c5020f68f6", "65f15b315e1fc1c5020f68f7", "65f15b315e1fc1c5020f68f8",
+  "65f15b315e1fc1c5020f68f9", "65f15b315e1fc1c5020f68fa", "65f15b315e1fc1c5020f68fb", "65f15b315e1fc1c5020f68fc",
+  "65f15b315e1fc1c5020f68fe", "65f15b315e1fc1c5020f68ff", "65f15b315e1fc1c5020f6900", "65f15b315e1fc1c5020f6901",
+  "65f15b315e1fc1c5020f6903", "65f15b315e1fc1c5020f6905",
+]
+
+[[area.official_status_routes]]
+route = "9-1"
+label = "9-1七堵區明德一路.永富路口"
+url = "https://green-cycle.klcg.gov.tw/#/routesScheduleStopsList?routeName=9-1%E4%B8%83%E5%A0%B5%E5%8D%80%E6%98%8E%E5%BE%B7%E4%B8%80%E8%B7%AF.%E6%B0%B8%E5%AF%8C%E8%B7%AF%E5%8F%A3&routeId=65fab3f3d8d36e9688b82fc1"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6591441471"
+reviewed = "2026-12-04"
+city_timetable_sha256 = "f8078e97dbe792758748fc6e302aa6166d47c26235f9c316b4f2c6396192ab4a"
+reviewed_visits = [
+  "65f15b315e1fc1c5020f6919", "65f15b315e1fc1c5020f691b", "65f15b315e1fc1c5020f691d", "65f15b315e1fc1c5020f691e",
+]
+
+[[area.official_status_routes]]
+route = "10-1"
+label = "10-1七堵區八堵加油站對面第二隧道"
+url = "https://green-cycle.klcg.gov.tw/#/routesScheduleStopsList?routeName=10-1%E4%B8%83%E5%A0%B5%E5%8D%80%E5%85%AB%E5%A0%B5%E5%8A%A0%E6%B2%B9%E7%AB%99%E5%B0%8D%E9%9D%A2%E7%AC%AC%E4%BA%8C%E9%9A%A7%E9%81%93&routeId=65fab3f3d8d36e9688b82f65"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6471441483"
+reviewed = "2026-12-04"
+city_timetable_sha256 = "2f3309895e6a9c1a1bb677a74c0a37eda319040162254831218c4be7d9cb8d4e"
+reviewed_visits = [
+  "65f15b315e1fc1c5020f6170", "65f15b315e1fc1c5020f6171", "65f15b315e1fc1c5020f6172", "65f15b315e1fc1c5020f6173",
+  "65f15b315e1fc1c5020f6174", "65f15b315e1fc1c5020f6175", "65f15b315e1fc1c5020f6176", "65f15b315e1fc1c5020f6177",
+]
+
+[[area.official_status_routes]]
+route = "11-1"
+label = "11-1七堵區工建西路(慈鳳宮)"
+url = "https://green-cycle.klcg.gov.tw/#/routesScheduleStopsList?routeName=11-1%E4%B8%83%E5%A0%B5%E5%8D%80%E5%B7%A5%E5%BB%BA%E8%A5%BF%E8%B7%AF(%E6%85%88%E9%B3%B3%E5%AE%AE)&routeId=65fab3f3d8d36e9688b82f67"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6971441538"
+reviewed = "2026-12-04"
+city_timetable_sha256 = "29fdaa32bba99cd516fec7243c856069e061d8da5ca447b2aa41e1f2fe699d50"
+reviewed_visits = [
+  "65f15b315e1fc1c5020f6194", "65f15b315e1fc1c5020f6196", "65f15b315e1fc1c5020f6197", "65f15b315e1fc1c5020f6199",
+  "65f15b315e1fc1c5020f619a", "65f15b315e1fc1c5020f619b", "65f15b315e1fc1c5020f619c", "65f15b315e1fc1c5020f619d",
+  "65f15b315e1fc1c5020f619e", "65f15b315e1fc1c5020f619f", "65f15b315e1fc1c5020f61a0", "65f15b315e1fc1c5020f61a1",
+  "65f15b315e1fc1c5020f61a2", "65f15b315e1fc1c5020f61a3", "65f15b315e1fc1c5020f61a5", "65f15b315e1fc1c5020f61a6",
+  "65f15b315e1fc1c5020f61a7", "65f15b315e1fc1c5020f61a8", "65f15b315e1fc1c5020f61aa", "65f15b315e1fc1c5020f61ab",
+  "65f15b315e1fc1c5020f61ac",
+]
+
+[[area.official_status_routes]]
 route = "12-1"
 label = "12-1七堵區百一街119號"
 url = "https://green-cycle.klcg.gov.tw/#/routesScheduleStopsList?routeName=12-1%E4%B8%83%E5%A0%B5%E5%8D%80%E7%99%BE%E4%B8%80%E8%A1%97119%E8%99%9F&routeId=65fab3f3d8d36e9688b82f6a"
 source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6351441495"
 reviewed = "2026-12-04"
 city_timetable_sha256 = "056baa03fe9425417092f57cf2cd9aa309af550d9bb050d49d3ce31c47303dd9"
+reviewed_visits = [
+  "65f15b315e1fc1c5020f61d0", "65f15b315e1fc1c5020f61d1", "65f15b315e1fc1c5020f61d3", "65f15b315e1fc1c5020f61d4",
+  "65f15b315e1fc1c5020f61d5", "65f15b315e1fc1c5020f61d6", "65f15b315e1fc1c5020f61d7", "65f15b315e1fc1c5020f61d8",
+  "65f15b315e1fc1c5020f61d9", "65f15b315e1fc1c5020f61da", "65f15b315e1fc1c5020f61db", "65f15b315e1fc1c5020f61dc",
+  "65f15b315e1fc1c5020f61dd", "65f15b315e1fc1c5020f61de", "65f15b315e1fc1c5020f61df", "65f15b315e1fc1c5020f61e0",
+  "65f15b315e1fc1c5020f61e1", "65f15b315e1fc1c5020f61e2", "65f15b315e1fc1c5020f61e3", "65f15b315e1fc1c5020f61e4",
+  "65f15b315e1fc1c5020f61e5", "65f15b315e1fc1c5020f61e6", "65f15b315e1fc1c5020f61e7", "65f15b315e1fc1c5020f61e9",
+  "65f15b315e1fc1c5020f61ea", "65f15b315e1fc1c5020f61eb", "65f15b315e1fc1c5020f61ec", "65f15b315e1fc1c5020f61ed",
+  "65f15b315e1fc1c5020f61ee", "65f15b315e1fc1c5020f61ef", "65f15b315e1fc1c5020f61f0", "65f15b315e1fc1c5020f61f2",
+  "65f15b315e1fc1c5020f61f4",
+]
+
+[[area.official_status_routes]]
+route = "14-1"
+label = "14-1仁愛區精一路口"
+url = "https://green-cycle.klcg.gov.tw/#/routesScheduleStopsList?routeName=14-1%E4%BB%81%E6%84%9B%E5%8D%80%E7%B2%BE%E4%B8%80%E8%B7%AF%E5%8F%A3&routeId=65fab3f3d8d36e9688b82f6e"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6851440940"
+reviewed = "2026-12-04"
+city_timetable_sha256 = "05df1db42b0d064b8a5e4ff6eea263305ad2688db1b39b0fe474bfcab1d8da60"
+reviewed_visits = [
+  "65f15b315e1fc1c5020f6251", "65f15b315e1fc1c5020f6252", "65f15b315e1fc1c5020f6253", "65f15b315e1fc1c5020f6254",
+  "65f15b315e1fc1c5020f6255", "65f15b315e1fc1c5020f6256", "65f15b315e1fc1c5020f6257", "65f15b315e1fc1c5020f6258",
+  "65f15b315e1fc1c5020f6259", "65f15b315e1fc1c5020f625a", "65f15b315e1fc1c5020f625b", "65f15b315e1fc1c5020f625c",
+  "65f15b315e1fc1c5020f625f", "65f15b315e1fc1c5020f6260", "65f15b315e1fc1c5020f6261", "65f15b315e1fc1c5020f6262",
+  "65f15b315e1fc1c5020f6263", "65f15b315e1fc1c5020f6264", "65f15b315e1fc1c5020f6265", "65f15b315e1fc1c5020f6266",
+  "65f15b315e1fc1c5020f6267", "65f15b315e1fc1c5020f6268", "65f15b315e1fc1c5020f626a", "65f15b315e1fc1c5020f626b",
+  "65f15b315e1fc1c5020f626c", "65f15b315e1fc1c5020f626d", "65f15b315e1fc1c5020f626e", "65f15b315e1fc1c5020f626f",
+  "65f15b315e1fc1c5020f6270", "68b7a7a2d9d2a6ea80f35f96",
+]
 
 [[area.official_status_routes]]
 route = "15-1"
@@ -573,6 +735,257 @@ url = "https://green-cycle.klcg.gov.tw/#/routesScheduleStopsList?routeName=15-1%
 source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6591440976"
 reviewed = "2026-12-04"
 city_timetable_sha256 = "f85e18abefc89bfbf2aa7fb86c90c095a7c122436141ebbe656ae3ad89a9a5fe"
+reviewed_visits = [
+  "65f15b315e1fc1c5020f6271", "65f15b315e1fc1c5020f6272", "65f15b315e1fc1c5020f6273", "65f15b315e1fc1c5020f6274",
+  "65f15b315e1fc1c5020f6275", "65f15b315e1fc1c5020f6276", "65f15b315e1fc1c5020f6277", "65f15b315e1fc1c5020f6278",
+  "65f15b315e1fc1c5020f6279", "65f15b315e1fc1c5020f627a", "65f15b315e1fc1c5020f627b", "65f15b315e1fc1c5020f627d",
+  "65f15b315e1fc1c5020f627e", "65f15b315e1fc1c5020f627f", "65f15b315e1fc1c5020f6280", "65f15b315e1fc1c5020f6281",
+  "65f15b315e1fc1c5020f6283", "65f15b315e1fc1c5020f6284", "65f15b315e1fc1c5020f6285", "65f15b315e1fc1c5020f6286",
+  "65f15b315e1fc1c5020f6287", "65f15b315e1fc1c5020f6288", "65f15b315e1fc1c5020f6289", "65f15b315e1fc1c5020f628a",
+  "65f15b315e1fc1c5020f628b", "65f15b315e1fc1c5020f628c", "65f15b315e1fc1c5020f628d", "65f15b315e1fc1c5020f628e",
+  "65f15b315e1fc1c5020f6290", "65f15b315e1fc1c5020f6291", "65f15b315e1fc1c5020f6292", "65f15b315e1fc1c5020f6293",
+  "65f15b315e1fc1c5020f6294", "65f15b315e1fc1c5020f6295", "65f15b315e1fc1c5020f6296", "65f15b315e1fc1c5020f6297",
+  "65f15b315e1fc1c5020f6298", "65f15b315e1fc1c5020f6299", "65f15b315e1fc1c5020f629a", "65f15b315e1fc1c5020f629b",
+  "65f15b315e1fc1c5020f629c", "65f15b315e1fc1c5020f629d", "65f15b315e1fc1c5020f629e", "65f15b315e1fc1c5020f629f",
+  "65f15b315e1fc1c5020f62a0", "65f15b315e1fc1c5020f62a1",
+]
+
+[[area.official_status_routes]]
+route = "16-1"
+label = "16-1仁愛區龍安街198巷27號"
+url = "https://green-cycle.klcg.gov.tw/#/routesScheduleStopsList?routeName=16-1%E4%BB%81%E6%84%9B%E5%8D%80%E9%BE%8D%E5%AE%89%E8%A1%97198%E5%B7%B727%E8%99%9F&routeId=65fab3f3d8d36e9688b82f70"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6231440902"
+reviewed = "2026-12-04"
+city_timetable_sha256 = "12470fd69144d6425155a5ee11b5b4e1c4ceb71a7f390857cdcaf09e30efe944"
+reviewed_visits = [
+  "65f15b315e1fc1c5020f62a2", "65f15b315e1fc1c5020f62ab", "65f15b315e1fc1c5020f62ac", "65f15b315e1fc1c5020f62ad",
+  "65f15b315e1fc1c5020f62ae", "65f15b315e1fc1c5020f62af", "65f15b315e1fc1c5020f62b0", "65f15b315e1fc1c5020f62b1",
+  "65f15b315e1fc1c5020f62b4",
+]
+
+[[area.official_status_routes]]
+route = "17-1"
+label = "17-1仁愛區龍安街198巷27號"
+url = "https://green-cycle.klcg.gov.tw/#/routesScheduleStopsList?routeName=17-1%E4%BB%81%E6%84%9B%E5%8D%80%E9%BE%8D%E5%AE%89%E8%A1%97198%E5%B7%B727%E8%99%9F&routeId=65fab3f3d8d36e9688b82f72"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6351440990"
+reviewed = "2026-12-04"
+city_timetable_sha256 = "00f1eb058ada0a32f5b77e61a63ba34ac39031e091feea8a3981269ab9e20f17"
+reviewed_visits = [
+  "65f15b315e1fc1c5020f62d4", "65f15b315e1fc1c5020f62dd", "65f15b315e1fc1c5020f62de", "65f15b315e1fc1c5020f62df",
+  "65f15b315e1fc1c5020f62e0", "65f15b315e1fc1c5020f62e3",
+]
+
+[[area.official_status_routes]]
+route = "18-1"
+label = "18-1仁愛區南新街51巷口"
+url = "https://green-cycle.klcg.gov.tw/#/routesScheduleStopsList?routeName=18-1%E4%BB%81%E6%84%9B%E5%8D%80%E5%8D%97%E6%96%B0%E8%A1%9751%E5%B7%B7%E5%8F%A3&routeId=65fab3f3d8d36e9688b82f74"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6231441007"
+reviewed = "2026-12-04"
+city_timetable_sha256 = "9db48531ad59e2cfc890470cc9030eb3442b935299bae8343f883e2b7b8e2053"
+reviewed_visits = [
+  "65f15b315e1fc1c5020f6301", "65f15b315e1fc1c5020f6302", "65f15b315e1fc1c5020f6303", "65f15b315e1fc1c5020f6304",
+  "69421df9d082ce9568bb5588", "69422033d082ce9568bb558f", "69422033d082ce9568bb5590", "69422033d082ce9568bb5591",
+  "69422033d082ce9568bb5592", "69422033d082ce9568bb5593", "69422033d082ce9568bb5594", "69422033d082ce9568bb5595",
+  "69422033d082ce9568bb5596", "69422033d082ce9568bb5597",
+]
+
+[[area.official_status_routes]]
+route = "19-1"
+label = "19-1仁愛區愛四路28巷口"
+url = "https://green-cycle.klcg.gov.tw/#/routesScheduleStopsList?routeName=19-1%E4%BB%81%E6%84%9B%E5%8D%80%E6%84%9B%E5%9B%9B%E8%B7%AF28%E5%B7%B7%E5%8F%A3&routeId=65fab3f3d8d36e9688b82f76"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6471440988"
+reviewed = "2026-12-04"
+city_timetable_sha256 = "a290f3e1338f56dc1a3b3aa2509f760d4b11cdb7aae4bc33936c09b9ca3a7ce8"
+reviewed_visits = [
+  "65f15b315e1fc1c5020f631c", "65f15b315e1fc1c5020f6321", "65f15b315e1fc1c5020f6322", "65f15b315e1fc1c5020f6325",
+  "65f15b315e1fc1c5020f6326",
+]
+
+[[area.official_status_routes]]
+route = "20-1"
+label = "20-1仁愛區光一路/華六街口"
+url = "https://green-cycle.klcg.gov.tw/#/routesScheduleStopsList?routeName=20-1%E4%BB%81%E6%84%9B%E5%8D%80%E5%85%89%E4%B8%80%E8%B7%AF/%E8%8F%AF%E5%85%AD%E8%A1%97%E5%8F%A3&routeId=65fab3f3d8d36e9688b82f79"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6731440952"
+reviewed = "2026-12-04"
+city_timetable_sha256 = "3c124bdffde88f33d3a6f9b5119531fdae6a7b79200a72246c3d07da59a6b621"
+reviewed_visits = [
+  "65f15b315e1fc1c5020f6336", "65f15b315e1fc1c5020f6337", "65f15b315e1fc1c5020f6338", "65f15b315e1fc1c5020f6339",
+  "65f15b315e1fc1c5020f633a", "65f15b315e1fc1c5020f633b", "6a7d412852f2c517220055f0", "6a7d412852f2c517220055f1",
+  "65f15b315e1fc1c5020f633d", "6a7d412852f2c517220055f2", "65f15b315e1fc1c5020f633e", "65f15b315e1fc1c5020f6340",
+]
+
+[[area.official_status_routes]]
+route = "21-1"
+label = "21-1仁愛區獅球路48巷116號"
+url = "https://green-cycle.klcg.gov.tw/#/routesScheduleStopsList?routeName=21-1%E4%BB%81%E6%84%9B%E5%8D%80%E7%8D%85%E7%90%83%E8%B7%AF48%E5%B7%B7116%E8%99%9F&routeId=65fab3f3d8d36e9688b82f7b"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6971440938"
+reviewed = "2026-12-04"
+city_timetable_sha256 = "a129009680b858837b2af40317fa04b4dbd20fb3c367a851d3b2b15cb80ef510"
+reviewed_visits = [
+  "65f15b315e1fc1c5020f6351",
+]
+
+[[area.official_status_routes]]
+route = "22-1"
+label = "22-1仁愛區光一路/華六街口"
+url = "https://green-cycle.klcg.gov.tw/#/routesScheduleStopsList?routeName=22-1%E4%BB%81%E6%84%9B%E5%8D%80%E5%85%89%E4%B8%80%E8%B7%AF/%E8%8F%AF%E5%85%AD%E8%A1%97%E5%8F%A3&routeId=65fab3f3d8d36e9688b82f7f"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6611440964"
+reviewed = "2026-12-04"
+city_timetable_sha256 = "9037f9215c2af937ce2c923724ca31781d6345e28c20e127372ae26788670d62"
+reviewed_visits = [
+  "65f15b315e1fc1c5020f6381",
+]
+
+[[area.official_status_routes]]
+route = "24-1"
+label = "24-1中山區復興路(二,四,六清運)"
+url = "https://green-cycle.klcg.gov.tw/#/routesScheduleStopsList?routeName=24-1%E4%B8%AD%E5%B1%B1%E5%8D%80%E5%BE%A9%E8%88%88%E8%B7%AF(%E4%BA%8C,%E5%9B%9B,%E5%85%AD%E6%B8%85%E9%81%8B)&routeId=65fab3f3d8d36e9688b82f83"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6111441219"
+reviewed = "2026-12-04"
+city_timetable_sha256 = "49146cc618f5de3f20ee540a020b1e5d6584c8f4358773a5652bcdae65b96e5e"
+reviewed_visits = [
+  "65f15b315e1fc1c5020f63e0", "65f15b315e1fc1c5020f63e1", "65f15b315e1fc1c5020f63e2", "65f15b315e1fc1c5020f63e3",
+  "65f15b315e1fc1c5020f63e4", "65f15b315e1fc1c5020f63e5", "65f15b315e1fc1c5020f63e6", "65f15b315e1fc1c5020f63e7",
+]
+
+[[area.official_status_routes]]
+route = "24-3"
+label = "24-3中山區中山三路"
+url = "https://green-cycle.klcg.gov.tw/#/routesScheduleStopsList?routeName=24-3%E4%B8%AD%E5%B1%B1%E5%8D%80%E4%B8%AD%E5%B1%B1%E4%B8%89%E8%B7%AF&routeId=65fab3f3d8d36e9688b82f85"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6591441271"
+reviewed = "2026-12-04"
+city_timetable_sha256 = "87516a7e364ed86893b37e1f483081e8e34bb3b23cf410d5a98901dd520072c6"
+reviewed_visits = [
+  "65f15b315e1fc1c5020f63f6", "65f15b315e1fc1c5020f63f7", "65f15b315e1fc1c5020f63f8", "65f15b315e1fc1c5020f63fa",
+  "65f15b315e1fc1c5020f63fc", "65f15b315e1fc1c5020f63fd", "65f15b315e1fc1c5020f63fe", "65f15b315e1fc1c5020f63ff",
+  "65f15b315e1fc1c5020f6401", "65f15b315e1fc1c5020f6402", "65f15b315e1fc1c5020f6403", "65f15b315e1fc1c5020f6404",
+  "65f15b315e1fc1c5020f6405", "65f15b315e1fc1c5020f6406", "65f15b315e1fc1c5020f6407", "65f15b315e1fc1c5020f6408",
+  "65f15b315e1fc1c5020f6409", "65f15b315e1fc1c5020f640a", "65f15b315e1fc1c5020f640b",
+]
+
+[[area.official_status_routes]]
+route = "25-1"
+label = "25-1安樂區崇德路"
+url = "https://green-cycle.klcg.gov.tw/#/routesScheduleStopsList?routeName=25-1%E5%AE%89%E6%A8%82%E5%8D%80%E5%B4%87%E5%BE%B7%E8%B7%AF&routeId=65fab3f3d8d36e9688b82f86"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6591441376"
+reviewed = "2026-12-04"
+city_timetable_sha256 = "6cb5ebc9a436074f2c361313d004e1b351734fda5980d123ce108310eaab51f9"
+reviewed_visits = [
+  "65f15b315e1fc1c5020f640c", "65f15b315e1fc1c5020f640e", "65f15b315e1fc1c5020f640f", "65f15b315e1fc1c5020f6410",
+  "65f15b315e1fc1c5020f6411", "65f15b315e1fc1c5020f6412", "65f15b315e1fc1c5020f6413", "65f15b315e1fc1c5020f6414",
+  "65f15b315e1fc1c5020f6415", "65f15b315e1fc1c5020f6416", "65f15b315e1fc1c5020f6417", "65f15b315e1fc1c5020f6418",
+  "65f15b315e1fc1c5020f6419", "65f15b315e1fc1c5020f641a", "65f15b315e1fc1c5020f641b", "65f15b315e1fc1c5020f641c",
+  "65f15b315e1fc1c5020f641d", "66bc5f59818d323f1c1b5f30", "65f15b315e1fc1c5020f641e", "65f15b315e1fc1c5020f6421",
+  "65f15b315e1fc1c5020f6423", "65f15b315e1fc1c5020f6424", "65f15b315e1fc1c5020f6425", "65f15b315e1fc1c5020f6426",
+  "65f15b315e1fc1c5020f6427", "65f15b315e1fc1c5020f6428", "65f15b315e1fc1c5020f6429", "65f15b315e1fc1c5020f642a",
+  "65f15b315e1fc1c5020f642b",
+]
+
+[[area.official_status_routes]]
+route = "26-1"
+label = "26-1中山區復興路"
+url = "https://green-cycle.klcg.gov.tw/#/routesScheduleStopsList?routeName=26-1%E4%B8%AD%E5%B1%B1%E5%8D%80%E5%BE%A9%E8%88%88%E8%B7%AF&routeId=65fab3f3d8d36e9688b82f88"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6091441221"
+reviewed = "2026-12-04"
+city_timetable_sha256 = "d25638dbb6dbe5cda4bd9c6ea96e774049e7c590c54163fa4e15b75853dafc7c"
+reviewed_visits = [
+  "65f15b315e1fc1c5020f6461",
+]
+
+[[area.official_status_routes]]
+route = "27-1"
+label = "27-1安樂區八德路"
+url = "https://green-cycle.klcg.gov.tw/#/routesScheduleStopsList?routeName=27-1%E5%AE%89%E6%A8%82%E5%8D%80%E5%85%AB%E5%BE%B7%E8%B7%AF&routeId=65fab3f3d8d36e9688b82f8a"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6231441302"
+reviewed = "2026-12-04"
+city_timetable_sha256 = "96a1b64e8ba055ae05c95e3d942ca91fe10fc914ea552e570cdfcc438dc878f3"
+reviewed_visits = [
+  "65f15b315e1fc1c5020f6480", "65f15b315e1fc1c5020f6484", "65f15b315e1fc1c5020f6485", "65f15b315e1fc1c5020f6486",
+  "65f15b315e1fc1c5020f6487", "65f15b315e1fc1c5020f6488", "65f15b315e1fc1c5020f6489", "65f15b315e1fc1c5020f648a",
+  "65f15b315e1fc1c5020f648b", "65f15b315e1fc1c5020f648c", "65f15b315e1fc1c5020f648d", "65f15b315e1fc1c5020f648e",
+  "65f15b315e1fc1c5020f648f", "65f15b315e1fc1c5020f6490", "65f15b315e1fc1c5020f6491", "65f15b315e1fc1c5020f6492",
+  "65f15b315e1fc1c5020f6494", "65f15b315e1fc1c5020f6495", "65f15b315e1fc1c5020f6497", "65f15b315e1fc1c5020f6498",
+  "65f15b315e1fc1c5020f6499", "65f15b315e1fc1c5020f649a", "65f15b315e1fc1c5020f649b", "65f15b315e1fc1c5020f649c",
+  "65f15b315e1fc1c5020f649d", "65f15b315e1fc1c5020f649e", "65f15b315e1fc1c5020f649f",
+]
+
+[[area.official_status_routes]]
+route = "28-1"
+label = "28-1中山區中平街"
+url = "https://green-cycle.klcg.gov.tw/#/routesScheduleStopsList?routeName=28-1%E4%B8%AD%E5%B1%B1%E5%8D%80%E4%B8%AD%E5%B9%B3%E8%A1%97&routeId=65fab3f3d8d36e9688b82f8c"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6611441269"
+reviewed = "2026-12-04"
+city_timetable_sha256 = "1af491c5be3c2b209517f8f9a9971021628ec35d88e9f851f7cc26b4a4ca2318"
+reviewed_visits = [
+  "69c5f32a87b52e2565eae1e2", "65f15b315e1fc1c5020f64bd", "65f15b315e1fc1c5020f64be", "65f15b315e1fc1c5020f64bf",
+  "66b1c798393bf0ba5ecbc339", "65f15b315e1fc1c5020f64c0", "65f15b315e1fc1c5020f64c1", "65f15b315e1fc1c5020f64c2",
+  "65f15b315e1fc1c5020f64c3", "65f15b315e1fc1c5020f64c4", "65f15b315e1fc1c5020f64c5", "65f15b315e1fc1c5020f64c6",
+]
+
+[[area.official_status_routes]]
+route = "30-1"
+label = "30-1中山區中和路17號"
+url = "https://green-cycle.klcg.gov.tw/#/routesScheduleStopsList?routeName=30-1%E4%B8%AD%E5%B1%B1%E5%8D%80%E4%B8%AD%E5%92%8C%E8%B7%AF17%E8%99%9F&routeId=65fab3f3d8d36e9688b82f90"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6471441283"
+reviewed = "2026-12-04"
+city_timetable_sha256 = "584dc1632dcb6407796f235b02d55fcb741540ca4fa4d62a1194a8f58affa05e"
+reviewed_visits = [
+  "66b1c94a393bf0ba5ecbc33b", "66b1c969393bf0ba5ecbc33c", "65f15b315e1fc1c5020f64fc", "65f15b315e1fc1c5020f64fd",
+  "65f15b315e1fc1c5020f64fe", "65f15b315e1fc1c5020f64ff", "65f15b315e1fc1c5020f6500", "65f15b315e1fc1c5020f6501",
+  "65f15b315e1fc1c5020f6502", "65f15b315e1fc1c5020f6503", "65f15b315e1fc1c5020f6504", "65f15b315e1fc1c5020f6505",
+  "65f15b315e1fc1c5020f6506", "65f15b315e1fc1c5020f6507", "65f15b315e1fc1c5020f6508", "65f15b315e1fc1c5020f6509",
+  "65f15b315e1fc1c5020f650a",
+]
+
+[[area.official_status_routes]]
+route = "30-2"
+label = "30-2中山區中和路164巷"
+url = "https://green-cycle.klcg.gov.tw/#/routesScheduleStopsList?routeName=30-2%E4%B8%AD%E5%B1%B1%E5%8D%80%E4%B8%AD%E5%92%8C%E8%B7%AF164%E5%B7%B7&routeId=65fab3f3d8d36e9688b82f91"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6851441245"
+reviewed = "2026-12-04"
+city_timetable_sha256 = "fdeab3ecbb9b3235ede0a4de15e7946b3eb2610582ae42fb6e68dd872e8cda5f"
+reviewed_visits = [
+  "65f15b315e1fc1c5020f650b", "65f15b315e1fc1c5020f650e", "65f15b315e1fc1c5020f650f", "65f15b315e1fc1c5020f6510",
+  "65f15b315e1fc1c5020f6511", "65f15b315e1fc1c5020f6512", "65f15b315e1fc1c5020f6513", "65f15b315e1fc1c5020f6514",
+  "65f15b315e1fc1c5020f6515", "65f15b315e1fc1c5020f6516", "65f15b315e1fc1c5020f6517", "65f15b315e1fc1c5020f6518",
+  "65f15b315e1fc1c5020f6519", "65f15b315e1fc1c5020f651b", "65f15b315e1fc1c5020f651e", "66b1cb71393bf0ba5ecbc33d",
+  "65f15b315e1fc1c5020f651f", "65f15b315e1fc1c5020f6520", "65f15b315e1fc1c5020f6521", "65f15b315e1fc1c5020f6522",
+  "65f15b315e1fc1c5020f6523", "65f15b315e1fc1c5020f6524", "65f15b315e1fc1c5020f6527", "65f15b315e1fc1c5020f6528",
+  "65f15b315e1fc1c5020f6529", "65f15b315e1fc1c5020f652a", "65f15b315e1fc1c5020f652d", "65f15b315e1fc1c5020f6530",
+  "65f15b315e1fc1c5020f6531", "65f15b315e1fc1c5020f6534", "65f15b315e1fc1c5020f6535",
+]
+
+[[area.official_status_routes]]
+route = "31-1"
+label = "31-1安樂區安一路100號"
+url = "https://green-cycle.klcg.gov.tw/#/routesScheduleStopsList?routeName=31-1%E5%AE%89%E6%A8%82%E5%8D%80%E5%AE%89%E4%B8%80%E8%B7%AF100%E8%99%9F&routeId=65fab3f3d8d36e9688b82f92"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6111441314"
+reviewed = "2026-12-04"
+city_timetable_sha256 = "b7544f76927fc52f2851e7b50338c810bdb0afc65f868bd1baef89ef43b437d0"
+reviewed_visits = [
+  "65f15b315e1fc1c5020f653a", "65f15b315e1fc1c5020f653b", "65f15b315e1fc1c5020f653c", "65f15b315e1fc1c5020f653d",
+  "65f15b315e1fc1c5020f653e", "65f15b315e1fc1c5020f653f", "65f15b315e1fc1c5020f6540", "65f15b315e1fc1c5020f6541",
+  "65f15b315e1fc1c5020f6543", "65f15b315e1fc1c5020f6544", "65f15b315e1fc1c5020f6545", "65f15b315e1fc1c5020f6546",
+  "65f15b315e1fc1c5020f6547", "65f15b315e1fc1c5020f6548", "65f15b315e1fc1c5020f6549", "65f15b315e1fc1c5020f654a",
+  "65f15b315e1fc1c5020f654b", "65f15b315e1fc1c5020f654c", "65f15b315e1fc1c5020f654d", "65f15b315e1fc1c5020f654e",
+  "65f15b315e1fc1c5020f654f",
+]
+
+[[area.official_status_routes]]
+route = "32-1"
+label = "32-1中山區文明路"
+url = "https://green-cycle.klcg.gov.tw/#/routesScheduleStopsList?routeName=32-1%E4%B8%AD%E5%B1%B1%E5%8D%80%E6%96%87%E6%98%8E%E8%B7%AF&routeId=65fab3f3d8d36e9688b82f95"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6731441257"
+reviewed = "2026-12-04"
+city_timetable_sha256 = "89dfeb0d3f39b8367ca6b427ccc91d49d1b9a70d97476c8e249f110cf405b39a"
+reviewed_visits = [
+  "65f15b315e1fc1c5020f6581", "65f15b315e1fc1c5020f6582", "65f15b315e1fc1c5020f6584", "66b1d218393bf0ba5ecbc33e",
+  "66b1d256393bf0ba5ecbc33f", "65f15b315e1fc1c5020f6585", "65f15b315e1fc1c5020f6586", "65f15b315e1fc1c5020f6587",
+  "65f15b315e1fc1c5020f6588", "65f15b315e1fc1c5020f658a", "66b1d26e393bf0ba5ecbc340", "65f15b315e1fc1c5020f6589",
+  "65f15b315e1fc1c5020f658b", "66b1d285393bf0ba5ecbc341", "66b1d2bb393bf0ba5ecbc342", "65f15b315e1fc1c5020f658c",
+  "65f15b315e1fc1c5020f658d", "65f15b315e1fc1c5020f658f", "65f15b315e1fc1c5020f6590", "65f15b315e1fc1c5020f6591",
+  "65f15b315e1fc1c5020f6592", "65f15b315e1fc1c5020f6593", "65f15b315e1fc1c5020f6594",
+]
 
 [[area.official_status_routes]]
 route = "33-1"
@@ -581,6 +994,189 @@ url = "https://green-cycle.klcg.gov.tw/#/routesScheduleStopsList?routeName=33-1%
 source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6091441326"
 reviewed = "2026-12-04"
 city_timetable_sha256 = "70846c254df84ab4408bf2b66c076e3b624189b972dbc1b3bef55f58769900c4"
+reviewed_visits = [
+  "65f15b315e1fc1c5020f65cb", "65f15b315e1fc1c5020f65cc", "65f15b315e1fc1c5020f65cd", "65f15b315e1fc1c5020f65ce",
+  "65f15b315e1fc1c5020f65cf", "65f15b315e1fc1c5020f65d0", "65f15b315e1fc1c5020f65d1", "65f15b315e1fc1c5020f65d2",
+  "65f15b315e1fc1c5020f65d3", "65f15b315e1fc1c5020f65d4", "65f15b315e1fc1c5020f65d5", "65f15b315e1fc1c5020f65d6",
+  "65f15b315e1fc1c5020f65d7", "65f15b315e1fc1c5020f65d8", "65f15b315e1fc1c5020f65d9", "65f15b315e1fc1c5020f65da",
+  "65f15b315e1fc1c5020f65db", "65f15b315e1fc1c5020f65dc", "65f15b315e1fc1c5020f65dd", "65f15b315e1fc1c5020f65de",
+  "65f15b315e1fc1c5020f65df", "65f15b315e1fc1c5020f65e1", "65f15b315e1fc1c5020f65e2", "65f15b315e1fc1c5020f65e3",
+  "65f15b315e1fc1c5020f65e4", "65f15b315e1fc1c5020f65e6", "65f15b315e1fc1c5020f65e7", "65f15b315e1fc1c5020f65e8",
+  "65f15b315e1fc1c5020f65e9", "65f15b315e1fc1c5020f65ea", "65f15b315e1fc1c5020f65eb", "65f15b315e1fc1c5020f65ec",
+  "65f15b315e1fc1c5020f65ed", "65f15b315e1fc1c5020f65ee", "65f15b315e1fc1c5020f65ef", "65f15b315e1fc1c5020f65f0",
+  "65f15b315e1fc1c5020f65f1", "65f15b315e1fc1c5020f65f2", "65f15b315e1fc1c5020f65f3", "65f15b315e1fc1c5020f65f4",
+]
+
+[[area.official_status_routes]]
+route = "34-1"
+label = "34-1中正區正榮街"
+url = "https://green-cycle.klcg.gov.tw/#/routesScheduleStopsList?routeName=34-1%E4%B8%AD%E6%AD%A3%E5%8D%80%E6%AD%A3%E6%A6%AE%E8%A1%97&routeId=65fab3f3d8d36e9688b82f9a"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6091441126"
+reviewed = "2026-12-04"
+city_timetable_sha256 = "363403c029ecb3cc1118ea6185aa42a04559e9da61e0c0c719b9e5a056a5c443"
+reviewed_visits = [
+  "65f15b315e1fc1c5020f661a", "65f15b315e1fc1c5020f661e", "65f15b315e1fc1c5020f661f", "65f15b315e1fc1c5020f6620",
+  "65f15b315e1fc1c5020f6621", "65f15b315e1fc1c5020f6622", "65f15b315e1fc1c5020f6623", "65f15b315e1fc1c5020f6624",
+  "65f15b315e1fc1c5020f6625", "65f15b315e1fc1c5020f6626", "65f15b315e1fc1c5020f6627",
+]
+
+[[area.official_status_routes]]
+route = "34-2"
+label = "34-2中正區武昌街"
+url = "https://green-cycle.klcg.gov.tw/#/routesScheduleStopsList?routeName=34-2%E4%B8%AD%E6%AD%A3%E5%8D%80%E6%AD%A6%E6%98%8C%E8%A1%97&routeId=65fab3f3d8d36e9688b82f9b"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6471441188"
+reviewed = "2026-12-04"
+city_timetable_sha256 = "74b008b1b2d3c77db6edaa84f699d126358495cda22ae51c700612b92f35555e"
+reviewed_visits = [
+  "65f15b315e1fc1c5020f6628", "65f15b315e1fc1c5020f6629", "65f15b315e1fc1c5020f662a", "65f15b315e1fc1c5020f662b",
+  "65f15b315e1fc1c5020f662c", "65f15b315e1fc1c5020f662d", "65f15b315e1fc1c5020f662e", "65f15b315e1fc1c5020f662f",
+  "65f15b315e1fc1c5020f6630", "65f15b315e1fc1c5020f6631", "65f15b315e1fc1c5020f6632", "65f15b315e1fc1c5020f6633",
+  "65f15b315e1fc1c5020f6634", "65f15b315e1fc1c5020f6635",
+]
+
+[[area.official_status_routes]]
+route = "35-1"
+label = "35-1信義區東明路月眉路"
+url = "https://green-cycle.klcg.gov.tw/#/routesScheduleStopsList?routeName=35-1%E4%BF%A1%E7%BE%A9%E5%8D%80%E6%9D%B1%E6%98%8E%E8%B7%AF%E6%9C%88%E7%9C%89%E8%B7%AF&routeId=65fab3f3d8d36e9688b82f9c"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6111441019"
+reviewed = "2026-12-04"
+city_timetable_sha256 = "5f56fa499cfe8f0bef001f48d38368e523b27e141fc0aa60ac48868b394fd822"
+reviewed_visits = [
+  "65f15b315e1fc1c5020f6637", "65f15b315e1fc1c5020f6638", "65f15b315e1fc1c5020f6639", "65f15b315e1fc1c5020f663a",
+  "65f15b315e1fc1c5020f663b", "65f15b315e1fc1c5020f663c", "65f15b315e1fc1c5020f663d", "65f15b315e1fc1c5020f663e",
+  "65f15b315e1fc1c5020f663f", "65f15b315e1fc1c5020f6640",
+]
+
+[[area.official_status_routes]]
+route = "35-2"
+label = "35-2信義區東信路"
+url = "https://green-cycle.klcg.gov.tw/#/routesScheduleStopsList?routeName=35-2%E4%BF%A1%E7%BE%A9%E5%8D%80%E6%9D%B1%E4%BF%A1%E8%B7%AF&routeId=65fab3f3d8d36e9688b82f9d"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6591441071"
+reviewed = "2026-12-04"
+city_timetable_sha256 = "ea49a345e7f7292a85ef27ce7699edfaca673f7561c429a71d2b42cdffa82235"
+reviewed_visits = [
+  "65f15b315e1fc1c5020f6643", "65f15b315e1fc1c5020f6644", "65f15b315e1fc1c5020f6645", "65f15b315e1fc1c5020f6646",
+  "65f15b315e1fc1c5020f6647", "65f15b315e1fc1c5020f6648",
+]
+
+[[area.official_status_routes]]
+route = "35-3"
+label = "35-3信義區深溪路"
+url = "https://green-cycle.klcg.gov.tw/#/routesScheduleStopsList?routeName=35-3%E4%BF%A1%E7%BE%A9%E5%8D%80%E6%B7%B1%E6%BA%AA%E8%B7%AF&routeId=65fab3f3d8d36e9688b82f9e"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6471441083"
+reviewed = "2026-12-04"
+city_timetable_sha256 = "23e24081d8b1f3554898ac86b4ec8774b4725e3e7a7dd88749159b7aafb5e678"
+reviewed_visits = [
+  "65f15b315e1fc1c5020f6649", "65f15b315e1fc1c5020f664a", "65f15b315e1fc1c5020f664b",
+]
+
+[[area.official_status_routes]]
+route = "36-1"
+label = "36-1中正區和一路"
+url = "https://green-cycle.klcg.gov.tw/#/routesScheduleStopsList?routeName=36-1%E4%B8%AD%E6%AD%A3%E5%8D%80%E5%92%8C%E4%B8%80%E8%B7%AF&routeId=65fab3f3d8d36e9688b82f9f"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6971441138"
+reviewed = "2026-12-04"
+city_timetable_sha256 = "6099145321da3f7852e181d176635c85fdb4e417a7369b0dc61fa76e47bf63a7"
+reviewed_visits = [
+  "65f15b315e1fc1c5020f6666", "65f15b315e1fc1c5020f6667", "65f15b315e1fc1c5020f6668", "65f15b315e1fc1c5020f666a",
+  "65f15b315e1fc1c5020f666c", "65f15b315e1fc1c5020f666d", "65f15b315e1fc1c5020f666e", "65f15b315e1fc1c5020f6670",
+  "65f15b315e1fc1c5020f6671", "65f15b315e1fc1c5020f6672", "65f15b315e1fc1c5020f6674", "65f15b315e1fc1c5020f6675",
+  "65f15b315e1fc1c5020f6676",
+]
+
+[[area.official_status_routes]]
+route = "37-1"
+label = "37-1中正區祥豐街"
+url = "https://green-cycle.klcg.gov.tw/#/routesScheduleStopsList?routeName=37-1%E4%B8%AD%E6%AD%A3%E5%8D%80%E7%A5%A5%E8%B1%90%E8%A1%97&routeId=65fab3f3d8d36e9688b82fa1"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6851441140"
+reviewed = "2026-12-04"
+city_timetable_sha256 = "d20db6762073f267d73431815c47f73c9a3954a9daa1ff2e41fa8e7cc93d6e84"
+reviewed_visits = [
+  "65f15b315e1fc1c5020f668b", "65f15b315e1fc1c5020f668c", "65f15b315e1fc1c5020f668d", "65f15b315e1fc1c5020f668e",
+  "65f15b315e1fc1c5020f6691", "65f15b315e1fc1c5020f6693", "65f15b315e1fc1c5020f6694", "65f15b315e1fc1c5020f6695",
+]
+
+[[area.official_status_routes]]
+route = "37-2"
+label = "37-2中正區中正路"
+url = "https://green-cycle.klcg.gov.tw/#/routesScheduleStopsList?routeName=37-2%E4%B8%AD%E6%AD%A3%E5%8D%80%E4%B8%AD%E6%AD%A3%E8%B7%AF&routeId=65fab3f3d8d36e9688b82fa2"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6351441190"
+reviewed = "2026-12-04"
+city_timetable_sha256 = "eb08d139b4112062c2fe36cdfcf4dfe99f7119da822481fcad5daf84d86b3bab"
+reviewed_visits = [
+  "65f15b315e1fc1c5020f6698", "65f15b315e1fc1c5020f669a", "65f15b315e1fc1c5020f669c", "65f15b315e1fc1c5020f669e",
+]
+
+[[area.official_status_routes]]
+route = "38-1"
+label = "38-1中正區豐稔街"
+url = "https://green-cycle.klcg.gov.tw/#/routesScheduleStopsList?routeName=38-1%E4%B8%AD%E6%AD%A3%E5%8D%80%E8%B1%90%E7%A8%94%E8%A1%97&routeId=65fab3f3d8d36e9688b82fa3"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6731441152"
+reviewed = "2026-12-04"
+city_timetable_sha256 = "510046157e98dcbd142ab32763d3ca3909a817c091b18494bcf30075bf44e7c1"
+reviewed_visits = [
+  "65f15b315e1fc1c5020f669f", "65f15b315e1fc1c5020f66a0", "65f15b315e1fc1c5020f66a1", "65f15b315e1fc1c5020f66a2",
+  "65f15b315e1fc1c5020f66a3", "65f15b315e1fc1c5020f66a4", "65f15b315e1fc1c5020f66a5", "65f15b315e1fc1c5020f66a6",
+  "65f15b315e1fc1c5020f66a7", "65f15b315e1fc1c5020f66a8", "65f15b315e1fc1c5020f66a9", "65f15b315e1fc1c5020f66aa",
+  "65f15b315e1fc1c5020f66ab",
+]
+
+[[area.official_status_routes]]
+route = "39-1"
+label = "39-1中正區中正路12號"
+url = "https://green-cycle.klcg.gov.tw/#/routesScheduleStopsList?routeName=39-1%E4%B8%AD%E6%AD%A3%E5%8D%80%E4%B8%AD%E6%AD%A3%E8%B7%AF12%E8%99%9F&routeId=65fab3f3d8d36e9688b82fa5"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6611441164"
+reviewed = "2026-12-04"
+city_timetable_sha256 = "0dfee9bbad003a847bda5efbc5b561fdb7424a11773df0f2f7e929a4fc716736"
+reviewed_visits = [
+  "65f15b315e1fc1c5020f66b3", "65f15b315e1fc1c5020f66ba", "65f15b315e1fc1c5020f66bc", "65f15b315e1fc1c5020f66bd",
+  "65f15b315e1fc1c5020f66bf", "65f15b315e1fc1c5020f66c1", "65f15b315e1fc1c5020f66c2", "65f15b315e1fc1c5020f66c3",
+  "65f15b315e1fc1c5020f66c4",
+]
+
+[[area.official_status_routes]]
+route = "40-3"
+label = "40-3信義區孝東路"
+url = "https://green-cycle.klcg.gov.tw/#/routesScheduleStopsList?routeName=40-3%E4%BF%A1%E7%BE%A9%E5%8D%80%E5%AD%9D%E6%9D%B1%E8%B7%AF&routeId=65fab3f3d8d36e9688b82fa9"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6091441021"
+reviewed = "2026-12-04"
+city_timetable_sha256 = "a86dd4c2c7033587bc3152a723e4f78dad20b9f5d7ef7d1b01141387c09a751b"
+reviewed_visits = [
+  "65f15b315e1fc1c5020f66f9", "65f15b315e1fc1c5020f66fa", "65f15b315e1fc1c5020f66fb", "65f15b315e1fc1c5020f66fc",
+  "65f15b315e1fc1c5020f66fd", "65f15b315e1fc1c5020f66fe", "65f15b315e1fc1c5020f66ff", "65f15b315e1fc1c5020f6700",
+  "65f15b315e1fc1c5020f6701", "65f15b315e1fc1c5020f6702", "65f15b315e1fc1c5020f6703", "65f15b315e1fc1c5020f6704",
+  "65f15b315e1fc1c5020f6705", "65f15b315e1fc1c5020f6706", "65f15b315e1fc1c5020f6707", "65f15b315e1fc1c5020f6708",
+  "65f15b315e1fc1c5020f6709", "65f15b315e1fc1c5020f670a", "65f15b315e1fc1c5020f670b", "65f15b315e1fc1c5020f670d",
+]
+
+[[area.official_status_routes]]
+route = "41-2"
+label = "41-2信義區東光路"
+url = "https://green-cycle.klcg.gov.tw/#/routesScheduleStopsList?routeName=41-2%E4%BF%A1%E7%BE%A9%E5%8D%80%E6%9D%B1%E5%85%89%E8%B7%AF&routeId=65fab3f3d8d36e9688b82fab"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6971441033"
+reviewed = "2026-12-04"
+city_timetable_sha256 = "7e9999077b1ee56818336700a72e1edc042d9b86be6fd9dc86dd2e827503d832"
+reviewed_visits = [
+  "65f15b315e1fc1c5020f6726", "65f15b315e1fc1c5020f672c", "65f15b315e1fc1c5020f672d", "65f15b315e1fc1c5020f672e",
+  "65f15b315e1fc1c5020f672f", "65f15b315e1fc1c5020f6730", "65f15b315e1fc1c5020f6732", "65f15b315e1fc1c5020f6733",
+  "65f15b315e1fc1c5020f6734", "65f15b315e1fc1c5020f6735", "65f15b315e1fc1c5020f6736", "65f15b315e1fc1c5020f6737",
+  "65f15b315e1fc1c5020f6738", "65f15b315e1fc1c5020f6739",
+]
+
+[[area.official_status_routes]]
+route = "43-1"
+label = "43-1信義區正信路"
+url = "https://green-cycle.klcg.gov.tw/#/routesScheduleStopsList?routeName=43-1%E4%BF%A1%E7%BE%A9%E5%8D%80%E6%AD%A3%E4%BF%A1%E8%B7%AF&routeId=65fab3f3d8d36e9688b82fb0"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6731441057"
+reviewed = "2026-12-04"
+city_timetable_sha256 = "dce07ae02d090b321943f4160bafba1ed9c94ff88a7ff43ddb1f9b32307e9eac"
+reviewed_visits = [
+  "67dd1b0446d9b682be1c175e", "67dd1b0446d9b682be1c175f", "67dd1b0446d9b682be1c1760", "65f15b315e1fc1c5020f6783",
+  "65f15b315e1fc1c5020f6784", "65f15b315e1fc1c5020f6785", "65f15b315e1fc1c5020f6786", "66b1bc6b393bf0ba5ecbc335",
+  "65f15b315e1fc1c5020f6788", "66b1bcb4393bf0ba5ecbc336", "65f15b315e1fc1c5020f678a", "65f15b315e1fc1c5020f678b",
+  "65f15b315e1fc1c5020f678c", "65f15b315e1fc1c5020f678d", "65f15b315e1fc1c5020f678f", "65f15b315e1fc1c5020f6790",
+  "65f15b315e1fc1c5020f6791", "65f15b315e1fc1c5020f6792", "65f15b315e1fc1c5020f6793",
+]
 
 [[area.official_status_routes]]
 route = "44-1"
@@ -589,6 +1185,17 @@ url = "https://green-cycle.klcg.gov.tw/#/routesScheduleStopsList?routeName=44-1%
 source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6611441069"
 reviewed = "2026-12-04"
 city_timetable_sha256 = "bfc6e55014517e33cab787716788b4e7a680ef38312241452078b81eb27127ea"
+reviewed_visits = [
+  "66bac9ea7a9e7efb55b39e58", "65f15b315e1fc1c5020f679e", "65f15b315e1fc1c5020f679f", "65f15b315e1fc1c5020f67a0",
+  "65f15b315e1fc1c5020f67a1", "65f15b315e1fc1c5020f67a2", "65f15b315e1fc1c5020f67a3", "65f15b315e1fc1c5020f67a4",
+  "65f15b315e1fc1c5020f67a5", "65f15b315e1fc1c5020f67a7", "65f15b315e1fc1c5020f67a8", "66baca217a9e7efb55b39e59",
+  "66baca4b7a9e7efb55b39e5a", "66baca647a9e7efb55b39e5b", "65f15b315e1fc1c5020f67af", "65f15b315e1fc1c5020f67b1",
+  "66baca7c7a9e7efb55b39e5c", "65f15b315e1fc1c5020f67b2", "65f15b315e1fc1c5020f67b3", "65f15b315e1fc1c5020f67b4",
+  "65f15b315e1fc1c5020f67b5", "65f15b315e1fc1c5020f67b6", "66bace087a9e7efb55b39e5d", "65f15b315e1fc1c5020f67b9",
+  "65f15b315e1fc1c5020f67ba", "65f15b315e1fc1c5020f67bc", "65f15b315e1fc1c5020f67bd", "65f15b315e1fc1c5020f67be",
+  "66bace287a9e7efb55b39e5e", "65f15b315e1fc1c5020f67c0", "66bace447a9e7efb55b39e5f", "65f15b315e1fc1c5020f67c1",
+  "66baceb17a9e7efb55b39e63",
+]
 
 [[area.official_status_routes]]
 route = "45-1"
@@ -597,6 +1204,68 @@ url = "https://green-cycle.klcg.gov.tw/#/routesScheduleStopsList?routeName=45-1%
 source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6591441176"
 reviewed = "2026-12-04"
 city_timetable_sha256 = "abb5bf1d576526ea8a06f8fef8ed68b5fc752ac0673aa9ef6081a25e8d0af03e"
+reviewed_visits = [
+  "65f15b315e1fc1c5020f67d1", "65f15b315e1fc1c5020f67d2", "65f15b315e1fc1c5020f67d3", "65f15b315e1fc1c5020f67d4",
+  "65f15b315e1fc1c5020f67d5", "65f15b315e1fc1c5020f67d6", "65f15b315e1fc1c5020f67d8", "65f15b315e1fc1c5020f67d9",
+  "65f15b315e1fc1c5020f67da", "65f15b315e1fc1c5020f67db", "65f15b315e1fc1c5020f67dc", "65f15b315e1fc1c5020f67dd",
+  "65f15b315e1fc1c5020f67de", "65f15b315e1fc1c5020f67df", "65f15b315e1fc1c5020f67e0", "65f15b315e1fc1c5020f67e5",
+  "65f15b315e1fc1c5020f67e6", "65f15b315e1fc1c5020f67e7",
+]
+
+[[area.official_status_routes]]
+route = "46-1"
+label = "46-1安樂區樂利三街"
+url = "https://green-cycle.klcg.gov.tw/#/routesScheduleStopsList?routeName=46-1%E5%AE%89%E6%A8%82%E5%8D%80%E6%A8%82%E5%88%A9%E4%B8%89%E8%A1%97&routeId=65fab3f3d8d36e9688b82fb6"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6731441352"
+reviewed = "2026-12-04"
+city_timetable_sha256 = "6b7982a67f542b8c8909a7a6887862f5be886b47aed36d6faa3903d248bd8339"
+reviewed_visits = [
+  "65f15b315e1fc1c5020f6828", "65f15b315e1fc1c5020f6829", "65f15b315e1fc1c5020f682a", "65f15b315e1fc1c5020f682b",
+  "65f15b315e1fc1c5020f682c", "65f15b315e1fc1c5020f682d", "65f15b315e1fc1c5020f682e", "65f15b315e1fc1c5020f682f",
+  "65f15b315e1fc1c5020f6830", "65f15b315e1fc1c5020f6831", "65f15b315e1fc1c5020f6832", "65f15b315e1fc1c5020f6833",
+  "65f15b315e1fc1c5020f6834", "65f15b315e1fc1c5020f6835", "65f15b315e1fc1c5020f6836",
+]
+
+[[area.official_status_routes]]
+route = "46-2"
+label = "46-2安樂區麥金路240號"
+url = "https://green-cycle.klcg.gov.tw/#/routesScheduleStopsList?routeName=46-2%E5%AE%89%E6%A8%82%E5%8D%80%E9%BA%A5%E9%87%91%E8%B7%AF240%E8%99%9F&routeId=65fab3f3d8d36e9688b82fb7"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6611441364"
+reviewed = "2026-12-04"
+city_timetable_sha256 = "ef445d1c32da3ee08e8a362d6cd461186a7db39e7cdd9d2dac2d5cb463877be3"
+reviewed_visits = [
+  "65f15b315e1fc1c5020f6838", "65f15b315e1fc1c5020f6839", "65f15b315e1fc1c5020f683a", "65f15b315e1fc1c5020f683b",
+  "65f15b315e1fc1c5020f683c", "65f15b315e1fc1c5020f683d", "65f15b315e1fc1c5020f683e", "65f15b315e1fc1c5020f6840",
+  "65f15b315e1fc1c5020f6841", "65f15b315e1fc1c5020f6842", "65f15b315e1fc1c5020f6843", "65f15b315e1fc1c5020f6844",
+  "65f15b315e1fc1c5020f6849", "65f15b315e1fc1c5020f684a", "65f15b315e1fc1c5020f684b", "65f15b315e1fc1c5020f684c",
+  "66d6e66d6fb878a1b79ca396", "66d6e68e6fb878a1b79ca397", "66d6e6a76fb878a1b79ca398", "66d6e6c06fb878a1b79ca399",
+  "66d6e6d56fb878a1b79ca39a", "65f15b315e1fc1c5020f684e", "65f15b315e1fc1c5020f684f", "65f15b315e1fc1c5020f6850",
+  "65f15b315e1fc1c5020f6851",
+]
+
+[[area.official_status_routes]]
+route = "47-1"
+label = "47-1安樂區基金一路397號"
+url = "https://green-cycle.klcg.gov.tw/#/routesScheduleStopsList?routeName=47-1%E5%AE%89%E6%A8%82%E5%8D%80%E5%9F%BA%E9%87%91%E4%B8%80%E8%B7%AF397%E8%99%9F&routeId=65fab3f3d8d36e9688b82fb8"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6971441338"
+reviewed = "2026-12-04"
+city_timetable_sha256 = "913444bbcb411bba998ff85f3950aa666f116f5429d992aede5234425483b5ce"
+reviewed_visits = [
+  "65f15b315e1fc1c5020f6852", "65f15b315e1fc1c5020f6853", "65f15b315e1fc1c5020f6854", "65f15b315e1fc1c5020f6855",
+  "65f15b315e1fc1c5020f6856", "65f15b315e1fc1c5020f6857", "65f15b315e1fc1c5020f6858", "65f15b315e1fc1c5020f6859",
+  "65f15b315e1fc1c5020f685b", "65f15b315e1fc1c5020f685c", "65f15b315e1fc1c5020f685d",
+]
+
+[[area.official_status_routes]]
+route = "47-2"
+label = "47-2安樂區基金一349巷"
+url = "https://green-cycle.klcg.gov.tw/#/routesScheduleStopsList?routeName=47-2%E5%AE%89%E6%A8%82%E5%8D%80%E5%9F%BA%E9%87%91%E4%B8%80349%E5%B7%B7&routeId=65fab3f3d8d36e9688b82fb9"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6851441340"
+reviewed = "2026-12-04"
+city_timetable_sha256 = "75d0965c97669b031e210c61a0242aa05fff903fdb4944586bd4cabfcecb6215"
+reviewed_visits = [
+  "65f15b315e1fc1c5020f6861", "65f15b315e1fc1c5020f6862",
+]
 
 [[area]]
 id = "hsinchu-city"
