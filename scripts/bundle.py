@@ -347,6 +347,8 @@ for area in areas:
             raise ValueError(f"Unknown tracking route in {area['id']}")
         nearby_bounds[area["schedule_source"]] = place_bounds(snapshot)
         if area.get("schedule_partial"):
+            area["mapped_schedule_districts"] = sorted({row["district"] for row in snapshot["records"]
+                                                       if row.get("district") and row.get("lat") is not None and row.get("lon") is not None})
             # Selected published routes cannot establish a district's service on other routes.
             found = {row["district"] for row in snapshot["records"] if row.get("district")}
             if found != set(area.get("schedule_districts", [])):

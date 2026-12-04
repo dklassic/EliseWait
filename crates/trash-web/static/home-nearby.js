@@ -196,7 +196,13 @@ export async function renderHomeNearby(container, guide, homeArea, date, point, 
   container.textContent = t("查詢收運班次…", "Finding pickups…");
   const feeds = [], requested = new Set();
   const localSources = [homeArea.schedule_source, homeArea.facilities_source].filter(Boolean);
-  const covered = localSources.some(id => !point || guide.nearby_bounds?.[id]?.length !== 0);
+  const covered = localSources.some(id => {
+    if (!point) return true;
+    if (id === homeArea.schedule_source && state.district && homeArea.mapped_schedule_districts) {
+      return homeArea.mapped_schedule_districts.includes(state.district);
+    }
+    return guide.nearby_bounds?.[id]?.length !== 0;
+  });
   let result, failed = false;
   const savedStops = full ? undefined : readSavedStops();
   const scope = {savedStops, homeAreaId: homeArea.id, district: state.district};
@@ -241,7 +247,7 @@ export async function renderHomeNearby(container, guide, homeArea, date, point, 
   const official = '<a href="' + url(homeArea.tracker_url) + '">' + t("官方清運查詢", "Official collection lookup") + '</a>';
   const localList = route("trucks", {area: homeArea.id, district: state.district, date});
   const coverage = !localSources.length ? t("本站尚無此縣市的站點班表。", "A timetable for this municipality is unavailable here.") :
-    !covered ? t("本地班表只有地址，請依站名查詢。", "The local timetable lists addresses. Browse stops by name.") +
+    !covered ? t("請依站名查詢當地清運班表。", "Find the local pickup timetable by stop name.") +
       ' <a href="' + esc(localList) + '">' + t("查看當地站點", "Browse local stops") + '</a>' : "";
   const walking = point ? `<details class="nearby-origin"><summary>${t("步行時間估算", "Walking time estimates")}</summary>
     <small data-origin></small> <button id="nearby-walk" type="button">${t("使用目前位置估算步行時間", "Use current location for walking times")}</button></details>` : "";
