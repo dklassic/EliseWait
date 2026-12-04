@@ -298,6 +298,8 @@ function applyRoute(event) {
   $("install-link").href = route("install", {district: state.district});
   $("credit-link").textContent = t("資料來源與授權", "Sources & licenses");
   $("credit-link").href = route("sources", {district: state.district});
+  $("repository-link").textContent = t("GitHub 原始碼", "GitHub repository");
+  $("repository-link").href = "https://github.com/" + (guide.repository || "dklassic/EliseWait");
   if (["home", "guide", "schedule"].includes(state.view)) showDatedView();
   else if (state.view === "saved-stops") disposeView = renderSavedStops($("saved-stops-page"), guide.areas);
   else if (state.view === "reminders") disposeView = renderReminderList($("reminders-page"), guide.areas);

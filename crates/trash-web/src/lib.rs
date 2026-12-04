@@ -80,6 +80,7 @@ pub fn mount() {
             <footer><div class="wrap">
                 <section aria-labelledby="install-link"><a id="install-link" href="#install"></a></section>
                 <a id="credit-link" href="#sources"></a>
+                <a id="repository-link"></a>
             </div></footer>
         }
     });
