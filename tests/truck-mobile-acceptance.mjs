@@ -51,6 +51,9 @@ async function audit() {
         }
         await waitFor(() => popup()?.querySelector(action), "stop popup action " + action);
         require(popup().textContent.includes(target.addr), "Popup belongs to a different stop");
+        const preview = popup().querySelector("[data-track-pickup]");
+        require(preview && new URLSearchParams(preview.hash.split("?")[1]).get("stop") === target.id,
+            "Popup did not link the selected visit");
         popup().querySelector(action).click();
     }
     await popupAction("[data-save]");

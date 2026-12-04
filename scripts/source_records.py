@@ -38,6 +38,10 @@ def source_uses(data, catalog):
     areas = registry["area"]
     area_ids = {area["name_zh"]: area["id"] for area in areas}
     for area in areas:
+        citations(area.get("assigned_trip"), area["id"], "calendars")
+        for operator in area.get("operator_services", []):
+            add(operator["url"], area["id"], "directory")
+            add(operator.get("source_url"), area["id"], "directory")
         for key in ("evidence_url", "guide_url", "lookup_url", "tracker_url", "authority_url", "clothing_bins_url"):
             add(area.get(key), area["id"], "directory")
     for directory in ("rules", "sorting-guides", "calendars", "stop-corrections", "bulky"):
@@ -54,6 +58,9 @@ def source_uses(data, catalog):
             snapshot = json.loads((data / "snapshots" / (entry["id"] + ".json")).read_text())
             for citation in snapshot["source_urls"]:
                 add(citation["url"], area, topic)
+        elif entry["weekly"] == "manual_snapshot" and entry["id"] in published:
+            for page in entry["resources"].values():
+                add(page, area, "calendars")
     return {url: {key: sorted(values) for key, values in record.items()}
             for url, record in sorted(uses.items())}
 

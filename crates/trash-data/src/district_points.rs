@@ -23,20 +23,20 @@ pub fn district_mismatches(area: &str, rows: &[Value]) -> Result<Vec<usize>> {
     // Cargo runs unit tests in the package directory. The CLI always reads the
     // registry and geometry from the working checkout, including portable builds.
     let script = if cfg!(test) {
-        "src/check-clothing-points.mjs"
+        "src/check-district-points.mjs"
     } else {
-        "crates/trash-data/src/check-clothing-points.mjs"
+        "crates/trash-data/src/check-district-points.mjs"
     };
     let output = Command::new("node")
         .arg(script)
         .arg(area)
         .stdin(input)
         .output()
-        .context("running Node to check clothing-bin coordinates")?;
+        .context("running Node to check published coordinates")?;
     ensure!(
         output.status.success(),
-        "clothing-bin boundary lookup failed: {}",
+        "district boundary lookup failed: {}",
         String::from_utf8_lossy(&output.stderr)
     );
-    serde_json::from_slice(&output.stdout).context("invalid clothing-bin boundary result")
+    serde_json::from_slice(&output.stdout).context("invalid district boundary result")
 }

@@ -28,14 +28,14 @@ reviewed = 2026-12-03
 
 [access.taichung_open]
 automated = "permitted"
-scope = "GET the JSON download linked by the city for the vehicle positions dataset."
+scope = "GET the city’s published JSON downloads for vehicle positions and the collection-point timetable."
 evidence = "https://opendata.taichung.gov.tw/develop-guide"
 hosts = ["newdatacenter.taichung.gov.tw"]
 reviewed = 2026-12-03
 
 [access.kaohsiung_open]
 automated = "permitted"
-scope = "GET the city's public JSON interface linked from its government open-data catalog entry. Its description gives a one-minute update interval."
+scope = "GET the public JSON resources linked from the city's catalog for licensed vehicle observations, stop arrival windows and Gushan stop timetables."
 evidence = "https://data.gov.tw/dataset/138256"
 guide = "https://data.gov.tw/faqs/1467"
 hosts = ["openapi.kcg.gov.tw"]
@@ -215,10 +215,12 @@ adapter = "taichung_positions"
 resources = { observations = "https://newdatacenter.taichung.gov.tw/api/v1/no-auth/resource.download?rid=c923ad20-2ec6-43b9-b3ab-54527e99f7bc" }
 
 [source.browser_live]
-status = "test_origin_only"
+status = "verified"
+verified_origin = "https://elise-wait.chosenconcept.workers.dev"
+allow_loopback = true
 resource = "observations"
-checked = 2026-12-03
-evidence = "Credentialless Chrome fetch from loopback read JSON rows with route, time, X and Y. Verify the deployed web origin before enabling."
+checked = 2026-12-04
+evidence = "Hosted Chrome read 662 observations on 4 December at 13:00 Taiwan time. Loopback Chrome also verified."
 min_interval_seconds = 600 # The catalog specifies a 10-minute update cadence.
 fallback_url = "https://cleaner.epb.taichung.gov.tw/"
 
@@ -235,10 +237,12 @@ adapter = "kaohsiung_positions"
 resources = { observations = "https://openapi.kcg.gov.tw/Api/Service/Get/aaf4ce4b-4ca8-43de-bfaf-6dc97e89cac0" }
 
 [source.browser_live]
-status = "test_origin_only"
+status = "verified"
+verified_origin = "https://elise-wait.chosenconcept.workers.dev"
+allow_loopback = true
 resource = "observations"
-checked = 2026-12-03
-evidence = "A credentialless Chrome fetch from loopback read the JSON feed. A GET with a loopback Origin also returned Access-Control-Allow-Origin: *. Verify the deployment origin before enabling."
+checked = 2026-12-04
+evidence = "Hosted Chrome read 28 timestamped positions on 4 December at 12:56 Taiwan time. Loopback Chrome also verified."
 min_interval_seconds = 60 # Dataset description says one minute. Its general metadata lists irregular updates.
 fallback_url = "https://kepbgps.kcg.gov.tw/"
 
@@ -297,7 +301,7 @@ reviewed = 2026-12-03
 automated = "unverified"
 scope = "Editors verify individual published route timetables. No current documented bulk download or recurring retrieval permission was established for the HTML route directory."
 evidence = "https://data.gov.tw/dataset/37256"
-hosts = []
+hosts = ["hwms.moenv.gov.tw"]
 reviewed = 2026-12-03
 
 [[source]]
@@ -386,10 +390,12 @@ adapter = "tainan_positions"
 resources = { observations = "https://soa.tainan.gov.tw/Api/Service/Get/2c8a70d5-06f2-4353-9e92-c40d33bcd969" }
 
 [source.browser_live]
-status = "test_origin_only"
+status = "verified"
+verified_origin = "https://elise-wait.chosenconcept.workers.dev"
+allow_loopback = true
 resource = "observations"
-checked = 2026-12-03
-evidence = "Chrome on loopback received credentialless HTTP 200 JSON with 97 vehicle observations, including a 2026-12-03 14:15 Taiwan timestamp. Production origin verification is pending."
+checked = 2026-12-04
+evidence = "Hosted Chrome read 31 observations on 4 December at 12:56 Taiwan time. Loopback Chrome also verified."
 min_interval_seconds = 300 # App polling interval; the publisher lists an irregular cadence.
 fallback_url = "https://clean.tnepb.gov.tw/"
 
@@ -642,3 +648,435 @@ access = "reviewed_bin_publications"
 reuse = "moenv_bin_map"
 weekly = "manual"
 adapter = "reviewed_clothing_bins"
+
+[[source]]
+id = "kaohsiung-gushan-stop-schedule"
+area = "高雄市"
+publisher = "高雄市政府環境保護局"
+title = "高雄市鼓山區垃圾清運路線及時間"
+catalog = "https://data.gov.tw/dataset/107056"
+access = "kaohsiung_open"
+reuse = "ogdl_v1"
+weekly = "snapshot"
+adapter = "kaohsiung_gushan_schedule"
+resources = { stops = "https://openapi.kcg.gov.tw/Api/Service/Get/89cdab3d-b395-46cc-a1d3-086b3f195e32" }
+
+[[source]]
+id = "kaohsiung-stop-estimates"
+area = "高雄市"
+publisher = "高雄市政府環境保護局"
+title = "垃圾車到點時間預估"
+catalog = "https://data.gov.tw/dataset/117726"
+access = "kaohsiung_open"
+reuse = "ogdl_v1"
+weekly = "disabled"
+adapter = "kaohsiung_estimates"
+resources = { estimates = "https://openapi.kcg.gov.tw/Api/Service/Get/14fe516d-ac62-4905-9325-70daae7616bd" }
+
+[source.browser_live]
+status = "verified"
+verified_origin = "https://elise-wait.chosenconcept.workers.dev"
+resource = "estimates"
+allow_loopback = true
+checked = 2026-12-04
+evidence = "Hosted Chrome at 12:56 and loopback Chrome at 13:20 on 4 December read 24,022 city arrival records. The city lists irregular updates."
+min_interval_seconds = 600
+fallback_url = "https://ksepb.kcg.gov.tw/WasteCollectionStatus"
+
+[access.hsinchu_city_stops]
+automated = "permitted"
+scope = "GET the stop timetable CSV designated by Hsinchu City EPB on the national open-data catalogue."
+evidence = "https://data.gov.tw/dataset/67582"
+hosts = ["7966.hccg.gov.tw"]
+reviewed = 2026-12-04
+
+[[source]]
+id = "hsinchu-city-stop-schedule"
+area = "新竹市"
+publisher = "新竹市環境保護局"
+title = "新竹市垃圾清運路線總表"
+catalog = "https://data.gov.tw/dataset/67582"
+access = "hsinchu_city_stops"
+reuse = "ogdl_v1"
+weekly = "snapshot"
+adapter = "hsinchu_city_schedule"
+resources = { stops = "https://7966.hccg.gov.tw/WEB/_IMP/API/CleanWeb/SummaryCsvForOpenData/City/hcc" }
+
+[[source]]
+id = "taichung-stop-schedule"
+area = "臺中市"
+publisher = "臺中市政府環境保護局"
+title = "臺中市定時定點垃圾收運地點"
+catalog = "https://data.gov.tw/dataset/84004"
+access = "taichung_open"
+reuse = "ogdl_v1"
+weekly = "snapshot"
+adapter = "taichung_schedule"
+resources = { stops = "https://newdatacenter.taichung.gov.tw/api/v1/no-auth/resource.download?rid=68d1a87f-7baa-4b50-8408-c36a3a7eda68" }
+
+# Locally reviewed Ministry timetables. Weekly updates never request these web pages.
+[reuse.reviewed_moenv_routes]
+license = "Creative Commons Attribution 4.0 International"
+terms = "https://creativecommons.org/licenses/by/4.0/"
+attribution = "環境部環境管理署、地方清潔隊，全國垃圾車清運路線查詢網。Selected stop names, times and days normalized from the original public timetables. Ministry declaration: https://www.moenv.gov.tw/announcement/publicdeclare/913.html"
+
+[[source]]
+id = "taoyuan-reviewed-stop-schedule"
+area = "桃園市"
+publisher = "環境部環境管理署、地方清潔隊"
+title = "桃園市已查核清運路線班表"
+catalog = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=ROUTE"
+access = "national_route_directory"
+reuse = "reviewed_moenv_routes"
+weekly = "manual_snapshot"
+adapter = "ministry_reviewed_schedule"
+[source.resources]
+H32020001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6231451204&ddsPageID=LINEINFO"
+H32420001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6611451666&ddsPageID=LINEINFO"
+H32520001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6091452028&ddsPageID=LINEINFO"
+H32620001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6731452159&ddsPageID=LINEINFO"
+H32720001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6971452335&ddsPageID=LINEINFO"
+H32820001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6971452430&ddsPageID=LINEINFO"
+H33020039 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6111452911&ddsPageID=LINEINFO"
+H33320001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6471452985&ddsPageID=LINEINFO"
+H33420001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6611453161&ddsPageID=LINEINFO"
+H33520001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6111453416&ddsPageID=LINEINFO"
+H33620005 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6731453559&ddsPageID=LINEINFO"
+H33720001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6111453616&ddsPageID=LINEINFO"
+H33820001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6971453735&ddsPageID=LINEINFO"
+
+[[source]]
+id = "chiayi-city-reviewed-stop-schedule"
+area = "嘉義市"
+publisher = "環境部環境管理署、地方清潔隊"
+title = "嘉義市已查核清運路線班表"
+catalog = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=ROUTE"
+access = "national_route_directory"
+reuse = "reviewed_moenv_routes"
+weekly = "manual_snapshot"
+adapter = "ministry_reviewed_schedule"
+[source.resources]
+II20027 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6731345156&ddsPageID=LINEINFO"
+II20033 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6851403047&ddsPageID=LINEINFO"
+
+[[source]]
+id = "hsinchu-county-reviewed-stop-schedule"
+area = "新竹縣"
+publisher = "環境部環境管理署、地方清潔隊"
+title = "新竹縣已查核清運路線班表"
+catalog = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=ROUTE"
+access = "national_route_directory"
+reuse = "reviewed_moenv_routes"
+weekly = "manual_snapshot"
+adapter = "ministry_reviewed_schedule"
+[source.resources]
+J30220018 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6091449926"
+J30320016 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6231450204"
+J30420001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6471450385"
+J30520001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6851450547"
+J30620001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6351450597"
+J30720003 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6591450678"
+J30820001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6091450723"
+J31020001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6351450797"
+J31120003 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6231451004"
+J31220001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6971451030"
+J31320003 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6231451109"
+J31420001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6731451159"
+J31520001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6351451197"
+
+[[source]]
+id = "miaoli-reviewed-stop-schedule"
+area = "苗栗縣"
+publisher = "環境部環境管理署、地方清潔隊"
+title = "苗栗縣已查核清運路線班表"
+catalog = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=ROUTE"
+access = "national_route_directory"
+reuse = "reviewed_moenv_routes"
+weekly = "manual_snapshot"
+adapter = "ministry_reviewed_schedule"
+[source.resources]
+K35020002 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6971454030"
+K35110001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6591454078"
+K35230002 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6731454454"
+K35320001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6471454480"
+K35430001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6851454547"
+K35620001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6591454573"
+K35730009 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6591454678"
+K35820001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6091454723"
+K36020015 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6091454923"
+K36120003 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6611455066"
+K36220001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6231455109"
+K36330001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6091455123"
+K36430007 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6351455197"
+K36510008 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6731455254"
+K36620004 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6231455309"
+K36730003 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6731455359"
+K36820001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6091455428"
+K36920002 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6851455442"
+
+[[source]]
+id = "changhua-reviewed-stop-schedule"
+area = "彰化縣"
+publisher = "環境部環境管理署、地方清潔隊"
+title = "彰化縣已查核清運路線班表"
+catalog = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=ROUTE"
+access = "national_route_directory"
+reuse = "reviewed_moenv_routes"
+weekly = "manual_snapshot"
+adapter = "ministry_reviewed_schedule"
+[source.resources]
+N50220001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6111460213&ddsPageID=LINEINFO"
+N50320001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6611460263&ddsPageID=LINEINFO"
+N50410001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6091460625&ddsPageID=LINEINFO"
+N50520001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6091460825&ddsPageID=LINEINFO"
+N50620004 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6231461001&ddsPageID=LINEINFO"
+N50710001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6591461075&ddsPageID=LINEINFO"
+N50920001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6971461332&ddsPageID=LINEINFO"
+N51120001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6111461613&ddsPageID=LINEINFO"
+N51220001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6611461768&ddsPageID=LINEINFO"
+N51320001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6351461899&ddsPageID=LINEINFO"
+N51520001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6231462001&ddsPageID=LINEINFO"
+N51620002 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6591462075&ddsPageID=LINEINFO"
+N52020001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6351462194&ddsPageID=LINEINFO"
+N52220002 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6731462356&ddsPageID=LINEINFO"
+N52320001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6091462425&ddsPageID=LINEINFO"
+N52420001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6351462594&ddsPageID=LINEINFO"
+N52530003 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6351462699&ddsPageID=LINEINFO"
+N52620013 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6851462744&ddsPageID=LINEINFO"
+N52730001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6091462825&ddsPageID=LINEINFO"
+N52820003 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6091462920&ddsPageID=LINEINFO"
+N53020009 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6611462968&ddsPageID=LINEINFO"
+N52120001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6591462275&ddsPageID=LINEINFO"
+N50810106 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6611488067&ddsPageID=LINEINFO"
+N51000014 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6851461544&ddsPageID=LINEINFO"
+N51420001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6851461944&ddsPageID=LINEINFO"
+
+[[source]]
+id = "nantou-reviewed-stop-schedule"
+area = "南投縣"
+publisher = "環境部環境管理署、地方清潔隊"
+title = "南投縣已查核清運路線班表"
+catalog = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=ROUTE"
+access = "national_route_directory"
+reuse = "reviewed_moenv_routes"
+weekly = "manual_snapshot"
+adapter = "ministry_reviewed_schedule"
+[source.resources]
+M54120001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6471463182&ddsPageID=LINEINFO"
+M54420001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6971463437&ddsPageID=LINEINFO"
+M54630002 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6591463570&ddsPageID=LINEINFO"
+M55120001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6591463675&ddsPageID=LINEINFO"
+M55210001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6731463756&ddsPageID=LINEINFO"
+M55320002 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6231463801&ddsPageID=LINEINFO"
+M55520002 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6471463887&ddsPageID=LINEINFO"
+M55630001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6351463899&ddsPageID=LINEINFO"
+M55720011 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6731487655&ddsPageID=LINEINFO"
+M54220001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6111386811&ddsPageID=LINEINFO"
+M54020001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6351092696&ddsPageID=LINEINFO"
+
+[[source]]
+id = "yunlin-reviewed-stop-schedule"
+area = "雲林縣"
+publisher = "環境部環境管理署、地方清潔隊"
+title = "雲林縣已查核清運路線班表"
+catalog = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=ROUTE"
+access = "national_route_directory"
+reuse = "reviewed_moenv_routes"
+weekly = "manual_snapshot"
+adapter = "ministry_reviewed_schedule"
+[source.resources]
+P63120001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6731465556&ddsPageID=LINEINFO"
+P63220001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6971465637&ddsPageID=LINEINFO"
+P63320001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6971465732&ddsPageID=LINEINFO"
+P63420002 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6471465782&ddsPageID=LINEINFO"
+P63520001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6111465813&ddsPageID=LINEINFO"
+P63620002 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6591465875&ddsPageID=LINEINFO"
+P63720001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6111465918&ddsPageID=LINEINFO"
+P63820012 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6231466001&ddsPageID=LINEINFO"
+P64320001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6091466225&ddsPageID=LINEINFO"
+P64620001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6731466251&ddsPageID=LINEINFO"
+P64720002 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6611466368&ddsPageID=LINEINFO"
+P64920001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6111466518&ddsPageID=LINEINFO"
+P65220002 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6731466756&ddsPageID=LINEINFO"
+P65420001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6351466899&ddsPageID=LINEINFO"
+P65520001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6591466970&ddsPageID=LINEINFO"
+
+[[source]]
+id = "chiayi-county-reviewed-stop-schedule"
+area = "嘉義縣"
+publisher = "環境部環境管理署、地方清潔隊"
+title = "嘉義縣已查核清運路線班表"
+catalog = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=ROUTE"
+access = "national_route_directory"
+reuse = "reviewed_moenv_routes"
+weekly = "manual_snapshot"
+adapter = "ministry_reviewed_schedule"
+[source.resources]
+Q60220001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6731464051&ddsPageID=LINEINFO"
+Q60320022 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6591464170&ddsPageID=LINEINFO"
+Q60420001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6731464251&ddsPageID=LINEINFO"
+Q60510001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6611464368&ddsPageID=LINEINFO"
+Q60620001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6111464413&ddsPageID=LINEINFO"
+Q60720001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6231464506&ddsPageID=LINEINFO"
+Q61120002 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6851464649&ddsPageID=LINEINFO"
+Q61420002 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6091464825&ddsPageID=LINEINFO"
+Q61520001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6111464918&ddsPageID=LINEINFO"
+Q61620001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6611464968&ddsPageID=LINEINFO"
+Q62320001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6231465306&ddsPageID=LINEINFO"
+Q62420001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6731465356&ddsPageID=LINEINFO"
+Q62520001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6091465425&ddsPageID=LINEINFO"
+Q62110017 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6091217923&ddsPageID=LINEINFO"
+Q61210007 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6591305877&ddsPageID=LINEINFO"
+Q60820004 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6611094060&ddsPageID=LINEINFO"
+Q61320004 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6851388342&ddsPageID=LINEINFO"
+Q62220002 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6851388742&ddsPageID=LINEINFO"
+
+[[source]]
+id = "pingtung-reviewed-stop-schedule"
+area = "屏東縣"
+publisher = "環境部環境管理署、地方清潔隊"
+title = "屏東縣已查核清運路線班表"
+catalog = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=ROUTE"
+access = "national_route_directory"
+reuse = "reviewed_moenv_routes"
+weekly = "manual_snapshot"
+adapter = "ministry_reviewed_schedule"
+[source.resources]
+T90020001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6591475672"
+T90120001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6471475884"
+T90220001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6111475915"
+T90320001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6851475941"
+T90420001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6731476058"
+T90520005 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6731476153"
+T90620001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6591476177"
+T90720001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6731476258"
+T90820001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6231476303"
+T90920001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6351476391"
+T91120001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6091476422"
+T91220001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6091476527"
+T91320001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6471476589"
+T92020001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6971476634"
+T92120001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6091476822"
+T92220001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6731476858"
+T92320001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6351476896"
+T92420001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6971476939"
+T92520001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6611477060"
+T92620001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6351477096"
+T92720001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6111477115"
+T92820001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6591477177"
+T92920001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6731477258"
+T93120001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6591477272"
+T93220001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6731477353"
+T94020001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6091477422"
+T94120001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6471477484"
+T94220001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6111477515"
+T94320001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6971477539"
+T94420001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6731477553"
+T94520001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6351477591"
+T94620001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6591477672"
+T94720001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6091477727"
+
+[[source]]
+id = "taitung-reviewed-stop-schedule"
+area = "臺東縣"
+publisher = "環境部環境管理署、地方清潔隊"
+title = "臺東縣已查核清運路線班表"
+catalog = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=ROUTE"
+access = "national_route_directory"
+reuse = "reviewed_moenv_routes"
+weekly = "manual_snapshot"
+adapter = "ministry_reviewed_schedule"
+[source.resources]
+V95020005 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6611477765"
+V95110002 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6971477939"
+V95220004 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6731477953"
+V95320001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6591477977"
+V95420001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6111478010"
+V95520001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6591478072"
+V95620001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6851478141"
+V95720001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6471478189"
+V95820001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6111478210"
+V95930001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6611478260"
+V96120001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6851478341"
+V96220001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6471478389"
+V96320001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6851478446"
+V96410002 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6591478472"
+V96520001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6111478515"
+V96620001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6091478527"
+
+[[source]]
+id = "hualien-reviewed-stop-schedule"
+area = "花蓮縣"
+publisher = "環境部環境管理署、地方清潔隊"
+title = "花蓮縣已查核清運路線班表"
+catalog = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=ROUTE"
+access = "national_route_directory"
+reuse = "reviewed_moenv_routes"
+weekly = "manual_snapshot"
+adapter = "ministry_reviewed_schedule"
+[source.resources]
+U97020001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6611478565"
+U97120001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6231478703"
+U97220001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6731478753"
+U97320001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6351478896"
+U97420004 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6091479022"
+U97520001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6731479058"
+U97620001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6851479141"
+U97720001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6611479165"
+U97820001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6471479189"
+U97920001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6111479210"
+U98120001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6851479246"
+U98220001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6111479315"
+U98310001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6971479339"
+
+[[source]]
+id = "penghu-reviewed-stop-schedule"
+area = "澎湖縣"
+publisher = "環境部環境管理署、地方清潔隊"
+title = "澎湖縣已查核清運路線班表"
+catalog = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=ROUTE"
+access = "national_route_directory"
+reuse = "reviewed_moenv_routes"
+weekly = "manual_snapshot"
+adapter = "ministry_reviewed_schedule"
+[source.resources]
+X88020001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6351475096"
+X88120001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6611475165"
+X88210002 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6351475191"
+X88320002 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6111475210"
+X88410001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6971475234"
+X88510001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6351475296"
+
+[[source]]
+id = "kinmen-reviewed-stop-schedule"
+area = "金門縣"
+publisher = "環境部環境管理署、地方清潔隊"
+title = "金門縣已查核清運路線班表"
+catalog = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=ROUTE"
+access = "national_route_directory"
+reuse = "reviewed_moenv_routes"
+weekly = "manual_snapshot"
+adapter = "ministry_reviewed_schedule"
+[source.resources]
+W89020001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6971475339"
+W89120001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6591475377"
+W89220001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6111475410"
+W89320001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6731475458"
+W89420001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6111475515"
+W89610001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6851475541"
+
+[[source]]
+id = "lienchiang-reviewed-stop-schedule"
+area = "連江縣"
+publisher = "環境部環境管理署、地方清潔隊"
+title = "連江縣已查核清運路線班表"
+catalog = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=ROUTE"
+access = "national_route_directory"
+reuse = "reviewed_moenv_routes"
+weekly = "manual_snapshot"
+adapter = "ministry_reviewed_schedule"
+[source.resources]
+Z20920001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6971441633"
+Z21020001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6471441683"
+Z21120001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6971441738"
+Z21220001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6851441740"

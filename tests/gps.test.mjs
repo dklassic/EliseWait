@@ -77,6 +77,9 @@ test("browser polling requires a known adapter, permitted HTTPS host, cadence an
   assert.equal(permitted(taichung, deployed), false);
   const verified = {...taichung, status: "verified", verified_origin: deployed.origin};
   assert.ok(permitted(verified, deployed));
+  assert.equal(permitted(verified, loopback), false);
+  assert.ok(permitted({...verified, allow_loopback: true}, loopback));
+  assert.equal(permitted({...verified, allow_loopback: true}, new URL("http://127.0.0.1.example/")), false);
   assert.ok(permitted({...verified, verified_origin: deployed.origin + "/"}, deployed));
   assert.equal(permitted(verified, new URL("https://guide.example.org:3001/")), false);
   assert.equal(permitted(verified, new URL("https://guide.example.org.evil.test/")), false);
@@ -105,6 +108,10 @@ test("both observed municipal schemas parse Taiwan local time and keep the newes
     {id: "TEST-2", route: "34", address: "測試街", lat: 22.63, lon: 120.3, when: start}
   ]);
   assert.equal(observations(kh({...khRow, time: "2026-12-03T04:00:00.123Z"}), kaohsiung.adapter)[0].when, start + 123);
+  const conflicting = {...khRow, x: "120.31"};
+  assert.deepEqual(observations(kh(khRow, conflicting), kaohsiung.adapter), []);
+  const newer = {...conflicting, time: "2026-12-03T12:01:00"};
+  assert.equal(observations(kh(khRow, conflicting, newer), kaohsiung.adapter)[0].when, start + 60000);
 });
 
 test("Tainan’s municipal envelope supports credentialless foreground polling on the tested origin", () => {

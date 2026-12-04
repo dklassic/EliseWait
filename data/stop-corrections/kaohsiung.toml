@@ -1,0 +1,163 @@
+# Ministry route E80420007, positions 1–9. The municipal register separately identifies trip 1.
+
+[[stop]]
+id = "gushan-6af336837a911a97899b"
+addr = "九如四路1400號前"
+time = "16:05"
+stream = "garbage"
+days = [1, 2, 4, 5, 6]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=5975660537&ddsPageID=LINEINFO"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "gushan-6af336837a911a97899b"
+addr = "九如四路1400號前"
+time = "16:05"
+stream = "food"
+days = [1, 2, 4, 5, 6]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=5975660537&ddsPageID=LINEINFO"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "gushan-d8b1b5f25d6dd6a5dbf0"
+addr = "九如四路、翠華路397巷口(九如四路1650號)"
+time = "16:10"
+stream = "garbage"
+days = [1, 2, 4, 5, 6]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=5975660537&ddsPageID=LINEINFO"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "gushan-d8b1b5f25d6dd6a5dbf0"
+addr = "九如四路、翠華路397巷口(九如四路1650號)"
+time = "16:10"
+stream = "food"
+days = [1, 2, 4, 5, 6]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=5975660537&ddsPageID=LINEINFO"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "gushan-b60ebd54d868b46e810a"
+addr = "翠華路497巷11號前"
+time = "16:13"
+stream = "garbage"
+days = [1, 2, 4, 5, 6]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=5975660537&ddsPageID=LINEINFO"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "gushan-b60ebd54d868b46e810a"
+addr = "翠華路497巷11號前"
+time = "16:13"
+stream = "food"
+days = [1, 2, 4, 5, 6]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=5975660537&ddsPageID=LINEINFO"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "gushan-b08a6e10e67c5b0e2b7a"
+addr = "銘傳路24巷口(維多利亞大樓)銘傳路28號"
+time = "16:16"
+stream = "garbage"
+days = [1, 2, 4, 5, 6]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=5975660537&ddsPageID=LINEINFO"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "gushan-b08a6e10e67c5b0e2b7a"
+addr = "銘傳路24巷口(維多利亞大樓)銘傳路28號"
+time = "16:16"
+stream = "food"
+days = [1, 2, 4, 5, 6]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=5975660537&ddsPageID=LINEINFO"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "gushan-45011b1e09f0cbe1ef37"
+addr = "九如四路、銘傳路85巷4弄口(九如四路1761號)"
+time = "16:19"
+stream = "garbage"
+days = [1, 2, 4, 5, 6]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=5975660537&ddsPageID=LINEINFO"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "gushan-45011b1e09f0cbe1ef37"
+addr = "九如四路、銘傳路85巷4弄口(九如四路1761號)"
+time = "16:19"
+stream = "food"
+days = [1, 2, 4, 5, 6]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=5975660537&ddsPageID=LINEINFO"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "gushan-670bea7963b77fe675b2"
+addr = "九如四路口1339巷口(九如四路1337號)"
+time = "16:23"
+stream = "garbage"
+days = [1, 2, 4, 5, 6]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=5975660537&ddsPageID=LINEINFO"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "gushan-670bea7963b77fe675b2"
+addr = "九如四路口1339巷口(九如四路1337號)"
+time = "16:23"
+stream = "food"
+days = [1, 2, 4, 5, 6]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=5975660537&ddsPageID=LINEINFO"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "gushan-4caf9b7e64f8ab17d2e1"
+addr = "九如四路口1247巷口(九如四路1245號)"
+time = "16:25"
+stream = "garbage"
+days = [1, 2, 4, 5, 6]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=5975660537&ddsPageID=LINEINFO"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "gushan-4caf9b7e64f8ab17d2e1"
+addr = "九如四路口1247巷口(九如四路1245號)"
+time = "16:25"
+stream = "food"
+days = [1, 2, 4, 5, 6]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=5975660537&ddsPageID=LINEINFO"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "gushan-fc8e3b4c7f056cfbaa3e"
+addr = "吳鳳路、內惟路口(高雄農會)內惟路347號"
+time = "16:27"
+stream = "garbage"
+days = [1, 2, 4, 5, 6]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=5975660537&ddsPageID=LINEINFO"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "gushan-fc8e3b4c7f056cfbaa3e"
+addr = "吳鳳路、內惟路口(高雄農會)內惟路347號"
+time = "16:27"
+stream = "food"
+days = [1, 2, 4, 5, 6]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=5975660537&ddsPageID=LINEINFO"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "gushan-deccc361cd53aee28e05"
+addr = "新疆路90號(高雄廣播電台)前"
+time = "16:32"
+stream = "garbage"
+days = [1, 2, 4, 5, 6]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=5975660537&ddsPageID=LINEINFO"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "gushan-deccc361cd53aee28e05"
+addr = "新疆路90號(高雄廣播電台)前"
+time = "16:32"
+stream = "food"
+days = [1, 2, 4, 5, 6]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=5975660537&ddsPageID=LINEINFO"
+verified_from = 2026-12-04

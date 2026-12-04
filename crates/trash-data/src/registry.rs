@@ -108,6 +108,7 @@ impl Registry {
                 self.access[&source.access].automated.as_str(),
                 "unverified" | "permitted"
             ),
+            "manual_snapshot" => self.access[&source.access].automated != "withdrawn",
             "snapshot" => self.eligible(source),
             _ => false,
         }
@@ -160,7 +161,12 @@ impl Registry {
             ensure!(
                 matches!(
                     s.weekly.as_str(),
-                    "snapshot" | "health_check" | "release_check" | "manual" | "disabled"
+                    "snapshot"
+                        | "health_check"
+                        | "release_check"
+                        | "manual"
+                        | "manual_snapshot"
+                        | "disabled"
                 ),
                 "unknown weekly mode"
             );
@@ -171,6 +177,23 @@ impl Registry {
                 ensure!(
                     s.adapter == "reviewed_clothing_bins" && s.resources.is_empty() && s.browser_live.is_none(),
                     "manual inventory must use reviewed clothing-bin records without remote fetches"
+                );
+            }
+            ensure!(
+                (s.weekly == "manual_snapshot") == (s.adapter == "ministry_reviewed_schedule"),
+                "manual route snapshots require the reviewed Ministry adapter on {}",
+                s.id
+            );
+            if s.weekly == "manual_snapshot" {
+                ensure!(
+                    !s.resources.is_empty()
+                        && s.resources
+                            .keys()
+                            .all(|id| !id.is_empty()
+                                && id.bytes().all(|c| c.is_ascii_alphanumeric()))
+                        && s.resources.values().collect::<BTreeSet<_>>().len() == s.resources.len(),
+                    "expected one distinct reviewed route page per route code on {}",
+                    s.id
                 );
             }
             if self.eligible(s) {

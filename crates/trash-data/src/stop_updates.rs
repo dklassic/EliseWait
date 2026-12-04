@@ -18,9 +18,10 @@ struct Update {
     time: String,
     stream: String,
     days: Vec<u8>,
-    original_days: Vec<u8>,
+    original_days: Option<Vec<u8>>,
     source_url: String,
-    published: LocalDate,
+    published: Option<LocalDate>,
+    verified_from: Option<LocalDate>,
 }
 
 // Keep the reported values so a 304 response and a fresh download apply the same edits.
@@ -34,7 +35,11 @@ pub fn apply(records: &mut [Value], path: &Path) -> Result<()> {
                 matches!(entry.stream.as_str(), "garbage" | "recycling" | "food"),
                 "invalid stream"
             );
-            for days in [&entry.days, &entry.original_days] {
+            ensure!(
+                entry.published.is_some() != entry.verified_from.is_some(),
+                "expected one timetable date"
+            );
+            for days in std::iter::once(&entry.days).chain(entry.original_days.iter()) {
                 ensure!(
                     days.iter().all(|d| (1..=7).contains(d))
                         && days.windows(2).all(|p| p[0] < p[1]),
@@ -43,7 +48,7 @@ pub fn apply(records: &mut [Value], path: &Path) -> Result<()> {
                 );
             }
             ensure!(
-                entry.original_days != entry.days,
+                entry.original_days.as_ref() != Some(&entry.days),
                 "unchanged stop entry {}",
                 entry.id
             );
@@ -62,7 +67,13 @@ pub fn apply(records: &mut [Value], path: &Path) -> Result<()> {
             .remove("days_correction")
         {
             for (stream, correction) in prior.as_object().context("invalid stop correction")? {
-                row["days"][stream] = correction["original_days"].clone();
+                if correction["original_days"].is_null() {
+                    if let Some(days) = row["days"].as_object_mut() {
+                        days.remove(stream);
+                    }
+                } else {
+                    row["days"][stream] = correction["original_days"].clone();
+                }
             }
         }
         let Some(changes) = updates.remove(row["id"].as_str().context("missing stop id")?) else {
@@ -83,7 +94,15 @@ pub fn apply(records: &mut [Value], path: &Path) -> Result<()> {
                 change.id
             );
             row["days"][&stream] = json!(change.days);
-            row["days_correction"][&stream] = json!({"original_days":change.original_days,"source_url":change.source_url,"published":change.published.to_string()});
+            let mut evidence =
+                json!({"original_days":change.original_days,"source_url":change.source_url});
+            if let Some(date) = change.published {
+                evidence["published"] = date.to_string().into();
+            }
+            if let Some(date) = change.verified_from {
+                evidence["verified_from"] = date.to_string().into();
+            }
+            row["days_correction"][&stream] = evidence;
         }
     }
     ensure!(

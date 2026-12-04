@@ -1538,8 +1538,8 @@ title = "臺中市環境保護局｜臺中市定時定點垃圾收運地點"
 publisher_published = 2018-05-28
 publisher_updated = 2026-07-31
 date_basis = "catalog"
-app_updated = 2026-12-03
-app_checked = 2026-12-03
+app_updated = 2026-12-04
+app_checked = 2026-12-04
 
 [[source]]
 url = "https://data.kcg.gov.tw/DataSet/Detail/0510cbf6-e361-46db-a6dc-dc610ebefd88"
@@ -4767,5 +4767,117 @@ app_checked = 2026-12-04
 [[source]]
 url = "https://www.ylepb.gov.tw/form/index-1.asp?Parser=3,6,62,,,,1703,1092"
 title = "雲林縣環保局核准單位及設置名單"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://data.gov.tw/dataset/107056"
+title = "高雄市鼓山區垃圾清運路線及時間"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://data.gov.tw/dataset/117726"
+title = "高雄市垃圾車到點時間預估"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://www.tongluo.gov.tw/News_Content.aspx?n=9849&s=768062"
+title = "銅鑼鄉垃圾車動態"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://www.gup.com.tw/garbageMap/"
+title = "樂圾通鄉鎮市垃圾車地圖"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://www.zhubei.gov.tw/iframcirculatedview.php?circulated_id=7158&menu=28&typeid=815"
+title = "竹北市清潔車時刻表及大型家具清運"
+publisher = "新竹縣竹北市公所"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://linnei.yunlin.gov.tw/News_Content.aspx?n=5564&s=268163"
+title = "雲林縣垃圾清運資訊便民服務APP"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://www.taitungcity.gov.tw/archive/article/9/20230531154941.pdf"
+title = "臺東市清運e點通"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://www.hl.gov.tw/News_Content.aspx?n=32725&s=209159"
+title = "花蓮縣垃圾車動態服務"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://www.penghu.gov.tw/Cmakun/home.jsp?id=5"
+title = "馬公市垃圾車班表及定位服務"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://www.matsuerb.gov.tw/chhtml/news/4"
+title = "連江縣環境資源局清運班表"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=5975660537&ddsPageID=LINEINFO"
+title = "環境部收運班表｜鼓山區第三責任區 E80420007"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://data.gov.tw/dataset/67582"
+title = "新竹市垃圾清運路線總表"
+publisher_published = 2017-12-03
+publisher_updated = 2026-12-01
+date_basis = "catalog"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6591475672"
+title = "全國垃圾車清運路線查詢網－屏東縣屏東市T90020001清運班表"
+publisher = "環境部環境管理署、地方清潔隊"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6611477765"
+title = "全國垃圾車清運路線查詢網－臺東縣臺東市V95020005清運班表"
+publisher = "環境部環境管理署、地方清潔隊"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6351478896"
+title = "全國垃圾車清運路線查詢網－花蓮縣吉安鄉U97320001清運班表"
+publisher = "環境部環境管理署、地方清潔隊"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6731475458"
+title = "全國垃圾車清運路線查詢網－金門縣金城鎮W89320001清運班表"
+publisher = "環境部環境管理署、地方清潔隊"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://w3fs.tainan.gov.tw/001/Upload/159/relfile/17515/4025050/e12b5f92-6035-4211-bfc5-5ce6a8ffef61.pdf#page=5"
+title = "臺南市北區垃圾不落地清運服務準時準點一覽表（日間1，第一車次）"
+publisher = "臺南市政府環境保護局"
+publisher_published = 2026-02-05
 app_updated = 2026-12-04
 app_checked = 2026-12-04

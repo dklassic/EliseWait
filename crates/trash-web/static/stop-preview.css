@@ -1,0 +1,18 @@
+.pickup-preview {max-width: 62rem; margin: 0 auto;}
+.pickup-nav {display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .5rem;}
+.pickup-preview header {padding: 1.15rem 0 .85rem; background: transparent;}
+.pickup-preview header h1 {margin: .4rem 0; font-size: clamp(1.8rem, 4vw, 3rem); overflow-wrap: anywhere;}
+.pickup-preview section {margin-top: 1.5rem;}
+.pickup-preview .source-line {margin-top: 1.25rem;}
+.pickup-filters, .pickup-materials {display: flex; align-items: center; flex-wrap: wrap; gap: .6rem; margin: .7rem 0;}
+.pickup-filters label {display: flex; align-items: center; gap: .6rem; flex-wrap: wrap;}
+.pickup-materials [aria-current] {outline: 2px solid var(--green);}
+.pickup-time {display: grid; gap: .25rem; padding: .8rem 1rem; margin-top: .75rem; background: #f0f4ec; border-inline-start: 3px solid #34674e;}
+.pickup-time strong {font-size: 1.45rem; font-variant-numeric: tabular-nums;}
+.pickup-time.city-estimate {background: #fff4e6; border-color: #9c4b14;}
+.pickup-time.app-estimate {background: #eaf3f8; border-color: #366a83;}
+.pickup-order {padding-inline-start: 3.5rem; max-height: 18rem; overflow: auto;}
+.pickup-order li {padding: .4rem;}
+.pickup-order [aria-current] {background: #fff1e3; font-weight: bold;}
+.pickup-order time {font-variant-numeric: tabular-nums;}
+.pickup-preview .pickup-map {height: clamp(14rem, 35vh, 23rem);}

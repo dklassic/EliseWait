@@ -16,17 +16,17 @@ function observationTime(value) {
 
 const adapters = new Set(["taichung_positions", "kaohsiung_positions", "tainan_positions"]);
 
-export function permitted(feed, page = location) {
-  if (!adapters.has(feed?.adapter) || !Number.isSafeInteger(feed.min_interval_seconds) ||
+export function permitted(feed, page = location, supported = adapters) {
+  if (!supported.has(feed?.adapter) || !Number.isSafeInteger(feed.min_interval_seconds) ||
       feed.min_interval_seconds < 1 || !Array.isArray(feed.hosts)) return false;
   try {
     const endpoint = new URL(feed.url);
     if (endpoint.protocol !== "https:" || endpoint.username || endpoint.password ||
         endpoint.port || !feed.hosts.includes(endpoint.hostname)) return false;
-    if (feed.status === "test_origin_only") {
-      return ["http:", "https:"].includes(page.protocol) &&
-        ["localhost", "127.0.0.1", "[::1]"].includes(page.hostname);
-    }
+    const loopback = ["http:", "https:"].includes(page.protocol) &&
+      ["localhost", "127.0.0.1", "[::1]"].includes(page.hostname);
+    if (feed.status === "test_origin_only") return loopback;
+    if (feed.status === "verified" && feed.allow_loopback === true && loopback) return true;
     return feed.status === "verified" && page.protocol === "https:" &&
       (feed.verified_origin === page.origin || feed.verified_origin === page.origin + "/");
   } catch {
@@ -47,7 +47,7 @@ export function observations(payload, adapter) {
       (payload.errorCode === undefined || payload.errorCode === 0)) rows = payload.data;
   if (!Array.isArray(rows)) throw Error("Unrecognized municipal GPS response");
 
-  const vehicles = new Map();
+  const vehicles = new Map(), ambiguous = new Set();
   for (const row of rows) {
     if (!row || typeof row.car !== "string" || !row.car.trim()) continue;
     const lon = coordinate(adapter === "taichung_positions" ? row.X : row.x);
@@ -56,13 +56,14 @@ export function observations(payload, adapter) {
     if (!(lat >= 21 && lat <= 27 && lon >= 117 && lon <= 123) || !Number.isFinite(when)) continue;
     const id = row.car.trim();
     const prior = vehicles.get(id);
+    const route = String((adapter === "taichung_positions" ? row.lineid : row.linid) ?? "");
     if (!prior || when > prior.when) {
-      const route = adapter === "taichung_positions" ? row.lineid : row.linid;
-      vehicles.set(id, {id, route: String(route ?? ""), address: String(row.location ?? ""), lat, lon, when});
-    }
+      ambiguous.delete(id);
+      vehicles.set(id, {id, route, address: String(row.location ?? ""), lat, lon, when});
+    } else if (when === prior.when && (lat !== prior.lat || lon !== prior.lon || route !== prior.route)) ambiguous.add(id);
   }
   if (rows.length && !vehicles.size) throw Error("No valid vehicle records");
-  return [...vehicles.values()].sort((a, b) => b.when - a.when || a.id.localeCompare(b.id));
+  return [...vehicles.values()].filter(row => !ambiguous.has(row.id)).sort((a, b) => b.when - a.when || a.id.localeCompare(b.id));
 }
 
 export function freshObservation(row, intervalSeconds, now = Date.now()) {
@@ -75,7 +76,7 @@ function retryTime(value, now) {
 }
 
 // A map and list share this controller. Per-feed history and deadlines live only in this tab.
-export function createPoller(browser) {
+export function createPoller(browser, {decode = observations, supported = adapters, authorize = permitted} = {}) {
   const feeds = new Map();
   let current, listener, timer, flight;
   let pageActive = true;
@@ -91,7 +92,7 @@ export function createPoller(browser) {
   function wake() {
     browser.clearTimeout(timer);
     if (!listener || !pageActive) return;
-    if (!permitted(current, browser.location)) {
+    if (!authorize(current, browser.location, supported)) {
       listener({status: "unavailable", rows: []});
       return;
     }
@@ -131,9 +132,10 @@ export function createPoller(browser) {
           if (Number.isFinite(retry)) last.due = Math.max(last.due, retry);
           throw Error("Municipal feed HTTP " + response.status);
         }
-        const rows = observations(await response.json(), feed.adapter);
+        const rows = decode(await response.json(), feed.adapter);
         if (controller.signal.aborted) throw Error("Request interrupted");
-        Object.assign(last, {rows, status: "ok", received: browser.Date.now(), errors: 0});
+        Object.assign(last, {rows, status: "ok", started: now, received: browser.Date.now(),
+          responseDate: response.headers.get("Date"), responseAge: response.headers.get("Age"), errors: 0});
       } catch {
         if (flight?.controller !== controller) return;
         last.errors++;

@@ -1,11 +1,14 @@
 mod adapters;
 mod authored;
-mod clothing_bins;
+mod district_points;
 mod guide_items;
+mod gushan_stops;
+mod hsinchu_city_stops;
 mod keelung_stops;
 mod refresh;
 mod registry;
 mod stop_updates;
+mod taichung_stops;
 mod yilan_stops;
 
 use anyhow::{bail, ensure, Context, Result};
@@ -13,23 +16,9 @@ use registry::Registry;
 use serde_json::Value;
 use std::{env, fs, path::Path};
 
-fn checked_catalog(reg: &Registry, dir: &Path) -> Result<Value> {
-    let catalog = refresh::catalog(reg, dir)?;
-    let expected = reg
-        .source
-        .iter()
-        .filter(|s| reg.publishes_snapshot(s))
-        .count();
-    ensure!(
-        catalog["sources"].as_array().unwrap().len() == expected,
-        "one or more approved source snapshots missing"
-    );
-    Ok(catalog)
-}
-
 fn main() -> Result<()> {
     let args: Vec<String> = env::args().skip(1).collect();
-    let usage = "trash-data validate [GUIDE_BINDINGS_OUTPUT] | build-index [OUTPUT] | build-catalog | refresh --weekly [--report PATH]";
+    let usage = "trash-data catalog | build-catalog | validate [GUIDE_BINDINGS_OUTPUT] | build-index [OUTPUT] | refresh (--weekly | --source SNAPSHOT_ID) [--report PATH]";
     if args.is_empty() || args == ["--help"] || args == ["-h"] {
         println!("{usage}");
         return Ok(());
@@ -37,11 +26,15 @@ fn main() -> Result<()> {
     let reg = Registry::load(Path::new("data/sources.toml"))?;
     let snapshots = Path::new("data/snapshots");
     match args[0].as_str() {
+        "catalog" | "build-catalog" if args.len() == 1 => {
+            refresh::write_catalog(&reg, snapshots)?;
+            println!("Updated the catalogue from the local snapshots.");
+        }
         "validate" if args.len() <= 2 => {
             let tags = authored::TagCatalog::load()?;
             let index = authored::index(&tags)?;
             let bindings = authored::validate_rules(&reg, &index, &tags)?;
-            let catalog = checked_catalog(&reg, snapshots)?;
+            let catalog = refresh::complete_catalog(&reg, snapshots)?;
             let stored: Value = serde_json::from_slice(
                 &fs::read(snapshots.join("catalog.json")).context("missing snapshot catalog")?,
             )?;
@@ -59,13 +52,6 @@ fn main() -> Result<()> {
                 index.items().len()
             );
         }
-        "build-catalog" if args.len() == 1 => {
-            let catalog = checked_catalog(&reg, snapshots)?;
-            refresh::write(
-                &snapshots.join("catalog.json"),
-                &refresh::json_bytes(&catalog)?,
-            )?;
-        }
         "build-index" if args.len() <= 2 => {
             let path = Path::new(
                 args.get(1)
@@ -78,13 +64,28 @@ fn main() -> Result<()> {
             refresh::write(path, &bytes)?;
             println!("Built {} items at {}", index.items().len(), path.display());
         }
-        "refresh" if args.get(1).is_some_and(|a| a == "--weekly") => {
-            let report = match &args[2..] {
-                [] => Path::new("target/weekly-report.json"),
+        "refresh" => {
+            let (id, tail, default_report) = match &args[1..] {
+                [flag, tail @ ..] if flag == "--weekly" => {
+                    (None, tail, "target/weekly-report.json")
+                }
+                [flag, id, tail @ ..] if flag == "--source" => {
+                    ensure!(
+                        reg.source
+                            .iter()
+                            .any(|s| &s.id == id && s.weekly == "snapshot" && reg.eligible(s)),
+                        "expected a registered, enabled snapshot source"
+                    );
+                    (Some(id.as_str()), tail, "target/source-report.json")
+                }
+                _ => bail!("{usage}"),
+            };
+            let report = match tail {
+                [] => Path::new(default_report),
                 [flag, path] if flag == "--report" => Path::new(path),
                 _ => bail!("{usage}"),
             };
-            refresh::run(&reg, snapshots, report)?
+            refresh::run(&reg, snapshots, report, id)?
         }
         _ => bail!("{usage}"),
     }

@@ -232,7 +232,7 @@ async function audit() {
     await openEditor();
     input("24.9937, 121.3010");
     await save();
-    await until(() => result("ready") && get("home-nearby-results").textContent.includes("尚無此縣市"), "expanded results with the municipal coverage notice");
+    await until(() => result("ready") && get("home-nearby-results").querySelector("[data-nearby-coverage] a[href^='#trucks']"), "expanded results with the local address timetable");
     check(new URLSearchParams(get("area").hash.split("?")[1]).get("area") === "taoyuan" && stored().area === "taoyuan",
         "saving a house failed to update the dashboard municipality");
     const expandedNext = get("nearby-next")?.querySelector("[data-stop-id]");

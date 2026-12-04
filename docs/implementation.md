@@ -19,9 +19,19 @@ Verify each municipal live GPS feed from the exact production origin before enab
 | `trash-data` | Native CLI. `validate` checks local files, `build-index` produces deterministic artifacts, and `refresh --weekly` imports only eligible data from the registry. | The first two commands work from local fixtures. A weekly refresh can be replayed without duplicating records. |
 | `trash-api` | Axum service for nearby stops and facilities, local calendars, and published schedules. Use PostgreSQL/PostGIS for geographic lookups. | A failed or stale GPS feed still leaves the published schedule accessible. |
 
-Use a single Cargo workspace and commit its lockfile. Run `cargo test --workspace --locked` in GitHub Actions. Add a browser-target build and exercise the search fixtures in the compiled client. A GitHub release can carry the versioned web bundle and index. Deploy the API for geographic and calendar queries. Live GPS requests go from the browser to the publisher. [Cargo workspaces](https://doc.rust-lang.org/cargo/reference/workspaces.html) · [Leptos](https://book.leptos.dev/) · [Axum](https://docs.rs/axum/latest/axum/)
+Use a single Cargo workspace and commit its lockfile. Run `cargo test --workspace --locked` in GitHub Actions. Add a browser-target build and exercise the search fixtures in the compiled client. A GitHub release can carry the versioned web bundle and index. Deploy the API for geographic and calendar queries. The direct feeds run in the browser. A separate Worker connector serves the New Taipei trial. [Cargo workspaces](https://doc.rust-lang.org/cargo/reference/workspaces.html) · [Leptos](https://book.leptos.dev/) · [Axum](https://docs.rs/axum/latest/axum/)
 
 ## Browser GPS polling
+
+The selected-stop preview covers published visits in all 22 cities and counties. The rollout plan lists schedule scope and each operator’s next live-data dependency. Local maintainers can evaluate an app estimate against independent observations before publishing a route model. [Nationwide rollout and current coverage](truck-arrival-plan.md) · [Model evaluation](arrival-evaluation.md)
+
+For an editorial timetable update, save the verified Ministry route information page for each registered route in a local directory as `ROUTE_ID.html`. Register only the reviewed pages and their jurisdiction in `data/sources.toml` and `data/areas.toml`. Import the local files and verify the rebuilt catalog before release. Partial pages keep the original stop sequence and a partial-route marker. [Source registry](../data/sources.toml) · [Offline importer](../scripts/import-reviewed-routes.py)
+
+```sh
+python3 scripts/import-reviewed-routes.py ./reviewed-pages --source taoyuan-reviewed-stop-schedule --reviewed-at 2026-12-04T13:30:00+08:00
+cargo run --locked -p trash-data -- catalog
+cargo run --locked -p trash-data -- validate
+```
 
 The visible truck map and list share one poller per selected feed in the resident’s browser. The Rust/WebAssembly client uses a credentialless HTTPS GET directly to the publisher. It reads the response, joins vehicles to routes, and keeps the latest observations in memory. Filtering by proximity happens on the device. [Browser Fetch from Rust](https://wasm-bindgen.github.io/wasm-bindgen/examples/fetch.html)
 
@@ -59,7 +69,8 @@ The editable registry separates the **permission to make a request** from the **
 | Registry decision | Planned weekly behavior |
 | --- | --- |
 | Documented machine access + applicable reuse terms + `snapshot` | Fetch the named resources. The pilot includes Taipei’s two bin inventories, schedules, timed facilities, recycling categories, and New Taipei’s stop schedule. Both city portals document access for developers. [Taipei access](https://data.taipei/about/aboutus) · [New Taipei access](https://data.ntpc.gov.tw/faq/c0e463c5-f153-4608-b32c-7a8077a7c58a) · [OGDL attribution](https://data.gov.tw/license) |
-| Documented machine access + `health_check` | The weekly job samples New Taipei GPS once and publishes only diagnostic metadata for maintainers. The truck view gets its live observations exclusively through browser fetch. This source currently falls back to the official map. The catalog says two minutes, the developer guide says three and asks users planning large, frequent integrations to contact the platform. [GPS catalog](https://data.gov.tw/dataset/122972) · [Developer guide](https://data.ntpc.gov.tw/applications) |
+| Local editorial review + `manual_snapshot` | Validate registered public Ministry route tables offline. Missing pages and gaps in published stop order are marked partial. [Offline importer](../scripts/import-reviewed-routes.py) |
+| Documented machine access + `health_check` | The weekly job samples New Taipei GPS once and publishes only diagnostic metadata for maintainers. The New Taipei preview has a separate on-demand, same-origin Worker connector. Its bounded, server-side read of the official CSV needs a deployed-origin smoke test before public activation. The catalog says two minutes, the developer guide says three and asks users planning large, frequent integrations to contact the platform. [GPS catalog](https://data.gov.tw/dataset/122972) · [Developer guide](https://data.ntpc.gov.tw/applications) |
 | Permission unverified, denied, withdrawn or disabled | Skip the resource before making a request. Keep editorial citations available to readers. For CNS, a maintainer can pin and checksum a documented downloadable release for building the phonetic index. The registry leaves recurring retrieval disabled while its scope is unverified. [CNS download catalog](https://data.gov.tw/dataset/5961) |
 
 Any contributor may propose a registry change. Require maintainer review of endpoint and permission changes on the GitHub default branch. Keep source adapters in Rust and their selectable IDs in the registry. Unknown policies, missing evidence, unsupported adapters, or out-of-scope redirects fail validation. A policy withdrawal disables future pulls across all affected records and triggers a review of the terms for already published material.

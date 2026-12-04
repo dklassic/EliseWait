@@ -1,0 +1,28 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import {canReadNewTaipeiRoute, newTaipeiObservation} from "../crates/trash-web/static/new-taipei-live.js";
+
+const date = "2026-12-04", now = Date.parse(date + "T12:57:15+08:00");
+const stop = {lat: 25.0068, lon: 121.5227, time: "12:57"};
+const fix = {plate: "TEST-RELAY", lat: stop.lat, lon: stop.lon, observed_at: date + "T12:57:04+08:00"};
+const report = {retrieved_at: new Date(now).toISOString(), vehicles: [fix]};
+test("relay requires the selected route and an enabled, exact origin", () => {
+  const config = {status: "test_origin_only", routes: ["234078"], min_interval_seconds: 300};
+  const prod = new URL("https://example.tw/"), loopback = new URL("http://127.0.0.1:8080");
+  assert.ok(canReadNewTaipeiRoute(config, "234078", loopback));
+  assert.ok(!canReadNewTaipeiRoute(config, "234078", prod));
+  assert.ok(!canReadNewTaipeiRoute(config, "234079", loopback));
+  assert.ok(canReadNewTaipeiRoute({...config, status: "verified", verified_origin: prod.origin}, "234078", prod));
+  assert.ok(!canReadNewTaipeiRoute({...config, status: "verified", verified_origin: "https://elsewhere.tw"}, "234078", prod));
+});
+
+test("a New Taipei fix needs a fresh route response, a unique vehicle and spatial and temporal agreement", () => {
+  const show = (body, time = now, rows = [stop]) => newTaipeiObservation(body, date, rows, time);
+  assert.equal(show(report).id, "TEST-RELAY");
+  assert.equal(show(report, now + 300_000), null);
+  assert.equal(show({...report, vehicles: [fix, {...fix, plate: "SECOND"}]}), null);
+  assert.equal(show({...report, vehicles: [{...fix, observed_at: date + "T12:45:00+08:00"}]}), null);
+  assert.equal(show({...report, vehicles: [{...fix, observed_at: date + "T13:00:00+08:00"}]}), null);
+  assert.equal(show({...report, vehicles: [{...fix, lon: 121.40}]}), null);
+  assert.equal(show(report, now, [{...stop, time: "13:30"}]), null);
+});

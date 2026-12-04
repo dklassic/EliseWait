@@ -1,0 +1,50 @@
+import {pickupUrl} from "/stop-schedules.js";
+import {pickupServices} from "/pickup-services.js";
+
+const guide = await (await fetch("/data/guide.json")).json();
+const check = (condition, message) => { if (!condition) throw Error(message); };
+async function openVisit(area, row, date) {
+  location.hash = pickupUrl(area.id, row, date);
+  const deadline = performance.now() + 5000;
+  while (performance.now() < deadline) {
+    const panel = document.querySelector(".pickup-preview");
+    if (panel?.querySelector("h1")?.textContent === row.addr &&
+        panel.querySelector("[data-preview-date]")?.value === date &&
+        panel.querySelector("header")?.textContent.includes(row.route)) return panel;
+    await new Promise(resolve => setTimeout(resolve, 15));
+  }
+  throw Error("Could not open " + area.id + " visit " + row.id);
+}
+async function audit() {
+  let visited = 0, scoped = 0, operators = 0;
+  for (const area of guide.areas) {
+    check(area.schedule && area.schedule_source, "Missing timetable for " + area.id);
+    const snapshot = await (await fetch("/data/snapshots/" + area.schedule_source + ".json")).json();
+    const row = snapshot.records.find(r => r.days?.garbage?.length) || snapshot.records[0];
+    const day = row.days?.garbage?.[0] || 1;
+    const date = "2026-12-" + String(6 + day).padStart(2, "0");
+    const panel = await openVisit(area, row, date);
+    check(panel.querySelector(".pickup-time strong")?.textContent.includes(row.time), area.id + " published time missing");
+    check(!panel.querySelector(".city-estimate, .app-estimate"), area.id + " unverified future estimate");
+    const sourceLinks = [...panel.querySelectorAll(".source-line a")].map(a => a.href);
+    check(sourceLinks.includes(row.source_url || snapshot.catalog), area.id + " timetable citation missing");
+    const template = document.createElement("div");
+    template.innerHTML = pickupServices(guide, area);
+    check(template.querySelector(".pickup-services a.button").href === area.tracker_url, area.id + " wrong official lookup");
+    if (area.schedule_partial) {
+      check(!guide.daily_routes[area.id] && template.querySelector(".pickup-services p"), area.id + " scope ambiguous");
+      scoped++;
+    }
+    for (const operator of area.operator_services || []) {
+      for (const town of operator.districts) {
+        template.innerHTML = pickupServices(guide, area, town);
+        check(template.querySelector("a.button").href === operator.url, area.id + " wrong township lookup " + town);
+        operators++;
+      }
+    }
+    visited++;
+  }
+  return {visited, scoped, operators};
+}
+try { await fetch("/__result", {method: "POST", body: JSON.stringify(await audit())}); }
+catch (error) { await fetch("/__result", {method: "POST", body: JSON.stringify({error: String(error)})}); }

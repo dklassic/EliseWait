@@ -47,6 +47,13 @@ export function showSourceDirectory(container, areas) {
   const listing = container.querySelector("ul");
   const names = new Map(areas.map(area => [area.id, areaName(area)]));
   names.set("national", t("全國", "national"));
+  function snapshotLink(entry, shared) {
+    const area = areas.find(a => a.name_zh === entry.area);
+    const label = shared && area ? areaName(area) : t("檢視匯入檔案", "View imported file");
+    return `<small><a href="./data/snapshots/${encodeURIComponent(entry.snapshot)}">${esc(label)}</a> ·
+      ${esc(entry.release_year)} · ${entry.count} ${t("筆", "records")} · <a href="${url(entry.license_url)}">${esc(entry.license)}</a> ·
+      ${timestamp(t("本站匯入", "Snapshot imported"), "snapshot_imported", entry.snapshot_imported)}</small>`;
+  }
   function draw() {
     const term = query.value.trim().toLocaleLowerCase();
     const results = Object.entries(records).filter(([address, r]) => {
@@ -62,9 +69,8 @@ export function showSourceDirectory(container, areas) {
       ${sourceDates(address)}
       ${r.publisher_published || r.publisher_publication_month ? `<small>${timestamp(t("首次發布", "First published"), "publisher_published", r.publisher_published || r.publisher_publication_month)}</small>` : ""}
       ${r.license_url && !r.snapshot ? `<small>${r.layer ? esc(r.layer) + " · " : ""}<a href="${url(r.license_url)}">${esc(r.license)}</a></small>` : ""}
-      ${(r.snapshots || (r.snapshot ? [r] : [])).map(edition => `<small>${r.snapshots ? esc(areaName(areas.find(a => a.name_zh === edition.area))) + " · " : ""}${esc(edition.release_year)} · ${edition.count} ${t("筆", "records")} · <a href="${url(edition.license_url)}">${esc(edition.license)}</a></small>
-      <small>${timestamp(t("本站匯入", "Snapshot imported"), "snapshot_imported", edition.snapshot_imported)}</small>
-      <a class="meta" href="./data/snapshots/${encodeURIComponent(edition.snapshot)}">${t("檢視匯入檔案", "View imported file")}</a>`).join("")}
+      ${r.snapshot ? snapshotLink(r, false) : ""}
+      ${r.snapshots ? `<details><summary>${t("各地區匯入檔案", "Imported files by area")}</summary>${r.snapshots.map(entry => snapshotLink(entry, true)).join("")}</details>` : ""}
       ${r.publisher_date_checked && r.publisher_date_checked !== r.app_checked ? `<small>${timestamp(t("來源日期查核", "Publisher date checked"), "publisher_date_checked", r.publisher_date_checked)}</small>` : ""}</li>`).join("");
   }
   scope.onchange = draw;

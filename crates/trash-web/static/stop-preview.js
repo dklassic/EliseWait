@@ -1,0 +1,251 @@
+import { areaName, esc, exception, icon, local, route, t, today, url, weekday, weekdayLabel } from "./common.js";
+import { districtCalendar } from "./collection-days.js";
+import { eligible, loadPlaceSnapshot, pickupUrl } from "./stop-schedules.js";
+import { wasteLabel } from "./waste-types.js";
+import { watchGushanVisit } from "./gushan-live.js";
+import { watchNewTaipeiVisit } from "./new-taipei-live.js";
+import { tainanTrip, watchTainanVisit } from "./tainan-live.js";
+
+const materials = ["general", "recycling", "food"];
+const hasPoint = row => Number.isFinite(row.lat) && Number.isFinite(row.lon);
+const windowOf = (start, end) => start && end && start !== end ? start + "–" + end : start || "—";
+const localTime = ms => new Intl.DateTimeFormat("en-GB", {
+  timeZone: "Asia/Taipei", hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23",
+}).format(ms);
+
+function mapRoute(element, stops, selected, ordered) {
+  if (!globalThis.L || !stops.some(hasPoint)) {
+    element.hidden = true;
+    return {};
+  }
+  const map = L.map(element, {scrollWheelZoom: false, preferCanvas: true});
+  if (navigator.onLine) L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    maxZoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>',
+  }).addTo(map);
+  const bounds = L.latLngBounds([]);
+  if (ordered && selected.route_complete !== false) {
+    const segments = [[]];
+    for (const row of stops) {
+      if (hasPoint(row)) segments.at(-1).push([row.lat, row.lon]);
+      else if (segments.at(-1).length) segments.push([]);
+    }
+    L.polyline(segments.filter(s => s.length >= 2), {color: "#426b59", weight: 2, dashArray: "5 6", interactive: false}).addTo(map);
+  }
+  let selectedMarker;
+  for (const row of stops.filter(hasPoint)) {
+    const target = row.id === selected.id;
+    const point = [row.lat, row.lon];
+    bounds.extend(point);
+    const marker = L.circleMarker(point, {radius: target ? 9 : 4, color: target ? "#83340d" : "#24584a",
+      fillColor: target ? "#ffbd83" : "#cbe1cc", fillOpacity: 1, weight: 2})
+      .addTo(map).bindTooltip(esc(row.sequence + " · " + row.addr));
+    if (target) selectedMarker = marker;
+  }
+  selectedMarker?.bringToFront();
+  map.fitBounds(bounds, {padding: [18, 18], maxZoom: 16, animate: false});
+  let vehicleMarker;
+  return {
+    vehicle(fix) {
+      if (!fix) {
+        vehicleMarker?.remove();
+        vehicleMarker = undefined;
+        return;
+      }
+      const point = [fix.lat, fix.lon];
+      if (!vehicleMarker) vehicleMarker = L.marker(point, {icon: L.divIcon({
+        className: "tracker-marker tracker-vehicle", iconSize: [30, 30], html: icon("truck"),
+      })}).addTo(map);
+      else vehicleMarker.setLatLng(point);
+      vehicleMarker.bindTooltip(esc(fix.id + " · " + localTime(fix.when)));
+    },
+    close() { map.remove(); },
+  };
+}
+
+function stopMatches(row, selection) {
+  return row.id === selection.stop && (!selection.line || row.route_id === selection.line) &&
+    (!selection.seq || String(row.sequence) === selection.seq) && (!selection.at || row.time === selection.at) &&
+    (!selection.addr || row.addr === selection.addr);
+}
+
+export function showStopPreview(container, guide, area, selection) {
+  let disposed = false, stopMap, stopLive, midnight, windowEndTimer, selectedRow;
+  const {date, days} = selection;
+  const locationName = esc(areaName(area));
+  const back = `<a href="${esc(route("trucks", {area: area.id, district: selection.district, date, stream: selection.stream, days}))}">${t("返回垃圾車地圖", "Back to truck map")}</a>`;
+  const official = district => {
+    const operator = area.operator_services?.find(o => o.districts.includes(district));
+    return `<a href="${url(operator?.url || area.tracker_url)}">${operator ? esc(t(operator.zh, operator.en)) : t("官方清運查詢", "Official collection lookup")} ↗</a>`;
+  };
+  container.onclick = null;
+  container.innerHTML = `<section class="pickup-preview"><p>${back}</p><p role="status">${t("載入收運班次…", "Loading pickup…")}</p></section>`;
+  const panel = container.firstElementChild;
+  function resetLive() {
+    stopLive?.();
+    stopLive = undefined;
+    clearTimeout(midnight);
+    clearTimeout(windowEndTimer);
+    stopMap?.close?.();
+    stopMap = undefined;
+  }
+  function unavailable(message, retry = false) {
+    panel.innerHTML = `<p>${back}</p><h1>${t("收運班次", "Pickup preview")}</h1><p role="status">${message}</p><p>${[locationName, esc(selection.district), official(selection.district)].filter(Boolean).join(" · ")}</p>${retry ? `<button data-retry>${t("重試", "Retry")}</button>` : ""}`;
+    if (retry) panel.querySelector("[data-retry]").onclick = load;
+  }
+  async function load() {
+    if (!area.schedule_source) {
+      unavailable(t("此地區可透過官方網站查詢收運班次。", "Look up this area’s pickups through the local service."));
+      return;
+    }
+    let snapshot;
+    try { snapshot = await loadPlaceSnapshot(area.schedule_source); }
+    catch {
+      if (!disposed) unavailable(t("無法載入站點班表。", "The stop timetable could not be loaded."), true);
+      return;
+    }
+    if (disposed) return;
+    selectedRow = snapshot.records.find(row => stopMatches(row, selection));
+    if (!selectedRow) {
+      unavailable(t("目前的班表找不到這個班次，請重新選擇站點。", "This visit is missing from the current timetable. Select the stop again."));
+      return;
+    }
+    render(snapshot, selectedRow);
+  }
+  function render(snapshot, row) {
+    resetLive();
+    const calendar = guide.calendars[area.id];
+    const notice = exception(districtCalendar(calendar, row.district), date) || exception(calendar, date);
+    const reported = guide.daily_routes?.[area.id]?.reported_streams;
+    const itemDays = (days || "").split(",").filter(Boolean).map(Number);
+    const matches = (r, stream) => eligible(r, date, stream, itemDays, calendar, reported);
+    const pilot = area.arrival_routes?.includes(row.route_id) && !!area.arrivals_source;
+    const serviceDay = weekday(date);
+    const choices = materials.filter(key => matches(row, key));
+    const stream = selection.stream === "garbage" ? "general" : selection.stream || choices[0] || "";
+    const scheduled = matches(row, stream);
+    const allStops = snapshot.records.filter(r => r.route_id === row.route_id && r.run === row.run)
+      .sort((a, b) => a.sequence - b.sequence || a.time.localeCompare(b.time));
+    const tainan = area.assigned_trip && tainanTrip(area, row, allStops, date);
+    const tripStops = tainan?.stops || allStops;
+    const timedVisit = tainan?.stops.find(r => r.id === row.id) || row;
+    const shownStops = scheduled ? tripStops.filter(r => matches(r, stream)) : tripStops;
+    const onlinePilot = date === today() && !notice && pilot && choices.includes(stream) &&
+      (stream === "general" || stream === "recycling");
+    const ordered = row.route_order_known !== false;
+    const segment = row.visit_kind === "segment";
+    const mapLegend = [
+      hasPoint(row) ? t("橘色為選取站點。", "Orange marks your stop.") :
+        t("所選站點的座標待確認。", "The selected stop’s coordinates are unverified."),
+      ordered && row.route_complete !== false && shownStops.some((r, i) => i > 0 && hasPoint(r) && hasPoint(shownStops[i - 1]))
+        ? t("虛線示意班表站序。", "Dashed lines show scheduled stop order.") : "",
+    ].filter(Boolean).join(" ");
+    const routeHeading = shownStops.some(r => r.visit_kind === "segment") ? t("已公布的路線順序", "Published route sequence") :
+      row.route_complete === false ? t("本頁收錄的站點", "Published stops in this preview") :
+      scheduled ? t("本日班次站序", "Scheduled stop order for this date") : t("一般班表站序", "Regular timetable stop order");
+    const routeLabel = row.responsibility ? row.route : [row.route, row.run].filter(Boolean).join(" · ");
+    const schedule = windowOf(timedVisit.time, timedVisit.end_time);
+    const material = stream === "general" ? "garbage" : stream;
+    const correction = row.days_correction?.[material];
+    const dayRecord = correction && date < (correction.published || correction.verified_from)
+      ? correction.original_days : row.days?.[material];
+    const available = scheduled ? "" : dayRecord?.length && !dayRecord.includes(serviceDay)
+      ? t("此日期未排定此類收運。", "This collection type is outside its published schedule on this date.")
+      : t("此日期的收運班次尚未確認。", "Service on this date is unconfirmed for this pickup.");
+    const title = notice ? t("收運異動", "Service change") : scheduled ? (segment ? t("預定行經", "Scheduled passage") :
+      t("預定收運", "Scheduled pickup")) : t("班表所列時間", "Timetable window");
+    const timetable = `<div class="pickup-time"><span>${title}</span>${notice ? `<strong>${esc(local(notice.note))}</strong><a href="${url(notice.source_url)}">${t("官方公告", "Service notice")}</a>` :
+      `<strong>${esc(schedule)}</strong>${available ? `<small>${available}</small>` : ""}`}</div>`;
+    const options = choices.map(key => `<a class="button" href="${esc(pickupUrl(area.id, row, date, key, days))}" ${key === stream ? 'aria-current="true"' : ""}>${wasteLabel(key)}</a>`).join("");
+    const sources = new Map([[snapshot.catalog, snapshot.title || t("站點班表", "Stop timetable")]]);
+    if (row.source_url) sources.set(row.source_url, t("官方路線班表", "Official route timetable"));
+    if (tainan) sources.set(tainan.source_url, t("市府班次與車輛表", "City trip and vehicle assignment"));
+    for (const correction of Object.values(row.days_correction || {}))
+      sources.set(correction.source_url, t("收運日依據", "Verified service days"));
+    const links = [...sources].filter(([href]) => href).map(([href, label]) => `<a href="${url(href)}">${esc(label)}</a>`);
+    const list = shownStops.map(r => `<li value="${esc(r.sequence)}"${r.id === row.id ? ' aria-current="step"' : ""}><a href="${esc(pickupUrl(area.id, r, date, stream, days))}"><time>${esc(windowOf(r.time, r.end_time))}</time> ${esc(r.addr)}</a></li>`).join("");
+    const sequenceLabel = segment ? t(`第 ${row.sequence} 個路段`, `Segment ${row.sequence}`) : t(`第 ${row.sequence} 站`, `Stop ${row.sequence}`);
+    panel.innerHTML = `<div class="pickup-nav">${back}<button data-copy-pickup>${t("複製班次連結", "Copy pickup link")}</button></div><div data-share-feedback role="status"></div><header><span class="eyebrow">${[locationName, esc(row.district)].filter(Boolean).join(" · ")}</span><h1>${esc(row.addr)}</h1><p>${esc(routeLabel)}${ordered ? " · " + esc(sequenceLabel) : ""}</p></header>
+      <div class="pickup-filters"><label>${t("收運日期（臺灣時間）", "Service date (Taiwan time)")}<input data-preview-date type="date" value="${esc(date)}"></label><span>${weekdayLabel(serviceDay)}</span></div>
+      ${options || stream ? `<div class="pickup-materials" aria-label="${t("收運類型", "Collection type")}">${options}${stream && !choices.includes(stream) ? wasteLabel(stream) : ""}</div>` : ""}
+      ${timetable}${segment ? `<p class="meta">${t("班表僅列行經這段路線的時間，各地點的抵達時間待確認。", "The published time applies to the whole segment. Arrival times at individual landmarks are unconfirmed.")}</p>` : ""}<p data-preview-elapsed class="meta" hidden></p><div data-preview-live role="status"></div>
+      <section>${ordered ? `<h2>${routeHeading}</h2>` : ""}
+      <div class="map pickup-map" aria-label="${t("路線站點與選取站點", "Route stops and selected stop")}"></div>
+      <p class="meta">${shownStops.some(hasPoint) ? mapLegend :
+        segment ? t("此班表未提供路段座標。", "The timetable does not supply segment coordinates.") :
+        t("此班表未提供站點座標。", "The timetable does not supply stop coordinates.")}</p>
+      ${ordered ? `<ol class="pickup-order">${list}</ol>` : ""}</section><p class="source-line">${[...links, official(row.district)].join(" · ")}</p>`;
+    panel.querySelector("[data-preview-date]").onchange = e => {
+      if (e.target.validity.valid && e.target.value) location.hash = pickupUrl(area.id, row, e.target.value, stream, days);
+    };
+    panel.querySelector("[data-copy-pickup]").onclick = async () => {
+      const feedback = panel.querySelector("[data-share-feedback]");
+      const href = new URL(pickupUrl(area.id, row, date, stream, days), location.href).href;
+      try {
+        await navigator.clipboard.writeText(href);
+        feedback.textContent = t("已複製班次連結。", "Pickup link copied.");
+      } catch {
+        feedback.innerHTML = `<label>${t("複製此連結", "Copy this link")}<input type="text" readonly value="${esc(href)}"></label>`;
+        feedback.querySelector("input").select();
+      }
+    };
+    const live = panel.querySelector("[data-preview-live]");
+    stopMap = mapRoute(panel.querySelector(".pickup-map"), shownStops, row, ordered);
+    const elapsed = panel.querySelector("[data-preview-elapsed]");
+    if (scheduled && !notice && /^(?:[01]\d|2[0-4]):[0-5]\d$/.test(timedVisit.end_time || timedVisit.time)) {
+      const [hour, minute] = (timedVisit.end_time || timedVisit.time).split(":").map(Number);
+      const delay = Date.parse(date + "T00:00:00+08:00") + (hour * 60 + minute + 1) * 60000 - Date.now();
+      const showElapsed = () => {
+        elapsed.hidden = false;
+        elapsed.textContent = segment ? t("已過班表時間，實際行經情況待確認。", "The scheduled time has passed. Actual passage is unconfirmed.") :
+          t("已過班表時間，實際抵達情況待確認。", "The scheduled time has passed. Actual arrival is unconfirmed.");
+      };
+      if (delay <= 0) showElapsed();
+      else if (delay <= 86400000) windowEndTimer = setTimeout(showElapsed, delay);
+    }
+    const offline = t("目前離線，顯示已載入的班表。", "Offline. Showing the downloaded timetable.");
+    const noPosition = t("這個班次目前沒有已確認的即時位置。", "No verified live position for this pickup.");
+    function refresh(info) {
+      if (disposed) return;
+      const {estimate, vehicle, progress, prediction} = info || {};
+      stopMap.vehicle?.(vehicle);
+      const cityTime = estimate ? `<div class="pickup-time city-estimate"><span>${t("市府預估抵達", "City arrival estimate")}</span><strong>${esc(windowOf(estimate.start, estimate.end))}</strong><small>${t("擷取時間", "Retrieved")} ${esc(localTime(estimate.received))} · <a href="${url(guide.live[area.arrivals_source]?.catalog)}">${t("市府預估資料", "City estimate source")}</a></small><small>${t("市府資料未附預估發布時間或班次日期。", "The city omits the prediction issue time and service date.")}</small></div>` : "";
+      const gpsTime = vehicle ? `<p>${icon("truck")} ${esc(vehicle.id)} · ${t("觀測時間", "GPS observation")} ${esc(localTime(vehicle.when))} · <a href="${url(guide.live[area.live_source || area.fallback_live_source]?.catalog)}">${t("市府車輛位置", "City GPS source")}</a></p>` : "";
+      const predicted = prediction ? `<div class="pickup-time app-estimate"><span>${t("本站預估抵達", "App-estimated arrival")}</span><strong>${esc(windowOf(prediction.start, prediction.end))}</strong><small>${t("依據車輛定位時間", "Based on GPS observation at")} ${esc(localTime(prediction.observed))}</small></div>` : "";
+      const position = progress ? `<p>${progress.passed ? t("最近位置已在所選站點之後。", "The most recent position is beyond this stop.") :
+        progress.remaining ? t(`依站序尚有 ${Number(progress.remaining)} 站`, `${Number(progress.remaining)} ${progress.remaining === 1 ? "stop" : "stops"} remaining by route order`) :
+        t("最近位置在所選站點附近。", "Last observed near your stop.")}</p>` : "";
+      const messages = {
+        loading: t("查詢市府資料中…", "Checking city reports…"),
+        offline, paused: t("即時更新已暫停。", "Live updates paused."),
+        failed: t("目前無法讀取市府回報。", "City reports are temporarily unavailable."),
+        ambiguous: t("市府回報無法確認是哪一班車。", "The city reports could match multiple visits."),
+      };
+      const text = !navigator.onLine ? offline : notice || date !== today() ? "" :
+        messages[info?.status] || (gpsTime ? "" : noPosition);
+      live.innerHTML = cityTime + predicted + gpsTime + position + (text ? `<p class="meta">${text}</p>` : "");
+    }
+    refresh();
+    if (onlinePilot) stopLive = watchGushanVisit({stop: row, routeStops: allStops, date, stream,
+      allowedRoutes: area.arrival_routes, gps: guide.live[area.live_source], arrivals: guide.live[area.arrivals_source]}, refresh);
+    else if (tainan && date === today() && scheduled && stream === "general" && !notice) {
+      stopLive = watchTainanVisit({trip: tainan, gps: guide.live[area.live_source], stop: row, date, stream}, refresh);
+    }
+    else if (area.id === "new-taipei" && area.route_relay?.routes?.includes(row.route_id) &&
+      date === today() && scheduled && stream === "general" && !notice) {
+      stopLive = watchNewTaipeiVisit({config: area.route_relay, date, stop: row, routeStops: shownStops, stream}, refresh);
+    }
+    // Reevaluate eligibility when Taiwan's service day changes in an open tab.
+    const now = Date.now(), taiwanDay = Math.floor((now + 8 * 3600000) / 86400000);
+    midnight = setTimeout(() => { if (!disposed) render(snapshot, row); }, (taiwanDay + 1) * 86400000 - 8 * 3600000 - now + 50);
+  }
+  function connectivity() { if (selectedRow && !disposed) void load(); }
+  window.addEventListener("offline", connectivity);
+  window.addEventListener("online", connectivity);
+  void load();
+  return () => {
+    disposed = true;
+    resetLive();
+    window.removeEventListener("offline", connectivity);
+    window.removeEventListener("online", connectivity);
+  };
+}

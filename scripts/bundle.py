@@ -213,6 +213,18 @@ def place_bounds(snapshot):
 daily_routes = {}
 nearby_bounds = {}
 for area in areas:
+    districts = {entry["name"] for entry in next(cal for cal in calendars if cal["area"] == area["id"]).get("district", [])}
+    for operator in area.get("operator_services", []):
+        if (not operator["districts"] or not set(operator["districts"]) <= districts or
+                not https_link(operator["url"]) or not operator["en"].strip() or not operator["zh"].strip()):
+            raise ValueError(f"Invalid pickup operator in {area['id']}")
+    if area.get("arrivals_source"):
+        feed = live.get(area["arrivals_source"])
+        if feed is None:
+            area.pop("arrivals_source")
+            area.pop("arrival_routes", None)
+        elif feed["adapter"] != "kaohsiung_estimates" or not area.get("arrival_routes"):
+            raise ValueError(f"Invalid stop estimate feed or pilot routes for {area['id']}")
     for feature in ("schedule", "bins", "facilities", "clothing_bins"):
         key = feature + "_source"
         if key in area and area[key] not in snapshot_ids:
@@ -220,14 +232,30 @@ for area in areas:
             area[feature] = False
     if area.get("live_source") not in live:
         area["live"] = False
+    if area.get("route_relay") and (not area.get("schedule") or area.get("fallback_live_source") not in live):
+        area.pop("route_relay")
     if area.get("facilities_source"):
         facility_id = area["facilities_source"]
         nearby_bounds[facility_id] = place_bounds(json.loads((output / (facility_id + ".json")).read_text()))
     if area.get("schedule") and area.get("schedule_source"):
         snapshot = json.loads((output / (area["schedule_source"] + ".json")).read_text())
+        enabled_routes = set(area.get("arrival_routes", [])) | set(area.get("route_relay", {}).get("routes", []))
+        if enabled_routes - {row["route_id"] for row in snapshot["records"]}:
+            raise ValueError(f"Unknown tracking route in {area['id']}")
         nearby_bounds[area["schedule_source"]] = place_bounds(snapshot)
+        if area.get("schedule_partial"):
+            # Selected published routes cannot establish a district's service on other routes.
+            found = {row["district"] for row in snapshot["records"] if row.get("district")}
+            if found != set(area.get("schedule_districts", [])):
+                raise ValueError(f"Reviewed route coverage mismatch for {area['id']}")
+            continue
         summary = route_weekdays(snapshot)
         if summary is not None:
+            if area.get("schedule_districts"):
+                if set(summary["districts"]) - set(area["schedule_districts"]):
+                    raise ValueError(f"Unexpected district in {area['schedule_source']}")
+                # A district import can refine that district's calendar only.
+                summary.pop("weekdays", None)
             directory = Path("data/bulky") / (area["id"] + ".toml")
             if directory.exists():
                 summary["district_names"] = {
@@ -238,6 +266,22 @@ for area in areas:
 
 for calendar in calendars:
     validate_calendar(calendar, area_ids)
+
+# The Worker consults this small release asset before requesting a municipal fleet.
+new_taipei = next(area for area in areas if area["id"] == "new-taipei")
+config = new_taipei.get("route_relay", {})
+source_id = new_taipei.get("fallback_live_source")
+feed = live.get(source_id)
+relay = {}
+if feed and config.get("status") in ("test_origin_only", "verified"):
+    source = next(source for source in sources["source"] if source["id"] == source_id)
+    if (feed["adapter"] != "new_taipei_positions" or source["reuse"] != "ogdl_v1"
+            or config.get("min_interval_seconds", 0) < 300 or not config.get("routes")
+            or any(not re.fullmatch(r"[0-9]{6}", route) for route in config["routes"])
+            or (config["status"] == "verified" and not https_link(config.get("verified_origin", "")))):
+        raise ValueError("Invalid New Taipei route relay configuration")
+    relay = {**config, "source": source_id, "url": feed["url"]}
+write(stage / "data/new-taipei-relay.json", relay)
 
 repository = os.getenv("GITHUB_REPOSITORY", "")
 if repository and not all(part.replace("-", "").replace("_", "").replace(".", "").isalnum()

@@ -55,15 +55,15 @@ The same 246 household items are searchable in all 22 cities and counties. Brows
 | Area | Integrated coverage |
 | --- | --- |
 | Taipei | 4,012 scheduled stop visits, 633 city-managed pedestrian-bin records, 130 venue-managed records, and 30 timed household drop-offs. |
-| New Taipei | 26,521 scheduled stop visits with stream-specific weekdays. The city’s live map opens separately because its feed rejected credentialless cross-origin reads from the tested browser origin. |
-| Hsinchu City | Regular curbside days, route-specific recycling groups and Sunday fixed-point collection. |
-| Tainan, Taichung and Kaohsiung | The truck page currently enables municipal GPS on loopback. A 4 December survey also confirmed that the deployed origin could read all three vehicle feeds and Kaohsiung’s stop arrival estimates. [Live progress and arrival at a selected stop](docs/municipal-feed-access.md#live-progress-and-arrival-at-a-selected-stop) |
+| New Taipei | 26,521 scheduled stop visits with stream-specific weekdays. The city’s live map is available. A separately tested local Worker pilot reads the published CSV for Yonghe route 234078. Hosted verification is pending. |
+| Hsinchu City | 3,406 address-based stop visits, plus route-specific recycling groups and Sunday fixed-point collection. |
+| Tainan, Taichung and Kaohsiung | The verified hosted origin and loopback can read municipal GPS. Gushan has a nine-stop pilot with city arrival windows. Tainan has a ten-visit morning garbage run with a published plate assignment. Taichung includes 38,268 address-based schedule windows. [Live progress and arrival at a selected stop](docs/municipal-feed-access.md#live-progress-and-arrival-at-a-selected-stop) |
 | Tainan, Keelung and Yilan | 14,190, 1,868 and 3,008 mapped stop visits, respectively. Choose “All dates” to browse even when the publisher omits material weekdays. |
-| All 22 cities and counties | Sourced household collection calendars and municipal sorting guidance. A named route or stop is identified when published days apply only there. Conflicting or missing days are marked unverified. |
+| All 22 cities and counties | Selected-stop previews cover 95,949 scheduled visits. Fourteen jurisdictions include selected Ministry routes. [Rollout and coverage by area](docs/truck-arrival-plan.md) · Sourced household collection calendars and municipal sorting guidance. A named route or stop is identified when published days apply only there. Conflicting or missing days are marked unverified. |
 
 [Municipal schedule survey and gaps](docs/collection-calendar-survey.md) · [Editable calendars](data/calendars)
 
-The browser requests vehicle GPS only while the truck page is visible and online. A last observed position carries its municipal timestamp. Stale fixes are labeled in the list and excluded from the current-position map. The browser keeps observations in memory. The server supplies static data, geographic searches and schedules. [Municipal access survey](docs/municipal-feed-access.md) · [Browser GPS policy and source permissions](data/sources.toml) · [API and optional PostGIS setup](crates/trash-api/README.md)
+The browser requests vehicle GPS only while the truck page is visible and online. A last observed position carries its municipal timestamp. Stale fixes are labeled in the list and excluded from the current-position map. The browser keeps observations in memory. The local New Taipei Worker pilot fetches city data on demand at most once per five minutes across viewers. Other supported live feeds go directly to the publisher. The Rust server supplies geographic searches and schedules. [Municipal access survey](docs/municipal-feed-access.md) · [Browser GPS policy and source permissions](data/sources.toml) · [API and optional PostGIS setup](crates/trash-api/README.md)
 
 ## Maintain the data
 

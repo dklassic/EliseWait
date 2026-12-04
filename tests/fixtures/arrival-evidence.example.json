@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "evidence_kind": "synthetic",
+  "snapshot_source": "kaohsiung-gushan-stop-schedule",
+  "area": "kaohsiung",
+  "route": "鼓山區-三-1",
+  "stream": "garbage",
+  "service_calendar_ref": "Example dispatch register. All references and arrival times below are illustrative.",
+  "service_dates": ["2026-11-30", "2026-12-01", "2026-12-03", "2026-12-04"],
+  "matching_defects": [],
+  "observations": [
+    {"date": "2026-11-30", "stop": "gushan-45011b1e09f0cbe1ef37", "anchor": "gushan-d8b1b5f25d6dd6a5dbf0", "observed": "16:12:35", "issued": "16:13:40", "anchor_ref": "example/run-1/dwell-2", "actual": "16:22:10", "truth_kind": "operator_stop_event", "truth_ref": "example/field-1/visit-5"},
+    {"date": "2026-12-01", "stop": "gushan-45011b1e09f0cbe1ef37", "anchor": "gushan-d8b1b5f25d6dd6a5dbf0", "observed": "16:13:15", "issued": "16:14:20", "anchor_ref": "example/run-2/dwell-2", "actual": "16:22:25", "truth_kind": "field_observation", "truth_ref": "example/field-2/visit-5"},
+    {"date": "2026-12-03", "stop": "gushan-45011b1e09f0cbe1ef37", "actual": "16:21:40", "truth_kind": "operator_stop_event", "truth_ref": "example/field-3/visit-5"},
+    {"date": "2026-12-04", "stop": "gushan-45011b1e09f0cbe1ef37", "anchor": "gushan-d8b1b5f25d6dd6a5dbf0", "observed": "16:14:05", "issued": "16:15:10", "anchor_ref": "example/run-4/dwell-2"}
+  ]
+}

@@ -1,4 +1,5 @@
 import {DurableObject} from "cloudflare:workers";
+import {NTPC_BASE, ntpcResponse, readNtpcRoute} from "./new-taipei.mjs";
 import {nextOccurrence, now, scheduledSpot, sendPush, validToken, validate} from "./reminders.mjs";
 
 const json = (body, status = 200) => Response.json(body, {status, headers: {"Cache-Control": "no-store"}});
@@ -26,6 +27,7 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     const path = url.pathname;
+    if (path.startsWith(NTPC_BASE)) return ntpcResponse(request, env);
     if (![base, base + "/cancel", base + "/key"].includes(path))
       return env.ASSETS.fetch(request);
     if (!env.VAPID) return json({error: "Push unavailable"}, 503);
@@ -112,5 +114,13 @@ export class PickupReminder extends DurableObject {
       job.pickup = nextOccurrence(job, now());
       return this.store(job, job.pickup - job.minutes * 60);
     });
+  }
+}
+
+// A single object coordinates all New Taipei routes and all foreground viewers.
+export class NewTaipeiFleet extends DurableObject {
+  cache = {};
+  route(id) {
+    return this.ctx.blockConcurrencyWhile(() => readNtpcRoute(this.cache, this.ctx.storage, id, fetch, Date.now));
   }
 }

@@ -32,6 +32,7 @@ import { renderSchedule } from "./schedule.js";
 import { showBulky } from "./bulky.js";
 import { itemPickupPlan, itemPickupSummary } from "./item-days.js";
 import { showPlaces, stopPlaces } from "./places.js";
+import { showStopPreview } from "./stop-preview.js";
 
 let guide,
   dictionary,
@@ -43,7 +44,7 @@ const change = (view, values = {}) => {
   location.hash = route(view, values);
 };
 const routeFields = [
-  "query", "item", "step", "category", "tag", "condition", "date", "stream", "days", "district", "village",
+  "query", "item", "step", "category", "tag", "condition", "date", "stream", "days", "district", "village", "stop", "line", "seq", "at", "addr",
 ];
 function context() {
   if (state.view === "home") return { district: state.district, pickups: readRoute().params.get("pickups") };
@@ -142,6 +143,8 @@ function showPicker(params) {
     const changedArea = editing && area !== selection.area;
     const returnView = changedArea && state.view === "trucks" && state.item ? "guide" : state.view;
     if (changedArea) for (const key of ["condition", "step", "days", "stream"]) next.delete(key);
+    if (changedArea || selection.district !== state.district)
+      for (const key of ["stop", "line", "seq", "at", "addr"]) next.delete(key);
     if (changedArea || selection.district !== state.district) next.delete("village");
     history.replaceState(null, "", "#" + returnView + "?" + next);
     applyRoute();
@@ -199,6 +202,7 @@ function showPicker(params) {
   $("location-title").focus();
 }
 
+let disposePreview;
 function applyRoute(event) {
   if (event?.type === "hashchange" && event.newURL !== location.href) return;
   const {path, params} = readRoute();
@@ -206,6 +210,7 @@ function applyRoute(event) {
   if (!editingPin) pinContext = undefined;
   const previousArea = state.area,
     previousView = state.view,
+    previousStop = state.stop,
     previousItem = state.item;
   const area = params.has("area") ? params.get("area") : savedArea();
   state.area = areaExists(area) ? area : "";
@@ -242,6 +247,8 @@ function applyRoute(event) {
     $("location-page").replaceChildren();
   }
   stopPlaces();
+  disposePreview?.();
+  disposePreview = undefined;
   clearTimeout(midnightTimer);
   const picking = editingPin || !state.area || params.get("location") === "choose";
   $("location-page").hidden = !picking;
@@ -258,6 +265,7 @@ function applyRoute(event) {
   const pageName = editingPin ? t("住家位置", "Home location") : picking ? t("選擇所在地", "Choose your location")
     : state.view === "sources" ? t("資料來源與授權", "Sources & licenses")
     : state.view === "bulky" ? t("大型廢棄物", "Bulky waste pickup")
+    : state.view === "trucks" && state.stop ? t("收運班次", "Pickup preview")
     : t(...views[state.view]);
   document.title = [pageName, state.area && areaName(city()), t("愛麗絲，小等一下！", "Elise, Wait!")].filter(Boolean).join(" · ");
   $("language").textContent = t("English", "繁中");
@@ -273,15 +281,17 @@ function applyRoute(event) {
   if (["home", "guide", "schedule"].includes(state.view)) showDatedView();
   else if (state.view === "bulky") showBulky(guide, city());
   else if (state.view === "sources") renderCredits();
+  else if (state.view === "trucks" && state.stop) disposePreview = showStopPreview($("places"), guide, city(), {...state});
   else showPlaces(guide, city());
   renderHeader();
-  if (previousView !== state.view) window.scrollTo(0, 0);
+  if (previousView !== state.view || (state.view === "trucks" && state.stop)) window.scrollTo(0, 0);
   if (event?.type === "hashchange") {
     if (state.view === "guide" && state.item !== previousItem && previousView === "guide") {
       const target = state.item ? $("answer").querySelector("h2") :
         $("guide").querySelector(`[data-item="${CSS.escape(previousItem)}"]`);
       (target || $("query")).focus();
-    } else if (state.view !== previousView) $("content").focus({preventScroll: true});
+    } else if (state.view !== previousView || (state.view === "trucks" && previousStop !== state.stop))
+      $("content").focus({preventScroll: true});
   }
 }
 let midnightTimer, renderedToday;

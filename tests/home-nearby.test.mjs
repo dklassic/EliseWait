@@ -86,8 +86,21 @@ test("carry-over periods are clipped to the civil day and follow the previous se
     row("tonight", 0, "23:50", {end_time: "24:10"})];
   const periods = guide => nearbyVisits(guide, [feed(rows)], date, home).visits.map(v => [v.row.id, v.time, v.end]);
   assert.deepEqual(periods({}), [["cross", "00:00", "00:10"], ["late", "00:11", "00:13"], ["tonight", "23:50", "24:00"]]);
+  assert.deepEqual(nearbyVisits({}, [feed(rows)], date, home).visits.map(v => v.serviceDate),
+    ["2026-12-07", "2026-12-07", "2026-12-08"]);
   const cancelMonday = {calendars: {local: {exception: [{dates: ["2026-12-07"], source_url: "https://example.tw/holiday"}]}}};
   assert.deepEqual(periods(cancelMonday), [["tonight", "23:50", "24:00"]]);
+});
+
+test("address-only saved stops and citywide timetable entries stay distinct from nearby coordinates", () => {
+  const stops = [row("first address", 20, "09:00", {lat: null, lon: null}),
+    row("second address", 25, "09:05", {lat: null, lon: null})];
+  const savedStops = new Map([[city.id, new Set([stops[1].id])]]);
+  const addresses = nearbyVisits({}, [feed(stops)], date, null, Infinity, {homeAreaId: city.id});
+  assert.equal(selectUpcoming(addresses.visits, 480).others.length, 1);
+  const withPin = nearbyVisits({}, [feed(stops)], date, home, Infinity, {homeAreaId: city.id, savedStops});
+  assert.deepEqual(withPin.visits.map(v => v.row.id), ["second address"]);
+  assert.equal(withPin.visits[0].meters, Infinity);
 });
 
 test("a published correction takes effect on its publication date, with district-specific exceptions", () => {

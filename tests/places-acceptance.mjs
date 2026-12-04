@@ -32,6 +32,8 @@ async function audit() {
     const first = displayed()[0];
     const savedId = first.querySelector("[data-save]").dataset.save;
     const savedAddress = first.querySelector("strong").textContent;
+    const savedPickup = first.querySelector("[data-track-pickup]").hash;
+    const pickupAddress = new URLSearchParams(savedPickup.split("?")[1]).get("addr");
     first.querySelector("[data-save]").click();
     get("saved").click();
     require(total() === 1 && displayed()[0].querySelector("strong").textContent === savedAddress, "saved filter did not show just the saved stop");
@@ -73,14 +75,15 @@ async function audit() {
     await waitFor(() => get("place-panel")?.textContent.includes("bin inventory unverified"), "uncovered bin inventory");
     const kinmen = guide.areas.find(a => a.id === "kinmen");
     require(get("place-panel").querySelector("a").href === kinmen.tracker_url && !get("listing"), "wrong city's bin guidance");
-    location.hash = "trucks?area=kinmen&lang=en";
-    await waitFor(() => get("place-panel")?.textContent.includes("timetable unverified"), "uncovered schedule");
-    require(!get("listing") && get("live-box").querySelector("a").href === kinmen.tracker_url, "wrong city's schedule");
+    location.hash = "trucks?area=kinmen&lang=en&district=&date=2026-12-04";
+    await waitFor(() => get("listing")?.querySelector("article") && get("area-place").textContent === "Kinmen County", "Kinmen route timetable");
+    require(displayed()[0].querySelector("[data-track-pickup]") && get("live-box").querySelector("a").href === kinmen.tracker_url,
+        "Kinmen lost its timetable preview or official tracker");
     location.hash = "guide?area=kinmen&lang=en&item=pet-bottle";
     await waitFor(() => !get("guide").hidden && get("answer")?.querySelector(".badge")?.textContent === "Recycling", "Kinmen PET ruling");
     require(get("answer").querySelector(".source-line a").hostname === "kepb.kinmen.gov.tw",
         "Kinmen bottle verdict lost its local evidence");
-    report.uncovered = kinmen.id;
+    report.partialSchedule = kinmen.id;
     location.hash = "guide?area=unknown-area&lang=en";
     await waitFor(() => get("location-form")?.getClientRects().length, "unknown municipality opens the location picker");
     require(!get("answer").getClientRects().length, "invalid area displayed another city’s answer");
@@ -145,6 +148,11 @@ async function audit() {
     await waitFor(() => doc().querySelector('#bulky-methods a[href="tel:+88635388406;ext=9"]'),
         "offline Hsinchu City phone registration and extension");
     report.offlineBulkyContacts = true;
+    frame.contentWindow.location.hash = savedPickup;
+    await waitFor(() => doc().querySelector(".pickup-preview h1")?.textContent === pickupAddress, "offline scheduled pickup");
+    require(doc().querySelector(".pickup-order [aria-current]")?.textContent.includes(pickupAddress),
+        "offline preview lost the selected visit");
+    report.offlinePickup = true;
     return report;
 }
 

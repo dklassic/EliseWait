@@ -1,7 +1,16 @@
-import { exception, json, readLocal, saveLocal, weekday } from "./common.js";
+import { esc, exception, json, readLocal, route, saveLocal, t, weekday } from "./common.js";
 import { dayPlan, districtCalendar } from "./collection-days.js";
 
 const loaded = new Map();
+
+export function pickupUrl(area, row, date, stream = "", days = "") {
+  return route("trucks", {area, district: row.district || "", date, stop: row.id, line: row.route_id,
+    seq: row.sequence, at: row.time, addr: row.addr, stream: stream === "garbage" ? "general" : stream, days});
+}
+
+export function trackPickupLink(area, row, date, stream, days) {
+  return `<a class="button" data-track-pickup href="${esc(pickupUrl(area, row, date, stream, days))}">${t("追蹤這班車", "Track this pickup")}</a>`;
+}
 
 // Existing browser favorites use one "area|stop" key per scheduled stop.
 export function readSavedStops() {
@@ -31,14 +40,21 @@ export function walkingDirections(row) {
 }
 
 export function loadPlaceSnapshot(id) {
-  if (!loaded.has(id))
+  if (!loaded.has(id)) {
+    const path = "./data/snapshots/" + id + ".json";
+    const worker = globalThis.navigator?.serviceWorker;
+    if (worker && !worker.controller) {
+      // A first visit can open a timetable before the installed worker can cache the request.
+      worker.addEventListener("controllerchange", () => { void fetch(path).catch(() => {}); }, {once: true});
+    }
     loaded.set(
       id,
-      json("./data/snapshots/" + id + ".json").catch((e) => {
+      json(path).catch((e) => {
         loaded.delete(id);
         throw e;
       }),
     );
+  }
   return loaded.get(id);
 }
 
@@ -101,7 +117,8 @@ export function eligible(r, date, stream, itemDays, cal, reportedStreams) {
     const streams = key ? [key] : Object.keys(r.days);
     return streams.some(material => {
       const correction = r.days_correction?.[material];
-      const days = correction && date < correction.published ? correction.original_days : r.days[material];
+      const effective = correction?.published || correction?.verified_from;
+      const days = effective && date < effective ? correction.original_days : r.days[material];
       return days?.includes(day);
     });
   }

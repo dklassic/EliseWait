@@ -34,6 +34,7 @@ clothing_bins_source = "new-taipei-clothing-bins"
 clothing_bins_url = "https://recycle.ntpc.gov.tw/Home/ClothesRecyclingBank"
 schedule_source = "new-taipei-stop-schedule"
 fallback_live_source = "new-taipei-truck-positions"
+route_relay = { routes = ["234078"], status = "test_origin_only", min_interval_seconds = 300, verified_origin = "" }
 name_en = "New Taipei City"
 name_zh = "新北市"
 guide_url = "https://recycle.ntpc.gov.tw/Article/Index/category16"
@@ -54,7 +55,10 @@ guide_url = "https://recycle.tyoem.gov.tw/E_Recycling_Dictionary.aspx"
 tracker_url = "https://route.tyoem.gov.tw/"
 evidence_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=ROUTELINK"
 rules = true
-schedule = false
+schedule = true
+schedule_source = "taoyuan-reviewed-stop-schedule"
+schedule_partial = true
+schedule_districts = ["中壢區", "八德區", "大園區", "大溪區", "平鎮區", "復興區", "新屋區", "桃園區", "楊梅區", "蘆竹區", "觀音區", "龍潭區", "龜山區"]
 bins = false
 live = false
 
@@ -68,7 +72,8 @@ guide_url = "https://recycle.epb.taichung.gov.tw/recying/resource.asp"
 tracker_url = "https://cleaner.epb.taichung.gov.tw/"
 evidence_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=ROUTELINK"
 rules = true
-schedule = false
+schedule = true
+schedule_source = "taichung-stop-schedule"
 bins = false
 live = true
 live_source = "taichung-truck-positions"
@@ -89,9 +94,39 @@ schedule = true
 bins = false
 live = true
 
+
+[area.assigned_trip]
+route_id = "北區-28"
+district = "北區"
+label = "日間1 第一車次"
+plate = "498-N3"
+first_sequence = 1
+source_url = "https://w3fs.tainan.gov.tw/001/Upload/159/relfile/17515/4025050/e12b5f92-6035-4211-bfc5-5ce6a8ffef61.pdf#page=5"
+published = 2026-02-05
+reviewed = 2026-12-04
+# App review deadline for the regular plate assignment. The bulletin gives no end date.
+review_until = 2027-01-03
+weekdays = [1, 2, 3, 4, 5, 6]
+visits = [
+  { stop = "北區-28-1", address = "長榮路五段381號", start = "06:55", end = "07:05", lat = 23.013030, lon = 120.215094 },
+  { stop = "北區-28-2", address = "實踐街17號", start = "07:10", end = "07:15", lat = 23.014693, lon = 120.217289 },
+  { stop = "北區-28-3", address = "北門路二段311號", start = "07:20", end = "07:25", lat = 23.009137, lon = 120.215557 },
+  { stop = "北區-28-4", address = "北安路一段34號", start = "07:30", end = "07:35", lat = 23.015757, lon = 120.211802 },
+  { stop = "北區-28-5", address = "北安路一段90號", start = "07:38", end = "07:43", lat = 23.016613, lon = 120.210469 },
+  { stop = "北區-28-6", address = "文賢路1122巷159號", start = "07:48", end = "07:52", lat = 23.017419, lon = 120.198149 },
+  { stop = "北區-28-7", address = "文成路751號", start = "07:55", end = "08:00", lat = 23.012185, lon = 120.195955 },
+  { stop = "北區-28-8", address = "大港街55號", start = "08:05", end = "08:10", lat = 23.013891, lon = 120.191746 },
+  { stop = "北區-28-9", address = "中華北路一段362巷87號", start = "08:15", end = "08:25", lat = 23.012746, lon = 120.187511 },
+  { stop = "北區-28-10", address = "大興街528巷49弄3號", start = "08:30", end = "08:35", lat = 23.009187, lon = 120.180220 },
+]
+
 [[area]]
 id = "kaohsiung"
 clothing_bins_source = "kaohsiung-clothing-bins"
+schedule_source = "kaohsiung-gushan-stop-schedule"
+arrivals_source = "kaohsiung-stop-estimates"
+arrival_routes = ["鼓山區-三-1"]
+schedule_districts = ["鼓山區"]
 clothing_bins_url = "https://ksepb.kcg.gov.tw/FileList/form?SubCategoryID=ee1300fe-36ef-415a-99ac-99bb4ebf4884"
 name_en = "Kaohsiung City"
 name_zh = "高雄市"
@@ -99,7 +134,7 @@ guide_url = "https://recycle.ksepb.kcg.gov.tw/StaticPage/classify"
 tracker_url = "https://kepbgps.kcg.gov.tw/"
 evidence_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=ROUTELINK"
 rules = true
-schedule = false
+schedule = true
 bins = false
 live = true
 live_source = "kaohsiung-truck-positions"
@@ -129,7 +164,8 @@ guide_url = "https://www.hccepb.gov.tw/service/file/FileDownload/20250505165001-
 tracker_url = "https://7966.hccg.gov.tw/WEB/index.html"
 evidence_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=ROUTELINK&p=2"
 rules = true
-schedule = false
+schedule = true
+schedule_source = "hsinchu-city-stop-schedule"
 bins = false
 live = false
 
@@ -142,7 +178,9 @@ guide_url = "https://www.gpes.cy.edu.tw/uploads/1569829153385ZTyBmXKM.pdf"
 tracker_url = "https://cleaner.web.cycepb.gov.tw/"
 evidence_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=ROUTELINK&p=2"
 rules = true
-schedule = false
+schedule = true
+schedule_source = "chiayi-city-reviewed-stop-schedule"
+schedule_partial = true
 bins = false
 live = false
 
@@ -166,10 +204,16 @@ clothing_bins_source = "hsinchu-county-clothing-bins"
 name_en = "Hsinchu County"
 name_zh = "新竹縣"
 guide_url = "https://www.esco-reduction.com/%E8%AA%8D%E8%AD%98%E5%9B%9E%E6%94%B6/"
+operator_services = [
+  { districts = ["竹北市"], url = "https://www.gup.com.tw/garbageMap/", source_url = "https://www.zhubei.gov.tw/iframcirculatedview.php?circulated_id=7158&menu=28&typeid=815", zh = "竹北市樂圾通", en = "Zhubei truck tracker" }
+]
 tracker_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=ROUTE"
 evidence_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=ROUTE&p=25"
 rules = true
-schedule = false
+schedule = true
+schedule_source = "hsinchu-county-reviewed-stop-schedule"
+schedule_partial = true
+schedule_districts = ["五峰鄉", "北埔鄉", "寶山鄉", "尖石鄉", "峨眉鄉", "新埔鎮", "新豐鄉", "橫山鄉", "湖口鄉", "竹北市", "竹東鎮", "芎林鄉", "關西鎮"]
 bins = false
 live = false
 
@@ -179,10 +223,16 @@ clothing_bins_source = "miaoli-clothing-bins"
 name_en = "Miaoli County"
 name_zh = "苗栗縣"
 guide_url = "https://law.miaoli.gov.tw/GLRSNEWSOUT/LawContent.aspx?id=FL033541"
-tracker_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=ROUTE"
+operator_services = [
+  { districts = ["銅鑼鄉"], url = "https://www.tongluo.gov.tw/News_Content.aspx?n=9849&s=768062", zh = "銅鑼鄉垃圾車動態", en = "Tongluo truck service" }
+]
+tracker_url = "https://happy-resources.mlepb-aetc.tw/page/about/index.aspx?kind=1363&lang=TW"
 evidence_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=ROUTE&p=27"
 rules = true
-schedule = false
+schedule = true
+schedule_source = "miaoli-reviewed-stop-schedule"
+schedule_partial = true
+schedule_districts = ["三灣鄉", "三義鄉", "公館鄉", "卓蘭鎮", "南庄鄉", "大湖鄉", "後龍鎮", "泰安鄉", "獅潭鄉", "竹南鎮", "苑裡鎮", "苗栗市", "西湖鄉", "通霄鎮", "造橋鄉", "銅鑼鄉", "頭份市", "頭屋鄉"]
 bins = false
 live = false
 
@@ -192,10 +242,16 @@ clothing_bins_source = "changhua-clothing-bins"
 name_en = "Changhua County"
 name_zh = "彰化縣"
 guide_url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx"
+operator_services = [
+  { districts = ["鹿港鎮", "和美鎮", "員林市"], url = "https://www.gup.com.tw/garbageMap/", zh = "樂圾通", en = "Local truck tracker" }
+]
 tracker_url = "https://www.chepb.gov.tw/u4982386534729052667/z4TextList"
 evidence_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=ROUTELINK"
 rules = true
-schedule = false
+schedule = true
+schedule_source = "changhua-reviewed-stop-schedule"
+schedule_partial = true
+schedule_districts = ["二林鎮", "二水鄉", "伸港鄉", "北斗鎮", "和美鎮", "員林市", "埔心鄉", "埔鹽鄉", "埤頭鄉", "大城鄉", "大村鄉", "永靖鄉", "溪州鄉", "溪湖鎮", "田中鎮", "田尾鄉", "社頭鄉", "福興鄉", "秀水鄉", "竹塘鄉", "線西鄉", "芬園鄉", "花壇鄉", "芳苑鄉", "鹿港鎮"]
 bins = false
 live = false
 
@@ -208,7 +264,10 @@ guide_url = "https://www.ntepb.gov.tw/sub/news/Details.aspx?Parser=9,19,333,320,
 tracker_url = "https://www.gup.com.tw/ntepb/"
 evidence_url = "https://www.ntepb.gov.tw/sub/news/Details.aspx?Parser=9,19,333,320,,,16114"
 rules = true
-schedule = false
+schedule = true
+schedule_source = "nantou-reviewed-stop-schedule"
+schedule_partial = true
+schedule_districts = ["中寮鄉", "仁愛鄉", "信義鄉", "南投市", "名間鄉", "國姓鄉", "水里鄉", "竹山鎮", "草屯鎮", "集集鎮", "魚池鄉"]
 bins = false
 live = false
 
@@ -218,10 +277,13 @@ clothing_bins_source = "yunlin-clothing-bins"
 name_en = "Yunlin County"
 name_zh = "雲林縣"
 guide_url = "https://www.ylepb.gov.tw/form/index-1.asp?Parser=3,3,24,,,,4233,1156,,,2"
-tracker_url = "https://www.ylepb.gov.tw/form/index.asp?Parser=2,6,61"
+tracker_url = "https://linnei.yunlin.gov.tw/News_Content.aspx?n=5564&s=268163"
 evidence_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=ROUTELINK&p=2"
 rules = true
-schedule = false
+schedule = true
+schedule_source = "yunlin-reviewed-stop-schedule"
+schedule_partial = true
+schedule_districts = ["二崙鄉", "元長鄉", "古坑鄉", "四湖鄉", "土庫鎮", "大埤鄉", "崙背鄉", "東勢鄉", "林內鄉", "水林鄉", "臺西鄉", "莿桐鄉", "虎尾鎮", "褒忠鄉", "麥寮鄉"]
 bins = false
 live = false
 
@@ -231,10 +293,16 @@ clothing_bins_source = "chiayi-county-clothing-bins"
 name_en = "Chiayi County"
 name_zh = "嘉義縣"
 guide_url = "https://cyepb.cyhg.gov.tw/cp.aspx?n=3992"
+operator_services = [
+  { districts = ["朴子市"], url = "https://www.gup.com.tw/garbageMap/", zh = "朴子市樂圾通", en = "Puzi live tracker" }
+]
 tracker_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=ROUTE"
 evidence_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=ROUTE&p=34"
 rules = true
-schedule = false
+schedule = true
+schedule_source = "chiayi-county-reviewed-stop-schedule"
+schedule_partial = true
+schedule_districts = ["中埔鄉", "六腳鄉", "大埔鄉", "大林鎮", "太保市", "布袋鎮", "新港鄉", "朴子市", "東石鄉", "梅山鄉", "民雄鄉", "水上鄉", "溪口鄉", "番路鄉", "竹崎鄉", "義竹鄉", "阿里山鄉", "鹿草鄉"]
 bins = false
 live = false
 
@@ -244,10 +312,16 @@ clothing_bins_source = "pingtung-clothing-bins"
 name_en = "Pingtung County"
 name_zh = "屏東縣"
 guide_url = "https://recycledpt.com/index.php/about-recycle"
+operator_services = [
+  { districts = ["屏東市", "東港鎮"], url = "https://www.gup.com.tw/garbageMap/", zh = "樂圾通", en = "Local truck tracker" }
+]
 tracker_url = "https://www.ptepb.gov.tw/News9.aspx?CategorySN=2249&n=6B27569C255F6B27"
 evidence_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=ROUTELINK&p=2"
 rules = true
-schedule = false
+schedule = true
+schedule_source = "pingtung-reviewed-stop-schedule"
+schedule_partial = true
+schedule_districts = ["三地門鄉", "九如鄉", "佳冬鄉", "來義鄉", "內埔鄉", "南州鄉", "屏東市", "崁頂鄉", "恆春鎮", "新園鄉", "新埤鄉", "春日鄉", "東港鎮", "枋寮鄉", "枋山鄉", "林邊鄉", "泰武鄉", "滿州鄉", "潮州鎮", "牡丹鄉", "獅子鄉", "琉球鄉", "瑪家鄉", "竹田鄉", "萬丹鄉", "萬巒鄉", "車城鄉", "里港鄉", "長治鄉", "霧臺鄉", "高樹鄉", "鹽埔鄉", "麟洛鄉"]
 bins = false
 live = false
 
@@ -257,10 +331,16 @@ clothing_bins_source = "taitung-clothing-bins"
 name_en = "Taitung County"
 name_zh = "臺東縣"
 guide_url = "https://ttepb.taitung.gov.tw/News.aspx?n=15185&sms=13355"
+operator_services = [
+  { districts = ["臺東市"], url = "https://www.taitungcity.gov.tw/archive/article/9/20230531154941.pdf", zh = "臺東市清運e點通", en = "Taitung City truck service" }
+]
 tracker_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=ROUTE"
 evidence_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=ROUTE&p=38"
 rules = true
-schedule = false
+schedule = true
+schedule_source = "taitung-reviewed-stop-schedule"
+schedule_partial = true
+schedule_districts = ["卑南鄉", "大武鄉", "太麻里鄉", "延平鄉", "成功鎮", "東河鄉", "池上鄉", "海端鄉", "綠島鄉", "臺東市", "蘭嶼鄉", "達仁鄉", "金峰鄉", "長濱鄉", "關山鎮", "鹿野鄉"]
 bins = false
 live = false
 
@@ -270,10 +350,13 @@ clothing_bins_source = "hualien-clothing-bins"
 name_en = "Hualien County"
 name_zh = "花蓮縣"
 guide_url = "https://www.hlepb.gov.tw/cht/index.php?article_id=317&code=list&flag=detail&ids=142"
-tracker_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=ROUTE"
+tracker_url = "https://www.hl.gov.tw/News_Content.aspx?n=32725&s=209159"
 evidence_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=ROUTELINK&p=2"
 rules = true
-schedule = false
+schedule = true
+schedule_source = "hualien-reviewed-stop-schedule"
+schedule_partial = true
+schedule_districts = ["光復鄉", "卓溪鄉", "吉安鄉", "壽豐鄉", "富里鄉", "新城鄉", "玉里鎮", "瑞穗鄉", "秀林鄉", "花蓮市", "萬榮鄉", "豐濱鄉", "鳳林鎮"]
 bins = false
 live = false
 
@@ -283,10 +366,16 @@ clothing_bins_source = "penghu-clothing-bins"
 name_en = "Penghu County"
 name_zh = "澎湖縣"
 guide_url = "https://www.penghu.gov.tw/phepb/home.jsp?act=view&dataserno=11510220004&id=52"
+operator_services = [
+  { districts = ["馬公市"], url = "https://www.penghu.gov.tw/Cmakun/home.jsp?id=5", zh = "馬公市垃圾車班表及定位服務", en = "Magong timetables and tracker" }
+]
 tracker_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=ROUTE"
 evidence_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=ROUTE&p=39"
 rules = true
-schedule = false
+schedule = true
+schedule_source = "penghu-reviewed-stop-schedule"
+schedule_partial = true
+schedule_districts = ["七美鄉", "望安鄉", "湖西鄉", "白沙鄉", "西嶼鄉", "馬公市"]
 bins = false
 live = false
 
@@ -296,10 +385,16 @@ clothing_bins_source = "kinmen-clothing-bins"
 name_en = "Kinmen County"
 name_zh = "金門縣"
 guide_url = "https://kepb.kinmen.gov.tw/News_Content.aspx?n=AD685BA70CE9DD0C&s=660F5BAE2FFCFDB9&sms=A2C62D68901B977C"
+operator_services = [
+  { districts = ["金城鎮", "金湖鎮", "金沙鎮", "金寧鄉", "烈嶼鄉"], url = "https://www.gup.com.tw/garbageMap/", zh = "金門樂圾通", en = "Kinmen truck tracker" }
+]
 tracker_url = "https://kepb.kinmen.gov.tw/cp.aspx?n=C219D4DEF1A9AB4F"
 evidence_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=ROUTE&p=41"
 rules = true
-schedule = false
+schedule = true
+schedule_source = "kinmen-reviewed-stop-schedule"
+schedule_partial = true
+schedule_districts = ["烈嶼鄉", "烏坵鄉", "金城鎮", "金寧鄉", "金沙鎮", "金湖鎮"]
 bins = false
 live = false
 
@@ -309,9 +404,15 @@ clothing_bins_source = "lienchiang-clothing-bins"
 name_en = "Lienchiang County"
 name_zh = "連江縣"
 guide_url = "https://www.matsu-news.gov.tw/news/article/245380"
-tracker_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=ROUTE"
+operator_services = [
+  { districts = ["南竿鄉", "北竿鄉", "莒光鄉", "東引鄉"], url = "https://www.gup.com.tw/garbageMap/", zh = "連江縣樂圾通", en = "Lienchiang truck tracker" }
+]
+tracker_url = "https://www.matsuerb.gov.tw/chhtml/news/4"
 evidence_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=ROUTE&p=41"
 rules = true
-schedule = false
+schedule = true
+schedule_source = "lienchiang-reviewed-stop-schedule"
+schedule_partial = true
+schedule_districts = ["北竿鄉", "南竿鄉", "東引鄉", "莒光鄉"]
 bins = false
 live = false

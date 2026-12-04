@@ -6,7 +6,13 @@ use anyhow::{bail, ensure, Context, Result};
 use chrono::{Datelike, FixedOffset, Utc};
 use fs2::FileExt;
 use serde_json::{json, Value};
-use std::{collections::BTreeMap, fs, io::Write, path::Path, time::Duration};
+use std::{
+    collections::{BTreeMap, BTreeSet},
+    fs,
+    io::Write,
+    path::Path,
+    time::Duration,
+};
 
 pub fn write(path: &Path, bytes: &[u8]) -> Result<()> {
     if fs::read(path).ok().as_deref() == Some(bytes) {
@@ -67,6 +73,23 @@ fn snapshot_meta(reg: &Registry, s: &Source) -> Value {
         "title":s.title,"catalog":s.catalog,"license":reuse.license,"license_url":reuse.terms,
         "attribution":reuse.attribution})
 }
+fn boundary_area(s: &Source) -> Result<Option<&str>> {
+    Ok(match s.adapter.as_str() {
+        "reviewed_clothing_bins" | "taipei_clothing_bins" => Some(
+            s.id.strip_suffix("-clothing-bins")
+                .context("invalid clothing inventory ID")?,
+        ),
+        "kaohsiung_gushan_schedule" => Some("kaohsiung"),
+        _ => None,
+    })
+}
+fn stop_corrections(adapter: &str) -> Option<&'static Path> {
+    match adapter {
+        "tainan_schedule" => Some(Path::new("data/stop-corrections/tainan.toml")),
+        "kaohsiung_gushan_schedule" => Some(Path::new("data/stop-corrections/kaohsiung.toml")),
+        _ => None,
+    }
+}
 pub fn validate_snapshot(reg: &Registry, s: &Source, snap: &Value) -> Result<()> {
     let expected = snapshot_meta(reg, s);
     for (key, val) in expected.as_object().unwrap() {
@@ -83,7 +106,7 @@ pub fn validate_snapshot(reg: &Registry, s: &Source, snap: &Value) -> Result<()>
     index_records(rows)?;
     if s.adapter == "reviewed_clothing_bins" {
         ensure!(
-            crate::clothing_bins::bilingual(&snap["coverage"]),
+            crate::district_points::bilingual(&snap["coverage"]),
             "missing bilingual inventory scope"
         );
         let citations = snap["source_urls"]
@@ -103,27 +126,18 @@ pub fn validate_snapshot(reg: &Registry, s: &Source, snap: &Value) -> Result<()>
             );
         }
     }
-    if matches!(
-        s.adapter.as_str(),
-        "taipei_clothing_bins" | "reviewed_clothing_bins"
-    ) {
-        let area =
-            s.id.strip_suffix("-clothing-bins")
-                .context("invalid clothing inventory ID")?;
+    if let Some(area) = boundary_area(s)? {
         ensure!(
-            crate::clothing_bins::district_mismatches(area, rows)?.is_empty(),
-            "clothing-bin coordinates disagree with their published district"
+            crate::district_points::district_mismatches(area, rows)?.is_empty(),
+            "coordinates disagree with their published district"
         );
     }
-    if s.adapter == "tainan_schedule" {
+    if let Some(path) = stop_corrections(&s.adapter) {
         let mut verified = rows.clone();
-        crate::stop_updates::apply(
-            &mut verified,
-            Path::new("data/stop-corrections/tainan.toml"),
-        )?;
+        crate::stop_updates::apply(&mut verified, path)?;
         ensure!(
             verified == *rows,
-            "Tainan stop corrections changed; refresh the snapshot"
+            "Stop timetable evidence changed; refresh the snapshot"
         );
     }
     for row in rows {
@@ -137,10 +151,50 @@ pub fn validate_snapshot(reg: &Registry, s: &Source, snap: &Value) -> Result<()>
         .as_object()
         .context("missing resource provenance")?;
     ensure!(parts.len() == s.resources.len(), "resource count changed");
+    if s.weekly == "manual_snapshot" {
+        let mut visits = BTreeSet::new();
+        let mut counts = BTreeMap::new();
+        for row in rows {
+            let route = row["route_id"]
+                .as_str()
+                .context("missing Ministry route ID")?;
+            let sequence = row["sequence"]
+                .as_u64()
+                .context("missing Ministry stop sequence")?;
+            let url = s
+                .resources
+                .get(route)
+                .context("unregistered Ministry route ID")?;
+            ensure!(
+                row["source_url"].as_str() == Some(url) && visits.insert((route, sequence)),
+                "incorrect source page or duplicate sequence for Ministry route {route}"
+            );
+            ensure!(
+                row["lat"].is_null() && row["lon"].is_null(),
+                "reviewed stop lists contain address-only visits"
+            );
+            if let Some(end) = row.get("end_time") {
+                crate::adapters::time(end.as_str().context("invalid end time")?)?;
+            }
+            *counts.entry(route).or_insert(0_u64) += 1;
+        }
+        for route in s.resources.keys() {
+            let count = counts
+                .get(route.as_str())
+                .context("registered Ministry route has no reviewed stops")?;
+            ensure!(
+                parts.get(route).and_then(|p| p["count"].as_u64()) == Some(*count),
+                "incorrect resource row count on Ministry route {route}"
+            );
+        }
+    }
     for (k, url) in &s.resources {
         ensure!(
-            parts[k]["url"].as_str() == Some(url)
-                && parts[k]["sha256"].as_str().is_some_and(|s| s.len() == 64),
+            parts.get(k).and_then(|p| p["url"].as_str()) == Some(url)
+                && parts
+                    .get(k)
+                    .and_then(|p| p["sha256"].as_str())
+                    .is_some_and(|s| s.len() == 64 && s.bytes().all(|b| b.is_ascii_hexdigit())),
             "invalid resource provenance on {}",
             s.id
         );
@@ -321,9 +375,9 @@ fn import(
     for (name, url) in &s.resources {
         allowed_resource(url, &reg.access[&s.access])?;
         let prior = &previous["resources"][name];
-        // Read the original clothing coordinates again after local boundary updates,
+        // Read the original coordinates again after local boundary updates,
         // including points previously retained only as searchable addresses.
-        let use_prior = s.adapter != "taipei_clothing_bins"
+        let use_prior = boundary_area(s)?.is_none()
             && prior["url"].as_str() == Some(url)
             && previous["adapter_version"] == 1;
         let dl = fetch(url, if use_prior { prior } else { &Value::Null })?;
@@ -344,13 +398,13 @@ fn import(
                         "{name} lost over 20% of its rows ({old} → {n}); review source coverage"
                     );
                 }
-                if s.adapter == "taipei_clothing_bins" {
+                if boundary_area(s)?.is_some() {
                     let mappable =
                         |rows: &[Value]| rows.iter().filter(|r| r["lat"].is_number()).count();
                     let usable = mappable(&out.records[before..]);
                     ensure!(
                         usable > 0 && usable * 5 >= mappable(original) * 4,
-                        "abnormal loss of district-matched clothing-bin coordinates"
+                        "abnormal loss of district-matched coordinates"
                     );
                 }
             }
@@ -387,11 +441,8 @@ fn import(
             "newest_observation":out.observation_times.iter().max().and_then(|t|t.and_local_timezone(tz).single()).map(|t|t.to_rfc3339())}),
         );
     }
-    if s.adapter == "tainan_schedule" {
-        crate::stop_updates::apply(
-            &mut out.records,
-            Path::new("data/stop-corrections/tainan.toml"),
-        )?;
+    if let Some(path) = stop_corrections(&s.adapter) {
+        crate::stop_updates::apply(&mut out.records, path)?;
     }
     // Prior records served via 304 already have normalized IDs and ordered visits.
     finish(&s.adapter, &mut out.records)?;
@@ -433,7 +484,23 @@ fn import(
     )
 }
 
-pub fn run(reg: &Registry, dir: &Path, report: &Path) -> Result<()> {
+pub fn complete_catalog(reg: &Registry, dir: &Path) -> Result<Value> {
+    let listing = catalog(reg, dir)?;
+    let expected = reg
+        .source
+        .iter()
+        .filter(|s| reg.publishes_snapshot(s))
+        .count();
+    ensure!(
+        listing["sources"]
+            .as_array()
+            .is_some_and(|items| items.len() == expected),
+        "one or more approved source snapshots missing"
+    );
+    Ok(listing)
+}
+
+fn refresh_lock() -> Result<fs::File> {
     fs::create_dir_all("target")?;
     let guard = fs::OpenOptions::new()
         .write(true)
@@ -443,6 +510,17 @@ pub fn run(reg: &Registry, dir: &Path, report: &Path) -> Result<()> {
     guard
         .try_lock_exclusive()
         .context("another weekly refresh is running")?;
+    Ok(guard)
+}
+
+pub fn write_catalog(reg: &Registry, dir: &Path) -> Result<()> {
+    let _guard = refresh_lock()?;
+    let listing = complete_catalog(reg, dir)?;
+    write(&dir.join("catalog.json"), &json_bytes(&listing)?)
+}
+
+pub fn run(reg: &Registry, dir: &Path, report: &Path, only: Option<&str>) -> Result<()> {
+    let _guard = refresh_lock()?;
     let agent: ureq::Agent = ureq::Agent::config_builder()
         .timeout_global(Some(Duration::from_secs(45)))
         .max_redirects(0)
@@ -456,6 +534,7 @@ pub fn run(reg: &Registry, dir: &Path, report: &Path) -> Result<()> {
         report,
         &|url, prior| download(&agent, url, prior),
         &stamp,
+        only,
     )
 }
 
@@ -465,6 +544,7 @@ fn refresh_sources(
     report: &Path,
     fetch: &impl Fn(&str, &Value) -> Result<Download>,
     stamp: &str,
+    only: Option<&str>,
 ) -> Result<()> {
     // Preserve the last successful check independently of changes to a snapshot.
     let checks_path = dir.join("checks.json");
@@ -482,7 +562,11 @@ fn refresh_sources(
     });
     let mut results = BTreeMap::new();
     let mut failures = 0;
-    for s in &reg.source {
+    for s in reg
+        .source
+        .iter()
+        .filter(|s| only.is_none_or(|id| s.id == id))
+    {
         let result = match import(reg, s, dir, fetch, stamp) {
             Ok(v) => v,
             Err(e) => {
@@ -530,6 +614,51 @@ mod tests {
             modified: None,
         }
     }
+    #[test]
+    fn manual_route_catalog_checks_provenance_and_skips_network() {
+        let mut reg = registry();
+        reg.source.retain(|s| s.adapter == "tainan_schedule");
+        let source = &mut reg.source[0];
+        let url =
+            "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=123&ddsPageID=LINEINFO";
+        source.weekly = "manual_snapshot".into();
+        source.adapter = "ministry_reviewed_schedule".into();
+        source.resources = BTreeMap::from([("D7001".into(), url.into())]);
+        let source = &reg.source[0];
+        let temp = tempfile::tempdir().unwrap();
+        let stamp = "2026-12-04T05:00:00Z";
+        assert!(!reg.eligible(source));
+        assert!(reg.publishes_snapshot(source));
+        let result = import(
+            &reg,
+            source,
+            temp.path(),
+            &|_, _| panic!("manual snapshot triggered a network read"),
+            stamp,
+        )
+        .unwrap();
+        assert_eq!(result["status"], "skipped");
+        assert!(complete_catalog(&reg, temp.path()).is_err());
+        let mut snap = snapshot_meta(&reg, source);
+        snap["retrieved_at"] = stamp.into();
+        snap["release_year"] = 2026.into();
+        snap["records"] = json!([{"id":"D7001-1","district":"中西區","route_id":"D7001","route":"Test",
+            "sequence":1,"addr":"Stop","time":"13:10","days":{"garbage":[1,2],"food":[],"recycling":[2]},
+            "source_url":url,"lat":null,"lon":null}]);
+        snap["resources"] = json!({"D7001":{"count":1,"url":url,"sha256":hash(b"reviewed page")}});
+        let path = temp.path().join(format!("{}.json", source.id));
+        write(&path, &json_bytes(&snap).unwrap()).unwrap();
+        assert_eq!(
+            complete_catalog(&reg, temp.path()).unwrap()["sources"][0]["count"],
+            1
+        );
+        snap["resources"]["D7001"]["count"] = 2.into();
+        assert!(validate_snapshot(&reg, source, &snap).is_err());
+        snap["resources"]["D7001"]["count"] = 1.into();
+        snap["records"][0]["source_url"] = "https://hwms.moenv.gov.tw/other".into();
+        assert!(validate_snapshot(&reg, source, &snap).is_err());
+    }
+
     #[test]
     fn clothing_inventory_keeps_unmapped_permits_and_checks_districts() {
         let mut reg = registry();
@@ -610,11 +739,27 @@ mod tests {
             serde_json::from_slice::<Value>(&fs::read(&report).unwrap()).unwrap()["sources"][&s.id]
                 .clone()
         };
-        refresh_sources(&reg, dir.path(), &report, &fetch, "2026-01-01T00:00:00Z").unwrap();
+        refresh_sources(
+            &reg,
+            dir.path(),
+            &report,
+            &fetch,
+            "2026-01-01T00:00:00Z",
+            None,
+        )
+        .unwrap();
         assert_eq!(status()["added"], 2);
         assert_eq!(last_check(), "2026-01-01T00:00:00Z");
         let original = fs::read(&path).unwrap();
-        refresh_sources(&reg, dir.path(), &report, &fetch, "2026-01-02T00:00:00Z").unwrap();
+        refresh_sources(
+            &reg,
+            dir.path(),
+            &report,
+            &fetch,
+            "2026-01-02T00:00:00Z",
+            None,
+        )
+        .unwrap();
         assert_eq!(status()["status"], "unchanged");
         assert_eq!(last_check(), "2026-01-02T00:00:00Z");
         assert_eq!(original, fs::read(&path).unwrap());
@@ -628,9 +773,15 @@ mod tests {
                 bail!("failed second resource")
             }
         };
-        assert!(
-            refresh_sources(&reg, dir.path(), &report, &partial, "2026-01-03T00:00:00Z").is_err()
-        );
+        assert!(refresh_sources(
+            &reg,
+            dir.path(),
+            &report,
+            &partial,
+            "2026-01-03T00:00:00Z",
+            None
+        )
+        .is_err());
         assert_eq!(last_check(), "2026-01-02T00:00:00Z");
         assert_eq!(original, fs::read(path).unwrap());
     }
@@ -660,6 +811,7 @@ mod tests {
                     Ok(sample(&response.to_string()))
                 },
                 stamp,
+                None,
             )
         };
         let url = "https://www.tgos.tw/鄉.zip";

@@ -1,0 +1,39 @@
+import {areaName, esc, local, route, state, t, url} from "./common.js";
+import {districtNames} from "./collection-days.js";
+
+export function pickupServices(guide, area, district = "") {
+  const calendar = guide.calendars?.[area.id];
+  const names = districtNames(calendar, guide.daily_routes?.[area.id]);
+  const place = district ? (state.lang === "en" ? names[district] || district : district) : areaName(area);
+  const locality = calendar?.district?.find(entry => entry.name === district);
+  const operator = area.operator_services?.find(entry => entry.districts.includes(district));
+  const lookup = operator?.url || area.tracker_url;
+  const label = operator ? t(operator.zh, operator.en) : t("官方路線查詢", "Official pickup lookup");
+  const links = new Map();
+  if (locality) {
+    for (const entry of [locality, ...(locality.weekday_service || [])]) {
+      if (entry.source_url && entry.source_url !== lookup && !links.has(entry.source_url)) {
+        links.set(entry.source_url, local(entry.scope) || t("官方收運班表", "Official pickup timetable"));
+      }
+    }
+  }
+  const partial = area.schedule_districts;
+  let message = "";
+  if (area.schedule_partial) {
+    message = district && partial?.length && !partial.includes(district)
+      ? t("請透過官方查詢查看這個地區的站點班表。", "Use the official lookup for this district’s stops.")
+      : t("本站收錄部分已公布路線的站點。其他班次請洽官方查詢。", "This preview covers selected published routes. Use the official lookup for other pickups.");
+  } else if (partial && (!district || !partial.includes(district))) {
+    const scope = partial.map(name => state.lang === "en" ? names[name] || name : name).join(t("、", ", "));
+    message = t(`本站已收錄的站點班表範圍：${scope}。`, `Scheduled stops in this app cover ${scope}.`);
+  }
+  const towns = !district && (!area.schedule || area.schedule_partial || partial) && Object.keys(names).length
+    ? `<details><summary>${t("依鄉鎮市區查詢", "Find a township or district")}</summary>
+       <ul>${Object.entries(names).map(([zh, en]) => `<li><a href="${esc(route("trucks", {area: area.id, district: zh, date: state.date, stream: state.stream}))}">${esc(t(zh, en))}</a></li>`).join("")}</ul></details>` : "";
+  return `<section class="panel pickup-services" aria-label="${t("地方清運服務", "Local pickup services")}">
+    <h2>${esc(place)} · ${t("清運查詢", "Pickup services")}</h2>
+    ${message ? `<p>${esc(message)}</p>` : ""}
+    <a class="button" href="${url(lookup)}">${esc(label)} ↗</a>
+    ${links.size ? `<ul>${[...links].map(([href, title]) => `<li><a href="${url(href)}">${esc(title)}</a></li>`).join("")}</ul>` : ""}
+    ${towns}</section>`;
+}

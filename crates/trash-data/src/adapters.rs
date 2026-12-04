@@ -11,7 +11,11 @@ pub const SCHEDULE_ADAPTERS: &[&str] = &[
     "new_taipei_schedule",
     "tainan_schedule",
     "keelung_schedule",
+    "kaohsiung_gushan_schedule",
+    "hsinchu_city_schedule",
+    "taichung_schedule",
     "yilan_schedule",
+    "ministry_reviewed_schedule",
 ];
 
 pub fn hash(bytes: &[u8]) -> String {
@@ -186,6 +190,9 @@ pub fn normalize(adapter: &str, part: &str, bytes: &[u8], out: &mut Import) -> R
     match adapter {
         "tainan_schedule" => return tainan_stops(bytes, out),
         "keelung_schedule" => return crate::keelung_stops::normalize(bytes, out),
+        "kaohsiung_gushan_schedule" => return crate::gushan_stops::normalize(bytes, out),
+        "hsinchu_city_schedule" => return crate::hsinchu_city_stops::normalize(bytes, out),
+        "taichung_schedule" => return crate::taichung_stops::normalize(bytes, out),
         "yilan_schedule" => return crate::yilan_stops::normalize(bytes, out),
         _ => {}
     }
@@ -224,7 +231,7 @@ pub fn normalize(adapter: &str, part: &str, bytes: &[u8], out: &mut Import) -> R
     }
     if adapter == "taipei_clothing_bins" {
         let rows = &mut out.records[start..];
-        let mismatches = crate::clothing_bins::district_mismatches("taipei", rows)?;
+        let mismatches = crate::district_points::district_mismatches("taipei", rows)?;
         out.district_mismatches += mismatches.len();
         for index in mismatches {
             rows[index]["lat"] = Value::Null;
@@ -359,6 +366,8 @@ pub fn finish(adapter: &str, records: &mut [Value]) -> Result<()> {
 /// Check committed and newly generated snapshots with the same semantic constraints.
 pub fn validate_record(adapter: &str, v: &Value) -> Result<()> {
     let required = match adapter {
+        "hsinchu_city_schedule" => &["route_id", "route", "run", "addr", "time"][..],
+        "ministry_reviewed_schedule" => &["route_id", "route", "addr", "time"][..],
         name if SCHEDULE_ADAPTERS.contains(&name) => {
             &["district", "route_id", "route", "addr", "time"][..]
         }
@@ -368,6 +377,15 @@ pub fn validate_record(adapter: &str, v: &Value) -> Result<()> {
         "taipei_recycling" => &["category", "subcategory", "description", "collection"],
         _ => bail!("unsupported static snapshot: {adapter}"),
     };
+    if matches!(
+        adapter,
+        "hsinchu_city_schedule" | "ministry_reviewed_schedule"
+    ) {
+        ensure!(
+            v["district"].is_string(),
+            "missing district field (use an empty string when unreported)"
+        );
+    }
     for key in required {
         ensure!(
             v[*key].as_str().is_some_and(|s| !s.trim().is_empty()),
@@ -385,6 +403,10 @@ pub fn validate_record(adapter: &str, v: &Value) -> Result<()> {
                         | "taipei_clothing_bins"
                         | "reviewed_clothing_bins"
                         | "yilan_schedule"
+                        | "kaohsiung_gushan_schedule"
+                        | "hsinchu_city_schedule"
+                        | "taichung_schedule"
+                        | "ministry_reviewed_schedule"
                 )
             }
             (Some(lat), Some(lon)) => {
@@ -402,8 +424,10 @@ pub fn validate_record(adapter: &str, v: &Value) -> Result<()> {
             "invalid stop sequence"
         );
         let required: &[&str] = match adapter {
-            "new_taipei_schedule" => &["garbage", "recycling", "food"],
-            "tainan_schedule" => &["garbage", "recycling"],
+            "new_taipei_schedule" | "ministry_reviewed_schedule" => {
+                &["garbage", "recycling", "food"]
+            }
+            "tainan_schedule" | "taichung_schedule" => &["garbage", "recycling"],
             _ => &[],
         };
         for &stream in required {
@@ -424,7 +448,10 @@ pub fn validate_record(adapter: &str, v: &Value) -> Result<()> {
         if let Some(days) = v.get("service_days") {
             validate_days(days)?;
         }
-        if matches!(adapter, "taipei_schedule" | "keelung_schedule") {
+        if matches!(
+            adapter,
+            "taipei_schedule" | "keelung_schedule" | "kaohsiung_gushan_schedule"
+        ) {
             time(v["end_time"].as_str().context("missing end time")?)?;
         }
     } else if adapter == "reviewed_clothing_bins" {
@@ -441,7 +468,7 @@ pub fn validate_record(adapter: &str, v: &Value) -> Result<()> {
         );
         if let Some(note) = v.get("note") {
             ensure!(
-                crate::clothing_bins::bilingual(note),
+                crate::district_points::bilingual(note),
                 "invalid clothing-bin access note"
             );
         }
