@@ -2,6 +2,7 @@ import { areaName, esc, exception, icon, local, route, t, today, url, weekday, w
 import { residentVehicleMap } from "./pickup-services.js";
 import { districtCalendar } from "./collection-days.js";
 import { eligible, loadPlaceSnapshot, mappedStopSegments, pickupUrl } from "./stop-schedules.js";
+import { recentPositions } from "./run-observations.js";
 import { wasteLabel } from "./waste-types.js";
 import { chiayiVisit, watchChiayiVisit } from "./chiayi-live.js";
 import { watchGushanVisit } from "./gushan-live.js";
@@ -43,9 +44,18 @@ function mapRoute(element, stops, selected, ordered, vehicleOnly) {
   selectedMarker?.bringToFront();
   if (mapped.length) map.fitBounds(bounds, {padding: [18, 18], maxZoom: 16, animate: false});
   else element.hidden = true;
-  let vehicleMarker;
+  let vehicleMarker, drawn;
+  const olderReports = L.layerGroup().addTo(map);
   return {
-    vehicle(fix) {
+    vehicle(fix, reports) {
+      if (drawn !== reports) {
+        drawn = reports;
+        olderReports.clearLayers();
+        for (const report of reports.slice(0, -1)) {
+          L.circleMarker([report.lat, report.lon], {radius: 5, weight: 2, color: "#13627a", fillColor: "#bbe6ef", fillOpacity: 1})
+            .addTo(olderReports).bindTooltip(esc(report.id + " · " + localTime(report.when)));
+        }
+      }
       if (!fix) {
         vehicleMarker?.remove();
         vehicleMarker = undefined;
@@ -191,6 +201,7 @@ export function showStopPreview(container, guide, area, selection) {
       <p class="meta">${shownStops.some(hasPoint) ? mapLegend :
         segment ? t("此班表未提供路段座標。", "The timetable does not supply segment coordinates.") :
         t("此班表未提供站點座標。", "The timetable does not supply stop coordinates.")}</p>
+      <details data-recent-positions hidden><summary>${t("最近回報的車輛位置", "Recently reported truck positions")}</summary><ol></ol></details>
       ${ordered ? `<ol class="pickup-order">${list}</ol>` : ""}</section><p class="source-line">${[...links, official(row.district)].join(" · ")}</p>`;
     panel.querySelector("[data-preview-date]").onchange = e => {
       if (e.target.validity.valid && e.target.value) location.hash = pickupUrl(area.id, row, e.target.value, stream, days);
@@ -223,11 +234,24 @@ export function showStopPreview(container, guide, area, selection) {
     const offline = t("目前離線，顯示已載入的班表。", "Offline. Showing the downloaded timetable.");
     const noPosition = t("這個班次目前沒有已確認的即時位置。", "No verified live position for this pickup.");
     const orderedRows = new Map([...panel.querySelectorAll("[data-visit-id]")].map(li => [li.dataset.visitId, li]));
-    let observedRow;
+    const reportsPanel = panel.querySelector("[data-recent-positions]");
+    const cadence = area.route_relay?.min_interval_seconds ?? guide.live[area.live_source]?.min_interval_seconds;
+    const noReports = [];
+    let observedRow, history = noReports, displayed = noReports;
     function refresh(info) {
       if (disposed) return;
       const {estimate, vehicle, progress, prediction, addressDistance, nearStreet} = info || {};
-      stopMap.vehicle?.(vehicle);
+      // The relay's last report can expire while its scheduled refresh is in flight.
+      // Hide expired positions during the request and join only a consecutive new fix.
+      if (vehicle || info?.status !== "loading") history = recentPositions(history, vehicle, cadence);
+      const reports = vehicle ? history : noReports;
+      if (reports !== displayed) {
+        displayed = reports;
+        reportsPanel.hidden = reports.length < 2;
+        reportsPanel.querySelector("ol").innerHTML = reports.length < 2 ? "" : reports.map(fix =>
+          `<li><time>${esc(localTime(fix.when))}</time> · ${esc(fix.address || [fix.lat.toFixed(5), fix.lon.toFixed(5)].join(", "))}</li>`).join("");
+      }
+      stopMap.vehicle?.(vehicle, reports);
       const current = vehicle && progress ? orderedRows.get(progress.stopId) : null;
       if (observedRow !== current) {
         observedRow?.querySelector("[data-observed-stop]")?.remove();

@@ -48,10 +48,11 @@ async function audit() {
   await waitFor(() => /1 stops? remaining/.test(one("[data-preview-live]")?.textContent), "two consecutive matched GPS observations");
   check(one("[data-observed-stop]")?.parentElement.dataset.visitId === stops[1].id &&
     one(".pickup-order [aria-current]")?.dataset.visitId === stops[2].id, "Last observed stop and selected visit must stay distinct");
+  check(!one("[data-recent-positions]").hidden && one("[data-recent-positions]").querySelectorAll("li").length === 2, "Matched vehicle positions should retain both device times");
   check(gpsReads === 2 && estimateReads === 1, "Feed cadence or request sharing changed");
   location.hash = pickupUrl(area.id, stops[2], date, "recycling");
   await waitFor(() => one(".city-estimate strong")?.textContent.includes("16:14"), "recycling-specific window");
-  check(!one("[data-observed-stop]") && !one(".pickup-map .tracker-vehicle") && !one("[data-preview-live]").textContent.includes("KEF-5687"), "Garbage vehicle carried over to recycling");
+  check(one("[data-recent-positions]").hidden && !one("[data-observed-stop]") && !one(".pickup-map .tracker-vehicle") && !one("[data-preview-live]").textContent.includes("KEF-5687"), "Garbage vehicle carried over to recycling");
   location.hash = pickupUrl(area.id, stops[2], "2026-12-08", "recycling");
   await waitFor(() => one("[data-preview-date]")?.value === "2026-12-08", "future service date");
   check(!one(".city-estimate") && !one(".pickup-map .tracker-vehicle"), "Future service used an undated city response");

@@ -23,6 +23,10 @@ async function audit() {
   now = Clock.parse(recorded.receipts[1]) + 100;
   document.dispatchEvent(new Event("visibilitychange"));
   await until(() => one("[data-preview-live]")?.textContent.includes(recorded.remaining + " stops remaining"), "published sequence progress");
+  const recent = one("[data-recent-positions]");
+  if (recent.hidden || recent.querySelectorAll("li").length !== 2 ||
+      recent.querySelectorAll("time")[0].textContent === recent.querySelectorAll("time")[1].textContent)
+    throw Error("Missing distinct times for the two reported truck positions");
   if (one(".city-estimate,.app-estimate")) throw Error("Field replay inferred an arrival");
   if (!one(".pickup-order [aria-current] a")?.hash.includes("stop=" + recorded.target)) throw Error("Selected visit changed");
   // Xindian 231012 is approved on its 43-stop Friday variant. This target also
@@ -32,7 +36,7 @@ async function audit() {
     stop: "231012-13", stream: "general"});
   await until(() => one("[data-preview-date]")?.value === "2026-12-08" &&
     one('.pickup-order [aria-current] a')?.hash.includes("stop=231012-13"), "Tuesday variant");
-  if (one(".pickup-map .tracker-vehicle")) throw Error("A different weekday's route showed a live truck");
+  if (!one("[data-recent-positions]").hidden || one(".pickup-map .tracker-vehicle")) throw Error("A different weekday's route showed a live truck");
   return {linked: true};
 }
 try {

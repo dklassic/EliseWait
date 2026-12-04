@@ -12,7 +12,7 @@ Kaohsiung’s Xiaogang garbage run adds 11 reviewed city-window stops to the nin
 
 ## What residents will see
 
-Open **追蹤這班車 / Track this pickup** from a home pickup, saved stop, timetable result or map pin. Carry the exact visit through to a shareable preview. The heading identifies the stop, service date, run and collection type. Keep a late pickup selected after its scheduled window ends. The mobile text view and map show the same information.
+Open **追蹤這班車 / Track this pickup** from a home pickup, saved stop, timetable result or map pin. Carry the exact visit through to a shareable preview. The heading identifies the stop, service date, run and collection type. Keep a late pickup selected after its scheduled window ends. After the selected truck reports consecutive positions, the map marks up to four actual GPS fixes. “Recently reported truck positions” lists their device times and reported locations in the text view. The history is scoped to the open pickup and clears when a feed loses the assignment.
 
 | Available evidence for the selected visit | What to display |
 | --- | --- |
