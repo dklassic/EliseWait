@@ -134,7 +134,9 @@ class MinistryCaptureTest(unittest.TestCase):
                 self.assertEqual(run(page(2, 1 if duplicate else 2)), [base + "&p=2"])
                 manifest = json.loads((archive / "manifest.json").read_text())
                 if duplicate:
-                    self.assertTrue(json.loads((archive / "review.json").read_text())[self.id]["withdraw"])
+                    review = json.loads((archive / "review.json").read_text())[self.id]
+                    self.assertTrue(review["withdraw"])
+                    self.assertEqual(review["reason"], "repeated_stop_number")
                     self.assertEqual(manifest, [])
                     continue
                 self.assertEqual(len(manifest), 2)
@@ -174,6 +176,64 @@ class MinistryCaptureTest(unittest.TestCase):
                 rejected["identity_differences"], {"清運路線名稱": {"directory": "夜間", "publication": "日間"}}
             )
             self.assertEqual((archive / "html" / (rejected["sha256"] + ".html")).read_bytes(), other)
+            self.assertEqual(json.loads((archive / "manifest.json").read_text()), [])
+
+    def test_recognized_repeated_and_empty_tables_do_not_interrupt_the_next_registered_route(self):
+        names = ("縣市別", "鄉鎮市區", "清運路線序號", "清運路線名稱")
+        index = {
+            "111": ("area", "測試縣", "區", "R1", "公園"),
+            "222": ("area", "測試縣", "區", "R2", ""),
+            "333": ("area", "測試縣", "區", "R3", "街道"),
+            "444": ("area", "測試縣", "區", "R4", "市場"),
+        }
+
+        def page(dbid, body):
+            meta = "".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in zip(names, index[dbid][1:]))
+            header = "".join(f"<th>{c}</th>" for c in capture.schedule.COLUMNS)
+            return f'<a href="{capture.route_url(dbid)}">路線</a>{meta}<tr>{header}</tr>{body}'.encode()
+
+        def cells(addr):
+            return "<tr>" + "".join(f"<td>{v}</td>" for v in (1, addr, "12:00", "一", "一", "無")) + "</tr>"
+
+        duplicate = page("111", cells("水池旁") + cells("公園門口"))
+        with self.assertRaises(capture.schedule.RepeatedStopNumber):
+            capture.describe(duplicate, index, "2026-12-04", expected=("111", 1))
+        raw = [
+            duplicate,
+            page("222", ""),
+            page("333", "<tr><td>請洽清潔隊</td></tr>"),
+            page("444", cells("市場前")),
+        ]
+        responses = [(200, "text/html", None, b, None) for b in raw]
+        with tempfile.TemporaryDirectory() as tmp:
+            archive = Path(tmp)
+            options = SimpleNamespace(kind="timetable", gate=archive / "gate", limit=4, wait_retry=False)
+            with patch.object(capture, "gated_get", side_effect=responses) as get:
+                capture.capture(archive, index, {}, {}, options, list(index))
+            self.assertEqual(get.call_count, 4)
+            review = json.loads((archive / "review.json").read_text())
+            self.assertEqual(
+                {k: r["reason"] for k, r in review.items()},
+                {"111": "repeated_stop_number", "333": "unreconciled_publication"},
+            )
+            self.assertTrue(all(r["withdraw"] for r in review.values()))
+            accepted = capture.accepted(archive, index, "timetable")
+            self.assertEqual(set(accepted), {"222", "444"})
+            self.assertTrue(accepted["222"][1]["empty_timetable"])
+            self.assertNotIn("empty_timetable", accepted["444"][1])
+            self.assertIsNone(capture.job("222", accepted["222"], "2026-12-04"))
+            self.assertEqual(len(json.loads((archive / "manifest.json").read_text())), 2)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            archive = Path(tmp)
+            options = SimpleNamespace(kind="timetable", gate=archive / "gate", limit=2, wait_retry=False)
+            with (
+                patch.object(capture, "gated_get", return_value=responses[-1]) as get,
+                self.assertRaisesRegex(RuntimeError, "different IDs"),
+            ):
+                capture.capture(archive, index, {}, {}, options, ["111", "222"])
+            self.assertEqual(get.call_count, 1)
+            self.assertFalse((archive / "review.json").exists())
             self.assertEqual(json.loads((archive / "manifest.json").read_text()), [])
 
     def test_diagram_receipts_remain_compatible_and_detect_corruption(self):

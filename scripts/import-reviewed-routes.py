@@ -21,6 +21,10 @@ WEEKDAYS = "一二三四五六日"
 STREAMS = ("garbage", "food", "recycling")
 
 
+class RepeatedStopNumber(ValueError):
+    pass
+
+
 class RouteTable(HTMLParser):
     def __init__(self):
         super().__init__()
@@ -101,8 +105,10 @@ def reviewed_page(source, code, url, page, number):
             raise ValueError(f"Unexpected schedule row on {code}: {cells!r}")
         number, address, at, *flags = cells
         sequence = int(number)
-        if sequence < 1 or sequence in seen:
-            raise ValueError(f"Invalid or duplicate sequence {sequence} on {code}")
+        if sequence < 1:
+            raise ValueError(f"Invalid sequence {sequence} on {code}")
+        if sequence in seen:
+            raise RepeatedStopNumber(f"Repeated published stop number {sequence} on {code}")
         seen.add(sequence)
         if not address or not re.fullmatch(r"(?:[01]?\d|2[0-3]):[0-5]\d", at) or not all(flags):
             complete = False

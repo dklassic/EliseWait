@@ -60,7 +60,10 @@ def read_page(content, index, checked):
             continue
         days = visit["days"]
         rows.append([visit["sequence"], visit["addr"], visit["time"], days["garbage"], days["food"], days["recycling"]])
-    return dbid, table.current_page, dict(checked=checked, sha256=sha256(content).hexdigest(), total=total, rows=rows)
+    result = dict(checked=checked, sha256=sha256(content).hexdigest(), total=total, rows=rows)
+    if not table.rows[table.rows.index(schedule.COLUMNS) + 1:]:
+        result["empty_timetable"] = True
+    return dbid, table.current_page, result
 
 
 def assemble(pages, index):

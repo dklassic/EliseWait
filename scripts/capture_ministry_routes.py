@@ -98,7 +98,7 @@ def describe(raw, index, checked, expected=None, kind="timetable"):
         raise ValueError(f"Page returned {dbid}/{number} instead of {expected}")
     pager = Pager(dbid)
     pager.feed(raw.decode("utf-8-sig"))
-    return dict(
+    receipt = dict(
         id=dbid,
         page=number,
         total=max([page["total"], *pager.links]),
@@ -107,6 +107,9 @@ def describe(raw, index, checked, expected=None, kind="timetable"):
         checked=checked,
         sha256=page["sha256"],
     )
+    if page.get("empty_timetable"):
+        receipt["empty_timetable"] = True
+    return receipt
 
 
 def route_url(dbid, kind="timetable"):
@@ -140,8 +143,9 @@ def accepted(archive, index, kind):
         if r["id"] not in index:
             raise ValueError(f"Receipt route is outside the directory: {path}")
         expected = describe(raw, index, r["checked"], expected=(r["id"], r["page"]), kind=kind)
-        if "sequences" in expected and "sequences" not in r:
-            r["sequences"] = expected["sequences"]
+        for optional in ("sequences", "empty_timetable"):
+            if optional in expected and optional not in r:
+                r[optional] = expected[optional]
         if any(r[k] != v for k, v in expected.items()):
             raise ValueError(f"Receipt does not match its file or release directory: {path}")
         if kind == "diagram":
@@ -467,25 +471,38 @@ def capture(archive, index, records, skipped, args, order):
                 for previous in records.get(dbid, {}).values():
                     if previous["page"] == n or previous["checked"] != r["checked"]:
                         continue
-                    if previous["total"] != r["total"] or set(previous.get("sequences", [])).intersection(
-                        r.get("sequences", [])
-                    ):
-                        raise ValueError("Pagination or numbered rows changed across this route's pages")
+                    if previous["total"] != r["total"]:
+                        raise ValueError("Pagination changed across this route's pages")
+                    repeated = set(previous.get("sequences", [])).intersection(r.get("sequences", []))
+                    if repeated:
+                        raise schedule.RepeatedStopNumber(
+                            f"Repeated published numbers across pages: {sorted(repeated)}"
+                        )
             except ValueError as exc:
                 table = schedule.RouteTable()
                 table.feed(raw.decode("utf-8-sig", errors="replace"))
                 _, area, district, code, label = index[dbid]
                 expected = {"縣市別": area, "鄉鎮市區": district, "清運路線序號": code, "清運路線名稱": label}
                 published = {name: table.metadata.get(name, "") for name in expected}
-                if not table.dbids or not all(published.values()):
+                if not table.dbids or not expected.keys() <= table.metadata.keys():
                     raise RuntimeError("Unrecognized public Ministry route page. Capture paused.") from exc
+                if table.dbids != {dbid}:
+                    raise RuntimeError(
+                        f"Requested route {dbid} returned different IDs {sorted(table.dbids)}. Capture paused."
+                    ) from exc
+                if not all(published[k] for k in ("縣市別", "鄉鎮市區", "清運路線序號")):
+                    raise RuntimeError("Unidentified Ministry route publication. Capture paused.") from exc
                 differences = {
                     name: {"directory": value, "publication": published[name]}
                     for name, value in expected.items()
                     if normalize_place(published[name]) != normalize_place(value)
                 }
-                if table.dbids != {dbid}:
-                    differences["dbid"] = {"directory": [dbid], "publication": sorted(table.dbids)}
+                if differences:
+                    reason = "directory_identity_mismatch"
+                elif isinstance(exc, schedule.RepeatedStopNumber):
+                    reason = "repeated_stop_number"
+                else:
+                    reason = "unreconciled_publication"
                 # A fully identified publication can contradict the directory. Keep the
                 # evidence for this route while proceeding to the next registered route.
                 digest = sha256(raw).hexdigest()
@@ -494,6 +511,7 @@ def capture(archive, index, records, skipped, args, order):
                     page=n,
                     status=status,
                     error=str(exc),
+                    reason=reason,
                     identity_differences=differences,
                     received=received,
                     sha256=digest,
