@@ -56,6 +56,7 @@ const pickupSides = {
   opposite: ["正對面", "across the street from it"],
   diagonally_opposite: ["斜對面", "diagonally across the street from it"],
   beside: ["旁邊", "beside it"],
+  behind: ["後方", "behind it"],
   in_front: ["前方", "in front of it"],
 };
 
@@ -139,6 +140,7 @@ export function stopAnnotation(row, calendar) {
 }
 
 export function timetableQualifier(row) {
+  if (row.time_basis === "departure") return t("預定駛離，請提早到站", "Scheduled departure · arrive beforehand");
   if (row.time_basis === "route_window")
     return row.service_months.includes(4) ? t("4–10 月全線清運時段", "Full route, April–October")
       : t("11–3 月全線清運時段", "Full route, November–March");
@@ -150,6 +152,7 @@ export function timetableQualifier(row) {
 }
 
 export function eligible(r, date, stream, itemDays, cal, reportedStreams) {
+  if (r.time_basis === "superseded") return false;
   if (r.service_months && !r.service_months.includes(Number(date.slice(5, 7)))) return false;
   if (exception(districtCalendar(cal, r.district), date) || exception(cal, date)) return false;
   const day = weekday(date);

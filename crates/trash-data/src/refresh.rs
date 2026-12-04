@@ -100,7 +100,10 @@ fn has_house_numbers(s: &Source) -> bool {
     matches!(
         s.adapter.as_str(),
         "taichung_schedule" | "hsinchu_city_schedule"
-    ) || s.id == "chiayi-city-reviewed-stop-schedule"
+    ) || matches!(
+        s.id.as_str(),
+        "chiayi-city-reviewed-stop-schedule" | "kinmen-reviewed-stop-schedule"
+    )
 }
 
 fn locate(s: &Source, rows: &mut [Value]) -> Result<()> {
@@ -109,6 +112,9 @@ fn locate(s: &Source, rows: &mut [Value]) -> Result<()> {
         "hsinchu_city_schedule" => crate::house_numbers::apply(rows, crate::house_numbers::HSINCHU),
         "ministry_reviewed_schedule" if s.id == "chiayi-city-reviewed-stop-schedule" => {
             crate::house_numbers::apply(rows, crate::house_numbers::CHIAYI)
+        }
+        "ministry_reviewed_schedule" if s.id == "kinmen-reviewed-stop-schedule" => {
+            crate::house_numbers::apply_in_published_districts(rows, crate::house_numbers::KINMEN)
         }
         _ => bail!("source has no house-number register: {}", s.id),
     }

@@ -4,6 +4,7 @@ use serde_json::{json, Value};
 use std::collections::BTreeMap;
 
 pub const HSINCHU: &str = include_str!("../../../data/stop-locations/hsinchu-city.json");
+pub const KINMEN: &str = include_str!("../../../data/stop-locations/kinmen.json");
 pub const CHIAYI: &str = include_str!("../../../data/stop-locations/chiayi-city.json");
 
 #[derive(Deserialize)]
@@ -33,20 +34,41 @@ enum PickupSide {
     Opposite,
     DiagonallyOpposite,
     Beside,
+    Behind,
     InFront,
 }
 
 // The index is keyed by the complete, original published stop address. If a
 // revision changes a landmark or qualifier, its old reference point falls away.
 pub fn apply(rows: &mut [Value], index: &str) -> Result<()> {
+    apply_register(rows, index, false)
+}
+
+pub fn apply_in_published_districts(rows: &mut [Value], index: &str) -> Result<()> {
+    apply_register(rows, index, true)
+}
+
+fn apply_register(rows: &mut [Value], index: &str, use_district: bool) -> Result<()> {
     let register: HouseNumberRegister = serde_json::from_str(index)?;
     for row in rows.iter_mut() {
         let point = row["addr"]
             .as_str()
             .filter(|_| row["visit_kind"] != "segment")
-            .and_then(|addr| register.points.get(addr));
+            .and_then(|addr| {
+                if use_district {
+                    let district = row["district"].as_str()?;
+                    register
+                        .points
+                        .get(&format!("{district}/{addr}"))
+                        .filter(|p| p.district == district)
+                } else {
+                    register.points.get(addr)
+                }
+            });
         let fields = row.as_object_mut().context("invalid house-number stop")?;
-        fields.insert("district".into(), json!(""));
+        if !use_district {
+            fields.insert("district".into(), json!(""));
+        }
         fields.insert("lat".into(), Value::Null);
         fields.insert("lon".into(), Value::Null);
         for key in [
@@ -75,6 +97,19 @@ pub fn apply(rows: &mut [Value], index: &str) -> Result<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn kinmen_matches_only_the_published_township_and_reference_side() {
+        let mut rows = [json!({"district":"金湖鎮", "addr":"成功48-4號後方"})];
+        apply_in_published_districts(&mut rows, KINMEN).unwrap();
+        assert_eq!(rows[0]["house_reference"]["address"], "成功48之4號");
+        assert_eq!(rows[0]["house_reference"]["pickup_side"], "behind");
+        assert!(rows[0]["lat"].is_number() && rows[0]["lon"].is_number());
+        rows[0]["district"] = json!("金城鎮");
+        apply_in_published_districts(&mut rows, KINMEN).unwrap();
+        assert_eq!(rows[0]["district"], "金城鎮");
+        assert!(rows[0]["lat"].is_null() && rows[0].get("house_reference").is_none());
+    }
 
     #[test]
     fn chiayi_assigns_an_exact_published_address_and_removes_obsolete_pins() {

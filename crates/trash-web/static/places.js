@@ -621,7 +621,7 @@ function updateList(fit = true) {
     upcomingOnly = p.date === today();
   const results =
     p.mode === "stops" && p.allDates
-      ? matching.filter(r => !p.stream || r.days?.[p.stream === "general" ? "garbage" : p.stream]?.length)
+      ? matching.filter(r => r.time_basis !== "superseded" && (!p.stream || r.days?.[p.stream === "general" ? "garbage" : p.stream]?.length))
       : p.mode === "stops" ? matching.filter(
           (r) =>
             eligible(r, p.date, p.stream, p.days, p.cal, p.reportedStreams) &&

@@ -169,6 +169,10 @@ export function showStopPreview(container, guide, area, selection) {
       unavailable(t("目前的班表找不到這個班次，請重新選擇站點。", "This visit is missing from the current timetable. Select the stop again."));
       return;
     }
+    if (selectedRow.time_basis === "superseded") {
+      panel.innerHTML = `<p>${back}</p><h1>${esc(selectedRow.addr)}</h1><p role="status">${t("鄉公所已更新班表，此站的駛離時間待確認。", "The township revised its timetable. The departure time for this stop is unconfirmed.")}</p><p><a href="${url(selectedRow.departure_source_url)}">${t("鄉公所駛離時間公告", "Township departure notice")}</a></p>`;
+      return;
+    }
     render(snapshot, selectedRow);
   }
   function render(snapshot, row) {
@@ -185,7 +189,7 @@ export function showStopPreview(container, guide, area, selection) {
     const pilot = (estimateScope || area.arrival_routes?.includes(row.route_id)) && !!area.arrivals_source;
     const scheduled = matches(row, stream);
     const chiayi = chiayiVisit(area, row, date, stream);
-    const allStops = snapshot.records.filter(r => r.route_id === row.route_id && r.run === row.run)
+    const allStops = snapshot.records.filter(r => r.route_id === row.route_id && r.run === row.run && r.time_basis !== "superseded")
       .sort((a, b) => a.sequence - b.sequence || a.time.localeCompare(b.time));
     const tainan = tainanTrip(area, row, allStops, date);
     const ordered = row.route_order_known !== false;
@@ -223,12 +227,13 @@ export function showStopPreview(container, guide, area, selection) {
     const title = notice ? t("收運異動", "Service change") : qualifier || (scheduled ? (segment ? t("預定行經", "Scheduled passage") :
       t("預定收運", "Scheduled pickup")) : t("班表所列時間", "Timetable window"));
     const timetable = `<div class="pickup-time"><span>${title}</span>${notice ? `<strong>${esc(local(notice.note))}</strong><a href="${url(notice.source_url)}">${t("官方公告", "Service notice")}</a>` :
-      `<strong>${esc(schedule)}</strong>${scheduled ? relativeClock(timedVisit.time, timedVisit.end_time, "schedule") : ""}${available ? `<small>${available}</small>` : ""}`}</div>`;
+      `<strong>${esc(schedule)}</strong>${scheduled && row.time_basis !== "departure" ? relativeClock(timedVisit.time, timedVisit.end_time, "schedule") : ""}${available ? `<small>${available}</small>` : ""}`}</div>`;
     const options = choices.map(key => `<a class="button" href="${esc(pickupUrl(area.id, row, date, key, days))}" ${key === stream ? 'aria-current="true"' : ""}>${wasteLabel(key)}</a>`).join("");
     const sources = new Map([[snapshot.catalog, snapshot.title || t("站點班表", "Stop timetable")]]);
     if (chiayi) sources.set(chiayi.stop.source_url, t("市府路段門牌資料", "City house numbers on this street"));
     if (row.point_source_url) sources.set(row.point_source_url, row.point_basis === "operator_stop"
-      ? t("市府清運點地圖", "City pickup point map") : t("市府門牌坐標", "City house-number coordinates"));
+      ? t("市府清運點地圖", "City pickup point map") : t("政府門牌坐標", "Official house-number coordinates"));
+    if (row.departure_source_url) sources.set(row.departure_source_url, t("鄉公所駛離時間公告", "Township departure notice"));
     if (row.window_source_url) sources.set(row.window_source_url, t("清潔隊收運時段", "Local collection team’s pickup window"));
     if (row.window_dataset_url) sources.set(row.window_dataset_url, t("縣府收運開放資料", "County open timetable data"));
     if (row.source_url) sources.set(row.source_url, t("官方路線班表", "Official route timetable"));

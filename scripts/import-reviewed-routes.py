@@ -128,6 +128,9 @@ def build_snapshot(source, policy, folder, stamp):
         town_windows = read_windows()
     else:
         town_windows = None
+    kinmen_points = None
+    if source["id"] == "kinmen-reviewed-stop-schedule":
+        kinmen_points = json.loads((ROOT / "data/stop-locations/kinmen.json").read_text())
     city_register = None
     if source["id"] == "chiayi-city-reviewed-stop-schedule":
         from chiayi_timetables import apply as apply_chiayi
@@ -153,6 +156,18 @@ def build_snapshot(source, policy, folder, stamp):
             rows.extend(extra)
             complete = complete and intact
             digest.update(content)
+        if source["id"] in ("kinmen-reviewed-stop-schedule", "lienchiang-reviewed-stop-schedule"):
+            from island_timetables import apply as island_visits
+            before = len(rows)
+            rows = island_visits(code, rows)
+            complete = complete and len(rows) == before
+            if kinmen_points:
+                for row in rows:
+                    point = kinmen_points["points"].get(row["district"] + "/" + row["addr"])
+                    if point and row.get("visit_kind") != "segment":
+                        if row["district"] != point["district"]:
+                            raise ValueError("Kinmen house-number township disagrees with the route")
+                        row.update(point, point_basis="house_number", point_source_url=kinmen_points["catalog"])
         if town_windows is not None and rows:
             rows, full_town_route = apply_windows(rows, code, town_windows)
             complete = complete and full_town_route

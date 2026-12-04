@@ -175,7 +175,7 @@ function visitRow(v, homeArea, origin, reminder, delay) {
   const materials = v.streams.map(key => wasteLabel(key)).join(" ");
   return `<li data-stop-id="${esc(row.id)}" data-time="${esc(v.time)}"${homeDistance ? ` data-distance="${v.meters}"` : ""} data-kind="${v.kind}">
     <div class="nearby-when"><strong>${esc(v.time)}${v.end && v.end !== v.time ? "–" + esc(v.end) : ""}</strong>
-      ${delay === undefined ? "" : `<span class="nearby-countdown">${icon("clock")}${t("班表", "Timetable")} · ${pickupCountdown(delay)}</span>`}</div>
+      ${delay === undefined ? "" : `<span class="nearby-countdown">${icon("clock")}${row.time_basis === "departure" ? t("預定駛離", "Scheduled departure") : t("班表", "Timetable")} · ${pickupCountdown(delay)}</span>`}</div>
     <div class="nearby-stop"><a href="${url(walkingDirections(row, v.area.name_zh))}">${wasteText(address)}</a>
       ${v.saved ? `<span class="nearby-saved">${icon("star")} ${t("已儲存", "Saved")}</span>` : ""}
       <small>${esc([v.kind === "facility" && t("限時收受點", "Timed drop-off"), where].filter(Boolean).join(" · "))}</small>

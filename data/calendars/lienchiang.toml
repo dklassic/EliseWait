@@ -45,8 +45,8 @@ weekdays = [1, 2, 4, 5, 6, 7]
 streams = ["garbage", "food", "recycling"]
 partial_week = true
 route_dependent = true
-source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6471441683"
-scope = { zh-Hant-TW = "Z21020001 班表「塘岐村復興路口」19:24。其他站點請另查。", en = "Route Z21020001 · 塘岐村復興路口, 19:24. Check other stops separately." }
+source_url = "https://www.matsu-news.gov.tw/news/article/240609"
+scope = { zh-Hant-TW = "北竿鄉公所於 2026 年 4 月調整定點駛離時間，請依鄉公所最新公告提早到站。", en = "Beigan Township revised its departure times in April 2026. Check the township’s latest times and arrive before departure." }
 
 [[district.event]]
 dates = ["2026-12-15"]
@@ -61,7 +61,7 @@ streams = ["garbage", "food", "recycling"]
 partial_week = true
 route_dependent = true
 source_url = "https://www.chukuang.gov.tw/chhtml/Detail/2569?mcid=85846"
-scope = { zh-Hant-TW = "公所公告週五停收、週日收運。東莒路線表卻列週五、未列週日。這兩天請洽公所確認。", en = "The township says Friday off and Sunday on. The Dongju route table shows Friday and omits Sunday. Confirm those days with the township." }
+scope = { zh-Hant-TW = "公所公告週五停收、週日收運。東莒與西莒的站點班表均列週五、未列週日。週日各站時間待確認。", en = "The township says Friday off and Sunday on. Both island stop tables list Friday and omit Sunday. Sunday stop times are unconfirmed." }
 
 [[district.weekday_service]]
 days = [1, 2, 3, 4, 6]

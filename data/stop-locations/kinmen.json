@@ -1,0 +1,404 @@
+{
+  "catalog": "https://data.gov.tw/dataset/171571",
+  "publisher": "金門縣政府民政處",
+  "license": "https://data.gov.tw/license",
+  "resource": "https://ws.kinmen.gov.tw/001/Upload/0/relfile/0/0/aa363159-f5a2-44b1-aa05-8bcc834e63fe.json",
+  "sha256": "a037a9198a49ccd144283bcce0e80840f9dcfa9e9c231051df186870d622349e",
+  "coordinate_system": "EPSG:3825",
+  "points": {
+    "金城鎮/光前路87號": {
+      "district": "金城鎮",
+      "village": "西門里",
+      "lat": 24.433489,
+      "lon": 118.31447
+    },
+    "金城鎮/光前路9-2號": {
+      "district": "金城鎮",
+      "village": "南門里",
+      "lat": 24.431446,
+      "lon": 118.316963
+    },
+    "金城鎮/前水頭81號": {
+      "district": "金城鎮",
+      "village": "金水里",
+      "lat": 24.411308,
+      "lon": 118.297088
+    },
+    "金寧鄉/下埔下61號": {
+      "district": "金寧鄉",
+      "village": "湖埔村",
+      "lat": 24.443326,
+      "lon": 118.312761
+    },
+    "金寧鄉/下埔下97-6號": {
+      "district": "金寧鄉",
+      "village": "湖埔村",
+      "lat": 24.443231,
+      "lon": 118.314098
+    },
+    "金寧鄉/前厝42號": {
+      "district": "金寧鄉",
+      "village": "盤山村",
+      "lat": 24.443399,
+      "lon": 118.33595
+    },
+    "金寧鄉/前厝80號": {
+      "district": "金寧鄉",
+      "village": "盤山村",
+      "lat": 24.441299,
+      "lon": 118.334723
+    },
+    "金寧鄉/前厝99號": {
+      "district": "金寧鄉",
+      "village": "盤山村",
+      "lat": 24.442695,
+      "lon": 118.334004
+    },
+    "金寧鄉/昔果山70號": {
+      "district": "金寧鄉",
+      "village": "榜林村",
+      "lat": 24.430114,
+      "lon": 118.347124
+    },
+    "金寧鄉/昔果山91-1號": {
+      "district": "金寧鄉",
+      "village": "榜林村",
+      "lat": 24.429044,
+      "lon": 118.345362
+    },
+    "金寧鄉/環島南路一段102號": {
+      "district": "金寧鄉",
+      "village": "榜林村",
+      "lat": 24.416498,
+      "lon": 118.331425
+    },
+    "金寧鄉/金山路420號": {
+      "district": "金寧鄉",
+      "village": "榜林村",
+      "lat": 24.414603,
+      "lon": 118.329263
+    },
+    "金沙鎮/何厝10號": {
+      "district": "金沙鎮",
+      "village": "何斗里",
+      "lat": 24.473439,
+      "lon": 118.399995
+    },
+    "金沙鎮/何厝20號": {
+      "district": "金沙鎮",
+      "village": "何斗里",
+      "lat": 24.473981,
+      "lon": 118.399782
+    },
+    "金沙鎮/斗門10號": {
+      "district": "金沙鎮",
+      "village": "何斗里",
+      "lat": 24.473507,
+      "lon": 118.404084
+    },
+    "金沙鎮/斗門1號": {
+      "district": "金沙鎮",
+      "village": "何斗里",
+      "lat": 24.473327,
+      "lon": 118.404632
+    },
+    "金沙鎮/浦邊105號": {
+      "district": "金沙鎮",
+      "village": "浦山里",
+      "lat": 24.480952,
+      "lon": 118.389653
+    },
+    "金沙鎮/浦邊1號": {
+      "district": "金沙鎮",
+      "village": "浦山里",
+      "lat": 24.480226,
+      "lon": 118.390373
+    },
+    "金湖鎮/下湖7號前": {
+      "district": "金湖鎮",
+      "village": "溪湖里",
+      "lat": 24.437361,
+      "lon": 118.455127,
+      "house_reference": {
+        "address": "下湖7號",
+        "pickup_side": "in_front"
+      }
+    },
+    "金湖鎮/下莊光武路3號前": {
+      "district": "金湖鎮",
+      "village": "山外里",
+      "lat": 24.451313,
+      "lon": 118.426745,
+      "house_reference": {
+        "address": "下莊光武路3號",
+        "pickup_side": "in_front"
+      }
+    },
+    "金湖鎮/中正路5號前": {
+      "district": "金湖鎮",
+      "village": "新市里",
+      "lat": 24.440212,
+      "lon": 118.41658,
+      "house_reference": {
+        "address": "中正路5號",
+        "pickup_side": "in_front"
+      }
+    },
+    "金湖鎮/中正路90號前": {
+      "district": "金湖鎮",
+      "village": "新市里",
+      "lat": 24.44157,
+      "lon": 118.414646,
+      "house_reference": {
+        "address": "中正路90號",
+        "pickup_side": "in_front"
+      }
+    },
+    "金湖鎮/前埔25號旁": {
+      "district": "金湖鎮",
+      "village": "山外里",
+      "lat": 24.453559,
+      "lon": 118.431225,
+      "house_reference": {
+        "address": "前埔25號",
+        "pickup_side": "beside"
+      }
+    },
+    "金湖鎮/塔后137號": {
+      "district": "金湖鎮",
+      "village": "新湖里",
+      "lat": 24.440415,
+      "lon": 118.408572
+    },
+    "金湖鎮/夏興79號前": {
+      "district": "金湖鎮",
+      "village": "正義里",
+      "lat": 24.440206,
+      "lon": 118.394509,
+      "house_reference": {
+        "address": "夏興79號",
+        "pickup_side": "in_front"
+      }
+    },
+    "金湖鎮/小徑100號旁": {
+      "district": "金湖鎮",
+      "village": "瓊林里",
+      "lat": 24.448659,
+      "lon": 118.384711,
+      "house_reference": {
+        "address": "小徑100號",
+        "pickup_side": "beside"
+      }
+    },
+    "金湖鎮/山外100號前空地": {
+      "district": "金湖鎮",
+      "village": "山外里",
+      "lat": 24.44462,
+      "lon": 118.413774,
+      "house_reference": {
+        "address": "山外100號",
+        "pickup_side": "in_front"
+      }
+    },
+    "金湖鎮/山外52-1號前": {
+      "district": "金湖鎮",
+      "village": "山外里",
+      "lat": 24.444821,
+      "lon": 118.414689,
+      "house_reference": {
+        "address": "山外52之1號",
+        "pickup_side": "in_front"
+      }
+    },
+    "金湖鎮/市港三路147號旁": {
+      "district": "金湖鎮",
+      "village": "新湖里",
+      "lat": 24.437791,
+      "lon": 118.412224,
+      "house_reference": {
+        "address": "市港三路147號",
+        "pickup_side": "beside"
+      }
+    },
+    "金湖鎮/市港路13號前": {
+      "district": "金湖鎮",
+      "village": "新湖里",
+      "lat": 24.43638,
+      "lon": 118.410047,
+      "house_reference": {
+        "address": "市港路13號",
+        "pickup_side": "in_front"
+      }
+    },
+    "金湖鎮/庵邊23號前": {
+      "district": "金湖鎮",
+      "village": "蓮庵里",
+      "lat": 24.426382,
+      "lon": 118.442941,
+      "house_reference": {
+        "address": "庵邊23號",
+        "pickup_side": "in_front"
+      }
+    },
+    "金湖鎮/復國墩36號前": {
+      "district": "金湖鎮",
+      "village": "溪湖里",
+      "lat": 24.448072,
+      "lon": 118.469002,
+      "house_reference": {
+        "address": "復國墩36號",
+        "pickup_side": "in_front"
+      }
+    },
+    "金湖鎮/復興路134號前": {
+      "district": "金湖鎮",
+      "village": "新市里",
+      "lat": 24.442325,
+      "lon": 118.414499,
+      "house_reference": {
+        "address": "復興路134號",
+        "pickup_side": "in_front"
+      }
+    },
+    "金湖鎮/成功48-4號後方": {
+      "district": "金湖鎮",
+      "village": "正義里",
+      "lat": 24.437987,
+      "lon": 118.391215,
+      "house_reference": {
+        "address": "成功48之4號",
+        "pickup_side": "behind"
+      }
+    },
+    "金湖鎮/料羅新村2號前": {
+      "district": "金湖鎮",
+      "village": "料羅里",
+      "lat": 24.419485,
+      "lon": 118.439324,
+      "house_reference": {
+        "address": "料羅新村2號",
+        "pickup_side": "in_front"
+      }
+    },
+    "金湖鎮/料羅新村642號前": {
+      "district": "金湖鎮",
+      "village": "料羅里",
+      "lat": 24.420385,
+      "lon": 118.437363,
+      "house_reference": {
+        "address": "料羅新村642號",
+        "pickup_side": "in_front"
+      }
+    },
+    "金湖鎮/料羅新村87號前": {
+      "district": "金湖鎮",
+      "village": "料羅里",
+      "lat": 24.419414,
+      "lon": 118.437895,
+      "house_reference": {
+        "address": "料羅新村87號",
+        "pickup_side": "in_front"
+      }
+    },
+    "金湖鎮/新頭90號前廣場": {
+      "district": "金湖鎮",
+      "village": "新湖里",
+      "lat": 24.432226,
+      "lon": 118.420097,
+      "house_reference": {
+        "address": "新頭90號",
+        "pickup_side": "in_front"
+      }
+    },
+    "金湖鎮/林兜42號旁": {
+      "district": "金湖鎮",
+      "village": "新湖里",
+      "lat": 24.433583,
+      "lon": 118.419169,
+      "house_reference": {
+        "address": "林兜42號",
+        "pickup_side": "beside"
+      }
+    },
+    "金湖鎮/溪邊39-1號前": {
+      "district": "金湖鎮",
+      "village": "溪湖里",
+      "lat": 24.441151,
+      "lon": 118.459856,
+      "house_reference": {
+        "address": "溪邊39之1號",
+        "pickup_side": "in_front"
+      }
+    },
+    "金湖鎮/漁村137號前": {
+      "district": "金湖鎮",
+      "village": "新湖里",
+      "lat": 24.43741,
+      "lon": 118.407409,
+      "house_reference": {
+        "address": "漁村137號",
+        "pickup_side": "in_front"
+      }
+    },
+    "金湖鎮/漁村56號前": {
+      "district": "金湖鎮",
+      "village": "新湖里",
+      "lat": 24.436568,
+      "lon": 118.40814,
+      "house_reference": {
+        "address": "漁村56號",
+        "pickup_side": "in_front"
+      }
+    },
+    "金湖鎮/瓊徑路50號前": {
+      "district": "金湖鎮",
+      "village": "瓊林里",
+      "lat": 24.452322,
+      "lon": 118.380088,
+      "house_reference": {
+        "address": "瓊徑路50號",
+        "pickup_side": "in_front"
+      }
+    },
+    "金湖鎮/瓊林253-2號前": {
+      "district": "金湖鎮",
+      "village": "瓊林里",
+      "lat": 24.456835,
+      "lon": 118.371869,
+      "house_reference": {
+        "address": "瓊林253之2號",
+        "pickup_side": "in_front"
+      }
+    },
+    "金湖鎮/裕民農莊7-2號旁": {
+      "district": "金湖鎮",
+      "village": "溪湖里",
+      "lat": 24.44568,
+      "lon": 118.443439,
+      "house_reference": {
+        "address": "裕民農莊7之2號",
+        "pickup_side": "beside"
+      }
+    },
+    "金湖鎮/西村36號前": {
+      "district": "金湖鎮",
+      "village": "蓮庵里",
+      "lat": 24.429561,
+      "lon": 118.442695,
+      "house_reference": {
+        "address": "西村36號",
+        "pickup_side": "in_front"
+      }
+    },
+    "金湖鎮/黃海路9號前": {
+      "district": "金湖鎮",
+      "village": "山外里",
+      "lat": 24.442979,
+      "lon": 118.4147,
+      "house_reference": {
+        "address": "黃海路9號",
+        "pickup_side": "in_front"
+      }
+    }
+  }
+}
