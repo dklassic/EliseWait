@@ -3163,46 +3163,6 @@
           "distance_m": 9.6,
           "file": "20261204-173815-observations.json.gz",
           "sha256": "8883f396d23e01e58c1c0489719d498d0c0243699ec90ab4945b811e57c080b3"
-        },
-        {
-          "stop": "kaohsiung-47a3ff982bfd4533767f",
-          "address": "金山路89巷20弄2號",
-          "window": [
-            "17:38",
-            "17:39"
-          ],
-          "city_window": [
-            "17:38",
-            "17:39"
-          ],
-          "device_time": "2026-12-04T17:38:56.000+08:00",
-          "receipt": "2026-12-04T17:39:16.623+08:00",
-          "lat": 22.66062,
-          "lon": 120.32505,
-          "city_file": "20261204-173214-estimates.json.gz",
-          "distance_m": 9,
-          "file": "20261204-173916-observations.json.gz",
-          "sha256": "f7d2bc8a06eff459ff62078b5c8e62a00453facfa7bbcfce2d1154c656390326"
-        },
-        {
-          "stop": "kaohsiung-30eb939a31ae34628540",
-          "address": "金山路133巷27號",
-          "window": [
-            "17:45",
-            "17:46"
-          ],
-          "city_window": [
-            "17:44",
-            "17:45"
-          ],
-          "device_time": "2026-12-04T17:46:56.000+08:00",
-          "receipt": "2026-12-04T17:47:24.557+08:00",
-          "lat": 22.66065,
-          "lon": 120.32443,
-          "city_file": "20261204-174213-estimates.json.gz",
-          "distance_m": 27.4,
-          "file": "20261204-174724-observations.json.gz",
-          "sha256": "c0397cbbe40a6e92346f0aa32122dbbf5c6904ae71f1f2c12d5656032e1ee0ba"
         }
       ],
       "capture": {
@@ -4908,26 +4868,6 @@
       ],
       "anchors": [
         {
-          "stop": "kaohsiung-436826d1e859cdfbe746",
-          "address": "大豐一路448號",
-          "window": [
-            "17:36",
-            "17:38"
-          ],
-          "city_window": [
-            "17:36",
-            "17:38"
-          ],
-          "device_time": "2026-12-04T17:36:00.000+08:00",
-          "receipt": "2026-12-04T17:36:13.601+08:00",
-          "lat": 22.65877,
-          "lon": 120.32632,
-          "city_file": "20261204-173214-estimates.json.gz",
-          "distance_m": 41.5,
-          "file": "20261204-173613-observations.json.gz",
-          "sha256": "8e3ceb7d7139fc0c0a25ed71f6e6f71ae95cec8ba65d093720dda7c98816d26a"
-        },
-        {
           "stop": "kaohsiung-95d613147a7f55086f20",
           "address": "大豐一路478號",
           "window": [
@@ -4968,66 +4908,6 @@
           "sha256": "f7d2bc8a06eff459ff62078b5c8e62a00453facfa7bbcfce2d1154c656390326"
         },
         {
-          "stop": "kaohsiung-1489839924d377deb227",
-          "address": "大福街263號",
-          "window": [
-            "17:40",
-            "17:42"
-          ],
-          "city_window": [
-            "17:40",
-            "17:42"
-          ],
-          "device_time": "2026-12-04T17:40:00.000+08:00",
-          "receipt": "2026-12-04T17:40:17.568+08:00",
-          "lat": 22.65799,
-          "lon": 120.32619,
-          "city_file": "20261204-173214-estimates.json.gz",
-          "distance_m": 8.8,
-          "file": "20261204-174017-observations.json.gz",
-          "sha256": "c7c3aafa975e7ff4c3b533628d98211db8e1a50343b7d2b1d04c9631f819cb64"
-        },
-        {
-          "stop": "kaohsiung-1489839924d377deb227",
-          "address": "大福街263號",
-          "window": [
-            "17:40",
-            "17:42"
-          ],
-          "city_window": [
-            "17:40",
-            "17:42"
-          ],
-          "device_time": "2026-12-04T17:41:00.000+08:00",
-          "receipt": "2026-12-04T17:41:18.564+08:00",
-          "lat": 22.65791,
-          "lon": 120.32622,
-          "city_file": "20261204-173214-estimates.json.gz",
-          "distance_m": 7.1,
-          "file": "20261204-174118-observations.json.gz",
-          "sha256": "bf463cacd8ed36241217fe873076529a1f5e9749e346ef7733ba4471f0ff3ccd"
-        },
-        {
-          "stop": "kaohsiung-1489839924d377deb227",
-          "address": "大福街263號",
-          "window": [
-            "17:40",
-            "17:42"
-          ],
-          "city_window": [
-            "17:40",
-            "17:42"
-          ],
-          "device_time": "2026-12-04T17:42:00.000+08:00",
-          "receipt": "2026-12-04T17:42:19.610+08:00",
-          "lat": 22.65769,
-          "lon": 120.32622,
-          "city_file": "20261204-173214-estimates.json.gz",
-          "distance_m": 26.5,
-          "file": "20261204-174219-observations.json.gz",
-          "sha256": "369ffd4a5e18abcc34656226f7df481fba3edf588b786bcbb75c7455368f703a"
-        },
-        {
           "stop": "kaohsiung-6b8c535b869ff7c1473d",
           "address": "大福街215號",
           "window": [
@@ -5046,399 +4926,6 @@
           "distance_m": 26.5,
           "file": "20261204-174320-observations.json.gz",
           "sha256": "156669955cbba9cbdc849a14c238b19ff470c10b8e2a75194da3fd677a5089b4"
-        }
-      ],
-      "capture": {
-        "through": "2026-12-04T17:52:29.582+08:00",
-        "city_files": [
-          {
-            "file": "20261204-164318-estimates.json.gz",
-            "sha256": "7d910f98b1b262064c8d48bf7a30455203572d82be50d36b047ae0a7ca63eb0c",
-            "count": 21181,
-            "received": "2026-12-04T16:43:18.224+08:00"
-          },
-          {
-            "file": "20261204-173214-estimates.json.gz",
-            "sha256": "24f4b0315e3c30065aa7a41c6c7ffd74c6fc718c21212bebac45ecc75b2ea206",
-            "count": 21181,
-            "received": "2026-12-04T17:32:14.119+08:00"
-          },
-          {
-            "file": "20261204-174213-estimates.json.gz",
-            "sha256": "0cc4d8226766204fe725c94d752835af7d1202a21eda18ec744b825b7b17320c",
-            "count": 21181,
-            "received": "2026-12-04T17:42:13.697+08:00"
-          },
-          {
-            "file": "20261204-175212-estimates.json.gz",
-            "sha256": "e4cde41b48b233afff48bb450c36bf41e57c20b64c0abf3172fd7035da30abf7",
-            "count": 21181,
-            "received": "2026-12-04T17:52:12.927+08:00"
-          }
-        ],
-        "fleet_files": 20,
-        "date": "2026-12-04"
-      }
-    },
-    {
-      "route": "三民東區-四-2",
-      "source_route": "三民區-四-2",
-      "stream": "garbage",
-      "plate": "KEH-5369",
-      "weekday": 5,
-      "visits": [
-        "kaohsiung-b855b97fc967731f7052",
-        "kaohsiung-57f7eb1afe4259a61927",
-        "kaohsiung-1c4e5b8e120a31f9cdea",
-        "kaohsiung-8f1f27c22321046b9952",
-        "kaohsiung-f179780c022bfde6bba3",
-        "kaohsiung-659a0868a3e960d95fc3",
-        "kaohsiung-0906c2f959ed0bc0a3cc",
-        "kaohsiung-83845355b24c44f46b48",
-        "kaohsiung-c8f1337abd91d36272c4",
-        "kaohsiung-472194ca260c02ad57fc",
-        "kaohsiung-b6083ec456666cd2053f",
-        "kaohsiung-1c92e10b2683709741aa",
-        "kaohsiung-64c7ab815dbf09169502",
-        "kaohsiung-8bbaec7faff1b00241cd",
-        "kaohsiung-c4fe9ff2cb89c95e7d25",
-        "kaohsiung-a053ab8ddc2535cb0b00"
-      ],
-      "city_windows": {
-        "kaohsiung-b855b97fc967731f7052": [
-          [
-            "17:25",
-            "17:28"
-          ],
-          [
-            "17:25",
-            "17:28"
-          ],
-          [
-            "17:25",
-            "17:28"
-          ],
-          [
-            "17:24",
-            "17:27"
-          ]
-        ],
-        "kaohsiung-57f7eb1afe4259a61927": [
-          [
-            "17:31",
-            "17:34"
-          ],
-          [
-            "17:31",
-            "17:34"
-          ],
-          [
-            "17:31",
-            "17:34"
-          ],
-          [
-            "17:30",
-            "17:33"
-          ]
-        ],
-        "kaohsiung-1c4e5b8e120a31f9cdea": [
-          [
-            "17:35",
-            "17:35"
-          ],
-          [
-            "17:35",
-            "17:35"
-          ],
-          [
-            "17:35",
-            "17:35"
-          ],
-          [
-            "17:34",
-            "17:34"
-          ]
-        ],
-        "kaohsiung-8f1f27c22321046b9952": [
-          [
-            "17:36",
-            "17:37"
-          ],
-          [
-            "17:36",
-            "17:37"
-          ],
-          [
-            "17:36",
-            "17:37"
-          ],
-          [
-            "17:35",
-            "17:36"
-          ]
-        ],
-        "kaohsiung-f179780c022bfde6bba3": [
-          [
-            "17:37",
-            "17:38"
-          ],
-          [
-            "17:37",
-            "17:38"
-          ],
-          [
-            "17:37",
-            "17:38"
-          ],
-          [
-            "17:36",
-            "17:37"
-          ]
-        ],
-        "kaohsiung-659a0868a3e960d95fc3": [
-          [
-            "17:38",
-            "17:39"
-          ],
-          [
-            "17:38",
-            "17:39"
-          ],
-          [
-            "17:38",
-            "17:39"
-          ],
-          [
-            "17:37",
-            "17:38"
-          ]
-        ],
-        "kaohsiung-0906c2f959ed0bc0a3cc": [
-          [
-            "17:39",
-            "17:40"
-          ],
-          [
-            "17:39",
-            "17:40"
-          ],
-          [
-            "17:39",
-            "17:40"
-          ],
-          [
-            "17:38",
-            "17:39"
-          ]
-        ],
-        "kaohsiung-83845355b24c44f46b48": [
-          [
-            "17:41",
-            "17:43"
-          ],
-          [
-            "17:41",
-            "17:43"
-          ],
-          [
-            "17:41",
-            "17:43"
-          ],
-          [
-            "17:40",
-            "17:42"
-          ]
-        ],
-        "kaohsiung-c8f1337abd91d36272c4": [
-          [
-            "17:43",
-            "17:44"
-          ],
-          [
-            "17:43",
-            "17:44"
-          ],
-          [
-            "17:43",
-            "17:44"
-          ],
-          [
-            "17:42",
-            "17:43"
-          ]
-        ],
-        "kaohsiung-472194ca260c02ad57fc": [
-          [
-            "17:45",
-            "17:46"
-          ],
-          [
-            "17:45",
-            "17:46"
-          ],
-          [
-            "17:45",
-            "17:46"
-          ],
-          [
-            "17:44",
-            "17:45"
-          ]
-        ],
-        "kaohsiung-b6083ec456666cd2053f": [
-          [
-            "17:48",
-            "17:50"
-          ],
-          [
-            "17:48",
-            "17:50"
-          ],
-          [
-            "17:48",
-            "17:50"
-          ],
-          [
-            "17:47",
-            "17:49"
-          ]
-        ],
-        "kaohsiung-1c92e10b2683709741aa": [
-          [
-            "17:51",
-            "17:53"
-          ],
-          [
-            "17:51",
-            "17:53"
-          ],
-          [
-            "17:51",
-            "17:53"
-          ],
-          [
-            "17:50",
-            "17:52"
-          ]
-        ],
-        "kaohsiung-64c7ab815dbf09169502": [
-          [
-            "17:56",
-            "17:57"
-          ],
-          [
-            "17:56",
-            "17:57"
-          ],
-          [
-            "17:56",
-            "17:57"
-          ],
-          [
-            "17:55",
-            "17:56"
-          ]
-        ],
-        "kaohsiung-8bbaec7faff1b00241cd": [
-          [
-            "17:58",
-            "18:03"
-          ],
-          [
-            "17:58",
-            "18:03"
-          ],
-          [
-            "17:58",
-            "18:03"
-          ],
-          [
-            "17:57",
-            "18:02"
-          ]
-        ],
-        "kaohsiung-c4fe9ff2cb89c95e7d25": [
-          [
-            "18:07",
-            "18:10"
-          ],
-          [
-            "18:07",
-            "18:10"
-          ],
-          [
-            "18:07",
-            "18:10"
-          ],
-          [
-            "18:06",
-            "18:09"
-          ]
-        ],
-        "kaohsiung-a053ab8ddc2535cb0b00": [
-          [
-            "18:11",
-            "18:14"
-          ],
-          [
-            "18:11",
-            "18:14"
-          ],
-          [
-            "18:11",
-            "18:14"
-          ],
-          [
-            "18:10",
-            "18:13"
-          ]
-        ]
-      },
-      "service_files": [
-        "20261204-173214-estimates.json.gz",
-        "20261204-174213-estimates.json.gz",
-        "20261204-175212-estimates.json.gz"
-      ],
-      "anchors": [
-        {
-          "stop": "kaohsiung-83845355b24c44f46b48",
-          "address": "銀杉街77號前",
-          "window": [
-            "17:41",
-            "17:43"
-          ],
-          "city_window": [
-            "17:41",
-            "17:43"
-          ],
-          "device_time": "2026-12-04T17:41:47.000+08:00",
-          "receipt": "2026-12-04T17:42:19.610+08:00",
-          "lat": 22.65564,
-          "lon": 120.31685,
-          "city_file": "20261204-173214-estimates.json.gz",
-          "distance_m": 20.6,
-          "file": "20261204-174219-observations.json.gz",
-          "sha256": "369ffd4a5e18abcc34656226f7df481fba3edf588b786bcbb75c7455368f703a"
-        },
-        {
-          "stop": "kaohsiung-472194ca260c02ad57fc",
-          "address": "鼎山街488號前",
-          "window": [
-            "17:45",
-            "17:46"
-          ],
-          "city_window": [
-            "17:45",
-            "17:46"
-          ],
-          "device_time": "2026-12-04T17:45:47.000+08:00",
-          "receipt": "2026-12-04T17:46:23.561+08:00",
-          "lat": 22.65403,
-          "lon": 120.31937,
-          "city_file": "20261204-174213-estimates.json.gz",
-          "distance_m": 30.6,
-          "file": "20261204-174623-observations.json.gz",
-          "sha256": "80a505a6df37b31398d356c4bc286ccaa8c9a33fe0ac5a254943afef49061e85"
         }
       ],
       "capture": {
@@ -6589,183 +6076,333 @@
       }
     },
     {
-      "route": "三民東區-九-2",
-      "source_route": "三民區-九-2",
+      "route": "左營區-十四-2",
+      "source_route": "左營區-十四-2",
       "stream": "garbage",
-      "plate": "KEH-6993",
+      "plate": "KEH-6609",
       "weekday": 5,
       "visits": [
-        "kaohsiung-a515fd3d0a8d9a3772fe",
-        "kaohsiung-9231a811e3317c20f550",
-        "kaohsiung-6e668084061805c1a8d2",
-        "kaohsiung-8fc1e09b555d2852e46a",
-        "kaohsiung-1fbc8bb7776aa7c61f16",
-        "kaohsiung-14c6796ded5506c3f944"
+        "kaohsiung-28f77a8c4f619989ab27",
+        "kaohsiung-1d22fd11498f25c82408",
+        "kaohsiung-a613b7b605b58392caa2",
+        "kaohsiung-07616186ec08a2d810c7",
+        "kaohsiung-68185afb238b079b8cd6",
+        "kaohsiung-90a7aaf44301f44284a1",
+        "kaohsiung-f8636d4236d879a44601",
+        "kaohsiung-0baf170c93648df23b6e",
+        "kaohsiung-bfcc5531af1abf79a8ae",
+        "kaohsiung-316c58546c99bacee55c",
+        "kaohsiung-97a27aa96e8ddf1c6bf1",
+        "kaohsiung-22666d8a8a1ffcb47125",
+        "kaohsiung-48ca328e171d2f941ea6",
+        "kaohsiung-ec9cb58ad4bca985d0d9"
       ],
       "city_windows": {
-        "kaohsiung-a515fd3d0a8d9a3772fe": [
+        "kaohsiung-28f77a8c4f619989ab27": [
           [
-            "17:38",
-            "17:43"
+            "19:02",
+            "19:07"
           ],
           [
-            "17:31",
-            "17:36"
+            "19:06",
+            "19:11"
           ],
           [
-            "17:38",
-            "17:43"
+            "19:06",
+            "19:11"
           ],
           [
-            "17:39",
-            "17:44"
+            "19:06",
+            "19:11"
           ]
         ],
-        "kaohsiung-9231a811e3317c20f550": [
+        "kaohsiung-1d22fd11498f25c82408": [
           [
-            "17:44",
-            "17:48"
+            "19:16",
+            "19:18"
           ],
           [
-            "17:37",
-            "17:41"
+            "19:20",
+            "19:22"
           ],
           [
-            "17:44",
-            "17:48"
+            "19:20",
+            "19:22"
           ],
           [
-            "17:45",
-            "17:49"
+            "19:20",
+            "19:22"
           ]
         ],
-        "kaohsiung-6e668084061805c1a8d2": [
+        "kaohsiung-a613b7b605b58392caa2": [
           [
-            "17:49",
-            "17:51"
+            "19:19",
+            "19:23"
           ],
           [
-            "17:42",
-            "17:44"
+            "19:23",
+            "19:27"
           ],
           [
-            "17:49",
-            "17:51"
+            "19:23",
+            "19:27"
           ],
           [
-            "17:50",
-            "17:52"
+            "19:23",
+            "19:27"
           ]
         ],
-        "kaohsiung-8fc1e09b555d2852e46a": [
+        "kaohsiung-07616186ec08a2d810c7": [
           [
-            "17:52",
-            "17:56"
+            "19:24",
+            "19:29"
           ],
           [
-            "17:45",
-            "17:49"
+            "19:28",
+            "19:33"
           ],
           [
-            "17:52",
-            "17:56"
+            "19:28",
+            "19:33"
           ],
           [
-            "17:53",
-            "17:57"
+            "19:28",
+            "19:33"
           ]
         ],
-        "kaohsiung-1fbc8bb7776aa7c61f16": [
+        "kaohsiung-68185afb238b079b8cd6": [
           [
-            "17:57",
-            "18:00"
+            "19:30",
+            "19:34"
           ],
           [
-            "17:50",
-            "17:53"
+            "19:34",
+            "19:38"
           ],
           [
-            "17:57",
-            "18:00"
+            "19:34",
+            "19:38"
           ],
           [
-            "17:58",
-            "18:01"
+            "19:34",
+            "19:38"
           ]
         ],
-        "kaohsiung-14c6796ded5506c3f944": [
+        "kaohsiung-90a7aaf44301f44284a1": [
           [
-            "18:00",
-            "18:03"
+            "19:35",
+            "19:39"
           ],
           [
-            "17:53",
-            "17:56"
+            "19:39",
+            "19:43"
           ],
           [
-            "18:00",
-            "18:03"
+            "19:39",
+            "19:43"
           ],
           [
-            "18:01",
-            "18:04"
+            "19:39",
+            "19:43"
+          ]
+        ],
+        "kaohsiung-f8636d4236d879a44601": [
+          [
+            "19:40",
+            "19:44"
+          ],
+          [
+            "19:44",
+            "19:48"
+          ],
+          [
+            "19:44",
+            "19:48"
+          ],
+          [
+            "19:44",
+            "19:48"
+          ]
+        ],
+        "kaohsiung-0baf170c93648df23b6e": [
+          [
+            "19:45",
+            "19:47"
+          ],
+          [
+            "19:49",
+            "19:51"
+          ],
+          [
+            "19:49",
+            "19:51"
+          ],
+          [
+            "19:49",
+            "19:51"
+          ]
+        ],
+        "kaohsiung-bfcc5531af1abf79a8ae": [
+          [
+            "19:47",
+            "19:49"
+          ],
+          [
+            "19:51",
+            "19:53"
+          ],
+          [
+            "19:51",
+            "19:53"
+          ],
+          [
+            "19:51",
+            "19:53"
+          ]
+        ],
+        "kaohsiung-316c58546c99bacee55c": [
+          [
+            "19:50",
+            "19:52"
+          ],
+          [
+            "19:54",
+            "19:56"
+          ],
+          [
+            "19:54",
+            "19:56"
+          ],
+          [
+            "19:54",
+            "19:56"
+          ]
+        ],
+        "kaohsiung-97a27aa96e8ddf1c6bf1": [
+          [
+            "19:56",
+            "19:58"
+          ],
+          [
+            "20:00",
+            "20:02"
+          ],
+          [
+            "20:00",
+            "20:02"
+          ],
+          [
+            "20:00",
+            "20:02"
+          ]
+        ],
+        "kaohsiung-22666d8a8a1ffcb47125": [
+          [
+            "19:58",
+            "20:01"
+          ],
+          [
+            "20:02",
+            "20:05"
+          ],
+          [
+            "20:02",
+            "20:05"
+          ],
+          [
+            "20:02",
+            "20:05"
+          ]
+        ],
+        "kaohsiung-48ca328e171d2f941ea6": [
+          [
+            "20:02",
+            "20:05"
+          ],
+          [
+            "20:06",
+            "20:09"
+          ],
+          [
+            "20:06",
+            "20:09"
+          ],
+          [
+            "20:06",
+            "20:09"
+          ]
+        ],
+        "kaohsiung-ec9cb58ad4bca985d0d9": [
+          [
+            "20:06",
+            "20:08"
+          ],
+          [
+            "20:10",
+            "20:12"
+          ],
+          [
+            "20:10",
+            "20:12"
+          ],
+          [
+            "20:10",
+            "20:12"
           ]
         ]
       },
       "service_files": [
-        "20261204-173214-estimates.json.gz",
-        "20261204-174213-estimates.json.gz",
-        "20261204-175212-estimates.json.gz"
+        "20261204-201010-estimates.json.gz"
       ],
       "anchors": [
         {
-          "stop": "kaohsiung-6e668084061805c1a8d2",
-          "address": "覺民路64巷口",
+          "stop": "kaohsiung-ec9cb58ad4bca985d0d9",
+          "address": "重立路與文水路口",
           "window": [
-            "17:51",
-            "17:53"
+            "20:10",
+            "20:12"
           ],
           "city_window": [
-            "17:49",
-            "17:51"
+            "20:10",
+            "20:12"
           ],
-          "device_time": "2026-12-04T17:51:57.000+08:00",
-          "receipt": "2026-12-04T17:52:29.582+08:00",
-          "lat": 22.63979,
-          "lon": 120.3423,
-          "city_file": "20261204-174213-estimates.json.gz",
-          "distance_m": 36.9,
-          "file": "20261204-175229-observations.json.gz",
-          "sha256": "4e8abaeb8b6417c127d716b526ef814c28a6c28831d86d1f0bb72e68d444b3cf"
+          "device_time": "2026-12-04T20:11:57.000+08:00",
+          "receipt": "2026-12-04T20:12:07.817+08:00",
+          "lat": 22.68214,
+          "lon": 120.3071,
+          "city_file": "20261204-201010-estimates.json.gz",
+          "distance_m": 31.4,
+          "file": "20261204-201207-observations.json.gz",
+          "sha256": "69a8a141f182cc3895970ff8b0f77af81c696daf63bc9533b6193c99f1c174e6"
         }
       ],
       "capture": {
         "date": "2026-12-04",
-        "through": "2026-12-04T17:52:29.582+08:00",
+        "through": "2026-12-04T20:30:25.829+08:00",
         "city_files": [
-          {
-            "file": "20261204-164318-estimates.json.gz",
-            "sha256": "7d910f98b1b262064c8d48bf7a30455203572d82be50d36b047ae0a7ca63eb0c",
-            "count": 21181,
-            "received": "2026-12-04T16:43:18.224+08:00"
-          },
-          {
-            "file": "20261204-173214-estimates.json.gz",
-            "sha256": "24f4b0315e3c30065aa7a41c6c7ffd74c6fc718c21212bebac45ecc75b2ea206",
-            "count": 21181,
-            "received": "2026-12-04T17:32:14.119+08:00"
-          },
-          {
-            "file": "20261204-174213-estimates.json.gz",
-            "sha256": "0cc4d8226766204fe725c94d752835af7d1202a21eda18ec744b825b7b17320c",
-            "count": 21181,
-            "received": "2026-12-04T17:42:13.697+08:00"
-          },
           {
             "file": "20261204-175212-estimates.json.gz",
             "sha256": "e4cde41b48b233afff48bb450c36bf41e57c20b64c0abf3172fd7035da30abf7",
             "count": 21181,
             "received": "2026-12-04T17:52:12.927+08:00"
+          },
+          {
+            "file": "20261204-201010-estimates.json.gz",
+            "sha256": "37732876f6e3c00d4461de1868a26eaa7e09575a2ca0a1f820aad04d4b5b9fd7",
+            "count": 21181,
+            "received": "2026-12-04T20:10:10.570+08:00"
+          },
+          {
+            "file": "20261204-202010-estimates.json.gz",
+            "sha256": "5c555f58713cefb9ec064e0317d5486aa79741b42cc97e805c44ee92367b7a4f",
+            "count": 21181,
+            "received": "2026-12-04T20:20:10.414+08:00"
+          },
+          {
+            "file": "20261204-203008-estimates.json.gz",
+            "sha256": "ad2b02b923aea1e600fbdfb86e0c23de62d0167b0f65fa72afb749a6bd052aca",
+            "count": 21181,
+            "received": "2026-12-04T20:30:08.952+08:00"
           }
         ],
         "fleet_files": 20
@@ -9659,6 +9296,497 @@
       ],
       "city_route": "三民東區-九-2",
       "ministry_name": "三民東區9"
+    },
+    "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6971473234&ddsPageID=LINEINFO": {
+      "ministry_route": "E81320014",
+      "ministry_name": "第14責任區",
+      "ministry_plate": "KEH6609(備用車號:)",
+      "file": "6971473234.html",
+      "sha256": "8662c53ec3bb266409106fac7ebf6d3f3984bd5232655856ebd841a8cad21f9a",
+      "city_route": "左營區-十四-2",
+      "visits": [
+        {
+          "id": "kaohsiung-28f77a8c4f619989ab27",
+          "sequence": 18,
+          "address": "孟子路與立大路口",
+          "time": "19:06",
+          "days": [
+            1,
+            2,
+            4,
+            5,
+            6
+          ],
+          "city_time": "19:06",
+          "match": "address_and_minute"
+        },
+        {
+          "id": "kaohsiung-1d22fd11498f25c82408",
+          "sequence": 23,
+          "address": "華夏路716號前",
+          "time": "19:20",
+          "days": [
+            1,
+            2,
+            4,
+            5,
+            6
+          ],
+          "city_time": "19:20",
+          "match": "address_and_minute"
+        },
+        {
+          "id": "kaohsiung-a613b7b605b58392caa2",
+          "sequence": 24,
+          "address": "孟子路與政德路口",
+          "time": "19:23",
+          "days": [
+            1,
+            2,
+            4,
+            5,
+            6
+          ],
+          "city_time": "19:23",
+          "match": "address_and_minute"
+        },
+        {
+          "id": "kaohsiung-07616186ec08a2d810c7",
+          "sequence": 25,
+          "address": "重光路與政德路口",
+          "time": "19:28",
+          "days": [
+            1,
+            2,
+            4,
+            5,
+            6
+          ],
+          "city_time": "19:28",
+          "match": "address_and_minute"
+        },
+        {
+          "id": "kaohsiung-68185afb238b079b8cd6",
+          "sequence": 26,
+          "address": "重光路72巷口",
+          "time": "19:34",
+          "days": [
+            1,
+            2,
+            4,
+            5,
+            6
+          ],
+          "city_time": "19:34",
+          "match": "address_and_minute"
+        },
+        {
+          "id": "kaohsiung-90a7aaf44301f44284a1",
+          "sequence": 27,
+          "address": "政德路與曾子路口",
+          "time": "19:39",
+          "days": [
+            1,
+            2,
+            4,
+            5,
+            6
+          ],
+          "city_time": "19:39",
+          "match": "address_and_minute"
+        },
+        {
+          "id": "kaohsiung-f8636d4236d879a44601",
+          "sequence": 28,
+          "address": "政德路與重政路口",
+          "time": "19:44",
+          "days": [
+            1,
+            2,
+            4,
+            5,
+            6
+          ],
+          "city_time": "19:44",
+          "match": "address_and_minute"
+        },
+        {
+          "id": "kaohsiung-0baf170c93648df23b6e",
+          "sequence": 29,
+          "address": "政德路803巷前",
+          "time": "19:49",
+          "days": [
+            1,
+            2,
+            4,
+            5,
+            6
+          ],
+          "city_time": "19:49",
+          "match": "address_and_minute"
+        },
+        {
+          "id": "kaohsiung-bfcc5531af1abf79a8ae",
+          "sequence": 30,
+          "address": "政德路與重立路口",
+          "time": "19:51",
+          "days": [
+            1,
+            2,
+            4,
+            5,
+            6
+          ],
+          "city_time": "19:51",
+          "match": "address_and_minute"
+        },
+        {
+          "id": "kaohsiung-316c58546c99bacee55c",
+          "sequence": 31,
+          "address": "華夏路1081號前",
+          "time": "19:54",
+          "days": [
+            1,
+            2,
+            4,
+            5,
+            6
+          ],
+          "city_time": "19:54",
+          "match": "address_and_minute"
+        },
+        {
+          "id": "kaohsiung-97a27aa96e8ddf1c6bf1",
+          "sequence": 32,
+          "address": "重立路與博愛三路口",
+          "time": "20:00",
+          "days": [
+            1,
+            2,
+            4,
+            5,
+            6
+          ],
+          "city_time": "20:00",
+          "match": "address_and_minute"
+        },
+        {
+          "id": "kaohsiung-22666d8a8a1ffcb47125",
+          "sequence": 33,
+          "address": "重立路與文川路口",
+          "time": "20:02",
+          "days": [
+            1,
+            2,
+            4,
+            5,
+            6
+          ],
+          "city_time": "20:02",
+          "match": "address_and_minute"
+        },
+        {
+          "id": "kaohsiung-48ca328e171d2f941ea6",
+          "sequence": 34,
+          "address": "重景街22號前",
+          "time": "20:06",
+          "days": [
+            1,
+            2,
+            4,
+            5,
+            6
+          ],
+          "city_time": "20:06",
+          "match": "address_and_minute"
+        },
+        {
+          "id": "kaohsiung-ec9cb58ad4bca985d0d9",
+          "sequence": 35,
+          "address": "重立路與文水路口",
+          "time": "20:10",
+          "days": [
+            1,
+            2,
+            4,
+            5,
+            6
+          ],
+          "city_time": "20:10",
+          "match": "address_and_minute"
+        }
+      ]
     }
-  }
+  },
+  "withdrawn_scopes": [
+    {
+      "route": "三民東區-四-2",
+      "stream": "garbage",
+      "plate": "KEH-5369",
+      "weekday": 5,
+      "visits": [
+        "kaohsiung-b855b97fc967731f7052",
+        "kaohsiung-57f7eb1afe4259a61927",
+        "kaohsiung-1c4e5b8e120a31f9cdea",
+        "kaohsiung-8f1f27c22321046b9952",
+        "kaohsiung-f179780c022bfde6bba3",
+        "kaohsiung-659a0868a3e960d95fc3",
+        "kaohsiung-0906c2f959ed0bc0a3cc",
+        "kaohsiung-83845355b24c44f46b48",
+        "kaohsiung-c8f1337abd91d36272c4",
+        "kaohsiung-472194ca260c02ad57fc",
+        "kaohsiung-b6083ec456666cd2053f",
+        "kaohsiung-1c92e10b2683709741aa",
+        "kaohsiung-64c7ab815dbf09169502",
+        "kaohsiung-8bbaec7faff1b00241cd",
+        "kaohsiung-c4fe9ff2cb89c95e7d25",
+        "kaohsiung-a053ab8ddc2535cb0b00"
+      ]
+    },
+    {
+      "route": "三民東區-九-2",
+      "stream": "garbage",
+      "plate": "KEH-6993",
+      "weekday": 5,
+      "visits": [
+        "kaohsiung-a515fd3d0a8d9a3772fe",
+        "kaohsiung-9231a811e3317c20f550",
+        "kaohsiung-6e668084061805c1a8d2",
+        "kaohsiung-8fc1e09b555d2852e46a",
+        "kaohsiung-1fbc8bb7776aa7c61f16",
+        "kaohsiung-14c6796ded5506c3f944"
+      ]
+    }
+  ],
+  "rejected_anchors": [
+    {
+      "route": "三民東區-二-2",
+      "stream": "garbage",
+      "plate": "KEH-6995",
+      "stop": "kaohsiung-47a3ff982bfd4533767f",
+      "address": "金山路89巷20弄2號",
+      "device_time": "2026-12-04T17:38:56.000+08:00",
+      "receipt": "2026-12-04T17:39:16.623+08:00",
+      "lat": 22.66062,
+      "lon": 120.32505,
+      "distance_m": 9,
+      "reported_address": "鼎西里 金山路89巷18弄",
+      "named_visits": [
+        "kaohsiung-7af91a10ccc7a7181410"
+      ],
+      "file": "20261204-173916-observations.json.gz",
+      "sha256": "f7d2bc8a06eff459ff62078b5c8e62a00453facfa7bbcfce2d1154c656390326"
+    },
+    {
+      "route": "三民東區-二-2",
+      "stream": "garbage",
+      "plate": "KEH-6995",
+      "stop": "kaohsiung-30eb939a31ae34628540",
+      "address": "金山路133巷27號",
+      "device_time": "2026-12-04T17:46:56.000+08:00",
+      "receipt": "2026-12-04T17:47:24.557+08:00",
+      "lat": 22.66065,
+      "lon": 120.32443,
+      "distance_m": 27.4,
+      "reported_address": "鼎西里 金山路89巷20弄20號",
+      "named_visits": [
+        "kaohsiung-677f3e1f28940a3f41f1"
+      ],
+      "file": "20261204-174724-observations.json.gz",
+      "sha256": "c0397cbbe40a6e92346f0aa32122dbbf5c6904ae71f1f2c12d5656032e1ee0ba"
+    },
+    {
+      "route": "三民東區-五-2",
+      "stream": "garbage",
+      "plate": "KEF-5610",
+      "stop": "kaohsiung-436826d1e859cdfbe746",
+      "address": "大豐一路448號",
+      "device_time": "2026-12-04T17:36:00.000+08:00",
+      "receipt": "2026-12-04T17:36:13.601+08:00",
+      "lat": 22.65877,
+      "lon": 120.32632,
+      "distance_m": 41.5,
+      "reported_address": "本和里 大豐一路478號",
+      "named_visits": [
+        "kaohsiung-95d613147a7f55086f20"
+      ],
+      "file": "20261204-173613-observations.json.gz",
+      "sha256": "8e3ceb7d7139fc0c0a25ed71f6e6f71ae95cec8ba65d093720dda7c98816d26a"
+    },
+    {
+      "route": "三民東區-五-2",
+      "stream": "garbage",
+      "plate": "KEF-5610",
+      "stop": "kaohsiung-1489839924d377deb227",
+      "address": "大福街263號",
+      "device_time": "2026-12-04T17:40:00.000+08:00",
+      "receipt": "2026-12-04T17:40:17.568+08:00",
+      "lat": 22.65799,
+      "lon": 120.32619,
+      "distance_m": 8.8,
+      "reported_address": "本和里 大福街215號",
+      "named_visits": [
+        "kaohsiung-6b8c535b869ff7c1473d"
+      ],
+      "file": "20261204-174017-observations.json.gz",
+      "sha256": "c7c3aafa975e7ff4c3b533628d98211db8e1a50343b7d2b1d04c9631f819cb64"
+    },
+    {
+      "route": "三民東區-五-2",
+      "stream": "garbage",
+      "plate": "KEF-5610",
+      "stop": "kaohsiung-1489839924d377deb227",
+      "address": "大福街263號",
+      "device_time": "2026-12-04T17:41:00.000+08:00",
+      "receipt": "2026-12-04T17:41:18.564+08:00",
+      "lat": 22.65791,
+      "lon": 120.32622,
+      "distance_m": 7.1,
+      "reported_address": "本和里 大福街215號",
+      "named_visits": [
+        "kaohsiung-6b8c535b869ff7c1473d"
+      ],
+      "file": "20261204-174118-observations.json.gz",
+      "sha256": "bf463cacd8ed36241217fe873076529a1f5e9749e346ef7733ba4471f0ff3ccd"
+    },
+    {
+      "route": "三民東區-五-2",
+      "stream": "garbage",
+      "plate": "KEF-5610",
+      "stop": "kaohsiung-1489839924d377deb227",
+      "address": "大福街263號",
+      "device_time": "2026-12-04T17:42:00.000+08:00",
+      "receipt": "2026-12-04T17:42:19.610+08:00",
+      "lat": 22.65769,
+      "lon": 120.32622,
+      "distance_m": 26.5,
+      "reported_address": "本和里 大福街215號",
+      "named_visits": [
+        "kaohsiung-6b8c535b869ff7c1473d"
+      ],
+      "file": "20261204-174219-observations.json.gz",
+      "sha256": "369ffd4a5e18abcc34656226f7df481fba3edf588b786bcbb75c7455368f703a"
+    },
+    {
+      "route": "三民東區-四-2",
+      "stream": "garbage",
+      "plate": "KEH-5369",
+      "stop": "kaohsiung-83845355b24c44f46b48",
+      "address": "銀杉街77號前",
+      "device_time": "2026-12-04T17:41:47.000+08:00",
+      "receipt": "2026-12-04T17:42:19.610+08:00",
+      "lat": 22.65564,
+      "lon": 120.31685,
+      "distance_m": 20.6,
+      "reported_address": "灣子里 銀杉街79號前",
+      "named_visits": [
+        "kaohsiung-c8f1337abd91d36272c4"
+      ],
+      "file": "20261204-174219-observations.json.gz",
+      "sha256": "369ffd4a5e18abcc34656226f7df481fba3edf588b786bcbb75c7455368f703a"
+    },
+    {
+      "route": "三民東區-四-2",
+      "stream": "garbage",
+      "plate": "KEH-5369",
+      "stop": "kaohsiung-472194ca260c02ad57fc",
+      "address": "鼎山街488號前",
+      "device_time": "2026-12-04T17:45:47.000+08:00",
+      "receipt": "2026-12-04T17:46:23.561+08:00",
+      "lat": 22.65403,
+      "lon": 120.31937,
+      "distance_m": 30.6,
+      "reported_address": "灣成里 鼎山街495巷口",
+      "named_visits": [
+        "kaohsiung-b6083ec456666cd2053f"
+      ],
+      "file": "20261204-174623-observations.json.gz",
+      "sha256": "80a505a6df37b31398d356c4bc286ccaa8c9a33fe0ac5a254943afef49061e85"
+    },
+    {
+      "route": "三民東區-九-2",
+      "stream": "garbage",
+      "plate": "KEH-6993",
+      "stop": "kaohsiung-6e668084061805c1a8d2",
+      "address": "覺民路64巷口",
+      "device_time": "2026-12-04T17:51:57.000+08:00",
+      "receipt": "2026-12-04T17:52:29.582+08:00",
+      "lat": 22.63979,
+      "lon": 120.3423,
+      "distance_m": 36.9,
+      "reported_address": "寶業里 民本街32號",
+      "named_visits": [
+        "kaohsiung-8fc1e09b555d2852e46a"
+      ],
+      "file": "20261204-175229-observations.json.gz",
+      "sha256": "4e8abaeb8b6417c127d716b526ef814c28a6c28831d86d1f0bb72e68d444b3cf"
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "route": "楠梓區-十-3",
+      "stream": "garbage",
+      "plate": "KEH-6992",
+      "weekday": 5,
+      "stop": "kaohsiung-51408f03860de12fed03",
+      "address": "惠春街171號大樓",
+      "adjacent_stop": "kaohsiung-7d03190ae049de909fe1",
+      "adjacent_address": "惠春街151號大樓",
+      "window": [
+        "20:25",
+        "20:27"
+      ],
+      "source_url": "https://data.gov.tw/dataset/107058",
+      "ministry_route": "E81120049",
+      "ministry_source": "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6731472753&ddsPageID=LINEINFO",
+      "ministry_sha256": "c8a72f36af85801dda2723a8c4df455cc6c48b53994aeee34a91f16a214a32e7",
+      "in_window_fixes": [
+        {
+          "device_time": "2026-12-04T20:25:48.000+08:00",
+          "receipt": "2026-12-04T20:26:21.786+08:00",
+          "reported_address": "惠豐里 惠春街171號大樓",
+          "lat": 22.7281,
+          "lon": 120.31809,
+          "distance_m": 131.3,
+          "city_window": [
+            "20:22",
+            "20:24"
+          ],
+          "city_file": "20261204-202010-estimates.json.gz",
+          "file": "20261204-202621-observations.json.gz",
+          "sha256": "e70cf697aa5e18f44713c83d515faaa8f7389e2f587ac59ee57269df66257512"
+        },
+        {
+          "device_time": "2026-12-04T20:26:48.000+08:00",
+          "receipt": "2026-12-04T20:27:22.780+08:00",
+          "reported_address": "惠豐里 惠春街171號大樓",
+          "lat": 22.7279,
+          "lon": 120.31836,
+          "distance_m": 96.1,
+          "city_window": [
+            "20:22",
+            "20:24"
+          ],
+          "city_file": "20261204-202010-estimates.json.gz",
+          "file": "20261204-202722-observations.json.gz",
+          "sha256": "2879d38ae326c604d921d5f0063cf4464ba29ddb2ca9c62619a1d9599a721ca6"
+        },
+        {
+          "device_time": "2026-12-04T20:27:48.000+08:00",
+          "receipt": "2026-12-04T20:28:23.814+08:00",
+          "reported_address": "惠豐里 惠春街151號大樓",
+          "lat": 22.72763,
+          "lon": 120.31883,
+          "distance_m": 44.2,
+          "city_window": [
+            "20:22",
+            "20:24"
+          ],
+          "city_file": "20261204-202010-estimates.json.gz",
+          "file": "20261204-202823-observations.json.gz",
+          "sha256": "94d2332acf74033a36b44847dd91e300f4c30d9e5ba57d32119a4aacf20d44a4"
+        }
+      ]
+    }
+  ]
 }

@@ -45,3 +45,10 @@ test("an intervening city revision cannot move a previously observed GPS fix int
   assert.deepEqual(scope.anchors[0].city_window, [row.estime_s,row.estime_e]);
   assert.deepEqual(run([later,fleet]), []);
 });
+
+test("a device naming another co-located house cannot anchor the selected stop", () => {
+  const next = {...stop, id:"b", addr:"測試路2號前", time:"16:07", end_time:"16:10"};
+  const named = location => review({stops:[stop,next], gps:[{...fix,location}]});
+  assert.deepEqual(named("測試里 測試路2號前"), []);
+  assert.deepEqual(named("測試里 測試路1號前")[0].visits, ["a"]);
+});

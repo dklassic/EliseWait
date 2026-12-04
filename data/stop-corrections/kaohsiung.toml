@@ -2029,3 +2029,129 @@ stream = "garbage"
 days = [1, 2, 4, 5, 6]
 source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6231472208&ddsPageID=LINEINFO"
 verified_from = 2026-12-04
+
+[[stop]]
+id = "kaohsiung-28f77a8c4f619989ab27"
+addr = "孟子路與立大路口"
+time = "19:06"
+stream = "garbage"
+days = [1, 2, 4, 5, 6]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6971473234&ddsPageID=LINEINFO"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "kaohsiung-1d22fd11498f25c82408"
+addr = "華夏路716號前"
+time = "19:20"
+stream = "garbage"
+days = [1, 2, 4, 5, 6]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6971473234&ddsPageID=LINEINFO"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "kaohsiung-a613b7b605b58392caa2"
+addr = "孟子路與政德路口"
+time = "19:23"
+stream = "garbage"
+days = [1, 2, 4, 5, 6]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6971473234&ddsPageID=LINEINFO"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "kaohsiung-07616186ec08a2d810c7"
+addr = "重光路與政德路口"
+time = "19:28"
+stream = "garbage"
+days = [1, 2, 4, 5, 6]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6971473234&ddsPageID=LINEINFO"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "kaohsiung-68185afb238b079b8cd6"
+addr = "重光路72巷口"
+time = "19:34"
+stream = "garbage"
+days = [1, 2, 4, 5, 6]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6971473234&ddsPageID=LINEINFO"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "kaohsiung-90a7aaf44301f44284a1"
+addr = "政德路與曾子路口"
+time = "19:39"
+stream = "garbage"
+days = [1, 2, 4, 5, 6]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6971473234&ddsPageID=LINEINFO"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "kaohsiung-f8636d4236d879a44601"
+addr = "政德路與重政路口"
+time = "19:44"
+stream = "garbage"
+days = [1, 2, 4, 5, 6]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6971473234&ddsPageID=LINEINFO"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "kaohsiung-0baf170c93648df23b6e"
+addr = "政德路803巷前"
+time = "19:49"
+stream = "garbage"
+days = [1, 2, 4, 5, 6]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6971473234&ddsPageID=LINEINFO"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "kaohsiung-bfcc5531af1abf79a8ae"
+addr = "政德路與重立路口"
+time = "19:51"
+stream = "garbage"
+days = [1, 2, 4, 5, 6]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6971473234&ddsPageID=LINEINFO"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "kaohsiung-316c58546c99bacee55c"
+addr = "華夏路1081號前"
+time = "19:54"
+stream = "garbage"
+days = [1, 2, 4, 5, 6]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6971473234&ddsPageID=LINEINFO"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "kaohsiung-97a27aa96e8ddf1c6bf1"
+addr = "重立路與博愛三路口"
+time = "20:00"
+stream = "garbage"
+days = [1, 2, 4, 5, 6]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6971473234&ddsPageID=LINEINFO"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "kaohsiung-22666d8a8a1ffcb47125"
+addr = "重立路與文川路口"
+time = "20:02"
+stream = "garbage"
+days = [1, 2, 4, 5, 6]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6971473234&ddsPageID=LINEINFO"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "kaohsiung-48ca328e171d2f941ea6"
+addr = "重景街22號前"
+time = "20:06"
+stream = "garbage"
+days = [1, 2, 4, 5, 6]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6971473234&ddsPageID=LINEINFO"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "kaohsiung-ec9cb58ad4bca985d0d9"
+addr = "重立路與文水路口"
+time = "20:10"
+stream = "garbage"
+days = [1, 2, 4, 5, 6]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6971473234&ddsPageID=LINEINFO"
+verified_from = 2026-12-04

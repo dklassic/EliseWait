@@ -6,7 +6,7 @@ import {gunzipSync} from "node:zlib";
 import {pathToFileURL} from "node:url";
 import {weekday} from "../crates/trash-web/static/common.js";
 import {freshObservation, observations} from "../crates/trash-web/static/gps.js";
-import {exclusiveCityWindow, indexGushanEstimates, reportedGushanVisit, soleCityAssignmentDuring} from "../crates/trash-web/static/gushan-live.js";
+import {exclusiveCityWindow, indexGushanEstimates, namesStop, reportedGushanVisit, soleCityAssignmentDuring} from "../crates/trash-web/static/gushan-live.js";
 import {distance} from "../crates/trash-web/static/stop-schedules.js";
 import {loadArchive} from "./review-kaohsiung-service.mjs";
 
@@ -79,7 +79,11 @@ export function reviewCityEstimates(stops, baseline, archive, date, through) {
             return !r.time || !r.end_time || inside(minute,r.time,r.end_time) || (e?.validEstimate && inside(minute,e.start,e.end));
           });
           if (nearby.length !== 1 || !visits.includes(nearby[0]) || !inside(minute, nearby[0].time, nearby[0].end_time)) continue;
-          const stop = nearby[0], estimate = reportedGushanVisit(stop,stream,city);
+          const stop = nearby[0];
+          // District rows can share one point even when the next stop’s printed clock differs from the city file.
+          // A device explicitly naming that other stop cannot corroborate this one.
+          if (!namesStop(fix, stop) && sourceRows.some(r => r.addr !== stop.addr && namesStop(fix, r))) continue;
+          const estimate = reportedGushanVisit(stop,stream,city);
           anchors.set(fix.when, {stop:stop.id, address:stop.addr, window:[stop.time,stop.end_time],
             city_window:[estimate.start,estimate.end], device_time:local(fix.when), receipt:local(fleet.received),
             lat:fix.lat, lon:fix.lon, city_file:capture.file,

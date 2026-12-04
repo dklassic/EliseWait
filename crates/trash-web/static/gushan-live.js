@@ -183,7 +183,7 @@ function atSelectedStop(selection, city, run, visits, target, fix, now) {
   return nearby.length === 1 && nearby[0].id === stop.id ? fix : null;
 }
 
-function namesStop(fix, stop) {
+export function namesStop(fix, stop) {
   const label = fix.address?.trim();
   return label === stop.addr || label === stop.village + " " + stop.addr;
 }

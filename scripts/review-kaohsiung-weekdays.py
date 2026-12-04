@@ -16,6 +16,8 @@ def check(directory):
     evidence = json.loads((ROOT / "data/stop-estimate-reviews/kaohsiung.json").read_text())
     snapshot = json.loads((ROOT / "data/snapshots/kaohsiung-gushan-stop-schedule.json").read_text())
     stops = {row["id"]: row for row in snapshot["records"]}
+    # A withdrawn forecast still retains its independently published material timetable.
+    timetable_routes = evidence["scopes"] + evidence.get("withdrawn_scopes", [])
     total = 0
     for url, published in evidence["weekday_sources"].items():
         query = parse_qs(urlparse(url).query)
@@ -36,7 +38,7 @@ def check(directory):
                 table.metadata["清運車輛車號"] != published["ministry_plate"] or table.rows.count(routes.COLUMNS) != 1):
             raise ValueError(f"Ministry route metadata differs for {url}")
         if "city_route" in published:
-            matching = [scope for scope in evidence["scopes"] if scope["route"] == published["city_route"]
+            matching = [scope for scope in timetable_routes if scope["route"] == published["city_route"]
                         and scope["stream"] == "garbage"]
             if (len(matching) != 1 or table.metadata["清運路線名稱"] != published["ministry_name"] or
                     matching[0]["plate"].replace("-", "") != published["ministry_plate"].split("(", 1)[0].replace("-", "")):

@@ -49,11 +49,12 @@ test("the archived KEM-2321 device fix independently corroborates the named 17:3
   assert.deepEqual(anchor.city_window, [municipal.estime_s, municipal.estime_e]);
 });
 
-test("the nine Friday garbage assignments require independently published addresses, weekdays and regular plates", async () => {
+test("field-reviewed Friday garbage assignments require independently published addresses, weekdays and regular plates", async () => {
   const review = JSON.parse(await readFile("data/stop-estimate-reviews/kaohsiung.json"));
   const garbage = scopes.filter(s => s.capture && s.stream === "garbage");
-  assert.equal(garbage.length, 9);
-  assert.equal(garbage.reduce((n,s) => n+s.visits.length, 0), 157);
+  const firstEvening = garbage.filter(s => s.capture.city_files[0].file === "20261204-164318-estimates.json.gz");
+  assert.equal(firstEvening.length, 7);
+  assert.equal(firstEvening.reduce((n,s) => n+s.visits.length, 0), 135);
   for (const assignment of garbage) {
     const {capture} = assignment;
     const observed = new Set(assignment.anchors.map(a => a.stop));
@@ -95,4 +96,47 @@ test("two plates on the same Fengshan run resolve separate materials, even when 
   assert.deepEqual(anchor.window, ["17:36","17:38"]);
   assert.equal(scopedCityEstimate(scopes,visit,"2026-12-04","recycling").plate,"KEM-2321");
   assert.equal(scopedCityEstimate(scopes,visit,"2026-12-04","general").plate,"KEU-5596");
+});
+
+test("Zuoying’s Friday garbage forecast follows the published plate and fourteen exact second-trip stops", () => {
+  const assignment = scopes.find(s => s.route === "左營區-十四-2" && s.stream === "garbage");
+  const stop = records.find(r => r.id === "kaohsiung-ec9cb58ad4bca985d0d9");
+  assert.equal(assignment.plate, "KEH-6609");
+  assert.equal(assignment.visits.length, 14);
+  assert.equal(stop.addr, "重立路與文水路口");
+  const fix = assignment.anchors.find(a => a.device_time === "2026-12-04T20:11:57.000+08:00");
+  assert.equal(fix.stop, stop.id);
+  assert.equal(fix.distance_m, Math.round(distance(stop.lat,stop.lon,22.68214,120.3071) * 10) / 10);
+  assert.deepEqual(fix.window, ["20:10", "20:12"]);
+  assert.deepEqual(fix.city_window, ["20:10", "20:12"]);
+  assert.equal(fix.city_file, "20261204-201010-estimates.json.gz");
+  const city = assignment.capture.city_files.find(c => c.file === fix.city_file);
+  assert.equal(city.sha256, "37732876f6e3c00d4461de1868a26eaa7e09575a2ca0a1f820aad04d4b5b9fd7");
+  assert.equal(Date.parse(fix.receipt) - Date.parse(fix.device_time), 10817);
+  assert.equal(fix.sha256, "69a8a141f182cc3895970ff8b0f77af81c696daf63bc9533b6193c99f1c174e6");
+  assert.equal(scopedCityEstimate(scopes, stop, "2026-12-04", "recycling"), undefined);
+  const unchecked = records.find(r => r.route_id === assignment.route && !assignment.visits.includes(r.id));
+  assert.ok(unchecked);
+  assert.equal(scopedCityEstimate(scopes, unchecked, "2026-12-04", "general"), undefined);
+});
+
+test("withdrawn Sanmin forecasts retain scheduled weekdays, while ambiguous Nanzi geometry supplies no forecast", async () => {
+  const review = JSON.parse(await readFile("data/stop-estimate-reviews/kaohsiung.json"));
+  assert.deepEqual(review.withdrawn_scopes.map(s => [s.route, s.visits.length]), [["三民東區-四-2", 16],["三民東區-九-2", 6]]);
+  assert.equal(review.rejected_anchors.length, 9);
+  for (const retired of review.withdrawn_scopes) {
+    for (const id of retired.visits) {
+      const stop = records.find(r => r.id === id);
+      assert.ok(stop.days.garbage.includes(5));
+      assert.equal(scopedCityEstimate(scopes, stop, "2026-12-04", "general"), undefined);
+    }
+  }
+  const nanzi = records.find(r => r.id === "kaohsiung-51408f03860de12fed03");
+  const adjacent = records.find(r => r.route_id === nanzi.route_id && r.addr === "惠春街151號大樓");
+  assert.deepEqual([nanzi.lat,nanzi.lon], [adjacent.lat,adjacent.lon]);
+  const candidate = review.rejected_candidates.find(r => r.stop === nanzi.id);
+  assert.equal(candidate.adjacent_stop, adjacent.id);
+  assert.deepEqual(candidate.in_window_fixes.map(f => f.distance_m), [131.3, 96.1, 44.2]);
+  assert.equal(candidate.in_window_fixes[2].reported_address, adjacent.village + " " + adjacent.addr);
+  assert.equal(scopedCityEstimate(scopes, nanzi, "2026-12-04", "general"), undefined);
 });
