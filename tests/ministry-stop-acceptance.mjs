@@ -41,6 +41,21 @@ async function run() {
   earlier.click();
   await wait(()=>q(".pickup-preview nav a")?.textContent==="Next listed stop · 6 · 大同街2號");
 
+  const beigang = "trucks?area=yunlin&stop=ministry-6731492252-7852680042&stream=general&lang=en&date=";
+  location.hash = beigang+"2026-12-11";
+  await wait(()=>q(".pickup-preview h1")?.textContent==="雲158鄉道");
+  check(q(".pickup-time span")?.textContent==="Timetable time for this street segment" && q(".pickup-time strong")?.textContent==="06:35",
+    "Street segment presented as a timed arrival at an individual stop");
+  check(!q(".pickup-preview nav") && q(".pickup-preview").textContent.includes("Travel order is unconfirmed"), "Unverified travel order on Beigang's fifth morning run");
+  location.hash = beigang+"2027-01-08";
+  await wait(()=>q(".pickup-preview")?.textContent.includes("This timetable covers 2026."));
+  check(!q(".pickup-time strong,[data-ministry-countdown]") && q("[data-local-pickup]"), "Annual timetable advertised a pickup in 2027");
+  location.hash="trucks?area=yunlin&stop=ministry-6351466394-7850152542&stream=general&date=2026-12-11&lang=en";
+  await wait(()=>q(".pickup-preview h1")?.textContent==="溪美東籬社區");
+  check(!q(".pickup-time strong") && q("[data-local-pickup]"), "Disputed Friday advertised a Ministry pickup time");
+  q("[data-local-pickup]").click();
+  await wait(()=>q(".pickup-preview")?.textContent.includes("published timetables differ on this weekday"));
+
   const guide=await (await fetch("/data/guide.json")).json();
   for (const a of guide.areas) {
     const entries=await (await fetch("/data/snapshots/ministry-routes-"+a.id+".json")).json();

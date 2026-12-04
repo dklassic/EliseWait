@@ -87,6 +87,11 @@ test("each reviewed diagram and native crosswalk is traceable to its stop in the
           const row = byId.get(entry.local);
           checkLocalVisit(row);
           if (!entry.prefer_local) assert.equal(row.time, at);
+          assert.equal(entry.service_year, row.service_year);
+          assert.equal(entry.visit_kind, ["segment", "locality"].includes(row.visit_kind) ? row.visit_kind : undefined);
+          assert.equal(entry.route_order_known, row.route_order_known === false ? false : undefined);
+          if (Object.values(row.days_correction || {}).some(change=>change.unconfirmed_days?.length))
+            assert.ok(entry.prefer_local, "Disputed weekdays require the reviewed local timetable");
           if (expected.get(row.id) === card) found.set(row.id,card);
         }
       }

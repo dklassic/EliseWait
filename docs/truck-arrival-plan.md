@@ -22,6 +22,8 @@ Kaohsiung’s original pilots cover nine Gushan and eleven Xiaogang visits. Othe
 
 ## What residents will see
 
+An address search can return a street segment or a whole locality. Its preview labels what the published clock covers. For example, Beigang’s Area Five morning timetable gives 06:35 for 雲158鄉道 during 2026. Its published times do not establish a travel order, and selecting a date in 2027 shows that the service is unconfirmed. In Citong, four stops with conflicting garbage weekdays open the reviewed local timetable. [Yunlin source review](municipal-feed-access.md#yunlin-county-beigang-and-kouhu)
+
 Open **追蹤這班車 / Track this pickup** from a home pickup, saved stop, timetable result or map pin. Carry the exact visit through to a shareable preview. The heading identifies the stop, service date, run and collection type. Keep a late pickup selected after its scheduled window ends. After the selected truck reports consecutive positions, the map marks up to four actual GPS fixes. “Recently reported truck positions” lists their device times and reported locations in the text view. The history is scoped to the open pickup and clears when a feed loses the assignment. Each published timetable or estimate shows its own countdown to the selected window during the service day. The timetable countdown also works offline. On Gushan’s garbage pilot, the preview can keep showing actual GPS positions between two stops when the vehicle reports a street shared by both stops and successive fixes move toward the next stop. The preview names the previous stop alongside the vehicle’s latest GPS time.
 
 | Available evidence for the selected visit | What to display |

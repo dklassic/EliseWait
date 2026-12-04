@@ -335,7 +335,15 @@ def attach_cards(area, entries, visits, reviews, tables=None):
                 prefer_local = v["time"] != at or bool(v.get("time_basis")) or v["addr"] != address or v["sequence"] != sequence
                 if not prefer_local and not table:
                     native[v["id"]].add(card)
-                stop.append({"local": v["id"], "prefer_local": prefer_local})
+                disputed_days = any(correction.get("unconfirmed_days") for correction in v.get("days_correction", {}).values())
+                info = {"local": v["id"], "prefer_local": prefer_local or disputed_days}
+                if v.get("service_year"):
+                    info["service_year"] = v["service_year"]
+                if v.get("visit_kind") in {"segment", "locality"}:
+                    info["visit_kind"] = v["visit_kind"]
+                if v.get("route_order_known") is False:
+                    info["route_order_known"] = False
+                stop.append(info)
             if detail:
                 if len(stop) == 4:
                     stop.append({})

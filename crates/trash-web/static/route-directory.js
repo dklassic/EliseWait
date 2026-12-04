@@ -1,4 +1,4 @@
-import {ministryVisitUrl, repeatedNumberNotice} from "./ministry-stop.js";
+import {ministryVisitUrl, publishedTimeScope, repeatedNumberNotice} from "./ministry-stop.js";
 import {esc, t} from "./common.js";
 import {districtNames} from "./collection-days.js";
 import {loadPlaceSnapshot, pickupUrl, timetableQualifier} from "./stop-schedules.js";
@@ -21,7 +21,8 @@ const pageSize = 25;
 function cardList(cards, diagram, district, context, repeated) {
   return cards.map(([sequence, address, time, id, info]) => {
     const href = ministryVisitUrl(context.area.id, diagram, id, context.date, context.stream, context.days.join(","), district);
-    const clock = time && !info?.prefer_local && !info?.variants?.length ? ` <time>${esc(time)}</time>` : "";
+    const qualifier = [publishedTimeScope(info), info?.service_year].filter(Boolean).join(" · ");
+    const clock = time && !info?.prefer_local && !info?.variants?.length ? ` <time>${esc(time)}</time>${qualifier ? " · " + esc(qualifier) : ""}` : "";
     const number = repeated ? `<span>${t(`站號 ${sequence}`, `Stop ${sequence}`)} · </span>` : "";
     return `<li${repeated ? "" : ` value="${sequence}"`}>${number}<a data-ministry-visit="${id}" data-diagram="${diagram}" data-district="${esc(district)}" href="${esc(href)}">${esc(address)}</a>${clock}</li>`;
   }).join("");
