@@ -111,14 +111,18 @@ export function showMinistryStop(container, guide, area, selection) {
       const serviceDay = weekday(date);
       const material = info.materials?.[stream];
       const selectedDays = daysByMaterial?.[stream];
-      const outsideSchedule = Array.isArray(selectedDays) && !selectedDays.includes(serviceDay);
+      const itemDays = (days || "").split(",").filter(Boolean).map(Number);
+      const dayMessage = itemDays.length && !itemDays.includes(serviceDay)
+        ? t("所選日期不在這項物品的收運日內。", "This date is outside the pickup days for the selected item.")
+        : Array.isArray(selectedDays) && !selectedDays.includes(serviceDay)
+          ? t("班表未列所選日期的這類收運。", "This material is outside the published schedule for the selected day.") : "";
       const window = ministryMaterialWindow(material, serviceDay);
       const timeLabel = window ? t("所選類別的預定收運時間", "Scheduled time for this material") : table ?
         t("路線班表所列時間", "Time on the route timetable") : t("環境部路線圖所列時間", "Time on the Ministry route diagram");
       const timeText = window ? [...new Set(window)].join("–") : at || t("未列", "Unlisted");
       const timing = notice ? `<p class="pickup-time"><span>${t("收運異動", "Service change")}</span><strong>${esc(local(notice.note))}</strong><a href="${url(notice.source_url)}">${t("官方公告", "Official notice")}</a></p>` :
         info.prefer_local || info.variants?.length ? `<p>${t("此站另有地方主管機關更新或補充的時間，請見地方班表。", "The local timetable has a revised or qualified time for this stop.")}</p>` :
-        (outsideSchedule ? `<p>${t("班表未列所選日期的這類收運。", "This material is outside the published schedule for the selected day.")}</p>` :
+        (dayMessage ? `<p>${dayMessage}</p>` :
         `<p class="pickup-time"><span>${timeLabel}</span><strong>${esc(timeText)}</strong><span data-ministry-countdown hidden></span></p>`) +
         (daysByMaterial ? `<div class="pickup-materials">${buttons}</div>${materialTable(daysByMaterial, info.materials, stream)}` :
           `<p class="meta" data-diagram-only>${table ? t("請至官方路線班表確認所選日期的收運類型。", "Check the official route timetable for materials collected on the selected day.") : t("路線圖列有站號與時間。本站尚未核對這一站各類垃圾的收運日，請至官方站點班表確認所選日期。", "The diagram shows the published stop number and time. Material-specific collection days are unverified here. Check the official stop timetable for service on the selected date.")}</p>`);
@@ -130,7 +134,7 @@ export function showMinistryStop(container, guide, area, selection) {
       const localVisits = info.variants ? info.variants.map(v => localLink(v.id,
         [localLabel, [...new Set([v.time, v.end].filter(Boolean))].join("–")].filter(Boolean).join(" · "))).join(" ") :
         info.local ? localLink(info.local,localLabel) : "";
-      const neighbours = repeated ? [] : [[cards[index - 1],t("前一個站點", "Previous stop")],[cards[index + 1],t("下一個站點", "Next stop")]]
+      const neighbours = repeated ? [] : [[cards[index - 1],t("上一個表列站點", "Previous listed stop")],[cards[index + 1],t("下一個表列站點", "Next listed stop")]]
         .filter(([c]) => c).map(([c,label]) => `<a href="${esc(link(c[3]))}">${label} · ${c[0]} · ${esc(c[1])}</a>`);
       panel.innerHTML = `<div class="pickup-nav">${back}<button data-copy-pickup>${t("複製班次連結", "Copy pickup link")}</button></div><div data-share-feedback role="status"></div>
         <header><span class="eyebrow">${esc(areaName(area))} · ${esc(district)}</span><h1>${esc(address)}</h1><p>${esc(name || code)} · ${esc(code)} · ${t(`第 ${sequence} 站`, `Stop ${sequence}`)}</p></header>

@@ -34,6 +34,13 @@ async function run() {
   await wait(()=>q(".pickup-preview h1")?.textContent==="十興路302巷");
   check(!q("[data-published-materials]") && q("[data-ministry-source]").href.endsWith("7452653689"), "Adjacent stop inherited material days");
 
+  location.hash="trucks?area=keelung&stop=ministry-6611441469-7949377034&date=2026-12-11&lang=en";
+  await wait(()=>q(".pickup-preview h1")?.textContent==="大同街2號");
+  const earlier = q(".pickup-preview nav a");
+  check(earlier.textContent.startsWith("Previous listed stop · 1 · "), "Gap before Qidu stop 6 lost its printed numbering");
+  earlier.click();
+  await wait(()=>q(".pickup-preview nav a")?.textContent==="Next listed stop · 6 · 大同街2號");
+
   const guide=await (await fetch("/data/guide.json")).json();
   for (const a of guide.areas) {
     const entries=await (await fetch("/data/snapshots/ministry-routes-"+a.id+".json")).json();
@@ -54,6 +61,13 @@ async function run() {
     return "row-" + seq + "-" + [...hash.slice(0,6)].map(b=>b.toString(16).padStart(2,"0")).join("");
   };
   const oldTableLink = await sequenceTag(1, "十興路292巷");
+  location.hash="trucks?area=hsinchu-county&stop=ministry-6091450028-7552653677&date=2026-12-11&stream=general&days=1&lang=en";
+  await wait(()=>q(".pickup-preview")?.textContent.includes("outside the pickup days for the selected item"));
+  check(!q(".pickup-time strong,[data-ministry-countdown]") && q("[data-published-materials]"), "Ineligible item date advertised a pickup");
+  const itemDate = q("[data-preview-date]");
+  itemDate.value = "2026-12-14"; itemDate.dispatchEvent(new Event("change"));
+  await wait(()=>q(".pickup-time strong")?.textContent==="06:30");
+  check(new URLSearchParams(location.hash.split("?")[1]).get("days")==="1", "Changing service date lost the item filter");
   location.hash="trucks?area=hsinchu-county&stop=ministry-6091450028-"+oldTableLink+"&date=2026-12-11&lang=en";
   await wait(()=>q("[data-ministry-source]")?.href===source && q(".pickup-preview h1")?.textContent==="十興路292巷");
   location.hash="trucks?area=hsinchu-county&stop=ministry-6091450028-row-1-000000000000&date=2026-12-11&lang=en";
