@@ -2,9 +2,9 @@
 
 **Start with one verified run in Kaohsiung’s Gushan District. Build the same selected-stop preview for all 22 cities and counties, and turn on live features run by run.** In the 4 December 2026 sample, 434 of 763 Gushan arrival records matched one district stop and had a coordinate inside Gushan. At 九如四路1400號前 the city gave garbage and recycling different estimates for the same scheduled window. Those records make a useful first acceptance case. The sample established data access and matching. Prediction accuracy remains to be measured. [Feasibility survey](municipal-feed-access.md#live-progress-and-arrival-at-a-selected-stop) · [Gushan stops](https://data.gov.tw/dataset/107056) · [Kaohsiung arrival estimates](https://data.gov.tw/dataset/117726)
 
-## Implementation status on 4 December 2026
+## Implementation status on 5 December 2026
 
-This rollout uses published sources only. Where local operators publish a resident map or app, the preview links directly to it. The operator inputs described below identify gaps for a future release.
+This rollout uses published sources only. Where local operators publish a resident map or app, the preview links directly to it. The operator inputs described below identify gaps for a future release. The nationwide timetable review records how many stops have published collection days and identifies routes whose timetables could not be verified. [Ministry timetable review](ministry-route-diagram-review.md#nationwide-material-timetables-checked-on-4-and-5-december)
 
 The release includes **111,553 scheduled visits in 22 jurisdictions**. An end-to-end Chrome check opened a published visit and its official lookup in every jurisdiction and checked 19 township-specific operator links. The 14 jurisdictions marked “Selected routes” below contribute 6,105 visits from 285 Ministry timetables, including windows reconciled with local operator publications. 68 of those routes contain a partial set of visits. Individual previews preserve the published sequence and link back to the original timetable. These samples cannot determine a district-wide day off. [Snapshot catalog](../data/snapshots/catalog.json) · [Nationwide browser check](../tests/nationwide-preview.test.mjs)
 

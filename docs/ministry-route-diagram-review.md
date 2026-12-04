@@ -72,3 +72,24 @@ The ten diagrams with repeated stop numbers each had a complete, independently p
 On Tanzi B42710013, the timetable prints the two 07:00 number-one stops in the opposite order to the diagram. 大豐路三段40號 and 得天街33號 retain their individual address, clock, card ID and material days. Other repeated numbers on this run also change places between the two publications. The app preserves both named visits and leaves travel order unconfirmed. [Route timetable](https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6971458630) · [Route diagram](https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEPIC&dbid=6971458630)
 
 The three service columns count cards with at least one published weekday for that material. Ligang’s 15 stops list food collection as 無. Tanzi B42710002 prints number 1 at 07:00 for both 興華一路243號對面 and 潭興路二段332巷30弄2-1號(石牌公園旁公墓). Their separate cards each list Monday, Tuesday, Thursday, Friday and Saturday for all three materials. [Ligang timetable](https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6091476127) · [Tanzi timetable](https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6471458585)
+
+## Nationwide material timetables checked on 4 and 5 December
+
+The nationwide sweep read public Ministry route timetables from 22:17 on December 4 through 00:58 on December 5, Taiwan time. Its 5,284 requests returned 5,280 HTTP 200 responses and four redirects. The final edition authenticates 5,242 ordinary timetable pages. The review accounted for every linked timetable page on 4,081 routes with unique printed stop numbers. Of these, 4,068 routes contain 136,861 named rows with a printed clock and entries in all three material-weekday columns. The app checks the stop identity and any local operator corrections before displaying the material days. [Ministry route directory](https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=ROUTE) · [Example of a multi-page Ministry timetable](https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6591465170)
+
+| Taiwan observation date of the retained ordinary source | Routes with named material rows | Rows |
+| --- | ---: | ---: |
+| 2026-12-03, previously archived | 580 | 12,299 |
+| 2026-12-04 | 2,668 | 53,763 |
+| 2026-12-05 | 820 | 70,799 |
+
+| Outcome outside the ordinary named-row total | Directory route IDs |
+| --- | --- |
+| 10 repeated-number timetables were independently matched to 365 official stop cards. Each is a complete single page. | `6971473739`, `6471458585`, `6351458597`, `6091476127`, `6231458604`, `6111458616`, `6351472991`, `6091458628`, `6971458630`, `6471460782` |
+| 5 self-linked forms returned HTTP 200 with all route fields blank and no pickup rows. | `6851492040`, `6731492052`, `6611492064`, `6471492183`, `6471476789` |
+| 4 timetable requests returned HTTP 302. | `6111463413`, `6091463425`, `6091461120`, `6971461132` |
+| 2 route names disagreed with the published directory. | `6351454692`, `6971460732` |
+| 5 complete ordinary timetables left one or more material-weekday columns blank on every row. | `6091463625`, `6111463613`, `6351463594`, `6611466463`, `6971456135` |
+| 8 complete ordinary timetables contained only itinerary segments or disposal facilities. | `6091463920`, `6091477127`, `6091478127`, `6111463918`, `6231479703`, `6351465194`, `6611478165`, `6851478141` |
+
+Where a timetable was blank, redirected, or gave a conflicting run name, residents can open the Ministry listing to check for an update. [Yanchao repeated-number timetable](https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6971473739) · [Hengchun blank form](https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6851492040) · [Tongxiao timetable](https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6351454692) · [Changhua timetable](https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6971460732)
