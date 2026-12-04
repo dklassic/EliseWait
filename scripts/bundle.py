@@ -45,12 +45,14 @@ def route_weekdays(snapshot):
     reported = [stream for stream in streams if any(stream in (r.get("days") or {}) for r in rows)]
     if not reported and not any(r.get("service_days") for r in rows):
         return None
+    # Unassigned stops make each district’s published coverage incomplete.
+    all_districts_known = all(row.get("district") for row in rows)
     municipality = week()
     districts = defaultdict(week)
     for row in rows:
         # An absent stream means unknown. An explicitly empty list means no scheduled visits.
         flags = row.get("days") or {}
-        district = districts[row["district"]] if row.get("district") else None
+        district = districts[row["district"]] if all_districts_known else None
         for stream, weekdays in flags.items():
             if not isinstance(weekdays, list):
                 raise ValueError(f"Expected weekday list on stop {row['id']}")

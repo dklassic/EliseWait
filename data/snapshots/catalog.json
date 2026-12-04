@@ -132,7 +132,7 @@
       "path": "hsinchu-city-stop-schedule.json",
       "publisher": "新竹市環境保護局",
       "release_year": 2026,
-      "retrieved_at": "2026-12-04T05:26:48Z",
+      "retrieved_at": "2026-12-04T06:07:55Z",
       "schema_version": 1,
       "source_id": "hsinchu-city-stop-schedule",
       "title": "新竹市垃圾清運路線總表"
@@ -226,18 +226,18 @@
       "adapter_version": 1,
       "area": "高雄市",
       "attribution": "Credit the providing agency, dataset name, release year/version, and license with its link. Obtain dataset-specific license evidence from the catalog entry.",
-      "catalog": "https://data.gov.tw/dataset/107056",
-      "count": 497,
+      "catalog": "https://data.kcg.gov.tw/",
+      "count": 13979,
       "id": "kaohsiung-gushan-stop-schedule",
       "license": "Taiwan Open Government Data License 1.0",
       "license_url": "https://data.gov.tw/license",
       "path": "kaohsiung-gushan-stop-schedule.json",
       "publisher": "高雄市政府環境保護局",
       "release_year": 2026,
-      "retrieved_at": "2026-12-04T05:23:04Z",
+      "retrieved_at": "2026-12-04T06:06:05Z",
       "schema_version": 1,
       "source_id": "kaohsiung-gushan-stop-schedule",
-      "title": "高雄市鼓山區垃圾清運路線及時間"
+      "title": "高雄市各服務區垃圾清運路線及時間"
     },
     {
       "adapter_version": 1,

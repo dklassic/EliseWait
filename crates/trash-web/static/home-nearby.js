@@ -170,7 +170,8 @@ function visitRow(v, homeArea, origin, reminder, delay) {
   const {row} = v;
   const homeDistance = Number.isFinite(v.meters) ? t(`距住家 ${Math.round(v.meters)} 公尺`, `${Math.round(v.meters)} m from home`) : "";
   const walk = Math.ceil(distance(origin?.lat, origin?.lon, row.lat, row.lon) / 80);
-  const distances = [homeDistance, Number.isFinite(walk) && t(`步行約 ${walk} 分鐘`, `~${walk} min walk`)].filter(Boolean);
+  const reference = row.point_basis === "house_number" && t("以門牌參考位置計算", "Approximate house-number location");
+  const distances = [reference, homeDistance, Number.isFinite(walk) && t(`步行約 ${walk} 分鐘`, `~${walk} min walk`)].filter(Boolean);
   const address = row.addr || row.operator || row.route || row.id;
   const where = [v.area.id !== homeArea.id && areaName(v.area), row.district, row.operator || row.route, row.run]
     .filter(part => part && !address.includes(part)).join(" · ");

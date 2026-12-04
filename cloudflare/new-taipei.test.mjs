@@ -13,6 +13,7 @@ const content = {"content-type":"text/csv;charset=utf-8"};
 test("New Taipei skips ambiguous observations, respects age and persists only cooldown", async () => {
   const rows = csv(
     fix("234078","A","2026/12/04 12:55:00"),
+    fix("234081","B","2026/12/04 12:56:00"),
     fix("234078","OLD","2026/12/04 12:20:00"),
     fix("234078","AMBIG","2026/12/04 12:59:00"),
     fix("234079","AMBIG","2026/12/04 12:59:00"),
@@ -32,7 +33,9 @@ test("New Taipei skips ambiguous observations, respects age and persists only co
   const read = (state, route) => readNtpcRoute(state,storage,route,fetcher,() => now);
   let response = await read(warm,"234078");
   assert.equal(response.status,200);
-  assert.deepEqual(response.body.vehicles,[{plate:"A",lat:25,lon:121.5,observed_at:"2026-12-04T12:55:00+08:00"}]);
+  assert.equal(response.body.state, "ambiguous");
+  assert.deepEqual(response.body.vehicles, []);
+  assert.deepEqual((await read(warm,"234081")).body.vehicles,[{plate:"B",lat:25,lon:121.5,observed_at:"2026-12-04T12:56:00+08:00"}]);
   assert.deepEqual((await read(warm,"234079")).body.vehicles,[]);
   assert.equal((await read({},"234078")).status,503);
   assert.equal(reads,1);

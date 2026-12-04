@@ -20,7 +20,7 @@ import { sourceDates } from "./provenance.js";
 import * as gps from "./gps.js";
 import { districtCalendar } from "./collection-days.js";
 import { trackedLayer } from "./truck-map.js";
-import { distance, eligible, loadPlaceSnapshot, pickupUrl, readSavedStops, setStopSaved, trackPickupLink, walkingDirections } from "./stop-schedules.js";
+import { distance, eligible, loadPlaceSnapshot, mappedStopSegments, pickupUrl, readSavedStops, setStopSaved, trackPickupLink, walkingDirections } from "./stop-schedules.js";
 import { pickupServices } from "./pickup-services.js";
 import { canReadNewTaipeiRoute } from "./new-taipei-live.js";
 import { districtsForArea } from "./location-boundaries.js";
@@ -273,7 +273,11 @@ async function loadMode(p, id = generation) {
     }
     const citywide = p.mode === "stops" && snap.records.length && !snap.records.some(r => r.district);
     if (citywide) { p.district = ""; p.village = ""; }
-    const districts = [...new Set([...snap.records.map((r) => r.district), p.district])]
+    const someDistrictsMissing = p.mode === "stops" && !citywide && snap.records.some(r => !r.district);
+    const partialSchedule = p.area.schedule_partial || p.area.schedule_districts?.length;
+    const operatorDistricts = p.mode === "stops" && partialSchedule && snap.records.some(r => r.district)
+      ? (p.cal?.district || []).map(entry => entry.name) : [];
+    const districts = [...new Set([...snap.records.map(r => r.district), ...operatorDistricts, p.district])]
       .filter(Boolean)
       .sort((a, b) => a.localeCompare(b, "zh-TW"));
     const opts = (value, label, current) =>
@@ -288,6 +292,7 @@ async function loadMode(p, id = generation) {
     $("place-panel").innerHTML =
       `${p.isBins ? "" : `<div class="row"><h2>${t(...names[p.mode])}</h2>${p.area.facilities_source ? `<button id="switch-mode">${p.mode === "stops" ? t(...names.facilities) : t(...names.stops)}</button>` : ""}</div>`}
         ${snap.coverage ? `<p class="coverage">${esc(local(snap.coverage))}</p>` : ""}
+        ${someDistrictsMissing ? `<p class="meta" data-missing-district>${t("部分班次未列行政區；選擇「全部行政區」可查詢所有地址。", "Some visits have no confirmed district. Choose All districts to search every address.")}</p>` : ""}
         <div class="filters"><label>${t("行政區", "District")}<select id="district">${opts("", t("全部行政區", "All districts"), p.district)}${districts.map((d) => opts(d, districtLabel(d), p.district)).join("")}</select></label>
         <label>${searchLabel}<input id="place-query" type="search" value="${esc(p.q)}"></label>
         ${p.mode === "stops" ? `<label>${t("收運日期", "Collection date")}<input id="date" type="date" value="${esc(p.date)}"></label><fieldset id="stream" class="material-filter"><legend>${t("收運類型", "Material")}</legend>${["", "general", "recycling", "food"].map(key =>
@@ -384,7 +389,8 @@ function stopEvidence(row) {
   return Object.values(row.days_correction || {}).map(c => `<p><a href="${url(c.source_url)}">${c.published ? t("更新班表", "Revised timetable") : t("核實收運日", "Verified service days")} · ${esc(c.published || c.verified_from)}</a></p>`).join("");
 }
 function walkLink(r) {
-  return `<a class="button" href="${url(walkingDirections(r))}">${t("步行路線 ↗", "Walk here ↗")}</a>`;
+  const label = r.point_basis === "house_number" ? t("步行至門牌位置 ↗", "Walk to house number ↗") : t("步行路線 ↗", "Walk here ↗");
+  return `<a class="button" href="${url(walkingDirections(r))}">${label}</a>`;
 }
 function mapPopup(p, row, kind) {
   const el = document.createElement("div");
@@ -397,6 +403,7 @@ function mapPopup(p, row, kind) {
     const isStop = p.mode === "stops";
     el.innerHTML = `<span class="badge">${isStop ? (p.allDates ? t("收運站點", "Collection stop") : t("預定站點", "Scheduled stop")) : t("限時收受點", "Timed drop-off")}</span><h3>${wasteText(row.addr)}</h3>
        <p>${isStop ? `${esc(row.time)}${row.end_time ? "–" + esc(row.end_time) : ""} · ${wasteText(row.route)} ${esc(row.run || "")}` : esc(row.operator)}</p>
+       ${row.point_basis === "house_number" ? `<p>${t("此點為市府門牌參考位置，候車請依班表所列路側。", "This pin shows the approximate house-number location. Follow the timetable address for the pickup side of the street.")} <a href="${url(row.point_source_url)}">${t("門牌資料", "Address source")}</a></p>` : ""}
        ${stopEvidence(row)}
        ${row.note ? `<p>${wasteText(row.note)}</p>` : ""}
        <div class="actions">${isStop ? stopActions(p, row, readSavedStops().get(p.area.id)?.has(row.id)) : ""}${walkLink(row)}</div><small data-popup-feedback role="status"></small>`;
@@ -693,7 +700,7 @@ function clickPlace(e, p) {
     const routePoints = rows.filter(coordinates).map((r) => [r.lat, r.lon]);
     if (map && routePoints.length) {
       map.closePopup();
-      p.routeLine = L.polyline(routePoints, {
+      p.routeLine = L.polyline(rows[0]?.route_complete === false ? [] : mappedStopSegments(rows), {
         color: "#285248",
         weight: 3,
         dashArray: "7 6",

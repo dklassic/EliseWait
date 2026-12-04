@@ -2,8 +2,8 @@ use crate::adapters::{hash, Import};
 use anyhow::{ensure, Context, Result};
 use chrono::NaiveTime;
 use serde::Deserialize;
-use serde_json::json;
-use std::collections::BTreeSet;
+use serde_json::{json, Value};
+use std::collections::{BTreeMap, BTreeSet};
 
 #[derive(Deserialize)]
 struct Stop {
@@ -86,7 +86,51 @@ fn minutes(raw: &str) -> Result<String> {
     Ok(value.format("%H:%M").to_string())
 }
 
+#[derive(Deserialize)]
+struct HouseNumberRegister {
+    catalog: String,
+    points: BTreeMap<String, HouseNumber>,
+}
+
+#[derive(Deserialize)]
+struct HouseNumber {
+    district: String,
+    village: String,
+    lat: f64,
+    lon: f64,
+}
+
+// The index is keyed by the complete, original EPB stop address. If a weekly
+// revision changes a landmark or qualifier, its old reference point falls away.
+pub fn apply_house_numbers(rows: &mut [Value]) -> Result<()> {
+    let register: HouseNumberRegister = serde_json::from_str(include_str!(
+        "../../../data/stop-locations/hsinchu-city.json"
+    ))?;
+    for row in rows.iter_mut() {
+        let point = row["addr"]
+            .as_str()
+            .and_then(|addr| register.points.get(addr));
+        let fields = row.as_object_mut().context("invalid Hsinchu stop")?;
+        fields.insert("district".into(), json!(""));
+        fields.insert("lat".into(), Value::Null);
+        fields.insert("lon".into(), Value::Null);
+        for key in ["village", "point_basis", "point_source_url"] {
+            fields.remove(key);
+        }
+        if let Some(p) = point {
+            fields.insert("district".into(), json!(p.district));
+            fields.insert("village".into(), json!(p.village));
+            fields.insert("lat".into(), json!(p.lat));
+            fields.insert("lon".into(), json!(p.lon));
+            fields.insert("point_basis".into(), json!("house_number"));
+            fields.insert("point_source_url".into(), json!(register.catalog));
+        }
+    }
+    Ok(())
+}
+
 pub fn normalize(bytes: &[u8], out: &mut Import) -> Result<()> {
+    let start_index = out.records.len();
     let mut csv = csv::ReaderBuilder::new()
         .trim(csv::Trim::All)
         .from_reader(bytes);
@@ -139,7 +183,7 @@ pub fn normalize(bytes: &[u8], out: &mut Import) -> Result<()> {
         }
         out.records.push(row);
     }
-    Ok(())
+    apply_house_numbers(&mut out.records[start_index..])
 }
 
 #[cfg(test)]

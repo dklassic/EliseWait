@@ -35,11 +35,11 @@ reviewed = 2026-12-03
 
 [access.kaohsiung_open]
 automated = "permitted"
-scope = "GET the public JSON resources linked from the city's catalog for licensed vehicle observations, stop arrival windows and Gushan stop timetables."
+scope = "GET the published city JSON vehicle observations and arrival windows, and the complete CSV downloads linked by the Environmental Protection Bureau for individual district pickup timetables."
 evidence = "https://data.gov.tw/dataset/138256"
 guide = "https://data.gov.tw/faqs/1467"
-hosts = ["openapi.kcg.gov.tw"]
-reviewed = 2026-12-03
+hosts = ["openapi.kcg.gov.tw", "data.kcg.gov.tw"]
+reviewed = 2026-12-04
 
 [access.cns_download]
 automated = "unverified"
@@ -653,13 +653,51 @@ adapter = "reviewed_clothing_bins"
 id = "kaohsiung-gushan-stop-schedule"
 area = "高雄市"
 publisher = "高雄市政府環境保護局"
-title = "高雄市鼓山區垃圾清運路線及時間"
-catalog = "https://data.gov.tw/dataset/107056"
+title = "高雄市各服務區垃圾清運路線及時間"
+catalog = "https://data.kcg.gov.tw/"
 access = "kaohsiung_open"
 reuse = "ogdl_v1"
 weekly = "snapshot"
-adapter = "kaohsiung_gushan_schedule"
-resources = { stops = "https://openapi.kcg.gov.tw/Api/Service/Get/89cdab3d-b395-46cc-a1d3-086b3f195e32" }
+adapter = "kaohsiung_district_schedules"
+# The deployed source ID is retained for saved stops and offline timetables.
+# The resource key names the government catalog ID and the published service team.
+[source.resources]
+"106982-三民西區" = "https://data.kcg.gov.tw/File/DirectDownload/7ce09ffa-17e1-4f1a-ab72-3d55ca95b2e5"
+"107033-前金區" = "https://data.kcg.gov.tw/File/DirectDownload/1ab01cc5-13f1-435c-b3df-55ba1899f7fc"
+"107034-苓雅區" = "https://data.kcg.gov.tw/File/DirectDownload/6cb25697-b1e3-4dad-9221-3348e42950d2"
+"107035-梓官區" = "https://data.kcg.gov.tw/File/DirectDownload/1bbbf953-5758-4d93-97ab-601cac7353b7"
+"107036-燕巢區" = "https://data.kcg.gov.tw/File/DirectDownload/eb2de68e-6a47-4635-b059-3eab7948d8a7"
+"107037-茄萣區" = "https://data.kcg.gov.tw/File/DirectDownload/f313b733-ce41-40d3-8dab-62145770f763"
+"107038-林園區" = "https://data.kcg.gov.tw/File/DirectDownload/53fa3c3d-19a6-4bed-b864-9ae8e3734f7b"
+"107040-南鳳山區" = "https://data.kcg.gov.tw/File/DirectDownload/13d70f9a-b426-4b6e-a056-fd611171a645"
+"107041-岡山區" = "https://data.kcg.gov.tw/File/DirectDownload/4c170a24-5124-48a0-ba2f-3d3870a6bfc6"
+"107042-甲仙區" = "https://data.kcg.gov.tw/File/DirectDownload/28d23cf4-4b41-43d7-ad2e-57ab1b13470f"
+"107043-仁武區" = "https://data.kcg.gov.tw/File/DirectDownload/9854e42e-f38e-416c-915b-df480a102a12"
+"107044-左營區" = "https://data.kcg.gov.tw/File/DirectDownload/229f7031-13a9-410b-9586-3ce04539dd62"
+"107045-田寮區" = "https://data.kcg.gov.tw/File/DirectDownload/7392cdeb-d7fe-4913-a528-ff7fea13c031"
+"107046-北鳳山區" = "https://data.kcg.gov.tw/File/DirectDownload/7650abef-10ae-43b8-b584-a678fbfb43cd"
+"107047-小港區" = "https://data.kcg.gov.tw/File/DirectDownload/2e9d826c-756b-47be-8ee0-1406329bc319"
+"107048-大樹區" = "https://data.kcg.gov.tw/File/DirectDownload/4a8ff3de-043e-40c3-8337-8f9d30a82375"
+"107049-大寮區" = "https://data.kcg.gov.tw/File/DirectDownload/ef7e61e0-1e88-4b74-bf26-84defbb32917"
+"107050-三民東區" = "https://data.kcg.gov.tw/File/DirectDownload/a1e813f1-ae52-4b22-9fa7-e15512e41186"
+"107051-鹽埕區" = "https://data.kcg.gov.tw/File/DirectDownload/cc1a20ad-5731-46c2-ae8c-4375e138bf2c"
+"107052-彌陀區" = "https://data.kcg.gov.tw/File/DirectDownload/b35ae5f6-c622-4a42-9a7b-08adfc43dea0"
+"107053-橋頭區" = "https://data.kcg.gov.tw/File/DirectDownload/0c7c97e7-2b7f-4bec-bc1d-0cbfbff346f3"
+"107054-旗津區" = "https://data.kcg.gov.tw/File/DirectDownload/885c8c43-3c72-4c45-ab9a-8f466ef3ec98"
+"107055-旗山區" = "https://data.kcg.gov.tw/File/DirectDownload/11b45c9e-d5ef-4abc-a970-82a03d4fe758"
+"107056-鼓山區" = "https://data.kcg.gov.tw/File/DirectDownload/89cdab3d-b395-46cc-a1d3-086b3f195e32"
+"107057-路竹區" = "https://data.kcg.gov.tw/File/DirectDownload/888f41a8-e5cd-4ae5-8855-86e746fa52dc"
+"107058-楠梓區" = "https://data.kcg.gov.tw/File/DirectDownload/3bf0099f-c848-4983-b238-d99ce9632cec"
+"107059-新興區" = "https://data.kcg.gov.tw/File/DirectDownload/6bbc7e64-054b-4df0-a7f2-5789d1801496"
+"107060-湖內區" = "https://data.kcg.gov.tw/File/DirectDownload/5888b615-2c27-411f-9153-15e1fae45bb6"
+"107061-鳥松區" = "https://data.kcg.gov.tw/File/DirectDownload/eb7ef936-6cc3-41f7-9c2f-934fdb503802"
+"107866-前鎮區" = "https://data.kcg.gov.tw/File/DirectDownload/f27d99dd-a453-4674-b260-cef29129e194"
+"107867-阿蓮區" = "https://data.kcg.gov.tw/File/DirectDownload/dad491d5-bd94-4ead-9b42-aad8274741f3"
+"107868-永安區" = "https://data.kcg.gov.tw/File/DirectDownload/c4b6327f-e53a-45d7-ad49-01c1a3358ccc"
+"107869-六龜區" = "https://data.kcg.gov.tw/File/DirectDownload/f13d89e9-33ee-4f12-b5e7-ac967cfdd410"
+"107870-內門區" = "https://data.kcg.gov.tw/File/DirectDownload/6c9776d0-49bf-42b6-8e00-5bb56a407b9c"
+"107871-大社區" = "https://data.kcg.gov.tw/File/DirectDownload/986c3b9a-4784-4972-a54b-22575c0f8d4b"
+"107887-美濃區" = "https://data.kcg.gov.tw/File/DirectDownload/5f29ccae-ad8e-405b-9fc0-20895e4670f7"
 
 [[source]]
 id = "kaohsiung-stop-estimates"

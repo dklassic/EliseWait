@@ -127,3 +127,20 @@ export function eligible(r, date, stream, itemDays, cal, reportedStreams) {
   const plan = dayPlan(cal, undefined, r.district || "", date);
   return plan.status === "scheduled" && !plan.routeBased && (!key || plan.streams.includes(key));
 }
+
+
+// Draw the published sequence only between adjacent stops with known points.
+export function mappedStopSegments(rows) {
+  const segments = [];
+  let segment = [];
+  for (const row of rows) {
+    if (Number.isFinite(row.lat) && Number.isFinite(row.lon)) {
+      segment.push([row.lat, row.lon]);
+    } else {
+      if (segment.length > 1) segments.push(segment);
+      segment = [];
+    }
+  }
+  if (segment.length > 1) segments.push(segment);
+  return segments;
+}

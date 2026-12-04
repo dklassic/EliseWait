@@ -1,7 +1,7 @@
 use crate::adapters::{hash, time, Import};
 use anyhow::{bail, ensure, Context, Result};
 use serde::Deserialize;
-use serde_json::json;
+use serde_json::{json, Value};
 use std::collections::{BTreeMap, BTreeSet};
 
 #[derive(Deserialize)]
@@ -32,7 +32,66 @@ struct Days {
 
 type Timetable = BTreeMap<(String, Option<String>), Days>;
 
+#[derive(Deserialize)]
+struct HouseNumberRegister {
+    catalog: String,
+    points: BTreeMap<String, [f64; 2]>,
+}
+
+fn stop_group_id(
+    district: &str,
+    village: &str,
+    address: &str,
+    plate: &str,
+    method: &str,
+) -> String {
+    let key = hash(
+        [district, village, address, plate, method]
+            .join("\u{1f}")
+            .as_bytes(),
+    );
+    format!("taichung-{}", &key[..20])
+}
+
+pub fn apply_house_numbers(rows: &mut [Value]) -> Result<()> {
+    let register: HouseNumberRegister =
+        serde_json::from_str(include_str!("../../../data/stop-locations/taichung.json"))?;
+    for row in rows {
+        // The stop-group ID hashes the district, village, full address, plate and
+        // service method. A changed weekly assignment cannot inherit an old pin.
+        let group = stop_group_id(
+            row["district"]
+                .as_str()
+                .context("missing Taichung district")?,
+            row["village"]
+                .as_str()
+                .context("missing Taichung village field")?,
+            row["addr"].as_str().context("missing Taichung address")?,
+            row["scheduled_plate"].as_str().unwrap_or(""),
+            row["route"].as_str().context("missing Taichung method")?,
+        );
+        ensure!(
+            row["route_id"] == group,
+            "Taichung stop ID disagrees with its address or vehicle assignment"
+        );
+        let point = register.points.get(&group);
+        let fields = row.as_object_mut().context("invalid Taichung stop")?;
+        fields.remove("point_basis");
+        fields.remove("point_source_url");
+        fields.insert("lat".into(), Value::Null);
+        fields.insert("lon".into(), Value::Null);
+        if let Some([lat, lon]) = point {
+            fields.insert("lat".into(), json!(lat));
+            fields.insert("lon".into(), json!(lon));
+            fields.insert("point_basis".into(), json!("house_number"));
+            fields.insert("point_source_url".into(), json!(register.catalog));
+        }
+    }
+    Ok(())
+}
+
 pub fn normalize(bytes: &[u8], out: &mut Import) -> Result<()> {
+    let before = out.records.len();
     let source: Vec<SourceRow> = serde_json::from_slice(bytes)?;
     let mut stops: BTreeMap<Stop, Timetable> = BTreeMap::new();
     for row in source {
@@ -95,13 +154,7 @@ pub fn normalize(bytes: &[u8], out: &mut Import) -> Result<()> {
     for (s, windows) in stops {
         // The dataset has a plate, but no route, stop sequence or coordinates.
         // Group only visits to this same stop on the published vehicle and service.
-        let key = hash(
-            [&s.district, &s.village, &s.address, &s.plate, &s.method]
-                .map(String::as_str)
-                .join("\u{1f}")
-                .as_bytes(),
-        );
-        let route_id = format!("taichung-{}", &key[..20]);
+        let route_id = stop_group_id(&s.district, &s.village, &s.address, &s.plate, &s.method);
         for (i, ((start, end), days)) in windows.into_iter().enumerate() {
             let id = format!(
                 "{route_id}-{}-{}",
@@ -120,12 +173,25 @@ pub fn normalize(bytes: &[u8], out: &mut Import) -> Result<()> {
             out.records.push(row);
         }
     }
-    Ok(())
+    apply_house_numbers(&mut out.records[before..])
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn matches_only_the_reviewed_address_and_assignment() {
+        let mut rows = [
+            json!({"route_id":"taichung-c09ba17da90a3c587598", "district":"豐原區",
+            "village":"鎌村里", "addr":"鎌村路271巷144號", "scheduled_plate":"KED-9067", "route":"沿街"}),
+        ];
+        apply_house_numbers(&mut rows).unwrap();
+        assert_eq!(rows[0]["point_basis"], "house_number");
+        assert_eq!(rows[0]["lat"], json!(24.2303758));
+        rows[0]["addr"] = "鎌村路271巷145號".into();
+        assert!(apply_house_numbers(&mut rows).is_err());
+    }
+
     #[test]
     fn preserves_independent_stream_windows_and_excludes_depot_movements() {
         let mut stop = json!({"area":"西區","village":"里","caption":"市民路5號","car_licence":"TEST","task_type":"沿街"});

@@ -196,7 +196,15 @@ impl Registry {
                     s.id
                 );
             }
-            if self.eligible(s) {
+            if self.eligible(s) && s.adapter == "kaohsiung_district_schedules" {
+                ensure!(
+                    s.weekly == "snapshot" && !s.resources.is_empty(),
+                    "missing district schedule feeds"
+                );
+                for key in s.resources.keys() {
+                    crate::kaohsiung_stops::resource(key)?;
+                }
+            } else if self.eligible(s) {
                 let keys: &[&str] = match (s.weekly.as_str(), s.adapter.as_str()) {
                     ("snapshot", adapter)
                         if crate::adapters::SCHEDULE_ADAPTERS.contains(&adapter) =>

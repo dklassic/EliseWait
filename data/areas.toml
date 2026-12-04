@@ -34,8 +34,8 @@ clothing_bins_source = "new-taipei-clothing-bins"
 clothing_bins_url = "https://recycle.ntpc.gov.tw/Home/ClothesRecyclingBank"
 schedule_source = "new-taipei-stop-schedule"
 fallback_live_source = "new-taipei-truck-positions"
-# Production Chrome received one reporting vehicle for the Yonghe route on 2026-12-04 at 13:52 Taiwan time.
-route_relay = { routes = ["234078"], status = "verified", min_interval_seconds = 300, verified_origin = "https://elise-wait.chosenconcept.workers.dev", allow_loopback = true }
+# Exact line IDs from three municipal fleet reads on 2026-12-04. See docs/new-taipei-route-review.md.
+route_relay = { routes = ["220013", "220014", "220016", "220022", "220029", "220034", "220039", "220040", "220043", "220107", "220108", "231001", "231005", "231012", "234015", "234025", "234036", "234040", "234048", "234066", "234068", "234078", "235009", "236074", "247001"], reviewed_weekday = 5, status = "verified", min_interval_seconds = 300, verified_origin = "https://elise-wait.chosenconcept.workers.dev", allow_loopback = true }
 name_en = "New Taipei City"
 name_zh = "新北市"
 guide_url = "https://recycle.ntpc.gov.tw/Article/Index/category16"
@@ -127,7 +127,7 @@ clothing_bins_source = "kaohsiung-clothing-bins"
 schedule_source = "kaohsiung-gushan-stop-schedule"
 arrivals_source = "kaohsiung-stop-estimates"
 arrival_routes = ["鼓山區-三-1"]
-schedule_districts = ["鼓山區"]
+schedule_districts = ["三民區", "仁武區", "內門區", "六龜區", "前金區", "前鎮區", "大寮區", "大樹區", "大社區", "小港區", "岡山區", "左營區", "彌陀區", "新興區", "旗山區", "旗津區", "林園區", "梓官區", "楠梓區", "橋頭區", "永安區", "湖內區", "燕巢區", "田寮區", "甲仙區", "美濃區", "苓雅區", "茄萣區", "路竹區", "阿蓮區", "鳥松區", "鳳山區", "鹽埕區", "鼓山區"]
 clothing_bins_url = "https://ksepb.kcg.gov.tw/FileList/form?SubCategoryID=ee1300fe-36ef-415a-99ac-99bb4ebf4884"
 name_en = "Kaohsiung City"
 name_zh = "高雄市"

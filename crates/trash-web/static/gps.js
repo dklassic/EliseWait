@@ -60,7 +60,8 @@ export function observations(payload, adapter) {
     if (!prior || when > prior.when) {
       ambiguous.delete(id);
       vehicles.set(id, {id, route, address: String(row.location ?? ""), lat, lon, when});
-    } else if (when === prior.when && (lat !== prior.lat || lon !== prior.lon || route !== prior.route)) ambiguous.add(id);
+    } else if (when === prior.when && (lat !== prior.lat || lon !== prior.lon || route !== prior.route ||
+        (adapter === "taichung_positions" && String(row.location ?? "") !== prior.address))) ambiguous.add(id);
   }
   if (rows.length && !vehicles.size) throw Error("No valid vehicle records");
   return [...vehicles.values()].filter(row => !ambiguous.has(row.id)).sort((a, b) => b.when - a.when || a.id.localeCompare(b.id));

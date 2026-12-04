@@ -41,6 +41,7 @@ async function audit() {
   };
   location.hash = pickupUrl(area.id, stops[2], date, "general");
   await waitFor(() => one(".city-estimate strong")?.textContent.includes("16:13") && one(".pickup-map .tracker-vehicle"), "paired city window and GPS marker");
+  check(one(".city-estimate a")?.href === guide.live[area.arrivals_source].catalog, "Gushan city estimate source missing");
   check(one("[data-preview-live]").textContent.includes("16:08") && !one("[data-preview-live]").textContent.includes("stops remaining"), "An isolated GPS fix confirmed progress");
   now += 115000;
   document.dispatchEvent(new Event("visibilitychange"));
@@ -52,6 +53,29 @@ async function audit() {
   location.hash = pickupUrl(area.id, stops[2], "2026-12-08", "recycling");
   await waitFor(() => one("[data-preview-date]")?.value === "2026-12-08", "future service date");
   check(!one(".city-estimate") && !one(".pickup-map .tracker-vehicle"), "Future service used an undated city response");
+  const qianjin = records.find(row => row.district === "前金區" && row.days?.recycling?.includes(5) && Number.isFinite(row.lat));
+  check(qianjin, "Missing mapped recycling visit in Qianjin");
+  location.hash = pickupUrl(area.id, qianjin, date, "recycling");
+  await waitFor(() => one(".pickup-preview h1")?.textContent === qianjin.addr, "Qianjin pickup");
+  check(one(".pickup-map .leaflet-marker-pane, .pickup-map .leaflet-overlay-pane") &&
+    [...one(".source-line").querySelectorAll("a")].some(a => a.href === "https://data.gov.tw/dataset/107033"),
+    "Qianjin map or district source missing");
+  check(!one(".city-estimate") && !one(".pickup-map .tracker-vehicle") &&
+    one(".pickup-order [aria-current] a")?.hash.includes("stop=" + qianjin.id), "Outside-pilot route/link contaminated");
+  window.fetch = realFetch;
+  location.hash = "trucks?" + new URLSearchParams({area:area.id, date, lang:"en"});
+  await waitFor(() => one("#district option[value='鼓山區']"), "district selector startup");
+  const select = one("#district");
+  check(select.value === "" && select.options.length === 39, "All districts must offer 38 Kaohsiung districts");
+  for (const district of ["杉林區", "桃源區", "茂林區", "那瑪夏區"]) {
+    const official = guide.calendars[area.id].district.find(entry => entry.name === district).source_url;
+    select.value = district;
+    check(select.value === district, "Missing district option " + district);
+    select.dispatchEvent(new Event("change"));
+    await waitFor(() => [...document.querySelectorAll(".pickup-services a")].some(a => a.href === official), district + " official timetable");
+    check(!area.schedule_districts.includes(district) && one("#stop-count")?.textContent === "0",
+      "Official-only district showed embedded stops");
+  }
   return {gpsReads, estimateReads};
 }
 try {

@@ -12,19 +12,36 @@ async function audit() {
   const partial = guide.areas.find(a => a.schedule_partial && a.schedule_source && a.id !== "kaohsiung");
   const snapshot = async area => (await (await fetch("/data/snapshots/" + area.schedule_source + ".json")).json()).records;
 
+  const hsinchu = guide.areas.find(area => area.id === "hsinchu-city");
+  const hsinchuStops = await snapshot(hsinchu);
   location.hash = "trucks?area=hsinchu-city&district=東區&lang=en&date=2026-12-07";
-  await until(() => one("#listing [data-track-pickup]"), "address-only Hsinchu City list");
-  check(one("#district").disabled && one("#stop-list-details").open && !one("#place-map"), "Citywide list hidden or misleading map visible");
-  one("#listing [data-track-pickup]").click();
-  await until(() => one(".pickup-order [aria-current]"), "Hsinchu stop order");
-  check(one(".pickup-map").hidden && !one(".city-estimate"), "Missing coordinates treated as live geometry");
+  await until(() => one("#listing [data-track-pickup]") && one("#district")?.value === "東區", "Hsinchu district filter");
+  check(!one("#district").disabled && one("#place-map") && one("[data-missing-district]"), "Partial Hsinchu district coverage missing");
+  const house = hsinchuStops.find(row => row.addr === "自由路71號" && row.district === "東區");
+  location.hash = "trucks?" + new URLSearchParams({area: hsinchu.id, stop: house.id, date: "2026-12-07", lang: "en"});
+  await until(() => one(".pickup-preview h1")?.textContent === house.addr, "matched Hsinchu house number");
+  check(!one(".pickup-map").hidden && one(".pickup-preview").textContent.includes("approximate house-number location") &&
+    [...one(".pickup-preview .source-line").querySelectorAll("a")].some(a => a.href === house.point_source_url), "House-number map or provenance missing");
+  const unpinned = hsinchuStops.find(row => row.id === "hsinchu-002e2a73d76f7f1af5f9");
+  location.hash = "trucks?" + new URLSearchParams({area: hsinchu.id, stop: unpinned.id, date: "2026-12-08", lang: "en"});
+  await until(() => one(".pickup-preview h1")?.textContent === unpinned.addr, "unlocated Hsinchu stop");
+  check(one(".pickup-order [aria-current]") && one(".pickup-map").hidden && !one(".city-estimate"), "Unlocated visit lost its order or acquired an unsupported map");
 
   location.hash = "trucks?area=taichung&lang=en&district=&date=2026-12-07";
   await until(() => one("#listing [data-track-pickup]"), "Taichung point timetable");
   check(!one("#listing [data-route]"), "Street pickup window offers an unverified route");
-  one("#listing [data-track-pickup]").click();
-  await until(() => one(".pickup-preview [data-preview-date]"), "Taichung pickup");
-  check(!one(".pickup-order") && one(".pickup-map").hidden, "Street pickup has an invented stop sequence");
+  const taichung = guide.areas.find(a => a.id === "taichung");
+  const taichungRows = await snapshot(taichung);
+  const mapped = taichungRows.find(row => row.id === "taichung-c09ba17da90a3c587598-1356-1359");
+  const noPin = taichungRows.find(row => !Number.isFinite(row.lat));
+  for (const row of [mapped, noPin]) {
+    location.hash = "trucks?" + new URLSearchParams({area: taichung.id, date: "2026-12-07", stop: row.id, lang: "en"});
+    await until(() => one(".pickup-preview h1")?.textContent === row.addr, "Taichung pickup");
+    check(!one(".pickup-order") && one(".pickup-map").hidden === (row === noPin), "Street pickup map or order incorrect");
+    if (row === mapped) check(one(".pickup-preview").textContent.includes("approximate house-number location") &&
+      [...one(".pickup-preview .source-line").querySelectorAll("a")].some(a => a.href === row.point_source_url),
+      "Taichung address source missing");
+  }
 
   check(partial, "No reviewed municipality in the bundle");
   const published = await snapshot(partial);

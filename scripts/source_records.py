@@ -44,6 +44,10 @@ def source_uses(data, catalog):
             add(operator.get("source_url"), area["id"], "directory")
         for key in ("evidence_url", "guide_url", "lookup_url", "tracker_url", "authority_url", "clothing_bins_url"):
             add(area.get(key), area["id"], "directory")
+    for path in sorted((data / "stop-locations").glob("*.json")):
+        if path.stem not in area_ids.values():
+            raise ValueError(f"Unknown municipality in stop-location index {path.name}")
+        add(json.loads(path.read_text())["catalog"], path.stem, "dataset")
     for directory in ("rules", "sorting-guides", "calendars", "stop-corrections", "bulky"):
         for path in sorted((data / directory).glob("*.toml")):
             citations(read_toml(path), path.stem, {"sorting-guides": "rules", "stop-corrections": "calendars"}.get(directory, directory))
@@ -54,6 +58,10 @@ def source_uses(data, catalog):
         topic = entry.get("topic") or ("dataset" if entry.get("adapter") else "rules")
         area = area_ids.get(entry["area"], "national")
         add(entry["catalog"], area, topic)
+        if entry.get("adapter") == "kaohsiung_district_schedules" and entry["id"] in published:
+            for member in entry["resources"]:
+                dataset, _ = member.split("-", 1)
+                add(f"https://data.gov.tw/dataset/{dataset}", area, "calendars")
         if entry["weekly"] == "manual" and entry["id"] in published:
             snapshot = json.loads((data / "snapshots" / (entry["id"] + ".json")).read_text())
             for citation in snapshot["source_urls"]:

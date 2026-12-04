@@ -1,9 +1,10 @@
 import { areaName, esc, exception, icon, local, route, t, today, url, weekday, weekdayLabel } from "./common.js";
 import { districtCalendar } from "./collection-days.js";
-import { eligible, loadPlaceSnapshot, pickupUrl } from "./stop-schedules.js";
+import { eligible, loadPlaceSnapshot, mappedStopSegments, pickupUrl } from "./stop-schedules.js";
 import { wasteLabel } from "./waste-types.js";
 import { watchGushanVisit } from "./gushan-live.js";
 import { watchNewTaipeiVisit } from "./new-taipei-live.js";
+import { taichungVisit, watchTaichungVisit } from "./taichung-live.js";
 import { tainanTrip, watchTainanVisit } from "./tainan-live.js";
 
 const materials = ["general", "recycling", "food"];
@@ -24,12 +25,7 @@ function mapRoute(element, stops, selected, ordered) {
   }).addTo(map);
   const bounds = L.latLngBounds([]);
   if (ordered && selected.route_complete !== false) {
-    const segments = [[]];
-    for (const row of stops) {
-      if (hasPoint(row)) segments.at(-1).push([row.lat, row.lon]);
-      else if (segments.at(-1).length) segments.push([]);
-    }
-    L.polyline(segments.filter(s => s.length >= 2), {color: "#426b59", weight: 2, dashArray: "5 6", interactive: false}).addTo(map);
+    L.polyline(mappedStopSegments(stops), {color: "#426b59", weight: 2, dashArray: "5 6", interactive: false}).addTo(map);
   }
   let selectedMarker;
   for (const row of stops.filter(hasPoint)) {
@@ -38,7 +34,7 @@ function mapRoute(element, stops, selected, ordered) {
     bounds.extend(point);
     const marker = L.circleMarker(point, {radius: target ? 9 : 4, color: target ? "#83340d" : "#24584a",
       fillColor: target ? "#ffbd83" : "#cbe1cc", fillOpacity: 1, weight: 2})
-      .addTo(map).bindTooltip(esc(row.sequence + " · " + row.addr));
+      .addTo(map).bindTooltip(esc((ordered ? row.sequence + " · " : "") + row.addr + (row.point_basis === "house_number" ? t("（門牌參考位置）", " (house-number location)") : "")));
     if (target) selectedMarker = marker;
   }
   selectedMarker?.bringToFront();
@@ -126,14 +122,15 @@ export function showStopPreview(container, guide, area, selection) {
     const allStops = snapshot.records.filter(r => r.route_id === row.route_id && r.run === row.run)
       .sort((a, b) => a.sequence - b.sequence || a.time.localeCompare(b.time));
     const tainan = area.assigned_trip && tainanTrip(area, row, allStops, date);
-    const tripStops = tainan?.stops || allStops;
+    const ordered = row.route_order_known !== false;
+    const tripStops = ordered ? (tainan?.stops || allStops) : [row];
     const timedVisit = tainan?.stops.find(r => r.id === row.id) || row;
     const shownStops = scheduled ? tripStops.filter(r => matches(r, stream)) : tripStops;
     const onlinePilot = date === today() && !notice && pilot && choices.includes(stream) &&
       (stream === "general" || stream === "recycling");
-    const ordered = row.route_order_known !== false;
     const segment = row.visit_kind === "segment";
     const mapLegend = [
+      row.point_basis === "house_number" ? t("橘色為門牌參考位置，候車請依班表所列路側。", "Orange marks the approximate house-number location. Follow the timetable address for the pickup side of the street.") :
       hasPoint(row) ? t("橘色為選取站點。", "Orange marks your stop.") :
         t("所選站點的座標待確認。", "The selected stop’s coordinates are unverified."),
       ordered && row.route_complete !== false && shownStops.some((r, i) => i > 0 && hasPoint(r) && hasPoint(shownStops[i - 1]))
@@ -157,6 +154,7 @@ export function showStopPreview(container, guide, area, selection) {
       `<strong>${esc(schedule)}</strong>${available ? `<small>${available}</small>` : ""}`}</div>`;
     const options = choices.map(key => `<a class="button" href="${esc(pickupUrl(area.id, row, date, key, days))}" ${key === stream ? 'aria-current="true"' : ""}>${wasteLabel(key)}</a>`).join("");
     const sources = new Map([[snapshot.catalog, snapshot.title || t("站點班表", "Stop timetable")]]);
+    if (row.point_source_url) sources.set(row.point_source_url, t("市府門牌坐標", "City house-number coordinates"));
     if (row.source_url) sources.set(row.source_url, t("官方路線班表", "Official route timetable"));
     if (tainan) sources.set(tainan.source_url, t("市府班次與車輛表", "City trip and vehicle assignment"));
     for (const correction of Object.values(row.days_correction || {}))
@@ -206,12 +204,14 @@ export function showStopPreview(container, guide, area, selection) {
     const noPosition = t("這個班次目前沒有已確認的即時位置。", "No verified live position for this pickup.");
     function refresh(info) {
       if (disposed) return;
-      const {estimate, vehicle, progress, prediction} = info || {};
+      const {estimate, vehicle, progress, prediction, addressDistance} = info || {};
       stopMap.vehicle?.(vehicle);
       const cityTime = estimate ? `<div class="pickup-time city-estimate"><span>${t("市府預估抵達", "City arrival estimate")}</span><strong>${esc(windowOf(estimate.start, estimate.end))}</strong><small>${t("擷取時間", "Retrieved")} ${esc(localTime(estimate.received))} · <a href="${url(guide.live[area.arrivals_source]?.catalog)}">${t("市府預估資料", "City estimate source")}</a></small><small>${t("市府資料未附預估發布時間或班次日期。", "The city omits the prediction issue time and service date.")}</small></div>` : "";
       const gpsTime = vehicle ? `<p>${icon("truck")} ${esc(vehicle.id)} · ${t("觀測時間", "GPS observation")} ${esc(localTime(vehicle.when))} · <a href="${url(guide.live[area.live_source || area.fallback_live_source]?.catalog)}">${t("市府車輛位置", "City GPS source")}</a></p>` : "";
       const predicted = prediction ? `<div class="pickup-time app-estimate"><span>${t("本站預估抵達", "App-estimated arrival")}</span><strong>${esc(windowOf(prediction.start, prediction.end))}</strong><small>${t("依據車輛定位時間", "Based on GPS observation at")} ${esc(localTime(prediction.observed))}</small></div>` : "";
-      const position = progress ? `<p>${progress.passed ? t("最近位置已在所選站點之後。", "The most recent position is beyond this stop.") :
+      const position = Number.isFinite(addressDistance) ? `<p>${t(
+        `此班表所列車輛最近一次定位距門牌位置約 ${addressDistance} 公尺。`,
+        `The scheduled truck was last observed about ${addressDistance} m from the listed house number.`)}</p>` : progress ? `<p>${progress.passed ? t("最近位置已在所選站點之後。", "The most recent position is beyond this stop.") :
         progress.remaining ? t(`依站序尚有 ${Number(progress.remaining)} 站`, `${Number(progress.remaining)} ${progress.remaining === 1 ? "stop" : "stops"} remaining by route order`) :
         t("最近位置在所選站點附近。", "Last observed near your stop.")}</p>` : "";
       const messages = {
@@ -227,12 +227,16 @@ export function showStopPreview(container, guide, area, selection) {
     refresh();
     if (onlinePilot) stopLive = watchGushanVisit({stop: row, routeStops: allStops, date, stream,
       allowedRoutes: area.arrival_routes, gps: guide.live[area.live_source], arrivals: guide.live[area.arrivals_source]}, refresh);
+    else if (area.id === "taichung" && date === today() && scheduled && !notice) {
+      const visit = taichungVisit(row, snapshot.records, date, stream);
+      if (visit) stopLive = watchTaichungVisit(visit, guide.live[area.live_source], refresh);
+    }
     else if (tainan && date === today() && scheduled && stream === "general" && !notice) {
       stopLive = watchTainanVisit({trip: tainan, gps: guide.live[area.live_source], stop: row, date, stream}, refresh);
     }
     else if (area.id === "new-taipei" && area.route_relay?.routes?.includes(row.route_id) &&
       date === today() && scheduled && stream === "general" && !notice) {
-      stopLive = watchNewTaipeiVisit({config: area.route_relay, date, stop: row, routeStops: shownStops, stream}, refresh);
+      stopLive = watchNewTaipeiVisit({config: area.route_relay, date, stop: row, allStops, routeStops: shownStops, stream}, refresh);
     }
     // Reevaluate eligibility when Taiwan's service day changes in an open tab.
     const now = Date.now(), taiwanDay = Math.floor((now + 8 * 3600000) / 86400000);

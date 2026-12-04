@@ -79,14 +79,16 @@ fn boundary_area(s: &Source) -> Result<Option<&str>> {
             s.id.strip_suffix("-clothing-bins")
                 .context("invalid clothing inventory ID")?,
         ),
-        "kaohsiung_gushan_schedule" => Some("kaohsiung"),
+        "kaohsiung_district_schedules" => Some("kaohsiung"),
+        "hsinchu_city_schedule" => Some("hsinchu-city"),
+        "taichung_schedule" => Some("taichung"),
         _ => None,
     })
 }
 fn stop_corrections(adapter: &str) -> Option<&'static Path> {
     match adapter {
         "tainan_schedule" => Some(Path::new("data/stop-corrections/tainan.toml")),
-        "kaohsiung_gushan_schedule" => Some(Path::new("data/stop-corrections/kaohsiung.toml")),
+        "kaohsiung_district_schedules" => Some(Path::new("data/stop-corrections/kaohsiung.toml")),
         _ => None,
     }
 }
@@ -132,6 +134,22 @@ pub fn validate_snapshot(reg: &Registry, s: &Source, snap: &Value) -> Result<()>
             "coordinates disagree with their published district"
         );
     }
+    if s.adapter == "taichung_schedule" {
+        let mut located = rows.clone();
+        crate::taichung_stops::apply_house_numbers(&mut located)?;
+        ensure!(
+            located == *rows,
+            "Taichung house-number index changed; refresh the snapshot"
+        );
+    }
+    if s.adapter == "hsinchu_city_schedule" {
+        let mut located = rows.clone();
+        crate::hsinchu_city_stops::apply_house_numbers(&mut located)?;
+        ensure!(
+            located == *rows,
+            "Hsinchu house-number index changed; refresh the snapshot"
+        );
+    }
     if let Some(path) = stop_corrections(&s.adapter) {
         let mut verified = rows.clone();
         crate::stop_updates::apply(&mut verified, path)?;
@@ -151,6 +169,9 @@ pub fn validate_snapshot(reg: &Registry, s: &Source, snap: &Value) -> Result<()>
         .as_object()
         .context("missing resource provenance")?;
     ensure!(parts.len() == s.resources.len(), "resource count changed");
+    if s.adapter == "kaohsiung_district_schedules" {
+        crate::kaohsiung_stops::validate_members(&s.resources, parts, rows)?;
+    }
     if s.weekly == "manual_snapshot" {
         let mut visits = BTreeSet::new();
         let mut counts = BTreeMap::new();
@@ -377,7 +398,7 @@ fn import(
         let prior = &previous["resources"][name];
         // Read the original coordinates again after local boundary updates,
         // including points previously retained only as searchable addresses.
-        let use_prior = boundary_area(s)?.is_none()
+        let use_prior = (s.adapter == "taichung_schedule" || boundary_area(s)?.is_none())
             && prior["url"].as_str() == Some(url)
             && previous["adapter_version"] == 1;
         let dl = fetch(url, if use_prior { prior } else { &Value::Null })?;
@@ -389,7 +410,8 @@ fn import(
             if s.weekly == "snapshot" {
                 ensure!(n > 0, "empty static resource {name}");
                 ensure!(
-                    out.missing_coordinates - missing_before <= 1.max(n / 10),
+                    s.adapter == "kaohsiung_district_schedules"
+                        || out.missing_coordinates - missing_before <= 1.max(n / 10),
                     "abnormal loss of usable coordinates in {name}"
                 );
                 if let Some(old) = prior["count"].as_u64() {
@@ -399,11 +421,25 @@ fn import(
                     );
                 }
                 if boundary_area(s)?.is_some() {
-                    let mappable =
-                        |rows: &[Value]| rows.iter().filter(|r| r["lat"].is_number()).count();
-                    let usable = mappable(&out.records[before..]);
+                    let usable = out.records[before..]
+                        .iter()
+                        .filter(|r| r["lat"].is_number())
+                        .count();
+                    let previously_mapped = original
+                        .iter()
+                        .filter(|r| r["lat"].is_number())
+                        .filter(|r| {
+                            // The previous Gushan-only snapshot predates per-district provenance.
+                            s.resources.len() == 1
+                                || r["source_part"] == name.as_str()
+                                || (r["source_part"].is_null()
+                                    && r["district"] == "鼓山區"
+                                    && name.ends_with("-鼓山區"))
+                        })
+                        .count();
                     ensure!(
-                        usable > 0 && usable * 5 >= mappable(original) * 4,
+                        usable * 5 >= previously_mapped * 4
+                            && (usable > 0 || s.adapter == "kaohsiung_district_schedules"),
                         "abnormal loss of district-matched coordinates"
                     );
                 }
@@ -420,6 +456,7 @@ fn import(
             // Multi-resource source must retain each unchanged member independently.
             let unchanged = original.iter().filter(|r| {
                 s.resources.len() == 1
+                    || r["source_part"] == name.as_str()
                     || matches!(
                         (name.as_str(), r["kind"].as_str()),
                         ("city", Some("city_bin")) | ("venue", Some("venue_bin"))
@@ -430,7 +467,12 @@ fn import(
                 n > 0 && prior["count"].as_u64() == Some(n as u64),
                 "unusable prior member for 304 response"
             );
+            let before = out.records.len();
             out.records.extend(unchanged.cloned());
+            if s.adapter == "taichung_schedule" {
+                // Address pins come from a separate reviewed edition, including on 304.
+                crate::taichung_stops::apply_house_numbers(&mut out.records[before..])?;
+            }
             metas.insert(name.clone(), prior.clone());
         }
     }

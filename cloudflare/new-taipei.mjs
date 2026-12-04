@@ -45,12 +45,13 @@ function coordinate(raw) {
   return /^[+-]?\d+(?:\.\d+)?$/.test(raw) ? Number(raw) : NaN;
 }
 
-export function ntpcFleet(text, now) {
+export function inspectNtpcFleet(text, now) {
   const [header, ...rows] = csvRows(text.replace(/^\uFEFF/, ""));
   const index = new Map(header?.map((key,i) => [key.trim(),i]));
   if (!header || index.size !== header.length || !["lineid","car","time","longitude","latitude"].every(k => index.has(k)))
     throw Error("Invalid New Taipei GPS header");
-  const newest = new Map();
+  const newest = new Map(), assignments = new Map(), seen = new Map(), conflicts = new Set();
+  let exactDuplicates = 0;
   for (const row of rows) {
     if (row.length !== header.length) continue;
     const val = key => row[index.get(key)].trim();
@@ -60,6 +61,20 @@ export function ntpcFleet(text, now) {
         !(lat >= 21 && lat <= 27 && lon >= 117 && lon <= 123)) continue;
     const when = Date.parse(observed_at);
     if (when > now + 60_000) continue;
+    if (now - when <= MAX_AGE) {
+      const lines = assignments.get(plate) || new Set();
+      lines.add(route);
+      assignments.set(plate, lines);
+      const key = JSON.stringify([plate, when]);
+      const earlier = seen.get(key);
+      if (earlier && (earlier.route !== route || earlier.lat !== lat || earlier.lon !== lon)) {
+        conflicts.add(earlier.route);
+        conflicts.add(route);
+      } else if (earlier) {
+        exactDuplicates++;
+      }
+      seen.set(key, {route, lat, lon});
+    }
     const previous = newest.get(plate);
     if (!previous || when > previous.when) {
       newest.set(plate, {route, plate, lat, lon, observed_at, when});
@@ -75,7 +90,14 @@ export function ntpcFleet(text, now) {
     vehicles.push(row);
     routes.set(row.route, vehicles);
   }
-  return routes;
+  for (const lines of assignments.values()) {
+    if (lines.size > 1) for (const route of lines) conflicts.add(route);
+  }
+  return {routes, conflicts, assignments, exactDuplicates};
+}
+
+export function ntpcFleet(text, now) {
+  return inspectNtpcFleet(text, now).routes;
 }
 
 async function readText(response) {
@@ -122,7 +144,8 @@ export async function readNtpcRoute(state, storage, route, fetcher, clock) {
       } else if (response.headers.get("content-type")?.toLowerCase().includes("text/csv")) {
         const text = await readText(response);
         const retrieved = clock();
-        state.snapshot = {retrieved, routes:ntpcFleet(text, retrieved)};
+        const {routes, conflicts} = inspectNtpcFleet(text, retrieved);
+        state.snapshot = {retrieved, routes, conflicts};
       } else {
         await response.body?.cancel();
       }
@@ -134,12 +157,13 @@ export async function readNtpcRoute(state, storage, route, fetcher, clock) {
     state.gate = gate;
   }
   if (!state.snapshot) return {status:state.gate.status, retry:Math.max(1, Math.ceil((state.gate.until - clock())/1000))};
-  const reports = state.snapshot.routes.get(route) || [];
+  const ambiguous = state.snapshot.conflicts.has(route);
+  const reports = ambiguous ? [] : state.snapshot.routes.get(route) || [];
   const vehicles = reports.filter(row => clock() - row.when <= MAX_AGE)
     .map(({plate,lat,lon,observed_at}) => ({plate,lat,lon,observed_at}));
   return {status:200, body:{source:SOURCE,
     retrieved_at:new Date(state.snapshot.retrieved).toISOString(),route_id:route,
-    state:vehicles.length ? "reporting" : reports.length ? "stale" : "unreported",vehicles}};
+    state:ambiguous ? "ambiguous" : vehicles.length ? "reporting" : reports.length ? "stale" : "unreported",vehicles}};
 }
 
 export async function ntpcResponse(request, env) {
