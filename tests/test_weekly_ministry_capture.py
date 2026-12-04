@@ -236,6 +236,39 @@ class MinistryCaptureTest(unittest.TestCase):
             self.assertFalse((archive / "review.json").exists())
             self.assertEqual(json.loads((archive / "manifest.json").read_text()), [])
 
+    def test_blank_hengchun_template_requires_both_self_links_six_empty_fields_and_no_data(self):
+        dbid = "6851492040"
+        index = {dbid: ("pingtung", "屏東縣", "恆春鎮", "T94610013", "測試路線")}
+        fields = ("縣市別", "鄉鎮市區", "清運路線序號", "清運路線名稱", "清運方式", "清運車輛車號")
+        meta = "".join(f"<dt>{name}</dt><dd></dd>" for name in fields)
+        plain = (
+            "".join(f'<a href="{capture.route_url(dbid, kind)}">資料</a>' for kind in ("diagram", "timetable"))
+            + meta
+        )
+        for sample, accepted in [
+            (plain, True),
+            (plain + "<tr><td>待填資料</td></tr>", False),
+            (plain.replace("LINEPIC", "OTHER"), False),
+            (plain.replace("清運車輛車號", "其他"), False),
+            (plain.replace(capture.HOST, "example.org"), False),
+        ]:
+            with self.subTest(accepted=accepted), tempfile.TemporaryDirectory() as tmp:
+                archive = Path(tmp)
+                opts = SimpleNamespace(kind="timetable", gate=archive / "gate", limit=1, wait_retry=False)
+                with patch.object(
+                    capture, "gated_get", return_value=(200, "text/html", None, sample.encode(), None)
+                ):
+                    if not accepted:
+                        with self.assertRaises(RuntimeError):
+                            capture.capture(archive, index, {}, {}, opts, [dbid])
+                        self.assertFalse((archive / "review.json").exists())
+                        continue
+                    capture.capture(archive, index, {}, {}, opts, [dbid])
+                reason = json.loads((archive / "review.json").read_text())[dbid]
+                self.assertEqual(reason["reason"], "blank_route_record")
+                self.assertTrue(reason["withdraw"])
+                self.assertEqual(json.loads((archive / "manifest.json").read_text()), [])
+
     def test_diagram_receipts_remain_compatible_and_detect_corruption(self):
         sample = (
             '<a href="/dispPageBox/trans.aspx?ddsPageID=LINEPIC&amp;dbid=12345">diagram</a>'

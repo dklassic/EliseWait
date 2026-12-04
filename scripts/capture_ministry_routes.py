@@ -55,6 +55,39 @@ def locked(path, nonblocking=False):
         yield
 
 
+class PublicRouteForm(schedule.RouteTable):
+    """Record the paired public page links that identify an otherwise blank Ministry route form."""
+
+    def __init__(self):
+        super().__init__()
+        self.publications = set()
+
+    def handle_starttag(self, tag, attrs):
+        super().handle_starttag(tag, attrs)
+        if tag != "a":
+            return
+        link = urlsplit(dict(attrs).get("href") or "")
+        query = parse_qs(link.query, keep_blank_values=True)
+        if (
+            link.scheme == "https"
+            and link.netloc == HOST
+            and link.path == PATH
+            and not link.fragment
+            and set(query) == {"ddsPageID", "dbid"}
+            and len(query["dbid"]) == 1
+            and query["ddsPageID"] in (["LINEINFO"], ["LINEPIC"])
+        ):
+            self.publications.add((query["ddsPageID"][0], query["dbid"][0]))
+
+    def blank_record(self, dbid):
+        fields = ("縣市別", "鄉鎮市區", "清運路線序號", "清運路線名稱", "清運方式", "清運車輛車號")
+        return (
+            self.publications == {("LINEINFO", dbid), ("LINEPIC", dbid)}
+            and all(self.metadata.get(k) == "" for k in fields)
+            and self.rows in ([], [schedule.COLUMNS])
+        )
+
+
 class Pager(HTMLParser):
     def __init__(self, dbid):
         super().__init__()
@@ -479,7 +512,7 @@ def capture(archive, index, records, skipped, args, order):
                             f"Repeated published numbers across pages: {sorted(repeated)}"
                         )
             except ValueError as exc:
-                table = schedule.RouteTable()
+                table = PublicRouteForm()
                 table.feed(raw.decode("utf-8-sig", errors="replace"))
                 _, area, district, code, label = index[dbid]
                 expected = {"縣市別": area, "鄉鎮市區": district, "清運路線序號": code, "清運路線名稱": label}
@@ -490,14 +523,17 @@ def capture(archive, index, records, skipped, args, order):
                     raise RuntimeError(
                         f"Requested route {dbid} returned different IDs {sorted(table.dbids)}. Capture paused."
                     ) from exc
-                if not all(published[k] for k in ("縣市別", "鄉鎮市區", "清運路線序號")):
+                blank = table.blank_record(dbid)
+                if not blank and not all(published[k] for k in ("縣市別", "鄉鎮市區", "清運路線序號")):
                     raise RuntimeError("Unidentified Ministry route publication. Capture paused.") from exc
                 differences = {
                     name: {"directory": value, "publication": published[name]}
                     for name, value in expected.items()
                     if normalize_place(published[name]) != normalize_place(value)
                 }
-                if differences:
+                if blank:
+                    reason = "blank_route_record"
+                elif differences:
                     reason = "directory_identity_mismatch"
                 elif isinstance(exc, schedule.RepeatedStopNumber):
                     reason = "repeated_stop_number"
