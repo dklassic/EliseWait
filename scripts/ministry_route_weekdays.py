@@ -10,6 +10,7 @@ from datetime import date
 from hashlib import sha256
 from importlib import import_module
 import json
+import re
 from pathlib import Path
 import tomllib
 
@@ -54,7 +55,8 @@ def read_page(content, index, checked):
     visits, total, _ = schedule.reviewed_page({"area":county}, code, url, content, table.current_page)
     rows = []
     for visit in visits:
-        if visit.get("visit_kind") == "segment" or visit["addr"].strip() in ("無", "-"):
+        if (visit.get("visit_kind") == "segment" or visit["addr"].strip() in ("無", "-")
+                or re.search(r"清潔隊.{0,5}(?:出發|發車)|(?:出發|發車).{0,5}清潔隊", visit["addr"])):
             continue
         days = visit["days"]
         rows.append([visit["sequence"], visit["addr"], visit["time"], days["garbage"], days["food"], days["recycling"]])

@@ -92,4 +92,19 @@ To update the Ministry’s material weekdays, save each reviewed public route ti
 
 For Ministry route diagrams, save each public LINEPIC document as `<dbid>.html`. Run `python3 scripts/import-route-diagrams.py <folder> --receipts <receipts.jsonl>` to check the route identity, stop order and source digest and produce one snapshot per area. Each receipt identifies the official route ID, the time of retrieval with its timezone, and the SHA-256 of the saved response. Use `--area <area-id>` to stage a single area and `--report <path>` to see which route IDs still need a diagram. Validate the resulting edition with `npm run build:cloudflare`. The resident directory loads the selected municipality and caches it for offline use. [Ministry route directory](https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=ROUTE)
 
+### Staging public Ministry route pages
+
+The opt-in capture tool pins the route directory edition and its SHA-256 to an archive. Seed a timetable archive using the original dated input manifest, or seed a diagram archive with a published receipt log and its sibling `html/` folder. Archives for the two publications are separate. Both use the same origin gate when fetching.
+
+```sh
+python3 scripts/capture_ministry_routes.py seed <timetable-archive> --seed-manifest <reviewed-pages.json>
+python3 scripts/capture_ministry_routes.py plan <timetable-archive> --phase districts
+python3 scripts/capture_ministry_routes.py fetch <timetable-archive> --phase districts --limit 25 --gate <shared-gate.json>
+python3 scripts/ministry_route_weekdays.py <timetable-archive>/manifest.json --output data/collection-route-weekdays
+```
+
+`--phase districts` prioritizes one route per currently uncovered municipality/district pair. Use `--phase all` for the remaining routes. Each fetch has a request cap. Repeat the command to resume accepted pages. `--priority-id` moves a specific reviewed route to the front. `--priority-failures <other-source-receipts.jsonl>` prioritizes directory routes with recorded HTTP failures in the companion publication. To capture diagrams, add `--kind diagram` to the commands for that archive. The output for the diagram importer is `html/<dbid>.html` and `receipts.jsonl`. The publisher response log and per-page digests retain the original observation dates. The importer manifest or diagram receipts are checkpointed every 25 requests that end in a saved page and at the end of each batch.
+
+All simultaneous Ministry capture processes must share one gate path. The tool makes one public GET at a time and spaces request starts by at least 1.8 seconds. Wait for any independent collector that does not use this gate. Only visible same-route pager links supply additional timetable URLs. Redirects and unavailable routes go to `review.json`. An origin backoff survives a restart. The default pauses the batch on a publisher backoff. `--wait-retry` allows a bounded fetch to wait and retry HTTP 429 and 503. [Public Ministry directory](https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=ROUTE)
+
 For a manually reviewed clothing-bin directory, maintain its `data/snapshots/<area>-clothing-bins.json` file and its `weekly = "manual"` entry in `data/sources.toml`. Preserve stable site IDs and bilingual coverage and access notes. Cite the individual registers and their editions, compare changes in street placements and access, and retain credible addresses with paired null coordinates when a point is uncertain. Update the source dates, then run `cargo run -p trash-data -- build-catalog` and `cargo run -p trash-data -- validate`. The weekly job preserves these inventories and makes no requests to their editorial sources. [Municipal survey](docs/clothing-bin-survey.md)

@@ -58,6 +58,16 @@ class MinistryWeekdayTest(unittest.TestCase):
         self.assertEqual(evidence, {"source":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid="+dbid,
                                     "checked":"2026-12-03","days":{"general":[1,2,4,5,6],"food":[2,4,6],"recycling":[2,4,6]}})
 
+    def test_fallback_pilot_uses_printed_pickups_and_excludes_cleaning_team_departures(self):
+        dalin = load_weekday_tables(ROOT/"data", "chiayi-county")["6591465170"]
+        lugu = load_weekday_tables(ROOT/"data", "nantou")["6091464025"]
+        self.assertEqual((dalin["checked"], lugu["checked"]), ("2026-12-04", "2026-12-04"))
+        self.assertEqual(dalin["rows"][0], [1, "嘉義縣大林鎮甘蔗崙89-18號", "13:00", [1,5], [1,5], []])
+        self.assertEqual(lugu["rows"][0], [2, "中正路一段230號", "13:29", [1,3,5], [1,3,5], [1,3,5]])
+        for address in ("清潔隊出發", "中正路一段236巷3號清潔隊出發"):
+            raw = self.html().decode().replace(self.addr, address).encode()
+            self.assertEqual(read_page(raw, self.index, "2026-12-04")[2]["rows"], [])
+
     def test_preserves_an_explicit_no_service_material_in_the_reviewed_edition(self):
         tables = load_weekday_tables(ROOT/"data", "taitung")
         row = tables["6091478527"]["rows"][0]
