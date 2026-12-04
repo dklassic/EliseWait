@@ -1,4 +1,5 @@
 import {DurableObject} from "cloudflare:workers";
+import {expireFleetSnapshot} from "./fleet-cache.mjs";
 import {CHIAYI_PATH, chiayiResponse, readChiayiFleet} from "./chiayi.mjs";
 import {NTPC_BASE, ntpcResponse, readNtpcRoute} from "./new-taipei.mjs";
 import {nextOccurrence, now, scheduledSpot, sendPush, validToken, validate} from "./reminders.mjs";
@@ -122,6 +123,9 @@ export class PickupReminder extends DurableObject {
 // A single object coordinates all New Taipei routes and all foreground viewers.
 export class NewTaipeiFleet extends DurableObject {
   cache = {};
+  alarm() {
+    return this.ctx.blockConcurrencyWhile(() => expireFleetSnapshot(this.cache, this.ctx.storage, Date.now));
+  }
   route(id, allowed) {
     return this.ctx.blockConcurrencyWhile(() => readNtpcRoute(this.cache, this.ctx.storage, id, fetch, Date.now, allowed));
   }
@@ -129,6 +133,9 @@ export class NewTaipeiFleet extends DurableObject {
 
 export class ChiayiFleet extends DurableObject {
   cache = {};
+  alarm() {
+    return this.ctx.blockConcurrencyWhile(() => expireFleetSnapshot(this.cache, this.ctx.storage, Date.now));
+  }
   read() {
     return this.ctx.blockConcurrencyWhile(() => readChiayiFleet(this.cache, this.ctx.storage, fetch, Date.now));
   }

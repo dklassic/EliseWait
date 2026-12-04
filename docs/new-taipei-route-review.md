@@ -99,7 +99,7 @@ The earlier Tucheng pilot 236074 also illustrates the runtime fallback. At 15:15
 
 To repeat the cross-check, run the same offline command on the three later files, then on all six files in receipt order. New lines passed both evaluations.
 
-When two consecutive public fleet reads are already available, a newly opened pickup can show progress immediately. The relay keeps one preceding unique report per approved line in memory and returns it only alongside the same plate on the same civil day. The browser checks both receipts and device times, matches both reports to the selected weekday’s stop order and suppresses progress on a gap or ambiguous match. A cold relay starts with the current position. Only the upstream cooldown is stored across restarts. [Relay](../cloudflare/new-taipei.mjs) · [Resident preview matcher](../crates/trash-web/static/new-taipei-live.js)
+When two consecutive public fleet reads are already available, a newly opened pickup can show progress immediately. The relay keeps one preceding unique report per approved line in memory and returns it only alongside the same plate on the same civil day. The browser checks both receipts and device times, matches both reports to the selected weekday’s stop order and suppresses progress on a gap or ambiguous match. If the relay restarts between reads, it can recover the current municipal publication until its original five-minute refresh deadline. The receipt and device timestamps stay the same. A fresh browser session needs two qualifying fixes to show stops remaining. [Relay](../cloudflare/new-taipei.mjs) · [Resident preview matcher](../crates/trash-web/static/new-taipei-live.js)
 
 ## Evening collection
 

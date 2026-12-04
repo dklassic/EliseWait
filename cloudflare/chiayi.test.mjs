@@ -13,7 +13,8 @@ const adapter = "chiayi_city_positions";
 test("Chiayi municipal rows preserve the device clock and service number through the relay", async () => {
   let time = now, reads = 0;
   const saved = new Map(), cache = {};
-  const storage = {get:key => saved.get(key), put:(key,value) => saved.set(key,structuredClone(value))};
+  const storage = {get:key => structuredClone(saved.get(key)), put:(key,value) => saved.set(key,structuredClone(value)),
+    transaction:fn=>fn(storage), setAlarm:t=>{storage.alarm=t;}};
   const read = () => readChiayiFleet(cache,storage,async url => {
     assert.equal(url,CHIAYI_FEED);
     if (++reads > 1) return new Response(null,{status:429,headers:{"Retry-After":"950"}});
@@ -29,8 +30,12 @@ test("Chiayi municipal rows preserve the device clock and service number through
   assert.throws(()=>observations({source:"wrong",vehicles:rows},adapter));
   assert.deepEqual((await read()).body,result.body);
   const cold = await readChiayiFleet({},storage,() => assert.fail(),() => time);
-  assert.equal(cold.status,503);
-  assert.deepEqual([...saved.values()],[{until:now+300000,status:503}]);
+  assert.deepEqual(cold,result);
+  assert.equal(storage.alarm,now+300000);
+  assert.deepEqual([...saved.keys()],["gate"]);
+  const retained = JSON.parse(new TextDecoder().decode(saved.get("gate").slot.bytes));
+  assert.deepEqual(retained,{vehicles:rows});
+  assert.equal(reads,1);
   time += 300000;
   assert.deepEqual(await read(),{status:429,retry:950});
   assert.equal(reads,2);
@@ -50,7 +55,7 @@ test("deployed Worker authorizes the city asset and shares the same five-minute 
   let policy = {}, calls = 0;
   const mf = new Miniflare(convertV4MiniflareOptions({
     modules:[{type:"ESModule",path:"worker.mjs",contents:await readFile("target/cloudflare-test/worker.js","utf8")}],
-    compatibilityDate:"2026-11-29",bindings:{CHIAYI_APP_ORIGIN:origin},
+    name:"chiayi-fleet-test",compatibilityDate:"2026-11-29",bindings:{CHIAYI_APP_ORIGIN:origin},
     durableObjects:{CHIAYI_FLEET:{className:"ChiayiFleet",useSQLite:true}},
     serviceBindings:{ASSETS:req => {
       assert.equal(req.url,origin+"/data/chiayi-city-relay.json");
@@ -76,5 +81,10 @@ test("deployed Worker authorizes the city asset and shares the same five-minute 
     assert.equal(a.status,200); assert.equal(a.headers.get("cache-control"),"no-store");
     assert.deepEqual((await a.json()).vehicles.map(v=>v.id),["KEH-0912"]);
     assert.equal(b.status,200); assert.equal(calls,1);
+    await mf.unsafeEvictDurableObject("chiayi-fleet-test","ChiayiFleet",{name:"municipal-fleet"});
+    const restored = await mf.dispatchFetch(url);
+    assert.equal(restored.status,200);
+    assert.deepEqual(await restored.json(),await b.json());
+    assert.equal(calls,1);
   } finally { await mf.dispose(); }
 });

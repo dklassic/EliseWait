@@ -63,7 +63,7 @@ The same 246 household items are searchable in all 22 cities and counties. Brows
 
 [Municipal schedule survey and gaps](docs/collection-calendar-survey.md) · [Editable calendars](data/calendars)
 
-The browser requests vehicle GPS only while the truck page is visible and online. A last observed position carries its municipal timestamp. Stale fixes are labeled in the list and excluded from the current-position map. The browser keeps observations in memory. The New Taipei Worker pilot fetches city data on demand at most once per five minutes across viewers. Other supported live feeds go directly to the publisher. The Rust server supplies geographic searches and schedules. [Municipal access survey](docs/municipal-feed-access.md) · [Browser GPS policy and source permissions](data/sources.toml) · [API and optional PostGIS setup](crates/trash-api/README.md)
+The browser requests vehicle GPS only while the truck page is visible and online. A last observed position carries its municipal timestamp. Stale fixes are labeled in the list and excluded from the current-position map. The browser keeps observations in memory. New Taipei and Chiayi City each share one on-demand municipal download across viewers per five-minute interval. The server can recover that publication if it restarts during the interval. The other three supported city feeds load directly from their publishers. The Rust server supplies geographic searches and schedules. [Municipal access survey](docs/municipal-feed-access.md) · [Browser GPS policy and source permissions](data/sources.toml) · [API and optional PostGIS setup](crates/trash-api/README.md)
 
 ## Maintain the data
 
