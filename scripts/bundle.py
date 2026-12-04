@@ -19,6 +19,7 @@ from bundle_validation import bilingual_text, https_link, validate_calendar
 from source_records import source_records
 from street_shapes import bundle_shapes
 from ministry_stop_cards import attach_cards
+from new_taipei_routes import apply_route_review
 
 stage = Path(sys.argv[1])
 
@@ -436,6 +437,9 @@ for area in areas:
                 seen.update((visit, stream) for visit in ids)
             area["city_estimate_scopes"] = [{key: scope[key] for key in ("route", "source_route", "stream", "plate", "weekday", "visits")}
                                             | {"reviewed_on": scope.get("capture", review)["date"]} for scope in review["scopes"]]
+        if area["id"] == "new-taipei" and area.get("route_relay"):
+            review = json.loads(Path("data/vehicle-reviews/new-taipei-routes.json").read_text())
+            apply_route_review(area["route_relay"], snapshot["records"], review)
         enabled_routes = set(area.get("arrival_routes", [])) | set(area.get("route_relay", {}).get("routes", []))
         if enabled_routes - {row["route_id"] for row in snapshot["records"]}:
             raise ValueError(f"Unknown tracking route in {area['id']}")
@@ -485,7 +489,7 @@ if feed:
         raise ValueError("Invalid New Taipei municipal fleet source")
     relay = {"source": source_id, "url": feed["url"], "routes": []}
     if config.get("status") in ("test_origin_only", "verified"):
-        if (config.get("min_interval_seconds", 0) < 300 or not config.get("routes")
+        if (config.get("min_interval_seconds", 0) < 300
                 or any(not re.fullmatch(r"[0-9]{6}", route) for route in config["routes"])
                 or (config["status"] == "verified" and not https_link(config.get("verified_origin", "")))):
             raise ValueError("Invalid New Taipei route relay configuration")

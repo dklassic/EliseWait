@@ -153,6 +153,7 @@ function reviewedBindings(area, models, samples) {
     const audit = samples.find(s => s.kind === "field_ordered_progress");
     reviews.push({mode:"route_relay", routes:area.route_relay.routes, stream:"garbage",
       reference_weekday:area.route_relay.reviewed_weekday, status:area.route_relay.status,
+      withheld_after_timetable_change:area.route_relay.changed_timetables || [],
       ...(audit ? {sample_date:audit.date,sample_reference:audit.reference} : {})});
   }
   for (const trip of area.assigned_trips || (area.assigned_trip ? [{...area.assigned_trip,enabled:true}] : [])) {

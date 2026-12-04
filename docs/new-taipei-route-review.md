@@ -144,3 +144,5 @@ The municipality supplied 261, 270, 271 vehicle records at 18:57:54, 19:02:55, 1
 | 2026-12-04T10:57:54.297+00:00 | `8c08496f2d6b8915923e37ef6f0f87f88cf3f10134b6eec5e5a33cdc1c94e7c9` |
 | 2026-12-04T11:02:55.508+00:00 | `c89873ff0a193c4c028725969d5b3f3a156289d44c30a90af8f3b93e044504ed` |
 | 2026-12-04T11:07:56.740+00:00 | `af642b308b6520efaa13a80aa68b470a94e9a63cc63ab5122eee58377a1ff2b7` |
+
+Each progress-enabled line retains a SHA-256 of its reviewed Friday stop IDs, order, street labels, coordinates and pickup times. During a weekly timetable update, a change to those fields withdraws that line’s stop progress while residents can still open its vehicle map and new timetable. The coverage report identifies lines awaiting another review. The original city source digest records the timetable edition. [Per-line review](../data/vehicle-reviews/new-taipei-routes.json) · [Review and verification script](../scripts/new_taipei_routes.py)
