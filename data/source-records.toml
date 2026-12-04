@@ -364,6 +364,24 @@ app_updated = 2026-12-03
 app_checked = 2026-12-03
 
 [[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6091472222&ddsPageID=LINEINFO"
+title = "環境部清運班表｜三民東區-十一 E80710011 第1頁"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6111472210&ddsPageID=LINEINFO"
+title = "環境部清運班表｜三民東區-十 E80710010 第1頁"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6231472208&ddsPageID=LINEINFO"
+title = "環境部清運班表｜三民東區-九 E80710009 第1頁"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
 url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6351109394&ddsPageID=LINEINFO"
 title = "路線資訊│全國垃圾車清運路線查詢網"
 app_updated = 2026-12-03
@@ -1958,10 +1976,28 @@ app_updated = 2026-12-03
 app_checked = 2026-12-03
 
 [[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6351472296&ddsPageID=LINEINFO"
+title = "環境部清運班表｜三民東區-十八 E80710018 第1頁"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
 url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6351473991&ddsPageID=LINEINFO"
 title = "環境部清運班表｜鳳山區 E83020001"
 app_updated = 2026-12-03
 app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6351474096&ddsPageID=LINEINFO"
+title = "環境部清運班表｜北鳳山區-十 E83020011 第1頁"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6351474096&ddsPageID=LINEINFO&p=2"
+title = "環境部清運班表｜北鳳山區-十 E83020011 第2頁"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
 
 [[source]]
 url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6351474591&ddsPageID=LINEINFO"
@@ -2156,6 +2192,12 @@ app_updated = 2026-12-03
 app_checked = 2026-12-03
 
 [[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6611472165&ddsPageID=LINEINFO"
+title = "環境部清運班表｜三民東區-五 E80710005 第1頁"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
 url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6611473260&ddsPageID=LINEINFO"
 title = "環境部清運班表｜仁武區 E81410001"
 app_updated = 2026-12-03
@@ -2252,6 +2294,12 @@ app_updated = 2026-12-03
 app_checked = 2026-12-03
 
 [[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6731472153&ddsPageID=LINEINFO"
+title = "環境部清運班表｜三民東區-四 E80710004 第1頁"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
 url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6731472953&ddsPageID=LINEINFO"
 title = "環境部清運班表｜小港區 E81220001"
 app_updated = 2026-12-03
@@ -2342,6 +2390,12 @@ app_updated = 2026-12-03
 app_checked = 2026-12-03
 
 [[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6851472246&ddsPageID=LINEINFO"
+title = "環境部清運班表｜三民東區-十三 E80710013 第1頁"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
 url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6851473446&ddsPageID=LINEINFO"
 title = "環境部清運班表｜岡山區 E82020001"
 app_updated = 2026-12-03
@@ -2430,6 +2484,12 @@ url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6971471634&
 title = "環境部清運班表｜旗津區 E80510001"
 app_updated = 2026-12-03
 app_checked = 2026-12-03
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6971472139&ddsPageID=LINEINFO"
+title = "環境部清運班表｜三民東區-二 E80710002 第1頁"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
 
 [[source]]
 url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6971473739&ddsPageID=LINEINFO"

@@ -18,8 +18,15 @@ def check(directory):
     stops = {row["id"]: row for row in snapshot["records"]}
     total = 0
     for url, published in evidence["weekday_sources"].items():
-        dbid, = parse_qs(urlparse(url).query)["dbid"]
-        raw = (directory / (dbid + ".html")).read_bytes()
+        query = parse_qs(urlparse(url).query)
+        dbid, = query["dbid"]
+        page, = query.get("p", ["1"])
+        if not dbid.isdecimal() or not page.isdecimal() or int(page) < 1:
+            raise ValueError(f"Invalid Ministry page for {url}")
+        filename = dbid + ("" if page == "1" else "-" + page) + ".html"
+        if published["file"] != filename:
+            raise ValueError(f"Evidence filename differs for {url}")
+        raw = (directory / filename).read_bytes()
         if hashlib.sha256(raw).hexdigest() != published["sha256"]:
             raise ValueError(f"Source digest changed for {url}")
         table = routes.RouteTable()
@@ -28,6 +35,12 @@ def check(directory):
                 table.metadata["清運路線序號"] != published["ministry_route"] or
                 table.metadata["清運車輛車號"] != published["ministry_plate"] or table.rows.count(routes.COLUMNS) != 1):
             raise ValueError(f"Ministry route metadata differs for {url}")
+        if "city_route" in published:
+            matching = [scope for scope in evidence["scopes"] if scope["route"] == published["city_route"]
+                        and scope["stream"] == "garbage"]
+            if (len(matching) != 1 or table.metadata["清運路線名稱"] != published["ministry_name"] or
+                    matching[0]["plate"].replace("-", "") != published["ministry_plate"].split("(", 1)[0].replace("-", "")):
+                raise ValueError(f"Ministry route or regular plate differs for {url}")
         rows = [row for row in table.rows if len(row) == 6 and row[0].isdigit()]
         for crosswalk in published["visits"]:
             stop = stops[crosswalk["id"]]
@@ -43,6 +56,13 @@ def check(directory):
                         stop["addr"] != point[1] or sum(r[1] == point[1] for r in rows) != 1 or
                         sum(r["addr"] == stop["addr"] for r in trip) != 1):
                     raise ValueError(f"Published route positions differ for {stop['id']}")
+            elif crosswalk.get("match") == "district_prefixed_address_and_minute":
+                if (stop["district"] != "三民區" or not stop["route_id"].startswith("三民東區-") or
+                        not table.metadata["清運路線名稱"].startswith("三民東區") or
+                        point[1] != "三民東區" + stop["addr"] or point[2].zfill(5) != stop["time"]):
+                    raise ValueError(f"Published Sanmin address or minute differs for {stop['id']}")
+            elif crosswalk.get("match") == "address_and_minute" and stop["addr"] != point[1]:
+                raise ValueError(f"Published address differs for {stop['id']}")
             elif stop["time"] != crosswalk["time"]:
                 raise ValueError(f"Published stop time differs for {stop['id']}")
             total += 1
@@ -51,5 +71,5 @@ def check(directory):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("directory", type=Path, help="Archive of Ministry route pages named <dbid>.html")
+    parser.add_argument("directory", type=Path, help="Archive of Ministry route pages named <dbid>.html or <dbid>-<page>.html")
     print("Verified", check(parser.parse_args().directory), "published weekday crosswalks")

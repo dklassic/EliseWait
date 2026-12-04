@@ -750,6 +750,139 @@
         "source": "https://data.gov.tw/dataset/117726",
         "gps_source": "https://data.gov.tw/dataset/138256",
         "reference": "docs/kaohsiung-city-estimate-review.md"
+      },
+      {
+        "date": "2026-12-04",
+        "kind": "field_city_estimate_assignment",
+        "stream": "garbage",
+        "route": "三民東區-二-2",
+        "plate": "KEH-6995",
+        "visits": [
+          "kaohsiung-0db8364a211cebc0d66e",
+          "kaohsiung-30eb939a31ae34628540",
+          "kaohsiung-47a3ff982bfd4533767f"
+        ],
+        "anchors": 3,
+        "source": "https://data.gov.tw/dataset/117726",
+        "gps_source": "https://data.gov.tw/dataset/138256",
+        "reference": "docs/kaohsiung-city-estimate-review.md"
+      },
+      {
+        "date": "2026-12-04",
+        "kind": "field_city_estimate_assignment",
+        "stream": "garbage",
+        "route": "三民東區-十-2",
+        "plate": "KEM-1750",
+        "visits": [
+          "kaohsiung-267aec0bec1dcffbd2f5",
+          "kaohsiung-3f9ff53ceaae859ef73d"
+        ],
+        "anchors": 3,
+        "source": "https://data.gov.tw/dataset/117726",
+        "gps_source": "https://data.gov.tw/dataset/138256",
+        "reference": "docs/kaohsiung-city-estimate-review.md"
+      },
+      {
+        "date": "2026-12-04",
+        "kind": "field_city_estimate_assignment",
+        "stream": "garbage",
+        "route": "三民東區-十一-2",
+        "plate": "KET-9563",
+        "visits": [
+          "kaohsiung-51ea35ab647fb581cee5"
+        ],
+        "anchors": 3,
+        "source": "https://data.gov.tw/dataset/117726",
+        "gps_source": "https://data.gov.tw/dataset/138256",
+        "reference": "docs/kaohsiung-city-estimate-review.md"
+      },
+      {
+        "date": "2026-12-04",
+        "kind": "field_city_estimate_assignment",
+        "stream": "garbage",
+        "route": "三民東區-十八-2",
+        "plate": "KEM-2616",
+        "visits": [
+          "kaohsiung-fc8a7be2e519df33abfb"
+        ],
+        "anchors": 5,
+        "source": "https://data.gov.tw/dataset/117726",
+        "gps_source": "https://data.gov.tw/dataset/138256",
+        "reference": "docs/kaohsiung-city-estimate-review.md"
+      },
+      {
+        "date": "2026-12-04",
+        "kind": "field_city_estimate_assignment",
+        "stream": "garbage",
+        "route": "三民東區-十三-2",
+        "plate": "119-Q5",
+        "visits": [
+          "kaohsiung-a265c43c90f2c257d913"
+        ],
+        "anchors": 6,
+        "source": "https://data.gov.tw/dataset/117726",
+        "gps_source": "https://data.gov.tw/dataset/138256",
+        "reference": "docs/kaohsiung-city-estimate-review.md"
+      },
+      {
+        "date": "2026-12-04",
+        "kind": "field_city_estimate_assignment",
+        "stream": "garbage",
+        "route": "三民東區-五-2",
+        "plate": "KEF-5610",
+        "visits": [
+          "kaohsiung-1489839924d377deb227",
+          "kaohsiung-436826d1e859cdfbe746",
+          "kaohsiung-6b8c535b869ff7c1473d",
+          "kaohsiung-95d613147a7f55086f20"
+        ],
+        "anchors": 7,
+        "source": "https://data.gov.tw/dataset/117726",
+        "gps_source": "https://data.gov.tw/dataset/138256",
+        "reference": "docs/kaohsiung-city-estimate-review.md"
+      },
+      {
+        "date": "2026-12-04",
+        "kind": "field_city_estimate_assignment",
+        "stream": "garbage",
+        "route": "三民東區-四-2",
+        "plate": "KEH-5369",
+        "visits": [
+          "kaohsiung-472194ca260c02ad57fc",
+          "kaohsiung-83845355b24c44f46b48"
+        ],
+        "anchors": 2,
+        "source": "https://data.gov.tw/dataset/117726",
+        "gps_source": "https://data.gov.tw/dataset/138256",
+        "reference": "docs/kaohsiung-city-estimate-review.md"
+      },
+      {
+        "date": "2026-12-04",
+        "kind": "field_city_estimate_assignment",
+        "stream": "garbage",
+        "route": "北鳳山區-十-1",
+        "plate": "KEU-5596",
+        "visits": [
+          "kaohsiung-3bcd4e0421f5965cb789"
+        ],
+        "anchors": 2,
+        "source": "https://data.gov.tw/dataset/117726",
+        "gps_source": "https://data.gov.tw/dataset/138256",
+        "reference": "docs/kaohsiung-city-estimate-review.md"
+      },
+      {
+        "date": "2026-12-04",
+        "kind": "field_city_estimate_assignment",
+        "stream": "garbage",
+        "route": "三民東區-九-2",
+        "plate": "KEH-6993",
+        "visits": [
+          "kaohsiung-6e668084061805c1a8d2"
+        ],
+        "anchors": 1,
+        "source": "https://data.gov.tw/dataset/117726",
+        "gps_source": "https://data.gov.tw/dataset/138256",
+        "reference": "docs/kaohsiung-city-estimate-review.md"
       }
     ],
     "chiayi-city": [

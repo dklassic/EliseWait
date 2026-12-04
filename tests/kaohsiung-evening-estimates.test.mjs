@@ -48,3 +48,51 @@ test("the archived KEM-2321 device fix independently corroborates the named 17:3
   assert.ok(exclusiveCityWindow(stop, "recycling", index, fleet.car));
   assert.deepEqual(anchor.city_window, [municipal.estime_s, municipal.estime_e]);
 });
+
+test("the nine Friday garbage assignments require independently published addresses, weekdays and regular plates", async () => {
+  const review = JSON.parse(await readFile("data/stop-estimate-reviews/kaohsiung.json"));
+  const garbage = scopes.filter(s => s.capture && s.stream === "garbage");
+  assert.equal(garbage.length, 9);
+  assert.equal(garbage.reduce((n,s) => n+s.visits.length, 0), 157);
+  for (const assignment of garbage) {
+    const {capture} = assignment;
+    const observed = new Set(assignment.anchors.map(a => a.stop));
+    assert.ok(observed.size > 0);
+    const visits = records.filter(s => assignment.visits.includes(s.id));
+    assert.equal(visits.length, assignment.visits.length);
+    for (const visit of visits) {
+      const {source_url} = visit.days_correction.garbage;
+      const source = review.weekday_sources[source_url];
+      const matches = source.visits.filter(row => row.id === visit.id);
+      assert.equal(matches.length, 1);
+      assert.equal(source.city_route, visit.route_id);
+      assert.equal(source.ministry_plate.split("(")[0], assignment.plate.replace("-", ""));
+      const published = matches[0];
+      const expectedAddress = source.city_route.startsWith("三民東區-") ? "三民東區"+visit.addr : visit.addr;
+      assert.equal(published.address, expectedAddress);
+      assert.equal(published.time, visit.time);
+      assert.deepEqual(published.days, visit.days.garbage);
+      assert.equal(assignment.city_windows[visit.id].length, capture.city_files.length);
+      assert.equal(scopedCityEstimate([assignment], visit, "2026-12-04", "general"), assignment);
+      assert.equal(scopedCityEstimate([assignment], visit, "2026-12-05", "general"), undefined);
+    }
+    for (const a of assignment.anchors) {
+      assert.ok(assignment.visits.includes(a.stop) && a.distance_m <= 45);
+      const device = Date.parse(a.device_time);
+      const city = capture.city_files.find(c => c.file === a.city_file);
+      assert.ok(Date.parse(city.received) <= device && device <= Date.parse(a.receipt));
+    }
+  }
+});
+
+test("two plates on the same Fengshan run resolve separate materials, even when the garbage forecast expires", () => {
+  const garbage = scopes.find(s => s.route === scope.route && s.stream === "garbage");
+  const visit = records.find(s => s.id === "kaohsiung-3bcd4e0421f5965cb789");
+  const anchor = garbage.anchors.find(a => a.device_time === "2026-12-04T17:37:57.000+08:00");
+  assert.equal(anchor.stop, visit.id);
+  assert.equal(anchor.distance_m, Math.round(distance(visit.lat,visit.lon,22.62881,120.3571)*10)/10);
+  assert.deepEqual(anchor.city_window, ["17:27","17:29"]);
+  assert.deepEqual(anchor.window, ["17:36","17:38"]);
+  assert.equal(scopedCityEstimate(scopes,visit,"2026-12-04","recycling").plate,"KEM-2321");
+  assert.equal(scopedCityEstimate(scopes,visit,"2026-12-04","general").plate,"KEU-5596");
+});

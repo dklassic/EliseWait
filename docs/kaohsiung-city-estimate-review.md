@@ -46,6 +46,24 @@ The evening archive qualified 54 individually identified Friday recycling pickup
 
 At 17:34:27 GPS placed KEM-2321 35.5 m from 曹公路85號 during its printed 17:34–17:35 pickup. The 17:32:14 city publication reported a 17:33–17:34 forecast at that stop. The GPS response arrived at 17:35:12.607. This single observation corroborates the assignment for the run. The city did not report a completed pickup. Each accepted visit's windows and the exact archive cutoff appear under its scope in the evidence file. [City GPS](https://data.gov.tw/dataset/138256) · [Friday evidence](../data/stop-estimate-reviews/kaohsiung.json)
 
+## Friday evening general waste in Sanmin East and North Fengshan
+
+The same evening archive qualified 157 Friday general-waste pickups across nine city runs. The 32 qualifying device timestamps covered 16 distinct pickup points. On every accepted visit, the regular Ministry plate and city plate agreed, the Ministry listed Friday general-waste service, and the Ministry address and scheduled start minute matched the district register. The Sanmin Ministry pages include the local service area 三民東區 at the start of each address. The published point otherwise matches the complete city address, including house numbers, intersections and any qualifiers. In North Fengshan the full addresses match directly. City forecast windows and GPS device times were reviewed separately for the garbage and recycling vehicles on North Fengshan 十. [City forecasts](https://data.gov.tw/dataset/117726) · [City GPS](https://data.gov.tw/dataset/138256) · [Dated identities and timing evidence](../data/stop-estimate-reviews/kaohsiung.json)
+
+| City run | Friday garbage plate | Approved pickups | Distinct anchor stops / device timestamps | First in-service GPS anchor | Ministry timetable |
+| --- | --- | ---: | ---: | --- | --- |
+| 三民東區-二-2 | KEH-6995 | 22 | 3 / 3 | 金山路89巷36號 · 17:37:56 · 9.6 m | [E80710002](https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6971472139&ddsPageID=LINEINFO) |
+| 三民東區-九-2 | KEH-6993 | 6 | 1 / 1 | 覺民路64巷口 · 17:51:57 · 36.9 m | [E80710009](https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6231472208&ddsPageID=LINEINFO) |
+| 三民東區-十-2 | KEM-1750 | 10 | 2 / 3 | 建武路145巷口 · 17:43:59 · 37.4 m | [E80710010](https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6111472210&ddsPageID=LINEINFO) |
+| 三民東區-十一-2 | KET-9563 | 8 | 1 / 3 | 大順二路419號 · 17:42:58 · 7.1 m | [E80710011](https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6091472222&ddsPageID=LINEINFO) |
+| 三民東區-十八-2 | KEM-2616 | 11 | 1 / 5 | 水源路正義路口 · 17:40:55 · 19.8 m | [E80710018](https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6351472296&ddsPageID=LINEINFO) |
+| 三民東區-十三-2 | 119-Q5 | 14 | 1 / 6 | 民族一路100巷18號（慶雲街口） · 17:35:45 · 21.9 m | [E80710013](https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6851472246&ddsPageID=LINEINFO) |
+| 三民東區-五-2 | KEF-5610 | 16 | 4 / 7 | 大豐一路448號 · 17:36:00 · 41.5 m | [E80710005](https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6611472165&ddsPageID=LINEINFO) |
+| 三民東區-四-2 | KEH-5369 | 16 | 2 / 2 | 銀杉街77號前 · 17:41:47 · 20.6 m | [E80710004](https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6731472153&ddsPageID=LINEINFO) |
+| 北鳳山區-十-1 | KEU-5596 | 54 | 1 / 2 | 曹公路55-1號(國稅局前) · 17:37:57 · 2.2 m | [E83020011](https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6351474096&ddsPageID=LINEINFO) |
+
+The reference times are device observation times in Taiwan. For example, KEU-5596 was 2.2 m from 曹公路55-1號(國稅局前) at 17:37:57 during its printed 17:36–17:38 pickup. The observation arrived at 17:38:15.593. The latest city file in hand at the device time forecast 17:27–17:29, which had already ended. The stop preview discards an expired city forecast. These field observations corroborate the assignment without measuring a completed collection. The Thursday and Saturday timetables are available where published, while city forecasts for these nine runs are approved on Fridays only. [North Fengshan stop register](https://data.gov.tw/dataset/107046) · [Ministry North Fengshan route](https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6351474096&ddsPageID=LINEINFO)
+
 ## Reproducing the offline review
 
 The checked-in evidence lists the exact approved IDs, forecast windows per visit in city-file order, file SHA-256 digests, named GPS anchors and Ministry source rows. Gzip archive digests in the collector index refer to the uncompressed response bytes. To review a separately held complete archive using the checked-in timetable, run the command below with local paths. It reads no network resources. Previously approved pilots may also satisfy this audit. [Dated evidence](../data/stop-estimate-reviews/kaohsiung.json)
