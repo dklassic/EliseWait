@@ -151,6 +151,11 @@ def build_snapshot(source, policy, folder, stamp):
         if town_windows is not None and rows:
             rows, full_town_route = apply_windows(rows, code, town_windows)
             complete = complete and full_town_route
+        if source["id"] == "hualien-reviewed-stop-schedule":
+            from jian_timetables import apply as apply_jian
+            before = len(rows)
+            rows = apply_jian(rows, code)
+            complete = complete and before == len(rows)
         if city_register is not None:
             before = {row["sequence"] for row in rows}
             rows = apply_chiayi(rows, code, city_register)

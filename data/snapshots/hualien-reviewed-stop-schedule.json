@@ -23,6 +23,56 @@
       "sha256": "3741e113e0b3efd82497d0c16e083b6fc8beab83e0ffa1c4d3ff592c2927b2d6",
       "url": "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6731478753"
     },
+    "U97300012": {
+      "count": 1,
+      "sha256": "43504f00d7a2871c135dea1ddf203d2fcf914767f48f6b986aa04174eea6aaba",
+      "url": "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6091478927"
+    },
+    "U97300013": {
+      "count": 1,
+      "sha256": "27784a548e06a78e29459bc97191221ef4a9c2c4e01e2a2e295346ff30114dc6",
+      "url": "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6971478939"
+    },
+    "U97300015": {
+      "count": 1,
+      "sha256": "a46cddaacc3dd9c2cf4c6291fd8578b51daa14ca00b63182e0f59f52eb02f129",
+      "url": "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6731478953"
+    },
+    "U97310014": {
+      "count": 2,
+      "sha256": "6d0e0b4c65bec1ed04f7e31799a21c1483a537e8cc06d714bd13d465b365151a",
+      "url": "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6851478941"
+    },
+    "U97310016": {
+      "count": 2,
+      "sha256": "7a1b92cc2e22292f71c33dfedbc10fbf7da32237dd44e2eb2e20f9f389601312",
+      "url": "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6611478965"
+    },
+    "U97310017": {
+      "count": 2,
+      "sha256": "334399d19328b1a8cdbb9f2221f799565d4297febf7c02bd2a4869422e9ba0e5",
+      "url": "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6591478977"
+    },
+    "U97310018": {
+      "count": 3,
+      "sha256": "c41af1b82f6f055c2747b0d1f80af9e54b663330201adea89ea6fcf0774a10fa",
+      "url": "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6471478989"
+    },
+    "U97310019": {
+      "count": 3,
+      "sha256": "82aca15c2ef86837e372eacd7f542e8c7845ccf1dc7258c34591df637ee28142",
+      "url": "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6351478991"
+    },
+    "U97310020": {
+      "count": 1,
+      "sha256": "542c1be37b182caeda22c1acbc4006a0b82c38505658a4f2db8630d04ccec317",
+      "url": "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6231479008"
+    },
+    "U97310021": {
+      "count": 2,
+      "sha256": "661ad42b386a0829cdc162076aaee5978e48de0be42eaf215bb1c91228eb05d8",
+      "url": "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6111479010"
+    },
     "U97320001": {
       "count": 50,
       "sha256": "88b8e93e1667439977a6a9f4ceb843200a56e0a50def3289cfe376bc475f495d",
@@ -74,7 +124,7 @@
       "url": "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6971479339"
     }
   },
-  "retrieved_at": "2026-12-04T05:38:28Z",
+  "retrieved_at": "2026-12-04T09:06:32Z",
   "schema_version": 1,
   "source_id": "hualien-reviewed-stop-schedule",
   "title": "花蓮縣已查核清運路線班表",
@@ -124,6 +174,24 @@
     {"addr":"和平村和仁部落","days":{"food":[1,2,4,5,6],"garbage":[1,2,4,5,6],"recycling":[2,6]},"district":"秀林鄉","id":"moenv-U97220001-1-0f6cfbcd054d","lat":null,"lon":null,"route":"秀林鄉和平線","route_id":"U97220001","sequence":1,"source_url":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6731478753","time":"17:00"},
     {"addr":"和平村和中部落","days":{"food":[1,2,4,5,6],"garbage":[1,2,4,5,6],"recycling":[2,6]},"district":"秀林鄉","id":"moenv-U97220001-2-272f77a823f8","lat":null,"lon":null,"route":"秀林鄉和平線","route_id":"U97220001","sequence":2,"source_url":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6731478753","time":"17:30"},
     {"addr":"和平村和平部落","days":{"food":[1,2,4,5,6],"garbage":[1,2,4,5,6],"recycling":[2,6]},"district":"秀林鄉","id":"moenv-U97220001-3-f0a0e8a0943b","lat":null,"lon":null,"route":"秀林鄉和平線","route_id":"U97220001","sequence":3,"source_url":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6731478753","time":"18:00"},
+    {"addr":"吉昌村・自立路二段75巷與自治路口","days":{"food":[1,2,4,5,7],"garbage":[1,2,4,5,7],"recycling":[1,4]},"district":"吉安鄉","end_time":"16:10","id":"moenv-U97300012-1-4d1986edea13","lat":null,"lon":null,"route":"吉安鄉定時定點 · U97300012","route_id":"U97300012","sequence":1,"source_url":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6091478927","time":"15:50","window_source_url":"https://www.ji-an.gov.tw/clean/news/RcffdTzw7ukv"},
+    {"addr":"勝安村・自強路慈惠四街口","days":{"food":[1,2,4,5,7],"garbage":[1,2,4,5,7],"recycling":[1,4]},"district":"吉安鄉","end_time":"16:10","id":"moenv-U97300013-1-0714be6e094d","lat":null,"lon":null,"route":"吉安鄉定時定點 · U97300013","route_id":"U97300013","sequence":1,"source_url":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6971478939","time":"15:50","window_source_url":"https://www.ji-an.gov.tw/clean/news/RcffdTzw7ukv"},
+    {"addr":"慶豐村・慶南三街與慶豐九街口","days":{"food":[1,2,4,5,7],"garbage":[1,2,4,5,7],"recycling":[1,5]},"district":"吉安鄉","end_time":"16:10","id":"moenv-U97300015-2-09e3d3180d57","lat":null,"lon":null,"route":"吉安鄉定時定點 · U97300015","route_complete":false,"route_id":"U97300015","sequence":2,"source_url":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6731478953","time":"15:50","window_source_url":"https://www.ji-an.gov.tw/clean/news/RcffdTzw7ukv"},
+    {"addr":"永安村・榮安公園（靠明仁二街）","days":{"food":[1,2,4,5,7],"garbage":[1,2,4,5,7],"recycling":[2,5]},"district":"吉安鄉","end_time":"15:40","id":"moenv-U97310014-1-e790864dee84","lat":null,"lon":null,"route":"吉安鄉定時定點 · U97310014","route_id":"U97310014","sequence":1,"source_url":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6851478941","time":"15:20","window_source_url":"https://www.ji-an.gov.tw/clean/news/RcffdTzw7ukv"},
+    {"addr":"太昌村・太昌路610號對面","days":{"food":[1,2,4,5,7],"garbage":[1,2,4,5,7],"recycling":[2,5]},"district":"吉安鄉","end_time":"16:10","id":"moenv-U97310014-2-44d58438bd43","lat":null,"lon":null,"route":"吉安鄉定時定點 · U97310014","route_id":"U97310014","sequence":2,"source_url":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6851478941","time":"15:50","window_source_url":"https://www.ji-an.gov.tw/clean/news/RcffdTzw7ukv"},
+    {"addr":"吉安村・吉昌一街靠公所後方","days":{"food":[1,2,4,5,7],"garbage":[1,2,4,5,7],"recycling":[4,7]},"district":"吉安鄉","end_time":"15:40","id":"moenv-U97310016-1-52f76c915230","lat":null,"lon":null,"route":"吉安鄉定時定點 · U97310016","route_id":"U97310016","sequence":1,"source_url":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6611478965","time":"15:20","window_source_url":"https://www.ji-an.gov.tw/clean/news/RcffdTzw7ukv"},
+    {"addr":"福興村・福興市場前","days":{"food":[1,2,4,5,7],"garbage":[1,2,4,5,7],"recycling":[4,7]},"district":"吉安鄉","end_time":"16:10","id":"moenv-U97310016-2-17c506357993","lat":null,"lon":null,"route":"吉安鄉定時定點 · U97310016","route_id":"U97310016","sequence":2,"source_url":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6611478965","time":"15:50","window_source_url":"https://www.ji-an.gov.tw/clean/news/RcffdTzw7ukv"},
+    {"addr":"南昌村・吉安火車站","days":{"food":[1,2,4,5,7],"garbage":[1,2,4,5,7],"recycling":[2,5]},"district":"吉安鄉","end_time":"15:50","id":"moenv-U97310017-1-d2e03c67fa50","lat":null,"lon":null,"route":"吉安鄉定時定點 · U97310017","route_id":"U97310017","sequence":1,"source_url":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6591478977","time":"15:30","window_source_url":"https://www.ji-an.gov.tw/clean/news/RcffdTzw7ukv"},
+    {"addr":"宜昌村・中山路38號對面（南昌停車場）","days":{"food":[1,2,4,5,7],"garbage":[1,2,4,5,7],"recycling":[2,5]},"district":"吉安鄉","end_time":"16:15","id":"moenv-U97310017-2-12ffb9e78fc2","lat":null,"lon":null,"route":"吉安鄉定時定點 · U97310017","route_id":"U97310017","sequence":2,"source_url":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6591478977","time":"15:55","window_source_url":"https://www.ji-an.gov.tw/clean/news/RcffdTzw7ukv"},
+    {"addr":"永興村・全民住宅社區警衛室前","days":{"food":[1,2,4,5,7],"garbage":[1,2,4,5,7],"recycling":[2,7]},"district":"吉安鄉","end_time":"15:00","id":"moenv-U97310018-1-e8478d989a9d","lat":null,"lon":null,"route":"吉安鄉定時定點 · U97310018","route_id":"U97310018","sequence":1,"source_url":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6471478989","time":"14:40","window_source_url":"https://www.ji-an.gov.tw/clean/news/RcffdTzw7ukv"},
+    {"addr":"永興村・往南下450公尺，耶和華見證人王國聚會所前（吉興路三段159號）","days":{"food":[1,2,4,5,7],"garbage":[1,2,4,5,7],"recycling":[2,7]},"district":"吉安鄉","end_time":"15:40","id":"moenv-U97310018-2-04eb9c6c0991","lat":null,"lon":null,"route":"吉安鄉定時定點 · U97310018","route_id":"U97310018","sequence":2,"source_url":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6471478989","time":"15:20","window_source_url":"https://www.ji-an.gov.tw/clean/news/RcffdTzw7ukv"},
+    {"addr":"稻香村・稻香國小門口旁","days":{"food":[1,2,4,5,7],"garbage":[1,2,4,5,7],"recycling":[2,7]},"district":"吉安鄉","end_time":"16:10","id":"moenv-U97310018-3-b64a1287133f","lat":null,"lon":null,"route":"吉安鄉定時定點 · U97310018","route_id":"U97310018","sequence":3,"source_url":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6471478989","time":"15:50","window_source_url":"https://www.ji-an.gov.tw/clean/news/RcffdTzw7ukv"},
+    {"addr":"光華村・華工六路90巷籃球場","days":{"food":[1,2,4,5,7],"garbage":[1,2,4,5,7],"recycling":[2,7]},"district":"吉安鄉","end_time":"15:10","id":"moenv-U97310019-1-54a9343a4513","lat":null,"lon":null,"route":"吉安鄉定時定點 · U97310019","route_id":"U97310019","sequence":1,"source_url":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6351478991","time":"14:50","window_source_url":"https://www.ji-an.gov.tw/clean/news/RcffdTzw7ukv"},
+    {"addr":"干城村・吉安路六段206號旁（干城部落籃球場）","days":{"food":[1,2,4,5,7],"garbage":[1,2,4,5,7],"recycling":[2,7]},"district":"吉安鄉","end_time":"15:40","id":"moenv-U97310019-2-e734363e4a17","lat":null,"lon":null,"route":"吉安鄉定時定點 · U97310019","route_id":"U97310019","sequence":2,"source_url":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6351478991","time":"15:20","window_source_url":"https://www.ji-an.gov.tw/clean/news/RcffdTzw7ukv"},
+    {"addr":"南華村・吉安路五段與南華二街口","days":{"food":[1,2,4,5,7],"garbage":[1,2,4,5,7],"recycling":[2,7]},"district":"吉安鄉","end_time":"16:10","id":"moenv-U97310019-3-13d1b3973d84","lat":null,"lon":null,"route":"吉安鄉定時定點 · U97310019","route_id":"U97310019","sequence":3,"source_url":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6351478991","time":"15:50","window_source_url":"https://www.ji-an.gov.tw/clean/news/RcffdTzw7ukv"},
+    {"addr":"東昌村・東海十街與東海六街口","days":{"food":[1,2,4,5,7],"garbage":[1,2,4,5,7],"recycling":[4,7]},"district":"吉安鄉","end_time":"16:10","id":"moenv-U97310020-2-e74745559a18","lat":null,"lon":null,"route":"吉安鄉定時定點 · U97310020","route_complete":false,"route_id":"U97310020","sequence":2,"source_url":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6231479008","time":"15:50","window_source_url":"https://www.ji-an.gov.tw/clean/news/RcffdTzw7ukv"},
+    {"addr":"仁里村・仁愛新城公園旁","days":{"food":[1,2,4,5,7],"garbage":[1,2,4,5,7],"recycling":[1,5]},"district":"吉安鄉","end_time":"15:50","id":"moenv-U97310021-2-34af435e6dd0","lat":null,"lon":null,"route":"吉安鄉定時定點 · U97310021","route_complete":false,"route_id":"U97310021","sequence":2,"source_url":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6111479010","time":"15:30","window_source_url":"https://www.ji-an.gov.tw/clean/news/RcffdTzw7ukv"},
+    {"addr":"仁里村・私立立德幼兒園旁","days":{"food":[1,2,4,5,7],"garbage":[1,2,4,5,7],"recycling":[1,5]},"district":"吉安鄉","end_time":"16:20","id":"moenv-U97310021-3-fcb6016c6d64","lat":null,"lon":null,"route":"吉安鄉定時定點 · U97310021","route_complete":false,"route_id":"U97310021","sequence":3,"source_url":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6111479010","time":"16:00","window_source_url":"https://www.ji-an.gov.tw/clean/news/RcffdTzw7ukv"},
     {"addr":"中山路一段197號","days":{"food":[1,2,4,5,7],"garbage":[1,2,4,5,7],"recycling":[1,5]},"district":"吉安鄉","id":"moenv-U97320001-1-791c669a34cb","lat":null,"lon":null,"route":"全區仁里/仁安KEU-6173","route_complete":false,"route_id":"U97320001","sequence":1,"source_url":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6351478896","time":"16:40"},
     {"addr":"南埔十六街77號","days":{"food":[1,2,4,5,7],"garbage":[1,2,4,5,7],"recycling":[1,5]},"district":"吉安鄉","id":"moenv-U97320001-10-2461ce5d3d0e","lat":null,"lon":null,"route":"全區仁里/仁安KEU-6173","route_complete":false,"route_id":"U97320001","sequence":10,"source_url":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6351478896","time":"17:09"},
     {"addr":"仁里一街141號","days":{"food":[1,2,4,5,7],"garbage":[1,2,4,5,7],"recycling":[1,5]},"district":"吉安鄉","id":"moenv-U97320001-11-1acded307916","lat":null,"lon":null,"route":"全區仁里/仁安KEU-6173","route_complete":false,"route_id":"U97320001","sequence":11,"source_url":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6351478896","time":"17:12"},
