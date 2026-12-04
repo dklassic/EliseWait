@@ -6,6 +6,13 @@
 # the build uses the actual snapshot and successful refresh times for these fields.
 
 [[source]]
+url = "https://data.gov.tw/dataset/167920"
+title = "交叉路口-縣市鄉鎮市區路名查詢交叉路口"
+publisher = "內政部國土測繪中心"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
 url = "https://recycle.moenv.gov.tw/utmap/stations?class=8"
 title = "全國維修地圖實體站點與舊衣回收箱"
 publisher = "環境部資源循環署"

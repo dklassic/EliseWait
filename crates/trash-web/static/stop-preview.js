@@ -2,6 +2,7 @@ import { areaName, esc, exception, icon, local, route, t, today, url, weekday, w
 import { pickupTrackerLinks, taoyuanStopPicker } from "./pickup-services.js";
 import { districtCalendar } from "./collection-days.js";
 import { eligible, houseReferenceNote, loadPlaceSnapshot, mappedStopSegments, pickupUrl, relativeWindow, timetableMinute, timetableQualifier, walkingDirections } from "./stop-schedules.js";
+import { bindJunctionLookup, junctionControl, junctionStreets } from "./junction-lookup.js";
 import { recentPositions } from "./run-observations.js";
 import { wasteLabel } from "./waste-types.js";
 import { chiayiVisit, watchChiayiVisit } from "./chiayi-live.js";
@@ -76,9 +77,17 @@ function mapRoute(element, stops, selected, ordered, hasMapOverlay) {
   selectedMarker?.bringToFront();
   if (mapped.length) map.fitBounds(bounds, {padding: [18, 18], maxZoom: 16, animate: false});
   else element.hidden = true;
-  let vehicleMarker, drawn;
+  let vehicleMarker, junctionMarker, drawn;
   const olderReports = L.layerGroup().addTo(map);
   return {
+    junction(point, label) {
+      const center = [point.lat, point.lon];
+      element.hidden = false;
+      map.invalidateSize();
+      junctionMarker = L.circleMarker(center, {radius:8, weight:3, color:"#68428c", fillColor:"#e5cdf8", fillOpacity:1})
+        .addTo(map).bindTooltip(esc(label));
+      map.setView(center, 17, {animate:false});
+    },
     street(geometry) {
       streetLine = L.geoJSON(geometry, {style: {color:"#275f46", weight:4, opacity:0.85}, interactive:false}).addTo(map);
       streetLine.bringToBack();
@@ -99,7 +108,7 @@ function mapRoute(element, stops, selected, ordered, hasMapOverlay) {
       if (!fix) {
         vehicleMarker?.remove();
         vehicleMarker = undefined;
-        if (!mapped.length && !streetLine) element.hidden = true;
+        if (!mapped.length && !streetLine && !junctionMarker) element.hidden = true;
         return;
       }
       const point = [fix.lat, fix.lon];
@@ -128,7 +137,7 @@ export function stopMatches(row, selection) {
 }
 
 export function showStopPreview(container, guide, area, selection) {
-  let disposed = false, stopMap, stopLive, midnight, windowEndTimer, updateClock, selectedRow;
+  let disposed = false, stopMap, stopLive, midnight, windowEndTimer, updateClock, selectedRow, cancelJunction;
   const {date, days} = selection;
   const locationName = esc(areaName(area));
   const back = `<a href="${esc(route("trucks", {area: area.id, district: selection.district, date, stream: selection.stream, days}))}">${t("返回垃圾車地圖", "Back to truck map")}</a>`;
@@ -140,6 +149,8 @@ export function showStopPreview(container, guide, area, selection) {
   container.innerHTML = `<section class="pickup-preview"><p>${back}</p><p role="status">${t("載入收運班次…", "Loading pickup…")}</p></section>`;
   const panel = container.firstElementChild;
   function resetLive() {
+    cancelJunction?.();
+    cancelJunction = undefined;
     stopLive?.();
     stopLive = undefined;
     clearTimeout(midnight);
@@ -199,6 +210,7 @@ export function showStopPreview(container, guide, area, selection) {
     const onlinePilot = date === today() && !notice && pilot && choices.includes(stream) &&
       (stream === "general" || stream === "recycling");
     const segment = row.visit_kind === "segment";
+    const junction = junctionStreets(row, area.id);
     const street = scheduled && !notice && publishedStreetShape(snapshot, area, row, stream, date);
     const selectedLegend = row.house_reference ? t("橘色為參考門牌。", "Orange marks the reference house.") + " " + houseReferenceNote(row) :
       row.point_basis === "house_number" ? t("橘色為門牌參考位置，候車請依班表所列路側。", "Orange marks the approximate house-number location. Follow the timetable address for the pickup side of the street.") :
@@ -257,6 +269,7 @@ export function showStopPreview(container, guide, area, selection) {
       <p class="meta" data-map-legend>${shownStops.some(hasPoint) ? mapLegend :
         segment ? t("此班表未提供路段座標。", "The timetable does not supply segment coordinates.") :
         t("此班表未提供站點座標。", "The timetable does not supply stop coordinates.")}</p>
+      ${junction ? junctionControl() : ""}
       <details data-recent-positions hidden><summary>${t("最近回報的車輛位置", "Recently reported truck positions")}</summary><ol></ol></details>
       ${row.house_reference ? `<a href="${url(walkingDirections(row, area.name_zh))}">${t("依班表地點查詢步行路線", "Walking directions to the printed location")} ↗</a>` : ""}
       ${ordered ? `<ol class="pickup-order">${list}</ol>` : ""}</section><p class="source-line">${[...links, official(row.district)].join(" · ")}</p>`;
@@ -275,7 +288,8 @@ export function showStopPreview(container, guide, area, selection) {
       }
     };
     const live = panel.querySelector("[data-preview-live]");
-    stopMap = mapRoute(panel.querySelector(".pickup-map"), shownStops, row, ordered, !!(chiayi || street));
+    stopMap = mapRoute(panel.querySelector(".pickup-map"), shownStops, row, ordered, !!(chiayi || street || junction));
+    if (junction) cancelJunction = bindJunctionLookup(panel, area, row, junction, (point, label) => stopMap.junction?.(point, label));
     if (street && stopMap.street) {
       const owner = stopMap;
       loadPlaceSnapshot(street.asset).then(asset => {

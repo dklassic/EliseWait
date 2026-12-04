@@ -3,6 +3,7 @@ import {readFile, writeFile} from "node:fs/promises";
 import {join} from "node:path";
 import {pathToFileURL} from "node:url";
 import {offsetDate, weekday} from "../crates/trash-web/static/common.js";
+import {junctionStreets} from "../crates/trash-web/static/junction-lookup.js";
 import {eligible} from "../crates/trash-web/static/stop-schedules.js";
 import {newTaipeiOrderedRun, sameReviewedNewTaipeiRun} from "../crates/trash-web/static/new-taipei-live.js";
 import {tainanTrip, tainanAssignments} from "../crates/trash-web/static/tainan-live.js";
@@ -31,6 +32,7 @@ function hasRoute(area, row) {
 }
 function counts(area, rows) {
   return {visits: rows.length, route_ids: new Set(rows.filter(r => hasRoute(area, r)).map(r => r.route_id)).size,
+    junction_lookup_candidates: rows.filter(row => junctionStreets(row, area.id)).length,
     mapped_visits: rows.filter(pinned).length, house_number_visits: rows.filter(r => r.point_basis === "house_number").length};
 }
 function approved(guide, id) {
@@ -260,6 +262,7 @@ export async function buildTruckCoverage(stage, asOf) {
     published_street_path_variants:sum(a=>a.published_street_paths.variants),
     street_path_variants_in_period:sum(a=>a.published_street_paths.variants_in_period), published_fleet_sources:sum(a=>Number(!!a.fleet)),
     in_app_fleet_maps:sum(a=>Number(a.fleet?.in_app_fleet_map === true)), scheduled_visits:sum(a=>a.schedule.visits), route_ids:sum(a=>a.schedule.route_ids),
+    junction_lookup_candidates:sum(a=>a.schedule.junction_lookup_candidates),
     mapped_visits:sum(a=>a.schedule.mapped_visits), house_number_visits:sum(a=>a.schedule.house_number_visits),
     resident_vehicle_map_districts:sum(a=>a.resident_vehicle_map_districts.length),
     resident_vehicle_map_areas:sum(a=>Number(a.resident_vehicle_map_districts.length>0)),

@@ -407,6 +407,23 @@ evidence = "https://data.gov.tw/about/doc?chapter=27&doc=8"
 hosts = ["data.gov.tw"]
 reviewed = 2026-12-03
 
+[access.nlsc_junctions]
+automated = "permitted"
+scope = "Resident-initiated public county, township and named-road intersection lookup."
+evidence = "https://data.gov.tw/dataset/167920"
+hosts = ["api.nlsc.gov.tw"]
+reviewed = 2026-12-04
+
+[[source]]
+id = "nlsc-road-intersections"
+area = "全國"
+publisher = "內政部國土測繪中心"
+title = "交叉路口-縣市鄉鎮市區路名查詢交叉路口"
+catalog = "https://data.gov.tw/dataset/167920"
+access = "nlsc_junctions"
+reuse = "ogdl_v1"
+weekly = "disabled"
+
 [[source]]
 id = "nlsc-township-boundaries"
 area = "全國"
