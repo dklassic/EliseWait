@@ -1,5 +1,5 @@
 import { areaName, esc, exception, icon, local, route, t, today, url, weekday, weekdayLabel } from "./common.js";
-import { pickupTrackerLinks, taoyuanStopPicker } from "./pickup-services.js";
+import { keelungRouteStatus, pickupTrackerLinks, taoyuanStopPicker } from "./pickup-services.js";
 import { districtCalendar } from "./collection-days.js";
 import { eligible, houseReferenceNote, loadPlaceSnapshot, mappedStopSegments, pickupUrl, relativeWindow, timetableMinute, timetableQualifier, walkingDirections } from "./stop-schedules.js";
 import { bindJunctionLookup, junctionControl, junctionStreets } from "./junction-lookup.js";
@@ -262,7 +262,7 @@ export function showStopPreview(container, guide, area, selection) {
       <div class="pickup-filters"><label>${t("收運日期（臺灣時間）", "Service date (Taiwan time)")}<input data-preview-date type="date" value="${esc(date)}"></label><span>${weekdayLabel(serviceDay)}</span></div>
       ${options || stream ? `<div class="pickup-materials" aria-label="${t("收運類型", "Collection type")}">${options}${stream && !choices.includes(stream) ? wasteLabel(stream) : ""}</div>` : ""}
       ${timetable}${segment ? `<p class="meta">${t("班表僅列行經這段路線的時間，各地點的抵達時間待確認。", "The published time applies to the whole segment. Arrival times at individual landmarks are unconfirmed.")}</p>` : ""}<p data-preview-elapsed class="meta" hidden></p><div data-preview-live role="status"></div>
-      ${scheduled && !notice ? taoyuanStopPicker(area, row, stream, date, today()) : ""}
+      ${scheduled && !notice ? taoyuanStopPicker(area, row, stream, date, today()) + keelungRouteStatus(area, row, stream, date, today()) : ""}
       ${date === today() && !notice ? pickupTrackerLinks(guide, area, row.district) : ""}
       <section>${ordered ? `<h2>${routeHeading}</h2>` : ""}
       <div class="map pickup-map" aria-label="${t("路線站點與選取站點", "Route stops and selected stop")}"></div>

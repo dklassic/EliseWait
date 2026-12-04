@@ -16,12 +16,21 @@ struct Update {
     id: String,
     addr: String,
     time: String,
+    visit: Option<Visit>,
     stream: String,
     days: Vec<u8>,
     original_days: Option<Vec<u8>>,
     source_url: String,
     published: Option<LocalDate>,
     verified_from: Option<LocalDate>,
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct Visit {
+    route: String,
+    sequence: u32,
+    end_time: String,
 }
 
 // Keep the reported values so a 304 response and a fresh download apply the same edits.
@@ -85,6 +94,15 @@ pub fn apply(records: &mut [Value], path: &Path) -> Result<()> {
                 "review moved or renumbered stop {}",
                 change.id
             );
+            if let Some(visit) = change.visit {
+                ensure!(
+                    row["route_id"] == visit.route
+                        && row["sequence"] == visit.sequence
+                        && row["end_time"] == visit.end_time,
+                    "review changed route, sequence or end time for {}",
+                    change.id
+                );
+            }
             if row["days"][&stream] == json!(change.days) {
                 continue;
             }
@@ -111,4 +129,45 @@ pub fn apply(records: &mut [Value], path: &Path) -> Result<()> {
         updates.keys()
     );
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn reviewed_visit_must_keep_its_run_sequence_and_window() {
+        let review = tempfile::NamedTempFile::new().unwrap();
+        fs::write(
+            review.path(),
+            r#"
+[[stop]]
+id = "selected"
+addr = "中山一路191號巷口"
+time = "18:18"
+visit = { route = "29-1", sequence = 9, end_time = "18:23" }
+stream = "garbage"
+days = [1, 2, 4, 5, 6]
+source_url = "https://example.org/weekday-table"
+verified_from = 2026-12-04
+"#,
+        )
+        .unwrap();
+        let row = json!({"id":"selected", "addr":"中山一路191號巷口", "route_id":"29-1",
+            "sequence":9, "time":"18:18", "end_time":"18:23", "days":{"recycling":[2,4,6]}});
+        let mut rows = vec![row.clone()];
+        apply(&mut rows, review.path()).unwrap();
+        let first = rows.clone();
+        apply(&mut rows, review.path()).unwrap();
+        assert_eq!(first, rows);
+        for (key, changed) in [
+            ("route_id", json!("29-2")),
+            ("sequence", json!(10)),
+            ("end_time", json!("18:24")),
+        ] {
+            let mut different = row.clone();
+            different[key] = changed;
+            assert!(apply(&mut [different], review.path()).is_err());
+        }
+    }
 }

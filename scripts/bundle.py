@@ -304,6 +304,20 @@ for area in areas:
                 row.append(sorted(matches[dbid]))
         if "street_shapes" in snapshot or "street_shape_schedule_sha256" in snapshot:
             raise ValueError("Street route references must come from reviewed shape publications")
+        for service in area.get("official_status_routes", []):
+            link = urlsplit(service["url"])
+            route_path, _, query = link.fragment.partition("?")
+            params = parse_qs(query)
+            if (area["id"] != "keelung" or link.scheme != "https" or link.netloc != "green-cycle.klcg.gov.tw"
+                    or link.path != "/" or link.query or route_path != "/routesScheduleStopsList"
+                    or set(params) != {"routeName", "routeId"} or params["routeName"] != [service["label"]]
+                    or len(params["routeId"]) != 1 or not re.fullmatch(r"[a-f0-9]{24}", params["routeId"][0])):
+                raise ValueError("Invalid Keelung public route status page")
+            service["visits"] = [r["id"] for r in snapshot["records"] if r.get("route_id") == service["route"]
+                                 and r.get("route") == service["label"] and r.get("days", {}).get("garbage")
+                                 and r.get("days_correction", {}).get("garbage", {}).get("source_url") == service["source_url"]]
+            if not service["visits"]:
+                raise ValueError("Keelung status page has no matching verified visits")
         if pickers := area.get("official_stop_pickers"):
             stops = {row["id"]: row for row in snapshot["records"]}
             seen_picker_visits = set()

@@ -253,6 +253,9 @@ export async function buildTruckCoverage(stage, asOf) {
       reviewed_bindings:reviewedBindings(area,models,obs), field_evidence:obs,
       interface_replays:metadata.replays[area.id] || [],
       official_lookup:{url:area.tracker_url,source:area.evidence_url,checked:sources[area.tracker_url]?.app_checked},
+      ...(area.official_status_routes ? {official_route_status_pages:area.official_status_routes.map(service =>
+        ({route:service.route, url:service.url, timetable:service.source_url, stream:"garbage",
+          visits:stops.filter(row => service.visits.includes(row.id)).length}))} : {}),
       external_services:serviceAreas,
       resident_vehicle_map_districts:map.districts[area.id] || [], review:{next_input:contact.next_input, missing,
         ...(contact.rights_evidence ? {rights_evidence:contact.rights_evidence} : {})}});

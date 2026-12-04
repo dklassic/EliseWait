@@ -334,6 +334,18 @@ schedule = true
 bins = false
 live = false
 
+[[area.official_status_routes]]
+route = "1-1"
+label = "1-1暖暖區八堵路185巷95號"
+url = "https://green-cycle.klcg.gov.tw/#/routesScheduleStopsList?routeName=1-1%E6%9A%96%E6%9A%96%E5%8D%80%E5%85%AB%E5%A0%B5%E8%B7%AF185%E5%B7%B795%E8%99%9F&routeId=65fab3f3d8d36e9688b82f69"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6731441457"
+
+[[area.official_status_routes]]
+route = "29-1"
+label = "29-1中山區中山一路"
+url = "https://green-cycle.klcg.gov.tw/#/routesScheduleStopsList?routeName=29-1%E4%B8%AD%E5%B1%B1%E5%8D%80%E4%B8%AD%E5%B1%B1%E4%B8%80%E8%B7%AF&routeId=65fab3f3d8d36e9688b82f8e"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6971441233"
+
 [[area]]
 id = "hsinchu-city"
 clothing_bins_source = "hsinchu-city-clothing-bins"

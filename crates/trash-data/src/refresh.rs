@@ -92,6 +92,7 @@ fn boundary_area(s: &Source) -> Result<Option<&str>> {
 fn stop_corrections(adapter: &str) -> Option<&'static Path> {
     match adapter {
         "tainan_schedule" => Some(Path::new("data/stop-corrections/tainan.toml")),
+        "keelung_schedule" => Some(Path::new("data/stop-corrections/keelung.toml")),
         "kaohsiung_district_schedules" => Some(Path::new("data/stop-corrections/kaohsiung.toml")),
         _ => None,
     }

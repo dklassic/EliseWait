@@ -1,0 +1,351 @@
+# Match the municipal CSV and resident route page to the same Ministry sequence, address and clock.
+
+[[stop]]
+id = "65f15b315e1fc1c5020f61be"
+addr = "八堵路185巷95號"
+time = "17:47"
+visit = { route = "1-1", sequence = 1, end_time = "17:50" }
+stream = "garbage"
+days = [1, 2, 4, 5, 6]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6731441457"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "65f15b315e1fc1c5020f61bf"
+addr = "八堵路185巷52號"
+time = "17:50"
+visit = { route = "1-1", sequence = 2, end_time = "17:52" }
+stream = "garbage"
+days = [1, 2, 4, 5, 6]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6731441457"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "65f15b315e1fc1c5020f61c0"
+addr = "八堵路185巷7號"
+time = "17:52"
+visit = { route = "1-1", sequence = 3, end_time = "17:54" }
+stream = "garbage"
+days = [1, 2, 4, 5, 6]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6731441457"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "65f15b315e1fc1c5020f61c1"
+addr = "八堵路171號"
+time = "17:55"
+visit = { route = "1-1", sequence = 4, end_time = "17:56" }
+stream = "garbage"
+days = [1, 2, 4, 5, 6]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6731441457"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "65f15b315e1fc1c5020f61c2"
+addr = "八堵路159號"
+time = "17:57"
+visit = { route = "1-1", sequence = 5, end_time = "18:00" }
+stream = "garbage"
+days = [1, 2, 4, 5, 6]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6731441457"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "65f15b315e1fc1c5020f61c3"
+addr = "八堵路125號"
+time = "18:00"
+visit = { route = "1-1", sequence = 6, end_time = "18:00" }
+stream = "garbage"
+days = [1, 2, 4, 5, 6]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6731441457"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "65f15b315e1fc1c5020f61c5"
+addr = "八堵路121號"
+time = "18:03"
+visit = { route = "1-1", sequence = 8, end_time = "18:04" }
+stream = "garbage"
+days = [1, 2, 4, 5, 6]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6731441457"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "65f15b315e1fc1c5020f61c6"
+addr = "八堵路93號"
+time = "18:05"
+visit = { route = "1-1", sequence = 9, end_time = "18:06" }
+stream = "garbage"
+days = [1, 2, 4, 5, 6]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6731441457"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "65f15b315e1fc1c5020f61c7"
+addr = "源遠路16號"
+time = "18:06"
+visit = { route = "1-1", sequence = 10, end_time = "18:07" }
+stream = "garbage"
+days = [1, 2, 4, 5, 6]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6731441457"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "65f15b315e1fc1c5020f61c8"
+addr = "水源路2巷口"
+time = "18:08"
+visit = { route = "1-1", sequence = 11, end_time = "18:10" }
+stream = "garbage"
+days = [1, 2, 4, 5, 6]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6731441457"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "65f15b315e1fc1c5020f61c9"
+addr = "水源路9號"
+time = "18:15"
+visit = { route = "1-1", sequence = 12, end_time = "18:16" }
+stream = "garbage"
+days = [1, 2, 4, 5, 6]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6731441457"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "65f15b315e1fc1c5020f61cc"
+addr = "八堵路69號(八堵派出所)"
+time = "18:23"
+visit = { route = "1-1", sequence = 15, end_time = "18:23" }
+stream = "garbage"
+days = [1, 2, 4, 5, 6]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6731441457"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "65f15b315e1fc1c5020f61cd"
+addr = "八堵路47號"
+time = "18:24"
+visit = { route = "1-1", sequence = 16, end_time = "18:25" }
+stream = "garbage"
+days = [1, 2, 4, 5, 6]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6731441457"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "65f15b315e1fc1c5020f61ce"
+addr = "八堵路33號(美麗華大廈)"
+time = "18:26"
+visit = { route = "1-1", sequence = 17, end_time = "18:29" }
+stream = "garbage"
+days = [1, 2, 4, 5, 6]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6731441457"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "65f15b315e1fc1c5020f61cf"
+addr = "八堵路1巷1號(海會寺)"
+time = "18:29"
+visit = { route = "1-1", sequence = 18, end_time = "18:30" }
+stream = "garbage"
+days = [1, 2, 4, 5, 6]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6731441457"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "65f15b315e1fc1c5020f64dc"
+addr = "中山一路12號"
+time = "17:47"
+visit = { route = "29-1", sequence = 1, end_time = "17:50" }
+stream = "garbage"
+days = [1, 2, 4, 5, 6]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6971441233"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "65f15b315e1fc1c5020f64dd"
+addr = "中山二路36巷口西六碼頭"
+time = "17:54"
+visit = { route = "29-1", sequence = 2, end_time = "17:56" }
+stream = "garbage"
+days = [1, 2, 4, 5, 6]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6971441233"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "65f15b315e1fc1c5020f64de"
+addr = "中山一路289號巷口"
+time = "18:00"
+visit = { route = "29-1", sequence = 3, end_time = "18:03" }
+stream = "garbage"
+days = [1, 2, 4, 5, 6]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6971441233"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "65f15b315e1fc1c5020f64df"
+addr = "中山一路265號巷口"
+time = "18:04"
+visit = { route = "29-1", sequence = 4, end_time = "18:05" }
+stream = "garbage"
+days = [1, 2, 4, 5, 6]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6971441233"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "65f15b315e1fc1c5020f64e0"
+addr = "中山一路261號巷口"
+time = "18:06"
+visit = { route = "29-1", sequence = 5, end_time = "18:07" }
+stream = "garbage"
+days = [1, 2, 4, 5, 6]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6971441233"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "65f15b315e1fc1c5020f64e1"
+addr = "中山一路253號巷口"
+time = "18:07"
+visit = { route = "29-1", sequence = 6, end_time = "18:08" }
+stream = "garbage"
+days = [1, 2, 4, 5, 6]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6971441233"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "65f15b315e1fc1c5020f64e2"
+addr = "中山一路241號巷口"
+time = "18:08"
+visit = { route = "29-1", sequence = 7, end_time = "18:13" }
+stream = "garbage"
+days = [1, 2, 4, 5, 6]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6971441233"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "65f15b315e1fc1c5020f64e3"
+addr = "中山一路221號巷口"
+time = "18:13"
+visit = { route = "29-1", sequence = 8, end_time = "18:18" }
+stream = "garbage"
+days = [1, 2, 4, 5, 6]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6971441233"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "65f15b315e1fc1c5020f64e4"
+addr = "中山一路191號巷口"
+time = "18:18"
+visit = { route = "29-1", sequence = 9, end_time = "18:23" }
+stream = "garbage"
+days = [1, 2, 4, 5, 6]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6971441233"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "65f15b315e1fc1c5020f64e5"
+addr = "中山一路141號巷口"
+time = "18:24"
+visit = { route = "29-1", sequence = 10, end_time = "18:28" }
+stream = "garbage"
+days = [1, 2, 4, 5, 6]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6971441233"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "65f15b315e1fc1c5020f64e6"
+addr = "中山一路111號巷口"
+time = "18:29"
+visit = { route = "29-1", sequence = 11, end_time = "18:33" }
+stream = "garbage"
+days = [1, 2, 4, 5, 6]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6971441233"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "65f15b315e1fc1c5020f64e7"
+addr = "中山一路73號巷口"
+time = "18:33"
+visit = { route = "29-1", sequence = 12, end_time = "18:37" }
+stream = "garbage"
+days = [1, 2, 4, 5, 6]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6971441233"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "65f15b315e1fc1c5020f64e8"
+addr = "中山一路43號巷口"
+time = "18:38"
+visit = { route = "29-1", sequence = 13, end_time = "18:39" }
+stream = "garbage"
+days = [1, 2, 4, 5, 6]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6971441233"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "65f15b315e1fc1c5020f64e9"
+addr = "中山一路33號巷口"
+time = "18:39"
+visit = { route = "29-1", sequence = 14, end_time = "18:41" }
+stream = "garbage"
+days = [1, 2, 4, 5, 6]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6971441233"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "65f15b315e1fc1c5020f64eb"
+addr = "中山一路5號巷口"
+time = "18:43"
+visit = { route = "29-1", sequence = 16, end_time = "18:48" }
+stream = "garbage"
+days = [1, 2, 4, 5, 6]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6971441233"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "65f15b315e1fc1c5020f64ec"
+addr = "成功二路50號旁"
+time = "18:49"
+visit = { route = "29-1", sequence = 17, end_time = "18:51" }
+stream = "garbage"
+days = [1, 2, 4, 5, 6]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6971441233"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "65f15b315e1fc1c5020f64ee"
+addr = "安一路79號旁"
+time = "19:00"
+visit = { route = "29-1", sequence = 19, end_time = "19:05" }
+stream = "garbage"
+days = [1, 2, 4, 5, 6]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6971441233"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "65f15b315e1fc1c5020f64ef"
+addr = "安一路36號旁"
+time = "19:08"
+visit = { route = "29-1", sequence = 20, end_time = "19:17" }
+stream = "garbage"
+days = [1, 2, 4, 5, 6]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6971441233"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "65f15b315e1fc1c5020f64f0"
+addr = "成功二路123號巷口"
+time = "19:18"
+visit = { route = "29-1", sequence = 21, end_time = "19:19" }
+stream = "garbage"
+days = [1, 2, 4, 5, 6]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6971441233"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "65f15b315e1fc1c5020f64f1"
+addr = "成功二路41號旁"
+time = "19:20"
+visit = { route = "29-1", sequence = 22, end_time = "19:22" }
+stream = "garbage"
+days = [1, 2, 4, 5, 6]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6971441233"
+verified_from = 2026-12-04

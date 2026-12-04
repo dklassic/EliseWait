@@ -50,6 +50,20 @@ export function taoyuanStopPicker(area, row, stream, date, currentDate) {
   return `<div data-taoyuan-stop-picker><a class="button" href="${url(area.tracker_url)}">${t("開啟桃園垃圾車即時動態", "Open Taoyuan’s live truck tracker")} ↗</a><p class="meta">${esc(instructions)}</p></div>`;
 }
 
+export function keelungRouteStatus(area, row, stream, date, currentDate) {
+  if (area.id !== "keelung" || stream !== "general" || date !== currentDate ||
+      !row.days?.garbage?.includes(weekday(date))) return "";
+  const review = row.days_correction?.garbage;
+  if (!review?.verified_from || date < review.verified_from) return "";
+  const service = area.official_status_routes?.find(s => s.route === row.route_id && s.label === row.route &&
+    s.source_url === review.source_url && s.visits.includes(row.id));
+  if (!service) return "";
+  const instructions = t(`在基隆市環保局路線 ${service.route} 找到「${row.addr}」（${row.time}–${row.end_time}），查看市府回報的清運狀態或預估剩餘分鐘。`,
+    `On Keelung EPB’s route ${service.route}, find “${row.addr}” (${row.time}–${row.end_time}) for the city’s collection status or estimated minutes remaining.`);
+  return `<div data-keelung-route-status><a class="button" href="${url(service.url)}">${esc(t(`查看基隆 ${service.route} 路線到站狀態`,
+    `Check Keelung route ${service.route} arrival status`))} ↗</a><p class="meta">${esc(instructions)}</p></div>`;
+}
+
 export function pickupTrackerLinks(guide, area, district, existingLink) {
   return residentVehicleMap(guide, area, district, existingLink) + cleanbusLinks(guide.cleanbus, area, district);
 }
