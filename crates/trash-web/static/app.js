@@ -225,8 +225,8 @@ function applyRoute(event) {
     "en"
       ? "en"
       : zh;
-  state.view = ["sources", "bulky", "reminders"].includes(path) || Object.hasOwn(views, path) ? path : "home";
-  if (["home", "reminders"].includes(state.view) && !state.area) state.area = savedArea() || "taipei";
+  state.view = ["sources", "bulky", "reminders", "install"].includes(path) || Object.hasOwn(views, path) ? path : "home";
+  if (["home", "reminders", "install"].includes(state.view) && !state.area) state.area = savedArea() || "taipei";
   for (const key of routeFields) state[key] = params.get(key) || "";
   if (
     !/^\d{4}-\d{2}-\d{2}$/.test(state.date) ||
@@ -263,12 +263,14 @@ function applyRoute(event) {
   $("bulky-page").hidden = picking || state.view !== "bulky";
   $("guide").hidden = picking || state.view !== "guide";
   $("places").hidden = picking || !["bins", "clothing-bins", "trucks"].includes(state.view);
+  $("install-page").hidden = picking || state.view !== "install";
   $("credits").hidden = picking || state.view !== "sources";
   $("area").hidden = picking;
   $("navigation").hidden = picking;
   $("credit-link").closest("footer").hidden = picking;
   document.documentElement.lang = state.lang;
   const pageName = editingPin ? t("住家位置", "Home location") : picking ? t("選擇所在地", "Choose your location")
+    : state.view === "install" ? t("加入手機主畫面", "Add to your home screen")
     : state.view === "sources" ? t("資料來源與授權", "Sources & licenses")
     : state.view === "bulky" ? t("大型廢棄物", "Bulky waste pickup")
     : state.view === "reminders" ? t("收運提醒", "Pickup reminders")
@@ -283,11 +285,14 @@ function applyRoute(event) {
     return;
   }
   $("navigation").setAttribute("aria-label", t("服務", "Services"));
+  $("install-link").textContent = t("加入手機主畫面", "Add to your home screen");
+  $("install-link").href = route("install", {district: state.district});
   $("credit-link").textContent = t("資料來源與授權", "Sources & licenses");
   $("credit-link").href = route("sources", {district: state.district});
   if (["home", "guide", "schedule"].includes(state.view)) showDatedView();
   else if (state.view === "reminders") disposeView = renderReminderList($("reminders-page"), guide.areas);
   else if (state.view === "bulky") showBulky(guide, city());
+  else if (state.view === "install") renderInstallGuide(pageName);
   else if (state.view === "sources") renderCredits();
   else if (state.view === "trucks" && state.stop) disposeView = showStopPreview($("places"), guide, city(), {...state});
   else showPlaces(guide, city());
@@ -764,6 +769,30 @@ function regionalDirectory(key, language) {
     return `<li><a href="${esc(route("guide", {item: item.id, query: local(item.names), district: state.district}))}">${wasteText(local(item.names))}</a> · ${names.join(" · ")}</li>`;
   });
   return `<details class="item-sources" data-regional-list="${key}"><summary>${language} (${members.length})</summary><ul>${rows.join("")}</ul></details>`;
+}
+
+function renderInstallGuide(title) {
+  const home = esc(route("home", {district: state.district}));
+  $("install-page").innerHTML = `
+    <h1 class="page-title">${title}</h1>
+    <p>${t("加入後，點一下手機主畫面上的圖示，就能開啟「愛麗絲，小等一下！」。", "Once added, tap the Elise, Wait! icon on your home screen to open the app.")}</p>
+    <section class="panel">
+      <h2>iPhone · Safari</h2>
+      <ol>
+        <li>${t(`用 Safari 開啟<a href="${home}">愛麗絲，小等一下！首頁</a>。`, `Open the <a href="${home}">Elise, Wait! home page</a> in Safari.`)}</li>
+        <li>${t("點選「分享」（方框加向上箭頭）。如果工具列沒有這個按鈕，請從選單中選擇「分享」。", "Tap Share (the square with an upward arrow). If it’s hidden, open the toolbar menu and choose Share.")}</li>
+        <li>${t("向下捲動並選擇「加入主畫面」。若有「以網頁 App 打開」選項，請將它開啟。", "Scroll down and choose Add to Home Screen. Enable Open as Web App if it appears.")}</li>
+        <li>${t("點選「新增」。", "Tap Add.")}</li>
+      </ol>
+    </section>
+    <section class="panel">
+      <h2>Android · Chrome</h2>
+      <ol>
+        <li>${t(`用 Chrome 開啟<a href="${home}">愛麗絲，小等一下！首頁</a>。`, `Open the <a href="${home}">Elise, Wait! home page</a> in Chrome.`)}</li>
+        <li>${t("點選網址列旁的「更多」選單（⋮），然後選擇「加到主畫面」或「安裝並建立捷徑」。", "Tap the three-dot menu (⋮) beside the address bar and choose Add to Home screen or Install and create shortcut.")}</li>
+        <li>${t("點選「安裝」。如果畫面顯示「建立捷徑」，請選擇該項目，再點選「新增」。", "Choose Install. If Chrome offers Create shortcut instead, select it and tap Add.")}</li>
+      </ol>
+    </section>`;
 }
 
 function renderCredits() {

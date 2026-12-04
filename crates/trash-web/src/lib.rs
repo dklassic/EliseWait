@@ -73,9 +73,13 @@ pub fn mount() {
                     <section id="browse" class="block"></section>
                 </div>
                 <div id="places" hidden></div>
+                <article id="install-page" hidden></article>
                 <div id="credits" hidden></div>
             </main>
-            <footer><div class="wrap"><a id="credit-link" href="#sources"></a></div></footer>
+            <footer><div class="wrap">
+                <section aria-labelledby="install-link"><a id="install-link" href="#install"></a></section>
+                <a id="credit-link" href="#sources"></a>
+            </div></footer>
         }
     });
 }
