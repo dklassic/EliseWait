@@ -422,12 +422,108 @@ schedule_source = "yilan-stop-schedule"
 name_en = "Yilan County"
 name_zh = "宜蘭縣"
 guide_url = "https://opendata.e-land.gov.tw/dataset/117011-2016-12-20-1482211887"
-tracker_url = "https://eupapp.ilepb.gov.tw/"
+tracker_url = "https://clean.ilepb.gov.tw/garbageMap/"
 evidence_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=ROUTELINK"
 rules = true
 schedule = true
 bins = false
 live = false
+
+[[area.official_status_routes]]
+district = "羅東鎮"
+reviewed = "2026-12-04"
+route = "d1cb077cb0e0caf464f6"
+label = "路線一(賢文)"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6851449245"
+reviewed_visits = ["4487e3920eaaa756d524", "a0460af69cc2b5843f6b", "ff8bd1446d6329cc7141", "b1855dde88e4f92c37d3", "760c54de51fdc0ad0df5", "2f272c44386712a0f7f9", "618c29ec2bb162d6e7ad", "3dcd10630876456e0ad9"]
+
+[[area.official_status_routes]]
+district = "羅東鎮"
+reviewed = "2026-12-04"
+route = "d52142e7f5d1b90707a3"
+label = "路線二(國華北成)"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6591449271"
+reviewed_visits = ["ef8b83517fd383e3fc1e", "db3137ae23a105a5db62", "30dbf5c87778d56dfd51"]
+
+[[area.official_status_routes]]
+district = "羅東鎮"
+reviewed = "2026-12-04"
+route = "af15ea4598e9fc304d90"
+label = "路線三(維揚西安開明)"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6091449326"
+reviewed_visits = ["5e76982487a88cd680ea", "dac8bdbadc3fb1c62d3f", "aca7b670a03c5f32801b", "8f19876ec1b740cfa43a", "fa53e0158b1d9a3a5fb7", "08c5f49c785d0435512b", "40d232f5043c725befe1"]
+
+[[area.official_status_routes]]
+district = "羅東鎮"
+reviewed = "2026-12-04"
+route = "3725102cc6b4fdb0582e"
+label = "路線四(成功南豪集祥中山)"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6971449233"
+reviewed_visits = ["7e6e0383d854725e733e", "6e3f4a2a41605c2b05b3", "30bbfebcdf42d13f406e"]
+
+[[area.official_status_routes]]
+district = "羅東鎮"
+reviewed = "2026-12-04"
+route = "8adc051a26e448e0633f"
+label = "路線五(羅莊中山仁德)"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6351449295"
+reviewed_visits = ["7ac4e530089ff37d0066", "129a2890e17e4ba5cc36", "338b1659f7e6be8a1e7c", "81a01660069b305f4e30", "5578ba624b496fac339b"]
+
+[[area.official_status_routes]]
+district = "羅東鎮"
+reviewed = "2026-12-04"
+route = "1430cc423c9be4b3ae0c"
+label = "路線六(新群漢民)"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6111449314"
+reviewed_visits = ["73179c1ac29a80df3f9a", "a8c9f1f1849e909926fc", "40afe532814095cd25aa", "cc1233da509fe20bfc34", "28ad5ece409cbd286429", "526b6e55c3d1d6d24f9a"]
+
+[[area.official_status_routes]]
+district = "羅東鎮"
+reviewed = "2026-12-04"
+route = "92a3ca6f7a5c2fceb589"
+label = "路線七(竹林仁和仁德)"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6731449257"
+reviewed_visits = ["748ced46411d2f4215cb"]
+
+[[area.official_status_routes]]
+district = "羅東鎮"
+reviewed = "2026-12-04"
+route = "0df40a10a15d85cf3b24"
+label = "路線八(信義大新)"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6471449283"
+reviewed_visits = ["8e73c9613a8e0552677e", "50376b1ccebfd0e8bdd6"]
+
+[[area.official_status_routes]]
+district = "羅東鎮"
+reviewed = "2026-12-04"
+route = "836df5e00493c61e734d"
+label = "路線九(仁愛南昌)"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6091449221"
+reviewed_visits = ["09e7e7f81027e83ea4b8", "950844f1a793968d2d17", "26a4ee7ba667f65938ea"]
+
+[[area.official_status_routes]]
+district = "羅東鎮"
+reviewed = "2026-12-04"
+route = "f54a0a1bd2ddae3fbfd4"
+label = "路線十(東安樹林)"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6611449269"
+reviewed_visits = ["1d30ede1df154467517c", "fabded9598ced84d5b5d", "83fe8e21d63db5e27f2c", "ae7588fc1428c8d7f783", "1be7d7403f42f6db9d92", "347555ecf9a15e2ec5d5", "0e441cc65965a391efcf", "2c5581a9c06f397a1e6d"]
+
+[[area.official_status_routes]]
+district = "羅東鎮"
+reviewed = "2026-12-04"
+route = "ce7ee9c156ba2a129ce0"
+label = "路線十一(公正集祥開明)"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6231449302"
+reviewed_visits = ["ea2825df68f3fcc0122d", "f5b2cde29265a497625a", "cc0a1660114e4045cd94", "b183ed7af79f3aa21a3f", "3eb5c8354a192eca5919", "9f94d9193dc32abc4a82"]
+
+[[area.official_status_routes]]
+district = "羅東鎮"
+reviewed = "2026-12-04"
+route = "9ffc14d8f521104c412a"
+label = "早上定時定點"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6471200483&ddsPageID=LINEINFO"
+reviewed_visits = ["613b8f725156607733ca", "0eff117a6e57192c2e7f", "29513fe737dee6d96e3b", "3bc0c3f9fcbac7149765", "55bd2ea7af00ff94b636", "1cc75ac8e1f42fdfbd93", "2470e97b7d2f596c2afb", "bda85240f80f10cb7634", "347063bc8a520b02fd5b", "6da5c97071e4488e0d0e"]
 
 [[area]]
 id = "hsinchu-county"

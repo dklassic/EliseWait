@@ -256,6 +256,8 @@ export async function buildTruckCoverage(stage, asOf) {
     });
     areas.push({id:area.id,name:area.name_en,authority:{name:contact.name,url:contact.url}, schedule,
       ministry_route_entries:area.ministry_route_entries,
+      ministry_published_stop_cards:area.ministry_published_stop_cards || 0,
+      ministry_stop_card_previews:stops.filter(r=>area.ministry_stop_card_ids?.[r.id]).length,
       published_street_paths:streetPathCoverage(snap?.street_shapes || [],dates),
       fleet:verifiedFeed(guide,area,metadata.available_fleets?.[area.id]), capabilities, scopes,
       reviewed_bindings:reviewedBindings(area,models,obs), field_evidence:obs,
@@ -263,6 +265,7 @@ export async function buildTruckCoverage(stage, asOf) {
       official_lookup:{url:area.tracker_url,source:area.evidence_url,checked:sources[area.tracker_url]?.app_checked},
       ...(area.official_status_routes ? {official_route_status_pages:area.official_status_routes.map(service =>
         ({route:service.route, url:service.url, timetable:service.source_url, stream:"garbage",
+          ...(area.id === "yilan" ? {picker_district:service.district, picker_label:service.label} : {}),
           visits:stops.filter(row => service.visits.includes(row.id)).length}))} : {}),
       external_services:serviceAreas,
       resident_vehicle_map_districts:map.districts[area.id] || [], review:{next_input:contact.next_input, missing,
@@ -270,6 +273,8 @@ export async function buildTruckCoverage(stage, asOf) {
   }
   const sum = f => areas.reduce((n,a) => n + f(a), 0);
   const totals = {municipalities:areas.length, ministry_route_entries:sum(a=>a.ministry_route_entries),
+    ministry_published_stop_cards:sum(a=>a.ministry_published_stop_cards),
+    ministry_stop_card_previews:sum(a=>a.ministry_stop_card_previews),
     published_street_path_variants:sum(a=>a.published_street_paths.variants),
     street_path_variants_in_period:sum(a=>a.published_street_paths.variants_in_period), published_fleet_sources:sum(a=>Number(!!a.fleet)),
     in_app_fleet_maps:sum(a=>Number(a.fleet?.in_app_fleet_map === true)), scheduled_visits:sum(a=>a.schedule.visits), route_ids:sum(a=>a.schedule.route_ids),

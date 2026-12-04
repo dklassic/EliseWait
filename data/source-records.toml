@@ -304,10 +304,11 @@ app_updated = 2026-12-03
 app_checked = 2026-12-03
 
 [[source]]
-url = "https://eupapp.ilepb.gov.tw/"
-title = "宜蘭縣垃圾車清運資訊"
-app_updated = 2026-12-03
-app_checked = 2026-12-03
+url = "https://clean.ilepb.gov.tw/garbageMap/"
+title = "宜蘭垃圾車App網頁版 · 垃圾車動態"
+publisher = "宜蘭縣政府環境保護局"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
 
 [[source]]
 url = "https://eyec.ey.gov.tw/Page/132367994E9F5EC8"
@@ -5939,5 +5940,82 @@ app_checked = 2026-12-04
 url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6971441233"
 title = "29-1中山區中山一路 · 全國垃圾車清運路線查詢網班表"
 publisher = "環境部環境管理署、基隆市環境保護局"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6851449245"
+title = "羅東鎮G26520001 路線一(賢文)清運班表"
+publisher = "環境部環境管理署、宜蘭縣羅東鎮公所"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6591449271"
+title = "羅東鎮G26520002 路線二(國華北成)清運班表"
+publisher = "環境部環境管理署、宜蘭縣羅東鎮公所"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6091449326"
+title = "羅東鎮G26520003 路線三(維揚西安開明)清運班表"
+publisher = "環境部環境管理署、宜蘭縣羅東鎮公所"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6971449233"
+title = "羅東鎮G26520004 路線四(成功南豪集祥中山)清運班表"
+publisher = "環境部環境管理署、宜蘭縣羅東鎮公所"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6351449295"
+title = "羅東鎮G26520005 路線五(羅莊中山仁德)清運班表"
+publisher = "環境部環境管理署、宜蘭縣羅東鎮公所"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6111449314"
+title = "羅東鎮G26520006 路線六(新群漢民)清運班表"
+publisher = "環境部環境管理署、宜蘭縣羅東鎮公所"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6731449257"
+title = "羅東鎮G26520007 路線七(竹林仁和仁德)清運班表"
+publisher = "環境部環境管理署、宜蘭縣羅東鎮公所"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6471449283"
+title = "羅東鎮G26520008 路線八(信義大新)清運班表"
+publisher = "環境部環境管理署、宜蘭縣羅東鎮公所"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6091449221"
+title = "羅東鎮G26520009 路線九(仁愛南昌)清運班表"
+publisher = "環境部環境管理署、宜蘭縣羅東鎮公所"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6611449269"
+title = "羅東鎮G26520010 路線十(東安樹林)清運班表"
+publisher = "環境部環境管理署、宜蘭縣羅東鎮公所"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6231449302"
+title = "羅東鎮G26520011 路線十一(公正集祥開明)清運班表"
+publisher = "環境部環境管理署、宜蘭縣羅東鎮公所"
 app_updated = 2026-12-04
 app_checked = 2026-12-04

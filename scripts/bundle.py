@@ -17,6 +17,7 @@ from bulky_updates import SOURCES as BULKY_FEEDS, merge_channels
 from bundle_validation import bilingual_text, https_link, validate_calendar
 from source_records import source_records
 from street_shapes import bundle_shapes
+from ministry_stop_cards import attach_cards
 
 stage = Path(sys.argv[1])
 
@@ -199,6 +200,7 @@ route_directory = json.loads(Path("data/collection-route-directory.json").read_t
 directory_source = next(s for s in sources["source"] if s["id"] == "national-route-directory")
 if set(route_directory["areas"]) != area_ids or route_directory["source"] != directory_source["catalog"]:
     raise ValueError("National route directory and source registry differ")
+card_edition = json.loads(Path("data/collection-route-stop-cards.json").read_text())
 directory_ids = set()
 for area in areas:
     rows = route_directory["areas"][area["id"]]
@@ -210,6 +212,8 @@ for area in areas:
 
 if len(directory_ids) != sum(page["entries"] for page in route_directory["pages"]):
     raise ValueError("Published route index count differs from its source pages")
+if not set(card_edition["routes"]) <= directory_ids:
+    raise ValueError("Stop card references a missing Ministry route")
 for source in catalog["sources"]:
     path = source["path"]
     if path != source["id"] + ".json" or Path(path).name != path:
@@ -304,7 +308,23 @@ for area in areas:
                 row.append(sorted(matches[dbid]))
         if "street_shapes" in snapshot or "street_shape_schedule_sha256" in snapshot:
             raise ValueError("Street route references must come from reviewed shape publications")
+        attach_cards(area, route_directory["areas"][area["id"]], snapshot["records"], card_edition["routes"])
         for service in area.get("official_status_routes", []):
+            if area["id"] == "yilan":
+                if area["tracker_url"] != "https://clean.ilepb.gov.tw/garbageMap/":
+                    raise ValueError("Invalid Yilan public route picker")
+                service["url"] = area["tracker_url"]
+                date.fromisoformat(service["reviewed"])
+                visits = service.pop("reviewed_visits")
+                reviewed = [r["id"] for r in snapshot["records"] if r["id"] in visits
+                            and r.get("district") == service["district"] and r["route_id"] == service["route"]
+                            and r["route"] == service["label"] and r.get("days", {}).get("garbage") == r.get("service_days")
+                            and r.get("service_days") and not r.get("note") and service["source_url"] in (
+                                r.get("source_url"), r.get("days_correction", {}).get("garbage", {}).get("source_url"))]
+                if not visits or len(visits) != len(set(visits)) or set(visits) != set(reviewed):
+                    raise ValueError("Yilan public route picker differs from its reviewed visits")
+                service["visits"] = reviewed
+                continue
             link = urlsplit(service["url"])
             route_path, _, query = link.fragment.partition("?")
             params = parse_qs(query)
@@ -463,7 +483,7 @@ write(stage / "data/guide.json", {
     "clothing_bins": area_registry["clothing_bins"],
     "resident_vehicle_map": area_registry["resident_vehicle_map"],
     "ministry_route_directory": {"source": route_directory["source"], "published": route_directory["published"],
-                                "terms": sources["reuse"][directory_source["reuse"]]["terms"]},
+                                "terms": sources["reuse"][directory_source["reuse"]]["terms"], "stop_cards_reviewed": card_edition["reviewed"]},
     "cleanbus": cleanbus,
     "tags": read("data/item-tags.toml")["tags"],
     "sorting_guides": sorting_guides,

@@ -1,0 +1,522 @@
+# The county hashes each stop ID from district, route, sequence, address and time.
+# Membership additionally requires agreement with the county route’s recorded weekdays.
+
+[[stop]]
+id = "4487e3920eaaa756d524"
+addr = "公正路453號前(夜間定點)"
+time = "17:00"
+stream = "garbage"
+days = [1, 2, 4, 5, 7]
+require_service_days = true
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6851449245"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "a0460af69cc2b5843f6b"
+addr = "公正路289-6號(夜間定點)"
+time = "17:20"
+stream = "garbage"
+days = [1, 2, 4, 5, 7]
+require_service_days = true
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6851449245"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "ff8bd1446d6329cc7141"
+addr = "純精路2段256號(夜間定點)"
+time = "17:40"
+stream = "garbage"
+days = [1, 2, 4, 5, 7]
+require_service_days = true
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6851449245"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "b1855dde88e4f92c37d3"
+addr = "公正路300巷口(夜間定點)"
+time = "19:15"
+stream = "garbage"
+days = [1, 2, 4, 5, 7]
+require_service_days = true
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6851449245"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "760c54de51fdc0ad0df5"
+addr = "民享街22號(夜間定點)"
+time = "19:40"
+stream = "garbage"
+days = [1, 2, 4, 5, 7]
+require_service_days = true
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6851449245"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "2f272c44386712a0f7f9"
+addr = "民意街128號(夜間定點)"
+time = "20:25"
+stream = "garbage"
+days = [1, 2, 4, 5, 7]
+require_service_days = true
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6851449245"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "618c29ec2bb162d6e7ad"
+addr = "忠孝路90巷(夜間定點)"
+time = "20:47"
+stream = "garbage"
+days = [1, 2, 4, 5, 7]
+require_service_days = true
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6851449245"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "3dcd10630876456e0ad9"
+addr = "康樂巷(夜間定點)"
+time = "21:23"
+stream = "garbage"
+days = [1, 2, 4, 5, 7]
+require_service_days = true
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6851449245"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "ef8b83517fd383e3fc1e"
+addr = "公正路561號(觀天下)【夜間定點】"
+time = "17:40"
+stream = "garbage"
+days = [1, 2, 4, 5, 7]
+require_service_days = true
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6591449271"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "db3137ae23a105a5db62"
+addr = "國華街41巷口【夜間定點】"
+time = "19:45"
+stream = "garbage"
+days = [1, 2, 4, 5, 7]
+require_service_days = true
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6591449271"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "30dbf5c87778d56dfd51"
+addr = "敬業路36號【夜間定點】"
+time = "21:20"
+stream = "garbage"
+days = [1, 2, 4, 5, 7]
+require_service_days = true
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6591449271"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "5e76982487a88cd680ea"
+addr = "純精路一段53號(駿餐廳)【夜間定點】"
+time = "16:42"
+stream = "garbage"
+days = [1, 2, 4, 5, 7]
+require_service_days = true
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6091449326"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "dac8bdbadc3fb1c62d3f"
+addr = "南盟路69巷60號(御花園)【夜間定點】"
+time = "16:55"
+stream = "garbage"
+days = [1, 2, 4, 5, 7]
+require_service_days = true
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6091449326"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "aca7b670a03c5f32801b"
+addr = "維揚路121號(維安守望相助旁)【夜間定點】"
+time = "17:35"
+stream = "garbage"
+days = [1, 2, 4, 5, 7]
+require_service_days = true
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6091449326"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "8f19876ec1b740cfa43a"
+addr = "西寧路200號旁【夜間定點】"
+time = "17:53"
+stream = "garbage"
+days = [1, 2, 4, 5, 7]
+require_service_days = true
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6091449326"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "fa53e0158b1d9a3a5fb7"
+addr = "西安街382巷61號【夜間定點】"
+time = "19:55"
+stream = "garbage"
+days = [1, 2, 4, 5, 7]
+require_service_days = true
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6091449326"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "08c5f49c785d0435512b"
+addr = "南門路文化二館停車場前【夜間定點】"
+time = "20:55"
+stream = "garbage"
+days = [1, 2, 4, 5, 7]
+require_service_days = true
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6091449326"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "40d232f5043c725befe1"
+addr = "清潭路76號前【夜間定點】"
+time = "21:22"
+stream = "garbage"
+days = [1, 2, 4, 5, 7]
+require_service_days = true
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6091449326"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "7e6e0383d854725e733e"
+addr = "成功國小側門【夜間定點】"
+time = "18:19"
+stream = "garbage"
+days = [1, 2, 4, 5, 7]
+require_service_days = true
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6971449233"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "6e3f4a2a41605c2b05b3"
+addr = "體育路41巷1號(南豪社區)【夜間定點】"
+time = "18:48"
+stream = "garbage"
+days = [1, 2, 4, 5, 7]
+require_service_days = true
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6971449233"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "30bbfebcdf42d13f406e"
+addr = "南英巷3號(9號公園後面)【夜間定點】"
+time = "19:30"
+stream = "garbage"
+days = [1, 2, 4, 5, 7]
+require_service_days = true
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6971449233"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "7ac4e530089ff37d0066"
+addr = "羅莊一街與羅莊街口【夜間定點】"
+time = "16:35"
+stream = "garbage"
+days = [1, 2, 4, 5, 7]
+require_service_days = true
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6351449295"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "129a2890e17e4ba5cc36"
+addr = "光榮橋下【夜間定點】"
+time = "18:00"
+stream = "garbage"
+days = [1, 2, 4, 5, 7]
+require_service_days = true
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6351449295"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "338b1659f7e6be8a1e7c"
+addr = "南門路西湖大樓【夜間定點】"
+time = "20:08"
+stream = "garbage"
+days = [1, 2, 4, 5, 7]
+require_service_days = true
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6351449295"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "81a01660069b305f4e30"
+addr = "中山路三段401巷【夜間定點】"
+time = "20:19"
+stream = "garbage"
+days = [1, 2, 4, 5, 7]
+require_service_days = true
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6351449295"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "5578ba624b496fac339b"
+addr = "南門路148號旁【夜間定點】"
+time = "20:30"
+stream = "garbage"
+days = [1, 2, 4, 5, 7]
+require_service_days = true
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6351449295"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "73179c1ac29a80df3f9a"
+addr = "新群三路180巷22號【夜間定點】"
+time = "16:45"
+stream = "garbage"
+days = [1, 2, 4, 5, 7]
+require_service_days = true
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6111449314"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "a8c9f1f1849e909926fc"
+addr = "新群南路106號【夜間定點】"
+time = "18:25"
+stream = "garbage"
+days = [1, 2, 4, 5, 7]
+require_service_days = true
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6111449314"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "40afe532814095cd25aa"
+addr = "月眉路706號前【夜間定點】"
+time = "18:35"
+stream = "garbage"
+days = [1, 2, 4, 5, 7]
+require_service_days = true
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6111449314"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "cc1233da509fe20bfc34"
+addr = "中山路三段430號【夜間定點】"
+time = "19:55"
+stream = "garbage"
+days = [1, 2, 4, 5, 7]
+require_service_days = true
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6111449314"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "28ad5ece409cbd286429"
+addr = "純精路二段23號【夜間定點】"
+time = "20:15"
+stream = "garbage"
+days = [1, 2, 4, 5, 7]
+require_service_days = true
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6111449314"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "526b6e55c3d1d6d24f9a"
+addr = "忠孝路50號(聖安宮)【夜間定點】"
+time = "20:48"
+stream = "garbage"
+days = [1, 2, 4, 5, 7]
+require_service_days = true
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6111449314"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "748ced46411d2f4215cb"
+addr = "南門路36號(農會前)"
+time = "20:15"
+stream = "garbage"
+days = [1, 2, 4, 5, 7]
+require_service_days = true
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6731449257"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "8e73c9613a8e0552677e"
+addr = "愛國路107號前 (勸世堂)【夜間定點】"
+time = "16:55"
+stream = "garbage"
+days = [1, 2, 4, 5, 7]
+require_service_days = true
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6471449283"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "50376b1ccebfd0e8bdd6"
+addr = "倉前路66號(寶雅)【夜間定點】"
+time = "17:22"
+stream = "garbage"
+days = [1, 2, 4, 5, 7]
+require_service_days = true
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6471449283"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "09e7e7f81027e83ea4b8"
+addr = "復興路三段157巷60弄136號【夜間定點】"
+time = "16:55"
+stream = "garbage"
+days = [1, 2, 4, 5, 7]
+require_service_days = true
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6091449221"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "950844f1a793968d2d17"
+addr = "復興路三段3號(永和寺)【夜間定點】"
+time = "17:20"
+stream = "garbage"
+days = [1, 2, 4, 5, 7]
+require_service_days = true
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6091449221"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "26a4ee7ba667f65938ea"
+addr = "南昌街83號(博愛醫院)【夜間定點】"
+time = "21:25"
+stream = "garbage"
+days = [1, 2, 4, 5, 7]
+require_service_days = true
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6091449221"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "1d30ede1df154467517c"
+addr = "站東路190號(村卻國際溫泉酒店)【夜間定點】"
+time = "16:15"
+stream = "garbage"
+days = [1, 2, 4, 5, 7]
+require_service_days = true
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6611449269"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "fabded9598ced84d5b5d"
+addr = "中山路二段2巷77弄85號【夜間定點】"
+time = "16:52"
+stream = "garbage"
+days = [1, 2, 4, 5, 7]
+require_service_days = true
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6611449269"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "83fe8e21d63db5e27f2c"
+addr = "福和一路161號(東福橋福德廟)【夜間定點】"
+time = "17:37"
+stream = "garbage"
+days = [1, 2, 4, 5, 7]
+require_service_days = true
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6611449269"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "ae7588fc1428c8d7f783"
+addr = "倉前路1-8號(鼎皇火鍋前)【夜間定點】"
+time = "18:50"
+stream = "garbage"
+days = [1, 2, 4, 5, 7]
+require_service_days = true
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6611449269"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "1be7d7403f42f6db9d92"
+addr = "公正路322號【夜間定點】"
+time = "20:00"
+stream = "garbage"
+days = [1, 2, 4, 5, 7]
+require_service_days = true
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6611449269"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "347555ecf9a15e2ec5d5"
+addr = "文林路67號【夜間定點】"
+time = "20:32"
+stream = "garbage"
+days = [1, 2, 4, 5, 7]
+require_service_days = true
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6611449269"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "0e441cc65965a391efcf"
+addr = "公正路366號【夜間定點】"
+time = "20:49"
+stream = "garbage"
+days = [1, 2, 4, 5, 7]
+require_service_days = true
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6611449269"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "2c5581a9c06f397a1e6d"
+addr = "竹林街269巷61號【夜間定點】"
+time = "21:10"
+stream = "garbage"
+days = [1, 2, 4, 5, 7]
+require_service_days = true
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6611449269"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "ea2825df68f3fcc0122d"
+addr = "公正國小正門【夜間定點】"
+time = "16:55"
+stream = "garbage"
+days = [1, 2, 4, 5, 7]
+require_service_days = true
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6231449302"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "f5b2cde29265a497625a"
+addr = "倉前路77-79號(簡世霖復健科診所前)【夜間定點】"
+time = "17:20"
+stream = "garbage"
+days = [1, 2, 4, 5, 7]
+require_service_days = true
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6231449302"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "cc0a1660114e4045cd94"
+addr = "林森路鍾山新村(皇家牛肉麵前)【夜間定點】"
+time = "18:15"
+stream = "garbage"
+days = [1, 2, 4, 5, 7]
+require_service_days = true
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6231449302"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "b183ed7af79f3aa21a3f"
+addr = "公正路宜泰大樓(宜泰飯店)【夜間定點】"
+time = "19:35"
+stream = "garbage"
+days = [1, 2, 4, 5, 7]
+require_service_days = true
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6231449302"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "3eb5c8354a192eca5919"
+addr = "中正路128號(城隍廟)【夜間定點】"
+time = "20:00"
+stream = "garbage"
+days = [1, 2, 4, 5, 7]
+require_service_days = true
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6231449302"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "9f94d9193dc32abc4a82"
+addr = "興東路73號(麥當勞前)【夜間定點】"
+time = "21:02"
+stream = "garbage"
+days = [1, 2, 4, 5, 7]
+require_service_days = true
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6231449302"
+verified_from = 2026-12-04
