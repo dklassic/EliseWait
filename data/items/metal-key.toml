@@ -1,6 +1,6 @@
 schema_version = 1
 id = "metal-key"
-tags = ["household-goods", "metal"]
+tags = ["household-goods", "metal", "metal-wares"]
 
 [names]
 en = "Metal key"

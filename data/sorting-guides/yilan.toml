@@ -316,8 +316,19 @@ label = { zh-Hant-TW = "影音光碟機", en = "DVD player" }
 guidance = { zh-Hant-TW = "縣府小家電分類表將影音光碟機排除於小家電回收。請先洽鄉鎮清潔隊確認交付方式。", en = "The county table excludes optical-disc players from its small-appliance collection. Contact the local crew about disposal." }
 source_url = "https://opendata.e-land.gov.tw/dataset/117011-2016-12-20-1482211887"
 stream = "general"
-listed_items = ["dvd-player"]
+listed_items = ["dvd-player", "municipal-6d73f9d110e65ea0e242"] # VCD/DVD players
 action_kind = "consult"
+
+[[choice]]
+id = "radio-cassette-recorders"
+tags = ["electronics", "appliance"]
+parent = "electrical-equipment"
+label = { zh-Hant-TW = "收錄音機", en = "Radio cassette recorders" }
+guidance = { zh-Hant-TW = "宜蘭縣將收錄音機排除於小家電回收。堪用的機器可轉贈，報廢時請先洽回收商、經銷商或當地清潔隊確認交付方式。", en = "Yilan excludes radio cassette recorders from its small-appliance collection. Donate a working unit. For disposal, check with a recycler, retailer or local cleaning team." }
+source_url = "https://opendata.e-land.gov.tw/dataset/117011-2016-12-20-1482211887"
+stream = "check"
+action_kind = "consult"
+match_tags = ["radio-cassette-recorders"]
 
 [[choice]]
 id = "cells-lamps"
@@ -401,5 +412,5 @@ label = { zh-Hant-TW = "市內電話機", en = "Landline telephone" }
 guidance = { zh-Hant-TW = "宜蘭小家電表將家用電話機排除。先向當地清潔隊確認一般廢棄物的交付方式。", en = "Yilan excludes landline telephones from its small-appliance table. Confirm disposal of the household unit with the local crew." }
 source_url = "https://opendata.e-land.gov.tw/dataset/117011-2016-12-20-1482211887"
 stream = "general"
-listed_items = ["landline-telephone"]
+listed_items = ["landline-telephone", "municipal-5154b7cf78edfe9c3375"] # 電話
 action_kind = "consult"

@@ -81,6 +81,23 @@ function auditCatalog() {
 }
 
 function auditExceptions() {
+  const taichung = municipality("taichung");
+  const tin = items.find(item => item.names["zh-Hant-TW"] === "八寶粥鐵罐");
+  const [tinRule] = taichung.resolve(tin.id);
+  assert.equal(tinRule.guide_choice, "metal-articles");
+  assert.equal(tinRule.stream, "recycling");
+  assert.ok(tin.tags.includes("metal-cans"));
+  for (const id of ["ntpc-butane-cartridge-or-household-pressurized-canister", "ntpc-spray-paint-can"]) {
+    const item = items.find(entry => entry.id === id);
+    assert.ok(item.tags.includes("pressure-container") && !item.tags.includes("metal-cans"));
+    assert.ok(taichung.resolve(id).every(rule => rule.guide_choice !== tinRule.guide_choice));
+  }
+  const yilan = municipality("yilan");
+  for (const id of ["ntpc-radio-cassette-recorder", "municipal-b647bfedb7a19daa19a6"]) {
+    const [rule] = yilan.resolve(id);
+    assert.equal(rule.guide_choice, "radio-cassette-recorders");
+    assert.equal(rule.action_kind, "consult");
+  }
   const keelung = municipality("keelung").resolve("guava")[0];
   assert.equal(keelung.stream, "general");
   assert.ok(keelung.guide_choice && !keelung.listed);
@@ -115,6 +132,10 @@ async function auditInterface() {
     }
   };
   const answer = document.querySelector("#answer");
+  const tin = items.find(item => item.names["zh-Hant-TW"] === "八寶粥鐵罐");
+  location.hash = "#guide?area=taichung&lang=zh-Hant-TW&date=2026-12-04&item=" + tin.id;
+  await until(() => answer.querySelector('[data-tags="matched"]')?.textContent.includes("金屬包裝罐")
+    && answer.querySelector(".disposal-instruction")?.textContent.includes("將金屬罐"), "Taichung porridge tin instructions");
   location.hash = "#guide?area=changhua&lang=en&item=suitcase&date=2026-12-03";
   await until(() => answer.querySelector("#subdivision-form"), "district picker");
   const form = answer.querySelector("form");

@@ -1,6 +1,6 @@
 schema_version = 1
 id = "photographic-print"
-tags = ["paper", "printed-material"]
+tags = ["paper", "printed-material", "treated-paper"]
 
 [names]
 en = "Photographic paper"

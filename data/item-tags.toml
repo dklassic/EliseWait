@@ -52,6 +52,10 @@ zh-Hant-TW = "電腦設備與零組件"
 en = "Small household appliances"
 zh-Hant-TW = "小型家電"
 
+[tags.radio-cassette-recorders]
+en = "Radio cassette recorders"
+zh-Hant-TW = "收錄音機"
+
 [tags.large-appliances]
 en = "Large household appliances"
 zh-Hant-TW = "大型家電"
