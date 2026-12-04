@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
 import test from "node:test";
 import {eligible, timetableQualifier} from "../crates/trash-web/static/stop-schedules.js";
+import {stopMatches} from "../crates/trash-web/static/stop-preview.js";
 import {state} from "../crates/trash-web/static/common.js";
 
 const read = async path => JSON.parse(await readFile(path, "utf8"));
@@ -33,10 +34,11 @@ test("district workbook preserves earliest fixed or curbside times and individua
   assert.equal(rows.filter(r => on(r, "2026-12-09", "recycling")).length, 92);
   assert.ok(rows.every(r => on(r, "2026-12-07") && r.route_order_known === false));
   const court = rows.find(r => r.village === "梅山里" && r.addr === "籃球場");
-  assert.equal(court.time, "07:00");
+  assert.ok(stopMatches(court, {stop: court.id, at: "07:00"}));
   assert.ok(!on(court, "2026-12-09"));
   assert.equal(timetableQualifier(court), "Earliest fixed-stop pickup");
-  assert.equal(rows.find(r => r.addr === "桃源區公所").time, "14:00");
+  const office = rows.find(r => r.addr === "桃源區公所");
+  assert.ok(stopMatches(office, {stop: office.id, at: "14:00"}));
 });
 
 test("Maolin selects just one whole-route window across both seasonal boundaries", () => {
@@ -48,4 +50,13 @@ test("Maolin selects just one whole-route window across both seasonal boundaries
   }
   assert.ok(season.every(r => !on(r, "2026-12-06")));
   assert.ok(season.every(r => !on(r, "2026-12-04", "food")));
+});
+
+
+test("previous office workbook times resolve only to verified visits and sequences", () => {
+  const row = {id: "khty-example", sequence: 4, time: "14:10", reviewed_source: "taoyuan-office",
+    previous_visits: [{sequence: 4, time: "14:00"}, {sequence: 4, time: "14:05"}]};
+  for (const at of ["14:00", "14:05", "14:10"]) assert.ok(stopMatches(row, {stop: row.id, at, seq: "4"}));
+  assert.ok(!stopMatches(row, {stop: row.id, at: "14:00", seq: "5"}));
+  assert.ok(!stopMatches(row, {stop: row.id, at: "14:07"}));
 });

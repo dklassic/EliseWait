@@ -121,7 +121,8 @@ export function stopMatches(row, selection) {
     (!selection.seq || String(visit.sequence) === selection.seq) && (!selection.at || visit.time === selection.at);
   return row.id === selection.stop && (!selection.line || row.route_id === selection.line) &&
     (!selection.addr || row.addr === selection.addr) &&
-    (matchesTimeAndSequence(row) || !!row.previous_visit && matchesTimeAndSequence(row.previous_visit));
+    (matchesTimeAndSequence(row) || !!row.previous_visit && matchesTimeAndSequence(row.previous_visit) ||
+      row.reviewed_source === "taoyuan-office" && Array.isArray(row.previous_visits) && row.previous_visits.some(matchesTimeAndSequence));
 }
 
 export function showStopPreview(container, guide, area, selection) {

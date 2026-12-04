@@ -15,8 +15,7 @@ import re
 import runpy
 import tempfile
 import unicodedata
-from xml.etree import ElementTree
-from zipfile import ZipFile
+from taoyuan_workbook import retain_ids, workbook_rows, workbook_scope
 
 ROOT = Path(__file__).resolve().parents[1]
 MINISTRY = runpy.run_path(str(ROOT / "scripts/import-reviewed-routes.py"))
@@ -76,25 +75,10 @@ def ministry(folder, records, sources):
                                 "https://creativecommons.org/licenses/by/4.0/")
 
 
-def workbook_rows(file):
-    name = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
-    with ZipFile(file) as archive:
-        strings = ["".join(x.itertext()) for x in ElementTree.fromstring(archive.read("xl/sharedStrings.xml"))]
-        sheet = ElementTree.fromstring(archive.read("xl/worksheets/sheet1.xml"))
-    for row in sheet.iter(name + "row"):
-        cells = {}
-        for cell in row.findall(name + "c"):
-            raw = cell.findtext(name + "v")
-            if raw is not None:
-                column = re.fullmatch(r"([A-Z]+)\d+", cell.get("r"))[1]
-                cells[column] = strings[int(raw)].strip() if cell.get("t") == "s" else raw
-        if cells:
-            yield cells
-
-
 def taoyuan(folder, records, sources):
     file = folder / "taoyuan.xlsx"
-    sheet = iter(workbook_rows(file))
+    cells = list(workbook_rows(file))
+    sheet = iter(cells)
     if (next(sheet).get("B") != "高雄市桃源區清潔隊垃圾車、資源回收車清運時間表" or
             list(next(sheet).values()) != ["行政區", "里別", "清運點", "清運方式", "週一最早抵達", "週三最早抵達", "週五最早抵達", "備註"]):
         raise ValueError("Review the new Taoyuan workbook layout and material scope")
@@ -121,6 +105,7 @@ def taoyuan(folder, records, sources):
     sources["taoyuan-office"] = edition(file, TAOYUAN, "高雄市桃源區公所清潔隊", "Government website open data declaration",
                                        "https://tauyuan.kcg.gov.tw/cp.aspx?n=9F80004C25756E04")
     sources["taoyuan-office"]["resource"] = WORKBOOK
+    sources["taoyuan-office"]["workbook_scope"] = workbook_scope(cells, file)
 
 
 class PageText(HTMLParser):
@@ -159,7 +144,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folder", type=Path)
     parser.add_argument("--reviewed", required=True, type=date.fromisoformat)
+    parser.add_argument("--taoyuan-resource", help="Official XLSX URL if the district notice changed its attachment")
     args = parser.parse_args()
+    if args.taoyuan_resource and not re.fullmatch(r"https://orgws\.kcg\.gov\.tw/[^?#]+\.xlsx", args.taoyuan_resource, re.I):
+        parser.error("--taoyuan-resource must be the official Kaohsiung XLSX attachment")
     records, sources = [], {}
     for read in [ministry, taoyuan, maolin]:
         read(args.folder, records, sources)
@@ -174,6 +162,16 @@ def main():
     (ROOT / "target").mkdir(exist_ok=True)
     with (ROOT / "target/weekly-refresh.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
+        if out.exists():
+            prior = json.loads(out.read_text())
+            retain_ids([r for r in prior["records"] if r["reviewed_source"] == "taoyuan-office"],
+                       [r for r in records if r["reviewed_source"] == "taoyuan-office"])
+            if len({r["id"] for r in records}) != len(records):
+                raise ValueError("Reused district visit ID is ambiguous")
+            prior_edition = prior["sources"]["taoyuan-office"]
+            sources["taoyuan-office"]["resource"] = prior_edition["resource"]
+        if args.taoyuan_resource:
+            sources["taoyuan-office"]["resource"] = args.taoyuan_resource
         original = json.loads(snapshot.read_text())
         city = [r for r in original.pop("records") if "reviewed_source" not in r]
         if not city or {r["id"] for r in city} & {r["id"] for r in records}:

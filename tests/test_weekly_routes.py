@@ -18,6 +18,9 @@ class CountyTimetableTest(unittest.TestCase):
         self.root = Path(work.name)
         self.directory = self.root / 'data/stop-windows/penghu-county'
         self.directory.mkdir(parents=True)
+        districts = self.root / 'data/reviewed-stops/kaohsiung.json'
+        districts.parent.mkdir()
+        districts.write_text(json.dumps({'sources': {}, 'records': []}))
         (self.root / 'data/sources.toml').write_text('[access.ministry]\nscope="Offline page review"\n[[source]]\n'
                                                     'id="example"\nweekly="manual_snapshot"\naccess="ministry"\n'
                                                     'catalog="https://example.tw"\nresources={line="https://example.tw/line"}\n')

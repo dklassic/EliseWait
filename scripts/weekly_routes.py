@@ -12,7 +12,8 @@ import tomllib
 from urllib.parse import urlsplit
 
 from penghu_timetables import BAISHA, DISTRICTS, MAGONG, XIYU, reconcile_county_windows
-from weekly_io import ROOT, digest, download, json_bytes, preserve_on_error, read_json, stamp, write
+from weekly_io import ROOT, digest, download, json_bytes, preserve_on_error, read_json, snapshot_bytes, stamp, write
+from weekly_kaohsiung_routes import district_publications
 
 SNAPSHOT = 'penghu-reviewed-stop-schedule'
 HEADERS = {
@@ -91,13 +92,6 @@ def publisher_release(dataset, fetch):
     return raw, evidence
 
 
-def snapshot_bytes(snapshot):
-    meta = {k: v for k, v in snapshot.items() if k != 'records'}
-    header = json.dumps(meta, ensure_ascii=False, indent=2, sort_keys=True)[:-2]
-    rows = [json.dumps(r, ensure_ascii=False, sort_keys=True, separators=(',', ':')) for r in snapshot['records']]
-    return (header + ',\n  "records": [\n    ' + ',\n    '.join(rows) + '\n  ]\n}\n').encode()
-
-
 def refresh(root, report, fetch=download):
     directory = root / 'data/stop-windows/penghu-county'
     evidence_path = directory / 'editions.json'
@@ -156,6 +150,12 @@ def refresh(root, report, fetch=download):
             detail.update(status='failed', detail=str(error))
             failed = True
         results[source] = detail
+    try:
+        districts = district_publications(root / 'data/reviewed-stops/kaohsiung.json', fetch)
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        districts = {'kaohsiung-district-timetables': {'status': 'failed', 'detail': str(error)}}
+    results.update(districts)
+    failed = failed or any(r['status'] in ('failed', 'review_required') for r in districts.values())
     write(report, json_bytes({'checked_at': stamp(), 'sources': results}))
     return not failed
 
