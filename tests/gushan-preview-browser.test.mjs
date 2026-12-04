@@ -4,7 +4,7 @@ import {runBrowserAudit} from "./browser-harness.mjs";
 
 test("the selected Gushan pickup follows a service-specific vehicle and city window at separate feed cadences", async () => {
   const result = await runBrowserAudit("gushan-preview-acceptance.mjs", "#guide?area=taipei&lang=en");
-  assert.deepEqual(result, {gpsReads: 3, estimateReads: 2});
+  assert.deepEqual(result, {gpsReads: 5, estimateReads: 3});
 });
 
 test("a Xiaogang resident can open the field-verified city estimate and truck at their selected fixed stop", async () => {

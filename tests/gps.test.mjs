@@ -110,6 +110,7 @@ test("both observed municipal schemas parse Taiwan local time and keep the newes
   assert.equal(observations(kh({...khRow, time: "2026-12-03T04:00:00.123Z"}), kaohsiung.adapter)[0].when, start + 123);
   const conflicting = {...khRow, x: "120.31"};
   assert.deepEqual(observations(kh(khRow, conflicting), kaohsiung.adapter), []);
+  assert.deepEqual(observations(kh(khRow, {...khRow, location: "另一條街"}), kaohsiung.adapter), []);
   const newer = {...conflicting, time: "2026-12-03T12:01:00"};
   assert.equal(observations(kh(khRow, conflicting, newer), kaohsiung.adapter)[0].when, start + 60000);
 });
