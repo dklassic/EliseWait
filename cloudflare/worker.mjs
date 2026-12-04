@@ -122,8 +122,8 @@ export class PickupReminder extends DurableObject {
 // A single object coordinates all New Taipei routes and all foreground viewers.
 export class NewTaipeiFleet extends DurableObject {
   cache = {};
-  route(id) {
-    return this.ctx.blockConcurrencyWhile(() => readNtpcRoute(this.cache, this.ctx.storage, id, fetch, Date.now));
+  route(id, allowed) {
+    return this.ctx.blockConcurrencyWhile(() => readNtpcRoute(this.cache, this.ctx.storage, id, fetch, Date.now, allowed));
   }
 }
 

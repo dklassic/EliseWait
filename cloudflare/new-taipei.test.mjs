@@ -96,3 +96,35 @@ test("Worker shares one authorized download across route viewers", {timeout:3000
     assert.deepEqual(calls,[NTPC_FEED]);
   } finally { await mf.dispose(); }
 });
+
+test("the next reader can use a prior unique fleet observation without another municipal request", async () => {
+  let now = at, reads = 0;
+  let lines;
+  const state = {}, persisted = new Map();
+  const storage = {get: key => persisted.get(key), put: (key, value) => persisted.set(key, value)};
+  const allowed = ["234078", "234079"];
+  const read = route => readNtpcRoute(state, storage, route, () => {
+    reads++;
+    return new Response(csv(...lines), {headers: content});
+  }, () => now, allowed);
+  lines = [fix("234078", "A", "2026/12/04 13:00:00"), fix("234079", "B", "2026/12/04 13:00:00")];
+  assert.equal((await read("234078")).body.previous_report, undefined);
+  now += 300000;
+  lines = [fix("234079", "B", "2026/12/04 13:05:00")];
+  const warmed = (await read("234079")).body;
+  assert.equal(warmed.previous_report.route_id, "234079");
+  assert.equal(warmed.previous_report.vehicles[0].observed_at, "2026-12-04T13:00:00+08:00");
+  assert.equal(warmed.vehicles[0].observed_at, "2026-12-04T13:05:00+08:00");
+  assert.equal((await read("234078")).body.previous_report, undefined);
+  assert.equal(reads, 2);
+  assert.deepEqual([...persisted.keys()], ["gate"]);
+  now += 300000;
+  lines = [fix("234079", "X", "2026/12/04 13:10:00")];
+  assert.equal((await read("234079")).body.previous_report, undefined);
+  now += 300000;
+  lines = [fix("234079", "X", "2026/12/04 13:15:00"), fix("234078", "X", "2026/12/04 13:15:00")];
+  assert.equal((await read("234079")).body.state, "ambiguous");
+  now += 300000;
+  lines = [fix("234079", "X", "2026/12/04 13:20:00")];
+  assert.equal((await read("234079")).body.previous_report, undefined);
+});

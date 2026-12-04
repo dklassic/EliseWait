@@ -95,6 +95,16 @@ export function newTaipeiProgress(prior, current, target, stops) {
   return {stopId: current.stop.id, sequence: current.stop.sequence, remaining: Math.max(0, selected - latest), passed: latest > selected};
 }
 
+export function previousNewTaipeiAnchor(report, date, stops) {
+  const earlier = report.previous_report;
+  if (earlier?.source !== "new-taipei-truck-positions" || earlier.route_id !== report.route_id ||
+      earlier.state !== "reporting") return null;
+  const at = timestamp(earlier.retrieved_at), gap = timestamp(report.retrieved_at) - at;
+  if (!(gap > 0 && gap <= 615000)) return null;
+  const fix = newTaipeiObservation(earlier, date, stops, at);
+  return newTaipeiAnchor(fix, date, stops, at);
+}
+
 let poller;
 export function watchNewTaipeiVisit({config, date, stop, routeStops, allStops, stream}, update, browser = window) {
   const feed = {...config, url: urlFor(stop.route_id), routeId: stop.route_id, adapter: stop.route_id};
@@ -109,7 +119,7 @@ export function watchNewTaipeiVisit({config, date, stop, routeStops, allStops, s
   const at = time => mid + Number(time.slice(0, 2)) * 60 * minute + Number(time.slice(3)) * minute;
   const opens = Math.min(...routeStops.map(r => at(r.time))) - 15 * minute;
   const closes = Math.max(...routeStops.map(r => at(r.end_time || r.time))) + 15 * minute;
-  let timer, subscribed = false, current = {}, lastRead, latest, progress, invalidRead;
+  let timer, subscribed = false, current = {}, lastRead, latest, previousFix, progress, invalidRead;
   function render() {
     const now = browser.Date.now();
     const activePeriod = localDay(now) === date && now >= opens && now <= closes;
@@ -117,7 +127,7 @@ export function watchNewTaipeiVisit({config, date, stop, routeStops, allStops, s
       if (subscribed) poller.pause();
       subscribed = false;
       current = {};
-      lastRead = latest = progress = invalidRead = null;
+      lastRead = latest = previousFix = progress = invalidRead = null;
       update({status: "scheduled"});
     } else if (!subscribed) {
       subscribed = true;
@@ -127,7 +137,7 @@ export function watchNewTaipeiVisit({config, date, stop, routeStops, allStops, s
       const vehicle = usable ? newTaipeiObservation(current.rows, date, routeStops, now) : null;
       const anchor = newTaipeiAnchor(vehicle, date, routeStops, now);
       if (!usable) {
-        lastRead = latest = progress = invalidRead = null;
+        lastRead = latest = previousFix = progress = invalidRead = null;
       } else if (current.rows.retrieved_at !== lastRead) {
         lastRead = current.rows.retrieved_at;
         const sameVehicle = latest && anchor && latest.fix.id === anchor.fix.id;
@@ -135,14 +145,17 @@ export function watchNewTaipeiVisit({config, date, stop, routeStops, allStops, s
         invalidRead = sameVehicle && (anchor.fix.when < latest.fix.when ||
           (sameTime && (anchor.fix.lat !== latest.fix.lat || anchor.fix.lon !== latest.fix.lon)));
         if (invalidRead) {
-          progress = latest = null;
+          progress = latest = previousFix = null;
         } else if (!sameTime) {
-          progress = newTaipeiProgress(latest, anchor, stop, routeStops);
+          const earlier = latest || (anchor && previousNewTaipeiAnchor(current.rows, date, routeStops));
+          progress = newTaipeiProgress(earlier, anchor, stop, routeStops);
+          previousFix = progress ? earlier.fix : null;
           latest = anchor;
         }
       }
       const ambiguous = invalidRead || (usable && (current.rows.state === "ambiguous" || current.rows.vehicles.length > 1));
       update({status: ambiguous ? "ambiguous" : current.status,
+        previousVehicle: anchor && !ambiguous ? previousFix : null,
         vehicle: ambiguous ? null : vehicle, progress: anchor && !ambiguous ? progress : null});
     }
     browser.clearTimeout(timer);

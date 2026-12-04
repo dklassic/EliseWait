@@ -10,7 +10,7 @@ async function audit() {
   await until(() => one("#query") && !one("#query").disabled, "startup");
   const recorded = await (await fetch("/__case")).json();
   const Clock = Date;
-  let now = Clock.parse(recorded.receipts[0]) + 100;
+  let now = Clock.parse(recorded.receipts[Number(recorded.warm)]) + 100;
   window.Date = class extends Clock {
     constructor(...args) { super(...(args.length ? args : [now])); }
     static now() { return now; }
@@ -19,9 +19,12 @@ async function audit() {
     stop: recorded.target, stream: "general"});
   await until(() => one(".pickup-map .tracker-vehicle"), "first municipal position");
   const first = one("[data-preview-live]").textContent;
-  if (!first.includes("FIELD-REPLAY") || first.includes("stops remaining")) throw Error("A single fix inferred progression");
-  now = Clock.parse(recorded.receipts[1]) + 100;
-  document.dispatchEvent(new Event("visibilitychange"));
+  if (!first.includes("FIELD-REPLAY")) throw Error("Missing city-reported truck");
+  if (!recorded.warm) {
+    if (first.includes("stops remaining")) throw Error("A single fix inferred progression");
+    now = Clock.parse(recorded.receipts[1]) + 100;
+    document.dispatchEvent(new Event("visibilitychange"));
+  }
   await until(() => one("[data-preview-live]")?.textContent.includes(recorded.remaining + " stops remaining"), "published sequence progress");
   const recent = one("[data-recent-positions]");
   if (recent.hidden || recent.querySelectorAll("li").length !== 2 ||

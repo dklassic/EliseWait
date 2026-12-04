@@ -243,6 +243,7 @@ export function showStopPreview(container, guide, area, selection) {
       const {estimate, vehicle, progress, prediction, addressDistance, nearStreet} = info || {};
       // The relay's last report can expire while its scheduled refresh is in flight.
       // Hide expired positions during the request and join only a consecutive new fix.
+      if (!history.length && vehicle && info.previousVehicle) history = recentPositions(history, info.previousVehicle, cadence);
       if (vehicle || info?.status !== "loading") history = recentPositions(history, vehicle, cadence);
       const reports = vehicle ? history : noReports;
       if (reports !== displayed) {

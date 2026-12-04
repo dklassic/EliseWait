@@ -104,16 +104,44 @@ export function ntpcFleet(text, now) {
 
 const config = {url:NTPC_FEED, interval:INTERVAL, mime:"text/csv", maxBytes:MAX_BYTES, decode:inspectNtpcFleet};
 
-export async function readNtpcRoute(state, storage, route, fetcher, clock) {
+function routeReport(snapshot, route, now) {
+  const ambiguous = snapshot.conflicts.has(route);
+  const reports = ambiguous ? [] : snapshot.routes.get(route) || [];
+  const vehicles = reports.filter(row => now - row.when <= MAX_AGE)
+    .map(({plate, lat, lon, observed_at}) => ({plate, lat, lon, observed_at}));
+  return {source: SOURCE, route_id: route, retrieved_at: new Date(snapshot.retrieved).toISOString(),
+    state: ambiguous ? "ambiguous" : vehicles.length ? "reporting" : reports.length ? "stale" : "unreported", vehicles};
+}
+
+export async function readNtpcRoute(state, storage, route, fetcher, clock, allowed = [route]) {
   const result = await fleetSnapshot(state, storage, config, fetcher, clock);
-  if (!result.snapshot) return result;
-  const ambiguous = state.snapshot.conflicts.has(route);
-  const reports = ambiguous ? [] : state.snapshot.routes.get(route) || [];
-  const vehicles = reports.filter(row => clock() - row.when <= MAX_AGE)
-    .map(({plate,lat,lon,observed_at}) => ({plate,lat,lon,observed_at}));
-  return {status:200, body:{source:SOURCE,
-    retrieved_at:new Date(state.snapshot.retrieved).toISOString(),route_id:route,
-    state:ambiguous ? "ambiguous" : vehicles.length ? "reporting" : reports.length ? "stale" : "unreported",vehicles}};
+  if (!result.snapshot) {
+    delete state.reports;
+    return result;
+  }
+  const snapshot = result.snapshot;
+  if (state.reports?.retrieved !== snapshot.retrieved) {
+    // Retain one preceding observation only for unambiguous, reviewed lines.
+    // A cold object or a failed city read starts over with the current snapshot.
+    const prior = state.reports;
+    const recent = new Map();
+    for (const id of allowed) {
+      const report = routeReport(snapshot, id, snapshot.retrieved);
+      if (report.vehicles.length === 1 && snapshot.retrieved - Date.parse(report.vehicles[0].observed_at) <= INTERVAL)
+        recent.set(id, report);
+    }
+    const gap = snapshot.retrieved - prior?.retrieved;
+    state.reports = {retrieved: snapshot.retrieved, recent,
+      previous: gap > 0 && gap <= 2 * INTERVAL + 15000 ? prior.recent : null};
+  }
+  const body = routeReport(snapshot, route, clock());
+  const earlier = state.reports.previous?.get(route);
+  if (earlier && body.vehicles.length === 1) {
+    const first = earlier.vehicles[0], last = body.vehicles[0];
+    if (first.plate === last.plate && first.observed_at.slice(0, 10) === last.observed_at.slice(0, 10) &&
+        Date.parse(first.observed_at) < Date.parse(last.observed_at)) body.previous_report = earlier;
+  }
+  return {status: 200, body};
 }
 
 export async function ntpcResponse(request, env) {
@@ -141,7 +169,7 @@ export async function ntpcResponse(request, env) {
         (policy.status === "verified" && policy.verified_origin === url.origin)))
     return answer({error:"Route relay unavailable"},503);
   if (!policy.routes.includes(route)) return answer({error:"Route outside this pilot"},404);
-  const result = await env.NEW_TAIPEI_FLEET.getByName("municipal-fleet").route(route);
+  const result = await env.NEW_TAIPEI_FLEET.getByName("municipal-fleet").route(route, policy.routes);
   if (result.status === 200) return answer(result.body,200);
   return answer({error:"Municipal report unavailable"},result.status,{"Retry-After":String(result.retry)});
 }

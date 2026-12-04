@@ -98,3 +98,5 @@ The earlier Tucheng pilot 236074 also illustrates the runtime fallback. At 15:15
 | 3 | 2026-12-04T07:26:48.865+00:00 | `e4229d7d0f63d0f0abfb3880f18c61d5226a96147f36baad379d341b0bd03ff6` |
 
 To repeat the cross-check, run the same offline command on the three later files, then on all six files in receipt order. New lines passed both evaluations.
+
+When two consecutive public fleet reads are already available, a newly opened pickup can show progress immediately. The relay keeps one preceding unique report per approved line in memory and returns it only alongside the same plate on the same civil day. The browser checks both receipts and device times, matches both reports to the selected weekday’s stop order and suppresses progress on a gap or ambiguous match. A cold relay starts with the current position. Only the upstream cooldown is stored across restarts. [Relay](../cloudflare/new-taipei.mjs) · [Resident preview matcher](../crates/trash-web/static/new-taipei-live.js)

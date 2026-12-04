@@ -35,7 +35,9 @@ test("the New Taipei preview shows schedule-order progress after two distinct ma
   assert.equal(requests, 2);
 });
 
-test("a newly reviewed Friday route replays two recorded city positions in its selected-stop preview", async () => {
+for (const warm of [false, true]) test(warm
+  ? "opening a reviewed route shows confirmed progress from two shared city readings in one request"
+  : "a newly reviewed Friday route replays two recorded city positions in its selected-stop preview", async () => {
   const route = "231013", target = "231013-30";
   // Device locations and timestamps are from the 4 December afternoon review.
   // The fixture substitutes the plate label and replays the receipt clock.
@@ -50,7 +52,7 @@ test("a newly reviewed Friday route replays two recorded city positions in its s
   function relay(_req, res, path) {
     const send = body => res.writeHead(200, {"content-type": "application/json"}).end(JSON.stringify(body));
     if (path === "/__case") {
-      send({date: "2026-12-04", target, remaining: 2, receipts: fixes.map(row => row.retrieved_at)});
+      send({date: "2026-12-04", target, warm, remaining: 2, receipts: fixes.map(row => row.retrieved_at)});
       return true;
     }
     if (!path.startsWith("/api/trucks/")) return false;
@@ -59,12 +61,14 @@ test("a newly reviewed Friday route replays two recorded city positions in its s
       res.writeHead(404).end();
       return true;
     }
-    const {retrieved_at, ...fix} = fixes[requests++];
-    send({source: "new-taipei-truck-positions", route_id: route, retrieved_at, state: "reporting",
-      vehicles: [{plate: "FIELD-REPLAY", ...fix}]});
+    const report = ({retrieved_at, ...fix}) => ({source: "new-taipei-truck-positions", route_id: route,
+      retrieved_at, state: "reporting", vehicles: [{plate: "FIELD-REPLAY", ...fix}]});
+    const next = report(fixes[Number(warm) + requests++]);
+    if (warm) next.previous_report = report(fixes[0]);
+    send(next);
     return true;
   }
   assert.deepEqual(await runBrowserAudit("new-taipei-afternoon-acceptance.mjs", "#guide?area=taipei&lang=en", relay), {linked: true});
   assert.deepEqual(unexpected, []);
-  assert.equal(requests, 2);
+  assert.equal(requests, warm ? 1 : 2);
 });
