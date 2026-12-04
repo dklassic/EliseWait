@@ -93,6 +93,7 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
+      actions: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -132,3 +133,5 @@ jobs:
           else
             gh pr create --head "$branch" --base "$DEFAULT_BRANCH" --title 'Refresh weekly municipal data' --body-file target/weekly-summary.md
           fi
+          # PRs opened with GITHUB_TOKEN do not start pull_request CI.
+          gh workflow run ci.yml --ref "$branch"
