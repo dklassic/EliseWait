@@ -1,10 +1,12 @@
-import { esc, t } from "./common.js";
+import { esc, local, t } from "./common.js";
 
 function binDetails(row) {
-  const permit = t(`許可證號 ${row.permit}`, `Permit ${row.permit}`);
+  const permit = row.permit && t(`許可證號 ${row.permit}`, `Permit ${row.permit}`);
+  const details = [permit, row.operator, row.phone].filter(Boolean).join(" · ");
   return `<strong>${esc(row.addr)}</strong>
     <p>${esc([row.district, row.village].filter(Boolean).join(" · "))}</p>
-    <p>${esc([permit, row.operator, row.phone].filter(Boolean).join(" · "))}</p>`;
+    ${details ? `<p>${esc(details)}</p>` : ""}
+    ${row.note ? `<p>${esc(local(row.note))}</p>` : ""}`;
 }
 
 export function clothingBinListRow(row, meters, directions, hasMap) {

@@ -2,9 +2,17 @@ use anyhow::{ensure, Context, Result};
 use serde_json::Value;
 use std::{io::Seek, process::Command};
 
+pub fn bilingual(value: &Value) -> bool {
+    ["en", "zh-Hant-TW"].iter().all(|key| {
+        value[key]
+            .as_str()
+            .is_some_and(|text| !text.trim().is_empty())
+    })
+}
+
 /// Check the whole snapshot with the browser's fixed-point township resolver.
 /// Addresses with an unusable point still belong in the searchable inventory.
-pub fn district_mismatches(rows: &[Value]) -> Result<Vec<usize>> {
+pub fn district_mismatches(area: &str, rows: &[Value]) -> Result<Vec<usize>> {
     let points: Vec<_> = rows
         .iter()
         .map(|row| (&row["district"], &row["lat"], &row["lon"]))
@@ -21,6 +29,7 @@ pub fn district_mismatches(rows: &[Value]) -> Result<Vec<usize>> {
     };
     let output = Command::new("node")
         .arg(script)
+        .arg(area)
         .stdin(input)
         .output()
         .context("running Node to check clothing-bin coordinates")?;

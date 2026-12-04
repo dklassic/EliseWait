@@ -103,13 +103,19 @@ def source_records(data, catalog, checks):
     if "nlsc-township-boundaries" in checks:
         record = records[boundary["catalog"]]
         record["app_checked"] = max(record["app_checked"], taiwan_date(checks["nlsc-township-boundaries"]))
+    snapshots = defaultdict(list)
     for entry in catalog["sources"]:
         record = records[entry["catalog"]]
         imported = taiwan_date(entry["retrieved_at"])
-        record["publisher_date_checked"] = record["app_checked"]
+        record.setdefault("publisher_date_checked", record["app_checked"])
         record["app_updated"] = max(record["app_updated"], imported)
         record["app_checked"] = max(record["app_checked"], imported,
                                     taiwan_date(checks.get(entry["id"], entry["retrieved_at"])))
-        record.update(snapshot=entry["path"], snapshot_imported=imported, count=entry["count"],
-                      release_year=entry["release_year"], license=entry["license"], license_url=entry["license_url"])
+        snapshots[entry["catalog"]].append(dict(area=entry["area"], snapshot=entry["path"], snapshot_imported=imported,
+            count=entry["count"], release_year=entry["release_year"], license=entry["license"], license_url=entry["license_url"]))
+    for address, editions in snapshots.items():
+        if len(editions) == 1:
+            records[address].update(editions[0])
+        else:
+            records[address]["snapshots"] = editions
     return records

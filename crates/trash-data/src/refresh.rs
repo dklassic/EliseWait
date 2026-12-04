@@ -81,9 +81,37 @@ pub fn validate_snapshot(reg: &Registry, s: &Source, snap: &Value) -> Result<()>
         .context("snapshot is missing records")?;
     ensure!(!rows.is_empty(), "empty static snapshot");
     index_records(rows)?;
-    if s.adapter == "taipei_clothing_bins" {
+    if s.adapter == "reviewed_clothing_bins" {
         ensure!(
-            crate::clothing_bins::district_mismatches(rows)?.is_empty(),
+            crate::clothing_bins::bilingual(&snap["coverage"]),
+            "missing bilingual inventory scope"
+        );
+        let citations = snap["source_urls"]
+            .as_array()
+            .context("missing clothing-bin sources")?;
+        ensure!(!citations.is_empty(), "no clothing-bin evidence");
+        for citation in citations {
+            let url = citation["url"]
+                .as_str()
+                .context("missing clothing-bin evidence URL")?;
+            https(url.split('#').next().unwrap_or(url))?;
+            ensure!(
+                citation["title"]
+                    .as_str()
+                    .is_some_and(|s| !s.trim().is_empty()),
+                "missing clothing-bin evidence title"
+            );
+        }
+    }
+    if matches!(
+        s.adapter.as_str(),
+        "taipei_clothing_bins" | "reviewed_clothing_bins"
+    ) {
+        let area =
+            s.id.strip_suffix("-clothing-bins")
+                .context("invalid clothing inventory ID")?;
+        ensure!(
+            crate::clothing_bins::district_mismatches(area, rows)?.is_empty(),
             "clothing-bin coordinates disagree with their published district"
         );
     }
@@ -122,7 +150,7 @@ pub fn validate_snapshot(reg: &Registry, s: &Source, snap: &Value) -> Result<()>
 pub fn catalog(reg: &Registry, dir: &Path) -> Result<Value> {
     let mut items = vec![];
     for s in &reg.source {
-        if s.weekly != "snapshot" || !reg.eligible(s) {
+        if !reg.publishes_snapshot(s) {
             continue;
         }
         let path = format!("{}.json", s.id);

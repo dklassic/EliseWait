@@ -62,10 +62,10 @@ export function showSourceDirectory(container, areas) {
       ${sourceDates(address)}
       ${r.publisher_published || r.publisher_publication_month ? `<small>${timestamp(t("首次發布", "First published"), "publisher_published", r.publisher_published || r.publisher_publication_month)}</small>` : ""}
       ${r.license_url && !r.snapshot ? `<small>${r.layer ? esc(r.layer) + " · " : ""}<a href="${url(r.license_url)}">${esc(r.license)}</a></small>` : ""}
-      ${r.snapshot ? `<small>${esc(r.release_year)} · ${r.count} ${t("筆", "records")} · <a href="${url(r.license_url)}">${esc(r.license)}</a></small>
-      <small>${timestamp(t("本站匯入", "Snapshot imported"), "snapshot_imported", r.snapshot_imported)}</small>
-      ${r.publisher_date_checked !== r.app_checked ? `<small>${timestamp(t("來源日期查核", "Publisher date checked"), "publisher_date_checked", r.publisher_date_checked)}</small>` : ""}
-      <a class="meta" href="./data/snapshots/${encodeURIComponent(r.snapshot)}">${t("檢視匯入檔案", "View imported file")}</a>` : ""}</li>`).join("");
+      ${(r.snapshots || (r.snapshot ? [r] : [])).map(edition => `<small>${r.snapshots ? esc(areaName(areas.find(a => a.name_zh === edition.area))) + " · " : ""}${esc(edition.release_year)} · ${edition.count} ${t("筆", "records")} · <a href="${url(edition.license_url)}">${esc(edition.license)}</a></small>
+      <small>${timestamp(t("本站匯入", "Snapshot imported"), "snapshot_imported", edition.snapshot_imported)}</small>
+      <a class="meta" href="./data/snapshots/${encodeURIComponent(edition.snapshot)}">${t("檢視匯入檔案", "View imported file")}</a>`).join("")}
+      ${r.publisher_date_checked && r.publisher_date_checked !== r.app_checked ? `<small>${timestamp(t("來源日期查核", "Publisher date checked"), "publisher_date_checked", r.publisher_date_checked)}</small>` : ""}</li>`).join("");
   }
   scope.onchange = draw;
   query.oninput = draw;

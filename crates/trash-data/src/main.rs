@@ -31,7 +31,7 @@ fn main() -> Result<()> {
             let expected_count = reg
                 .source
                 .iter()
-                .filter(|s| reg.eligible(s) && s.weekly == "snapshot")
+                .filter(|s| reg.publishes_snapshot(s))
                 .count();
             ensure!(
                 catalog["sources"].as_array().unwrap().len() == expected_count,

@@ -224,7 +224,7 @@ pub fn normalize(adapter: &str, part: &str, bytes: &[u8], out: &mut Import) -> R
     }
     if adapter == "taipei_clothing_bins" {
         let rows = &mut out.records[start..];
-        let mismatches = crate::clothing_bins::district_mismatches(rows)?;
+        let mismatches = crate::clothing_bins::district_mismatches("taipei", rows)?;
         out.district_mismatches += mismatches.len();
         for index in mismatches {
             rows[index]["lat"] = Value::Null;
@@ -364,6 +364,7 @@ pub fn validate_record(adapter: &str, v: &Value) -> Result<()> {
         }
         "taipei_bins" | "taipei_facilities" => &["district", "addr", "operator", "kind"],
         "taipei_clothing_bins" => &["district", "addr", "operator", "kind", "permit"],
+        "reviewed_clothing_bins" => &["district", "addr", "kind"],
         "taipei_recycling" => &["category", "subcategory", "description", "collection"],
         _ => bail!("unsupported static snapshot: {adapter}"),
     };
@@ -379,7 +380,11 @@ pub fn validate_record(adapter: &str, v: &Value) -> Result<()> {
             (Some(Value::Null), Some(Value::Null)) => {
                 matches!(
                     adapter,
-                    "taipei_bins" | "taipei_facilities" | "taipei_clothing_bins" | "yilan_schedule"
+                    "taipei_bins"
+                        | "taipei_facilities"
+                        | "taipei_clothing_bins"
+                        | "reviewed_clothing_bins"
+                        | "yilan_schedule"
                 )
             }
             (Some(lat), Some(lon)) => {
@@ -421,6 +426,17 @@ pub fn validate_record(adapter: &str, v: &Value) -> Result<()> {
         }
         if matches!(adapter, "taipei_schedule" | "keelung_schedule") {
             time(v["end_time"].as_str().context("missing end time")?)?;
+        }
+    } else if adapter == "reviewed_clothing_bins" {
+        ensure!(
+            v["kind"] == "clothing_bin",
+            "wrong clothing-bin record type"
+        );
+        if let Some(note) = v.get("note") {
+            ensure!(
+                crate::clothing_bins::bilingual(note),
+                "invalid clothing-bin access note"
+            );
         }
     } else if adapter == "taipei_clothing_bins" {
         ensure!(

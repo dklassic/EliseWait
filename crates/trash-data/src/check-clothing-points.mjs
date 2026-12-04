@@ -9,6 +9,6 @@ const mismatches = [];
 for (const [index, [district, lat, lon]] of points.entries()) {
   if (lat === null && lon === null) continue;
   const location = resolveHomePosition(boundaries, lat, lon);
-  if (location?.area !== "taipei" || location.district !== district) mismatches.push(index);
+  if (location?.area !== process.argv[2] || location.district !== district) mismatches.push(index);
 }
 process.stdout.write(JSON.stringify(mismatches));

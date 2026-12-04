@@ -233,7 +233,10 @@ pub fn validate_rules(
         for (source_id, adapters) in [
             (&area.schedule_source, crate::adapters::SCHEDULE_ADAPTERS),
             (&area.bins_source, &["taipei_bins"][..]),
-            (&area.clothing_bins_source, &["taipei_clothing_bins"][..]),
+            (
+                &area.clothing_bins_source,
+                &["taipei_clothing_bins", "reviewed_clothing_bins"][..],
+            ),
             (&area.facilities_source, &["taipei_facilities"][..]),
         ] {
             if let Some(id) = source_id {

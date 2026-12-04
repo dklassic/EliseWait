@@ -96,7 +96,21 @@ impl Registry {
     }
 
     pub fn eligible(&self, source: &Source) -> bool {
-        source.weekly != "disabled" && self.access[&source.access].automated == "permitted"
+        matches!(
+            source.weekly.as_str(),
+            "snapshot" | "health_check" | "release_check"
+        ) && self.access[&source.access].automated == "permitted"
+    }
+
+    pub fn publishes_snapshot(&self, source: &Source) -> bool {
+        match source.weekly.as_str() {
+            "manual" => matches!(
+                self.access[&source.access].automated.as_str(),
+                "unverified" | "permitted"
+            ),
+            "snapshot" => self.eligible(source),
+            _ => false,
+        }
     }
 
     fn validate(&self) -> Result<()> {
@@ -146,12 +160,18 @@ impl Registry {
             ensure!(
                 matches!(
                     s.weekly.as_str(),
-                    "snapshot" | "health_check" | "release_check" | "disabled"
+                    "snapshot" | "health_check" | "release_check" | "manual" | "disabled"
                 ),
                 "unknown weekly mode"
             );
             for resource in s.resources.values() {
                 allowed_resource(resource, access)?;
+            }
+            if s.weekly == "manual" {
+                ensure!(
+                    s.adapter == "reviewed_clothing_bins" && s.resources.is_empty() && s.browser_live.is_none(),
+                    "manual inventory must use reviewed clothing-bin records without remote fetches"
+                );
             }
             if self.eligible(s) {
                 let keys: &[&str] = match (s.weekly.as_str(), s.adapter.as_str()) {
