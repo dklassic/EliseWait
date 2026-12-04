@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
-import {readFile} from "node:fs/promises";
+import {createHash} from "node:crypto";
+import {readFile, readdir} from "node:fs/promises";
 import test from "node:test";
 import {ministryMaterialWindow, ministryStopCard} from "../crates/trash-web/static/ministry-stop.js";
 import {runBrowserAudit} from "./browser-harness.mjs";
@@ -17,10 +18,13 @@ test("a printed clock is restricted to the verified material and weekday", () =>
 });
 test("each reviewed diagram and native crosswalk is traceable to its stop in the current release", async () => {
   const source = await json("data/collection-route-stop-cards.json");
+  const files = new Set(await readdir("data/collection-route-diagrams"));
   const report = await json("dist/data/truck-coverage.json");
   const guide = await json("dist/data/guide.json");
-  let cards = 0, materials = 0, matches = 0;
+  let cards = 0, materials = 0, matches = 0, withWeekdays = 0, diagrams = 0;
   for (const area of guide.areas) {
+    const filename = area.id + ".json";
+    const shard = files.has(filename) ? await json("data/collection-route-diagrams/" + filename) : {routes:{}};
     const rows = await json("dist/data/snapshots/ministry-routes-" + area.id + ".json");
     const snapshots = await json("dist/data/snapshots/" + area.schedule_source + ".json");
     const byId = new Map(snapshots.records.map(row => [row.id, row]));
@@ -28,30 +32,60 @@ test("each reviewed diagram and native crosswalk is traceable to its stop in the
     const found = new Map();
     const reviewed = rows.filter(r => r[6]?.length);
     assert.ok(reviewed.length);
-    for (const [, , code, , diagram, , sites] of reviewed) {
-      const official = source.routes[diagram];
+    const coverage = report.areas.find(r => r.id === area.id).ministry_diagrams;
+    const checked = rows.filter(r => Array.isArray(r[6]));
+    assert.equal(coverage.routes_checked,checked.length);
+    assert.equal(coverage.routes_with_stops,reviewed.length);
+    assert.equal(Object.values(coverage.routes_without_stops).reduce((n,v)=>n+v,0), checked.length - reviewed.length);
+    diagrams += checked.length;
+    for (const [district, , code, , diagram, , sites, date] of reviewed) {
+      const official = shard.routes[diagram] || source.routes[diagram];
+      assert.equal(date, official.checked || source.reviewed);
       assert.equal(official.code, code);
       assert.equal(official.area, area.name_zh);
       assert.deepEqual(sites.map(c=>c.slice(0,4)), official.stops);
       for (const [seq, address, at, card, entry = {}] of sites) {
         cards++;
         if (entry.materials) {
-          assert.deepEqual(entry.materials, official.details[card].materials);
+          assert.deepEqual(entry.materials, source.routes[diagram].details[card].materials);
           materials++;
+        }
+        if (entry.material_days) {
+          assert.equal(entry.materials,undefined);
+          assert.ok(!entry.prefer_local && !entry.variants);
+          const url = new URL(entry.material_days.source);
+          assert.equal(url.hostname,"hwms.moenv.gov.tw");
+          assert.equal(url.searchParams.get("dbid"),diagram);
+          assert.equal(url.searchParams.get("ddsPageID"),"LINEINFO");
+          assert.match(entry.material_days.checked,/^\d{4}-\d{2}-\d{2}$/);
+          assert.deepEqual(Object.keys(entry.material_days.days).sort(),["food","general","recycling"]);
+          for (const days of Object.values(entry.material_days.days)) {
+            assert.ok(days.every(d=>Number.isInteger(d) && d>=1 && d<=7));
+          }
+          assert.ok(district);
+          withWeekdays++;
+        }
+        function checkLocalVisit(row) {
+          if (row.addr === address && row.sequence === seq) return;
+          const digest = createHash("sha256").update(address).digest("hex").slice(0,12);
+          const original = byId.get("moenv-" + code + "-" + seq + "-" + digest);
+          assert.ok(entry.prefer_local && original, "A revised visit requires its original Ministry identity");
+          assert.equal(new URL(original.source_url).searchParams.get("dbid"),diagram);
+          assert.equal(new URL(row.source_url).searchParams.get("dbid"),diagram);
+          assert.equal(row.addr,original.addr);
+          assert.equal(row.sequence,original.sequence);
         }
         if (entry.variants) {
           assert.ok(entry.prefer_local && entry.variants.length > 1);
           for (const variant of entry.variants) {
             const row = byId.get(variant.id);
-            assert.equal(row.addr,address);
-            assert.equal(row.sequence,seq);
+            checkLocalVisit(row);
             assert.equal(variant.time,row.time_basis === "superseded" ? "" : row.time);
           }
         }
         if (entry.local) {
           const row = byId.get(entry.local);
-          assert.equal(row.addr, address);
-          assert.equal(row.sequence, seq);
+          checkLocalVisit(row);
           if (!entry.prefer_local) assert.equal(row.time, at);
           if (expected.get(row.id) === card) found.set(row.id,card);
         }
@@ -61,6 +95,9 @@ test("each reviewed diagram and native crosswalk is traceable to its stop in the
     matches += found.size;
   }
   assert.equal(cards,report.totals.ministry_published_stop_cards);
+  assert.equal(diagrams,report.totals.ministry_diagrams_checked);
+  assert.equal(withWeekdays,report.totals.ministry_stops_with_route_weekdays);
+  assert.equal(materials,report.totals.ministry_stops_with_individual_timetables);
   assert.equal(matches,report.totals.ministry_stop_card_previews);
   assert.ok(materials>=22 && cards>=1144);
 });

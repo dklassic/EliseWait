@@ -18,7 +18,8 @@ from cleanbus_routes import route_pages
 from bundle_validation import bilingual_text, https_link, validate_calendar
 from source_records import source_records
 from street_shapes import bundle_shapes
-from ministry_stop_cards import attach_cards
+from ministry_stop_cards import attach_cards, load_card_edition
+from ministry_route_weekdays import attach_weekdays, load_weekday_tables
 from new_taipei_routes import apply_route_review
 
 stage = Path(sys.argv[1])
@@ -202,7 +203,7 @@ route_directory = json.loads(Path("data/collection-route-directory.json").read_t
 directory_source = next(s for s in sources["source"] if s["id"] == "national-route-directory")
 if set(route_directory["areas"]) != area_ids or route_directory["source"] != directory_source["catalog"]:
     raise ValueError("National route directory and source registry differ")
-card_edition = json.loads(Path("data/collection-route-stop-cards.json").read_text())
+card_edition = load_card_edition(Path("data"), route_directory)
 directory_ids = set()
 for area in areas:
     rows = route_directory["areas"][area["id"]]
@@ -311,7 +312,9 @@ for area in areas:
                 row.append(sorted(matches[dbid]))
         if "street_shapes" in snapshot or "street_shape_schedule_sha256" in snapshot:
             raise ValueError("Street route references must come from reviewed shape publications")
-        attach_cards(area, route_directory["areas"][area["id"]], snapshot["records"], card_edition["routes"])
+        entries = route_directory["areas"][area["id"]]
+        attach_cards(area, entries, snapshot["records"], card_edition["routes"])
+        attach_weekdays(entries, load_weekday_tables(Path("data"), area["id"]), snapshot["records"])
         if pages := route_pages(cleanbus_review, area["id"], snapshot["records"]):
             area["cleanbus_routes"] = pages
         for service in area.get("official_status_routes", []):

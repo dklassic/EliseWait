@@ -215,6 +215,25 @@ export function streetPathCoverage(entries, dates) {
   return {variants:paths.length, variants_in_period:currentPaths.length, scopes:paths};
 }
 
+function ministryDiagramCoverage(entries) {
+  const checked = entries.filter(row => Array.isArray(row[6]));
+  const indexed = checked.filter(row => row[6].length > 0);
+  const stops = indexed.flatMap(row => row[6]);
+  const withoutStops = {};
+  for (const row of checked) {
+    if (row[8]) withoutStops[row[8]] = (withoutStops[row[8]] || 0) + 1;
+  }
+  const dates = checked.map(row => row[7]).filter(Boolean).sort();
+  return {
+    routes_checked:checked.length, routes_with_stops:indexed.length,
+    districts_with_stops:[...new Set(indexed.map(row => row[0]))].sort(),
+    routes_without_stops:withoutStops,
+    stops_with_individual_timetables:stops.filter(card => card[4]?.materials).length,
+    stops_with_route_weekdays:stops.filter(card => card[4]?.material_days).length,
+    checked_from:dates[0] || null, checked_through:dates.at(-1) || null
+  };
+}
+
 export async function buildTruckCoverage(stage, asOf) {
   const data = join(stage, "data"), guide = await read(join(data, "guide.json"));
   const metadata = await read(new URL("../data/truck-coverage-evidence.json", import.meta.url));
@@ -263,7 +282,9 @@ export async function buildTruckCoverage(stage, asOf) {
       fleet.timetable_route_lookup = {routes:new Set(eligibleRows.map(r => r.route_id)).size, visits:eligibleRows.length,
         districts:new Set(eligibleRows.map(r => r.district).filter(Boolean)).size, stream:"garbage"};
     }
+    const ministryRoutes = await read(join(data,"snapshots","ministry-routes-" + area.id + ".json"));
     areas.push({id:area.id,name:area.name_en,authority:{name:contact.name,url:contact.url}, schedule,
+      ministry_diagrams:ministryDiagramCoverage(ministryRoutes),
       ministry_route_entries:area.ministry_route_entries,
       ministry_published_stop_cards:area.ministry_published_stop_cards || 0,
       ministry_stop_card_previews:stops.filter(r=>area.ministry_stop_card_ids?.[r.id]).length,
@@ -289,6 +310,10 @@ export async function buildTruckCoverage(stage, asOf) {
   }
   const sum = f => areas.reduce((n,a) => n + f(a), 0);
   const totals = {municipalities:areas.length, ministry_route_entries:sum(a=>a.ministry_route_entries),
+    ministry_diagrams_checked:sum(a=>a.ministry_diagrams.routes_checked),
+    ministry_diagrams_with_stops:sum(a=>a.ministry_diagrams.routes_with_stops),
+    ministry_stops_with_route_weekdays:sum(a=>a.ministry_diagrams.stops_with_route_weekdays),
+    ministry_stops_with_individual_timetables:sum(a=>a.ministry_diagrams.stops_with_individual_timetables),
     ministry_published_stop_cards:sum(a=>a.ministry_published_stop_cards),
     ministry_stop_card_previews:sum(a=>a.ministry_stop_card_previews),
     published_street_path_variants:sum(a=>a.published_street_paths.variants),

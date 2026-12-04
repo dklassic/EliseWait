@@ -15,8 +15,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - name: Test weekly publisher imports
-        run: python3 -m unittest discover -s tests -p 'test_weekly*.py'
+      - name: Test publisher imports
+        run: python3 -m unittest discover -s tests -p 'test_*.py'
       - name: Test Rust and validate the checked-in catalogue
         run: |
           cargo test --locked --workspace --all-features

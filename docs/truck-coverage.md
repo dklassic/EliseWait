@@ -6,6 +6,7 @@ Each release includes a public [coverage report](https://elise-wait.chosenconcep
 
 | Field | Meaning |
 | --- | --- |
+| `ministry_diagrams` | Lists checked route diagrams, routes and districts with searchable resident stops, and reasons a checked route has no listed stops. Each stop with an individual material timetable or separate route-table weekdays is counted in its respective field. `ministry_published_stop_cards` counts indexed diagram entries. `ministry_stop_card_previews` counts local timetable visits with one verified link to a Ministry stop card. These counts can overlap with the local schedule. |
 | `schedule.visits`, `route_ids` | Counts a source timetable visit or pickup window once. Route IDs identify a published route or a run derived from the operator’s route fields. Taichung address/plate groups and Kaohsiung zones with no named trip contribute zero route IDs. Each `district_counts` entry uses the same units. A route may serve several districts. |
 | `published_street_paths` | Number of published street geometry variants, count whose dates and weekdays intersect the reporting period, and each variant’s route, departure, material, dates, weekdays and source. These counts describe published paths independently of live GPS coverage. |
 | `schedule.mapped_visits`, `house_number_visits` | Visits with a coordinate pair, including approximate municipal house-number pins. Multiple scheduled visits can share the same physical pin. |
