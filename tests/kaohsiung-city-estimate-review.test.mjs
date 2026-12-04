@@ -23,7 +23,7 @@ test("a unique in-service field fix corroborates the same plate and matched visi
     {previous:[{...row,car_licence:"OTHER"}]}, {current:[row,row]}, {current:[row,{...row,area:"他區"}]},
     {gps:[fix,fix]}, {gps:[{...fix,x:"120.31"}]}, {gps:[{...fix,time:"2026-12-04T15:56:00"}]},
     {gps:[{...fix,time:"2026-12-04T16:04:00"}]}, {stops:[stop,{...stop,id:"b",addr:"測試路2號前"}]},
-    {publication:"15:59:00"}, {stops:[{...stop,days:{recycling:[2]}}]},
+    {publication:"15:59:00"}, {publication:"16:01:05"}, {stops:[{...stop,days:{recycling:[2]}}]},
   ]) assert.deepEqual(review(change),[]);
 });
 
@@ -32,4 +32,16 @@ test("a printed street segment or multi-lane range cannot anchor or acquire a si
     const segment = {...row, caption:addr};
     assert.deepEqual(review({stops:[{...stop,addr}],previous:[segment],current:[segment]}),[]);
   }
+});
+
+test("an intervening city revision cannot move a previously observed GPS fix into its new forecast", () => {
+  const earlier = read("estimates","16:00:05", [row]);
+  const later = read("estimates","16:01:05", [{...row,estime_s:"16:01",estime_e:"16:07"}]);
+  const fleet = read("observations","16:01:15",[fix]);
+  const baseline = read("estimates","14:23:00",[row]);
+  const run = reads => reviewCityEstimates([stop],baseline,reads,date,time("16:06:00")).scopes;
+  const [scope] = run([earlier,later,fleet]);
+  assert.equal(scope.anchors[0].city_file, earlier.file);
+  assert.deepEqual(scope.anchors[0].city_window, [row.estime_s,row.estime_e]);
+  assert.deepEqual(run([later,fleet]), []);
 });

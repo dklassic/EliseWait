@@ -26,6 +26,18 @@ Nine named visits match the Ministry's full address, printed pickup minute and F
 
 Twelve individually matched visits held the same KEM-1581 assignment in the six complete city files through 16:33:23. The municipal register explicitly lists Friday recycling at each approved stop. At 16:30:51 the GPS placed KEM-1581 10.1 m from 建國路二段51巷口 within its printed 16:30–16:32 service window. A 16:29:51 observation near the same point preceded that window. The subsequent intersection and house-number approvals are limited to their enumerated city forecast keys. [Fengshan stop register](https://data.gov.tw/dataset/107046) · [Dated city and GPS evidence](../data/stop-estimate-reviews/kaohsiung.json)
 
+## City forecast in hand at each GPS observation
+
+The archive receipt for a GPS fix can follow a new city download. On the same 16:33:43.389 field cutoff the review was repeated using the most recent eligible city file received at or before the **GPS device timestamp**. A still-current file must also support the same exclusive plate assignment when the GPS response is received. The city supplies neither service date nor issuance time. All 41 approved visits and five route, material and plate assignments, stop forecast windows and 19 distinct anchor timestamps passed both reviews.
+
+| Friday trip and material | Approved visits before / after | Field anchors before / after | City revision effect |
+| --- | ---: | ---: | --- |
+| North Fengshan 二 recycling | 12 / 12 | 1 / 1 | Same evidence |
+| North Fengshan 十四 recycling | 1 / 1 | 2 / 2 | The 16:22:47 fix uses the 16:13:06 file's 16:15–16:18 forecast. The 16:20–16:23 revision arrived at 16:23:20. |
+| Qianzhen 一 general waste | 9 / 9 | 4 / 4 | The 16:32:58 fix uses the 16:23:20 file's 16:31–16:33 forecast. The 16:30–16:32 revision arrived at 16:33:23. |
+| Lingya 一 general waste | 13 / 13 | 8 / 8 | Same evidence |
+| Gushan 一 general waste | 6 / 6 | 4 / 4 | Same evidence |
+
 ## Reproducing the offline review
 
 The checked-in evidence lists the exact approved IDs, forecast windows per visit in city-file order, file SHA-256 digests, named GPS anchors and Ministry source rows. Gzip archive digests in the collector index refer to the uncompressed response bytes. To review a separately held complete archive using the checked-in timetable, run the command below with local paths. It reads no network resources. Previously approved pilots may also satisfy this audit. [Dated evidence](../data/stop-estimate-reviews/kaohsiung.json)

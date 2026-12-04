@@ -471,14 +471,14 @@
             "16:23"
           ],
           "city_window": [
-            "16:20",
-            "16:23"
+            "16:15",
+            "16:18"
           ],
           "device_time": "2026-12-04T16:22:47.000+08:00",
           "receipt": "2026-12-04T16:23:30.346+08:00",
           "lat": 22.62182,
           "lon": 120.36516,
-          "city_file": "20261204-162320-estimates.json.gz",
+          "city_file": "20261204-161306-estimates.json.gz",
           "distance_m": 11.7,
           "file": "20261204-162330-observations.json.gz",
           "sha256": "96a3fb446a382943086a52b48594300fbf60e5b8cfeb91f6d084e021d369c181"
@@ -812,14 +812,14 @@
             "16:33"
           ],
           "city_window": [
-            "16:30",
-            "16:32"
+            "16:31",
+            "16:33"
           ],
           "device_time": "2026-12-04T16:32:58.000+08:00",
           "receipt": "2026-12-04T16:33:40.490+08:00",
           "lat": 22.61184,
           "lon": 120.31387,
-          "city_file": "20261204-163323-estimates.json.gz",
+          "city_file": "20261204-162320-estimates.json.gz",
           "distance_m": 33,
           "file": "20261204-163340-observations.json.gz",
           "sha256": "01e3db3ad2d8a5f808bc4fe90ad1f51636007620008c081d38f677cee76d9014"

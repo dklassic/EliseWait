@@ -23,6 +23,10 @@ export function reviewCityEstimates(stops, baseline, archive, date, through) {
   const dated = reads.filter(r => r.source === "estimates" && !r.error);
   const cities = [baseline, ...dated].map(r => ({...r, index:indexGushanEstimates(r.payload)}));
   const scopes = [];
+  const activeCityAt = when => {
+    const read = reads.findLast(r => r.source === "estimates" && (r.received ?? r.started) <= when);
+    return read && !read.error && when - read.started < 600000 && cities.find(c => c.file === read.file);
+  };
   if (!dated.length || cities.at(-1).received - baseline.received < 600000) return {scopes};
   const weekdayNumber = weekday(date);
   const byCityRun = Map.groupBy(stops, r => JSON.stringify([r.district, r.responsibility, r.run]));
@@ -30,9 +34,7 @@ export function reviewCityEstimates(stops, baseline, archive, date, through) {
     const rawPlates = Map.groupBy(r.payload.data.filter(x => typeof x.car === "string"), x => x.car.trim());
     const fixes = observations(r.payload, "kaohsiung_positions").filter(f =>
       rawPlates.get(f.id)?.length === 1 && f.when <= r.received && freshObservation(f, 60, r.received));
-    const latest = reads.filter(c => c.source === "estimates" && (c.received ?? c.started) <= r.received).at(-1);
-    const city = latest && !latest.error && r.received - latest.started < 600000 &&
-      cities.find(c => c.file === latest.file);
+    const city = activeCityAt(r.received);
     return {...r, fixes:new Map(fixes.map(f => [f.id, f])), city};
   }).filter(r => r.city);
   for (const [route, rows] of Map.groupBy(stops, r => r.route_id)) {
@@ -60,10 +62,15 @@ export function reviewCityEstimates(stops, baseline, archive, date, through) {
         if (!serviceFiles.length) continue;
         const anchors = new Map();
         for (const fleet of fleets) {
-          const fix = fleet.fixes.get(plate), city = fleet.city.index;
+          const fix = fleet.fixes.get(plate);
           if (!fix || anchors.has(fix.when) || !local(fix.when).startsWith(date)) continue;
+          // A newer city download arriving between GPS observation and receipt cannot
+          // corroborate what the city published at the time of that observation.
+          const capture = activeCityAt(fix.when);
           const minute = at(fix.when);
-          if (!soleCityAssignmentDuring(visits[0], stream, city, plate, minute, minute)) continue;
+          if (!capture || !soleCityAssignmentDuring(visits[0], stream, capture.index, plate, minute, minute) ||
+              !soleCityAssignmentDuring(visits[0], stream, fleet.city.index, plate, minute, minute)) continue;
+          const city = capture.index;
           const nearby = sourceRows.filter(r => {
             if (!Number.isFinite(r.lat) || !Number.isFinite(r.lon) || distance(r.lat,r.lon,fix.lat,fix.lon) > 45) return false;
             const e = reportedGushanVisit(r,stream,city);
@@ -74,7 +81,7 @@ export function reviewCityEstimates(stops, baseline, archive, date, through) {
           const stop = nearby[0], estimate = reportedGushanVisit(stop,stream,city);
           anchors.set(fix.when, {stop:stop.id, address:stop.addr, window:[stop.time,stop.end_time],
             city_window:[estimate.start,estimate.end], device_time:local(fix.when), receipt:local(fleet.received),
-            lat:fix.lat, lon:fix.lon, city_file:fleet.city.file,
+            lat:fix.lat, lon:fix.lon, city_file:capture.file,
             distance_m:Math.round(distance(stop.lat,stop.lon,fix.lat,fix.lon)*10)/10, file:fleet.file, sha256:fleet.sha256});
         }
         if (anchors.size) scopes.push({route,source_route:[district,responsibility,run].join("-"),stream,plate,weekday:weekdayNumber,
