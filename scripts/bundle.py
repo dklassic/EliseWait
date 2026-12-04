@@ -315,8 +315,9 @@ for area in areas:
         if "street_shapes" in snapshot or "street_shape_schedule_sha256" in snapshot:
             raise ValueError("Street route references must come from reviewed shape publications")
         entries = route_directory["areas"][area["id"]]
-        attach_cards(area, entries, snapshot["records"], card_edition["routes"])
-        attach_weekdays(entries, load_weekday_tables(Path("data"), area["id"]), snapshot["records"])
+        weekday_tables = load_weekday_tables(Path("data"), area["id"])
+        attach_cards(area, entries, snapshot["records"], card_edition["routes"], weekday_tables)
+        attach_weekdays(entries, weekday_tables, snapshot["records"])
         if pages := route_pages(cleanbus_review, area["id"], snapshot["records"]):
             area["cleanbus_routes"] = pages
         for service in area.get("official_status_routes", []):

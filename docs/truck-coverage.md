@@ -19,6 +19,8 @@ Each release includes a public [coverage report](https://elise-wait.chosenconcep
 
 Eligibility is conditional. For example, Taichung must receive one fresh matching plate near the doorplate address in the scheduled district, village and time window. Reported GPS eligibility is the number of candidate windows. Individual observed matches appear in `field_evidence`. An area with a city estimate feed may have city windows for a small number of reviewed visits. Expired or schedule-mismatched app models contribute no forecast targets.
 
+The report counts Ministry diagram stops and timetable-only stops separately. Each timetable-only preview carries the source date and page coverage. Material weekdays apply to the selected collection type. The printed route time identifies the scheduled stop and an operator needs to publish a separate observation or forecast for live arrival information.
+
 ## Inspect a release
 
 ```sh

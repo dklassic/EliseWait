@@ -109,7 +109,7 @@ function showRoutes(container, rows, names, context) {
       const cards = cardMatches.get(id);
       const stopLinks = cards?.length ? `<details data-ministry-cards data-id="${id}" data-district="${esc(group)}" ${stopQuery ? "open" : ""}>
         <summary>${stopQuery ? t(`相符站點（${cards.length}）`, `Matching stops (${cards.length})`) :
-          t(`路線圖站點（${cards.length}）`, `Stops on the route diagram (${cards.length})`)}</summary>
+          row[9] ? t(`班表站點（${cards.length}）`, `Timetable stops (${cards.length})`) : t(`路線圖站點（${cards.length}）`, `Stops on the route diagram (${cards.length})`)}</summary>
         ${stopList()}</details>` :
         Object.hasOwn(emptyReasons, reason) ? `<span data-diagram-status>${t(...emptyReasons[reason])}</span> <a href="${picker}">${t("環境部路線圖", "Ministry route diagram")} ↗</a>` :
         `<a href="${picker}">${t("在環境部路線圖選擇站點", "Choose a stop on the Ministry route diagram")} ↗</a>`;

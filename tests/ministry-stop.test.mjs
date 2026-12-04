@@ -30,10 +30,10 @@ test("each reviewed diagram and native crosswalk is traceable to its stop in the
     const byId = new Map(snapshots.records.map(row => [row.id, row]));
     const expected = new Map(Object.entries(area.ministry_stop_card_ids || {}));
     const found = new Map();
-    const reviewed = rows.filter(r => r[6]?.length);
+    const reviewed = rows.filter(r => r[6]?.length && !r[9]);
     assert.ok(reviewed.length);
     const coverage = report.areas.find(r => r.id === area.id).ministry_diagrams;
-    const checked = rows.filter(r => Array.isArray(r[6]));
+    const checked = rows.filter(r => Array.isArray(r[6]) && !r[9]);
     assert.equal(coverage.routes_checked,checked.length);
     assert.equal(coverage.routes_with_stops,reviewed.length);
     assert.equal(Object.values(coverage.routes_without_stops).reduce((n,v)=>n+v,0), checked.length - reviewed.length);
@@ -100,6 +100,34 @@ test("each reviewed diagram and native crosswalk is traceable to its stop in the
   assert.equal(materials,report.totals.ministry_stops_with_individual_timetables);
   assert.equal(matches,report.totals.ministry_stop_card_previews);
   assert.ok(materials>=22 && cards>=1144);
+});
+test("table-only previews preserve printed identities, weekdays and page coverage", async () => {
+  const report = await json("dist/data/truck-coverage.json");
+  let count = 0;
+  for (const area of report.areas) {
+    const rows = await json("dist/data/snapshots/ministry-routes-" + area.id + ".json");
+    const tables = await json("data/collection-route-weekdays/" + area.id + ".json");
+    const used = rows.filter(row => row[9]);
+    assert.equal(used.length,area.ministry_route_tables.routes);
+    for (const row of used) {
+      const source = tables.routes[row[4]];
+      assert.equal(row[7],source.checked);
+      assert.deepEqual(row[9],{pages:Object.keys(source.pages).length,total_pages:source.total_pages});
+      const references = new Map(source.rows.map(r => [r[0],r]));
+      for (const [seq,addr,time,id,info] of row[6]) {
+        const published = references.get(seq);
+        assert.deepEqual(published.slice(0,3),[seq,addr,time]);
+        assert.equal(id,"row-" + seq + "-" + createHash("sha256").update(addr).digest("hex").slice(0,12));
+        assert.ok(!addr.includes("清潔隊出發"));
+        if (info?.material_days) {
+          assert.deepEqual(info.material_days.days,{general:published[3],food:published[4],recycling:published[5]});
+          assert.equal(info.material_days.checked,source.checked);
+        }
+        count++;
+      }
+    }
+  }
+  assert.equal(count,report.totals.ministry_table_stops);
 });
 test("find a Ministry stop by address, switch service days, follow its route and prefer a revised local timetable", async () => {
   const result = await runBrowserAudit("ministry-stop-acceptance.mjs", "#trucks?area=hsinchu-county&district=竹北市&date=2026-12-11&lang=en");

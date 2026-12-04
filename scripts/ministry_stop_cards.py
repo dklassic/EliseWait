@@ -94,7 +94,7 @@ INTERNAL_ROUTE = re.compile(
     r"(?:各機關學校吊桶|機關學校吊桶[)）]?$|[-－]機關學校$|日間機關、學校收運)|"
     r"事業廢棄物專車|^週[一二三四五六日]事業單位定點清運$|^飯店線(?:[A-Z0-9-]+)?$"
 )
-OPERATIONAL = re.compile(r"返回隊部|回隊部|回車庫|(?:車庫|隊部)(?:出發|集合)|自資收站出發|不對外開放|僅限(?:員工|住戶|會員)")
+OPERATIONAL = re.compile(r"返回隊部|回隊部|回車庫|(?:車庫|隊部)(?:出發|集合)|清潔隊(?:部)?出發|自資收站出發|不對外開放|僅限(?:員工|住戶|會員)")
 UNLOCATED = re.compile(r"(?:第?[零一二三四五六七八九十百\d]+(?:站|點|號)?|(?:清運點|停靠點|定點回收站|回收站|第?站點)[-－ ]*\d*|[?？]+|未定|無|沿途|同上)")
 DEPOTS = {"車庫", "隊部", "清潔隊", "清潔隊部", "垃圾場", "回收場", "兩棲連", "金西守備隊", "金門監獄", "清潔車庫", "清潔隊車庫"}
 
@@ -182,6 +182,20 @@ def ministry_visit_id(code, sequence, address):
     return f"moenv-{code}-{sequence}-{sha256(address.encode()).hexdigest()[:12]}"
 
 
+def table_stops(entry, table):
+    district, _, code, label, dbid = entry[:5]
+    if [table["district"], table["code"], table["label"]] != [district, code, label]:
+        raise ValueError("Ministry route table and directory differ for " + dbid)
+    if INTERNAL_ROUTE.search(label) or code == "II20024":
+        return []
+    stops = []
+    for sequence, address, at, *_ in table["rows"]:
+        if resident_stop(code, sequence, address):
+            digest = sha256(address.encode()).hexdigest()[:12]
+            stops.append([sequence, address, at, f"row-{sequence}-{digest}"])
+    return stops
+
+
 def read_materials(raw, sequence, address):
     """Use the same table text/weekday parsing as the Ministry's regular snapshot importer."""
     importer = import_module("import-reviewed-routes")
@@ -210,7 +224,7 @@ def route_identity(url):
     return ids[0] if q.get("ddsPageID") == ["LINEINFO"] and len(ids) == 1 and ID.fullmatch(ids[0]) else None
 
 
-def attach_cards(area, entries, visits, reviews):
+def attach_cards(area, entries, visits, reviews, tables=None):
     """Join native links at build time so a changed local stop can lose its crosswalk."""
     names = Counter((e[0], e[3]) for e in entries)
     by_visit = defaultdict(list)
@@ -222,28 +236,34 @@ def attach_cards(area, entries, visits, reviews):
     for entry in entries:
         district, _, code, label, dbid = entry[:5]
         release = reviews.get(dbid)
-        if release is None:
+        table = (tables or {}).get(dbid) if release is None else None
+        if release is None and table is None:
             continue
-        if (release["area"] != area["name_zh"] or release["code"] != code or
+        if release is not None and (release["area"] != area["name_zh"] or release["code"] != code or
                 release.get("district", district) != district or release.get("label", label) != label or
                 release["source"] != f"{ROUTE}?ddsPageID=LINEPIC&dbid={dbid}"):
             raise ValueError("Stop card route differs from current directory: " + dbid)
+        cards = table_stops(entry, table) if table else [list(stop) for stop in release["stops"]]
+        if table and not cards:
+            continue
         if len(entry) == 5:
             entry.append(None)
-        cards = [list(stop) for stop in release["stops"]]
         if len({c[0] for c in cards}) != len(cards) or len({c[3] for c in cards}) != len(cards):
             raise ValueError("Duplicate published stop in " + dbid)
         entry.append(cards)
-        if release.get("checked"):
+        if table:
+            entry.extend([table["checked"], None, {"pages":len(table["pages"]), "total_pages":table["total_pages"]}])
+        elif release.get("checked"):
             entry.append(release["checked"])
             if release.get("unavailable"):
                 entry.append(release["unavailable"])
         for stop in cards:
             sequence, address, at, card = stop[:4]
-            detail = release.get("details", {}).get(card)
-            if not ID.fullmatch(card) or not isinstance(sequence, int) or sequence < 1 or not address or (at and not TIME.fullmatch(at)):
+            detail = release.get("details", {}).get(card) if release else None
+            if (not table and not ID.fullmatch(card)) or not isinstance(sequence, int) or sequence < 1 or not address or (at and not TIME.fullmatch(at)):
                 raise ValueError("Invalid published stop in " + dbid)
-            count += 1
+            if not table:
+                count += 1
             matches = []
             candidates = list(by_visit.get((sequence, address), []))
             # Some municipalities corrected the displayed address but retained
@@ -266,7 +286,7 @@ def attach_cards(area, entries, visits, reviews):
             elif len(matches) == 1:
                 v = matches[0]
                 prefer_local = v["time"] != at or bool(v.get("time_basis")) or v["addr"] != address or v["sequence"] != sequence
-                if not prefer_local:
+                if not prefer_local and not table:
                     native[v["id"]].add(card)
                 stop.append({"local": v["id"], "prefer_local": prefer_local})
             if detail:

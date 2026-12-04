@@ -49,6 +49,27 @@ async function run() {
   q("[data-local-pickup]").click();
   await wait(()=>q(".pickup-preview h1")?.textContent.includes("雅輪") && !q("[data-ministry-source]"));
   check(!q(".pickup-time strong")?.textContent.startsWith("17:56"),"Opened obsolete time");
+  const sequenceTag = async (seq, address) => {
+    const hash = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(address)));
+    return "row-" + seq + "-" + [...hash.slice(0,6)].map(b=>b.toString(16).padStart(2,"0")).join("");
+  };
+  const oldTableLink = await sequenceTag(1, "十興路292巷");
+  location.hash="trucks?area=hsinchu-county&stop=ministry-6091450028-"+oldTableLink+"&date=2026-12-11&lang=en";
+  await wait(()=>q("[data-ministry-source]")?.href===source && q(".pickup-preview h1")?.textContent==="十興路292巷");
+  location.hash="trucks?area=hsinchu-county&stop=ministry-6091450028-row-1-000000000000&date=2026-12-11&lang=en";
+  await wait(()=>q(".pickup-preview")?.textContent.includes("missing from the current directory"));
+  const tables=await (await fetch("/data/snapshots/ministry-routes-chiayi-county.json")).json();
+  const routeTable=tables.find(row=>row[9] && row[6].some(c=>c[4]?.material_days && !c[4]?.prefer_local));
+  if (routeTable) {
+    const [seq,addr,at,tag]=routeTable[6].find(c=>c[4]?.material_days && !c[4]?.prefer_local);
+    location.hash="trucks?"+new URLSearchParams({area:"chiayi-county",stop:"ministry-"+routeTable[4]+"-"+tag,date:"2026-12-11",lang:"en"});
+    await wait(()=>q(".pickup-preview h1")?.textContent===addr);
+    const link=new URL(q("[data-ministry-source]").href);
+    check(link.searchParams.get("ddsPageID")==="LINEINFO" && link.searchParams.get("dbid")===routeTable[4],"Wrong table source");
+    check(q(".pickup-time strong")?.textContent===at && q(".pickup-preview").textContent.includes("Stop "+seq),"Wrong named timetable row");
+    check(q("[data-published-days]") && q(".pickup-preview").textContent.includes("Route timetable checked"),"Missing weekday provenance");
+    check(!q("[data-diagram-source],.city-estimate,.app-estimate") && !q("[data-ministry-countdown]:not([hidden])"),"Route table presented as a diagram or live ETA");
+  }
   location.hash="trucks?area=kinmen&stop=ministry-6091450028-7552653677&date=2026-12-11&lang=en";
   await wait(()=>q(".pickup-preview")?.textContent.includes("missing from the current directory"));
   return {checked:guide.areas.length};

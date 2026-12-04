@@ -216,7 +216,7 @@ export function streetPathCoverage(entries, dates) {
 }
 
 function ministryDiagramCoverage(entries) {
-  const checked = entries.filter(row => Array.isArray(row[6]));
+  const checked = entries.filter(row => Array.isArray(row[6]) && !row[9]);
   const indexed = checked.filter(row => row[6].length > 0);
   const stops = indexed.flatMap(row => row[6]);
   const withoutStops = {};
@@ -283,8 +283,13 @@ export async function buildTruckCoverage(stage, asOf) {
         districts:new Set(eligibleRows.map(r => r.district).filter(Boolean)).size, stream:"garbage"};
     }
     const ministryRoutes = await read(join(data,"snapshots","ministry-routes-" + area.id + ".json"));
+    const tableRoutes = ministryRoutes.filter(row => row[9]);
+    const tableStops = tableRoutes.flatMap(row => row[6]);
     areas.push({id:area.id,name:area.name_en,authority:{name:contact.name,url:contact.url}, schedule,
       ministry_diagrams:ministryDiagramCoverage(ministryRoutes),
+      ministry_route_tables:{routes:tableRoutes.length, stops:tableStops.length,
+        stops_with_weekdays:tableStops.filter(stop => stop[4]?.material_days).length,
+        partial_routes:tableRoutes.filter(row => row[9].pages < row[9].total_pages).length},
       ministry_route_entries:area.ministry_route_entries,
       ministry_published_stop_cards:area.ministry_published_stop_cards || 0,
       ministry_stop_card_previews:stops.filter(r=>area.ministry_stop_card_ids?.[r.id]).length,
@@ -314,6 +319,8 @@ export async function buildTruckCoverage(stage, asOf) {
     ministry_diagrams_with_stops:sum(a=>a.ministry_diagrams.routes_with_stops),
     ministry_stops_with_route_weekdays:sum(a=>a.ministry_diagrams.stops_with_route_weekdays),
     ministry_stops_with_individual_timetables:sum(a=>a.ministry_diagrams.stops_with_individual_timetables),
+    ministry_table_routes:sum(a=>a.ministry_route_tables.routes),
+    ministry_table_stops:sum(a=>a.ministry_route_tables.stops),
     ministry_published_stop_cards:sum(a=>a.ministry_published_stop_cards),
     ministry_stop_card_previews:sum(a=>a.ministry_stop_card_previews),
     published_street_path_variants:sum(a=>a.published_street_paths.variants),

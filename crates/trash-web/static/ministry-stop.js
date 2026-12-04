@@ -13,6 +13,18 @@ export function ministryVisitUrl(area, diagram, card, date, stream, days, distri
   return route("trucks", {area, stop:"ministry-" + diagram + "-" + card, district, date, stream, days});
 }
 
+async function selectedCard(cards, id) {
+  const index = cards.findIndex(card => card[3] === id);
+  const alias = /^row-([1-9][0-9]*)-([0-9a-f]{12})$/.exec(id);
+  if (index !== -1 || !alias) return index;
+  // The route may have acquired its first diagram since a table row was shared.
+  const current = cards.findIndex(card => card[0] === Number(alias[1]));
+  if (current < 0) return -1;
+  const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(cards[current][1])));
+  const tag = [...digest.slice(0,6)].map(b => b.toString(16).padStart(2,"0")).join("");
+  return tag === alias[2] ? current : -1;
+}
+
 const dayNames = "一二三四五六日";
 const timeRange = /^((?:[01][0-9]|2[0-3]):[0-5][0-9])(?:\s*[-~～–]\s*((?:[01][0-9]|2[0-3]):[0-5][0-9]))?$/;
 
@@ -60,19 +72,21 @@ export function showMinistryStop(container, guide, area, selection) {
   const panel = container.firstElementChild;
   async function load() {
     try {
-      const parts = /^ministry-([0-9]{1,16})-([0-9]{1,16})$/.exec(stop);
+      const parts = /^ministry-([0-9]{1,16})-([0-9]{1,16}|row-[1-9][0-9]{0,8}-[0-9a-f]{12})$/.exec(stop);
       const entries = parts && await loadPlaceSnapshot("ministry-routes-" + area.id);
       if (disposed) return;
       const record = entries?.find(r => r[4] === parts[1]);
       const cards = record?.[6] || [];
-      const index = cards.findIndex(c => c[3] === parts[2]);
+      const index = parts ? await selectedCard(cards, parts[2]) : -1;
+      if (disposed) return;
       if (index < 0) {
         panel.innerHTML = `<p>${back}</p><p role="status">${t("目前的目錄找不到這個站點。", "This stop is missing from the current directory.")}</p>`;
         return;
       }
-      const [district, , code, name, dbid, , , diagramChecked] = record;
+      const [district, , code, name, dbid, , , diagramChecked, , table] = record;
       const directory = guide.ministry_route_directory;
       const diagramUrl = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEPIC&dbid=" + dbid;
+      const tableUrl = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=" + dbid;
       const [sequence, address, at, card, info = {}] = cards[index];
       const link = (id, d = date, material = stream) => ministryVisitUrl(area.id, dbid, id, d, material, days, district);
       const calendar = guide.calendars[area.id];
@@ -87,14 +101,15 @@ export function showMinistryStop(container, guide, area, selection) {
       const selectedDays = daysByMaterial?.[stream];
       const outsideSchedule = Array.isArray(selectedDays) && !selectedDays.includes(serviceDay);
       const window = ministryMaterialWindow(material, serviceDay);
-      const timeLabel = window ? t("所選類別的預定收運時間", "Scheduled time for this material") : t("環境部路線圖所列時間", "Time on the Ministry route diagram");
+      const timeLabel = window ? t("所選類別的預定收運時間", "Scheduled time for this material") : table ?
+        t("路線班表所列時間", "Time on the route timetable") : t("環境部路線圖所列時間", "Time on the Ministry route diagram");
       const timeText = window ? [...new Set(window)].join("–") : at || t("未列", "Unlisted");
       const timing = notice ? `<p class="pickup-time"><span>${t("收運異動", "Service change")}</span><strong>${esc(local(notice.note))}</strong><a href="${url(notice.source_url)}">${t("官方公告", "Official notice")}</a></p>` :
         info.prefer_local || info.variants?.length ? `<p>${t("此站另有地方主管機關更新或補充的時間，請見地方班表。", "The local timetable has a revised or qualified time for this stop.")}</p>` :
         (outsideSchedule ? `<p>${t("班表未列所選日期的這類收運。", "This material is outside the published schedule for the selected day.")}</p>` :
         `<p class="pickup-time"><span>${timeLabel}</span><strong>${esc(timeText)}</strong><span data-ministry-countdown hidden></span></p>`) +
         (daysByMaterial ? `<div class="pickup-materials">${buttons}</div>${materialTable(daysByMaterial, info.materials, stream)}` :
-          `<p class="meta" data-diagram-only>${t("路線圖只列站序與時間。本站尚未核對這一站各類垃圾的收運日，請至官方站點班表確認所選日期。", "The diagram lists the stop order and time. Material-specific collection days are unverified here. Check the official stop timetable for service on the selected date.")}</p>`);
+          `<p class="meta" data-diagram-only>${table ? t("請至官方路線班表確認所選日期的收運類型。", "Check the official route timetable for materials collected on the selected day.") : t("路線圖只列站序與時間。本站尚未核對這一站各類垃圾的收運日，請至官方站點班表確認所選日期。", "The diagram lists the stop order and time. Material-specific collection days are unverified here. Check the official stop timetable for service on the selected date.")}</p>`);
       const operator = area.operator_services?.find(s => s.districts.includes(district));
       const tracker = operator?.url || area.tracker_url;
       const trackerLabel = operator ? t(operator.zh, operator.en) : t("地方清運查詢", "Local collection lookup");
@@ -110,14 +125,14 @@ export function showMinistryStop(container, guide, area, selection) {
         <label>${t("收運日期（臺灣時間）", "Service date (Taiwan time)")} <input data-preview-date type="date" value="${esc(date)}"></label> ${weekdayLabel(weekday(date))}
         ${timing}
         ${localVisits ? `<p>${localVisits}</p>` : ""}
-        <p><a data-ministry-source href="${ministryStopCard(card)}">${t("本站各類收運官方班表", "Official timetable for this stop")} ↗</a> · <a data-operator-lookup href="${url(tracker)}">${esc(trackerLabel)} ↗</a></p>
+        <p><a data-ministry-source href="${table ? esc(tableUrl) : ministryStopCard(card)}">${table ? t("官方路線班表", "Official route timetable") : t("本站各類收運官方班表", "Official timetable for this stop")} ↗</a> · <a data-operator-lookup href="${url(tracker)}">${esc(trackerLabel)} ↗</a></p>
         ${date === today() && !notice ? pickupTrackerLinks(guide, area, district, tracker) : ""}
         <nav aria-label="${t("班表站序", "Timetable stop order")}">${neighbours.join(" · ")}</nav>
         <p class="source-line">${t("環境部及地方清潔隊", "Ministry of Environment and local cleaning teams")} ·
-          <a data-diagram-source href="${esc(diagramUrl)}">${t("官方路線圖", "Official route diagram")}</a> ·
-          ${t("路線圖核對日期", "Route diagram checked")} <time>${esc(diagramChecked || directory.stop_cards_reviewed)}</time>
+          ${table ? t("路線班表核對日期", "Route timetable checked") : `<a data-diagram-source href="${esc(diagramUrl)}">${t("官方路線圖", "Official route diagram")}</a> · ${t("路線圖核對日期", "Route diagram checked")}`} <time>${esc(diagramChecked || directory.stop_cards_reviewed)}</time>
+          ${table && table.pages < table.total_pages ? t(` · 已收錄 ${table.total_pages} 頁中的 ${table.pages} 頁`, ` · ${table.pages} of ${table.total_pages} timetable pages available here`) : ""}
           ${info.materials ? ` · ${t("各類收運班表核對日期", "Material timetable checked")} <time>${esc(info.materials_reviewed || directory.stop_cards_reviewed)}</time>` :
-            routeDays ? ` · <a data-material-days-source href="${url(routeDays.source)}">${t("各類收運日來源", "Source for collection days")}</a>
+            routeDays && !table ? ` · <a data-material-days-source href="${url(routeDays.source)}">${t("各類收運日來源", "Source for collection days")}</a>
               ${t("核對日期", "checked")} <time>${esc(routeDays.checked)}</time>` : ""} ·
           <a href="${url(directory.terms)}">CC BY 4.0</a></p>`;
       const countdown = panel.querySelector("[data-ministry-countdown]");
