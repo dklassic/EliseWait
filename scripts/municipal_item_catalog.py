@@ -132,8 +132,13 @@ def distinct_labels(variants, lang):
         guidance = [" ".join(variants[i][0][0]["instructions"][lang].split()) for i in indexes]
         excerpt_limit = 80 if english else 38
         excerpts = [v if len(v) <= excerpt_limit else v[:excerpt_limit - 1] + "…" for v in guidance]
-        choices = [categories, excerpts]
-        suffixes = next((xs for xs in choices if all(xs) and len(set(xs)) == len(xs)), None)
+        # Avoid assigning a long repeated product title or two visually identical
+        # snippets as the distinguishing text on the buttons.
+        title = search_key(labels[indexes[0]]).replace(" ", "")[:8]
+        repeat_title = any(search_key(text).replace(" ", "").startswith(title) for text in excerpts)
+        choices = [categories] if repeat_title else [categories, excerpts]
+        suffixes = next((xs for xs in choices if all(xs) and
+                         len({"".join(search_key(x).split()) for x in xs}) == len(xs)), None)
         for number, i in enumerate(indexes, 1):
             suffix = suffixes[number - 1] if suffixes else (
                 f"City entry {number}" if english else f"市府條目 {number}")
@@ -143,16 +148,19 @@ def distinct_labels(variants, lang):
 
 def municipal_variants(groups):
     result = []
+    def scope(rule):
+        return rule.get("district", ""), rule.get("village", "")
+
     for entries in groups.values():
         unique = {}
         for rules, row in entries:
-            ordered = sorted(rules, key=lambda r: (r.get("district", ""), r.get("village", "")))
+            ordered = sorted(rules, key=scope)
             signature = variant_signature(ordered, row)
             prior = unique.get(signature)
             if prior is None:
-                unique[signature] = (ordered, row)
+                unique[signature] = (rules, row)
             else:
-                for target, other in zip(prior[0], ordered, strict=True):
+                for target, other in zip(sorted(prior[0], key=scope), ordered, strict=True):
                     merge_evidence(target, other)
         variants = list(unique.values())
         zh = distinct_labels(variants, LANG)
