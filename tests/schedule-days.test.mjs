@@ -4,6 +4,7 @@ import test from "node:test";
 import { calendarMonths, calendarRange, dayPlan, selectedDate } from "../crates/trash-web/static/collection-days.js";
 import { today, weekday } from "../crates/trash-web/static/common.js";
 import { eligible } from "../crates/trash-web/static/places.js";
+import { trackerPickupTime } from "../crates/trash-web/static/stop-schedules.js";
 
 function loadCalendar(area) {
   const file = new URL("../data/calendars/" + area + ".toml", import.meta.url);
@@ -46,6 +47,13 @@ test("the Taiwan civil date rolls over at 16:00 UTC", t => {
   t.mock.timers.tick(1);
   assert.equal(today(), "2027-01-01");
   assert.equal(weekday(today()), 5);
+});
+
+test("tracker reminders use the Taiwan service date for after-midnight pickups", () => {
+  assert.equal(trackerPickupTime("2026-12-31", "23:55"), Date.parse("2026-12-31T15:55Z"));
+  assert.equal(trackerPickupTime("2026-12-31", "24:11"), Date.parse("2026-12-31T16:11Z"));
+  assert.equal(trackerPickupTime("2027-01-01", "00:11"), Date.parse("2026-12-31T16:11Z"));
+  assert.ok(Number.isNaN(trackerPickupTime("2026-12-31", "")));
 });
 
 const groups = [{ name: {en: "Paper"}, days: [1, 5], source_url: "recycling" }];

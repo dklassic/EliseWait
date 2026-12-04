@@ -20,7 +20,7 @@ import { sourceDates } from "./provenance.js";
 import * as gps from "./gps.js";
 import { districtCalendar } from "./collection-days.js";
 import { trackedLayer } from "./truck-map.js";
-import { distance, eligible, houseReferenceNote, loadPlaceSnapshot, mappedStopSegments, nearestScheduledWindow, pickupUrl, readSavedStops, setStopSaved, trackPickupLink, timetableQualifier, walkingDirections } from "./stop-schedules.js";
+import { distance, eligible, houseReferenceNote, loadPlaceSnapshot, mappedStopSegments, nearestScheduledWindow, pickupUrl, readSavedStops, setStopSaved, trackerPickupTime, trackPickupLink, timetableQualifier, walkingDirections } from "./stop-schedules.js";
 import { bindRouteDirectory } from "./route-directory.js";
 import { pickupServices } from "./pickup-services.js";
 import { canReadNewTaipeiRoute, reportedOnNewTaipeiLine, sameReviewedNewTaipeiRun } from "./new-taipei-live.js";
@@ -808,6 +808,7 @@ function clickPlace(e, p) {
         date: p.date,
         time: row.time,
         stop: row.id,
+        spot: row.addr || row.route || row.id,
         stream: p.stream,
         days: p.days,
       };
@@ -828,34 +829,28 @@ function clickPlace(e, p) {
 function checkReminders(p) {
   if (!p.snap || p.mode !== "stops" || document.hidden) return;
   const reminders = readLocal("reminders", {});
+  const now = Date.now();
+  const lead = 5 * 60_000;
   let changed = false;
   for (const [key, entry] of Object.entries(reminders)) {
-    if (entry.date < today()) {
-      delete reminders[key];
-      changed = true;
-      continue;
+    if (trackerPickupTime(entry.date, "00:00") > now + lead) continue;
+    if (entry.area !== p.area.id) {
+      if (trackerPickupTime(entry.date, entry.time) >= now) continue;
+    } else {
+      const row = p.snap.records.find((r) => r.id === entry.stop);
+      if (row && eligible(row, entry.date, entry.stream, entry.days, p.cal, p.reportedStreams)) {
+        const delta = trackerPickupTime(entry.date, row.time) - now;
+        if (delta > lead) continue;
+        if (delta >= 0) {
+          const status = $("reminder-state");
+          if (!status) continue;
+          status.textContent = `${t("收運提醒", "Pickup reminder")} · ${row.time} · ${row.addr}`;
+          status.setAttribute("role", "alert");
+        }
+      }
     }
-    if (entry.area !== p.area.id || entry.date !== today()) continue;
-    const row = p.snap.records.find((r) => r.id === entry.stop);
-    if (!row || !eligible(row, entry.date, entry.stream, entry.days, p.cal, p.reportedStreams)) {
-      delete reminders[key];
-      changed = true;
-      continue;
-    }
-    const delta =
-      Date.parse(entry.date + "T" + row.time + ":00+08:00") - Date.now();
-    if (delta < 0) {
-      delete reminders[key];
-      changed = true;
-      continue;
-    }
-    if (delta <= 300_000 && $("reminder-state")) {
-      $("reminder-state").textContent =
-        `${t("收運提醒", "Pickup reminder")} · ${row.time} · ${row.addr}`;
-      $("reminder-state").setAttribute("role", "alert");
-      delete reminders[key];
-      changed = true;
-    }
+    delete reminders[key];
+    changed = true;
   }
   if (changed) saveLocal("reminders", reminders);
 }

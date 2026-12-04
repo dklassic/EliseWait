@@ -60,7 +60,7 @@ async function audit() {
     const stored = key => JSON.parse(viewport.localStorage.getItem("tw-guide-" + key) || "{}");
     await waitFor(() => stored("stops")["taipei|" + target.id], "save from a marker");
     await popupAction("[data-remind]");
-    await waitFor(() => Object.values(stored("reminders")).some(r => r.stop === target.id && r.date === date),
+    await waitFor(() => Object.values(stored("reminders")).some(r => r.stop === target.id && r.date === date && r.spot === target.addr),
         "reminder from a marker");
     await popupAction("[data-route]");
     await waitFor(() => get("route-info").querySelector("ol li") && get("route-info").textContent.includes(target.addr),

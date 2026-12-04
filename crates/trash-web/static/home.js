@@ -12,7 +12,6 @@ import {
 } from "./common.js";
 
 import { sourceDates, sourceTitle } from "./provenance.js";
-import { bindWeeklyList } from "./pickup-reminders.js";
 import { renderHomeNearby } from "./home-nearby.js";
 import { savedHomePoint } from "./home-location.js";
 import { dayPlan } from "./collection-days.js";
@@ -138,13 +137,14 @@ export function renderHome(guide, area, date) {
      <div class="home-mast">
        <div><time id="home-date" datetime="${date}">${icon("calendar")} ${esc(dayText)}</time>
        <h1 id="home-title">${full ? t("今日全部收運站點", "All pickup stops today") : t("今日收運", "Today’s collection")}</h1></div>
-       ${navigation}
+       <div class="home-mast-actions">
+         <a id="home-reminders-link" href="${esc(route("reminders", context))}">${icon("bell")}${t("收運提醒", "Pickup reminders")}</a>
+         ${navigation}
+       </div>
      </div>
      ${full ? nearby : `<div class="home-overview">${showPickups ? nearby + summary : summary + nearby}</div>`}
      </section>
-     <section id="home-weekly-reminders" hidden></section>
      <nav class="home-links" aria-label="${t("清運服務", "Local services")}">
        <div id="home-services">${serviceCards(date)}</div></nav>`;
-  bindWeeklyList($("home-weekly-reminders"), () => renderHome(guide, area, date));
   if (showPickups) renderHomeNearby($("home-nearby-results"), guide, area, date, point, full);
 }

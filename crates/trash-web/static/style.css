@@ -961,6 +961,15 @@ section[hidden] {
   font-weight: 650;
   text-underline-offset: 4px;
 }
+.home-mast-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 20px;
+}
+.home-mast-actions a {
+  min-height: 44px;
+}
 .home-overview {
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);

@@ -24,10 +24,10 @@ function pushKey() {
   return keyRequest;
 }
 
-function records() {
+export function pickupReminders() {
   const entries = readLocal("pickup-push", {});
   for (const [key, entry] of Object.entries(entries)) {
-    if (!entry.weekly && entry.pickup * 1000 <= Date.now()) delete entries[key];
+    if (!entry || (!entry.weekly && entry.pickup * 1000 <= Date.now())) delete entries[key];
   }
   return entries;
 }
@@ -42,7 +42,7 @@ export function visitReminder(v, date) {
     route: [v.row.route, v.row.run].filter(Boolean).join(" · "), spot: v.row.addr || v.row.operator || v.row.route || v.row.id};
 }
 
-function savedFor(visit, all = records()) {
+function savedFor(visit, all = pickupReminders()) {
   return all[visit.weeklyId] ?? all[visit.id];
 }
 
@@ -188,6 +188,17 @@ async function post(path, data) {
   if (!response.ok) throw Error(t("無法儲存變更，請再試一次。", "Could not save the change. Try again."));
 }
 
+export async function cancelPushReminder(token) {
+  await post("/cancel", {token});
+  const all = pickupReminders();
+  for (const [id, entry] of Object.entries(all)) {
+    if (entry.token === token) delete all[id];
+  }
+  saveLocal("pickup-push", all);
+  if (Object.values(pickupReminders()).some(entry => entry.token === token))
+    throw Error(t("無法更新此瀏覽器儲存的提醒。", "Could not update this browser’s saved reminders."));
+}
+
 export function bindReminders(output, visits) {
   const supported = typeof Notification !== "undefined" && "PushManager" in window && "serviceWorker" in navigator;
   if (supported) void pushKey();
@@ -285,12 +296,8 @@ export function bindReminders(output, visits) {
     try {
       const entry = savedFor(visit);
       if (button.hasAttribute("data-cancel")) {
-        await post("/cancel", {token: entry.token});
-        const all = records();
-        delete all[id];
-        delete all[visit.weeklyId];
+        if (entry) await cancelPushReminder(entry.token);
         repeatDrafts.delete(id);
-        saveLocal("pickup-push", all);
         feedback.set(id, t("已取消提醒。", "Reminder cancelled."));
       } else {
         if (!supported) throw Error(t("此瀏覽器無法推播。iPhone 或 iPad 請從主畫面開啟本站。", "Push is unavailable here. On iPhone or iPad, open this app from the Home Screen."));
@@ -307,7 +314,7 @@ export function bindReminders(output, visits) {
         if (!reg?.active) throw Error(t("請重新載入後再試一次。", "Reload the page and try again."));
         const sub = await reg.pushManager.getSubscription() || await reg.pushManager.subscribe({userVisibleOnly: true, applicationServerKey: key});
         const token = entry?.token || crypto.randomUUID().replaceAll("-", "");
-        const all = records();
+        const all = pickupReminders();
         const detail = {token, pickup: visit.pickup, weekly, day: visit.day, time: visit.time, spot: visit.spot};
         if (!entry) {
           all[storageId] = detail;
@@ -316,7 +323,7 @@ export function bindReminders(output, visits) {
         if (savedFor(visit)?.token !== token) throw Error(t("請允許本站儲存提醒設定。", "Allow site storage to save this reminder."));
         await post("", {token, subscription: sub, pickup: visit.pickup, minutes, spot: visit.spot,
           english: state.lang === "en", weekly: weekly ? visit.rule : null});
-        const updated = records();
+        const updated = pickupReminders();
         delete updated[visit.weeklyId];
         delete updated[id];
         updated[storageId] = {...detail, minutes};
@@ -327,40 +334,9 @@ export function bindReminders(output, visits) {
       feedback.set(id, err.message || t("無法設定提醒。", "Could not set the reminder."));
     } finally {
       pending.delete(panel.id);
-      document.getElementById("home-weekly-reminders")?.dispatchEvent(new Event("refresh"));
+      document.getElementById("reminders-page")?.dispatchEvent(new Event("refresh"));
       const current = [...output.querySelectorAll("[data-reminder-id]")].find(el => el.dataset.reminderId === panel.id);
       if (current) redraw(current, panel, "[data-call]:checked");
     }
   };
-}
-
-export function bindWeeklyList(container, onCancel) {
-  function draw() {
-    const entries = Object.entries(records()).filter(([, r]) => r.weekly && r.minutes != null);
-    container.hidden = !entries.length;
-    container.innerHTML = entries.length ? `<h2>${t("每週收運提醒", "Weekly pickup reminders")}</h2><ul>${entries.map(([id,r]) =>
-      `<li>${esc(t("週", "") + weekdayLabel(r.day))} ${esc(r.time)} · ${esc(r.spot)} · ${t(`提前 ${r.minutes} 分鐘`, `${r.minutes} min before`)}
-        <button type="button" data-remove="${esc(id)}">${t("取消每週提醒", "Cancel weekly reminder")}</button><small role="status"></small></li>`
-    ).join("")}</ul>` : "";
-  }
-  container.addEventListener("refresh", draw);
-  container.onclick = async event => {
-    const button = event.target.closest("[data-remove]");
-    if (!button) return;
-    const id = button.dataset.remove;
-    const entry = records()[id];
-    if (!entry) return draw();
-    button.disabled = true;
-    try {
-      await post("/cancel", {token: entry.token});
-      const all = records();
-      delete all[id];
-      saveLocal("pickup-push", all);
-      onCancel();
-    } catch (err) {
-      button.disabled = false;
-      button.nextElementSibling.textContent = err.message;
-    }
-  };
-  draw();
 }

@@ -25,6 +25,7 @@ import { showLocationPicker } from "./location-picker.js";
 import { districtsForArea, locationBounds, lookupHomePosition, lookupPosition } from "./location-boundaries.js";
 import { districtNames } from "./collection-days.js";
 import { renderHome } from "./home.js";
+import { renderReminderList } from "./reminder-list.js";
 import { refreshSavedStopButtons } from "./home-nearby.js";
 import { setSourceRecords, showSourceDirectory, sourceDates } from "./provenance.js";
 import { matchedItemTags, municipalRules } from "./guide-rules.js";
@@ -51,6 +52,7 @@ const routeFields = [
 ];
 function context() {
   if (state.view === "home") return { district: state.district, pickups: readRoute().params.get("pickups") };
+  if (state.view === "reminders") return { district: state.district };
   if (state.view === "bulky") return { district: state.district, category: state.category };
   if (state.view === "clothing-bins") return { district: state.district, query: state.query };
   if (state.view === "schedule") return { district: state.district, date: state.date };
@@ -205,7 +207,7 @@ function showPicker(params) {
   $("location-title").focus();
 }
 
-let disposePreview;
+let disposeView;
 function applyRoute(event) {
   if (event?.type === "hashchange" && event.newURL !== location.href) return;
   const {path, params} = readRoute();
@@ -223,8 +225,8 @@ function applyRoute(event) {
     "en"
       ? "en"
       : zh;
-  state.view = ["sources", "bulky"].includes(path) || Object.hasOwn(views, path) ? path : "home";
-  if (state.view === "home" && !state.area) state.area = savedArea() || "taipei";
+  state.view = ["sources", "bulky", "reminders"].includes(path) || Object.hasOwn(views, path) ? path : "home";
+  if (["home", "reminders"].includes(state.view) && !state.area) state.area = savedArea() || "taipei";
   for (const key of routeFields) state[key] = params.get(key) || "";
   if (
     !/^\d{4}-\d{2}-\d{2}$/.test(state.date) ||
@@ -250,13 +252,14 @@ function applyRoute(event) {
     $("location-page").replaceChildren();
   }
   stopPlaces();
-  disposePreview?.();
-  disposePreview = undefined;
+  disposeView?.();
+  disposeView = undefined;
   clearTimeout(midnightTimer);
   const picking = editingPin || !state.area || params.get("location") === "choose";
   $("location-page").hidden = !picking;
   $("schedule-page").hidden = picking || state.view !== "schedule";
   $("home-page").hidden = picking || state.view !== "home";
+  $("reminders-page").hidden = picking || state.view !== "reminders";
   $("bulky-page").hidden = picking || state.view !== "bulky";
   $("guide").hidden = picking || state.view !== "guide";
   $("places").hidden = picking || !["bins", "clothing-bins", "trucks"].includes(state.view);
@@ -268,6 +271,7 @@ function applyRoute(event) {
   const pageName = editingPin ? t("住家位置", "Home location") : picking ? t("選擇所在地", "Choose your location")
     : state.view === "sources" ? t("資料來源與授權", "Sources & licenses")
     : state.view === "bulky" ? t("大型廢棄物", "Bulky waste pickup")
+    : state.view === "reminders" ? t("收運提醒", "Pickup reminders")
     : state.view === "trucks" && state.stop ? t("收運班次", "Pickup preview")
     : t(...views[state.view]);
   document.title = [pageName, state.area && areaName(city()), t("愛麗絲，小等一下！", "Elise, Wait!")].filter(Boolean).join(" · ");
@@ -282,9 +286,10 @@ function applyRoute(event) {
   $("credit-link").textContent = t("資料來源與授權", "Sources & licenses");
   $("credit-link").href = route("sources", {district: state.district});
   if (["home", "guide", "schedule"].includes(state.view)) showDatedView();
+  else if (state.view === "reminders") disposeView = renderReminderList($("reminders-page"), guide.areas);
   else if (state.view === "bulky") showBulky(guide, city());
   else if (state.view === "sources") renderCredits();
-  else if (state.view === "trucks" && state.stop) disposePreview = showStopPreview($("places"), guide, city(), {...state});
+  else if (state.view === "trucks" && state.stop) disposeView = showStopPreview($("places"), guide, city(), {...state});
   else showPlaces(guide, city());
   renderHeader();
   if (previousView !== state.view || (state.view === "trucks" && state.stop)) window.scrollTo(0, 0);
@@ -317,6 +322,8 @@ function showDatedView() {
   midnightTimer = setTimeout(showDatedView, Math.max(1, midnight - Date.now() + 50));
 }
 function checkServiceDate() {
+  if (!disposePicker && !document.hidden && state.view === "reminders")
+    $("reminders-page").dispatchEvent(new Event("refresh"));
   if (!disposePicker && !document.hidden && ["home", "guide", "schedule"].includes(state.view) && today() !== renderedToday)
     showDatedView();
 }
@@ -871,6 +878,8 @@ async function boot() {
     $("content").focus();
   };
   window.addEventListener("storage", event => {
+    if (state.view === "reminders" && !disposePicker && ["tw-guide-pickup-push", "tw-guide-reminders", null].includes(event.key))
+      $("reminders-page").dispatchEvent(new Event("refresh"));
     if (state.view !== "home" || disposePicker) return;
     if (event.key === "tw-guide-stops" && $("nearby-back")) {
       refreshSavedStopButtons($("home-nearby-results"));

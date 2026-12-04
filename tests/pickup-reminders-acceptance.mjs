@@ -22,7 +22,7 @@ const check = (ok, message) => { if (!ok) throw Error(message); };
 async function until(predicate, label) {
     const deadline = performance.now() + 8000;
     while (!predicate()) {
-        if (performance.now() > deadline) throw Error(label + ": " + get("home-nearby-results")?.textContent);
+        if (performance.now() > deadline) throw Error(label + ": " + document.querySelector("main")?.innerText);
         await new Promise(resolve => setTimeout(resolve, 25));
     }
 }
@@ -33,8 +33,14 @@ async function audit() {
     await until(() => get("nearby-next")?.querySelector("[data-reminder-id]"), "pickup reminder");
     const controls = () => get("nearby-next").querySelector("[data-reminder-id]");
     const changes = [];
+    const cancellations = [];
+    let rejectCancellation = true;
     const originalFetch = window.fetch;
     window.fetch = async (url, options) => {
+        if (String(url).endsWith("api/reminders/cancel")) {
+            cancellations.push(JSON.parse(options.body).token);
+            return new Response(null, {status: rejectCancellation ? 503 : 204});
+        }
         if (String(url).includes("api/reminders")) {
             if (options?.body) changes.push(JSON.parse(options.body));
             return Response.json({key:"AQ"});
@@ -127,13 +133,76 @@ async function audit() {
     await until(() => changes.length === 2 && !controls().querySelector("[data-cancel]").disabled, "updated lead time");
     check(changes[1].token === changes[0].token && changes[1].minutes === 17, "custom update duplicated the reminder");
     check(changes[0].weekly === null && changes[1].weekly?.stop === "morning" && changes[1].weekly.area === "taipei", "wrong weekly rule");
-    const list = get("home-weekly-reminders");
+    controls().querySelectorAll("[data-call]")[1].click();
+    setLead("0");
+    field("[data-enable]").click();
+    await until(() => field("[data-cancel]") && changes.length === 3, "another one-time pickup");
+    check(changes[2].weekly === null && changes[2].minutes === 0 && changes[2].token !== changes[0].token,
+        "a second one-time visit should have its own reminder");
     check(changes.every(change => change.english === english), "wrong notification language");
-    check(list.textContent.includes(english ? "Th" : "四") && list.textContent.includes("00:07") &&
-        list.textContent.includes(english ? "17 min" : "17 分鐘"), "missing weekly settings");
-    list.querySelector("[data-remove]").click();
-    await until(() => get("home-weekly-reminders").hidden, "recurring reminder cancellation");
-    check(changes[2].token === changes[0].token, "cancel targeted a different visit");
+
+    // Existing tracker alerts can predate stored spot names and belong to another city.
+    const tracker = {area:"kaohsiung", stop:"legacy-stop", date:"2026-12-10", time:"18:45", days:"", stream:""};
+    const trackerKey = [tracker.area, tracker.date, tracker.stop].join("|");
+    const stored = key => JSON.parse(localStorage.getItem("tw-guide-" + key));
+    localStorage.setItem("tw-guide-reminders", JSON.stringify({
+        "taipei|2026-12-07|past": {...tracker, area:"taipei", stop:"past", date:"2026-12-07", time:"11:11"},
+    }));
+    const previous = stored("pickup-push");
+    // A weekly reminder keeps the original pickup timestamp as later weeks pass.
+    Object.values(previous).find(r => r.weekly).pickup -= 7 * 24 * 3600;
+    const once = Object.values(previous).find(r => r.token === changes[2].token);
+    localStorage.setItem("tw-guide-pickup-push", JSON.stringify({
+        ...previous,
+        expired: {...once, token:"expired-token", spot:"Expired visit", pickup:(instant - 60000) / 1000},
+        provisional: {...once, token:"provisional-token", spot:"Unconfirmed setting", minutes:null},
+    }));
+    localStorage.removeItem("tw-guide-home-point");
+    window.dispatchEvent(new StorageEvent("storage", {key:"tw-guide-home-point"}));
+    const link = get("home-reminders-link");
+    check(link && link.getBoundingClientRect().width > 0 && link.querySelector("svg") &&
+        (link.getAttribute("aria-label") || link.textContent).trim(), "missing accessible homepage bell link");
+    link.click();
+    await until(() => location.hash.startsWith("#reminders?") && get("reminders-page")?.querySelector("[data-remove]"), "open reminder list");
+    const list = get("reminders-page");
+    const rows = () => [...list.querySelectorAll("li")].filter(li => li.querySelector("[data-remove]"));
+    const rowAt = time => rows().find(li => li.innerText.includes(time));
+    const weekly = () => rowAt("00:07");
+    check(rows().length === 2 && weekly() && rowAt("20:30"), "missing saved push reminders");
+    // Write in another same-origin document to trigger a native storage event.
+    const frame = document.createElement("iframe");
+    frame.hidden = true;
+    document.body.append(frame);
+    frame.contentWindow.localStorage.setItem("tw-guide-reminders", JSON.stringify({...stored("reminders"), [trackerKey]:tracker}));
+    await until(() => rowAt("18:45"), "refresh after a tracker reminder is saved in another tab");
+    frame.remove();
+    check(rows().length === 3 && weekly() && rowAt("20:30") && rowAt("18:45"), "expected three active reminders across both stores");
+    check(rowAt("18:45").innerText.includes(tracker.stop), "missing location for an older tracker reminder");
+    check(!list.innerText.includes("Expired visit") && !list.innerText.includes("Unconfirmed setting") &&
+        !list.innerText.includes("11:11"), "expired or unconfirmed reminders are listed");
+    check(weekly().innerText.includes(english ? "Th" : "四") && weekly().innerText.includes(english ? "17 min" : "17 分鐘"),
+        "missing weekly reminder schedule");
+
+    const removeAt = time => rowAt(time).querySelector("[data-remove]").click();
+    weekly().querySelector("[data-remove]").focus();
+    removeAt("00:07");
+    await until(() => cancellations.length === 1 && weekly().querySelector("[data-remove]").getAttribute("aria-disabled") !== "true" &&
+        weekly().querySelector("[role=status]")?.innerText.trim(), "retryable cancellation error");
+    check(document.activeElement === weekly().querySelector("[data-remove]"), "failed cancellation lost keyboard focus");
+    check(Object.values(stored("pickup-push")).some(r => r.token === changes[0].token), "failed cancellation erased a reminder");
+    rejectCancellation = false;
+    removeAt("00:07");
+    await until(() => !weekly(), "cancel weekly reminder");
+    check(rowAt("20:30").contains(document.activeElement), "keyboard focus did not move to the remaining reminder");
+    removeAt("18:45");
+    await until(() => !rowAt("18:45"), "cancel tracker alert");
+    check(!(trackerKey in stored("reminders")) && cancellations.length === 2, "tracker cancellation should update local storage only");
+    removeAt("20:30");
+    await until(() => rows().length === 0, "cancel one-time reminder");
+    check(cancellations.join() === [changes[0].token, changes[0].token, changes[2].token].join(), "wrong cancellation tokens");
+    check((english ? /no .*reminder/i : /尚未|目前沒有|沒有/).test(list.innerText), "missing empty reminder list message");
+    list.querySelector("a[href^='#home']").click();
+    await until(() => get("home-reminders-link")?.getBoundingClientRect().width > 0, "return to homepage");
     window.fetch = originalFetch;
     return {changes:changes.length};
 }

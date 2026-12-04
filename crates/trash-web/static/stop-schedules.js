@@ -13,6 +13,11 @@ export function pickupCountdown(delay) {
 export const timetableMinute = value => /^(?:[01]\d|2[0-4]):[0-5]\d$/.test(value || "") ?
     Number(value.slice(0, 2)) * 60 + Number(value.slice(3)) : NaN;
 
+// Municipal timetables use 24:xx for pickups after the service day's midnight.
+export function trackerPickupTime(date, time) {
+  return Date.parse(date + "T00:00:00+08:00") + timetableMinute(time) * 60_000;
+}
+
 export function relativeWindow(start, end, currentMinute, forecast = false) {
   if (currentMinute < 0) return "";
   const first = timetableMinute(start) - currentMinute, last = timetableMinute(end || start) - currentMinute;

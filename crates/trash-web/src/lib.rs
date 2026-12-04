@@ -55,6 +55,7 @@ pub fn mount() {
             <main class="wrap" id="content" tabindex="-1">
                 <div id="location-page" hidden></div>
                 <div id="home-page" hidden></div>
+                <section id="reminders-page" hidden></section>
                 <div id="bulky-page" hidden></div>
                 <div id="schedule-page" hidden></div>
                 <div id="guide" hidden>
