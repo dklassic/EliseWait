@@ -60,7 +60,7 @@
     "chiayi-city": {
       "name": "嘉義市政府環境保護局",
       "url": "https://epb.chiayi.gov.tw/",
-      "next_input": "Verify authorization for hosted access and link the five-minute GPS reports to stable dated route/stop assignments for the city app."
+      "next_input": "Match additional scheduled visits to the city’s five-minute fleet reports using verified street references, service numbers and current vehicle assignments."
     },
     "chiayi-county": {
       "name": "嘉義縣環境保護局",

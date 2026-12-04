@@ -1,7 +1,7 @@
 import { areaName, esc, exception, icon, local, route, t, today, url, weekday, weekdayLabel } from "./common.js";
 import { pickupTrackerLinks } from "./pickup-services.js";
 import { districtCalendar } from "./collection-days.js";
-import { eligible, houseReferenceNote, loadPlaceSnapshot, mappedStopSegments, pickupUrl, timetableQualifier, walkingDirections } from "./stop-schedules.js";
+import { eligible, houseReferenceNote, loadPlaceSnapshot, mappedStopSegments, pickupUrl, relativeWindow, timetableMinute, timetableQualifier, walkingDirections } from "./stop-schedules.js";
 import { recentPositions } from "./run-observations.js";
 import { wasteLabel } from "./waste-types.js";
 import { chiayiVisit, watchChiayiVisit } from "./chiayi-live.js";
@@ -13,6 +13,8 @@ import { tainanTrip, watchTainanVisit } from "./tainan-live.js";
 const materials = ["general", "recycling", "food"];
 const hasPoint = row => Number.isFinite(row.lat) && Number.isFinite(row.lon);
 const windowOf = (start, end) => start && end && start !== end ? start + "–" + end : start || "—";
+const relativeClock = (start, end, kind) =>
+  `<small data-relative-window="${kind}" data-start="${esc(start)}" data-end="${esc(end || start)}" hidden></small>`;
 const localTime = ms => new Intl.DateTimeFormat("en-GB", {
   timeZone: "Asia/Taipei", hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23",
 }).format(ms);
@@ -125,7 +127,7 @@ export function stopMatches(row, selection) {
 }
 
 export function showStopPreview(container, guide, area, selection) {
-  let disposed = false, stopMap, stopLive, midnight, windowEndTimer, selectedRow;
+  let disposed = false, stopMap, stopLive, midnight, windowEndTimer, updateClock, selectedRow;
   const {date, days} = selection;
   const locationName = esc(areaName(area));
   const back = `<a href="${esc(route("trucks", {area: area.id, district: selection.district, date, stream: selection.stream, days}))}">${t("返回垃圾車地圖", "Back to truck map")}</a>`;
@@ -141,6 +143,7 @@ export function showStopPreview(container, guide, area, selection) {
     stopLive = undefined;
     clearTimeout(midnight);
     clearTimeout(windowEndTimer);
+    updateClock = undefined;
     stopMap?.close?.();
     stopMap = undefined;
   }
@@ -218,7 +221,7 @@ export function showStopPreview(container, guide, area, selection) {
     const title = notice ? t("收運異動", "Service change") : qualifier || (scheduled ? (segment ? t("預定行經", "Scheduled passage") :
       t("預定收運", "Scheduled pickup")) : t("班表所列時間", "Timetable window"));
     const timetable = `<div class="pickup-time"><span>${title}</span>${notice ? `<strong>${esc(local(notice.note))}</strong><a href="${url(notice.source_url)}">${t("官方公告", "Service notice")}</a>` :
-      `<strong>${esc(schedule)}</strong>${available ? `<small>${available}</small>` : ""}`}</div>`;
+      `<strong>${esc(schedule)}</strong>${scheduled ? relativeClock(timedVisit.time, timedVisit.end_time, "schedule") : ""}${available ? `<small>${available}</small>` : ""}`}</div>`;
     const options = choices.map(key => `<a class="button" href="${esc(pickupUrl(area.id, row, date, key, days))}" ${key === stream ? 'aria-current="true"' : ""}>${wasteLabel(key)}</a>`).join("");
     const sources = new Map([[snapshot.catalog, snapshot.title || t("站點班表", "Stop timetable")]]);
     if (chiayi) sources.set(chiayi.stop.source_url, t("市府路段門牌資料", "City house numbers on this street"));
@@ -278,17 +281,27 @@ export function showStopPreview(container, guide, area, selection) {
       }).catch(() => {}); // Keep the timetable when this optional geometry is unavailable offline.
     }
     const elapsed = panel.querySelector("[data-preview-elapsed]");
-    if (scheduled && !notice && /^(?:[01]\d|2[0-4]):[0-5]\d$/.test(timedVisit.end_time || timedVisit.time)) {
-      const [hour, minute] = (timedVisit.end_time || timedVisit.time).split(":").map(Number);
-      const delay = Date.parse(date + "T00:00:00+08:00") + (hour * 60 + minute + 1) * 60000 - Date.now();
-      const showElapsed = () => {
-        elapsed.hidden = false;
-        elapsed.textContent = segment ? t("已過班表時間，實際行經情況待確認。", "The scheduled time has passed. Actual passage is unconfirmed.") :
-          t("已過班表時間，實際抵達情況待確認。", "The scheduled time has passed. Actual arrival is unconfirmed.");
-      };
-      if (delay <= 0) showElapsed();
-      else if (delay <= 86400000) windowEndTimer = setTimeout(showElapsed, delay);
-    }
+    const midnightTaipei = Date.parse(date + "T00:00:00+08:00");
+    updateClock = () => {
+      clearTimeout(windowEndTimer);
+      if (disposed || document.hidden || !scheduled || notice) return;
+      const now = Date.now(), currentMinute = Math.floor((now - midnightTaipei) / 60000);
+      elapsed.hidden = true;
+      let ticking = false;
+      for (const element of panel.querySelectorAll("[data-relative-window]")) {
+        const {start, end, relativeWindow: kind} = element.dataset;
+        const message = relativeWindow(start, end, currentMinute, kind !== "schedule");
+        element.hidden = !message;
+        element.textContent = message;
+        ticking ||= !element.hidden;
+        if (kind === "schedule" && currentMinute > timetableMinute(end)) {
+          elapsed.hidden = false;
+          elapsed.textContent = segment ? t("已過班表時間，實際行經情況待確認。", "The scheduled time has passed. Actual passage is unconfirmed.") :
+            t("已過班表時間，實際抵達情況待確認。", "The scheduled time has passed. Actual arrival is unconfirmed.");
+        }
+      }
+      if (ticking) windowEndTimer = setTimeout(updateClock, 60000 - now % 60000 + 20);
+    };
     const offline = t("目前離線，顯示已載入的班表。", "Offline. Showing the downloaded timetable.");
     const noPosition = t("這個班次目前沒有已確認的即時位置。", "No verified live position for this pickup.");
     const orderedRows = new Map([...panel.querySelectorAll("[data-visit-id]")].map(li => [li.dataset.visitId, li]));
@@ -322,9 +335,9 @@ export function showStopPreview(container, guide, area, selection) {
           current.append(label);
         }
       }
-      const cityTime = estimate ? `<div class="pickup-time city-estimate"><span>${t("市府預估抵達", "City arrival estimate")}</span><strong>${esc(windowOf(estimate.start, estimate.end))}</strong><small>${t("擷取時間", "Retrieved")} ${esc(localTime(estimate.received))} · <a href="${url(guide.live[area.arrivals_source]?.catalog)}">${t("市府預估資料", "City estimate source")}</a></small><small>${t("市府資料未附預估發布時間或班次日期。", "The city omits the prediction issue time and service date.")}</small></div>` : "";
+      const cityTime = estimate ? `<div class="pickup-time city-estimate"><span>${t("市府預估抵達", "City arrival estimate")}</span><strong>${esc(windowOf(estimate.start, estimate.end))}</strong>${relativeClock(estimate.start, estimate.end, "city")}<small>${t("擷取時間", "Retrieved")} ${esc(localTime(estimate.received))} · <a href="${url(guide.live[area.arrivals_source]?.catalog)}">${t("市府預估資料", "City estimate source")}</a></small><small>${t("市府資料未附預估發布時間或班次日期。", "The city omits the prediction issue time and service date.")}</small></div>` : "";
       const gpsTime = vehicle ? `<p>${icon("truck")} ${esc(vehicle.id)} · ${t("觀測時間", "GPS observation")} ${esc(localTime(vehicle.when))} · <a href="${url(guide.live[area.live_source || area.fallback_live_source]?.catalog)}">${t("市府車輛位置", "City GPS source")}</a></p>` : "";
-      const predicted = prediction ? `<div class="pickup-time app-estimate"><span>${t("本站預估抵達", "App-estimated arrival")}</span><strong>${esc(windowOf(prediction.start, prediction.end))}</strong><small>${t("依據車輛定位時間", "Based on GPS observation at")} ${esc(localTime(prediction.observed))}</small></div>` : "";
+      const predicted = prediction ? `<div class="pickup-time app-estimate"><span>${t("本站預估抵達", "App-estimated arrival")}</span><strong>${esc(windowOf(prediction.start, prediction.end))}</strong>${relativeClock(prediction.start, prediction.end, "prediction")}<small>${t("依據車輛定位時間", "Based on GPS observation at")} ${esc(localTime(prediction.observed))}</small></div>` : "";
       const position = nearStreet ? `<p>${t(`垃圾車最近回報的位置在 ${esc(nearStreet)} 附近。`,
         `The garbage truck was last reported near ${esc(nearStreet)}.`)}</p>` : Number.isFinite(addressDistance) ? `<p>${t(
         `此班表所列車輛最近一次定位距門牌位置約 ${addressDistance} 公尺。`,
@@ -340,6 +353,7 @@ export function showStopPreview(container, guide, area, selection) {
       const text = !navigator.onLine ? offline : notice || date !== today() ? "" :
         messages[info?.status] || (gpsTime ? "" : noPosition);
       live.innerHTML = cityTime + predicted + gpsTime + position + (text ? `<p class="meta">${text}</p>` : "");
+      updateClock();
     }
     refresh();
     if (onlinePilot) stopLive = watchGushanVisit({stop: row, routeStops: allStops, date, stream,
@@ -363,12 +377,15 @@ export function showStopPreview(container, guide, area, selection) {
     midnight = setTimeout(() => { if (!disposed) render(snapshot, row); }, (taiwanDay + 1) * 86400000 - 8 * 3600000 - now + 50);
   }
   function connectivity() { if (selectedRow && !disposed) void load(); }
+  const clockVisibility = () => updateClock?.();
+  document.addEventListener("visibilitychange", clockVisibility);
   window.addEventListener("offline", connectivity);
   window.addEventListener("online", connectivity);
   void load();
   return () => {
     disposed = true;
     resetLive();
+    document.removeEventListener("visibilitychange", clockVisibility);
     window.removeEventListener("offline", connectivity);
     window.removeEventListener("online", connectivity);
   };

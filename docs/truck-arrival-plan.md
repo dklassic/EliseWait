@@ -4,6 +4,8 @@
 
 ## Implementation status on 4 December 2026
 
+This rollout uses published sources only. Where local operators publish a resident map or app, the preview links directly to it. The operator inputs described below identify gaps for a future release.
+
 The release includes **110,922 scheduled visits in 22 jurisdictions**. An end-to-end Chrome check opened a published visit and its official lookup in every jurisdiction and checked 19 township-specific operator links. The 14 jurisdictions marked “Selected routes” below contribute 5,474 visits from 239 Ministry timetables, including windows reconciled with local operator publications. Forty-five of those routes contain a partial set of visits. Individual previews preserve the published sequence and link back to the original timetable. These samples cannot determine a district-wide day off. [Snapshot catalog](../data/snapshots/catalog.json) · [Nationwide browser check](../tests/nationwide-preview.test.mjs)
 
 The Gushan pilot covers **鼓山區-三-1**. Nine garbage and nine recycling estimates in a city response each matched a single scheduled visit. GPS progress requires fresh observations of the assigned truck moving through the verified stop order. The city omits a service date and issue time on its estimates, so the preview shows when it retrieved the data and limits their display around the scheduled run. The in-service and midnight checks use archived public feeds and the same matcher as the stop preview. [Gushan field review](gushan-service-review.md) App-generated estimates remain disabled until independent arrival observations meet the release criteria. [Run matching](../crates/trash-web/static/gushan-live.js) · [Arrival evaluation and release procedure](arrival-evaluation.md)
@@ -12,7 +14,7 @@ Kaohsiung’s Xiaogang garbage run adds 11 reviewed city-window stops to the nin
 
 ## What residents will see
 
-Open **追蹤這班車 / Track this pickup** from a home pickup, saved stop, timetable result or map pin. Carry the exact visit through to a shareable preview. The heading identifies the stop, service date, run and collection type. Keep a late pickup selected after its scheduled window ends. After the selected truck reports consecutive positions, the map marks up to four actual GPS fixes. “Recently reported truck positions” lists their device times and reported locations in the text view. The history is scoped to the open pickup and clears when a feed loses the assignment.
+Open **追蹤這班車 / Track this pickup** from a home pickup, saved stop, timetable result or map pin. Carry the exact visit through to a shareable preview. The heading identifies the stop, service date, run and collection type. Keep a late pickup selected after its scheduled window ends. After the selected truck reports consecutive positions, the map marks up to four actual GPS fixes. “Recently reported truck positions” lists their device times and reported locations in the text view. The history is scoped to the open pickup and clears when a feed loses the assignment. Each published timetable or estimate shows its own countdown to the selected window during the service day. The timetable countdown also works offline.
 
 | Available evidence for the selected visit | What to display |
 | --- | --- |

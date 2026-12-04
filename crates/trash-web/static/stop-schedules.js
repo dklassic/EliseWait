@@ -3,6 +3,25 @@ import { dayPlan, districtCalendar } from "./collection-days.js";
 
 const loaded = new Map();
 
+export function pickupCountdown(delay) {
+  if (delay <= 0) return t("目前為班表時段", "Within the scheduled window");
+  const hours = Math.floor(delay / 60), remainder = delay % 60;
+  return hours ? t(`還有 ${hours} 小時 ${remainder} 分鐘`, `in ${hours} h ${remainder} min`)
+    : t(`還有 ${delay} 分鐘`, `in ${delay} min`);
+}
+
+export const timetableMinute = value => /^(?:[01]\d|2[0-4]):[0-5]\d$/.test(value || "") ?
+    Number(value.slice(0, 2)) * 60 + Number(value.slice(3)) : NaN;
+
+export function relativeWindow(start, end, currentMinute, forecast = false) {
+  if (currentMinute < 0) return "";
+  const first = timetableMinute(start) - currentMinute, last = timetableMinute(end || start) - currentMinute;
+  if (!Number.isFinite(first) || !Number.isFinite(last) || last < first || last < 0) return "";
+  if (first <= 0) return forecast ? t("目前在預估時段內", "Within the estimated window") : pickupCountdown(0);
+  if (first < last && last <= 60) return t(`約 ${first}～${last} 分鐘後`, `in ${first}–${last} min`);
+  return pickupCountdown(first);
+}
+
 export function pickupUrl(area, row, date, stream = "", days = "") {
   return route("trucks", {area, district: row.district || "", date, stop: row.id, line: row.route_id,
     seq: row.sequence, at: row.time, addr: row.addr, stream: stream === "garbage" ? "general" : stream, days});

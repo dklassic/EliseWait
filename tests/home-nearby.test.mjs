@@ -3,7 +3,8 @@ import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 
-import { eligible } from "../crates/trash-web/static/stop-schedules.js";
+import { state, zh } from "../crates/trash-web/static/common.js";
+import { eligible, relativeWindow } from "../crates/trash-web/static/stop-schedules.js";
 import { nearbySources, nearbyVisits, selectUpcoming } from "../crates/trash-web/static/home-nearby.js";
 
 const city = {id: "local", schedule_source: "stops"};
@@ -27,6 +28,23 @@ test("the initial 50 m and custom radii include the exact edge and use unrounded
     ["same", "nearer", "further", "edge", "over", "custom-edge", "later"]);
   assert.deepEqual(nearbyVisits({}, [feed(rows)], date, home, 30).visits.map(v => v.row.id),
     ["same", "later"]);
+});
+
+test("relative windows honor service midnight, window endpoints, source type and language", t => {
+  const lang = state.lang;
+  t.after(() => { state.lang = lang; });
+  state.lang = "en";
+  assert.equal(relativeWindow("16:05", "16:08", 16 * 60), "in 5–8 min");
+  assert.equal(relativeWindow("16:05", "16:08", 16 * 60 + 8), "Within the scheduled window");
+  assert.equal(relativeWindow("16:05", "16:08", 16 * 60 + 8, true), "Within the estimated window");
+  assert.equal(relativeWindow("16:05", "16:08", 16 * 60 + 9), "");
+  assert.equal(relativeWindow("23:59", "24:04", 1442), "Within the scheduled window");
+  assert.equal(relativeWindow("24:01", undefined, 1439), "in 2 min");
+  assert.equal(relativeWindow("00:00", "01:00", -1), "");
+  assert.equal(relativeWindow("23:59", "00:04", 1438), "");
+  assert.equal(relativeWindow("n/a", "", 10), "");
+  state.lang = zh;
+  assert.equal(relativeWindow("16:05", "16:08", 16 * 60), "約 5～8 分鐘後");
 });
 
 test("the countdown rolls over and outer rings fill only vacant spots", () => {
