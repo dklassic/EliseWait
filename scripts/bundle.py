@@ -23,6 +23,7 @@ from municipal_item_catalog import build_municipal_overlay, load, name_index, sa
 from street_shapes import bundle_shapes
 from ministry_stop_cards import attach_cards, load_card_edition
 from ministry_route_weekdays import attach_weekdays, load_weekday_tables
+from ministry_repeated_weekdays import load_certified_tables
 from new_taipei_routes import apply_route_review
 
 stage = Path(sys.argv[1])
@@ -207,6 +208,7 @@ directory_source = next(s for s in sources["source"] if s["id"] == "national-rou
 if set(route_directory["areas"]) != area_ids or route_directory["source"] != directory_source["catalog"]:
     raise ValueError("National route directory and source registry differ")
 card_edition = load_card_edition(Path("data"), route_directory)
+repeated_weekdays = load_certified_tables(Path("data"), card_edition["routes"])
 directory_ids = set()
 for area in areas:
     rows = route_directory["areas"][area["id"]]
@@ -318,7 +320,9 @@ for area in areas:
         entries = route_directory["areas"][area["id"]]
         weekday_tables = load_weekday_tables(Path("data"), area["id"])
         attach_cards(area, entries, snapshot["records"], card_edition["routes"], weekday_tables)
-        attach_weekdays(entries, weekday_tables, snapshot["records"])
+        material_tables = {dbid:table for dbid,table in repeated_weekdays.items()
+                           if dbid not in weekday_tables or table["checked"] > weekday_tables[dbid]["checked"]}
+        attach_weekdays(entries, weekday_tables | material_tables, snapshot["records"])
         if pages := route_pages(cleanbus_review, area["id"], snapshot["records"]):
             area["cleanbus_routes"] = pages
         for service in area.get("official_status_routes", []):

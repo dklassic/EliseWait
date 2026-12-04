@@ -120,7 +120,8 @@ def attach_weekdays(entries, tables, visits=()):
         for stop in entry[6]:
             key = tuple(stop[:3])
             flags = rows.get(key)
-            if not flags or identities[key] != 1:
+            required = table.get("required_cards")
+            if not flags or identities[key] != 1 or (required is not None and required.get(key) != stop[3]):
                 continue
             info = stop[4] if len(stop) > 4 else {}
             if info.get("prefer_local") or "variants" in info or "materials" in info:
