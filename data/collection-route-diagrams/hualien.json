@@ -395,6 +395,9 @@
       [79,"海岸路645巷16號","21:08","7650604361"],
       [80,"南海十街142號","21:11","7550604373"],
       [81,"中山路三段953巷2號","21:30","7450604385"]]},
+    "6111479010":{"area":"花蓮縣","district":"吉安鄉","code":"U97310021","label":"仁安村/南海四街163巷口(牌樓西側)/仁里村/仁愛新城公園/私立立德幼兒園旁/KEU-6173","source":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEPIC&dbid=6111479010","sha256":"84052da574d6d26055024c1f946c30e86a7cb57fb4d84336e00332d23a8e533e","checked":"2026-12-04","stops":[
+      [2,"仁里村/仁愛新城公園旁/KEU-6173","15:30","7450604585"],
+      [3,"仁里村/私立立德幼兒園旁/KEU-6173","16:00","7350604597"]]},
     "6111479115":{"area":"花蓮縣","district":"光復鄉","code":"U97620002","label":"北區2線下午","source":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEPIC&dbid=6111479115","sha256":"4ad1e8ab14e044c1a8044d74aa498cd847fdaf3e10d3c99dc963823d1071ad32","checked":"2026-12-04","stops":[
       [1,"976台灣花蓮縣光復鄉佛祖街330號","16:45","7750606959"],
       [2,"976台灣花蓮縣光復鄉佛祖街221號","16:46","7650606961"],
@@ -700,6 +703,8 @@
       [101,"建國路二段41巷12號","20:51","7750603559"],
       [102,"北安街6號","20:55","7650603561"],
       [103,"華城路一段","21:14","7550603573"]]},
+    "6231479008":{"area":"花蓮縣","district":"吉安鄉","code":"U97310020","label":"仁和村/南海五街(靠知卡宣公園)/東昌村/東海十街與東海六街口/KEP-7710","source":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEPIC&dbid=6231479008","sha256":"165608377c9fa7beaca6e9b231241dace36b2974fd2717f4449742bfe5874e4d","checked":"2026-12-04","stops":[
+      [2,"東昌村/東海十街與東海六街口/KEP-7710","15:50","7650604561"]]},
     "6231479103":{"area":"花蓮縣","district":"光復鄉","code":"U97620005","label":"南區3線下午","source":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEPIC&dbid=6231479103","sha256":"471a721fc8ee87eea29dd052e28d8ba4d5b4216cb332faf59397f58c90dc1310","checked":"2026-12-04","stops":[
       [1,"976台灣花蓮縣光復鄉佛祖街330號","16:55","7450606080"],
       [2,"976台灣花蓮縣光復鄉成功街176巷","16:58","7350606092"],
@@ -849,6 +854,8 @@
       [34,"中山路→中山路571巷","19:40","7852220846"],
       [35,"中山路→商校街","19:45","7752220858"],
       [36,"中山路→建國路","19:55","7652220860"]]},
+    "6351478696":{"area":"花蓮縣","district":"花蓮市","code":"U97000014","label":"球崙二路80巷與球崙一路口","source":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEPIC&dbid=6351478696","sha256":"edae8861c077bb814c677d2a044c984e458cde61e0765de78f4ba8207ed94e46","checked":"2026-12-04","stops":[
+      [1,"球崙二路80巷與球崙一路口","15:40","7752219051"]]},
     "6351478791":{"area":"花蓮縣","district":"秀林鄉","code":"U97220005","label":"秀林鄉銅門文蘭線","source":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEPIC&dbid=6351478791","sha256":"32ec95cff01a3234f76b1b380f78c029822b72ff5aceae881bb959c40cd40f0d","checked":"2026-12-04","stops":[
       [1,"文蘭村重光部落","17:00","7250595906"],
       [2,"文蘭村米亞丸部落","17:30","7150595918"],
@@ -953,6 +960,10 @@
       [95,"南海七街25號","21:01","7050602523"],
       [96,"南海八街162號","21:07","7950602535"],
       [97,"光華五街","21:14","7850602547"]]},
+    "6351478991":{"area":"花蓮縣","district":"吉安鄉","code":"U97310019","label":"光華村/華工六路90巷籃球場/干城村/干城部落籃球場/南華村/吉安路五段與南華二街口/AAE-630","source":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEPIC&dbid=6351478991","sha256":"b11cdd4acc0c51c3e60cd05432838e17cc610ea5bc6dfe49d8c4544388bd179b","checked":"2026-12-04","stops":[
+      [1,"光華村/華工六路90巷籃球場/AAE-630","14:30","7850604547"],
+      [2,"干城村/吉安路六段206號(干城部落籃球場)/AAE-630","15:10","7050604523"],
+      [3,"南華村/吉安路五段與南華二街口/AAE-630","15:40","7950604535"]]},
     "6351479096":{"area":"花蓮縣","district":"光復鄉","code":"U97620007","label":"中區2線下午","source":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEPIC&dbid=6351479096","sha256":"f0e5b50674591adaea4d858236c1fca794d251ccc7e11f64d817f7bfe6e56cd1","checked":"2026-12-04","stops":[
       [1,"976台灣花蓮縣光復鄉佛祖街330號","16:46","7950605335"],
       [2,"976台灣花蓮縣光復鄉佛祖街16號","16:47","7850605347"],
@@ -1113,6 +1124,8 @@
       [29,"林政街口→和平路口","20:24","7452220484"],
       [30,"花蓮市立幼兒園→林政街","20:30","7352220496"],
       [31,"和平路→遠東百貨公司","20:45","7252220503"]]},
+    "6471478684":{"area":"花蓮縣","district":"花蓮市","code":"U97000013","label":"東興二街與民孝街口","source":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEPIC&dbid=6471478684","sha256":"4c953ac2e12440ebc60433f9755b03c9041097afe53466439e951fab30981319","checked":"2026-12-04","stops":[
+      [1,"東興二街與民孝街口","15:40","7852219049"]]},
     "6471478789":{"area":"花蓮縣","district":"秀林鄉","code":"U97220004","label":"秀林鄉水源佳民線","source":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEPIC&dbid=6471478789","sha256":"a59b5b9bcd4947c943558835d75607d6beb40a8af3f6b8b5ad553683082a4be3","checked":"2026-12-04","stops":[
       [1,"水源村小水源部落","17:00","7350595899"],
       [2,"水源村水源部落","17:20","7750595851"],
@@ -1221,6 +1234,10 @@
       [99,"華工六路62巷13號","21:13","7750601559"],
       [100,"華工六路58號","21:14","7650601561"],
       [101,"中山路三段953巷2號","21:45","7550601573"]]},
+    "6471478989":{"area":"花蓮縣","district":"吉安鄉","code":"U97310018","label":"永興村/全民住宅/吉興路三段159號前/稻香村/稻香國小門口/KEP-7712","source":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEPIC&dbid=6471478989","sha256":"9d4095a79a9acbcbfc6a2ddf56f9ee4b7e28b1586626c1b8945b4442d68796c4","checked":"2026-12-04","stops":[
+      [1,"永興村/全民住宅社區-警衛室前/KEP-7712","14:40","7250604509"],
+      [2,"永興村/吉興路三段159號/KEP-7712","15:20","7350604492"],
+      [3,"稻香村/稻香國小門口/KEP-7712","15:50","7150604511"]]},
     "6471479084":{"area":"花蓮縣","district":"鳳林鎮","code":"U97520004","label":"東區","source":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEPIC&dbid=6471479084","sha256":"cf18f2c66833a46b98d02d2a34a73aab8ba51eec8676164d37932ee312423dc4","checked":"2026-12-04","stops":[
       [1,"劍瑛橋頭雜貨店","17:30","7650605266"],
       [2,"山興里臭豆腐店","17:37","7550605278"],
@@ -1436,6 +1453,9 @@
       [68,"慶豐十三街136號","19:30","7850600547"],
       [69,"慶豐十二街151巷2號","19:32","7750600559"],
       [70,"慶豐十一街102號","19:34","7650600561"]]},
+    "6591478977":{"area":"花蓮縣","district":"吉安鄉","code":"U97310017","label":"南昌村/吉安火車站/宜昌村/南昌停車場/KEU-3150","source":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEPIC&dbid=6591478977","sha256":"321333bd8ca4c195fb7bbc7c40ac11aa89b3be9bdfc254c98dd925cd48d180e7","checked":"2026-12-04","stops":[
+      [1,"南昌村/吉安火車站/KEU-3150","15:30","7450604480"],
+      [2,"宜昌村/南昌停車場/KEU-3150","15:55","7550604478"]]},
     "6591479072":{"area":"花蓮縣","district":"鳳林鎮","code":"U97520003","label":"南區","source":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEPIC&dbid=6591479072","sha256":"2aa2122a8bf57b9ae034987aa082bb19c39a8336df82bf6d663d8975b557eb59","checked":"2026-12-04","stops":[
       [1,"中正路一段(平信路口)","17:15","7850605042"],
       [2,"民權路鳳林鎮立網球場","17:36","7750605054"],
@@ -1709,6 +1729,9 @@
       [43,"自立路二段40號","21:01","7850599849"],
       [44,"光華五街","21:34","7750599851"],
       [45,"中山路三段953巷2號","22:00","7650599863"]]},
+    "6611478965":{"area":"花蓮縣","district":"吉安鄉","code":"U97310016","label":"吉安村/吉昌一街/福興村/福興市場/KEP-7708","source":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEPIC&dbid=6611478965","sha256":"52c6e2da8da0e1182f89c39805fa2d35004f851c68f0ee98b54b4b95d1ed8342","checked":"2026-12-04","stops":[
+      [1,"吉安村/吉昌一街靠公所後方/KEP-7708","15:20","7750604454"],
+      [2,"福興村/福興市場/KEP-7708","15:50","7650604466"]]},
     "6611479060":{"area":"花蓮縣","district":"鳳林鎮","code":"U97520002","label":"市區","source":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEPIC&dbid=6611479060","sha256":"dd72429a34db5be396a4cce9d5542a9da7ac9cf99194d14d3d33523ff9ad9117","checked":"2026-12-04","stops":[
       [1,"中華市場","18:00","7450604985"],
       [2,"中正路統冠超市","18:25","7350604997"],
@@ -1953,6 +1976,8 @@
       [99,"全民街26號","20:43","7350599394"],
       [100,"光華五街","20:57","7250599401"],
       [101,"中山路三段953巷2號","21:11","7150599413"]]},
+    "6731478953":{"area":"花蓮縣","district":"吉安鄉","code":"U97300015","label":"慶豐村/慶南三街與慶豐九街口/吉安村/億福橋(吉興一街416號前)/KEU-3151","source":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEPIC&dbid=6731478953","sha256":"9b7af0447d16c5ddaa5b0043c887da6234f0e16b8010df73ee8d86e956c7a1d6","checked":"2026-12-04","stops":[
+      [2,"慶豐村/慶南三街與慶豐九街口/KEU-3151","15:50","7950604430"]]},
     "6731479058":{"area":"花蓮縣","district":"鳳林鎮","code":"U97520001","label":"北區","source":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEPIC&dbid=6731479058","sha256":"276b10b15b1d62c57ca1efa94d0a74a82b716691418c7ab10b36a3abf24f47f0","checked":"2026-12-04","stops":[
       [1,"大榮一路","17:58","7050604828"],
       [2,"大仁路23巷路口","17:58","7950604830"],
@@ -2196,6 +2221,9 @@
       [50,"和平路一段151巷1弄21號","20:51","7450598382"],
       [51,"光華五街","21:35","7350598394"],
       [52,"中山路三段953巷2號","22:14","7250598401"]]},
+    "6851478941":{"area":"花蓮縣","district":"吉安鄉","code":"U97310014","label":"永安村/榮安公園(靠明仁二街)/太昌村/太昌路610號/KEJ-2536","source":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEPIC&dbid=6851478941","sha256":"cabe7305c6decf0c7e90315249be10f7dd7a02d70e0a84ba40c4afa3842d765b","checked":"2026-12-04","stops":[
+      [1,"永安村/榮安公園(靠明仁二街)/KEJ-2536","15:20","7150604416"],
+      [2,"太昌村/太昌路610號對面/KEJ-2536","15:50","7050604428"]]},
     "6851479046":{"area":"花蓮縣","district":"壽豐鄉","code":"U97420006","label":"東區","source":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEPIC&dbid=6851479046","sha256":"411572a14abc170a15aebff2b4ac7f82bd0909f6f8bfac974a8222cefcc4cc9e","checked":"2026-12-04","stops":[
       [1,"雲山水","13:30","7750604759"],
       [2,"鹽寮村","14:30","7650604761"],
