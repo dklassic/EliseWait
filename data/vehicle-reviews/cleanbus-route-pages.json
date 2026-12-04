@@ -456,6 +456,66 @@
         "moenv-X88020007-17-0ec6263db8a5",
         "moenv-X88020007-18-990cd4ae84f7"
       ]
+    },
+    {
+      "area": "taitung",
+      "district": "臺東市",
+      "route": "V95020006",
+      "label": "KEF-6780",
+      "source_url": "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6591477777",
+      "url": "https://www.bstruck.hinet.net/Page/prediction_timeWin.aspx?run_id=1520&cid=22",
+      "provider_rows": 49,
+      "garbage_days": [
+        1,
+        2,
+        4,
+        5,
+        6
+      ],
+      "provider_positions": {
+        "moenv-V95020006-1-6d9e82dafcd0": 1,
+        "moenv-V95020006-3-b6a02782a32e": 19,
+        "moenv-V95020006-4-46ca84f5db7f": 22,
+        "moenv-V95020006-7-dc3cfdfc9aac": 46
+      },
+      "matched_names_sha256": "6a5608b831b77b5c17d60dbdb65d2cbbe6eb8461e2da9ad166adc9fbcd739de2",
+      "visits": [
+        "moenv-V95020006-1-6d9e82dafcd0",
+        "moenv-V95020006-3-b6a02782a32e",
+        "moenv-V95020006-4-46ca84f5db7f",
+        "moenv-V95020006-7-dc3cfdfc9aac"
+      ]
+    },
+    {
+      "area": "taitung",
+      "district": "臺東市",
+      "route": "V95020007",
+      "label": "KEL-3991",
+      "source_url": "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6471477789",
+      "url": "https://www.bstruck.hinet.net/Page/prediction_timeWin.aspx?run_id=1509&cid=22",
+      "provider_rows": 51,
+      "garbage_days": [
+        1,
+        2,
+        4,
+        5,
+        6
+      ],
+      "provider_positions": {
+        "moenv-V95020007-4-ee847b7d635a": 26,
+        "moenv-V95020007-5-c2e221bb10eb": 31,
+        "moenv-V95020007-6-66d7794c7cdd": 35,
+        "moenv-V95020007-7-353c6ed720ca": 43,
+        "moenv-V95020007-8-d4d3a2665a60": 48
+      },
+      "matched_names_sha256": "4fe27c595ae993bc1ac6a9fff84828b0367ee17db65573757739172cbc8cd5d4",
+      "visits": [
+        "moenv-V95020007-4-ee847b7d635a",
+        "moenv-V95020007-5-c2e221bb10eb",
+        "moenv-V95020007-6-66d7794c7cdd",
+        "moenv-V95020007-7-353c6ed720ca",
+        "moenv-V95020007-8-d4d3a2665a60"
+      ]
     }
   ]
 }

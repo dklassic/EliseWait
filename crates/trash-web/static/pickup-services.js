@@ -99,8 +99,9 @@ export function cleanbusRouteStatus(area, row, stream, date, currentDate) {
   const page = area.cleanbus_routes?.find(p => p.route === row.route_id && date >= p.checked && p.visits.includes(row.id));
   if (!page) return "";
   const label = t(`查看清運e點通「${page.label}」各站狀態`, `Check stops on 清運e點通 route ${page.label}`);
-  const instructions = t(`在清運點列表中找第 ${row.sequence} 站「${row.addr}」，查看業者當時顯示的狀態或時間。`,
-    `Find stop ${row.sequence}, “${row.addr}”, in the pickup list for the operator’s current status or time.`);
+  const position = page.provider_positions?.[row.id] ?? row.sequence;
+  const instructions = t(`在清運點列表中找第 ${position} 站「${row.addr}」，查看業者當時顯示的狀態或時間。`,
+    `Find stop ${position}, “${row.addr}”, in the pickup list for the operator’s current status or time.`);
   return `<div data-cleanbus-route><a class="button" href="${url(page.url)}">${esc(label)} ↗</a><p class="meta">${esc(instructions)}</p></div>`;
 }
 

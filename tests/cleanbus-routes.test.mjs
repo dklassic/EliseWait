@@ -9,7 +9,7 @@ const dates = ["2026-12-07","2026-12-08","2026-12-09","2026-12-10","2026-12-11",
 
 test("the public route links identify the exact numbered pickup in the local and operator timetables", () => {
   const coverage = json("dist/data/truck-coverage.json");
-  for (const [areaId, expected] of [["changhua",37],["nantou",68],["penghu",231]]) {
+  for (const [areaId, expected] of [["changhua",37],["nantou",68],["penghu",231],["taitung",9]]) {
     const area = guide.areas.find(a => a.id === areaId);
     const rows = json("dist/data/snapshots/"+area.schedule_source+".json").records;
     const report = coverage.areas.find(a => a.id === areaId);
@@ -30,4 +30,23 @@ test("the public route links identify the exact numbered pickup in the local and
       }
     }
   }
+});
+
+test("Taitung shows the operator's stop number for today's exact garbage pickup", () => {
+  const area = guide.areas.find(a => a.id === "taitung");
+  const rows = json("dist/data/snapshots/"+area.schedule_source+".json").records;
+  const friday = "2026-12-04";
+  const show = (row, stream = "general", date = friday) => cleanbusRouteStatus(area, row, stream, date, date);
+  const checkpoint = rows.find(r => r.route_id === "V95020007" && r.addr === "豐榮路48巷");
+  assert.deepEqual([checkpoint.sequence, checkpoint.time], [6, "19:35"]);
+  assert.match(show(checkpoint), /35/);
+  assert.doesNotMatch(show(checkpoint), /第 6 站|stop 6,/);
+  assert.equal(show(checkpoint, "general", "2026-12-06"), "");
+  assert.equal(show(checkpoint, "recycling", "2026-12-07"), "");
+  const unmapped = rows.filter(r => /V9502000[67]/.test(r.route_id) && !show(r));
+  assert.deepEqual(unmapped.map(r => [r.route_id,r.sequence]), [
+    ["V95020006",2], ["V95020006",5], ["V95020006",6],
+    ["V95020007",1], ["V95020007",2], ["V95020007",3]
+  ]);
+  assert.ok(rows.filter(r => r.route_id === "V95020005").every(r => !show(r)));
 });

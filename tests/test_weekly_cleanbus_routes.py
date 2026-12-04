@@ -21,3 +21,20 @@ class CleanbusRoutesTest(unittest.TestCase):
             edition = [r | change if r["id"] == selected["id"] else r for r in rows]
             self.assertEqual(remaining(edition), [current[1]["route"]])
         self.assertEqual(remaining(rows + [selected | {"id": "another-visit-at-this-address"}]), [current[1]["route"]])
+
+    def test_operator_ordinals_are_independent_of_ministry_checkpoints(self):
+        review = json.loads((ROOT / "data/vehicle-reviews/cleanbus-route-pages.json").read_text())
+        rows = json.loads((ROOT / "data/snapshots/taitung-reviewed-stop-schedule.json").read_text())["records"]
+        first, second = route_pages(review, "taitung", rows)
+        self.assertEqual(list(first["provider_positions"].values()), [1, 19, 22, 46])
+        self.assertEqual(list(second["provider_positions"].values()), [26, 31, 35, 43, 48])
+        selected = next(r for r in rows if r["id"] in second["visits"] and r["sequence"] == 6)
+        for change in ({"sequence": 35}, {"route": "回KEL-3991"}, {"days": {"garbage": [5]}}):
+            edition = [r | change if r["id"] == selected["id"] else r for r in rows]
+            self.assertEqual(route_pages(review, "taitung", edition), [first])
+        audited = next(r for r in review["routes"] if r["route"] == second["route"])
+        audited["provider_positions"][selected["id"]] = 34
+        self.assertEqual(route_pages(review, "taitung", rows), [first])
+        audited["provider_positions"][selected["id"]] = 26
+        with self.assertRaisesRegex(ValueError, "operator stop numbers"):
+            route_pages(review, "taitung", rows)

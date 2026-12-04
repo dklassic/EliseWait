@@ -19,16 +19,28 @@ def route_pages(review, area, records):
         rows = [r for r in records if r.get("route_id") == route["route"] and r["district"] == route["district"]]
         by_id = {r["id"]: r for r in rows}
         counts = Counter(normalize("NFKC", r["addr"]).strip() for r in rows)
+        provider = route.get("provider_positions")
+        if provider is not None and (set(provider) != set(ids) or len(set(provider.values())) != len(ids)
+                or any(type(n) is not int or not 1 <= n <= route["provider_rows"] for n in provider.values())):
+            raise ValueError("Invalid 清運e點通 operator stop numbers")
         positions = []
         for visit in ids:
             row = by_id.get(visit)
             if row is None or row.get("source_url") != route["source_url"] or not row.get("days", {}).get("garbage"):
                 break
             name = normalize("NFKC", row["addr"]).strip()
-            if counts[name] != 1 or not 1 <= row["sequence"] <= route["provider_rows"]:
+            if counts[name] != 1 or (provider is None and not 1 <= row["sequence"] <= route["provider_rows"]):
                 break
-            positions.append([row["sequence"], name])
+            if provider is None:
+                positions.append([row["sequence"], name])
+            elif row["route"] == route["label"] and row["days"]["garbage"] == route["garbage_days"]:
+                positions.append([row["sequence"], provider[visit], name])
+            else:
+                break
         encoded = json.dumps(positions, ensure_ascii=False, separators=(",", ":")).encode()
         if len(positions) == len(ids) and hashlib.sha256(encoded).hexdigest() == route["matched_names_sha256"]:
-            pages.append({key: route[key] for key in ("route", "label", "url", "visits")} | {"checked": review["checked"]})
+            page = {key: route[key] for key in ("route", "label", "url", "visits")} | {"checked": review["checked"]}
+            if provider is not None:
+                page["provider_positions"] = provider
+            pages.append(page)
     return pages

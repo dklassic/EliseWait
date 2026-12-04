@@ -13,6 +13,16 @@
       "sha256": "be7c1a73544c2136666a852e6be1b4a87cb30b5c18cf0b3150134becb7d44136",
       "url": "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6611477765"
     },
+    "V95020006": {
+      "count": 7,
+      "sha256": "167f010f98d0e5e8748912aa142ca6da036fd1850cd77cd4a47a3e27f49ef9ae",
+      "url": "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6591477777"
+    },
+    "V95020007": {
+      "count": 8,
+      "sha256": "32e05f21424da9d698ebcbd5d5397aa5089afd60ea6372bb6e8af48f70916b08",
+      "url": "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6471477789"
+    },
     "V95110002": {
       "count": 2,
       "sha256": "1080590b95b38874b730c5235a713c33a6f8e3aa21e65ae0b1e55395796c2719",
@@ -89,7 +99,7 @@
       "url": "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6091478527"
     }
   },
-  "retrieved_at": "2026-12-04T05:38:28Z",
+  "retrieved_at": "2026-12-04T11:02:50Z",
   "schema_version": 1,
   "source_id": "taitung-reviewed-stop-schedule",
   "title": "臺東縣已查核清運路線班表",
@@ -104,6 +114,21 @@
     {"addr":"中華路1段79巷","days":{"food":[1,2,4,5,6],"garbage":[1,2,4,5,6],"recycling":[2,5]},"district":"臺東市","id":"moenv-V95020005-7-c16b8a1bd593","lat":null,"lon":null,"route":"BFL-0853","route_id":"V95020005","sequence":7,"source_url":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6611477765","time":"18:35"},
     {"addr":"更生路180巷及39巷","days":{"food":[1,2,4,5,6],"garbage":[1,2,4,5,6],"recycling":[2,5]},"district":"臺東市","id":"moenv-V95020005-8-63826aade3fc","lat":null,"lon":null,"route":"BFL-0853","route_id":"V95020005","sequence":8,"source_url":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6611477765","time":"19:00"},
     {"addr":"中華路3段240巷","days":{"food":[1,2,4,5,6],"garbage":[1,2,4,5,6],"recycling":[2,5]},"district":"臺東市","id":"moenv-V95020005-9-ff6b4472a6d9","lat":null,"lon":null,"route":"BFL-0853","route_id":"V95020005","sequence":9,"source_url":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6611477765","time":"20:14"},
+    {"addr":"中華路4段760巷","days":{"food":[1,2,4,5,6],"garbage":[1,2,4,5,6],"recycling":[1,4]},"district":"臺東市","id":"moenv-V95020006-1-6d9e82dafcd0","lat":null,"lon":null,"route":"KEF-6780","route_id":"V95020006","sequence":1,"source_url":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6591477777","time":"16:43"},
+    {"addr":"中興路四段371號","days":{"food":[1,2,4,5,6],"garbage":[1,2,4,5,6],"recycling":[1,4]},"district":"臺東市","id":"moenv-V95020006-2-b21dabfda035","lat":null,"lon":null,"route":"KEF-6780","route_id":"V95020006","sequence":2,"source_url":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6591477777","time":"17:05"},
+    {"addr":"中興路3段176巷(豬舍)","days":{"food":[1,2,4,5,6],"garbage":[1,2,4,5,6],"recycling":[1,4]},"district":"臺東市","id":"moenv-V95020006-3-b6a02782a32e","lat":null,"lon":null,"route":"KEF-6780","route_id":"V95020006","sequence":3,"source_url":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6591477777","time":"17:55"},
+    {"addr":"新展街53巷東方大鎮社區B區","days":{"food":[1,2,4,5,6],"garbage":[1,2,4,5,6],"recycling":[1,4]},"district":"臺東市","id":"moenv-V95020006-4-46ca84f5db7f","lat":null,"lon":null,"route":"KEF-6780","route_id":"V95020006","sequence":4,"source_url":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6591477777","time":"18:15"},
+    {"addr":"中華路四段2號","days":{"food":[1,2,4,5,6],"garbage":[1,2,4,5,6],"recycling":[1,4]},"district":"臺東市","id":"moenv-V95020006-5-8eb06ade652c","lat":null,"lon":null,"route":"KEF-6780","route_id":"V95020006","sequence":5,"source_url":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6591477777","time":"19:40"},
+    {"addr":"光明路217號","days":{"food":[1,2,4,5,6],"garbage":[1,2,4,5,6],"recycling":[1,4]},"district":"臺東市","id":"moenv-V95020006-6-cac6a561c0fd","lat":null,"lon":null,"route":"KEF-6780","route_id":"V95020006","sequence":6,"source_url":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6591477777","time":"20:15"},
+    {"addr":"福建路62號","days":{"food":[1,2,4,5,6],"garbage":[1,2,4,5,6],"recycling":[1,4]},"district":"臺東市","id":"moenv-V95020006-7-dc3cfdfc9aac","lat":null,"lon":null,"route":"KEF-6780","route_id":"V95020006","sequence":7,"source_url":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6591477777","time":"21:05"},
+    {"addr":"中華路四段611巷","days":{"food":[1,2,4,5,6],"garbage":[1,2,4,5,6],"recycling":[1,4]},"district":"臺東市","id":"moenv-V95020007-1-c81c2181b9db","lat":null,"lon":null,"route":"KEL-3991","route_id":"V95020007","sequence":1,"source_url":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6471477789","time":"16:45"},
+    {"addr":"四川路二段311巷211號","days":{"food":[1,2,4,5,6],"garbage":[1,2,4,5,6],"recycling":[1,4]},"district":"臺東市","id":"moenv-V95020007-2-2531edaaf39e","lat":null,"lon":null,"route":"KEL-3991","route_id":"V95020007","sequence":2,"source_url":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6471477789","time":"17:05"},
+    {"addr":"成都北路82巷","days":{"food":[1,2,4,5,6],"garbage":[1,2,4,5,6],"recycling":[1,4]},"district":"臺東市","id":"moenv-V95020007-3-8cd6b8d59f42","lat":null,"lon":null,"route":"KEL-3991","route_id":"V95020007","sequence":3,"source_url":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6471477789","time":"17:55"},
+    {"addr":"強國街166巷","days":{"food":[1,2,4,5,6],"garbage":[1,2,4,5,6],"recycling":[1,4]},"district":"臺東市","id":"moenv-V95020007-4-ee847b7d635a","lat":null,"lon":null,"route":"KEL-3991","route_id":"V95020007","sequence":4,"source_url":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6471477789","time":"18:45"},
+    {"addr":"仁六街","days":{"food":[1,2,4,5,6],"garbage":[1,2,4,5,6],"recycling":[1,4]},"district":"臺東市","id":"moenv-V95020007-5-c2e221bb10eb","lat":null,"lon":null,"route":"KEL-3991","route_id":"V95020007","sequence":5,"source_url":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6471477789","time":"19:10"},
+    {"addr":"豐榮路48巷","days":{"food":[1,2,4,5,6],"garbage":[1,2,4,5,6],"recycling":[1,4]},"district":"臺東市","id":"moenv-V95020007-6-66d7794c7cdd","lat":null,"lon":null,"route":"KEL-3991","route_id":"V95020007","sequence":6,"source_url":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6471477789","time":"19:35"},
+    {"addr":"更生北路514巷","days":{"food":[1,2,4,5,6],"garbage":[1,2,4,5,6],"recycling":[1,4]},"district":"臺東市","id":"moenv-V95020007-7-353c6ed720ca","lat":null,"lon":null,"route":"KEL-3991","route_id":"V95020007","sequence":7,"source_url":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6471477789","time":"20:45"},
+    {"addr":"青島街32巷","days":{"food":[1,2,4,5,6],"garbage":[1,2,4,5,6],"recycling":[1,4]},"district":"臺東市","id":"moenv-V95020007-8-d4d3a2665a60","lat":null,"lon":null,"route":"KEL-3991","route_id":"V95020007","sequence":8,"source_url":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6471477789","time":"21:10"},
     {"addr":"南寮村大路至柴口村","days":{"food":[1,2,4,5,6],"garbage":[1,2,4,5,6],"recycling":[1,2,4,5,6]},"district":"綠島鄉","id":"moenv-V95110002-1-7f7d6cc84983","lat":null,"lon":null,"route":"南寮村大馬路.柴口大路.公館村大路","route_id":"V95110002","sequence":1,"source_url":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6971477939","time":"13:30"},
     {"addr":"柴口村大路至公館村大路","days":{"food":[1,2,4,5,6],"garbage":[1,2,4,5,6],"recycling":[1,2,4,5,6]},"district":"綠島鄉","id":"moenv-V95110002-2-60f9a291072d","lat":null,"lon":null,"route":"南寮村大馬路.柴口大路.公館村大路","route_id":"V95110002","sequence":2,"source_url":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6971477939","time":"13:30"},
     {"addr":"巴漾民宿","days":{"food":[1,2,4,5,6],"garbage":[1,2,4,5,6],"recycling":[1,2,4,5,6]},"district":"蘭嶼鄉","id":"moenv-V95220004-1-cf5fa984e61a","lat":null,"lon":null,"route":"A路線(椰油.漁人.紅頭)","route_complete":false,"route_id":"V95220004","sequence":1,"source_url":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6731477953","time":"17:20"},

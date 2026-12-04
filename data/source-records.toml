@@ -6091,3 +6091,27 @@ url = "https://www.hccepb.gov.tw/about-open.php"
 title = "新竹市環境保護局 · 政府網站資料開放宣告"
 app_updated = 2026-12-04
 app_checked = 2026-12-04
+
+[[source]]
+url = "https://www.bstruck.hinet.net/Page/prediction_timeWin.aspx?run_id=1520&cid=22"
+title = "清運e點通｜臺東市KEF-6780各站狀態"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6591477777"
+title = "環境部清運班表｜臺東市 V95020006"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://www.bstruck.hinet.net/Page/prediction_timeWin.aspx?run_id=1509&cid=22"
+title = "清運e點通｜臺東市KEL-3991各站狀態"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6471477789"
+title = "環境部清運班表｜臺東市 V95020007"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
