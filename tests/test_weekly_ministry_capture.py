@@ -146,6 +146,36 @@ class MinistryCaptureTest(unittest.TestCase):
                 self.assertEqual(rows[0][3:], [[1, 5], [1, 5], []])
                 self.assertEqual(run(b"no further requests"), [])
 
+    def test_published_route_mismatch_is_quarantined_and_an_unidentified_page_pauses(self):
+        records = {
+            "6351454692": ("miaoli", "苗栗縣", "通霄鎮", "K35720006", "夜間"),
+            "111": ("example", "縣", "鄉", "TEST", "路線"),
+        }
+        names = ("縣市別", "鄉鎮市區", "清運路線序號", "清運路線名稱")
+        meta = "".join(
+            f"<dt>{k}</dt><dd>{v}</dd>" for k, v in zip(names, ("苗栗縣", "通霄鎮", "K35720006", "日間"))
+        )
+        other = f'<a href="{capture.route_url("6351454692")}">路線</a>{meta}'.encode()
+        with tempfile.TemporaryDirectory() as tmp:
+            archive = Path(tmp)
+            args = SimpleNamespace(kind="timetable", gate=archive / "gate", limit=2, wait_retry=False)
+            responses = [(200, "text/html", None, other, None), (200, "text/html", None, b"Maintenance", None)]
+            with (
+                patch.object(capture, "gated_get", side_effect=responses) as get,
+                self.assertRaisesRegex(RuntimeError, "Unrecognized"),
+            ):
+                capture.capture(archive, records, {}, {}, args, list(records))
+            self.assertEqual(get.call_count, 2)
+            review = json.loads((archive / "review.json").read_text())
+            self.assertEqual(list(review), ["6351454692"])
+            rejected = review["6351454692"]
+            self.assertTrue(rejected["withdraw"])
+            self.assertEqual(
+                rejected["identity_differences"], {"清運路線名稱": {"directory": "夜間", "publication": "日間"}}
+            )
+            self.assertEqual((archive / "html" / (rejected["sha256"] + ".html")).read_bytes(), other)
+            self.assertEqual(json.loads((archive / "manifest.json").read_text()), [])
+
     def test_diagram_receipts_remain_compatible_and_detect_corruption(self):
         sample = (
             '<a href="/dispPageBox/trans.aspx?ddsPageID=LINEPIC&amp;dbid=12345">diagram</a>'

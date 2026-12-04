@@ -476,19 +476,25 @@ def capture(archive, index, records, skipped, args, order):
                 table.feed(raw.decode("utf-8-sig", errors="replace"))
                 _, area, district, code, label = index[dbid]
                 expected = {"縣市別": area, "鄉鎮市區": district, "清運路線序號": code, "清運路線名稱": label}
-                if table.dbids != {dbid} or any(
-                    normalize_place(table.metadata.get(k, "")) != normalize_place(v) for k, v in expected.items()
-                ):
-                    raise RuntimeError(
-                        "Unexpected public page or changed route identity. Capture paused."
-                    ) from exc
-                # A recognizable route with contradictory records remains in the human review list.
+                published = {name: table.metadata.get(name, "") for name in expected}
+                if not table.dbids or not all(published.values()):
+                    raise RuntimeError("Unrecognized public Ministry route page. Capture paused.") from exc
+                differences = {
+                    name: {"directory": value, "publication": published[name]}
+                    for name, value in expected.items()
+                    if normalize_place(published[name]) != normalize_place(value)
+                }
+                if table.dbids != {dbid}:
+                    differences["dbid"] = {"directory": [dbid], "publication": sorted(table.dbids)}
+                # A fully identified publication can contradict the directory. Keep the
+                # evidence for this route while proceeding to the next registered route.
                 digest = sha256(raw).hexdigest()
                 write(archive / "html" / (digest + ".html"), raw)
                 skipped[dbid] = dict(
                     page=n,
                     status=status,
                     error=str(exc),
+                    identity_differences=differences,
                     received=received,
                     sha256=digest,
                     withdraw=True,
