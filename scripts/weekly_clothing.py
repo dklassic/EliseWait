@@ -8,6 +8,7 @@ import unicodedata
 import tomllib
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
+from weekly_csv import check_replacement, fetch_csv, observed_at
 from weekly_io import ROOT, catalogue, checked_url, digest, distributions, download, json_bytes, read_json, stamp, write
 
 YUNLIN_INDEX = "https://opendata.yunlin.gov.tw/Common/OpenDataFileHit.ashx?fsn=89C1F832EB501343"
@@ -98,13 +99,18 @@ def national():
 
 def kaohsiung():
     fields = ["設置地點", "行政區", "所屬社會福利團體"]
-    rows = csv_rows(download(resource(86419)["resourceDownloadUrl"], {"data.kcg.gov.tw"}), fields)
+    meta = catalogue(86419)
+    files = distributions(meta, "CSV")
+    if len(files) != 1:
+        raise ValueError("Expected one Kaohsiung clothing roster")
+    raw, transport = fetch_csv(meta, files[0], {"data.kcg.gov.tw"}, 32 << 20)
+    rows = csv_rows(raw, fields)
     addresses = sorted([row[k].strip() for k in fields] for row in rows)
     if not rows or any(not entry[0] or not entry[1] for entry in addresses):
         raise ValueError("Kaohsiung clothing download is empty or lacks placements")
     return {"count": len(rows), "sha256": digest(json_bytes(addresses))}, {
         "detail": "The newer bureau permit register takes precedence. Compare a changed open file with that register.",
-        "open_file_addresses": len(rows),
+        "open_file_addresses": len(rows), "transport": transport,
         "permit_register": "https://ksepb.kcg.gov.tw/FileList/form?SubCategoryID=ee1300fe-36ef-415a-99ac-99bb4ebf4884"}
 
 
@@ -193,6 +199,16 @@ def update(state, sources=SOURCES):
         try:
             baseline = state.get(key)
             edition, details = fetch()
+            if key == "kaohsiung-clothing-open-roster":
+                transport = details["transport"]
+                previous = baseline or {}
+                observed = previous.get("observed_at")
+                if previous.get("sha256") != edition["sha256"]:
+                    if previous and not observed and "quality_checked" in transport:
+                        raise ValueError("A changed legacy roster needs a dated publisher baseline")
+                    check_replacement(transport, observed)
+                    observed = observed_at(transport)
+                edition["observed_at"] = observed or observed_at(transport)
             changed = baseline != edition
             if baseline and "register_rows" in baseline and edition["register_rows"] < baseline["register_rows"] * 0.8:
                 raise ValueError("Register lost over 20% of its rows; verify the release")

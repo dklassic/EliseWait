@@ -7,6 +7,7 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
+import tomllib
 import unittest
 from unittest.mock import patch
 from zipfile import ZipFile
@@ -136,6 +137,24 @@ app_checked = 2025-12-25
         self.assertEqual(path.read_bytes(), original)
         for name in assets:
             self.assertEqual((self.static / name).read_text(), "previous " + name)
+
+    def test_nlsc_mirror_can_only_serve_its_verified_tgos_release(self):
+        spec = (reference.ROOT / "data/location/source.toml").read_text()
+        (self.data / "location/source.toml").write_text(spec)
+        url = tomllib.loads(spec)["resource"]
+        meta = {"license": "1", "modifiedDate": "2025-12-24 13:40:01", "distribution": [
+            {"resourceFormat": "SHP", "resourceDownloadUrl": url}]}
+        with patch.object(reference, "catalogue", return_value=meta), \
+                patch.object(reference, "download", side_effect=[TimeoutError(), b"different bytes"]) as get:
+            with self.assertRaisesRegex(ValueError, "differs"):
+                reference.boundaries(self.scratch())
+            self.assertEqual(get.call_args.args[1], {"whgis-nlsc.moi.gov.tw"})
+        meta["modifiedDate"] = "2025-12-24 16:00:00"
+        with patch.object(reference, "catalogue", return_value=meta), \
+                patch.object(reference, "download", side_effect=TimeoutError()) as get:
+            with self.assertRaisesRegex(ValueError, "verify its current"):
+                reference.boundaries(self.scratch())
+            get.assert_called_once()
 
     def test_boundary_prevents_stale_and_future_editions(self):
         path = self.data / "location/source.toml"

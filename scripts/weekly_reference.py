@@ -2,6 +2,7 @@
 import argparse
 import csv
 from datetime import date, datetime
+from http.client import IncompleteRead
 import io
 import json
 from pathlib import Path
@@ -13,6 +14,7 @@ import tomllib
 from urllib.parse import unquote, urlsplit
 from zipfile import ZipFile
 
+from weekly_csv import fetch_csv
 from weekly_io import (ROOT, TAIWAN, catalogue, checked_url, digest, distributions, download, json_bytes,
                        preserve_on_error, read_json, stamp, write)
 
@@ -120,12 +122,26 @@ def boundaries(tmp):
     resource = single(distributions(meta, "SHP"), "national township shapefile")["resourceDownloadUrl"]
     hosts = {"www.tgos.tw"}
     url = checked_url(resource, hosts)
-    archive = download(url, hosts, 96 << 20)
     revised = date.fromisoformat(meta["modifiedDate"][:10])
     if revised > datetime.now(TAIWAN).date():
         raise ValueError("Future boundary catalogue revision")
     if revised < source["publisher_updated"]:
         raise ValueError("Boundary catalogue predates the checked-in release")
+    transport = url
+    try:
+        archive = download(url, hosts, 96 << 20)
+    except (OSError, IncompleteRead) as exc:
+        # NLSC e-store > Open data > Physical files, title 鄉鎮市區界線(TWD97經緯度)1140318.
+        # Its download identifier is tied to one release, independent of future TGOS editions.
+        original = ("https://www.tgos.tw/tgos/VirtualDir/Product/"
+                    "3fe61d4a-ca23-4f45-8aca-4a536f40f290/鄉(鎮、市、區)界線1140318.zip")
+        if meta["modifiedDate"] != "2025-12-24 13:40:01" or unquote(url) != original:
+            raise ValueError("TGOS unavailable for this edition; verify its current NLSC e-store archive") from exc
+        transport = ("https://whgis-nlsc.moi.gov.tw/DownlaodFiles.ashx?"
+                     "DownloadGuid=4DEBBC76-1592-4F54-8148-6E62CA0220B5&DownloadType=OpendataFiles")
+        archive = download(transport, {"whgis-nlsc.moi.gov.tw"}, 96 << 20)
+        if digest(archive) != "c5dc6c0f9a8cc1aad6758a0a6fb81b203718b37f42c5aa8e684262ca24a7d9dd":
+            raise ValueError("NLSC e-store archive differs from the verified TGOS release")
     checksum = digest(archive)
     same_edition = (unquote(source["resource"]) == unquote(url) and source["sha256"] == checksum
                     and source["publisher_updated"] == revised)
@@ -149,32 +165,42 @@ def boundaries(tmp):
     generated = ["location-boundaries.json", "location-districts.js"]
     if same_edition and all((STATIC / name).is_file() and (STATIC / name).read_bytes() == (tmp / name).read_bytes()
                             for name in generated):
-        return {"status": "unchanged", "detail": "Verified the archive, licence and both generated boundary files."}
+        return {"status": "unchanged", "resource": url, "retrieved_from": transport,
+                "detail": "Verified the archive, licence and both generated boundary files."}
     with preserve_on_error([path] + [STATIC / name for name in generated]):
         for name in generated:
             write(STATIC / name, (tmp / name).read_bytes())
         write(path, spec.encode())
         # A new geometry cannot invalidate the published district for an existing map pin.
         run("cargo", "run", "--quiet", "--locked", "-p", "trash-data", "--", "validate")
-    return {"status":"changed", "detail":f"Rebuilt 368 township boundaries from {layer}."}
+    return {"status":"changed", "resource": url, "retrieved_from": transport,
+            "detail":f"Rebuilt 368 township boundaries from {layer}."}
 
 
 def address_register(tmp, area):
     ids = {"hsinchu-city":157547, "chiayi-city":179401, "taichung":177460}
     source = {"hsinchu-city":"hsinchu-city-stop-schedule", "chiayi-city":"chiayi-city-reviewed-stop-schedule",
               "taichung":"taichung-stop-schedule"}[area]
-    candidates = distributions(catalogue(ids[area]), "CSV")
+    meta = catalogue(ids[area])
+    candidates = distributions(meta, "CSV")
+    report = {}
     index = DATA / f"stop-locations/{area}.json"
     snapshot = DATA / f"snapshots/{source}.json"
     staged = tmp / "index.json"
     release = tmp / "release.json"
     if area == "hsinchu-city":
-        urls = {district:single([r["resourceDownloadUrl"] for r in candidates
-                                 if district in r["resourceDescription"]], district)
-                for district in ("北區", "東區", "香山區")}
-        for district, url in urls.items():
-            (tmp / (district + ".csv")).write_bytes(download(url, {"odws.hccg.gov.tw"}))
-        release.write_bytes(json_bytes(urls))
+        if meta.get("publisherOID") != "2.16.886.101.90006.20002.20054":
+            raise ValueError("Review the publisher of the Hsinchu City house-number register")
+        resources = {}
+        prefer_mirror = False
+        for district in ("北區", "東區", "香山區"):
+            entry = single([r for r in candidates if district in r["resourceDescription"]], district)
+            body, transport = fetch_csv(meta, entry, {"odws.hccg.gov.tw"}, 32 << 20, download, prefer_mirror=prefer_mirror)
+            prefer_mirror = "quality_checked" in transport
+            (tmp / (district + ".csv")).write_bytes(body)
+            resources[district] = {"url": entry["resourceDownloadUrl"], "transport": transport}
+        release.write_bytes(json_bytes(resources))
+        report["resources"] = resources
         run(sys.executable, ROOT / "scripts/build-hsinchu-stop-locations.py", "--directory", tmp,
             "--resources", release, "--output", staged)
     else:
@@ -216,11 +242,11 @@ def address_register(tmp, area):
     old, new = read_json(index), read_json(staged)
     keep_coverage(len(old["points"]), len(new["points"]), area)
     if old == new:
-        return {"status":"unchanged", "count":len(old["points"])}
+        return {"status":"unchanged", "count":len(old["points"]), **report}
     with preserve_on_error([index, snapshot]):
         write(index, staged.read_bytes())
         run("cargo", "run", "--quiet", "--locked", "-p", "trash-data", "--", "apply-locations", source)
-    return {"status":"changed", "count":len(new["points"]), "detail":"Rebuilt exact municipal address matches."}
+    return {"status":"changed", "count":len(new["points"]), "detail":"Rebuilt exact municipal address matches.", **report}
 
 
 def main():

@@ -21,9 +21,9 @@ reviewed = 2026-12-03
 
 [access.tainan_open]
 automated = "permitted"
-scope = "GET the public JSON resources linked by the city open-data portal for collection stops and approved clothing-bin permits."
+scope = "GET the public JSON resources linked by the city portal for collection stops and approved clothing-bin permits. For permits only, dataset 7003 also lists the city-hosted CSV copy."
 evidence = "https://data.tainan.gov.tw/Resource/84df8cd6-8741-41ed-919c-5105a28ecd6d"
-hosts = ["soa.tainan.gov.tw"]
+hosts = ["soa.tainan.gov.tw", "data.tainan.gov.tw", "data.gov.tw"]
 reviewed = 2026-12-03
 
 [access.taichung_open]
@@ -35,10 +35,10 @@ reviewed = 2026-12-03
 
 [access.kaohsiung_open]
 automated = "permitted"
-scope = "GET the published city JSON vehicle observations and arrival windows, and the complete CSV downloads linked by the Environmental Protection Bureau for individual district pickup timetables."
+scope = "GET the published city JSON vehicle observations and arrival windows, and the complete CSV downloads linked by the Environmental Protection Bureau for individual district pickup timetables. Each district CSV may also be read from its current quality-checked national catalogue copy when the city host is unreachable."
 evidence = "https://data.gov.tw/dataset/138256"
 guide = "https://data.gov.tw/faqs/1467"
-hosts = ["openapi.kcg.gov.tw", "data.kcg.gov.tw"]
+hosts = ["openapi.kcg.gov.tw", "data.kcg.gov.tw", "data.gov.tw", "quality.data.gov.tw"]
 reviewed = 2026-12-04
 
 [access.cns_download]

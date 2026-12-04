@@ -308,6 +308,7 @@ pub fn catalog(reg: &Registry, dir: &Path) -> Result<Value> {
 
 const MAX_BYTES: u64 = 32 * 1024 * 1024;
 struct Download {
+    transport: Option<Value>,
     received_at: Option<String>,
     bytes: Option<Vec<u8>>,
     etag: Option<String>,
@@ -329,6 +330,7 @@ fn download(agent: &ureq::Agent, url: &str, previous: &Value) -> Result<Download
             "unexpected 304 without previous data"
         );
         return Ok(Download {
+            transport: None,
             received_at: None,
             bytes: None,
             etag: None,
@@ -366,10 +368,87 @@ fn download(agent: &ureq::Agent, url: &str, previous: &Value) -> Result<Download
         .limit(MAX_BYTES)
         .read_to_vec()?;
     Ok(Download {
+        transport: None,
         received_at: Some(Utc::now().to_rfc3339_opts(chrono::SecondsFormat::Secs, true)),
         bytes: Some(bytes),
         etag,
         modified,
+    })
+}
+
+// Use the city publisher by default. One unreachable Kaohsiung host covers all 36
+// district files. The national quality check still runs independently per file.
+fn municipal_download(
+    url: &str,
+    targets: &BTreeMap<&str, &str>,
+    kaohsiung_unreachable: &std::cell::Cell<bool>,
+    direct: impl FnOnce() -> Result<Download>,
+    alternate: impl FnOnce(&str, &str) -> Result<Download>,
+) -> Result<Download> {
+    let Some(dataset) = targets.get(url) else {
+        return direct();
+    };
+    let kaohsiung = *dataset != "7003";
+    if !kaohsiung || !kaohsiung_unreachable.get() {
+        match direct() {
+            Err(error)
+                if matches!(
+                    error.downcast_ref::<ureq::Error>(),
+                    Some(
+                        ureq::Error::Timeout(_)
+                            | ureq::Error::Io(_)
+                            | ureq::Error::HostNotFound
+                            | ureq::Error::ConnectionFailed
+                    )
+                ) =>
+            {
+                if kaohsiung {
+                    kaohsiung_unreachable.set(true);
+                }
+            }
+            other => return other,
+        }
+    }
+    alternate(dataset, url)
+}
+
+fn validate_mirror_revision(previous: &Value, part: &str, checked: &str) -> Result<()> {
+    let taiwan = |value: &str| chrono::DateTime::parse_from_rfc3339(&format!("{value}+08:00"));
+    let checked = taiwan(checked)?;
+    let prior = &previous["resources"][part]["transport"]["quality_checked"];
+    let accepted = if let Some(earlier) = prior.as_str() {
+        Some(taiwan(earlier)?)
+    } else {
+        previous["retrieved_at"]
+            .as_str()
+            .map(chrono::DateTime::parse_from_rfc3339)
+            .transpose()?
+    };
+    ensure!(
+        accepted.is_none_or(|at| checked >= at),
+        "National CSV for {part} predates the last accepted timetable"
+    );
+    Ok(())
+}
+
+fn published_csv(dataset: &str, primary: &str) -> Result<Download> {
+    let temp = tempfile::NamedTempFile::new()?;
+    let result = std::process::Command::new("python3")
+        .args(["scripts/weekly_municipal_csv.py", dataset, primary])
+        .arg(temp.path())
+        .output()?;
+    ensure!(
+        result.status.success(),
+        "Official alternate for {dataset}: {}",
+        String::from_utf8_lossy(&result.stderr)
+    );
+    let transport = serde_json::from_slice(&result.stdout)?;
+    Ok(Download {
+        transport: Some(transport),
+        received_at: None,
+        bytes: Some(fs::read(temp.path())?),
+        etag: None,
+        modified: None,
     })
 }
 
@@ -577,6 +656,10 @@ fn import(
                 }
             }
             let mut m = json!({"url":url,"sha256":hash(&bytes),"count":n});
+            if let Some(transport) = dl.transport {
+                m["sha256"] = transport["sha256"].clone();
+                m["transport"] = transport;
+            }
             if let Some(v) = dl.etag {
                 m["etag"] = v.into();
             }
@@ -635,6 +718,21 @@ fn import(
         let references = crate::tainan_clothing::references()?;
         for key in ["coverage", "source_urls"] {
             meta[key] = references[key].clone();
+        }
+    }
+    // An older quality copy can confirm the published stops but may never undo
+    // a more recent revision accepted directly from the district.
+    for (part, resource) in &metas {
+        if let Some(checked) = resource["transport"]["quality_checked"].as_str() {
+            let changed_part = new
+                .iter()
+                .any(|(id, row)| row["source_part"] == *part && old.get(id) != Some(row))
+                || old
+                    .iter()
+                    .any(|(id, row)| row["source_part"] == *part && !new.contains_key(id));
+            if changed_part {
+                validate_mirror_revision(&previous, part, checked)?;
+            }
         }
     }
     let reattributed = meta
@@ -707,11 +805,37 @@ pub fn run(reg: &Registry, dir: &Path, report: &Path, only: Option<&str>) -> Res
         .build()
         .into();
     let stamp = Utc::now().to_rfc3339_opts(chrono::SecondsFormat::Secs, true);
+    let mut targets = BTreeMap::new();
+    for source in reg
+        .source
+        .iter()
+        .filter(|s| reg.eligible(s) && s.weekly == "snapshot")
+    {
+        for (part, url) in &source.resources {
+            let dataset = match source.id.as_str() {
+                "kaohsiung-gushan-stop-schedule" => part.split_once('-').map(|(id, _)| id),
+                "tainan-clothing-bins" if part == "permits" => Some("7003"),
+                _ => None,
+            };
+            if let Some(id) = dataset {
+                targets.insert(url.as_str(), id);
+            }
+        }
+    }
+    let kaohsiung_unreachable = std::cell::Cell::new(false);
     refresh_sources(
         reg,
         dir,
         report,
-        &|url, prior| download(&agent, url, prior),
+        &|url, prior| {
+            municipal_download(
+                url,
+                &targets,
+                &kaohsiung_unreachable,
+                || download(&agent, url, prior),
+                published_csv,
+            )
+        },
         &stamp,
         only,
     )
@@ -788,12 +912,72 @@ mod tests {
     }
     fn sample(value: &str) -> Download {
         Download {
+            transport: None,
             received_at: None,
             bytes: Some(value.as_bytes().to_vec()),
             etag: None,
             modified: None,
         }
     }
+    #[test]
+    fn only_static_resources_use_alternate_transports_after_connection_failure() {
+        let targets = BTreeMap::from([
+            ("district-one", "1"),
+            ("district-two", "2"),
+            ("permits", "7003"),
+        ]);
+        let offline = Cell::new(false);
+        let mirror = |_: &str, _: &str| Ok(sample("mirror"));
+        let invalid = municipal_download(
+            "district-one",
+            &targets,
+            &offline,
+            || anyhow::bail!("invalid data"),
+            mirror,
+        );
+        assert!(invalid.is_err() && !offline.get());
+        let unavailable =
+            || Err(anyhow::Error::new(ureq::Error::HostNotFound).context("failed GET"));
+        let first =
+            municipal_download("district-one", &targets, &offline, unavailable, mirror).unwrap();
+        assert_eq!(first.bytes.unwrap(), b"mirror");
+        assert!(offline.get());
+        municipal_download(
+            "district-two",
+            &targets,
+            &offline,
+            || panic!("district host already failed"),
+            mirror,
+        )
+        .unwrap();
+        assert!(
+            municipal_download("live", &targets, &offline, unavailable, |_, _| panic!(
+                "cached live source"
+            ))
+            .is_err()
+        );
+        let permits = municipal_download(
+            "permits",
+            &targets,
+            &offline,
+            || Ok(sample("city")),
+            |_, _| panic!("other city"),
+        )
+        .unwrap();
+        assert_eq!(permits.bytes.unwrap(), b"city");
+    }
+
+    #[test]
+    fn older_national_copy_cannot_replace_newer_district_content() {
+        let mut previous =
+            json!({"retrieved_at":"2026-12-04T06:25:53Z","resources":{"district":{}}});
+        assert!(validate_mirror_revision(&previous, "district", "2026-12-04T14:25:52").is_err());
+        assert!(validate_mirror_revision(&previous, "district", "2026-12-04T14:25:53").is_ok());
+        previous["resources"]["district"]["transport"] =
+            json!({"quality_checked":"2026-12-02T10:00:00"});
+        assert!(validate_mirror_revision(&previous, "district", "2026-12-03T12:00:00").is_ok());
+    }
+
     #[test]
     fn manual_route_catalog_checks_provenance_and_skips_network() {
         let mut reg = registry();
@@ -858,6 +1042,7 @@ mod tests {
                 dir.path(),
                 &|_, _| {
                     Ok(Download {
+                        transport: None,
                         received_at: None,
                         bytes: Some(encoded.to_vec()),
                         etag: None,
