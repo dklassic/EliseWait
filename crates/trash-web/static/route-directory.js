@@ -1,6 +1,6 @@
 import {esc, t} from "./common.js";
 import {districtNames} from "./collection-days.js";
-import {loadPlaceSnapshot, pickupUrl} from "./stop-schedules.js";
+import {loadPlaceSnapshot, pickupUrl, timetableQualifier} from "./stop-schedules.js";
 
 const methods = {
   "沿線清運(不落地)": "Curbside collection",
@@ -22,12 +22,12 @@ async function openLocalVisits(details, sources, context) {
   body.textContent = t("正在載入站點…", "Loading stops…");
   try {
     const schedule = await loadPlaceSnapshot(context.area.schedule_source);
-    const visits = schedule.records.filter(row => sources.includes(row.source_url))
+    const visits = schedule.records.filter(row => row.time_basis !== "superseded" && sources.includes(row.source_url))
       .sort((a, b) => a.sequence - b.sequence);
     const {date, stream, days} = context;
     body.dataset.selection = JSON.stringify([date, stream, days]);
     body.innerHTML = `<p class="meta">${esc(date)}</p><ol>${visits.map(visit =>
-      `<li><a href="${esc(pickupUrl(context.area.id, visit, date, stream, days.join(",")))}">${esc(visit.time)} · ${esc(visit.addr)}</a></li>`
+      `<li><a href="${esc(pickupUrl(context.area.id, visit, date, stream, days.join(",")))}">${esc(visit.end_time ? visit.time + "–" + visit.end_time : visit.time)} · ${esc(visit.addr)}</a> ${esc(timetableQualifier(visit))}</li>`
     ).join("")}</ol>`;
   } catch {
     body.innerHTML = `<button type="button">${t("重新載入站點", "Retry loading stops")}</button>`;

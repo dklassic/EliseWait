@@ -288,7 +288,8 @@ for area in areas:
         snapshot = json.loads((output / (area["schedule_source"] + ".json")).read_text())
         # Join only an exact Ministry timetable link within this jurisdiction.
         # Printed codes can be reused for different published timetables.
-        linked_sources = {r["source_url"] for r in snapshot["records"] if r.get("source_url")}
+        linked_sources = {r["source_url"] for r in snapshot["records"]
+                          if r.get("source_url") and r.get("time_basis") != "superseded"}
         matches = {}
         for link in linked_sources:
             page = urlsplit(link)

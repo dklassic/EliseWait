@@ -45,6 +45,18 @@ async function run() {
   preview.click();
   const panel = await wait(() => document.querySelector(".pickup-preview"));
   await wait(() => panel.querySelector("h1")?.textContent === params.get("addr"));
+  location.hash = "trucks?area=lienchiang&district=北竿鄉&lang=en&date=2026-12-07";
+  const beigan = await wait(() => document.querySelector("[data-route-directory]"));
+  beigan.open = true;
+  await wait(() => beigan.querySelector("input"));
+  search(beigan, "Z21020001");
+  const current = beigan.querySelector("[data-local-route]");
+  current.open = true;
+  await wait(() => current.querySelector("ol a"));
+  check(current.textContent.includes("Scheduled departure"), "Departure shown as an arrival");
+  const links = [...current.querySelectorAll("ol a")].map(a => a.hash);
+  check(links.length === 10 && links.every(href => !href.includes("moenv-Z21020001-2-1f2782304fbe")
+    && !href.includes("moenv-Z21020001-3-a55a2644eb5a")), "Superseded stop times returned to directory");
   return {ok:true};
 }
 try { await fetch("/__result", {method:"POST", body:JSON.stringify(await run())}); }
