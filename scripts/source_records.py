@@ -35,10 +35,14 @@ def source_uses(data, catalog):
     registry = read_toml(data / "areas.toml")
     citations(registry["sorting_help"], "national", "rules")
     citations(registry["clothing_bins"], "national", "directory")
+    vehicle_map = registry["resident_vehicle_map"]
+    for area_id in vehicle_map["districts"]:
+        add(vehicle_map["url"], area_id, "directory")
     areas = registry["area"]
     area_ids = {area["name_zh"]: area["id"] for area in areas}
     for area in areas:
-        citations(area.get("assigned_trip"), area["id"], "calendars")
+        citations(area.get("assigned_trips", area.get("assigned_trip")), area["id"], "calendars")
+        citations(area.get("chiayi_trip"), area["id"], "calendars")
         for operator in area.get("operator_services", []):
             add(operator["url"], area["id"], "directory")
             add(operator.get("source_url"), area["id"], "directory")

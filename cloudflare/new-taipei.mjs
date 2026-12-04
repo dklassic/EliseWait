@@ -1,3 +1,5 @@
+import {fleetSnapshot} from "./fleet-cache.mjs";
+
 // New Taipei publishes its full CSV for application integrations under OGDL 1.0.
 // The connector accepts route IDs only. It never forwards client input upstream.
 export const NTPC_FEED = "https://data.ntpc.gov.tw/api/datasets/28ab4122-60e1-4065-98e5-abccb69aaca6/csv/file";
@@ -100,63 +102,11 @@ export function ntpcFleet(text, now) {
   return inspectNtpcFleet(text, now).routes;
 }
 
-async function readText(response) {
-  if (!response.body || Number(response.headers.get("content-length")) > MAX_BYTES) throw Error("Invalid fleet size");
-  const reader = response.body.getReader();
-  const decoder = new TextDecoder("utf-8", {fatal:true});
-  let size = 0, text = "";
-  for (;;) {
-    const {value, done} = await reader.read();
-    if (done) return text + decoder.decode();
-    size += value.length;
-    if (size > MAX_BYTES) {
-      await reader.cancel();
-      throw Error("Fleet exceeds byte limit");
-    }
-    text += decoder.decode(value, {stream:true});
-  }
-}
+const config = {url:NTPC_FEED, interval:INTERVAL, mime:"text/csv", maxBytes:MAX_BYTES, decode:inspectNtpcFleet};
 
-function retryAt(header, now) {
-  if (!header) return 0;
-  if (/^\d+$/.test(header)) return Math.min(Number.MAX_SAFE_INTEGER, now + 1000 * Number(header));
-  return Date.parse(header) || 0;
-}
-
-// Called under the single fleet Durable Object's concurrency lock. Persist only
-// the earliest allowed upstream request; positions live in memory until expiry.
-// A cold start during the cooldown returns unavailable without repeating the read.
 export async function readNtpcRoute(state, storage, route, fetcher, clock) {
-  const now = clock();
-  const gate = state.gate || await storage.get("gate") || {until:0, status:503};
-  if (gate.until <= now) {
-    state.snapshot = null;
-    state.gate = {until: now + INTERVAL, status:503};
-    await storage.put("gate", state.gate);
-    try {
-      const response = await fetcher(NTPC_FEED, {method:"GET", redirect:"manual", cache:"no-store", credentials:"omit",
-        signal:AbortSignal.timeout(10_000)});
-      if (response.status !== 200) {
-        state.gate.status = response.status === 429 ? 429 : 503;
-        state.gate.until = Math.max(state.gate.until, retryAt(response.headers.get("retry-after"), clock()));
-        await response.body?.cancel();
-        await storage.put("gate", state.gate);
-      } else if (response.headers.get("content-type")?.toLowerCase().includes("text/csv")) {
-        const text = await readText(response);
-        const retrieved = clock();
-        const {routes, conflicts} = inspectNtpcFleet(text, retrieved);
-        state.snapshot = {retrieved, routes, conflicts};
-      } else {
-        await response.body?.cancel();
-      }
-    } catch (error) {
-      console.warn("New Taipei feed unavailable:", error.message);
-      // A rejected request, timeout, or unrecognized file uses the same cooldown.
-    }
-  } else {
-    state.gate = gate;
-  }
-  if (!state.snapshot) return {status:state.gate.status, retry:Math.max(1, Math.ceil((state.gate.until - clock())/1000))};
+  const result = await fleetSnapshot(state, storage, config, fetcher, clock);
+  if (!result.snapshot) return result;
   const ambiguous = state.snapshot.conflicts.has(route);
   const reports = ambiguous ? [] : state.snapshot.routes.get(route) || [];
   const vehicles = reports.filter(row => clock() - row.when <= MAX_AGE)

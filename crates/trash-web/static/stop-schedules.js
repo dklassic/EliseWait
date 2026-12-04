@@ -144,3 +144,15 @@ export function mappedStopSegments(rows) {
   if (segment.length > 1) segments.push(segment);
   return segments;
 }
+
+
+// Pick a timetable entry for the route shortcut without implying a current vehicle.
+export function nearestScheduledWindow(visits, date, now = Date.now()) {
+  if (!visits.length) return null;
+  const ordered = [...visits].sort((a, b) => a.time.localeCompare(b.time) || a.sequence - b.sequence);
+  const local = new Date(now + 8 * 3600000).toISOString();
+  if (local.slice(0, 10) !== date) return ordered[0];
+  const clock = local.slice(11, 16);
+  return ordered.findLast(row => row.time <= clock && clock <= (row.end_time || row.time)) ||
+    ordered.find(row => row.time > clock) || ordered.at(-1);
+}

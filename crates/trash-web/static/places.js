@@ -20,9 +20,11 @@ import { sourceDates } from "./provenance.js";
 import * as gps from "./gps.js";
 import { districtCalendar } from "./collection-days.js";
 import { trackedLayer } from "./truck-map.js";
-import { distance, eligible, loadPlaceSnapshot, mappedStopSegments, pickupUrl, readSavedStops, setStopSaved, trackPickupLink, walkingDirections } from "./stop-schedules.js";
+import { distance, eligible, loadPlaceSnapshot, mappedStopSegments, nearestScheduledWindow, pickupUrl, readSavedStops, setStopSaved, trackPickupLink, walkingDirections } from "./stop-schedules.js";
 import { pickupServices } from "./pickup-services.js";
-import { canReadNewTaipeiRoute } from "./new-taipei-live.js";
+import { canReadNewTaipeiRoute, sameReviewedNewTaipeiRun } from "./new-taipei-live.js";
+import { chiayiVisit } from "./chiayi-live.js";
+import { tainanAssignments } from "./tainan-live.js";
 import { districtsForArea } from "./location-boundaries.js";
 import { clothingBinListRow, clothingBinMarkers } from "./clothing-bins.js";
 
@@ -530,15 +532,44 @@ function drawMarkers(rows) {
 function updateList(fit = true) {
   const p = active;
   if (!p?.snap || !$("listing")) return;
-  if (p.mode === "stops" && (p.area.arrival_routes || p.area.route_relay || p.area.assigned_trip)) {
+  if (p.mode === "stops" && (p.area.arrival_routes || p.area.route_relay || p.area.id === "tainan" || p.area.chiayi_trip)) {
     const relay = p.area.route_relay;
-    const trip = p.area.assigned_trip;
-    const routes = [...(p.area.arrival_routes || []), ...(relay?.routes || []).filter(id => canReadNewTaipeiRoute(relay, id)),
-      ...(trip ? [trip.route_id] : [])];
-    const entries = routes.map(id => p.snap.records.filter(r => r.route_id === id && (!p.district || r.district === p.district)
-      && (id !== trip?.route_id || r.sequence === trip.first_sequence))
-      .sort((a, b) => a.sequence - b.sequence)[0]).filter(Boolean);
-    $("pilot-routes").innerHTML = entries.map(r => `<a class="button" data-pilot-route href="${esc(pickupUrl(p.area.id, r, p.date, p.stream || "general", p.days.join(",")))}">${t("查看試辦路線", "Preview pilot route")} · ${esc(r.district)} · ${esc(r.route)}</a>`).join("");
+    const routes = [...(p.area.arrival_routes || []), ...(relay?.routes || []).filter(id => canReadNewTaipeiRoute(relay, id))];
+    const material = !p.stream || p.stream === "general" ? "garbage" : p.stream;
+    const trips = tainanAssignments(p.area, p.date);
+    const chiayi = p.area.chiayi_trip && gps.permitted(p.feed) ? p.area.chiayi_trip : null;
+    const ids = [...routes, ...trips.map(trip => trip.route_id)];
+    if (chiayi) ids.push(chiayi.route_id);
+    const candidates = new Map(ids.map(id => [id, []]));
+    for (const row of p.snap.records) {
+      if (!p.district || row.district === p.district) candidates.get(row.route_id)?.push(row);
+    }
+    const serves = row => eligible(row, p.date, material, p.days, p.cal, p.reportedStreams);
+    const entries = [];
+    for (const id of routes) {
+      const group = candidates.get(id).sort((a, b) => a.sequence - b.sequence);
+      const visits = group.filter(serves);
+      if (relay?.routes.includes(id)) {
+        if (material !== "garbage" || !sameReviewedNewTaipeiRun(relay.reviewed_weekday, group, visits)) continue;
+      } else if (!(p.area.arrival_streams?.[id] || ["garbage", "recycling"]).includes(material)) continue;
+      const visit = nearestScheduledWindow(visits, p.date);
+      if (visit) entries.push(visit);
+    }
+    if (material === "garbage") {
+      if (chiayi) {
+        const visits = candidates.get(chiayi.route_id).filter(row => serves(row) && chiayiVisit(p.area, row, p.date, "general"));
+        const visit = nearestScheduledWindow(visits, p.date);
+        if (visit) entries.push(visit);
+      }
+      for (const trip of trips) {
+        const windows = new Map(trip.visits.map(v => [v.stop, v]));
+        const visits = candidates.get(trip.route_id).filter(r => windows.has(r.id) && serves(r))
+          .map(r => ({...r, end_time: windows.get(r.id).end}));
+        const visit = nearestScheduledWindow(visits, p.date);
+        if (visit) entries.push(visit);
+      }
+    }
+    $("pilot-routes").innerHTML = entries.map(r => `<a class="button" data-pilot-route href="${esc(pickupUrl(p.area.id, r, p.date, p.stream || "general", p.days.join(",")))}">${t("查看試辦路線", "Preview pilot route")} · ${esc(r.district)} · ${esc(r.route)} · ${esc(r.time)}</a>`).join("");
   }
   if ($("stop-key-label")) $("stop-key-label").textContent = p.mode === "facilities"
     ? t("限時收受點", "Timed drop-off") : p.allDates ? t("收運站點", "Collection stop") : t("預定站點", "Scheduled stop");

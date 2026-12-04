@@ -40,3 +40,47 @@ test("Tainan first-trip position and progress require the assigned plate and ind
     location: "北區、安南區清潔隊", x: "120.158812", y: "23.041015"}]}, "tainan_positions");
   assert.equal(seen(depot), null);
 });
+
+test("assignment switches are independent and overlapping use of a plate fails closed", () => {
+  const first = area.assigned_trips.find(t => t.route_id === selected.route_id);
+  const matching = records => tainanTrip({...area, assigned_trips: records}, selected, stops, date);
+  const elsewhere = {...first, route_id: "other", district: "another", visits: first.visits.map(v => ({...v, stop: v.stop + "-other"}))};
+  assert.ok(matching([first, {...elsewhere, enabled: false}]));
+  assert.ok(matching([first, {...elsewhere, visits: [{stop: "other", start: "15:00", end: "15:07"}]}]));
+  assert.equal(matching([{...first, enabled: false}]), null);
+  assert.equal(matching([first, elsewhere]), null);
+  assert.equal(matching([first, {...first, plate: "SUBSTITUTE"}]), null);
+  assert.ok(tainanTrip({id: "tainan", assigned_trip: first}, selected, stops, date));
+});
+
+test("Rende's signed windows and national plate assignment serve the same Wednesday/Friday visits", () => {
+  const rows = snapshot.records.filter(r => r.route_id === "仁德區-461").sort((a, b) => a.sequence - b.sequence);
+  const assigned = tainanTrip(area, rows[4], rows, date);
+  assert.equal(assigned.stops.length, 22);
+  assert.equal(assigned.plate, "AAQ-008");
+  assert.equal(assigned.source_url, "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6111490119&ddsPageID=LINEINFO");
+  assert.deepEqual(assigned.sources, ["https://w3fs.tainan.gov.tw/001/Upload/159/ckfile/57a1545f-d781-4c71-a6c2-1ed77cbbb0bc.pdf#page=37"]);
+  assert.deepEqual(assigned.stops.slice(0, 3).map(r => [r.time, r.end_time]), [["14:18","14:20"],["14:30","14:33"],["14:35","14:37"]]);
+  assert.equal(tainanTrip(area, rows[22], rows, date), null);
+  assert.equal(tainanTrip(area, rows[4], rows, "2026-12-05"), null);
+  assert.ok(tainanTrip(area, rows[4], rows, "2026-12-09"));
+  assert.equal(tainanTrip(area, rows[4], rows.map(r => r.sequence === 4 ? {...r, lat: null} : r), date), null);
+  const disabled = {...area, assigned_trips: area.assigned_trips.map(r => r.plate === assigned.plate ? {...r, enabled: false} : r)};
+  assert.equal(tainanTrip(disabled, rows[4], rows, date), null);
+  assert.ok(tainanTrip(disabled, selected, stops, date));
+  // Municipal reading received 14:23:18 Taiwan. It was near the first visit at
+  // observation time and too old for the resident's real-time panel on receipt.
+  const first = observations({success: true, data: [{car: "AAQ-008", linid: "976594385", time: "2026-12-04 14:19:28",
+    x: 120.263427, y: 22.939798}]}, "tainan_positions");
+  const see = (fixes, now) => tainanObservation(assigned, rows[4], date, fixes, local(now), 300);
+  assert.equal(see(first, "14:19:30")?.vehicle.id, "AAQ-008");
+  assert.equal(see(first, "14:23:18"), null);
+  const second = observations({success: true, data: [{car: "AAQ-008", linid: "976594385", time: "2026-12-04 14:29:58",
+    x: 120.230690, y: 22.930803}]}, "tainan_positions");
+  assert.equal(see(second, "14:30:00")?.vehicle.id, "AAQ-008");
+  assert.equal(see(second, "14:36:36"), null);
+  // These two source fixes are over ten minutes apart, with an intervening
+  // road sighting. They validate the assignment without yielding a stop count.
+  assert.equal(see([...first, ...second], "14:30:00"), null);
+  assert.equal(see(first.map(r => ({...r,id: "SUBSTITUTE"})), "14:19:30"), null);
+});

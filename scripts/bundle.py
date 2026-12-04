@@ -214,8 +214,15 @@ def place_bounds(snapshot):
 
 daily_routes = {}
 nearby_bounds = {}
+vehicle_map = area_registry["resident_vehicle_map"]
+if (not https_link(vehicle_map["url"]) or not set(vehicle_map["districts"]) <= area_ids
+        or not vehicle_map["name"].strip()):
+    raise ValueError("Invalid resident vehicle map")
 for area in areas:
     districts = {entry["name"] for entry in next(cal for cal in calendars if cal["area"] == area["id"]).get("district", [])}
+    mapped_towns = vehicle_map["districts"].get(area["id"], [])
+    if len(set(mapped_towns)) != len(mapped_towns) or not set(mapped_towns) <= districts:
+        raise ValueError(f"Unrecognized or duplicate vehicle-map district in {area['id']}")
     for operator in area.get("operator_services", []):
         if (not operator["districts"] or not set(operator["districts"]) <= districts or
                 not https_link(operator["url"]) or not operator["en"].strip() or not operator["zh"].strip()):
@@ -225,8 +232,13 @@ for area in areas:
         if feed is None:
             area.pop("arrivals_source")
             area.pop("arrival_routes", None)
-        elif feed["adapter"] != "kaohsiung_estimates" or not area.get("arrival_routes"):
-            raise ValueError(f"Invalid stop estimate feed or pilot routes for {area['id']}")
+            area.pop("arrival_streams", None)
+        else:
+            routes = area.get("arrival_routes", [])
+            streams = area.get("arrival_streams", {})
+            if (feed["adapter"] != "kaohsiung_estimates" or not routes or set(routes) != set(streams) or
+                    any(not values or not set(values) <= {"garbage", "recycling"} for values in streams.values())):
+                raise ValueError(f"Invalid stop estimate feed, pilot routes or collection types for {area['id']}")
     for feature in ("schedule", "bins", "facilities", "clothing_bins"):
         key = feature + "_source"
         if key in area and area[key] not in snapshot_ids:
@@ -285,6 +297,19 @@ if feed and config.get("status") in ("test_origin_only", "verified"):
     relay = {**config, "source": source_id, "url": feed["url"]}
 write(stage / "data/new-taipei-relay.json", relay)
 
+chiayi = next(area for area in areas if area["id"] == "chiayi-city")
+source_id = "chiayi-city-truck-positions"
+feed = live.get(source_id)
+relay = {}
+if chiayi.get("live_source") == source_id and feed and feed["status"] in ("test_origin_only", "verified"):
+    if (feed["adapter"] != "chiayi_city_positions" or feed.get("min_interval_seconds", 0) < 300 or
+            feed["url"] != "https://cleaner.web.cycepb.gov.tw/Car.ashx?SAVE=Y"):
+        raise ValueError("Invalid Chiayi City fleet relay configuration")
+    relay = {"source": source_id, "url": feed["url"], "status": feed["status"],
+             "verified_origin": feed.get("verified_origin", "")}
+    feed["url"] = "/api/trucks/chiayi-city"
+write(stage / "data/chiayi-city-relay.json", relay)
+
 repository = os.getenv("GITHUB_REPOSITORY", "")
 if repository and not all(part.replace("-", "").replace("_", "").replace(".", "").isalnum()
                           for part in repository.split("/")):
@@ -312,6 +337,7 @@ write(stage / "data/guide.json", {
     "source_records": records,
     "sorting_help": sorting_help,
     "clothing_bins": area_registry["clothing_bins"],
+    "resident_vehicle_map": area_registry["resident_vehicle_map"],
     "tags": read("data/item-tags.toml")["tags"],
     "sorting_guides": sorting_guides,
     "national_verdicts_from": national_guide["verdicts_from"],
@@ -327,6 +353,7 @@ write(stage / "data/guide.json", {
     "revision": head + ("+local" if dirty else ""), "index_sha256": index_hash,
 })
 (stage / "data/guide-bindings.json").unlink()
+subprocess.run(["node", "scripts/build-truck-coverage.mjs", str(stage)], check=True)
 # Cache the dictionary and shell together. Geographic snapshots are cached on first use.
 files = [p for p in sorted(stage.rglob("*")) if p.is_file() and
          "snapshots" not in p.parts and p.name not in ("sw.js", "location-boundaries.json")]

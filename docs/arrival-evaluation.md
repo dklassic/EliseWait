@@ -4,6 +4,8 @@ The Gushan preview uses the city's own stop window when available. Its app-estim
 
 ## Prepare observations
 
+The municipal visit importer can prepare a revision-matched schedule and independently logged arrival outcomes from an authorized operator export. It preserves the full service-day register for the study. [Operator export format and working example](municipal-operator-exports.md)
+
 Use the bundled schedule revision and a run assignment verified by the operator. Choose the calibration and evaluation dates before inspecting arrival errors. List every service date in that sampling period, including days with missing GPS or field observations. Keep dispatch or service-calendar evidence for the date list. Use a new evaluation period after changing the model, forecast horizon or matching rules.
 
 The example uses real Gushan stop IDs and illustrative times. Run it from the repository root. Its limited observations exercise the missing-data report. [Example evidence](../tests/fixtures/arrival-evidence.example.json)

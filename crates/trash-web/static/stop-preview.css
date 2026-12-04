@@ -16,3 +16,4 @@
 .pickup-order [aria-current] {background: #fff1e3; font-weight: bold;}
 .pickup-order time {font-variant-numeric: tabular-nums;}
 .pickup-preview .pickup-map {height: clamp(14rem, 35vh, 23rem);}
+.pickup-order [data-observed-stop] {display: inline-block; margin-inline-start: .5rem; padding: .12rem .4rem; color: #173f52; background: #dceef3; font-size: .85rem; font-weight: 600;}

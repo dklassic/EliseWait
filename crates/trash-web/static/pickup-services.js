@@ -1,6 +1,19 @@
 import {areaName, esc, local, route, state, t, url} from "./common.js";
 import {districtNames} from "./collection-days.js";
 
+// The provider opens at its area picker. Copy its visible labels so the
+// resident can find the township even when its spelling differs from ours.
+export function residentVehicleMap(guide, area, district, existingLink) {
+  const map = guide.resident_vehicle_map;
+  if (!district || !map?.districts[area.id]?.includes(district)) return "";
+  const countyMenu = map.menu_names[area.name_zh] || area.name_zh;
+  const townMenu = map.menu_names[district] || district;
+  const instructions = esc(t(`在${map.name}的「區域設定」選擇${countyMenu}、${townMenu}，再按放大鏡查詢清運車輛及站點。`,
+    `In ${map.name}, choose ${countyMenu} → ${townMenu} under 區域設定 (region settings), then press the search icon to see vehicles and stops.`));
+  const link = existingLink === map.url ? "" : `<a class="button" href="${url(map.url)}">${esc(t(`開啟${map.name}車輛地圖`, `Open the ${map.name} vehicle map`))} ↗</a>`;
+  return `<div data-resident-vehicle-map>${link}<p class="meta">${instructions}</p></div>`;
+}
+
 export function pickupServices(guide, area, district = "") {
   const calendar = guide.calendars?.[area.id];
   const names = districtNames(calendar, guide.daily_routes?.[area.id]);
@@ -34,6 +47,7 @@ export function pickupServices(guide, area, district = "") {
     <h2>${esc(place)} · ${t("清運查詢", "Pickup services")}</h2>
     ${message ? `<p>${esc(message)}</p>` : ""}
     <a class="button" href="${url(lookup)}">${esc(label)} ↗</a>
+    ${residentVehicleMap(guide, area, district, lookup)}
     ${links.size ? `<ul>${[...links].map(([href, title]) => `<li><a href="${url(href)}">${esc(title)}</a></li>`).join("")}</ul>` : ""}
     ${towns}</section>`;
 }

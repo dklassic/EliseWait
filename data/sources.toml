@@ -1118,3 +1118,35 @@ Z20920001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=
 Z21020001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6471441683"
 Z21120001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6971441738"
 Z21220001 = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6851441740"
+
+[access.chiayi_city_exchange]
+automated = "permitted"
+scope = "GET the fixed municipal JSON download designated by Chiayi City for third-party vehicle tracking integrations. The city updates it every five minutes."
+evidence = "https://data.gov.tw/suggests/83475"
+hosts = ["cleaner.web.cycepb.gov.tw"]
+reviewed = 2026-12-04
+
+[reuse.chiayi_city_exchange]
+license = "嘉義市環境保護局公開車輛資料交換服務"
+terms = "https://data.gov.tw/suggests/83475"
+attribution = "Credit Chiayi City Environmental Protection Bureau for the released vehicle observations and link its response describing the public data exchange."
+
+[[source]]
+id = "chiayi-city-truck-positions"
+area = "嘉義市"
+publisher = "嘉義市政府環境保護局"
+title = "嘉義市垃圾車即時定位資料交換服務"
+catalog = "https://data.gov.tw/suggests/83475"
+access = "chiayi_city_exchange"
+reuse = "chiayi_city_exchange"
+weekly = "disabled"
+adapter = "chiayi_city_positions"
+resources = { observations = "https://cleaner.web.cycepb.gov.tw/Car.ashx?SAVE=Y" }
+
+[source.browser_live]
+status = "test_origin_only"
+resource = "observations"
+checked = 2026-12-04
+min_interval_seconds = 300
+evidence = "The EPB specifies this five-minute JSON exchange in its public response of 2 June 2018. On 4 December 2026 at 14:33 Taiwan time the download returned 41 timestamped vehicle reports."
+fallback_url = "https://cleaner.web.cycepb.gov.tw/"

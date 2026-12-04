@@ -6,5 +6,6 @@ test("residents can open a sourced stop and official pickup service in all 22 mu
   const result = await runBrowserAudit("nationwide-preview-acceptance.mjs", "#trucks?area=taipei&lang=en");
   assert.equal(result.visited, 22);
   assert.ok(result.scoped > 0 && result.operators > 0);
+  assert.equal(result.providerTowns, 125);
   t.diagnostic(JSON.stringify(result));
 });

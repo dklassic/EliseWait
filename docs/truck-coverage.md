@@ -1,0 +1,34 @@
+# Truck preview coverage report
+
+Each release includes a public [coverage report](https://elise-wait.chosenconcept.workers.dev/data/truck-coverage.json) for all 22 cities and counties. It identifies the timetable publisher, environmental authority, resident lookup and known township map services. The report also lists the remaining inputs and review roles for each area. The Ministry directory identifies the authority contact. Feed publication, rights to rehost data and the operator of a particular run are separate facts. [Official local authority directory](https://www.moenv.gov.tw/links/local-websites/1174.html)
+
+## Read the counts
+
+| Field | Meaning |
+| --- | --- |
+| `schedule.visits`, `route_ids` | Counts a source timetable visit or pickup window once. Route IDs identify a published route or a run derived from the operator’s route fields. Taichung address/plate groups and Kaohsiung zones with no named trip contribute zero route IDs. Each `district_counts` entry uses the same units. A route may serve several districts. |
+| `schedule.mapped_visits`, `house_number_visits` | Visits with a coordinate pair, including approximate municipal house-number pins. Multiple scheduled visits can share the same physical pin. |
+| `fleet` | An evidenced municipal fleet source. Browser permission, a whole-fleet map in the app and delivery through a route-scoped relay have separate fields. A resident’s external tracker appears under the area’s official lookup, external services or resident vehicle map. External links count separately from embedded GPS. A named service’s geographic schedule and eligibility counts describe the app’s data in the listed districts. The municipality or data publisher can confirm who operates each run. |
+| `capabilities`, `scopes` | Distinct timetable visit IDs passing the static requirements for each feature during the release date and the next six Taiwan civil dates. Each route/material entry shows the applicable weekdays. The GPS, ordered progress, city estimate and app estimate counts can overlap. The report deduplicates visits across weekdays and materials within each feature. |
+| `reviewed_bindings` | Identifies configured route lists, trip assignments, fixed-stop reviews and estimator models, including their review dates or documented sample dates. These remain visible when a review expires or a new connector is still being tested. |
+| `field_evidence` | Dated samples from municipal records, including GPS sightings, observed sequential fixes, returned forecast windows, stale-at-receipt readings and raw fleet downloads. An absent sample means the report has no such documented field example. Municipal GPS timestamps establish a position. Independent operator events or field observations establish arrival. |
+| `interface_replays` | Browser scenarios checked for the listed routes or visits. Each entry identifies recorded or simulated inputs so deterministic UI tests remain distinguishable from field evidence. |
+| `review` | A focused request for the local authority or service, followed by the applicable missing inputs. The definitions and roles at the top of the report identify who reviews dispatch, matching and estimator performance. |
+
+Eligibility is conditional. For example, Taichung must receive one fresh matching plate near the doorplate address in the scheduled district, village and time window. Reported GPS eligibility is the number of candidate windows. Individual observed matches appear in `field_evidence`. An area with a city estimate feed may have city windows for a small number of reviewed visits. Expired or schedule-mismatched app models contribute no forecast targets.
+
+## Inspect a release
+
+```sh
+npm run build:cloudflare
+jq '.totals' dist/data/truck-coverage.json
+jq '.areas[] | select(.id == "kaohsiung") | {fleet,capabilities,scopes,field_evidence,review}' dist/data/truck-coverage.json
+```
+
+To evaluate the built bundle for another week, copy the build directory and run the coverage generator with the first Taiwan civil date. The file retains that bundle’s source revision and an explicit seven-day eligibility period. Historical evidence remains dated to the captured review.
+
+```sh
+node scripts/build-truck-coverage.mjs PATH_TO_BUILT_SITE 2026-12-04
+```
+
+The report uses the same service-day rules and New Taipei/Tainan/Taichung matchers as the pickup preview. Reviewed observations and municipal contact sources live in the coverage evidence register. Update this register when adding a field sample or a new externally published source. [Evidence register](../data/truck-coverage-evidence.json) · [Operator export format](municipal-operator-exports.md)

@@ -10,13 +10,28 @@ const taiwanDay = t => new Date(t + 480 * minute).toISOString().slice(0, 10);
 const clock = s => /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(s);
 const street = s => typeof s === "string" ? s.normalize("NFKC").replace(/\s/g, "") : "";
 
+export function tainanAssignments(area, date) {
+  if (area.id !== "tainan") return [];
+  // Older bundles stored the single North District assignment as an object.
+  const records = area.assigned_trips ?? (area.assigned_trip ? [{...area.assigned_trip, enabled: true}] : []);
+  return records.filter(trip => trip.enabled === true && typeof trip.plate === "string" && trip.plate.trim() &&
+    Array.isArray(trip.visits) && trip.visits.length && trip.visits.every(v => v && clock(v.start) && clock(v.end)) &&
+    Array.isArray(trip.weekdays) &&
+    [date, trip.reviewed, trip.review_until].every(d => /^\d{4}-\d{2}-\d{2}$/.test(d)) &&
+    date >= trip.reviewed && date <= trip.review_until && trip.weekdays.includes(weekday(date)));
+}
+
 export function tainanTrip(area, selected, routeStops, date) {
-  const trip = area.assigned_trip;
-  if (area.id !== "tainan" || !trip || selected.route_id !== trip.route_id || selected.district !== trip.district ||
-      !trip.plate || !Array.isArray(trip.visits) || !Array.isArray(trip.weekdays) ||
-      ![date, trip.reviewed, trip.review_until].every(d => /^\d{4}-\d{2}-\d{2}$/.test(d)) ||
-      date < trip.reviewed || date > trip.review_until || !trip.weekdays.includes(weekday(date)) ||
-      !trip.visits.some(v => v.stop === selected.id)) return null;
+  const trips = tainanAssignments(area, date);
+  const candidates = trips.filter(trip => selected.route_id === trip.route_id && selected.district === trip.district &&
+    trip.visits.some(v => v.stop === selected.id));
+  if (candidates.length !== 1) return null;
+  const trip = candidates[0];
+  // The same plate can work separate departures. Simultaneous assignments
+  // cannot establish which run the vehicle is serving.
+  const overlaps = other => at(date, other.visits[0].start) <= at(date, trip.visits.at(-1).end) + 4 * minute &&
+    at(date, trip.visits[0].start) <= at(date, other.visits.at(-1).end) + 4 * minute;
+  if (trips.some(other => other !== trip && other.plate === trip.plate && overlaps(other))) return null;
   const stops = [];
   for (const [i, visit] of trip.visits.entries()) {
     const seq = trip.first_sequence + i;
@@ -26,6 +41,7 @@ export function tainanTrip(area, selected, routeStops, date) {
         !clock(visit.start) || !clock(visit.end) || visit.start > visit.end ||
         (i && trip.visits[i - 1].end >= visit.start) ||
         !street(visit.address) || !street(row.addr).includes(street(visit.address)) ||
+        ![row.lat, row.lon, visit.lat, visit.lon].every(Number.isFinite) ||
         distance(row.lat, row.lon, visit.lat, visit.lon) > 15 ||
         !row.days?.garbage?.includes(weekday(date))) return null;
     stops.push({...row, end_time: visit.end});

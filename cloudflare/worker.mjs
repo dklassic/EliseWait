@@ -1,4 +1,5 @@
 import {DurableObject} from "cloudflare:workers";
+import {CHIAYI_PATH, chiayiResponse, readChiayiFleet} from "./chiayi.mjs";
 import {NTPC_BASE, ntpcResponse, readNtpcRoute} from "./new-taipei.mjs";
 import {nextOccurrence, now, scheduledSpot, sendPush, validToken, validate} from "./reminders.mjs";
 
@@ -27,6 +28,7 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     const path = url.pathname;
+    if (path === CHIAYI_PATH) return chiayiResponse(request, env);
     if (path.startsWith(NTPC_BASE)) return ntpcResponse(request, env);
     if (![base, base + "/cancel", base + "/key"].includes(path))
       return env.ASSETS.fetch(request);
@@ -122,5 +124,12 @@ export class NewTaipeiFleet extends DurableObject {
   cache = {};
   route(id) {
     return this.ctx.blockConcurrencyWhile(() => readNtpcRoute(this.cache, this.ctx.storage, id, fetch, Date.now));
+  }
+}
+
+export class ChiayiFleet extends DurableObject {
+  cache = {};
+  read() {
+    return this.ctx.blockConcurrencyWhile(() => readChiayiFleet(this.cache, this.ctx.storage, fetch, Date.now));
   }
 }

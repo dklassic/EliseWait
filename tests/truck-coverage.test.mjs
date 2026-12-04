@@ -1,0 +1,67 @@
+import assert from "node:assert/strict";
+import {readFile} from "node:fs/promises";
+import test from "node:test";
+import {buildTruckCoverage} from "../scripts/build-truck-coverage.mjs";
+
+const json = async path => JSON.parse(await readFile(path,"utf8"));
+const period = await buildTruckCoverage("dist","2026-12-04");
+const areas = new Map(period.areas.map(a=>[a.id,a]));
+const kaohsiung = areas.get("kaohsiung"), taichung = areas.get("taichung");
+
+test("published report covers all municipal authorities and agrees with release timetable and external-service scopes", async () => {
+  const published = await json("dist/data/truck-coverage.json"), guide = await json("dist/data/guide.json");
+  assert.equal(published.revision,guide.revision);
+  assert.ok((await readFile("dist/sw.js","utf8")).includes("data/truck-coverage.json"));
+  assert.deepEqual(published.areas.map(a=>a.id),guide.areas.map(a=>a.id));
+  assert.equal(areas.size,22);
+  for (const area of period.areas) {
+    const scope = guide.areas.find(a=>a.id===area.id);
+    const snapshot = await json("dist/data/snapshots/"+scope.schedule_source+".json");
+    assert.equal(area.schedule.visits,snapshot.records.length);
+    assert.equal(area.schedule.mapped_visits,snapshot.records.filter(r=>Number.isFinite(r.lat)&&Number.isFinite(r.lon)).length);
+    assert.equal(Object.values(area.schedule.district_counts).reduce((n,d)=>n+d.visits,0)+area.schedule.unassigned_district_visits,
+      area.schedule.visits);
+    assert.ok(area.authority.name && area.authority.url.startsWith("https://") && area.review.next_input && area.official_lookup.url);
+    for (const input of area.review.missing) assert.ok(period.missing_input_definitions[input].review_roles.length);
+    assert.deepEqual(area.resident_vehicle_map_districts,guide.resident_vehicle_map.districts[area.id]??[]);
+    for (const service of area.external_services) {
+      assert.equal(service.geographic_schedule.visits, service.districts.reduce((n,d)=>n+area.schedule.district_counts[d].visits,0));
+      assert.ok(service.source && service.url);
+    }
+  }
+  assert.equal(period.totals.resident_vehicle_map_districts,Object.values(guide.resident_vehicle_map.districts).flat().length);
+  assert.equal(period.totals.scheduled_visits,period.areas.reduce((n,a)=>n+a.schedule.visits,0));
+});
+test("source windows, qualified route patterns, fleet samples and independent observations have distinct units", () => {
+  assert.equal(taichung.schedule.route_ids,0);
+  assert.equal(taichung.capabilities.stop_gps.route_ids,0);
+  assert.equal(taichung.capabilities.ordered_progress.visits,0);
+  assert.ok(taichung.capabilities.stop_gps.visits>0 && taichung.capabilities.stop_gps.visits<taichung.schedule.house_number_visits);
+  assert.equal(taichung.field_evidence[0].visits.length,2);
+  assert.equal(taichung.interface_replays[0].visits.length,1);
+  const fixed = kaohsiung.scopes.find(s=>s.route==="小港區-配套一-1" && s.stream==="garbage");
+  assert.ok(fixed.modes.city_estimate.visits && fixed.modes.stop_gps.visits);
+  assert.equal(fixed.modes.ordered_progress,undefined);
+  assert.ok(kaohsiung.scopes.find(s=>s.route==="鼓山區-三-1").modes.ordered_progress.visits);
+  const nt = areas.get("new-taipei");
+  assert.equal(nt.fleet.in_app_fleet_map,false);
+  assert.equal(nt.fleet.route_scoped_relay,true);
+  assert.ok(nt.field_evidence[0].matched_routes>=25);
+  assert.ok(nt.field_evidence[0].distinct_matched_visits>nt.field_evidence[0].matched_routes);
+  assert.ok(nt.capabilities.ordered_progress.visits>nt.field_evidence[0].distinct_matched_visits);
+  assert.ok(areas.get("chiayi-city").field_evidence.some(item=>item.kind==="field_fleet_read" && item.vehicles===41));
+  const chiayi = areas.get("chiayi-city");
+  const fieldLane = chiayi.field_evidence.find(item=>item.kind==="field_gps_near_named_lane");
+  assert.equal(fieldLane.visits.length,1);
+  assert.equal(fieldLane.candidate_house_numbers,15);
+  if (chiayi.fleet.browser_status !== "verified") assert.equal(chiayi.capabilities.stop_gps.visits,0);
+  assert.equal(areas.get("kinmen").review.rights_evidence,"https://data.gov.tw/suggests/83475");
+});
+test("removing or expiring approvals removes eligible visits while historical field evidence stays dated", async () => {
+  const future = await buildTruckCoverage("dist","2040-01-02");
+  const tainan = future.areas.find(a=>a.id==="tainan");
+  assert.equal(tainan.capabilities.stop_gps.visits,0);
+  assert.equal(tainan.capabilities.ordered_progress.visits,0);
+  assert.ok(tainan.field_evidence.length && tainan.reviewed_bindings.some(r=>r.valid_through < "2040-01-02"));
+  if (!(await json("dist/arrival-models.json")).length) assert.equal(period.totals.capabilities.app_estimate.visits,0);
+});

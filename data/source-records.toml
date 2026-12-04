@@ -3292,6 +3292,21 @@ app_updated = 2026-12-03
 app_checked = 2026-12-03
 
 [[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6111490119&ddsPageID=LINEINFO"
+title = "全國垃圾車清運路線查詢網－臺南市仁德區 D71710003 清運及車輛表"
+publisher = "環境部環境管理署、仁德區清潔隊"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://w3fs.tainan.gov.tw/001/Upload/159/ckfile/57a1545f-d781-4c71-a6c2-1ed77cbbb0bc.pdf#page=37"
+title = "臺南市仁德區準時垃圾不落地清運服務停留點、時間一覽表（第十一線）"
+publisher = "臺南市政府環境保護局"
+publisher_published = 2025-04-28
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
 url = "https://w3fs.tainan.gov.tw/001/Upload/159/relfile/17515/4025050/5994213b-ed44-4c26-abc3-466ea164d1da.pdf#page=38"
 title = "臺南市安南區清運公告｜編號18收運路線（第38頁）"
 publisher_published = 2026-03-12
@@ -4562,7 +4577,13 @@ app_checked = 2026-12-04
 
 [[source]]
 url = "https://data.gov.tw/dataset/179401"
-title = "嘉義市門牌位置資料（辨識東區、西區）"
+title = "嘉義市門牌位置"
+publisher = "嘉義市政府"
+publisher_published = 2026-12-01
+publisher_updated = 2026-12-03
+date_basis = "catalog"
+license = "政府資料開放授權條款－第1版"
+license_url = "https://data.gov.tw/license"
 app_updated = 2026-12-04
 app_checked = 2026-12-04
 
@@ -4834,6 +4855,13 @@ app_checked = 2026-12-04
 [[source]]
 url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=5975660537&ddsPageID=LINEINFO"
 title = "環境部收運班表｜鼓山區第三責任區 E80420007"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6471148980&ddsPageID=LINEINFO"
+title = "環境部收運班表｜小港配套一區 E81210027"
+publisher = "環境部環境管理署"
 app_updated = 2026-12-04
 app_checked = 2026-12-04
 
@@ -5188,3 +5216,13 @@ app_updated = 2026-12-04
 app_checked = 2026-12-04
 license = "Taiwan Open Government Data License 1.0"
 license_url = "https://data.gov.tw/license"
+
+[[source]]
+url = "https://data.gov.tw/suggests/83475"
+title = "嘉義市環境保護局回覆垃圾車即時定位資料開放案"
+publisher = "嘉義市政府環境保護局"
+publisher_published = 2018-06-02
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+license = "嘉義市環境保護局公開車輛資料交換服務"
+license_url = "https://data.gov.tw/suggests/83475"

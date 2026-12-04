@@ -16,7 +16,7 @@ async function openVisit(area, row, date) {
   throw Error("Could not open " + area.id + " visit " + row.id);
 }
 async function audit() {
-  let visited = 0, scoped = 0, operators = 0;
+  let visited = 0, scoped = 0, operators = 0, providerTowns = 0;
   for (const area of guide.areas) {
     check(area.schedule && area.schedule_source, "Missing timetable for " + area.id);
     const snapshot = await (await fetch("/data/snapshots/" + area.schedule_source + ".json")).json();
@@ -42,9 +42,22 @@ async function audit() {
         operators++;
       }
     }
+    const map = guide.resident_vehicle_map;
+    const supported = map.districts[area.id] || [];
+    for (const town of guide.calendars[area.id]?.district || []) {
+      template.innerHTML = pickupServices(guide, area, town.name);
+      const handoff = template.querySelector("[data-resident-vehicle-map]");
+      check(!!handoff === supported.includes(town.name), area.id + " wrong external coverage for " + town.name);
+      if (!handoff) continue;
+      const name = map.menu_names[town.name] || town.name;
+      check(handoff.textContent.includes(name) && handoff.textContent.includes("search icon") &&
+        [...template.querySelectorAll("a")].filter(a => a.href === map.url).length === 1,
+        "Missing or duplicate provider link for " + name);
+      providerTowns++;
+    }
     visited++;
   }
-  return {visited, scoped, operators};
+  return {visited, scoped, operators, providerTowns};
 }
 try { await fetch("/__result", {method: "POST", body: JSON.stringify(await audit())}); }
 catch (error) { await fetch("/__result", {method: "POST", body: JSON.stringify({error: String(error)})}); }

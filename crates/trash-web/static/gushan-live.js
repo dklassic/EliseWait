@@ -8,7 +8,6 @@ import {arrivalPrediction} from "./arrival-estimator.js";
 import {consecutiveFixes} from "./run-observations.js";
 
 const minute = 60000;
-const pilotDistrict = "鼓山區";
 const estimateAdapters = new Set(["kaohsiung_estimates"]);
 const noLive = status => ({status, estimate: null, vehicle: null, progress: null});
 const serviceDate = when => new Date(when + 8 * 60 * minute).toISOString().slice(0, 10);
@@ -31,9 +30,9 @@ function windowTimes(start, end) {
   return Number.isFinite(first) && last >= first;
 }
 
-// Keep individual city rows for the district and a compact list of other runs assigned to each plate.
+// Index allowlisted visits and retain assignment spans for every city run sharing a plate.
 // An assignment elsewhere in the city can overlap this run, even when this district's stops all match.
-export function indexGushanEstimates(payload) {
+export function indexGushanEstimates(payload, allowedRoutes) {
   if (payload?.success !== true || payload.errorCode !== 0 || !Array.isArray(payload.data))
     throw Error("Unrecognized Kaohsiung arrival response");
   const runs = new Map(), assignments = new Map();
@@ -55,7 +54,7 @@ export function indexGushanEstimates(payload) {
       span.end = Math.max(span.end, clock(end), validEstimate ? clock(etaEnd) : -Infinity);
       plateRuns.set(run, span);
     }
-    if (area !== pilotDistrict) continue;
+    if (allowedRoutes && !allowedRoutes.includes([area, responsibility, trip].join("-"))) continue;
     if (!runs.has(run)) runs.set(run, new Map());
     const visits = runs.get(run);
     const visit = key([clean(raw.village), clean(raw.caption), start, end]);
@@ -73,11 +72,14 @@ function allowedDay(stop, date, stream) {
 
 function previewPeriod(selection) {
   const {stop, date, routeStops, stream, allowedRoutes} = selection;
-  if (stop?.district !== pilotDistrict ||
-      !allowedRoutes?.includes(stop.route_id) || !["garbage", "recycling"].includes(stream) ||
+  if (!stop || !allowedRoutes?.includes(stop.route_id) ||
+      !(selection.allowedStreams || ["garbage", "recycling"]).includes(stream) ||
       !allowedDay(stop, date, stream)) return false;
   if (!routeStops.length || !routeStops.some(row => row.id === stop.id)) return false;
-  return [timeOn(date, routeStops[0].time) - 60 * minute, timeOn(date, routeStops.at(-1).end_time) + 30 * minute];
+  // A register without published sequence only supports the selected stop’s service period.
+  const ordered = stop.route_order_known !== false && stop.route_complete !== false;
+  const first = ordered ? routeStops[0] : stop, last = ordered ? routeStops.at(-1) : stop;
+  return [timeOn(date, first.time) - 60 * minute, timeOn(date, last.end_time) + 30 * minute];
 }
 
 function inPreviewPeriod(selection, now) {
@@ -128,6 +130,33 @@ function anchor(fix, ordered, visits, date) {
   return fix.when >= timeOn(date, first) - 8 * minute && fix.when <= timeOn(date, last) + 8 * minute ? row : null;
 }
 
+function assignedAtTime(city, plate, run, date, when) {
+  const spans = city.assignments.get(plate);
+  const currentMinute = (when - timeOn(date, "00:00")) / minute;
+  const active = spans?.get(run);
+  if (!active || currentMinute < active.start || currentMinute > active.end + 8) return false;
+  for (const [id, span] of spans) {
+    if (id !== run && currentMinute >= span.start - 2 && currentMinute <= span.end + 2) return false;
+  }
+  return true;
+}
+
+// On a fixed collection stop with no verified route sequence, the city can still
+// identify the truck at that exact stop during its own published service window.
+function atSelectedStop(selection, city, run, visits, target, fix, now) {
+  const {stop, routeStops, date, gps} = selection;
+  if (!fix || fix.id !== target.plate || fix.when > now || !freshObservation(fix, gps.min_interval_seconds, now) ||
+      serviceDate(fix.when) !== date || !assignedAtTime(city, target.plate, run, date, fix.when) ||
+      [...visits.values()].some(row => !row || row.plate !== target.plate)) return null;
+  const start = timeOn(date, target.validEstimate ? target.start : stop.time);
+  const end = timeOn(date, target.validEstimate ? target.end : stop.end_time);
+  if (start < timeOn(date, stop.time) - 60 * minute || end > timeOn(date, stop.end_time) + 60 * minute ||
+      fix.when < start || fix.when >= end + minute || now >= end + minute) return null;
+  const nearby = routeStops.filter(row => Number.isFinite(row.lat) && Number.isFinite(row.lon) &&
+    distance(row.lat, row.lon, fix.lat, fix.lon) <= 45);
+  return nearby.length === 1 && nearby[0].id === stop.id ? fix : null;
+}
+
 function progressFromTrail(selection, city, run, visits, target, history, now) {
   const {routeStops, stream, date, stop, gps} = selection;
   const ordered = orderedVisits(routeStops, visits, target.plate, stream, date);
@@ -137,16 +166,7 @@ function progressFromTrail(selection, city, run, visits, target, history, now) {
       last.when > now || serviceDate(last.when) !== date) return null;
   const targetIndex = ordered.findIndex(row => row.id === stop.id);
   if (targetIndex < 0) return null;
-  const spans = city.assignments.get(target.plate);
-  function assignedAt(when) {
-    const currentMinute = (when - timeOn(date, "00:00")) / minute;
-    const active = spans?.get(run);
-    if (!active || currentMinute < active.start || currentMinute > active.end + 8) return false;
-    for (const [id, span] of spans) {
-      if (id !== run && currentMinute >= span.start - 2 && currentMinute <= span.end + 2) return false;
-    }
-    return true;
-  }
+  const assignedAt = when => assignedAtTime(city, target.plate, run, date, when);
   if (!assignedAt(last.when)) return null;
   const at = anchor(last, ordered, visits, date);
   if (!at) return null;
@@ -204,7 +224,10 @@ export function gushanView(selection, estimates, vehicles, trail, now, models = 
       end <= timeOn(date, stop.end_time) + 60 * minute && end + minute > now)
     result.estimate = {start: target.start, end: target.end, received: estimates.received, undated: true};
   if (["ok", "loading"].includes(vehicles.status) && vehicles.rows?.some(fix => fix.id === target.plate)) {
-    const progress = progressFromTrail(selection, city, run, visits, target, trail, now);
+    const ordered = stop.route_order_known !== false && stop.route_complete !== false;
+    if (!ordered)
+      result.vehicle = atSelectedStop(selection, city, run, visits, target, trail.at(-1), now);
+    const progress = ordered && progressFromTrail(selection, city, run, visits, target, trail, now);
     if (progress) {
       result.vehicle = progress.vehicle;
       result.progress = progress.progress;
@@ -229,7 +252,8 @@ export function watchGushanVisit(options, onUpdate) {
     onUpdate(noLive("unavailable"));
     return () => {};
   }
-  arrivalPoller ??= createPoller(window, {decode: indexGushanEstimates, supported: estimateAdapters});
+  arrivalPoller ??= createPoller(window, {decode: payload => indexGushanEstimates(payload, selection.allowedRoutes),
+    supported: estimateAdapters});
   let estimates = {}, vehicles = {}, trail = [], newest, subscribed = false, closed = false, timer;
   function render() {
     if (!closed) onUpdate(gushanView(selection, estimates, vehicles, trail, Date.now()));

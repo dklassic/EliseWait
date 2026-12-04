@@ -41,7 +41,7 @@ function samplesOf(stops, input) {
   }
   const samples = [];
   for (const date of [...dates].sort()) {
-    const weekday = new Date(date + "T00:00:00Z").getUTCDay();
+    const weekday = new Date(date + "T00:00:00Z").getUTCDay() || 7;
     const eligible = stops.filter(r => r.days?.[input.stream]?.includes(weekday));
     // Include every scheduled target that can plausibly have an upstream 5–15 minute
     // forecast following a 45 second to four minute dwell confirmation.

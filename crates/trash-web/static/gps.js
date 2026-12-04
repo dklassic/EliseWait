@@ -14,15 +14,20 @@ function observationTime(value) {
   return Date.parse(wall + (match[4] || "") + zone);
 }
 
-const adapters = new Set(["taichung_positions", "kaohsiung_positions", "tainan_positions"]);
+const adapters = new Set(["taichung_positions", "kaohsiung_positions", "tainan_positions", "chiayi_city_positions"]);
 
 export function permitted(feed, page = location, supported = adapters) {
   if (!supported.has(feed?.adapter) || !Number.isSafeInteger(feed.min_interval_seconds) ||
       feed.min_interval_seconds < 1 || !Array.isArray(feed.hosts)) return false;
   try {
-    const endpoint = new URL(feed.url);
-    if (endpoint.protocol !== "https:" || endpoint.username || endpoint.password ||
-        endpoint.port || !feed.hosts.includes(endpoint.hostname)) return false;
+    if (feed.adapter === "chiayi_city_positions") {
+      if (feed.url !== "/api/trucks/chiayi-city" || feed.min_interval_seconds < 300 ||
+          !feed.hosts.includes("cleaner.web.cycepb.gov.tw")) return false;
+    } else {
+      const endpoint = new URL(feed.url);
+      if (endpoint.protocol !== "https:" || endpoint.username || endpoint.password ||
+          endpoint.port || !feed.hosts.includes(endpoint.hostname)) return false;
+    }
     const loopback = ["http:", "https:"].includes(page.protocol) &&
       ["localhost", "127.0.0.1", "[::1]"].includes(page.hostname);
     if (feed.status === "test_origin_only") return loopback;
@@ -40,8 +45,21 @@ function coordinate(value) {
   return Number(value);
 }
 
+function chiayiRows(payload) {
+  if (Array.isArray(payload)) {
+    // Chiayi calls its latitude car_x, and its longitude car_y.
+    return payload.map(row => ({car:row?.CarNo, linid:row?.CarName, location:row?.Caption,
+      time:row?.LastUpdate, x:row?.car_y, y:row?.car_x}));
+  }
+  if (payload?.source !== "chiayi-city-truck-positions" || !Array.isArray(payload.vehicles)) return null;
+  return payload.vehicles.map(row => ({car:row?.id, linid:row?.route, location:row?.address,
+    time:Number.isSafeInteger(row?.when) && Math.abs(row.when) <= 8640000000000000 ?
+      new Date(row.when).toISOString() : "", x:row?.lon, y:row?.lat}));
+}
+
 export function observations(payload, adapter) {
   let rows;
+  if (adapter === "chiayi_city_positions") rows = chiayiRows(payload);
   if (adapter === "taichung_positions") rows = payload;
   if ((adapter === "kaohsiung_positions" || adapter === "tainan_positions") && payload?.success === true &&
       (payload.errorCode === undefined || payload.errorCode === 0)) rows = payload.data;
@@ -57,11 +75,12 @@ export function observations(payload, adapter) {
     const id = row.car.trim();
     const prior = vehicles.get(id);
     const route = String((adapter === "taichung_positions" ? row.lineid : row.linid) ?? "");
+    if (adapter === "chiayi_city_positions" && (id.length > 30 || route.length > 60)) continue;
     if (!prior || when > prior.when) {
       ambiguous.delete(id);
       vehicles.set(id, {id, route, address: String(row.location ?? ""), lat, lon, when});
     } else if (when === prior.when && (lat !== prior.lat || lon !== prior.lon || route !== prior.route ||
-        (adapter === "taichung_positions" && String(row.location ?? "") !== prior.address))) ambiguous.add(id);
+        (["taichung_positions","chiayi_city_positions"].includes(adapter) && String(row.location ?? "") !== prior.address))) ambiguous.add(id);
   }
   if (rows.length && !vehicles.size) throw Error("No valid vehicle records");
   return [...vehicles.values()].filter(row => !ambiguous.has(row.id)).sort((a, b) => b.when - a.when || a.id.localeCompare(b.id));

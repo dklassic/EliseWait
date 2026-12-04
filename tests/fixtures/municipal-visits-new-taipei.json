@@ -1,0 +1,84 @@
+{
+  "version": 1,
+  "area": "new-taipei",
+  "operator": "新北市政府環境保護局",
+  "reuse_ref": "https://data.gov.tw/license",
+  "evidence_kind": "public_sample",
+  "exported_at": "2026-12-04T06:14:13.057+00:00",
+  "runs": [
+    {
+      "id": "234078-garbage",
+      "route": "234078",
+      "stream": "garbage",
+      "schedule_source": "new-taipei-stop-schedule",
+      "schedule_ref": "https://data.gov.tw/dataset/125664",
+      "schedule_sha256": "73e620abbfbaefdcdb66c9f5f8488f6edf40c329f48f7f121aa6a7c5d88ce319",
+      "calendar": {
+        "coverage": "sample",
+        "dates": [
+          "2026-12-04"
+        ],
+        "ref": "https://data.gov.tw/dataset/122972#service-date-2026-12-04"
+      }
+    }
+  ],
+  "assignments": [
+    {
+      "id": "assignment-1",
+      "run": "234078-garbage",
+      "vehicle": "298-R6",
+      "date": "2026-12-04",
+      "from": "2026-12-04T14:03:24+08:00",
+      "through": "2026-12-04T14:03:24+08:00",
+      "ref": "https://data.gov.tw/dataset/122972#sha256=a3744cb2fe7113c139525c1509a7b866bdf1b20423a66ab613567bf00bbcca50&lineid=234078&car=298-R6&time=2026-12-04T14:03:24+08:00"
+    },
+    {
+      "id": "assignment-2",
+      "run": "234078-garbage",
+      "vehicle": "298-R6",
+      "date": "2026-12-04",
+      "from": "2026-12-04T14:08:04+08:00",
+      "through": "2026-12-04T14:08:04+08:00",
+      "ref": "https://data.gov.tw/dataset/122972#sha256=0a1f6d7be5e72c5fc9ac8b072567d900e8968dff952dcf34f245c3ae952a0201&lineid=234078&car=298-R6&time=2026-12-04T14:08:04+08:00"
+    },
+    {
+      "id": "assignment-3",
+      "run": "234078-garbage",
+      "vehicle": "298-R6",
+      "date": "2026-12-04",
+      "from": "2026-12-04T14:13:10+08:00",
+      "through": "2026-12-04T14:13:10+08:00",
+      "ref": "https://data.gov.tw/dataset/122972#sha256=56acce2d981ddbcdf38c7795ce96003b9d91e6b4165d197139f5bc9b22f6461a&lineid=234078&car=298-R6&time=2026-12-04T14:13:10+08:00"
+    }
+  ],
+  "fixes": [
+    {
+      "id": "fix-1",
+      "assignment": "assignment-1",
+      "observed_at": "2026-12-04T14:03:24+08:00",
+      "received_at": "2026-12-04T06:03:58.095+00:00",
+      "lat": 25.0061916666667,
+      "lon": 121.524615,
+      "ref": "https://data.gov.tw/dataset/122972#sha256=a3744cb2fe7113c139525c1509a7b866bdf1b20423a66ab613567bf00bbcca50&lineid=234078&car=298-R6&time=2026-12-04T14:03:24+08:00"
+    },
+    {
+      "id": "fix-2",
+      "assignment": "assignment-2",
+      "observed_at": "2026-12-04T14:08:04+08:00",
+      "received_at": "2026-12-04T06:09:07.765+00:00",
+      "lat": 25.0059283333333,
+      "lon": 121.524001666667,
+      "ref": "https://data.gov.tw/dataset/122972#sha256=0a1f6d7be5e72c5fc9ac8b072567d900e8968dff952dcf34f245c3ae952a0201&lineid=234078&car=298-R6&time=2026-12-04T14:08:04+08:00"
+    },
+    {
+      "id": "fix-3",
+      "assignment": "assignment-3",
+      "observed_at": "2026-12-04T14:13:10+08:00",
+      "received_at": "2026-12-04T06:14:13.057+00:00",
+      "lat": 25.0067233333333,
+      "lon": 121.524308333333,
+      "ref": "https://data.gov.tw/dataset/122972#sha256=56acce2d981ddbcdf38c7795ce96003b9d91e6b4165d197139f5bc9b22f6461a&lineid=234078&car=298-R6&time=2026-12-04T14:13:10+08:00"
+    }
+  ],
+  "arrivals": []
+}

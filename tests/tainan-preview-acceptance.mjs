@@ -19,11 +19,14 @@ async function audit() {
   const guide = await (await realFetch("./data/guide.json")).json();
   const area = guide.areas.find(a => a.id === "tainan");
   const snapshot = await (await realFetch("./data/snapshots/" + area.schedule_source + ".json")).json();
-  const stops = snapshot.records.filter(r => r.route_id === area.assigned_trip.route_id).sort((a, b) => a.sequence - b.sequence);
+  const stops = snapshot.records.filter(r => r.route_id === "北區-28").sort((a, b) => a.sequence - b.sequence);
+  const rende = snapshot.records.filter(r => r.route_id === "仁德區-461").sort((a, b) => a.sequence - b.sequence);
+  let afternoon = false;
   window.fetch = (url, options) => {
     if (url !== guide.live[area.live_source].url) return realFetch(url, options);
-    const row = stops[7 + reads++];
-    return Promise.resolve(Response.json({success: true, errorCode: 0, data: [{car: "498-N3", linid: "976473977",
+    const row = afternoon ? rende[reads - 1] : stops[7 + reads];
+    reads++;
+    return Promise.resolve(Response.json({success: true, errorCode: 0, data: [{car: afternoon ? "AAQ-008" : "498-N3", linid: afternoon ? "976594385" : "976473977",
       time: new actual(now).toISOString(), x: row.lon, y: row.lat}]}));
   };
   location.hash = pickupUrl(area.id, stops[9], date, "general");
@@ -35,6 +38,19 @@ async function audit() {
   location.hash = pickupUrl(area.id, stops[10], date, "general");
   await waitFor(() => one('.pickup-order [aria-current="step"]')?.value === 11, "second trip");
   if (one(".pickup-map .tracker-vehicle") || one("[data-preview-live]").textContent.includes("498-N3")) throw Error("Vehicle carried into second trip");
+  afternoon = true;
+  now = actual.parse(date + "T14:30:30+08:00");
+  location.hash = pickupUrl(area.id, rende[4], date, "general");
+  await waitFor(() => one("[data-preview-live]")?.textContent.includes("AAQ-008"), "Rende assigned vehicle");
+  if (one(".pickup-time strong").textContent !== "14:48–14:50" || document.querySelectorAll(".pickup-order li").length !== 22)
+    throw Error("Rende published window or reviewed stop list missing");
+  const sources = [...document.querySelectorAll(".source-line a")].map(a => a.href);
+  const assigned = area.assigned_trips.find(t => t.route_id === "仁德區-461");
+  if (![assigned.source_url, ...assigned.sources].every(link => sources.includes(link))) throw Error("Rende sources missing");
+  now = actual.parse(date + "T14:35:40+08:00");
+  document.dispatchEvent(new Event("visibilitychange"));
+  await waitFor(() => /2 stops? remaining/.test(one("[data-preview-live]")?.textContent), "Rende stop progress");
+  if (one(".city-estimate,.app-estimate")) throw Error("Unexpected Rende ETA");
   return {reads};
 }
 try {

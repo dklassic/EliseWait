@@ -11,6 +11,31 @@ source_url = "https://recycle.moenv.gov.tw/Vfooter/ResourceRecoveryLine"
 [clothing_bins]
 source_url = "https://recycle.moenv.gov.tw/utmap/stations?class=8"
 
+# Enabled (blue) townships in the provider’s resident-facing region selector.
+# The county website remains a separate lookup when it offers another service.
+[resident_vehicle_map]
+name = "樂圾通"
+url = "https://www.gup.com.tw/garbageMap/"
+checked = 2026-12-04
+
+[resident_vehicle_map.districts]
+hsinchu-county = ["芎林鄉", "北埔鄉", "尖石鄉", "竹北市", "竹東鎮", "湖口鄉", "新埔鎮", "新豐鄉", "橫山鄉", "關西鎮", "寶山鄉"]
+miaoli = ["三灣鄉", "公館鄉", "竹南鎮", "卓蘭鎮", "南庄鄉", "後龍鎮", "苗栗市", "苑裡鎮", "泰安鄉", "通霄鎮", "造橋鄉", "獅潭鄉", "銅鑼鄉", "頭份市"]
+changhua = ["北斗鎮", "永靖鄉", "田尾鄉", "秀水鄉", "和美鎮", "社頭鄉", "芳苑鄉", "花壇鄉", "芬園鄉", "員林市", "埔心鄉", "埤頭鄉", "鹿港鎮", "溪州鄉", "溪湖鎮", "福興鄉", "線西鄉"]
+nantou = ["中寮鄉", "仁愛鄉", "水里鄉", "名間鄉", "竹山鎮", "信義鄉", "南投市", "埔里鎮", "草屯鎮", "國姓鄉", "魚池鄉", "鹿谷鄉", "集集鎮"]
+yunlin = ["土庫鎮", "大埤鄉", "斗六市", "斗南鎮", "臺西鄉", "東勢鄉", "莿桐鄉", "崙背鄉"]
+chiayi-county = ["中埔鄉", "布袋鎮", "朴子市", "東石鄉", "梅山鄉", "鹿草鄉", "新港鄉", "溪口鄉", "義竹鄉"]
+pingtung = ["里港鄉", "枋寮鄉", "東港鎮", "林邊鄉", "長治鄉", "南州鄉", "屏東市", "崁頂鄉", "高樹鄉", "新園鄉", "萬丹鄉", "萬巒鄉", "滿州鄉", "瑪家鄉", "潮州鎮", "麟洛鄉", "鹽埔鄉"]
+taitung = ["東河鄉", "大武鄉", "太麻里鄉", "成功鎮", "池上鄉", "卑南鄉", "延平鄉", "長濱鄉", "海端鄉", "鹿野鄉", "達仁鄉", "關山鎮"]
+hualien = ["玉里鎮", "光復鄉", "吉安鄉", "秀林鄉", "卓溪鄉", "花蓮市", "富里鄉", "新城鄉", "瑞穗鄉", "萬榮鄉", "壽豐鄉", "鳳林鎮", "豐濱鄉"]
+yilan = ["三星鄉", "宜蘭市"]
+kinmen = ["金沙鎮", "烈嶼鄉", "金城鎮", "金湖鎮", "金寧鄉"]
+lienchiang = ["南竿鄉", "北竿鄉", "莒光鄉", "東引鄉"]
+
+[resident_vehicle_map.menu_names]
+"臺東縣" = "台東縣"
+"臺西鄉" = "台西鄉"
+
 [[area]]
 id = "taipei"
 schedule_source = "taipei-stop-schedule"
@@ -96,7 +121,8 @@ bins = false
 live = true
 
 
-[area.assigned_trip]
+[[area.assigned_trips]]
+enabled = true
 route_id = "北區-28"
 district = "北區"
 label = "日間1 第一車次"
@@ -121,12 +147,52 @@ visits = [
   { stop = "北區-28-10", address = "大興街528巷49弄3號", start = "08:30", end = "08:35", lat = 23.009187, lon = 120.180220 },
 ]
 
+
+[[area.assigned_trips]]
+enabled = true
+route_id = "仁德區-461"
+district = "仁德區"
+label = "仁德-11"
+plate = "AAQ-008"
+first_sequence = 1
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6111490119&ddsPageID=LINEINFO"
+sources = ["https://w3fs.tainan.gov.tw/001/Upload/159/ckfile/57a1545f-d781-4c71-a6c2-1ed77cbbb0bc.pdf#page=37"]
+reviewed = 2026-12-04
+review_until = 2027-01-03
+weekdays = [3, 5]
+# The 22 windows agree across the municipal bulletin and released stop times.
+visits = [
+  { stop = "仁德區-461-1", address = "德崙路565巷口(馬場前路口)", start = "14:18", end = "14:20", lat = 22.939932, lon = 120.263419 },
+  { stop = "仁德區-461-2", address = "保安路一段107號", start = "14:30", end = "14:33", lat = 22.930811, lon = 120.230642 },
+  { stop = "仁德區-461-3", address = "保安路一段3號", start = "14:35", end = "14:37", lat = 22.923172, lon = 120.224144 },
+  { stop = "仁德區-461-4", address = "中正西路觀音寺", start = "14:40", end = "14:45", lat = 22.917942, lon = 120.217765 },
+  { stop = "仁德區-461-5", address = "中正西路497號旁空地", start = "14:48", end = "14:50", lat = 22.918353, lon = 120.213931 },
+  { stop = "仁德區-461-6", address = "中正西路133號(阿風檳榔攤)", start = "14:53", end = "14:55", lat = 22.917865, lon = 120.222563 },
+  { stop = "仁德區-461-7", address = "上崙街401巷57號(開農宮)", start = "15:05", end = "15:10", lat = 22.937297, lon = 120.249807 },
+  { stop = "仁德區-461-8", address = "中正路二段97巷64弄(保安宮)", start = "15:15", end = "15:20", lat = 22.946502, lon = 120.249969 },
+  { stop = "仁德區-461-9", address = "中正路二段994巷43號(仁義宮)", start = "15:30", end = "15:35", lat = 22.966808, lon = 120.254291 },
+  { stop = "仁德區-461-10", address = "中清路192號(全聯對面)", start = "15:40", end = "15:43", lat = 22.973845, lon = 120.256194 },
+  { stop = "仁德區-461-11", address = "土庫路213號(信大修配廠)", start = "15:50", end = "15:53", lat = 22.985846, lon = 120.261537 },
+  { stop = "仁德區-461-12", address = "中正路三段636巷(中藥房)", start = "15:57", end = "16:00", lat = 22.989701, lon = 120.256632 },
+  { stop = "仁德區-461-13", address = "太子路699號至中正路三段", start = "16:05", end = "16:10", lat = 22.991340, lon = 120.251828 },
+  { stop = "仁德區-461-14", address = "仁義一街58號對面(北海道超市)", start = "16:20", end = "16:25", lat = 22.970418, lon = 120.253293 },
+  { stop = "仁德區-461-15", address = "仁德四街至仁德三街", start = "16:30", end = "16:35", lat = 22.967349, lon = 120.252841 },
+  { stop = "仁德區-461-16", address = "德崙路77巷25弄28號~30號", start = "17:38", end = "17:40", lat = 22.946549, lon = 120.254126 },
+  { stop = "仁德區-461-17", address = "德崙路77巷94號(天悅大樓)", start = "17:42", end = "17:45", lat = 22.945890, lon = 120.255281 },
+  { stop = "仁德區-461-18", address = "德善路305巷至251巷2號(水工坊)", start = "17:50", end = "17:52", lat = 22.947793, lon = 120.257735 },
+  { stop = "仁德區-461-19", address = "德善路212巷22號(五帝廟)", start = "17:54", end = "17:57", lat = 22.947088, lon = 120.256717 },
+  { stop = "仁德區-461-20", address = "民安路二段77號(園中園)", start = "18:02", end = "18:03", lat = 22.952404, lon = 120.253807 },
+  { stop = "仁德區-461-21", address = "民安路二段25號", start = "18:04", end = "18:07", lat = 22.952978, lon = 120.252536 },
+  { stop = "仁德區-461-22", address = "中正路二段801號(仁佑骨外科)", start = "18:15", end = "18:20", lat = 22.963181, lon = 120.253447 },
+]
+
 [[area]]
 id = "kaohsiung"
 clothing_bins_source = "kaohsiung-clothing-bins"
 schedule_source = "kaohsiung-gushan-stop-schedule"
 arrivals_source = "kaohsiung-stop-estimates"
-arrival_routes = ["鼓山區-三-1"]
+arrival_routes = ["鼓山區-三-1", "小港區-配套一-1"]
+arrival_streams = { "鼓山區-三-1" = ["garbage", "recycling"], "小港區-配套一-1" = ["garbage"] }
 schedule_districts = ["三民區", "仁武區", "內門區", "六龜區", "前金區", "前鎮區", "大寮區", "大樹區", "大社區", "小港區", "岡山區", "左營區", "彌陀區", "新興區", "旗山區", "旗津區", "林園區", "梓官區", "楠梓區", "橋頭區", "永安區", "湖內區", "燕巢區", "田寮區", "甲仙區", "美濃區", "苓雅區", "茄萣區", "路竹區", "阿蓮區", "鳥松區", "鳳山區", "鹽埕區", "鼓山區"]
 clothing_bins_url = "https://ksepb.kcg.gov.tw/FileList/form?SubCategoryID=ee1300fe-36ef-415a-99ac-99bb4ebf4884"
 name_en = "Kaohsiung City"
@@ -183,7 +249,44 @@ schedule = true
 schedule_source = "chiayi-city-reviewed-stop-schedule"
 schedule_partial = true
 bins = false
-live = false
+live = true
+live_source = "chiayi-city-truck-positions"
+
+[area.chiayi_trip]
+route_id = "II20027"
+route_label = "PM11016路線"
+plate = "KEH-0912"
+service = "16"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6731345156&ddsPageID=LINEINFO"
+reviewed = 2026-12-04
+# Local recheck date for this regular plate assignment.
+review_until = 2027-01-03
+
+[[area.chiayi_trip.stops]]
+id = "moenv-II20027-1-b78f44597f76"
+addr = "民生南路510巷18弄"
+time = "14:36"
+locality = "嘉義市西區光路里"
+source_url = "https://data.gov.tw/dataset/179401"
+# Published house-number coordinates on the named lane, EPSG:3826 to WGS84.
+# These references restrict where a truck sighting qualifies. They are not stop pins.
+points = [
+  [23.4597300, 120.4427300],
+  [23.4598000, 120.4428600],
+  [23.4597700, 120.4427200],
+  [23.4598609, 120.4428485],
+  [23.4598000, 120.4427200],
+  [23.4598300, 120.4427100],
+  [23.4599600, 120.4426900],
+  [23.4599800, 120.4428900],
+  [23.4600200, 120.4428900],
+  [23.4600800, 120.4429000],
+  [23.4601400, 120.4428900],
+  [23.4601000, 120.4427300],
+  [23.4602200, 120.4428500],
+  [23.4601700, 120.4427300],
+  [23.4602725, 120.4428410],
+]
 
 [[area]]
 id = "yilan"

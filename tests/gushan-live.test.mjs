@@ -124,3 +124,36 @@ test("a qualified model requires a confirmed upstream dwell and gives priority t
   assert.ok(city.estimate);
   assert.equal(city.prediction, undefined);
 });
+
+
+// Kaohsiung EPB response at 14:23 Taiwan time, 4 December 2026. The official
+// E81210027 timetable confirms garbage every day at this fixed collection stop.
+test("Xiaogang’s independently confirmed fixed stop shows its exact city window and a fresh vehicle at the stop", () => {
+  const route = "小港區-配套一-1";
+  const stop = {id: "kaohsiung-64656a1ca102b5f69542", district: "小港區", village: "正苓里",
+    responsibility: "配套一", run: "1", route_id: route, addr: "康莊路崇文路口", time: "14:20", end_time: "14:40",
+    lat: 22.5683695, lon: 120.3519056, route_order_known: false, days: {garbage: [1, 2, 3, 4, 5, 6, 7]}};
+  const report = {area: stop.district, village: stop.village, area_name: stop.responsibility, trips_name: "1",
+    caption: stop.addr, task: "垃圾", car_licence: "KEP-5815", today_s: "14:20", today_e: "14:40",
+    estime_s: "14:20", estime_e: "14:40"};
+  const fix = {id: "KEP-5815", route: "1070200420", lat: 22.56828, lon: 120.35222, when: localTime("14:22:48")};
+  const selected = {...selection, stop, routeStops: [stop], allowedRoutes: [route], allowedStreams: ["garbage"]};
+  const now = localTime("14:23:13");
+  const replay = (changes = {}) => view({selected, data: [report], trail: [fix], now, ...changes});
+  const result = replay();
+  assert.deepEqual(result.estimate, {start: "14:20", end: "14:40", received: now, undated: true});
+  assert.deepEqual(result.vehicle, fix);
+  assert.equal(result.progress, null);
+  assert.equal(result.prediction, undefined);
+  for (const changes of [
+    {data: [report, {...report, area: "鼓山區", caption: "別點"}]},
+    {data: [report, {...report, caption: "別點", car_licence: "other"}]},
+    {selected: {...selected, routeStops: [stop, {...stop, id: "nearby", addr: "別點"}]}},
+    {trail: [{...fix, lat: 22.6}]},
+    {trail: [{...fix, id: "another truck"}], gpsRows: [fix]},
+    {now: localTime("14:25:00")},
+  ]) assert.equal(replay(changes).vehicle, null);
+  assert.equal(replay({now: localTime("14:41:00")}).estimate, null);
+  assert.equal(replay({selected: {...selected, stream: "recycling", stop: {...stop, days: {recycling: [5]}}},
+    data: [{...report, task: "資收"}]}).estimate, null);
+});
