@@ -771,7 +771,7 @@ name_en = "Lienchiang County"
 name_zh = "連江縣"
 guide_url = "https://www.matsu-news.gov.tw/news/article/245380"
 operator_services = [
-  { districts = ["南竿鄉", "北竿鄉", "莒光鄉", "東引鄉"], url = "https://www.gup.com.tw/garbageMap/", zh = "連江縣樂圾通", en = "Lienchiang truck tracker" }
+  { districts = ["南竿鄉", "北竿鄉", "莒光鄉", "東引鄉"], url = "https://www.gup.com.tw/garbageMap/", zh = "連江縣樂圾通", en = "Lienchiang truck tracker", source_url = "https://www.matsu-news.gov.tw/news/article/65715" }
 ]
 tracker_url = "https://www.matsuerb.gov.tw/chhtml/news/4"
 evidence_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=ROUTE&p=41"
@@ -782,3 +782,50 @@ schedule_partial = true
 schedule_districts = ["北竿鄉", "南竿鄉", "東引鄉", "莒光鄉"]
 bins = false
 live = false
+
+[[area.official_status_routes]]
+route = "Z20920001"
+label = "平日夜間山線"
+picker_label = "垃圾車(平日夜間山線)"
+district = "南竿鄉"
+reviewed = "2026-12-04"
+weekdays = [1, 2, 3, 4, 5]
+url = "https://www.gup.com.tw/garbageMap/"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6971441633"
+reviewed_stops = [
+  { id = "moenv-Z20920001-1-5a0d07c63e6d", addr = "復興村第一鄰", time = "18:15", sequence = 1 },
+  { id = "moenv-Z20920001-2-65e80048fd92", addr = "復興村第三鄰、第四鄰", time = "18:18", sequence = 2 },
+  { id = "moenv-Z20920001-3-50a20a7c3be0", addr = "復興村橋頭", time = "18:20", sequence = 3 },
+  { id = "moenv-Z20920001-4-1426ab382a4e", addr = "縣議會", time = "18:30", sequence = 4 },
+  { id = "moenv-Z20920001-5-bd340eaa1bf8", addr = "介壽村青潭澳", time = "18:35", sequence = 5 },
+  { id = "moenv-Z20920001-6-c5ffed5740a9", addr = "加油站對面住宅區、梅石三家村", time = "18:40", sequence = 6 },
+  { id = "moenv-Z20920001-7-1404bfb6886a", addr = "梅石澳", time = "18:45", sequence = 7 },
+  { id = "moenv-Z20920001-8-bdf34989bc6b", addr = "仁愛村日光春和", time = "18:50", sequence = 8 },
+  { id = "moenv-Z20920001-9-483b60b2da7b", addr = "仁愛村舊市場路口", time = "18:55", sequence = 9 },
+  { id = "moenv-Z20920001-10-32b6bbee8e34", addr = "仁愛廣場", time = "19:05", sequence = 10 },
+  { id = "moenv-Z20920001-11-6be00fbbfc67", addr = "仁愛村沃口", time = "19:15", sequence = 11 },
+  { id = "moenv-Z20920001-13-5f5223451dd4", addr = "津沙村東邊山", time = "19:25", sequence = 13 },
+  { id = "moenv-Z20920001-14-27527472d210", addr = "津沙村廣場", time = "19:28", sequence = 14 },
+  { id = "moenv-Z20920001-15-51e7a8f72b9a", addr = "清水國宅", time = "19:45", sequence = 15 },
+  { id = "moenv-Z20920001-16-6082f2bc67eb", addr = "清水廣場", time = "19:55", sequence = 16 },
+  { id = "moenv-Z20920001-17-738563c72f06", addr = "福利園區", time = "20:00", sequence = 17 },
+  { id = "moenv-Z20920001-18-a76d3d01e469", addr = "枕戈待旦", time = "20:05", sequence = 18 },
+]
+
+[[area.official_status_routes]]
+route = "Z20920003"
+label = "平日夜間海線"
+picker_label = "垃圾車(平日夜間海線)"
+district = "南竿鄉"
+reviewed = "2026-12-04"
+weekdays = [1, 2, 3, 4, 5]
+url = "https://www.gup.com.tw/garbageMap/"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6851441645"
+reviewed_stops = [
+  { id = "moenv-Z20920003-10-3693b2c2ccab", addr = "良健機車行", time = "19:40", sequence = 10 },
+  { id = "moenv-Z20920003-11-336ffd2f05c3", addr = "介壽商場", time = "19:50", sequence = 11 },
+  { id = "moenv-Z20920003-12-0053f8ce2abf", addr = "介壽廣場", time = "20:00", sequence = 12 },
+  { id = "moenv-Z20920003-13-711d6fd963e6", addr = "介壽公車總站", time = "20:10", sequence = 13 },
+  { id = "moenv-Z20920003-15-9c89cda08cfa", addr = "郁軒麵包店", time = "20:20", sequence = 15 },
+  { id = "moenv-Z20920003-17-f05f969cdd5a", addr = "華記麻辣店", time = "20:30", sequence = 17 },
+]

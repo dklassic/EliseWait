@@ -314,25 +314,34 @@ for area in areas:
         if pages := route_pages(cleanbus_review, area["id"], snapshot["records"]):
             area["cleanbus_routes"] = pages
         for service in area.get("official_status_routes", []):
-            if area["id"] == "kinmen":
+            if area["id"] in ("kinmen", "lienchiang"):
                 if service["url"] != vehicle_map["url"] or not any(
                         service["url"] == operator["url"] and service["district"] in operator["districts"]
                         for operator in area.get("operator_services", [])):
-                    raise ValueError("Unknown Kinmen resident map or township")
+                    raise ValueError("Unknown resident map or township")
                 date.fromisoformat(service["reviewed"])
                 service["visits"] = []
+                route_days = service.get("weekdays")
+                if area["id"] == "lienchiang" and (route_days != [1, 2, 3, 4, 5]
+                        or service["district"] != "南竿鄉" or service["picker_label"] != f'垃圾車({service["label"]})'):
+                    raise ValueError("Unknown Nangan weekday garbage route menu")
+                if area["id"] == "kinmen" and route_days is not None:
+                    raise ValueError("Kinmen service days must be checked for each visit")
                 for visit in service.pop("reviewed_stops"):
                     found = [r for r in snapshot["records"] if r["route_id"] == service["route"]
                              and r["addr"] == visit["addr"] and r["time"] == visit["time"]]
+                    operator_days = route_days or visit.get("weekdays")
+                    schedule_days = found[0].get("days", {}).get("garbage", []) if len(found) == 1 else []
                     if (len(found) != 1 or found[0]["id"] != visit["id"] or found[0]["sequence"] != visit["sequence"]
                             or found[0]["district"] != service["district"] or found[0]["route"] != service["label"]
-                            or found[0]["source_url"] != service["source_url"] or not visit["weekdays"]
-                            or found[0].get("days", {}).get("garbage") != visit["weekdays"]
+                            or found[0]["source_url"] != service["source_url"]
+                            or not operator_days or not set(operator_days) <= set(schedule_days)
+                            or (route_days is None and operator_days != schedule_days)
                             or visit["id"] in service["visits"]):
-                        raise ValueError("Kinmen operator timetable differs from the Ministry visit")
+                        raise ValueError("Operator timetable differs from the Ministry visit")
                     service["visits"].append(visit["id"])
                 if not service["visits"]:
-                    raise ValueError("Kinmen route picker is missing its stop")
+                    raise ValueError("Route picker is missing its stops")
                 continue
             if area["id"] == "yilan":
                 if area["tracker_url"] != "https://clean.ilepb.gov.tw/garbageMap/":
