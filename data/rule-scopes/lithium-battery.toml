@@ -1,0 +1,73 @@
+[facts]
+ntpc-rechargeable-lithium-battery = ["construction:rechargeable", "family:lithium-battery", "part:whole"]
+
+[[scope]]
+area = "kaohsiung"
+source_item = "ntpc-dry-cell-battery"
+source_name = "乾電池(一次用、二次用電池(可充電電池))"
+digests = ["abe10ec342b5ae72c78a57ea932ca6c6bad67eee0fb0817fc2c4650e66160fb0"]
+requires = ["construction:rechargeable", "family:lithium-battery", "part:whole"]
+
+[scope.determination]
+quote = "行動電源、充電電池"
+stream = "recycling"
+action_kind = "consult"
+
+[[scope]]
+area = "kinmen"
+source_item = "ntpc-dry-cell-battery"
+source_name = "廢乾電池"
+digests = ["3d8bfc9a1789a8d7dd91bcab4264b6549bd17935baf13e6a778d92d9d5f16c13"]
+requires = ["construction:rechargeable", "family:lithium-battery", "part:whole"]
+
+[scope.determination]
+quote = "鋰電池分開回收，並貼絕緣膠帶避免短路"
+stream = "recycling"
+action_kind = "consult"
+
+[[scope]]
+area = "chiayi-county"
+source_item = "municipal-31cb9c24dc0777da8073"
+source_name = "乾電池或鋰電池"
+digests = ["0164165a2a8eb9586d8d2ae88e7c94c715cd8605a31912c91f5ded7ef6fc7fa6"]
+requires = ["family:lithium-battery", "part:whole", "construction:rechargeable"]
+
+[scope.determination]
+quote = "單獨交給資源回收車"
+stream = "recycling"
+action_kind = "pickup"
+pickup_stream = "recycling"
+
+[[scope]]
+area = "pingtung"
+source_item = "municipal-0ad1ebe766114e6488a4"
+source_name = "乾電池（可回收）"
+digests = ["99ba1871f8eed2fc4d6a951ac7b01babd6a6ac26c3e0a2fc097639e6e3f510c7"]
+requires = ["family:lithium-battery", "part:whole", "construction:rechargeable"]
+
+[[scope]]
+area = "taichung"
+source_item = "ntpc-lithium-battery"
+source_name = "鋰電池"
+digests = ["4b40c73a5f25947092d41be1149334542d97bc27703fea712406354d0c523d1f"]
+requires = ["family:lithium-battery", "part:whole", "construction:rechargeable"]
+
+[[scope]]
+area = "taitung"
+source_item = "municipal-5e4801074344ceffe4ed"
+source_name = "鋰電池與行動電源"
+digests = ["55855eccf6d68f4b2c4a0ed1d1fc1464b4ce5dbdec5db65fcc9c60904aa26c4b"]
+requires = ["family:lithium-battery", "part:whole", "construction:rechargeable"]
+
+[scope.determination]
+quote = "鋰電池分開交回收車"
+stream = "recycling"
+action_kind = "pickup"
+pickup_stream = "recycling"
+
+[[scope]]
+area = "taoyuan"
+source_item = "municipal-b36b53a81246436bb93e"
+source_name = "充電電池、鋰電池"
+digests = ["6ead1d6498848cb80c0c569ea3da5998625787216cbaaf59b61198a7cd70fcc2"]
+requires = ["family:lithium-battery", "part:whole", "construction:rechargeable"]

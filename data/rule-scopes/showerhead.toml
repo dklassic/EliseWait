@@ -1,0 +1,9 @@
+[facts]
+plastic-showerhead = ["construction:single-material", "family:showerhead", "material:plastic", "part:whole"]
+
+[[scope]]
+area = "taichung"
+source_item = "municipal-7ab908076685be792a5d"
+source_name = "蓮蓬頭"
+digests = ["e20c935999b1ee8fab7b57462ec9ce30df9d7428de9f9b0106308a31784a98b1"]
+requires = ["family:showerhead", "part:whole", "construction:single-material", "material:plastic"]

@@ -1,0 +1,40 @@
+[facts]
+municipal-47a517d097d1bdd082f0 = ["condition:clean", "family:paperboard", "material:paper", "part:whole"]
+
+[[scope]]
+area = "pingtung"
+source_item = "municipal-dd5f2b44ef524a887542"
+source_name = "廢紙類（可回收）"
+digests = ["9205f872da08235b2697f35d72b750f815be389435e69a53e1969aad9056eb65"]
+requires = ["condition:clean", "family:paperboard", "material:paper", "part:whole"]
+
+[scope.determination]
+quote = "於資源回收日時交回收車回收"
+stream = "recycling"
+action_kind = "pickup"
+pickup_stream = "recycling"
+
+[[scope]]
+area = "kinmen"
+source_item = "municipal-35f8dd644bd5c3b2b6f6"
+source_name = "廢紙與紙板"
+digests = ["c6ec3965fc64186c898cced8e0968b51112332e40885bf13d0a27675c9ebb94c"]
+requires = ["condition:clean", "family:paperboard", "material:paper", "part:whole"]
+
+[scope.determination]
+quote = "將純紙及紙板成捆"
+stream = "recycling"
+action_kind = "consult"
+
+[[scope]]
+area = "kaohsiung"
+source_item = "municipal-46375472aeaff0f69579"
+source_name = "報紙、書籍或純紙板"
+digests = ["bb2011621e094d7f266eb6c51e1788860d70ce04942fbb31d5011cdd621315b6"]
+requires = ["family:paperboard", "part:whole", "condition:clean", "material:paper"]
+
+[scope.determination]
+quote = "將乾淨廢紙捆好交回收車"
+stream = "recycling"
+action_kind = "pickup"
+pickup_stream = "recycling"

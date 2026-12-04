@@ -338,7 +338,7 @@ label = { zh-Hant-TW = "沾油或髒污的塑膠袋", en = "Soiled plastic bag" 
 guidance = { zh-Hant-TW = "曾盛裝油脂、湯汁而仍髒污的袋子放入一般垃圾。", en = "Use general garbage for bags still contaminated with grease, liquid or food." }
 source_url = "https://recycle.epb.taichung.gov.tw/recying/recying_11.asp"
 stream = "general"
-listed_items = ["plastic-bag"]
+listed_items = ["plastic-bag", "municipal-16e8c9c5457514f157df"]
 condition = "dirty"
 condition_names = { zh-Hant-TW = "髒污或殘留油漬", en = "Dirty or greasy" }
 
@@ -368,6 +368,7 @@ guidance = { zh-Hant-TW = "洗淨晾乾後，將仍可穿用的衣服交舊衣�
 source_url = "https://recycle.epb.taichung.gov.tw/recying/recying_11.asp"
 stream = "recycling"
 match_tags = ["wearable-clothes"]
+listed_items = ["municipal-00ac1416cff6af718906"]
 condition = "wearable"
 condition_names = { zh-Hant-TW = "乾淨且可繼續穿", en = "Clean and wearable" }
 

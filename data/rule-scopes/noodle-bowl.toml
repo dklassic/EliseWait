@@ -1,0 +1,16 @@
+[facts]
+ntpc-paper-instant-noodle-bowl = ["family:noodle-bowl", "material:paper", "part:whole"]
+
+[[scope]]
+area = "yilan"
+source_item = "municipal-c4f12a002ebc20b9549c"
+source_name = "免洗餐具（可以回收的）"
+digests = ["703bde8f53473bbee696285a201980b1fdd37a39243c3bb5b67fd76d69f1d6d6"]
+requires = ["family:noodle-bowl", "material:paper", "part:whole"]
+
+[[scope]]
+area = "taichung"
+source_item = "municipal-e1e584bb5c853047ac82"
+source_name = "泡麵碗"
+digests = ["847d4cf0a2e0f5219a77cb14fc0ca15d9dd0c07df6879771f897b94fe074aaf8"]
+requires = ["family:noodle-bowl", "part:whole", "material:paper"]

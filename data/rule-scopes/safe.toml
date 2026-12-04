@@ -1,0 +1,22 @@
+[facts]
+ntpc-safe-with-concrete-lining = ["construction:concrete-lined", "family:safe", "part:whole"]
+
+[[scope]]
+area = "miaoli"
+source_item = "municipal-e6d9ee15660e16f89af5"
+source_name = "保險箱"
+digests = ["6ea4827ad55211331fa09c78392b54c3da14cec23550487007c0ef48f8944176"]
+requires = ["family:safe", "part:whole", "construction:concrete-lined"]
+
+[scope.determination]
+quote = "清潔隊不回收"
+stream = "check"
+action_kind = "consult"
+official_status = "不可回收"
+
+[[scope]]
+area = "taichung"
+source_item = "municipal-e6d9ee15660e16f89af5"
+source_name = "保險箱"
+digests = ["2b435ee4861cfb4727efb8adaf324d7b3c5730a859389c5a57ecfe3cb395e05b"]
+requires = ["family:safe", "part:whole", "construction:concrete-lined"]

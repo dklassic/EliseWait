@@ -1,0 +1,21 @@
+[facts]
+municipal-da780027e1c8ef4e30d6 = ["family:water-dispenser", "size:large"]
+
+[[scope]]
+area = "kaohsiung"
+source_item = "municipal-dd437972a2da1c8051a7"
+source_name = "家電物品"
+digests = ["088fc2d323d358858a8ebbb5ad10fdadeb6804b92e57f7608d3ec8cb60824bdd"]
+requires = ["family:water-dispenser", "size:large"]
+
+[scope.determination]
+quote = "電熱水瓶、飲水機"
+stream = "recycling"
+action_kind = "consult"
+
+[[scope]]
+area = "taichung"
+source_item = "municipal-15fe74f0e7d705793e78"
+source_name = "飲水機"
+digests = ["0564e659ccf10ca271f608f3dbbda0e20087c225a2a1e9f95fbbb623a678b296"]
+requires = ["family:water-dispenser", "size:large"]

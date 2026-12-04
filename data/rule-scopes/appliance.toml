@@ -1,0 +1,27 @@
+[facts]
+municipal-39c099be443244517f15 = ["family:appliance", "part:whole", "size:large"]
+municipal-d5703f1db27448aed92f = ["family:appliance", "part:whole", "size:small"]
+
+[[scope]]
+area = "kinmen"
+source_item = "municipal-1515cffd56562df2b0bf"
+source_name = "資訊設備與家電"
+digests = ["a7f7ec9d7e0fedb7eca872d87d4f10bb4d01655e39e7db676f30df140b851b68"]
+requires = ["family:appliance", "part:whole", "size:large"]
+
+[scope.determination]
+quote = "電腦周邊、手機和電器供回收"
+stream = "recycling"
+action_kind = "consult"
+
+[[scope]]
+area = "kinmen"
+source_item = "municipal-1515cffd56562df2b0bf"
+source_name = "資訊設備與家電"
+digests = ["a7f7ec9d7e0fedb7eca872d87d4f10bb4d01655e39e7db676f30df140b851b68"]
+requires = ["family:appliance", "part:whole", "size:small"]
+
+[scope.determination]
+quote = "電腦周邊、手機和電器供回收"
+stream = "recycling"
+action_kind = "consult"

@@ -49,6 +49,8 @@ jobs:
         run: npm run build:cloudflare
       - name: Verify shared item history and municipal exceptions
         run: python3 scripts/weekly_update.py validate
+      - name: Check reviewed item variants against all municipal sources
+        run: python3 scripts/audit_rule_scopes.py --check "$RUNNER_TEMP/rule-scopes.json"
       - name: Test browser journeys and direct GPS lifecycle
         run: node --test tests/*.test.mjs
       - name: Exercise the bundled Worker and reminder alarms

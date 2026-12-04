@@ -1,0 +1,9 @@
+[facts]
+municipal-3ddddff459d944f85fca = ["family:shower-curtain-rod", "material:metal"]
+
+[[scope]]
+area = "taipei"
+source_item = "ntpc-telescopic-metal-curtain-or-drying-rod"
+source_name = "金屬門簾伸縮桿（伸縮桿、浴簾桿、曬衣桿、窗簾桿）"
+digests = ["22d490d6210ce3ad98ac8efb1808db7e66c370143cb97c9d0e98c923ce97b3d3"]
+requires = ["family:shower-curtain-rod", "material:metal"]

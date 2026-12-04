@@ -1,0 +1,9 @@
+[facts]
+municipal-81277225383324ef9522 = ["construction:plastic-handle", "family:broom", "part:whole"]
+
+[[scope]]
+area = "changhua"
+source_item = "municipal-ce13c4c851e8cdf8f5e8"
+source_name = "掃把"
+digests = ["99bce56f92ee9db4b561bb20d3b44812970c2b10e9d324166645685d52f7a458"]
+requires = ["family:broom", "part:whole", "construction:plastic-handle"]

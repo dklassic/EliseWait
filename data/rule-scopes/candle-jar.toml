@@ -1,0 +1,23 @@
+[facts]
+municipal-9fc29e56802f5130136e = ["condition:empty", "family:candle-jar", "material:glass"]
+
+[[scope]]
+area = "new-taipei"
+source_item = "glass-candle-jar"
+source_name = "蠟燭玻璃罐"
+digests = ["ef9b04ed13631bf6b656b3708a6b423aabe3ce9563295a782a9137337a07fdf1"]
+requires = ["family:candle-jar", "material:glass", "condition:empty"]
+
+[[scope]]
+area = "taichung"
+source_item = "glass-candle-jar"
+source_name = "蠟燭玻璃罐"
+digests = ["f0117ed5f2d628464fa73db7b1f88fe12a071c2975d8810390daae9dc6a1b574"]
+requires = ["family:candle-jar", "material:glass", "condition:empty"]
+
+[[scope]]
+area = "taipei"
+source_item = "glass-candle-jar"
+source_name = "蠟燭玻璃罐"
+digests = ["fab46817b711f4e81eb09c446d68437adbf7ee9413686a2658ef846ffa7583ab"]
+requires = ["family:candle-jar", "material:glass", "condition:empty"]

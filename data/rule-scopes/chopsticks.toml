@@ -1,0 +1,38 @@
+[facts]
+disposable-chopsticks = ["construction:disposable", "family:chopsticks", "material:bamboo", "part:whole"]
+municipal-220f6617ef66729d484e = ["construction:disposable", "family:chopsticks"]
+municipal-7ce8b871408ac857d9e6 = ["family:chopsticks", "material:wood"]
+
+[[scope]]
+area = "taichung"
+source_item = "municipal-399893f69b9b91c914e0"
+source_name = "筷子"
+digests = ["00101f03d511ab661a41a38df29665beb83832131cf52381a5bf765f45faf904"]
+requires = ["family:chopsticks", "construction:disposable"]
+
+[[scope]]
+area = "taichung"
+source_item = "municipal-399893f69b9b91c914e0"
+source_name = "筷子"
+digests = ["00101f03d511ab661a41a38df29665beb83832131cf52381a5bf765f45faf904"]
+requires = ["family:chopsticks", "material:wood"]
+
+[[scope]]
+area = "yilan"
+source_item = "municipal-f9ed95388755bc263c90"
+source_name = "免洗餐具（不可以回收的）"
+digests = ["0678b511220a91c52d878832ec6d32b63fad2fcdb017f7b1c20f789c25446fa0"]
+requires = ["family:chopsticks", "construction:disposable"]
+
+[scope.determination]
+quote = "不可以回收的：塑膠叉子、塑膠刀子、筷子"
+stream = "general"
+action_kind = "consult"
+official_status = "不可回收"
+
+[[scope]]
+area = "changhua"
+source_item = "municipal-3375ada653aad3bcb882"
+source_name = "竹筷、免洗筷"
+digests = ["184b726819eabdfee79b576a838a8ed5deef0c67f135872ec97ab7db0225da95"]
+requires = ["family:chopsticks", "part:whole", "construction:disposable", "material:bamboo"]

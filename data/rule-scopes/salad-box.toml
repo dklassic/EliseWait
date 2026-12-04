@@ -1,0 +1,34 @@
+[facts]
+municipal-28337056045727a18021 = ["family:salad-box", "material:plastic", "part:whole"]
+
+[[scope]]
+area = "kinmen"
+source_kind = "guide"
+source_item = "rigid-plastic-food-tray"
+source_name = "塑膠瓶、托盤、蛋盒與泡殼"
+digests = ["dbeb9cd7bda63b0195d65d4b3cba77d5e0a0f278218d9ae747572651bfa7a3f7"]
+requires = ["family:salad-box", "material:plastic", "part:whole"]
+items = ["municipal-28337056045727a18021"]
+
+[[scope]]
+area = "pingtung"
+source_kind = "guide"
+source_item = "rigid-plastic-food-tray"
+source_name = "硬塑膠與平板容器"
+digests = ["21eb46391b2b9980469412c4131a630f47eb3e54d7fb9397091bbbae9be96361"]
+requires = ["family:salad-box", "material:plastic", "part:whole"]
+items = ["municipal-28337056045727a18021"]
+
+[[scope]]
+area = "new-taipei"
+source_item = "rigid-plastic-food-tray"
+source_name = "塑膠蔬果包裝(菜)盒、塑膠沙拉盒、塑膠餐盒、水果盒"
+digests = ["77b48fc92c36d3c8520cd23281c4cb87725d9e62a6c67720e3c44f1d66e759d2"]
+requires = ["family:salad-box", "part:whole", "material:plastic"]
+
+[[scope]]
+area = "yilan"
+source_item = "municipal-c4f12a002ebc20b9549c"
+source_name = "免洗餐具（可以回收的）"
+digests = ["703bde8f53473bbee696285a201980b1fdd37a39243c3bb5b67fd76d69f1d6d6"]
+requires = ["family:salad-box", "part:whole", "material:plastic"]

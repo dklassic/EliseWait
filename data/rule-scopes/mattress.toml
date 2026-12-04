@@ -1,0 +1,50 @@
+[facts]
+municipal-1ca222ab9fdec3a85e06 = ["construction:spring", "family:mattress"]
+
+[[scope]]
+area = "taitung"
+source_item = "municipal-ac281a8a0c3830628565"
+source_name = "向所在地公所預約清運"
+digests = ["ca139b89e5af411958da6a7c7626834fcca7e55fc00bce1dfb21d2ff19004061"]
+requires = ["family:mattress", "construction:spring"]
+
+[[scope]]
+area = "changhua"
+source_item = "mattress"
+source_name = "彈簧床"
+digests = ["cd2c3ab728e1c22e7951cd279baac90c721a7581193e1b6cdf1c7cfbaa36126b"]
+requires = ["family:mattress", "construction:spring"]
+
+[[scope]]
+area = "new-taipei"
+source_item = "mattress"
+source_name = "彈簧床墊"
+digests = ["7106937e104f2d090b30857f965e0b651787c829e96575ad48586b40717545c8"]
+requires = ["family:mattress", "construction:spring"]
+
+[[scope]]
+area = "taichung"
+source_item = "mattress"
+source_name = "彈簧床墊"
+digests = ["bb023c2e0387b9360d43bd088f4b83a1211d0eecdf74dee7663f7286681afcc3"]
+requires = ["family:mattress", "construction:spring"]
+
+[[scope]]
+area = "taipei"
+source_item = "mattress"
+source_name = "彈簧床墊"
+digests = ["541af100fe7425e525f08cd3122c0acde8d3e9cab6c614e651d02c27df09fc4e"]
+requires = ["family:mattress", "construction:spring"]
+
+[[scope]]
+area = "pingtung"
+source_item = "municipal-06c2d7044049aefdc2bc"
+source_name = "其他（可回收）"
+digests = ["47e7f7186de2b7184700108fd190e183a2bc4f45a556a8fcaca0a401276823a0"]
+requires = ["construction:spring", "family:mattress"]
+
+[scope.determination]
+quote = "彈簧床墊回收前須先電洽鄉鎮市公所清潔隊約定時間回收"
+stream = "recycling"
+action_kind = "consult"
+instructions = { zh-Hant-TW = "彈簧床墊請先與鄉鎮市清潔隊約定收運時間。", en = "Contact the local cleaning team before handing over a spring mattress." }

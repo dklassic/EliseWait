@@ -1,0 +1,14 @@
+[facts]
+plastic-blister-shell = ["construction:rigid", "family:blister-pack", "material:plastic"]
+
+[[scope]]
+area = "kaohsiung"
+source_item = "municipal-053d8b2d8986d3070978"
+source_name = "塑膠容器、平板包材、其他塑膠"
+digests = ["3904b38f64f85e8d25fe2208fe1f86d1ae44e60b0e0d10e03bc9996c1bf6ad2b"]
+requires = ["construction:rigid", "family:blister-pack", "material:plastic"]
+
+[scope.determination]
+quote = "可回收物品： 各類塑膠容器、塑膠製品、平板包材"
+stream = "recycling"
+action_kind = "consult"

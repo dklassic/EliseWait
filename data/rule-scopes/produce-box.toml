@@ -1,0 +1,42 @@
+[facts]
+municipal-0f7a91fa360523ea2024 = ["family:produce-box", "material:plastic", "part:whole"]
+
+[[scope]]
+area = "pingtung"
+source_item = "municipal-a27b9b758fbae0306a17"
+source_name = "硬塑膠與平板容器"
+digests = ["f9a62166e4f7a7c5ba7e0277d0cdaf2c2b520a89ab8158a2f09260d10e233d26"]
+requires = ["family:produce-box", "material:plastic", "part:whole"]
+
+[scope.determination]
+quote = "平板容器、商品泡殼先去除標籤與殘渣。"
+stream = "recycling"
+action_kind = "consult"
+condition = "marked"
+condition_names = { zh-Hant-TW = "有材質標示", en = "Marked with the material" }
+
+[[scope]]
+area = "kinmen"
+source_item = "municipal-ff2de0d7b085568f9a8a"
+source_name = "塑膠瓶、托盤、蛋盒與泡殼"
+digests = ["dfd556d47dd124e09dea1f5ecffe6dad82cc4a6fdb3b7f48a0d3168236edb8b4"]
+requires = ["family:produce-box", "material:plastic", "part:whole"]
+
+[scope.determination]
+quote = "也收塑膠托盤、泡殼及緩衝用保麗龍"
+stream = "recycling"
+action_kind = "consult"
+
+[[scope]]
+area = "new-taipei"
+source_item = "rigid-plastic-food-tray"
+source_name = "塑膠蔬果包裝(菜)盒、塑膠沙拉盒、塑膠餐盒、水果盒"
+digests = ["77b48fc92c36d3c8520cd23281c4cb87725d9e62a6c67720e3c44f1d66e759d2"]
+requires = ["family:produce-box", "part:whole", "material:plastic"]
+
+[[scope]]
+area = "yilan"
+source_item = "municipal-c4f12a002ebc20b9549c"
+source_name = "免洗餐具（可以回收的）"
+digests = ["703bde8f53473bbee696285a201980b1fdd37a39243c3bb5b67fd76d69f1d6d6"]
+requires = ["family:produce-box", "part:whole", "material:plastic"]

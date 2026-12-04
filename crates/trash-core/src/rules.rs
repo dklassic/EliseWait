@@ -122,6 +122,13 @@ pub struct Rule {
     pub official_category_en: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub source_name: Option<String>,
+    /// Publisher item and reviewed source edition supporting a narrower physical variant.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub scope_source_item: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub scope_source_kind: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub scope_digest: Option<String>,
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub source_language_note: bool,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
@@ -259,6 +266,20 @@ impl RuleFile {
             }
             if rule.restricts_pickup && (!rule.published_handoff || rule.action_kind != "consult") {
                 return Err(invalid("pickup restriction requires a qualified handoff"));
+            }
+            if rule.scope_source_item.is_some() != rule.scope_digest.is_some()
+                || rule.scope_source_kind.as_deref().is_some_and(|kind| {
+                    rule.scope_source_item.is_none()
+                        || !matches!(kind, "authored" | "guide" | "catalog")
+                })
+                || rule.scope_source_item.as_ref().is_some_and(|id| {
+                    id.is_empty() || id == &rule.item || rule.source_name.is_none()
+                })
+                || rule.scope_digest.as_ref().is_some_and(|digest| {
+                    digest.len() != 64 || !digest.bytes().all(|c| c.is_ascii_hexdigit())
+                })
+            {
+                return Err(invalid("invalid reviewed rule scope"));
             }
             if (rule.catalog && rule.action_kind == "pickup" && rule.pickup_stream.is_none())
                 || rule
@@ -421,10 +442,11 @@ impl RuleFile {
                         .is_none_or(|s| Some(s) == scope.condition)
             })
             .collect();
-        let mut best = matching
-            .iter()
-            .copied()
-            .filter(|candidate| !matching.iter().any(|r| r.supersedes(candidate, scope)));
+        let mut best = matching.iter().copied().filter(|candidate| {
+            !matching
+                .iter()
+                .any(|r| r.supersedes(candidate, scope, self.covers_subareas))
+        });
         let first = best.next();
         first.filter(|_| best.next().is_none())
     }
@@ -446,7 +468,11 @@ impl RuleFile {
         Ok(candidates
             .iter()
             .copied()
-            .filter(|rule| !candidates.iter().any(|other| other.supersedes(rule, query)))
+            .filter(|rule| {
+                !candidates
+                    .iter()
+                    .any(|other| other.supersedes(rule, query, self.covers_subareas))
+            })
             .collect())
     }
 }
@@ -574,6 +600,9 @@ impl Rule {
         rule.comparison_only = false;
         rule.catalog = self.catalog;
         rule.source_name.clone_from(&self.source_name);
+        rule.scope_source_item.clone_from(&self.scope_source_item);
+        rule.scope_source_kind.clone_from(&self.scope_source_kind);
+        rule.scope_digest.clone_from(&self.scope_digest);
         if self.condition.is_some() {
             rule.condition.clone_from(&self.condition);
             rule.condition_names.clone_from(&self.condition_names);
@@ -610,7 +639,35 @@ impl Rule {
             && (!broader || self.covers_subareas.unwrap_or(parent_coverage))
     }
 
-    fn supersedes(&self, broader: &Rule, query: RuleQuery<'_>) -> bool {
+    fn supersedes(&self, broader: &Rule, query: RuleQuery<'_>, parent_coverage: bool) -> bool {
+        if self.scope_source_item.is_some() != broader.scope_source_item.is_some()
+            && self.is_named()
+            && broader.is_named()
+        {
+            // Prefer the actual item's instruction wherever it covers the
+            // projected alternative. Unknown subdivisions/conditions can still
+            // leave separate alternatives when neither covers the other.
+            let target = RuleQuery {
+                district: query.district.or(broader.district.as_deref()),
+                village: query.village.or(broader.village.as_deref()),
+                condition: query.condition.or(broader.condition.as_deref()),
+                ..query
+            };
+            return self.scope_source_item.is_none()
+                && self.applies(target, parent_coverage)
+                && self
+                    .district
+                    .as_deref()
+                    .is_none_or(|d| Some(d) == target.district)
+                && self
+                    .village
+                    .as_deref()
+                    .is_none_or(|v| Some(v) == target.village)
+                && self
+                    .condition
+                    .as_deref()
+                    .is_none_or(|c| Some(c) == target.condition);
+        }
         // A selected subdivision can specialize its ancestors. An unselected subdivision
         // remains a possible answer alongside its ancestors and siblings.
         let extends =
@@ -624,6 +681,16 @@ impl Rule {
             return false;
         }
         let narrower_scope = self.district != broader.district || self.village != broader.village;
+        // An edition check on a generic guide does not supersede a reviewed
+        // municipal item binding. Dated, named local exceptions still apply.
+        if !narrower_scope
+            && self.condition == broader.condition
+            && self.scope_source_item.is_some() != broader.scope_source_item.is_some()
+            && (self.scope_source_item.is_some() && !broader.is_named()
+                || broader.scope_source_item.is_some() && !self.is_named())
+        {
+            return self.scope_source_item.is_some();
+        }
         // A confirmation link supplies no disposal verdict and cannot replace
         // existing publisher instructions simply because its guide date changed.
         if broader.guide_choice.as_deref() == Some("local-confirmation")

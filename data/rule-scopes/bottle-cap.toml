@@ -1,0 +1,9 @@
+[facts]
+bottle-cap = ["family:bottle-cap", "material:plastic", "part:whole"]
+
+[[scope]]
+area = "taichung"
+source_item = "municipal-78711a00459ebc18360f"
+source_name = "瓶蓋"
+digests = ["9338798362ca7fff8760edbb7bf74bd6b1f967949389529cdb4fc2bce6b2d365"]
+requires = ["family:bottle-cap", "part:whole", "material:plastic"]

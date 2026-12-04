@@ -1,0 +1,90 @@
+[facts]
+municipal-11c591b4ad3dba2821fd = ["condition:clean", "family:office-paper", "material:paper", "part:whole"]
+
+[[scope]]
+area = "lienchiang"
+source_item = "municipal-79806f300b9c98af0bd7"
+source_name = "報紙、書籍或瓦楞紙箱"
+digests = ["e95c084515ae8c8d0b76ed9112055cef7e9e4d320014c8c441d76f911e9bf7e5"]
+requires = ["condition:clean", "family:office-paper", "material:paper", "part:whole"]
+
+[scope.determination]
+quote = "去除膠帶、線圈等非紙附件"
+stream = "recycling"
+action_kind = "consult"
+
+[[scope]]
+area = "yunlin"
+source_item = "municipal-a8702029b7cbf9fb51da"
+source_name = "乾淨紙張"
+digests = ["5e1fbe85e3fd67adbc6160fa3ed709a557cbb9a942d5ce39cce5115475de3407"]
+requires = ["condition:clean", "family:office-paper", "material:paper", "part:whole"]
+
+[scope.determination]
+quote = "拆掉塑膠封面與膠帶，將純紙漿製品綑紮交回收車。"
+stream = "recycling"
+action_kind = "pickup"
+pickup_stream = "recycling"
+
+[[scope]]
+area = "pingtung"
+source_item = "municipal-dd5f2b44ef524a887542"
+source_name = "廢紙類（可回收）"
+digests = ["9205f872da08235b2697f35d72b750f815be389435e69a53e1969aad9056eb65"]
+requires = ["condition:clean", "family:office-paper", "material:paper", "part:whole"]
+
+[scope.determination]
+quote = "於資源回收日時交回收車回收"
+stream = "recycling"
+action_kind = "pickup"
+pickup_stream = "recycling"
+
+[[scope]]
+area = "yilan"
+source_item = "municipal-dfb1c78401bf0c2ee130"
+source_name = "紙類（可以回收的）"
+digests = ["c698be8d421cd99128bba7fcc3b8c92fc3234451ac536d666fe1147a53aace16"]
+requires = ["condition:clean", "family:office-paper", "material:paper", "part:whole"]
+
+[[scope]]
+area = "hsinchu-county"
+source_item = "municipal-4d6afa016b3929c1a7c1"
+source_name = "乾淨報紙、信封或紙箱"
+digests = ["3ede49b74c9608937a03a5ed39b2f5a17ab92939565d4c22a5bd70934bf0c913"]
+requires = ["condition:clean", "family:office-paper", "material:paper", "part:whole"]
+
+[scope.determination]
+quote = "乾淨紙張、報紙與紙板捆好交回收車"
+stream = "recycling"
+action_kind = "pickup"
+pickup_stream = "recycling"
+
+[[scope]]
+area = "taichung"
+source_kind = "guide"
+source_item = "office-paper"
+source_name = "普通紙張和紙箱"
+digests = ["2b518d32d7720c8c9793520e03f57820b5762cbe79cebc892cead8535100c1d9"]
+requires = ["condition:clean", "family:office-paper", "material:paper", "part:whole"]
+
+[[scope]]
+area = "taoyuan"
+source_kind = "authored"
+source_item = "office-paper"
+source_name = "影印紙"
+digests = ["24d81e26d50a5d8dde973c7e63708ac1167886707699227c6d05ab7c40cf47fc"]
+requires = ["condition:clean", "family:office-paper", "material:paper", "part:whole"]
+
+[[scope]]
+area = "new-taipei"
+source_item = "office-paper"
+source_name = "影印紙"
+digests = ["6e183d9f5c2a7f51de631465d0fb84d30e88d2631a3af4aadbd5c05068fe0ec5"]
+requires = ["family:office-paper", "part:whole", "condition:clean", "material:paper"]
+
+[[scope]]
+area = "taipei"
+source_item = "office-paper"
+source_name = "影印紙"
+digests = ["877b66819367d738aed5103722c545b05aca6a6aa6a57e77aa598933efa4103a"]
+requires = ["family:office-paper", "part:whole", "condition:clean", "material:paper"]

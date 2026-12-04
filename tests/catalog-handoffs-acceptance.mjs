@@ -31,6 +31,21 @@ function checkRecyclingHandoff(label) {
   require(streams.length && streams.every(s => s === "recycling"), label + " should show recycling stops");
 }
 
+async function checkConditionHandoffs(area, item, branches) {
+  for (const [condition, badge, stream] of branches) {
+    location.hash = "#guide?" + new URLSearchParams({area, item, lang: "zh-Hant-TW", date: "2026-12-05"});
+    await wait(() => branches.every(([key]) => answer().querySelector(`[data-condition="${key}"]`)),
+      area + " condition choices");
+    require(!answer().querySelector(".badge") && !pickupStreams(answer()).length,
+      area + " must wait for the condition before giving a verdict or pickup route");
+    answer().querySelector(`[data-condition="${condition}"]`).click();
+    await wait(() => answer().querySelector(".badge")?.textContent === badge, area + " " + condition);
+    const streams = pickupStreams(answer());
+    require(stream ? streams.length && streams.every(s => s === stream) : !streams.length,
+      area + " offered the wrong truck for " + condition);
+  }
+}
+
 try {
   await wait(() => answer()?.querySelector(".disposal-instruction"), "ceramic disposal instructions");
   require(answer().textContent.includes("回收車"), "Ceramic instructions did not identify the recycling crew");
@@ -61,6 +76,12 @@ try {
   body.querySelector('a[href^="#trucks?"]').click();
   await wait(() => document.querySelector('input[name="pickup-stream"][value="general"]:checked'),
     "fan body garbage truck filter");
+  await checkConditionHandoffs("keelung", "municipal-40a144faf5ea6aa88212", [
+    ["cleaned", "資源回收", "recycling"], ["still-soiled", "洽清潔隊確認分類", null],
+  ]);
+  await checkConditionHandoffs("taichung", "municipal-f657acfdcc1aa02bd790", [
+    ["clean", "資源回收", "recycling"], ["dirty", "一般垃圾", "general"],
+  ]);
   await fetch("/__result", {method: "POST", body: JSON.stringify({ok:true})});
 } catch (error) {
   await fetch("/__result", {method: "POST", body: JSON.stringify({error:String(error.stack || error)})});

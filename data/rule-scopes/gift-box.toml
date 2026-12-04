@@ -1,0 +1,9 @@
+[facts]
+plain-paper-gift-box = ["construction:uncoated", "family:gift-box", "material:paper"]
+
+[[scope]]
+area = "yilan"
+source_item = "municipal-dfb1c78401bf0c2ee130"
+source_name = "紙類（可以回收的）"
+digests = ["c698be8d421cd99128bba7fcc3b8c92fc3234451ac536d666fe1147a53aace16"]
+requires = ["construction:uncoated", "family:gift-box", "material:paper"]

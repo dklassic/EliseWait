@@ -1,0 +1,186 @@
+[facts]
+municipal-91afae6725247ba58b82 = ["construction:ordinary-glass", "family:fish-tank", "material:glass"]
+municipal-995b6f5d1cdd2daa8a91 = ["construction:tempered", "family:fish-tank", "material:glass"]
+
+[[scope]]
+area = "taoyuan"
+source_kind = "guide"
+source_item = "glass-aquarium"
+source_name = "魚缸玻璃"
+digests = ["b85dc6e799d7606c40019736e709977d3426b11e10e16ea5dac4f5a65a1d5173"]
+requires = ["construction:ordinary-glass", "family:fish-tank", "material:glass"]
+items = ["municipal-91afae6725247ba58b82"]
+
+[[scope]]
+area = "taoyuan"
+source_kind = "guide"
+source_item = "glass-aquarium"
+source_name = "魚缸玻璃"
+digests = ["b85dc6e799d7606c40019736e709977d3426b11e10e16ea5dac4f5a65a1d5173"]
+requires = ["construction:tempered", "family:fish-tank", "material:glass"]
+items = ["municipal-995b6f5d1cdd2daa8a91"]
+
+[[scope]]
+area = "kaohsiung"
+source_item = "municipal-c33469db70b2db4710eb"
+source_name = "魚缸、特殊玻璃與陶瓷"
+digests = ["5cf0baa4fe68331a9432d17429581a277857ee5d46d5edfc5465fe4a5f8a37cd"]
+requires = ["family:fish-tank", "material:glass", "construction:ordinary-glass"]
+
+[scope.determination]
+quote = "魚缸、安全玻璃與陶瓷屬不可回收物"
+stream = "general"
+action_kind = "pickup"
+pickup_stream = "recycling"
+official_status = "不可回收"
+
+[[scope]]
+area = "kaohsiung"
+source_item = "municipal-c33469db70b2db4710eb"
+source_name = "魚缸、特殊玻璃與陶瓷"
+digests = ["5cf0baa4fe68331a9432d17429581a277857ee5d46d5edfc5465fe4a5f8a37cd"]
+requires = ["family:fish-tank", "material:glass", "construction:tempered"]
+
+[scope.determination]
+quote = "魚缸、安全玻璃與陶瓷屬不可回收物"
+stream = "general"
+action_kind = "pickup"
+pickup_stream = "recycling"
+official_status = "不可回收"
+
+[[scope]]
+area = "kinmen"
+source_item = "municipal-8ff5aac2170d7638a926"
+source_name = "魚缸及陶瓷碎片"
+digests = ["f3f0b538f9438156554f7e5650efc96b276d3d445a58150b893f63c8a045e56b"]
+requires = ["family:fish-tank", "material:glass", "construction:ordinary-glass"]
+
+[scope.determination]
+quote = "再親交資源回收車隊員"
+stream = "check"
+action_kind = "pickup"
+pickup_stream = "recycling"
+
+[[scope]]
+area = "kinmen"
+source_item = "municipal-8ff5aac2170d7638a926"
+source_name = "魚缸及陶瓷碎片"
+digests = ["f3f0b538f9438156554f7e5650efc96b276d3d445a58150b893f63c8a045e56b"]
+requires = ["family:fish-tank", "material:glass", "construction:tempered"]
+
+[scope.determination]
+quote = "再親交資源回收車隊員"
+stream = "check"
+action_kind = "pickup"
+pickup_stream = "recycling"
+
+[[scope]]
+area = "new-taipei"
+source_item = "glass-aquarium"
+source_name = "魚缸"
+digests = ["99d2a7c98fb552e2b57cc8d1f3fc9588d9ed2d8c05608e3e2762ee55275bc832"]
+requires = ["family:fish-tank", "material:glass", "construction:ordinary-glass"]
+
+[[scope]]
+area = "new-taipei"
+source_item = "glass-aquarium"
+source_name = "魚缸"
+digests = ["99d2a7c98fb552e2b57cc8d1f3fc9588d9ed2d8c05608e3e2762ee55275bc832"]
+requires = ["family:fish-tank", "material:glass", "construction:tempered"]
+
+[[scope]]
+area = "taipei"
+source_item = "municipal-8fbfecf5a37837bc459d"
+source_name = "強化玻璃、安全玻璃、隔熱玻璃、防火玻璃、門窗玻璃、魚缸、玻璃墊"
+digests = ["72afb601428557af497e19a2d238ca4528992d35e5a736d4ceb9f6d8c0e4cf80"]
+requires = ["family:fish-tank", "material:glass", "construction:ordinary-glass"]
+
+[[scope]]
+area = "taipei"
+source_item = "municipal-8fbfecf5a37837bc459d"
+source_name = "強化玻璃、安全玻璃、隔熱玻璃、防火玻璃、門窗玻璃、魚缸、玻璃墊"
+digests = ["72afb601428557af497e19a2d238ca4528992d35e5a736d4ceb9f6d8c0e4cf80"]
+requires = ["family:fish-tank", "material:glass", "construction:tempered"]
+
+[[scope]]
+area = "yilan"
+source_item = "municipal-4cf70e44127b449a98ea"
+source_name = "耐熱玻璃與魚缸"
+digests = ["da6cad28904a0d057bc0dba65c592fe912108396bc4bed3d5d17913c4491493a"]
+requires = ["family:fish-tank", "material:glass", "construction:ordinary-glass"]
+
+[[scope]]
+area = "yilan"
+source_item = "municipal-4cf70e44127b449a98ea"
+source_name = "耐熱玻璃與魚缸"
+digests = ["da6cad28904a0d057bc0dba65c592fe912108396bc4bed3d5d17913c4491493a"]
+requires = ["family:fish-tank", "material:glass", "construction:tempered"]
+
+[[scope]]
+area = "hsinchu-county"
+source_item = "municipal-d2ab7e184c5a0d419b45"
+source_name = "魚缸及強化玻璃"
+digests = ["a52d4c9f5c9b150a89b6e99a6176c825b2097e162a1777039b0636395bf67e8d"]
+requires = ["construction:ordinary-glass", "family:fish-tank", "material:glass"]
+
+[[scope]]
+area = "hsinchu-county"
+source_item = "municipal-d2ab7e184c5a0d419b45"
+source_name = "魚缸及強化玻璃"
+digests = ["a52d4c9f5c9b150a89b6e99a6176c825b2097e162a1777039b0636395bf67e8d"]
+requires = ["construction:tempered", "family:fish-tank", "material:glass"]
+
+[[scope]]
+area = "yunlin"
+source_item = "municipal-027867cef8965edc39c4"
+source_name = "一般垃圾與複合包材"
+digests = ["7a083e8a08e43ac7fac902dd8b49ce5d01ee643221ca0917b19fe7e2abb12c79"]
+requires = ["construction:ordinary-glass", "family:fish-tank", "material:glass"]
+
+[scope.determination]
+quote = "魚缸列為一般垃圾"
+stream = "general"
+action_kind = "consult"
+
+[[scope]]
+area = "yunlin"
+source_item = "municipal-027867cef8965edc39c4"
+source_name = "一般垃圾與複合包材"
+digests = ["7a083e8a08e43ac7fac902dd8b49ce5d01ee643221ca0917b19fe7e2abb12c79"]
+requires = ["construction:tempered", "family:fish-tank", "material:glass"]
+
+[scope.determination]
+quote = "魚缸列為一般垃圾"
+stream = "general"
+action_kind = "consult"
+
+[[scope]]
+area = "lienchiang"
+source_item = "municipal-06c120ff1518a4d0e731"
+source_name = "魚缸、門窗玻璃與鏡子"
+digests = ["99c7af1020e9f7e3c65d9ad835c71a23ed0b559933b3ac68ed2323af4d7831c5"]
+requires = ["construction:ordinary-glass", "family:fish-tank", "material:glass"]
+
+[scope.determination]
+quote = "縣表不收魚缸、強化玻璃"
+stream = "check"
+action_kind = "consult"
+
+[[scope]]
+area = "lienchiang"
+source_item = "municipal-06c120ff1518a4d0e731"
+source_name = "魚缸、門窗玻璃與鏡子"
+digests = ["99c7af1020e9f7e3c65d9ad835c71a23ed0b559933b3ac68ed2323af4d7831c5"]
+requires = ["construction:tempered", "family:fish-tank", "material:glass"]
+
+[scope.determination]
+quote = "縣表不收魚缸、強化玻璃"
+stream = "check"
+action_kind = "consult"
+
+[[scope]]
+area = "chiayi-city"
+source_item = "municipal-486626179557b36edfbf"
+source_name = "門窗玻璃、玻璃桌板或魚缸"
+digests = ["d1a248c2b227a9f82c16e5425820bd44490ee7c31d04be8f04d06f18bcb067f7"]
+requires = ["construction:tempered", "family:fish-tank", "material:glass"]

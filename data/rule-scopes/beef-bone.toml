@@ -1,0 +1,9 @@
+[facts]
+municipal-8ed6b676907afeddc511 = ["family:beef-bone", "part:whole", "size:large"]
+
+[[scope]]
+area = "changhua"
+source_item = "municipal-eb0e0834c7f5690a02ea"
+source_name = "豬骨、牛骨、羊骨"
+digests = ["00d4824aedb8ee01d16b574ab04c9f1b0797610b257fecd3fd553dd14c83d333"]
+requires = ["family:beef-bone", "part:whole", "size:large"]

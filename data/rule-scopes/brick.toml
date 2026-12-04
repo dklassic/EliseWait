@@ -1,0 +1,23 @@
+[facts]
+municipal-019d1086955bd763a6b2 = ["condition:broken", "family:brick", "part:whole"]
+
+[[scope]]
+area = "new-taipei"
+source_item = "ntpc-brick"
+source_name = "磚頭"
+digests = ["7977a8afecab8f21aff961002cd199c5978c472b610754b95793a21c01ca50d6"]
+requires = ["family:brick", "part:whole", "condition:broken"]
+
+[[scope]]
+area = "taichung"
+source_item = "ntpc-brick"
+source_name = "磚頭"
+digests = ["c4c270c56aae4e8c290e950c8d4dbb1f2d18b0fb8fbb2aec74d74c55dcecbc2e"]
+requires = ["family:brick", "part:whole", "condition:broken"]
+
+[[scope]]
+area = "taipei"
+source_item = "ntpc-brick"
+source_name = "磚頭"
+digests = ["c8cfa96edb7b7f596633f5f5c6c982494530bdbb0eabcb998459ec455d940ba9"]
+requires = ["family:brick", "part:whole", "condition:broken"]

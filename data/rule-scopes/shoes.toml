@@ -1,0 +1,75 @@
+[facts]
+ntpc-silicone-shoes = ["family:shoes", "material:silicone", "part:whole"]
+
+[[scope]]
+area = "chiayi-city"
+source_kind = "guide"
+source_item = "shoes"
+source_name = "水果防撞網、鞋子與複合包裝"
+digests = ["c22523fa8c609255c1ec9d9461efb0164ea531e46d08f7ef9a45ba64a9012646"]
+requires = ["family:shoes", "material:silicone", "part:whole"]
+items = ["ntpc-silicone-shoes"]
+
+[[scope]]
+area = "hsinchu-city"
+source_kind = "guide"
+source_item = "shoes"
+source_name = "舊衣回收排除的寢具、貼身衣物及布偶"
+digests = ["7a455318e68e2026d1443149cdd79879fc585bb9d2c8dfc1dacf1c87979bc58e"]
+requires = ["family:shoes", "material:silicone", "part:whole"]
+items = ["ntpc-silicone-shoes"]
+
+[[scope]]
+area = "keelung"
+source_kind = "guide"
+source_item = "shoes"
+source_name = "寢具、襪子及鞋子"
+digests = ["5999ef0a4321046af57105ee8e44b65c1c65ee14c774ac08e94dcee1592de0f4"]
+requires = ["family:shoes", "material:silicone", "part:whole"]
+items = ["ntpc-silicone-shoes"]
+
+[[scope]]
+area = "lienchiang"
+source_kind = "guide"
+source_item = "shoes"
+source_name = "鞋襪、玩偶與內衣"
+digests = ["808c83f809c4c564f0e2b3cbbfd4797a86f8f4fa058964a8deaaf9453b356a5b"]
+requires = ["family:shoes", "material:silicone", "part:whole"]
+items = ["ntpc-silicone-shoes"]
+
+[[scope]]
+area = "yilan"
+source_kind = "guide"
+source_item = "shoes"
+source_name = "鞋襪或填充玩具"
+digests = ["9632a15837505e0036f3d6137148ab5ade07efee2da2df6c8cb5d40d9550ae03"]
+requires = ["family:shoes", "material:silicone", "part:whole"]
+items = ["ntpc-silicone-shoes"]
+
+[[scope]]
+area = "taichung"
+source_item = "shoes"
+source_name = "舊鞋"
+digests = ["e56eb5a596fa24ad73e4024f7bb4ea44cc9fbb2879be845db169bdc1481820c5"]
+requires = ["family:shoes", "part:whole", "material:silicone"]
+
+[scope.determination]
+quote = "無法再使用的鞋子，不列入回收範圍"
+stream = "check"
+action_kind = "consult"
+condition = "unusable"
+condition_names = { zh-Hant-TW = "髒污或破損且無法穿用", en = "Soiled or damaged and unwearable" }
+
+[[scope]]
+area = "taichung"
+source_item = "shoes"
+source_name = "鞋子"
+digests = ["c9553afa512244921b5ef2b981292346ff10eccfce16e286eb2a12217233f9e9"]
+requires = ["family:shoes", "part:whole", "material:silicone"]
+
+[scope.determination]
+quote = "使用功能正常之二手物品分類打包後逕送二手物品展售中心"
+stream = "recycling"
+action_kind = "consult"
+condition = "reusable"
+condition_names = { zh-Hant-TW = "乾淨、完整且可再使用", en = "Clean, intact and reusable" }

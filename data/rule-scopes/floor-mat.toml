@@ -1,0 +1,9 @@
+[facts]
+municipal-3203b563df261159e6f7 = ["family:floor-mat", "material:mixed"]
+
+[[scope]]
+area = "changhua"
+source_item = "municipal-13732b5111d0fa7db2b5"
+source_name = "地墊、防滑墊"
+digests = ["21250343ec394e3d8ae6af643b79424d794b16a0b918c1843b3121d40faef700"]
+requires = ["family:floor-mat", "material:mixed"]

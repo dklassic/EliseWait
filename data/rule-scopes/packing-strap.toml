@@ -1,0 +1,31 @@
+[facts]
+municipal-30f57f186b3e3aff56fe = ["construction:rough-yellow", "family:packing-strap"]
+municipal-5ba12adddaca79a9cbb0 = ["family:packing-strap", "material:pet"]
+
+[[scope]]
+area = "kaohsiung"
+source_item = "municipal-053d8b2d8986d3070978"
+source_name = "塑膠容器、平板包材、其他塑膠"
+digests = ["3904b38f64f85e8d25fe2208fe1f86d1ae44e60b0e0d10e03bc9996c1bf6ad2b"]
+requires = ["construction:rough-yellow", "family:packing-strap"]
+
+[scope.determination]
+quote = "雨衣、雨鞋、打包帶、橡膠類"
+stream = "check"
+action_kind = "consult"
+official_status = "不可回收"
+instructions = { zh-Hant-TW = "塑膠類分類表將打包帶列為不可回收。", en = "The plastic-products table excludes packing straps from recycling." }
+
+[[scope]]
+area = "kaohsiung"
+source_item = "municipal-053d8b2d8986d3070978"
+source_name = "塑膠容器、平板包材、其他塑膠"
+digests = ["3904b38f64f85e8d25fe2208fe1f86d1ae44e60b0e0d10e03bc9996c1bf6ad2b"]
+requires = ["family:packing-strap", "material:pet"]
+
+[scope.determination]
+quote = "雨衣、雨鞋、打包帶、橡膠類"
+stream = "check"
+action_kind = "consult"
+official_status = "不可回收"
+instructions = { zh-Hant-TW = "塑膠類分類表將打包帶列為不可回收。", en = "The plastic-products table excludes packing straps from recycling." }

@@ -1,0 +1,16 @@
+[facts]
+municipal-2fed4502f9065c8ef08f = ["condition:broken", "family:toilet", "part:whole"]
+
+[[scope]]
+area = "new-taipei"
+source_item = "ntpc-toilet"
+source_name = "馬桶"
+digests = ["7977a8afecab8f21aff961002cd199c5978c472b610754b95793a21c01ca50d6"]
+requires = ["family:toilet", "part:whole", "condition:broken"]
+
+[[scope]]
+area = "taipei"
+source_item = "ntpc-toilet"
+source_name = "馬桶"
+digests = ["c58ec0980b00d2caac1b3a80a8f1c42a70b7bf7e07f321eb43717bedacc95d67"]
+requires = ["family:toilet", "part:whole", "condition:broken"]

@@ -1,0 +1,23 @@
+[facts]
+municipal-6aa07b6858b9f8007d73 = ["family:joss-burner", "material:stainless-steel", "part:whole"]
+
+[[scope]]
+area = "new-taipei"
+source_item = "ntpc-joss-paper-burner"
+source_name = "金爐、金紙桶、金桶"
+digests = ["ddf6847efd468bec2240c9fadd6911b1c92d8de87a33c74339b073bb0b1314d8"]
+requires = ["family:joss-burner", "part:whole", "material:stainless-steel"]
+
+[[scope]]
+area = "taipei"
+source_item = "ntpc-joss-paper-burner"
+source_name = "金爐、金紙桶、金桶"
+digests = ["af2080e9fc11390d5b936477df7a38d7559071f836c0fcce101293cbdf8d8553"]
+requires = ["family:joss-burner", "part:whole", "material:stainless-steel"]
+
+[[scope]]
+area = "taoyuan"
+source_item = "ntpc-joss-paper-burner"
+source_name = "金紙桶"
+digests = ["0d396e60cab0aaf8af652e3ac0f85088f9aadb8b704f586d6b6d9358c7515819"]
+requires = ["family:joss-burner", "part:whole", "material:stainless-steel"]

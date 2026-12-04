@@ -1,0 +1,9 @@
+[facts]
+ntpc-baseball-or-softball-glove = ["construction:ball-glove", "family:glove", "part:whole"]
+
+[[scope]]
+area = "taichung"
+source_item = "ntpc-gloves"
+source_name = "手套"
+digests = ["882b71731c94852aa43341d5f7584485bd866a1372249aa1290ab452a9ea9174"]
+requires = ["family:glove", "part:whole", "construction:ball-glove"]

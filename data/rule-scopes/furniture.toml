@@ -1,0 +1,9 @@
+[facts]
+municipal-62768f2cf4bc05ceb601 = ["family:furniture", "part:whole", "size:large"]
+
+[[scope]]
+area = "new-taipei"
+source_item = "ntpc-furniture"
+source_name = "家具、傢俱"
+digests = ["7106937e104f2d090b30857f965e0b651787c829e96575ad48586b40717545c8"]
+requires = ["family:furniture", "part:whole", "size:large"]

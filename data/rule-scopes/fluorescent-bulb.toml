@@ -1,0 +1,22 @@
+[facts]
+municipal-fcdc944429160da9b661 = ["condition:broken", "family:fluorescent-bulb"]
+
+[[scope]]
+area = "kinmen"
+source_item = "municipal-aa4dc3218ddab53d7086"
+source_name = "廢照明光源"
+digests = ["e0287fbef897959cf508e0655ad2902019313f62c480a4b2d94d6b1ffbe4d72a"]
+requires = ["family:fluorescent-bulb", "condition:broken"]
+
+[scope.determination]
+quote = "若已破損請用報紙或隔離包裝包妥註明後交付資源回收車"
+stream = "recycling"
+action_kind = "pickup"
+pickup_stream = "recycling"
+
+[[scope]]
+area = "taipei"
+source_item = "municipal-0ecb720ec32b164beb40"
+source_name = "螢光燈炮、照明光源"
+digests = ["3d542148a5fd898de2f1650e9eff98cba709ffc706a8f201f7b81db3d90a78a2"]
+requires = ["family:fluorescent-bulb", "condition:broken"]

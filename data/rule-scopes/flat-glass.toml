@@ -1,0 +1,15 @@
+[facts]
+municipal-48d6febe87821f6a5218 = ["condition:shattered", "family:flat-glass", "part:whole"]
+
+[[scope]]
+area = "kaohsiung"
+source_item = "municipal-8ab1d58c79743bd4748f"
+source_name = "平板玻璃"
+digests = ["da4558da20a476050b22ea4375d1947caf839ed521bbbec690a8691532aa79ff"]
+requires = ["family:flat-glass", "part:whole", "condition:shattered"]
+
+[scope.determination]
+quote = "小片包好並標示「廢玻璃」，交回收車清潔隊員"
+stream = "recycling"
+action_kind = "pickup"
+pickup_stream = "recycling"

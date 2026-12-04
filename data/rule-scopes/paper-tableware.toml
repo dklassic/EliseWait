@@ -1,0 +1,49 @@
+[facts]
+disposable-paper-plate = ["construction:plate", "family:paper-tableware", "material:paper", "part:whole"]
+
+[[scope]]
+area = "kaohsiung"
+source_item = "municipal-003525d61723e2c48f72"
+source_name = "紙容器、紙餐具"
+digests = ["3ffdf7a1b6a6d4f3a631382871a0999de2f612bccd6cc8dabd9b5bc53eda2de5"]
+requires = ["family:paper-tableware", "part:whole", "construction:plate", "material:paper"]
+
+[scope.determination]
+quote = "可回收物品： 紙盒包(利樂包)、鋁箔包、紙餐具"
+stream = "recycling"
+action_kind = "consult"
+official_status = "可回收"
+
+[[scope]]
+area = "kinmen"
+source_item = "municipal-ef09229e227a899e8e15"
+source_name = "廢紙容器(紙製平板及非平板類免洗餐具)"
+digests = ["8ea2cba77ee7da126d14abeaef3ace5dd936b7e3afc3390e1809e989f2dad15d"]
+requires = ["family:paper-tableware", "part:whole", "construction:plate", "material:paper"]
+
+[scope.determination]
+quote = "可回收：不論大小之廢紙容器"
+stream = "recycling"
+action_kind = "consult"
+official_status = "可回收"
+
+[[scope]]
+area = "new-taipei"
+source_item = "ntpc-paper-tableware"
+source_name = "紙餐具"
+digests = ["ff8a6a4b8fc2592e03d0142ef216cdcfa777689048ef5f869838c504be5cb305"]
+requires = ["family:paper-tableware", "part:whole", "construction:plate", "material:paper"]
+
+[[scope]]
+area = "taichung"
+source_item = "ntpc-paper-tableware"
+source_name = "紙餐具"
+digests = ["54a1c81cf1b2dac06157a7811a194949a2d74cf4dd3e67b3feb9b28764620af9"]
+requires = ["family:paper-tableware", "part:whole", "construction:plate", "material:paper"]
+
+[[scope]]
+area = "taoyuan"
+source_item = "ntpc-paper-tableware"
+source_name = "紙餐具(含免洗餐具)"
+digests = ["390627b873475bb048a53aa4534362734d761c2d9c9bcc97b97d30e0bb32d911"]
+requires = ["family:paper-tableware", "part:whole", "construction:plate", "material:paper"]

@@ -1,0 +1,9 @@
+[facts]
+municipal-1266cc545f272ac38254 = ["family:chair", "material:iron", "part:whole"]
+
+[[scope]]
+area = "taipei"
+source_item = "ntpc-steel-table-or-chair"
+source_name = "鐵製桌椅"
+digests = ["69a3534ed5af1ee1e121ce54d25bd3a012ddd078cef66e70df98b912d75e2312"]
+requires = ["family:chair", "part:whole", "material:iron"]

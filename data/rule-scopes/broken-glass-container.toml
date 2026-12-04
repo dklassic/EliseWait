@@ -1,0 +1,90 @@
+[facts]
+municipal-7343c8ab685bd3c7b5bc = ["condition:broken", "construction:jar", "family:broken-glass-container"]
+municipal-b3958b7d7d3f504141b0 = ["condition:broken", "construction:bottle", "family:broken-glass-container"]
+
+[[scope]]
+area = "chiayi-city"
+source_kind = "guide"
+source_item = "glass-jar"
+source_name = "玻璃瓶罐或破瓶"
+digests = ["05b5a6f64f9b56d6ab6ff60d92ca51c5e26dca7fb1e008ed21ca9fa986124e83"]
+requires = ["condition:broken", "construction:jar", "family:broken-glass-container"]
+items = ["municipal-7343c8ab685bd3c7b5bc"]
+
+[[scope]]
+area = "kinmen"
+source_item = "municipal-908643b446405b4791e1"
+source_name = "玻璃瓶罐"
+digests = ["aa91f00ec9fc5b882525842c9546d2f446621c6edde739a1d7d0f12db457cf11"]
+requires = ["family:broken-glass-container", "condition:broken", "construction:bottle"]
+
+[scope.determination]
+quote = "玻璃若破損，用舊報紙包好並標示「內有利器」，再交資源回收車"
+stream = "recycling"
+action_kind = "pickup"
+pickup_stream = "recycling"
+
+[[scope]]
+area = "kinmen"
+source_item = "municipal-908643b446405b4791e1"
+source_name = "玻璃瓶罐"
+digests = ["aa91f00ec9fc5b882525842c9546d2f446621c6edde739a1d7d0f12db457cf11"]
+requires = ["family:broken-glass-container", "condition:broken", "construction:jar"]
+
+[scope.determination]
+quote = "玻璃若破損，用舊報紙包好並標示「內有利器」，再交資源回收車"
+stream = "recycling"
+action_kind = "pickup"
+pickup_stream = "recycling"
+
+[[scope]]
+area = "new-taipei"
+source_item = "ntpc-broken-glass"
+source_name = "碎玻璃、廢玻璃"
+digests = ["2f0311d9002f5309dd887dd8bb112d0e7570ae4e189f87a20bbb25f11bb59a01"]
+requires = ["family:broken-glass-container", "condition:broken", "construction:bottle"]
+
+[[scope]]
+area = "new-taipei"
+source_item = "ntpc-broken-glass"
+source_name = "碎玻璃、廢玻璃"
+digests = ["2f0311d9002f5309dd887dd8bb112d0e7570ae4e189f87a20bbb25f11bb59a01"]
+requires = ["family:broken-glass-container", "condition:broken", "construction:jar"]
+
+[[scope]]
+area = "taipei"
+source_item = "ntpc-broken-glass"
+source_name = "碎玻璃、廢玻璃"
+digests = ["1075c51ab4a885957101e13a255c2322b7d6d9a30d14f442c05de5ff2f378e58"]
+requires = ["family:broken-glass-container", "condition:broken", "construction:bottle"]
+
+[[scope]]
+area = "taipei"
+source_item = "ntpc-broken-glass"
+source_name = "碎玻璃、廢玻璃"
+digests = ["1075c51ab4a885957101e13a255c2322b7d6d9a30d14f442c05de5ff2f378e58"]
+requires = ["family:broken-glass-container", "condition:broken", "construction:jar"]
+
+[[scope]]
+area = "yunlin"
+source_item = "municipal-32aea81fe798b25d73af"
+source_name = "玻璃瓶罐與玻璃杯盤"
+digests = ["f1a9686b779603ff93759c1d16e94c53d755e3695b3bdf26b2083698fcaf39bd"]
+requires = ["family:broken-glass-container", "condition:broken", "construction:bottle"]
+
+[scope.determination]
+quote = "若有碎片，包好並告知隊員"
+stream = "recycling"
+action_kind = "consult"
+
+[[scope]]
+area = "yunlin"
+source_item = "municipal-32aea81fe798b25d73af"
+source_name = "玻璃瓶罐與玻璃杯盤"
+digests = ["f1a9686b779603ff93759c1d16e94c53d755e3695b3bdf26b2083698fcaf39bd"]
+requires = ["family:broken-glass-container", "condition:broken", "construction:jar"]
+
+[scope.determination]
+quote = "若有碎片，包好並告知隊員"
+stream = "recycling"
+action_kind = "consult"

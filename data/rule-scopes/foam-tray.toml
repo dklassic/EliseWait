@@ -1,0 +1,9 @@
+[facts]
+municipal-c7f7349e7f6ddebad6aa = ["condition:clean", "family:foam-tray", "material:expanded-polystyrene"]
+
+[[scope]]
+area = "changhua"
+source_item = "municipal-c4e399091f3cd732a088"
+source_name = "保麗龍(碗、盤、杯、托盤)"
+digests = ["7eacbe73de5528b5982271f6e9eca1434a8316602ae9d7bdbeec3ba658cc4ab1"]
+requires = ["family:foam-tray", "condition:clean", "material:expanded-polystyrene"]

@@ -1,0 +1,9 @@
+[facts]
+municipal-9f13633c250a1df08f8d = ["family:barbecue-tongs", "material:iron"]
+
+[[scope]]
+area = "changhua"
+source_item = "municipal-4ae2bb8b552c7b2859ea"
+source_name = "烤肉夾"
+digests = ["8415915742540971caf0284533360efc414355c5eda87033b027fd9f9b4ab649"]
+requires = ["family:barbecue-tongs", "material:iron"]

@@ -1,0 +1,10 @@
+[facts]
+municipal-d6fb17818a5e39278db3 = ["family:stapler", "material:iron", "material:metal"]
+ntpc-metal-stapler = ["family:stapler", "material:metal"]
+
+[[scope]]
+area = "changhua"
+source_item = "municipal-23bef434b6664115efc7"
+source_name = "釘書機"
+digests = ["8f91c0531657be4998b983baae451e4953ced5c3415b102a341084defe1fc825"]
+requires = ["family:stapler", "material:metal"]

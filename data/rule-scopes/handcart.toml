@@ -1,0 +1,22 @@
+# Physical facts attach to stable identities. The unqualified headword has
+# no intrinsic material; its publisher's metal category describes that row.
+[facts]
+ntpc-handcart = ["family:handcart", "part:whole"]
+municipal-850aa6f0a0838b843bca = ["family:handcart", "part:whole", "material:metal", "material:iron"]
+ntpc-handcart-tire = ["family:handcart", "part:tire"]
+
+[[scope]]
+area = "new-taipei"
+source_item = "ntpc-handcart"
+source_name = "手推車"
+digests = ["ddf6847efd468bec2240c9fadd6911b1c92d8de87a33c74339b073bb0b1314d8"]
+requires = ["family:handcart", "part:whole", "material:metal"]
+
+# Taipei lists a separate large-furniture booking entry. Only the explicit
+# other-metals entry (which includes its own size caveat) covers this subtype.
+[[scope]]
+area = "taipei"
+source_item = "ntpc-handcart"
+source_name = "手推車、推車"
+digests = ["5ef346894fa3f3c7cc3a7680b41caba0295abf3fae4cd0bea7d1c17128be4b3d"]
+requires = ["family:handcart", "part:whole", "material:metal"]
