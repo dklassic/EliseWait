@@ -870,6 +870,18 @@
       "label": "竹縣回收凍好查",
       "reason": "The county publishes its illustrated 1,400+ item lookup inside LINE without an enumerable public export. Its public instructions and QR are checked separately.",
       "url": "https://lin.ee/49IK6Oy"
+    },
+    {
+      "area": "yilan",
+      "baseline": {
+        "attachments": [],
+        "sha256": "a19ec69149d9ea316edc218fb59e6b19b61e8e5ed5b38f438fe7dd4c003867b7"
+      },
+      "id": "yilan-pressure-containers",
+      "kind": "html",
+      "label": "Pressure container safety",
+      "url": "https://www.ilepb.gov.tw/PubNews/PubNewsContent.aspx?id=3392",
+      "xpath": "//*[@id=\"BodyDIV\"]"
     }
   ]
 }

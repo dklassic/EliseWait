@@ -41,6 +41,13 @@ class SupplementTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             guides.parse_yilan(b"[]")
 
+    def test_superseded_pressure_vessel_advice_is_only_in_source_evidence(self):
+        row = next(r for r in self.snapshot("yilan")["records"] if r["key"] == "feed-4")
+        self.assertIn("應先行打洞", row["publisher_handling"])
+        self.assertNotIn("應先行打洞", row["instructions"])
+        self.assertIn("勿自行打洞", row["instructions"])
+        self.assertIn("販賣業者", row["instructions"])
+
     def test_primary_tables_keep_negative_cells_and_quantity_exceptions(self):
         pt = self.snapshot("pingtung")["records"]
         self.assertEqual(19, sum(r["key"].startswith("table-") for r in pt))

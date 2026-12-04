@@ -64,11 +64,11 @@ def check_area(area, rows, previous, *, time_budget=420):
     replacements = defaultdict(set)
     for url, entry in health.items():
         old = previous.get(url, {})
-        if entry["status"] == "ok" and old.get("sha256") and old["sha256"] != entry["sha256"]:
+        if entry["status"] == "ok" and not entry.get("deferred") and old.get("sha256") and old["sha256"] != entry["sha256"]:
             replacements[entry["sha256"]].add(old["sha256"])
     for url, entry in health.items():
         old = previous.get(url, {})
-        if entry["status"] == "ok" and (len(replacements[entry["sha256"]]) >= 3
+        if entry["status"] == "ok" and not entry.get("deferred") and (len(replacements[entry["sha256"]]) >= 3
                 or old.get("status") == "review_image" and old.get("sha256") == entry["sha256"]):
             entry.update(status="review_image", detail="Several different originals changed to this image.")
     counts = Counter(entry["status"] for entry in health.values())

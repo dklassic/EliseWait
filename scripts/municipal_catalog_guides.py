@@ -82,6 +82,15 @@ def parse_yilan(raw):
         if group == "小家電" and excluded and "電話" in examples:
             aliases += ["家用電話"]
         extra = {}
+        if excluded and "滅火器" in examples and "打洞" in guidance:
+            # The old feed's puncturing instruction conflicts with later official safety guidance.
+            # Retain the publisher wording for change detection, never as a resident instruction.
+            extra["publisher_handling"] = guidance
+            note = f"{status}：{examples}\n鋼瓶與滅火器勿自行打洞。瓦斯鋼瓶請洽瓦斯行或合格檢驗場，滅火器優先交回販賣業者。"
+            extra["source_links"] = [
+                {"url": "https://www.ilepb.gov.tw/PubNews/PubNewsContent.aspx?id=3392", "label": "宜蘭縣環保局高壓容器安全指引"},
+                {"url": "https://hwms.moenv.gov.tw/dispPageBox/pubweb/pubwebCP.aspx?dbid=4852921145&ddsPageID=RESOURCEANDRESOURCES",
+                 "label": "環境部回收百科：鋼瓶與滅火器的交付管道"}]
         if mixed and group == "廚餘":
             # The legacy open-data row names fish bones. The county's newer
             # household food chart explicitly sends bones to the garbage truck.

@@ -1,0 +1,891 @@
+{
+  "chiayi-city": {
+    "example-816da09d2adf1d4c": {
+      "instructions_en": "Wrap metal umbrella frames, steel staplers, metal scissors and steel pencil cases securely and hand them to the recycling truck.",
+      "name_en": "Metal umbrella frames, steel staplers and metal scissors",
+      "source_digest": "07aa514a726e50013013fff707cd0824c2e862be512b7da2ac33386946ab812f"
+    },
+    "example-f51e8321b6b896de": {
+      "instructions_en": "For large glass items such as glass plates, window or door glass, aquariums and tempered glass, contact the cleaning team to arrange a dedicated pickup.",
+      "name_en": "Large glass items",
+      "source_digest": "48e9d44926a24c152a7218259f3530d635d6d0230b65ef2737df1cceea24a652"
+    }
+  },
+  "chiayi-county": {
+    "example-159f2b10ce26219b": {
+      "instructions_en": "The county lists single-use cylindrical CR123 lithium camera batteries and rechargeable nickel-metal hydride and nickel-cadmium batteries used in cameras and flashlights. Remove and recycle them separately.",
+      "name_en": "CR123 camera batteries and rechargeable NiMH and NiCd batteries",
+      "source_digest": "f2c4b164b4f798739e7205ad42020a6ff0be3aa0f244d091c3a3a1391ca29f01"
+    },
+    "example-41ad997081beb4f8": {
+      "instructions_en": "The county lists alkaline, silver-oxide and lithium manganese button cells. Remove spent batteries and keep them apart from metal to prevent short circuits.",
+      "name_en": "Button cells including LR44, SR1120 and CR1632",
+      "source_digest": "9b9beeae7bd04f94d5ea6929974c60ca7c4fe91383defaf4e70b88c6f3e6c901"
+    }
+  },
+  "hsinchu-city": {
+    "example-260e96daa06a0e19": {
+      "instructions_en": "The city accepts household UV tubes as used lighting. They break easily. Store and bag them separately from other recyclables and alert the crew at handoff.",
+      "name_en": "Ultraviolet lamp tube",
+      "source_digest": "8f1e4604c98f8c0f3779c5d60ed7109f2873a55ac1dea87ddadb1723de26167a"
+    },
+    "example-3f800471f19f2e61": {
+      "instructions_en": "Keep it safe and separate from other recyclables. Bag it separately and tell the cleaning crew what it contains when handing it over.",
+      "name_en": "Mercury thermometer",
+      "source_digest": "794d19f336f44f63cfc6a0d63b90f0d94cb5097af4fbf43439ca2feb564d2969"
+    },
+    "example-4404224aabab5b9a": {
+      "instructions_en": "Remove the used tape and discard it as ordinary waste. The plastic dispenser can be recycled.",
+      "name_en": "Correction tape dispenser and used tape",
+      "source_digest": "0f0a835d2611e3343e8cd6d0811e95a194f5a5274529fe34e904e3642cda7de2"
+    },
+    "example-510807ec59899ea0": {
+      "instructions_en": "The city excludes electric mosquito swatters, video games, calculators, unpowered vacuum flasks and wooden speaker cabinets from appliance recycling.",
+      "name_en": "Electric mosquito swatters, video games and wooden speakers",
+      "source_digest": "544a7198206c98cd4822a9f9745bc1d5b779c00795e0650439b204b6290b078f"
+    },
+    "example-7421635689cb518e": {
+      "instructions_en": "The city accepts these appliances. Take items weighing 15 kg or less to the recycling truck. Call to arrange collection of items too large to load.",
+      "name_en": "Robot vacuums, coffee grinders and electric shavers",
+      "source_digest": "1c2c077d243c4177a47e2fce0ac68d8e6e34ac0b680a7e78248d8132d6203f5f"
+    },
+    "example-76a6ec6e231208f3": {
+      "instructions_en": "The city’s December 2026 guide lists Wi-Fi routers, scanners and external drives. It excludes mouse pads, card readers, TV boxes and ribbon cartridges.",
+      "name_en": "Wi-Fi routers, scanners and external hard drives",
+      "source_digest": "c70e2da7731ec52b51646a674b786a1e980c3730265de338b8cff71a87049363"
+    },
+    "example-9246939177a548fe": {
+      "instructions_en": "Hsinchu City’s household guide directs residents to the Fire Bureau for free disposal. Call 03-522-9508, extensions 5420–5429.",
+      "name_en": "Fire extinguisher",
+      "source_digest": "01801dcde9efc7167a63d881385103928e7d360f4962bf1f9382713b11e5c568"
+    },
+    "example-998af3c75b8fbe5f": {
+      "instructions_en": "The city’s household food-scrap table lists moldy food, vomit, livestock or poultry hair and feathers, and used chewing gum as ordinary waste.",
+      "name_en": "Moldy food and discarded chewing gum",
+      "source_digest": "5b1a57b86c7bd05247a39d9cabdbce960370cec05b07b8393095990e8e3cba09"
+    },
+    "example-d46f79394aeda22a": {
+      "instructions_en": "The city lists these as recyclable small appliances. Items weighing 15 kg or less can go to the recycling truck. Arrange pickup in advance if the item is too large to load.",
+      "name_en": "Remote controls, home telephones and optical disc players",
+      "source_digest": "3ce0b4f13e34aebc0638b5a0d198b6ef810d874b6ca66ce29db0812f6b7f0286"
+    },
+    "example-e26a9fa2a39e6eb7": {
+      "instructions_en": "Small amounts can go with food scraps. Let larger amounts cool, seal them in a PET bottle or wide-mouthed jar, and take them to the recycling truck.",
+      "name_en": "Used household cooking oil",
+      "source_digest": "899b1e974773a4b529682a88ba7e0ee4bf8dedc0e1ccc58f8dcfc36fd89c3d49"
+    }
+  },
+  "hsinchu-county": {
+    "example-3ab4e1b6681b999a": {
+      "instructions_en": "The county excludes snack wrappers, adhesive tape, straws, dirty plastic bags and plastic sealing film from recycling.",
+      "name_en": "Snack wrappers and adhesive tape",
+      "source_digest": "e1c288acb1da00e622b99d1db21fab30f731376608b98a298bd7c86b3ebd463a"
+    },
+    "example-83b2801f8f69a4bc": {
+      "instructions_en": "The county guide lists toothpaste tubes, plastic folders, food storage boxes and plastic basket racks as recyclable plastic goods.",
+      "name_en": "Toothpaste tubes, plastic folders and plastic basket racks",
+      "source_digest": "8fb465443cb845ef37d4f9b638d8c18cf776d29301aa91b604269dbe9618f5ec"
+    }
+  },
+  "hualien": {
+    "example-83417d0a0c655136": {
+      "instructions_en": "Check that the contents have been used up. Follow the collection instructions published by your township or city.",
+      "name_en": "Aerosol cans and gas cartridges",
+      "source_digest": "9a252bcbc7e788641a2245bedffdf24c4d36a7137b4acf5a04ddbd43585b9847"
+    },
+    "example-cd4911255662eeac": {
+      "instructions_en": "Take out removable batteries. Hand the batteries and the item separately to the recycling crew.",
+      "name_en": "Battery-powered toys and electronics",
+      "source_digest": "87f060b558f6790e5265fac83a7557eda571e9241c495e14d3c1e4fe7f0c20a6"
+    }
+  },
+  "kaohsiung": {
+    "example-1a2d64bd428a205f": {
+      "instructions_en": "Put flowers, leaves, stems and roots of herbaceous plants in compostable food scraps. Plastic pots go to the recycling truck. Ceramic and stone pots depend on the amount. For a large quantity or pots you cannot handle yourself, use recycling-truck collection.",
+      "name_en": "Flowers and potted plants",
+      "source_digest": "655cad95dc01ca7f2af59ac6516cb1edd934663e7944a2e6a3deb4b0bb098ad3"
+    },
+    "example-346050ab90e04ca1": {
+      "instructions_en": "Contact the original supplier or a licensed hazardous industrial waste contractor about remaining or expired pesticide. Triple-rinse empty bottles, separate them from other containers, and take them to the recycling truck, farmers’ association or original supplier.",
+      "name_en": "Unused or expired pesticides",
+      "source_digest": "f81f2e7bb688c0f776c84df653b0ebf6bdc94f8dd0a8c46ca43caede2719a7a7"
+    },
+    "example-3f800471f19f2e61": {
+      "instructions_en": "Pack the thermometer in a sturdy container, label the contents and hand it directly to a recycling crew member.",
+      "name_en": "Mercury thermometer",
+      "source_digest": "cec34f4e7163f9619f854558a1d2b6d5c866782947328978fdf18269192da37a"
+    },
+    "example-73d9373af5a11c4a": {
+      "instructions_en": "Call the cleaning team for your district to register and agree on a pickup time and place.",
+      "name_en": "Sofas, spring mattresses, beds, tables, chairs and cabinets",
+      "source_digest": "de4fe90b1321df956f6d15ba4ea68f2c1fd891389d3d25b54509ce241b30bc41"
+    },
+    "example-83a3e1d92474d781": {
+      "instructions_en": "Wrap small amounts in newspaper, a box or cardboard and hand them directly to recycling staff. Apply separately for transport of large quantities.",
+      "name_en": "Ceramics, tiles, bricks and stone fragments",
+      "source_digest": "e302ec390bf1dd2ddacc87b63bae8eeabd74703407eb0240424be17192a04023"
+    },
+    "example-8844f5ad69f1d32c": {
+      "instructions_en": "The designated rubber outer-tire category excludes solid tires. Separate inner tubes and rims first. The listed collection options include tire dealers, vehicle or bicycle shops, repair shops and recycling trucks.",
+      "name_en": "Solid tires and inner tubes",
+      "source_digest": "fd70e45c12e53530b34f7d0d3b086e0b9878526e90b3c71886dab708fc5c0439"
+    },
+    "example-8ab1d58c79743bd4": {
+      "instructions_en": "Wrap small pieces, label them “廢玻璃” (waste glass) and hand them to the recycling crew. Call ahead to arrange collection of large pieces.",
+      "name_en": "Flat glass",
+      "source_digest": "92f33db9235189e0af8993d079c6fc651216391b283845455d0eb9774721d690"
+    },
+    "example-9246939177a548fe": {
+      "instructions_en": "Return the extinguisher to the original seller. If the seller declines, contact a fire-equipment dealer.",
+      "name_en": "Fire extinguisher",
+      "source_digest": "235e55bf83b3c32b1e7d539b3be0d07b65235051672b1a66564e7e4812b40c4c"
+    },
+    "example-95d97090f86252be": {
+      "instructions_en": "Wrap it in newspaper or a cardboard box and hand it directly to the cleaning crew. Hire a licensed waste contractor for large items.",
+      "name_en": "Fiberglass",
+      "source_digest": "232e6f985f49ba61449de51eb109639f57c4b7c2c67c8dc6a1df4d690bc735f9"
+    },
+    "example-a211587c1b497816": {
+      "instructions_en": "Specialty plated or laminated glass cannot be recycled. Wrap it securely in newspaper, a box or cardboard and hand it directly to recycling-truck staff for handling.",
+      "name_en": "Mirrors, insulating glass, safety glass and fire-resistant glass",
+      "source_digest": "4d6daf9313602d1df39fcc1d17999d23b7d420b935b65ba21826978ba7367825"
+    },
+    "example-af9951e4057305eb": {
+      "instructions_en": "Empty cans go to the recycling truck. Absorb a small amount of water-based paint with newspaper or rags and bag it for the garbage truck. Contact a waste contractor or original seller about large amounts.",
+      "name_en": "Paint cans",
+      "source_digest": "b26c7c0ef145c6e645a11e78ea404958a9ea43c8a888b69933793ac70f225658"
+    },
+    "example-b236864b32affa8f": {
+      "instructions_en": "Let the oil cool, bottle it and hand it to the cleaning crew for recycling.",
+      "name_en": "Used cooking oil",
+      "source_digest": "5e3f702a3734a9fbca20eb5546a56bc384366f1dba1cde02af41ac26ef4946bf"
+    },
+    "example-b39e9aa7e98cf0c0": {
+      "instructions_en": "Once the contents are completely used up, hand the cans to the cleaning crew for recycling.",
+      "name_en": "Gas cartridges and insecticide cans",
+      "source_digest": "029e21c60d4d8c9396192986521b3294f9a6c1ab59fa3fe8f5e57365c2ba07f9"
+    },
+    "example-d6ba964fb99c7f92": {
+      "instructions_en": "Return insulin needles to the original medical facility. Take needles from harm-reduction programs to a designated pharmacy or health center. Large quantities of medical waste need a waste contractor and the cleaning team does not collect them.",
+      "name_en": "Syringes and needles",
+      "source_digest": "e08095aabef42b2b891384389a712c6950e91d5d568cb72acc872696b15e07d5"
+    },
+    "example-d83bb71dc8a64e1e": {
+      "instructions_en": "Clean plastic bags of any color are accepted. Wash foam and bags first. Ask the crew about oil, moss or soil that cannot be removed. Arrange separate collection for large quantities of foam.",
+      "name_en": "Polystyrene foam and plastic bags",
+      "source_digest": "36abd085417ec4c99476873a6b8e621962a093cf8ce4d3c30c37cd05678685ec"
+    },
+    "example-dabc6bcb7aa45eca": {
+      "instructions_en": "A used cylinder may still contain gas. Return it to a gas supplier or contact a Ministry of the Interior certified cylinder inspection station.",
+      "name_en": "Household gas cylinders",
+      "source_digest": "b36579736137fba2eb03a32302ef6f15335d277469a20aff023bf82f79703f90"
+    },
+    "example-fcbe7863fb147205": {
+      "instructions_en": "A whole helmet goes to the garbage truck. If it comes apart, give the single-material plastic shell, clear visor and metal fasteners to the recycling truck. Discard the lining and strap as ordinary waste.",
+      "name_en": "Motorcycle helmet",
+      "source_digest": "729127585a5ba310af88f2c61bff725752248fbdf775d871e1b673dcf653625f"
+    },
+    "example-fe8f35bf8cd28f0b": {
+      "instructions_en": "Arrange collection and disposal with a licensed public or private waste contractor.",
+      "name_en": "Asbestos roof tiles",
+      "source_digest": "f4a6973699b88ef71052766105514f92fc1b191f1e2e854bccf04300b13f8fa7"
+    },
+    "material-1549f1f4d4ca2399": {
+      "instructions_en": "Paper beverage cartons, foil-lined cartons and paper tableware are accepted. Empty or lightly rinse beverage cartons and flatten them before recycling.",
+      "name_en": "Paper containers and paper tableware",
+      "source_digest": "7c98996d5dc5c9dfac89527b733e5681e5cf0100282f50edb0fded50ab0700b2"
+    },
+    "material-1a3564e4d89179a9": {
+      "instructions_en": "Remove lids, empty and lightly rinse glass bottles of any size, including beverage, cosmetic, detergent and IV bottles. Keep drinking glasses, bowls, plates and flat glass separate from bottles. The table excludes safety glass, mirrors, aquariums, window glass, glass pads, bathroom fixtures and ceramics from container recycling.",
+      "name_en": "Glass containers",
+      "source_digest": "de4e17400e69679288184143f0282a02b4e963532fc51c6643f3b3d0d557a607"
+    },
+    "material-4bf4c4477b482918": {
+      "instructions_en": "Empty and rinse or wipe foam tableware and food trays. Remove film, tape and staples from foam packaging. Bundle it or bag it separately from foam tableware. Heavily oily, mossy or muddy foam goes to the garbage truck.",
+      "name_en": "Expanded polystyrene foam",
+      "source_digest": "249781e27e008c839727179de4eabdeca9de2b3ae2dc3150c7ddd3bc3885b805"
+    },
+    "material-5fad005525176f02": {
+      "instructions_en": "Collect alkaline, lithium, nickel-metal hydride, nickel-cadmium, mercury, phone and button batteries, power banks and rechargeable batteries separately. Use a collection bin or take them to a participating school, convenience store or supermarket.",
+      "name_en": "Single-use and rechargeable dry-cell batteries",
+      "source_digest": "7580c0eda0d7a6c1ec793b80d0df06a93e982d0d905209995f9a604b0cb2b836"
+    },
+    "material-62768f2cf4bc05ce": {
+      "instructions_en": "Call the local cleaning team about sofas, beds, tables, chairs and wooden cabinets. Renovation debris such as flooring and boards requires a separate contractor.",
+      "name_en": "Bulky furniture",
+      "source_digest": "279a1ccf0f34ebb289f5b4b818ef3a62fdc588e8ae1136e78c5c3ca3a05a7b6c"
+    },
+    "material-633ff88a51ebfd08": {
+      "instructions_en": "Fold clothing, tie it in bundles or bag it for the recycling truck. Exclusions include rugs, mats, towels, hats, quilts, pillows, padded sheets, fabric scraps, curtains, tablecloths, aprons, socks, underwear and oily or dirty clothing.",
+      "name_en": "Used clothing",
+      "source_digest": "3a18be9d991d461e0a1898ccab8968baa1b3b619a6cb6e0a00c53265e793e7d3"
+    },
+    "material-70c88e540fe8ff49": {
+      "instructions_en": "Empty and lightly rinse steel and aluminum containers. Remove attached items where possible.",
+      "name_en": "Steel and aluminum containers",
+      "source_digest": "ac80d23ee5c6539eff6a9d5f0760685729ad964dd003de538b2035a58217e03a"
+    },
+    "material-78b2f54805bbb180": {
+      "instructions_en": "Flatten, stack and bundle newspapers, cardboard boxes, computer printouts, phone books, kraft paper bags, magazines, books and corrugated board for the recycling truck. Unfold boxes first. Exclude glossy plastic-coated paper, carbon paper, laminated paper, sticker backing, tissue and diapers.",
+      "name_en": "Paper",
+      "source_digest": "1e51e8736d63b4bc3c794c0fbe3c20cb6a8fd5b57156a968d8bc77fcbcf46520"
+    },
+    "material-78e550258b7a59e4": {
+      "instructions_en": "Accepted items include desktop and laptop computers, printers, computer peripherals such as mice and scanners, and optical discs including VCDs and DVDs.",
+      "name_en": "Computers and peripherals",
+      "source_digest": "ac70d4f5ffff70f1112dcf7e86d807cfdb44e4587a90de269b0ebb5edefaf674"
+    },
+    "material-7b805c8fa1186fc7": {
+      "instructions_en": "The city lists used cooking oil, lead-acid batteries, mobile phones and chargers, copper products such as wire, pewter items such as cups, and lead products such as pipes.",
+      "name_en": "Other recyclables",
+      "source_digest": "9863afeaefdcf380e17db8ad5f13e0b6256e2d02fab57c43dbc3aad64b9f2ef7"
+    },
+    "material-a89c12c90fd2315a": {
+      "instructions_en": "Accepted examples include bottles, disposable plastic tableware, household containers, helmets, rigid plastic furniture, folders, plant pots, pipes, egg boxes, packaging inserts, blister packs, clean bags and single-material toys. Exclude pens, floppy disks, cling film, rope, straws, correction-fluid bottles, plastic sheeting, tape, resin, foam, brushes, flooring, travel bags, balls, rainwear, boots, packing straps and rubber.",
+      "name_en": "Plastic containers, sheet packaging and other plastics",
+      "source_digest": "7b4d8a6373b28f9923093f69e143e69ae5a0266b800e7c7d8f2508a99ac9649d"
+    },
+    "material-c4927d73c7126af5": {
+      "instructions_en": "Car, motorcycle and bicycle tires are accepted. Tie groups of three to five tires with rope. Specialty tires are excluded.",
+      "name_en": "Tires",
+      "source_digest": "dc19c854e195e7bab84115acf36f74209854e22c7e47a5da6affe20e212684ab"
+    },
+    "material-c571f471b5581e87": {
+      "instructions_en": "Accepted types include straight and circular fluorescent tubes, self-ballasted and compact fluorescent lamps, incandescent bulbs with caps at least 2.6 cm across, HID, cold-cathode, induction and other mercury lamps. Straight, circular, self-ballasted and compact LEDs are also listed. Wrap tubes securely to prevent breakage.",
+      "name_en": "Lamps and tubes, including LEDs",
+      "source_digest": "5fe598b645442c2672d84a8836b2029fa62326074e38f7530c899957fada8f6c"
+    },
+    "material-d2fb3106e2f303f8": {
+      "instructions_en": "The city lists scrap bicycles, cars and motorcycles. Find a motor vehicle recycler through the national recycling website or call 0800-085-717.",
+      "name_en": "Cars, motorcycles and bicycles",
+      "source_digest": "4fff1ae4f0c8ad043e50e2f6abb4e27a72ea7a204a319fe1eaafff934e573005"
+    },
+    "material-dd437972a2da1c80": {
+      "instructions_en": "Accepted examples include TVs, refrigerators, washing machines, air conditioners, electric hot-water dispensers, water dispensers, induction cookers, ovens, dehumidifiers, dryers and radio recorders. Wooden speaker cabinets are excluded.",
+      "name_en": "Household appliances",
+      "source_digest": "1fdd6fcc8ea6b6fc599c785eec99991bb88d8d2358255ac1efcdf2e1da0ae6ca"
+    }
+  },
+  "keelung": {
+    "example-4a2f6df3b15e9a19": {
+      "instructions_en": "Article 9 excludes pillows, quilts, sheets, socks, shoes and intimate clothing from used-clothing collection.",
+      "name_en": "Pillows, quilts and bedsheets",
+      "source_digest": "5a4dd6dfd4a0ac897a4026d7ec890cf257f8767ca63cfb70eea9f735eda9f160"
+    },
+    "example-54a70eec46cb1775": {
+      "instructions_en": "Remove food scraps, sort and stack the tableware, and recycle it separately from ordinary paper.",
+      "name_en": "Coated paper bowls, plates and cups",
+      "source_digest": "0235705b28931afdd8f499c7616af3673b6162ffb9647d02bc75595d2f8d9c69"
+    },
+    "example-ec282cf1a1611d24": {
+      "instructions_en": "Article 9 of Keelung’s household waste sorting rules excludes window and door glass, tempered or safety glass, fire-resistant glass, bathroom fixtures and mirrors from recycling.",
+      "name_en": "Mirrors, window and door glass, and tempered glass",
+      "source_digest": "d9a3a5fd5b5cc7c1dc66fdf01b1a187cea757eac11245478198139e97bffc6b7"
+    }
+  },
+  "kinmen": {
+    "guide-041d531e569f639c": {
+      "instructions_en": "Recycle newspapers, boxes, computer printouts, phone books, kraft paper bags, magazines, books and corrugated cardboard separately from paper containers. Exclude glossy plastic-coated paper, carbon paper, laminated sheets, release paper or sticker backing, tissue and diapers.",
+      "name_en": "Waste paper",
+      "source_digest": "fbf6a7332aef84aec1a179df73958decc8fd3a92771403b10757e35e441660f4"
+    },
+    "guide-08d3ff2e0822e637": {
+      "instructions_en": "Soy milk bottles, pudding cups, microwave containers, buckets and wastebaskets are listed. Rinse them before recycling.",
+      "name_en": "No. 5 PP plastic containers",
+      "source_digest": "7c95c8be2441e99068f0d915da66dfafa8e71b804e3022fb90d25036cafcda38"
+    },
+    "guide-09ada5526311fd6c": {
+      "instructions_en": "Rinse accepted items, including water bottles, PLA tableware and polycarbonate containers.",
+      "name_en": "No. 7 other plastic containers",
+      "source_digest": "9d5427090b7d4fdf097f7d1e32828b0661f5ef122898e5adad4e495ba9a1dfb0"
+    },
+    "guide-12653f396891b527": {
+      "instructions_en": "Steel containers of any size, including cans, are recyclable. Remove other attached materials where possible.",
+      "name_en": "Steel containers",
+      "source_digest": "1b2f152143ce3a303580173c6038054a70c441992f97f1a2c1c9cd382126e069"
+    },
+    "guide-1e81f42f5b9b759a": {
+      "instructions_en": "Rinse squeezable containers such as face-wash and ketchup bottles before recycling.",
+      "name_en": "No. 4 LDPE plastic containers",
+      "source_digest": "c290560144b32a36173b8fd7434d4e6abf9a1ed19d6e20dafd48e0f441538523"
+    },
+    "guide-20cb09ccf9b2e20b": {
+      "instructions_en": "Discs of all sizes are accepted. Remove plastic cases and sleeves before recycling.",
+      "name_en": "Optical discs",
+      "source_digest": "e4a1b1379ddf0f104d0b6ca4bfd3dda921c36c244f94cc034855de1871c2a3a1"
+    },
+    "guide-227efa92b87b58f7": {
+      "instructions_en": "Recycle packaging and internal supports that hold or cushion food or goods. This includes formed plastic or bioplastic boxes, lids, plates and trays, protective inserts used inside an outer pack, and sealed or folding display packs.",
+      "name_en": "Plastic sheet packaging, inserts and blister packs",
+      "source_digest": "4e4c701239f29c9162819f24435160ea43e45513a0a0016080fec774881cb980"
+    },
+    "guide-2c02b8feada1174f": {
+      "instructions_en": "Rinse before recycling. Examples include foamed polystyrene cups, tableware, supermarket trays and appliance cushioning, and non-foamed cultured-milk drink bottles.",
+      "name_en": "No. 6 PS plastic containers",
+      "source_digest": "1879dacafdcbb89a40be47d40cc3cf1fa54553aee13cb34b6c2df4df81457d66"
+    },
+    "guide-2e6e166143a6ade1": {
+      "instructions_en": "Kinmen’s environmental bureau lists lead-acid batteries among the designated items for recycling.",
+      "name_en": "Lead-acid batteries",
+      "source_digest": "5d7f296d21323f3ae553792ec1ee25591fa5c7eab0683c8e4f8ff4136b8435f9"
+    },
+    "guide-36705bae236c1b2b": {
+      "instructions_en": "Kinmen’s environmental bureau lists scrap motor vehicles among the designated items for recycling.",
+      "name_en": "Scrap motor vehicles",
+      "source_digest": "1424e506862adc5932e70905854617f806cb954b61f692864a96332215979243"
+    },
+    "guide-43f93dc1e844cb04": {
+      "instructions_en": "The county accepts iron, aluminum and steel scrap of any size.",
+      "name_en": "Scrap metal",
+      "source_digest": "010c28f8da95ed5ed1124f8b8b53362fcfa03f4ba7319ea5cdf73014ba9752d6"
+    },
+    "guide-45efd9844e97a2cb": {
+      "instructions_en": "Paper lunch boxes, bowls, cups and other disposable paper tableware of any size are accepted. Remove attachments, rinse and flatten the containers, and separate them from ordinary paper.",
+      "name_en": "Paper food containers and disposable tableware",
+      "source_digest": "05f68911b6ca8012d4c5c5ce7bfd4828e2569f4e6ede5c1b08a9c0b123e84322"
+    },
+    "guide-4813634837959882": {
+      "instructions_en": "Water, soft-drink and tea bottles are accepted. Rinse and flatten them. PET bottle caps can be recycled together with the bottles.",
+      "name_en": "No. 1 PET plastic containers",
+      "source_digest": "59fc15167c8fba915d00e5604488c1bb74ef12369912b6f954fad7b917f22960"
+    },
+    "guide-4869d592776a391c": {
+      "instructions_en": "Only clean black or transparent plastic film is listed for recycling.",
+      "name_en": "Black or transparent plastic film",
+      "source_digest": "545862f0376e2aa1afb081df9391c00a73ed3b997687c9569bf943ab0368b770"
+    },
+    "guide-562cf252b49f4393": {
+      "instructions_en": "Accepted lamps include straight and circular fluorescent tubes, self-ballasted and compact fluorescent lamps, and incandescent bulbs with caps at least 2.6 cm across. Wrap bulbs and tubes against breakage. Wrap and label broken ones separately before handing them to the recycling truck.",
+      "name_en": "Used lighting",
+      "source_digest": "44246739dc97a333dda2e9e163270195fbc8a2734f2aec0c1285c0039a548c03"
+    },
+    "guide-56972b9c5052a97b": {
+      "instructions_en": "Pesticide bottles and bags are listed for recycling. Triple-rinse empty containers, let them dry and cap bottles. Take them to the recycling truck, farmers’ association, recycler or pesticide seller. The guide allows the rinse water to be used on farmland.",
+      "name_en": "Pesticide containers",
+      "source_digest": "c9fe1eae38891a857530fad1c0f9bb6fe8fe2d543d9f30e934535b07f07ed0be"
+    },
+    "guide-575010f4bac1300e": {
+      "instructions_en": "Accepted examples include cups, bowls, lids, film and disk cases, furniture, food boxes, folders, baskets, lightweight raincoats, basins, pots, pipes, audio and video cassettes, egg cartons, PP straps, plastic toys and bags. Exclude correction-fluid bottles, pens, floppy disks, cling film, rope, plastic sheeting, tape, resin, foam, brushes, flooring, travel bags, balls, heavier raincoats, rain boots, rubber and acrylic.",
+      "name_en": "Plastic goods",
+      "source_digest": "e1e752cf2d9b562e5446ac99cf25eeb7e3f8ca54c8a81bda891e07ac2e228309"
+    },
+    "guide-5b0caad9df749f1f": {
+      "instructions_en": "Kinmen’s environmental bureau lists electrical cables, including grease- or compound-filled cables, under its additional recycling items.",
+      "name_en": "Scrap electrical wire and cable",
+      "source_digest": "24426b10d419d13a13f092a6db86edd25528e14b146b516a21a1944ad8e656cd"
+    },
+    "guide-7dccc7eed87fb970": {
+      "instructions_en": "Kinmen’s environmental bureau lists used tires among the designated items for recycling.",
+      "name_en": "Used tires",
+      "source_digest": "38536330d8dd9be23edbaa3de8c96218ccffeba4ca3fa9efaaa0d0da219c367e"
+    },
+    "guide-8360fe4c9798602d": {
+      "instructions_en": "Rinse detergent, oil, milk and drinkable-yogurt bottles. For pesticide bottles, triple-rinse, dry and recap them. The guide allows agricultural reuse of rinse water and lists the recycling truck, farmers’ association, recycler or pesticide dealer for collection.",
+      "name_en": "No. 2 HDPE plastic containers",
+      "source_digest": "a8d127f2019b67e6579563fc8c9d532e5594f0d06006c1ec130f07e5241b2461"
+    },
+    "guide-8c7deb1dccf70169": {
+      "instructions_en": "Aluminum containers of any size, including cans, are recyclable. Remove other attached materials where possible.",
+      "name_en": "Aluminum containers",
+      "source_digest": "d79f2b2ce733529239ec0f7bc414b8c3af1c5a4dab8e7ab0e01dd5bc48f89235"
+    },
+    "guide-9654fe871ed8911d": {
+      "instructions_en": "Accepted items include desktop computers, cases, motherboards, laptops, monitors, hard drives, power supplies, printers, keyboards and mice.",
+      "name_en": "Computers and peripherals",
+      "source_digest": "7d0a750be04553c9c3cbb988d4e0f45fa4b643b8c7ca793ee008d9541a11ddfe"
+    },
+    "guide-9a316b3a5eb1778d": {
+      "instructions_en": "Remove attached materials where possible. Empty or lightly rinse airtight or liquid-tight paper and foil-lined cartons, flatten them and separate them from ordinary waste paper.",
+      "name_en": "Paper beverage cartons and foil-lined cartons",
+      "source_digest": "4bdbaa2f023167011f30ee933c107ea08d4dbbdcc3481856de85ba40d5da55ba"
+    },
+    "guide-b6ca87c41380d36c": {
+      "instructions_en": "Kinmen’s environmental bureau lists bare wire and scrap copper under its additional recycling items.",
+      "name_en": "Bronze and scrap copper, including bare wire",
+      "source_digest": "cc51ea67495de6c4fd5629643f7ec4b9e31e51255af4773f03407c107af03dcf"
+    },
+    "guide-bcc8aed6fa2b959b": {
+      "instructions_en": "All types of clean, unsoiled plastic bags are listed for recycling.",
+      "name_en": "Used plastic bags",
+      "source_digest": "c083f02989ab4ca36ab98ab522ded00cd00859155da547e8d17a5b5cadd9d0f8"
+    },
+    "guide-bff795bbd4ab688b": {
+      "instructions_en": "Kinmen’s environmental bureau lists printed circuit boards with components attached under its additional recycling items.",
+      "name_en": "Scrap printed circuit boards",
+      "source_digest": "737bc8accf0f0894606fc334e6eb567b720d25f4d7be5bea459ca59b327f6cce"
+    },
+    "guide-c898bbd7ee19658b": {
+      "instructions_en": "Kinmen’s environmental bureau lists mobile phones under its additional recycling items.",
+      "name_en": "Mobile phones",
+      "source_digest": "f1c3a2fa63d57f8bc93d7a39352c1ecfce4ee7a50b1dcf5a9cfb8ee08a6f1401"
+    },
+    "guide-cedfd09ffc6f892d": {
+      "instructions_en": "Rinse candy, insecticide and automotive product containers before recycling.",
+      "name_en": "No. 3 PVC plastic containers",
+      "source_digest": "082256d36c1d580b7bfb3d9499837903f149cff7fc13eb8b245ec9b0f16cdb75"
+    },
+    "guide-d7c7c8132fb304fb": {
+      "instructions_en": "Single-use, lithium, NiMH, NiCd, mercury, mobile phone and button batteries, power banks and rechargeable batteries are accepted. Avoid sun and heat. Separate lithium batteries and tape their terminals against short circuits.",
+      "name_en": "Used dry-cell batteries",
+      "source_digest": "087b1a9bd2f331275f35d78d8794967193578a40b1b08811eac9fe8ec3bafe3f"
+    },
+    "guide-d8d67025067551a7": {
+      "instructions_en": "Recycle glass bottles of all sizes, drinking glasses, bowls and plates. Remove other attachments where possible. The county excludes flat and safety glass, mirrors, aquariums, window glass, glass pads, bathroom fixtures and ceramics from glass recycling, but asks residents to wrap them and hand them to the recycling truck. Wrap broken glass in newspaper and label it as sharp.",
+      "name_en": "Glass containers and glassware",
+      "source_digest": "ad13f92617f43620f90f5cd644d02ab7933159ee6d422889a95434ea5933fe3c"
+    },
+    "guide-edd2e2ff2ac79bb6": {
+      "instructions_en": "The county accepts all models of household water heater under its local collection program.",
+      "name_en": "Household water heaters",
+      "source_digest": "0d3eccd282168170374e67e63c5c47b64bb803f4e8a56d8590b85f356fcfa0cb"
+    },
+    "guide-f3fc4963e0f60482": {
+      "instructions_en": "The county accepts motors with or without plastic, rubber or oiled paper, and grease-bearing motor induction coils.",
+      "name_en": "Discarded motors",
+      "source_digest": "81b8f5ba056e007a42d6d90c2057fb60a4c9c255f5151113259f5f89cb389108"
+    },
+    "guide-fc5137ae380449c5": {
+      "instructions_en": "Accepted items include televisions, washing machines, refrigerators, heating and air-conditioning units, fans, rice cookers and hair dryers.",
+      "name_en": "Household electrical appliances",
+      "source_digest": "41494d8e328ed39107960583d2aba9d4a55e626cf756a69047c254f0d8224de0"
+    }
+  },
+  "lienchiang": {
+    "example-3b6245ec38cd0cbd": {
+      "instructions_en": "Lienchiang revised its guidance on October 19, 2026. Eggshells, mollusk, crab and shrimp shells, and animal bones now go directly to the garbage truck as ordinary waste.",
+      "name_en": "Eggshells, shellfish and shrimp shells, and animal bones",
+      "source_digest": "2c76304a204f2d73f2e6a448affb5d073503a3a556adbadbe975a75c31759d69"
+    }
+  },
+  "miaoli": {
+    "example-b11d60cd29fa3396": {
+      "instructions_en": "Toufen excludes floss and floss picks from recycling because of their small size. Give them to the garbage truck.",
+      "name_en": "Dental floss and floss picks",
+      "source_digest": "fb084e09239a48a954a0aebe0050201b45c8c56d28498bf3d5128df02dd6e8d6"
+    },
+    "example-c612fd9a7c79bfe4": {
+      "instructions_en": "Toufen classifies printed electronic invoices, thermal fax paper and thermal payment slips as ordinary waste. Bag them for the garbage truck.",
+      "name_en": "Thermal receipts, printed electronic invoices and payment slips",
+      "source_digest": "000dcc2189525cae21cd15cb37621272ac4a8c166c836edcdcd70d413d4e9b90"
+    },
+    "example-e6d9ee15660e16f8": {
+      "instructions_en": "Toufen’s cleaning team excludes safes from recycling because they contain a layer of concrete.",
+      "name_en": "Safe",
+      "source_digest": "0d01f006e14f7b889c70f7a45f360d5e0f6e3828425f6ce50d98191dc43fa0e9"
+    },
+    "example-fcbe7863fb147205": {
+      "instructions_en": "Remove and recycle detachable metal parts. Give the remaining helmet body to the garbage truck.",
+      "name_en": "Motorcycle helmet",
+      "source_digest": "06f975ea6b1da3e4bb3667f9751563c01bf667280f064fa7eb1a22526e94aab0"
+    }
+  },
+  "nantou": {
+    "example-29dc870f643e9352": {
+      "instructions_en": "Take it to a nearby motorcycle shop or vehicle repair shop, or ask a registered, qualified recycler.",
+      "name_en": "Used lubricating oil",
+      "source_digest": "48b84c700821e8f604eae10db65d48b0e49d4844beba09c45d4f39d077572bc0"
+    },
+    "example-31923efb500b5d1b": {
+      "instructions_en": "Call the cleaning team to agree on a pickup time and place. Put the fan in the agreed location for free collection.",
+      "name_en": "Electric fan",
+      "source_digest": "6afcc6400abe1f294a4b79944074cdd0ec52a9fbee17e8a8411c00f0ff826b11"
+    },
+    "example-5870fb7642a6b7dd": {
+      "instructions_en": "When replacing a tire, give the old one to the tire dealer or vehicle repair shop. The local recycling truck also accepts it on recycling days.",
+      "name_en": "Used pneumatic tires",
+      "source_digest": "35cb329f4e908a3fd9f935b9a73a9ab3e9c20b160ab459a4120700f7e3ee8cfe"
+    },
+    "example-e1d8978cc8f551e3": {
+      "instructions_en": "Seal the fragments and fluorescent powder together in a tightly closing container for recycling. Keep intact tubes separate from glass and use the original paper sleeve or a rigid box.",
+      "name_en": "Broken bulbs and lamp tubes",
+      "source_digest": "121fc138034200ec85dbe4bf84b2057dc8f1b869ac1c04b20a74c0bf6cd50948"
+    }
+  },
+  "penghu": {
+    "example-10e976d4edf54c98": {
+      "instructions_en": "Penghu’s October 2026 notice combines raw and cooked food scraps. Drain liquid and remove plastic bags and utensils before handing them over for food-scrap collection.",
+      "name_en": "Eggshells, coffee grounds, fruit peels and vegetable leaves",
+      "source_digest": "a32a97904ae8ad78da7d6ad8e12ca44292c3052d8785ebbd7c04845d6ca8c784"
+    },
+    "example-26f18b9a15c288ba": {
+      "instructions_en": "Penghu’s October 2026 notice classifies large animal bones and these shells as ordinary waste. Give them to the garbage truck.",
+      "name_en": "Large bones and oyster, crab, shrimp and clam shells",
+      "source_digest": "aa953bd6e1f235031d2283ae986f038488b1afd75ec607fe484346a283784c4a"
+    }
+  },
+  "pingtung": {
+    "table-005f80bbc9689968": {
+      "instructions_en": "Recycle aluminum cans smaller than 17 L, including beverage cans, as well as aluminum pots, basins, door and window frames and alloy rims. Empty, rinse and flatten containers. Separate non-aluminum attachments.",
+      "name_en": "Recyclable aluminum containers and goods",
+      "source_digest": "4248b9e888d01763b3b1028a99ace62c9c2f116f130aff638209b92d7bd7951c"
+    },
+    "table-03f20c3389bab255": {
+      "instructions_en": "The guide includes phones, call-capable PDAs, GPS units or tablets, and accessories such as chargers, batteries, earphones, styluses, cables and card readers. Erase personal data as the manufacturer recommends. For feature phones, remove the battery if detachable and take out the SIM and memory cards.",
+      "name_en": "Recyclable mobile phones, chargers and accessories",
+      "source_digest": "8c1c4d6bebc343789f8e229450303beaad57e38f6c6652da3b8ec42eb257840b"
+    },
+    "table-100870ef68e3ee26": {
+      "instructions_en": "Use extinguisher retailer take-back first. The guide specifies an empty extinguisher for truck handoff. Call the township cleaning team before putting out a spring mattress. Some townships use regular collection dates.",
+      "name_en": "Empty fire extinguishers and spring mattresses",
+      "source_digest": "a57970e50d2d54fbb381443af1be623f68fbb0249e01bb70f0b36bb8e587deb8"
+    },
+    "table-17e25d16b7bc2247": {
+      "instructions_en": "Recycle cardboard, books, newspapers, uncoated paper products, paper food containers and foil-lined cartons. Separate paper from containers and cartons, remove non-paper attachments and bundle paper for the recycling truck. Remove straws and flatten cartons. Empty leftover food into the food bin and wipe or rinse paper tableware.",
+      "name_en": "Recyclable paper, cardboard and paper containers",
+      "source_digest": "2d28bf06dd77b57df5d48b4b19e843fad80c43dfde965ee2e9871aba6ccd3453"
+    },
+    "table-19d733dc2ceddf65": {
+      "instructions_en": "Accepted items include steel household goods, tools, frames, wire, hardware, cookware and small gas containers of 17 L or less. Empty, clean and bag containers for the recycling truck on collection day. Remove non-steel attachments. The guide flags pressure cans for special handling. Triple-rinse pesticide, fertilizer and environmental chemical containers, reuse the rinse water for spraying, and bag the empties for a farmers’ association collection point or the recycling truck.",
+      "name_en": "Recyclable steel containers and goods",
+      "source_digest": "28af49bbeddb94ca0f8f312616bed44d3c6d0ddefaf0f80ce328430a6429558e"
+    },
+    "table-1ab99d86c0dda469": {
+      "instructions_en": "Accepted items include containers under 17 L with resin codes 1–7, formed trays and lids, inserts, blister packs, disposable plastic tableware, rigid plastic goods and clean, oil-free single-material bags. Empty, clean, flatten and bag containers for collection day. Remove labels and residue from inserts and foreign materials from foam. Triple-rinse pesticide, fertilizer and environmental chemical containers, reuse the rinse water for spraying, and bag the empties for the farmers’ association or recycling truck.",
+      "name_en": "Recyclable plastics and plastic packaging",
+      "source_digest": "b178a4ff842129335db5e87e3bf67ed6d66bdd3f0e60065c7fdbf24e2d565c8e"
+    },
+    "table-2a123fd4c35a492c": {
+      "instructions_en": "The guide lists glass containers smaller than 17 L, including oil, sauce and wine bottles, plus glass plates, cups, bowls and flat glass. Remove caps and straws, empty the containers and rinse them lightly.",
+      "name_en": "Recyclable glass containers and glassware",
+      "source_digest": "8a8676861fafe1cdb4793acdd6fae13ddeeb33e7e1dfb89669668e4526a3efed"
+    },
+    "table-2d33e129345a6946": {
+      "instructions_en": "Separate rims and inner tubes. Household rubber pneumatic outer tires can go to the recycling truck, tire dealer, vehicle or bicycle shop, or repair shop. Inner tubes and solid tires are excluded. Other generators must follow the local authority’s instructions or use a tire recycler.",
+      "name_en": "Recyclable outer tires",
+      "source_digest": "0563b92fcb30dcb9d77158c5028e1aa1bd65b833791bfaec9b87146552dedd5f"
+    },
+    "table-3c4dbb41ec4dc301": {
+      "instructions_en": "Remove spent single-use or rechargeable batteries and give them to the township recycling truck or participating retailers. Keep rechargeable lithium batteries separate and away from heat, tape their terminals, and take them in promptly. Keep them out of ordinary garbage.",
+      "name_en": "Recyclable dry-cell batteries",
+      "source_digest": "d6531615a30ed63154a674c0f40823bd23c3ce3972affa046778fecf99fc34a2"
+    },
+    "table-6089079731fe4eb7": {
+      "instructions_en": "Accepted items include laptops and tablets, motherboards, hard drives, power supplies, cases, displays up to 27 inches, printers and keyboards. Copiers and spent toner cartridges should primarily go back to manufacturers or distributors.",
+      "name_en": "Recyclable computer equipment",
+      "source_digest": "ef1b2aad425d869fe30cc449bbe27ccfa181e52e6661ebde1def0e56816e0639"
+    },
+    "table-6778df540438f997": {
+      "instructions_en": "Households can give car and motorcycle lead-acid batteries to the recycling truck or a vehicle shop or repair shop. Other generators must follow local instructions or use a lead-acid battery recycler.",
+      "name_en": "Recyclable lead-acid batteries",
+      "source_digest": "654f20f1699809e8d178aba4351622afc5e9a93152488ac20c5cf85d0787a624"
+    },
+    "table-725ce8b0810059f7": {
+      "instructions_en": "The table lists TVs, refrigerators up to 800 L, washers with a 6–25 kg dry-load capacity, air conditioners or heat pumps rated at up to 8,000 kcal/h or 9,300 W of cooling, and fans rated 10–125 W. Arrange pickup with the cleaning team or retailer for large appliances. Small appliances go to the recycling truck.",
+      "name_en": "Recyclable electrical appliances",
+      "source_digest": "8d68ec44d6fbeafac5ddeb6ef42b104f52eb0da9018fe309ff048d2278b0d9ca"
+    },
+    "table-b9b665a30c59ffbc": {
+      "instructions_en": "For cars and motorcycles, use the vehicle scrapping portal to arrange vehicle recycling, cancel the plates and download the certificate, or contact an authorized recycler. The guide lists a recycling incentive for scrapped cars aged at least 10 years and motorcycles aged at least 7 years.",
+      "name_en": "Scrap motor vehicles eligible for recycling",
+      "source_digest": "590e3fb2ff9f86bf98ecbf18b7485f953d24dadcf9cf7fa5c32b580d43b473b0"
+    },
+    "table-ba560f1b6a1ff197": {
+      "instructions_en": "Even empty cylinders can retain pressure. The cleaning team excludes them. Return them to a gas supplier or contact an inspection station certified by the Ministry of the Interior.",
+      "name_en": "Gas cylinders excluded from steel recycling",
+      "source_digest": "7fa9f01efdfaa8baddeaa927644d9126d06bf6076a4e573c53477bd5e521f88d"
+    },
+    "table-bd43a5af8b21bb92": {
+      "instructions_en": "Excluded items include fiberglass, vehicle seat cushions, film, synthetic fiber, rope, plastic sheeting, resin, child seats, PU mats, laminating film, cling wrap, foam, travel bags, tape, cassettes, pens, blinds, straws, feed sacks, records, brushes, photographic film, erasers, toys and pencil cases. Exclude bags soiled with soup, oil or blood and multilayer foil-lined snack, sweet or tea wrappers.",
+      "name_en": "Plastics excluded from recycling",
+      "source_digest": "8a6200bbe38ea751a6c990b21416b9afc2d754e73b3711b2ab39ee585b2ac8fe"
+    },
+    "table-d601c84e9b4fce86": {
+      "instructions_en": "Put diapers, tissues, sanitary products, carbon and wax paper, sticker backing, transfer paper, sandpaper, plastic-coated glossy paper, thermal receipts, thermal fax and ECG paper, and adhesive labels in ordinary waste.",
+      "name_en": "Paper excluded from recycling",
+      "source_digest": "b0e1c230c0feab35e28eccb25d1532a6882752caf204bef8375f08ee9bbc8c71"
+    },
+    "table-d72b9f1caaca09b6": {
+      "instructions_en": "The county lists straight and circular fluorescent lamps, compact and self-ballasted lamps, incandescent bulbs with caps at least 2.6 cm across, HID, cold-cathode, induction and mercury lamps, and straight, circular, self-ballasted and compact LEDs. Protect them in paper sleeves and take them to the recycling truck or a lighting retailer. Label broken lamps and pack them in a sturdy container.",
+      "name_en": "Recyclable lighting",
+      "source_digest": "328f58f7daa52fcb44d37069ab77efc2e8879edff914df9a64ca93b3646d568f"
+    },
+    "table-e4a458ed5279d5fe": {
+      "instructions_en": "Remove cases and sleeves, bag CDs, VCDs and DVDs, and hand them to the township recycling truck. Recycle polycarbonate cases separately.",
+      "name_en": "Recyclable optical discs",
+      "source_digest": "7fd7d3f408334986001a757addc9b259acc400d9a5ebd01849979860f26c2aa9"
+    },
+    "table-f072a8e0c67365d7": {
+      "instructions_en": "The guide excludes bathroom fixtures, pottery and porcelain, ceramic vases and liquor bottles, mirrors and tiles.",
+      "name_en": "Glass-category items excluded from recycling",
+      "source_digest": "0d1cfaf581f07eef17fdbb478ea06aba0749f6aac82971921010bd49d25f91cb"
+    }
+  },
+  "tainan": {
+    "example-4ec696d5cd27cec7": {
+      "instructions_en": "Wrap the pot in newspaper and hand it to the recycling truck. The truck takes these items for further treatment.",
+      "name_en": "Earthenware and porcelain pots",
+      "source_digest": "f8de14d02b41d7bd1b79d949a741cdb352b12081752821f132d9d27a0d1af4a2"
+    },
+    "example-90c0a855e1a42160": {
+      "instructions_en": "For the machines listed on the city’s page, remove sealing film and caps. Keep containers intact and leave bottles uncrushed so the machine can recognize them.",
+      "name_en": "PET bottles, aluminum cans, PP drink cups and glass containers at smart recycling machines",
+      "source_digest": "a3571df906d39a04d417e27b05bfc0b15d3ce4adf68638f9ebde893f8e6f5841"
+    },
+    "example-964c1f11b09d320c": {
+      "instructions_en": "Separate detachable plastic and iron parts and recycle them separately.",
+      "name_en": "Steel-framed umbrella",
+      "source_digest": "0a98b6986aa3539b403781a102285c6998741a59b05b01ae3577a8649d8a68ed"
+    },
+    "example-da395425522fff59": {
+      "instructions_en": "The city’s sorting FAQ excludes cloth shoes from recycling.",
+      "name_en": "Cloth shoes",
+      "source_digest": "c017528ac17140f4ce3171c9fd92ee5ffcd8dbd16d5316a4f876b2c356dfc521"
+    },
+    "example-e4d5fd06a81d7dcb": {
+      "instructions_en": "Remove tape, nails, wood and other packaging materials. Give the foam to the recycling truck.",
+      "name_en": "Polystyrene foam packaging",
+      "source_digest": "5b84dfe0e2720d26a4b95d4b7c14447f090051330fa3edef3f9dbdeefa88ec99"
+    },
+    "example-eff2f0bad85611d8": {
+      "instructions_en": "Wrap broken lamps in thick paper and a plastic bag. Take them to the recycling truck, a lighting retailer or a registered recycler.",
+      "name_en": "Broken fluorescent tubes and bulbs",
+      "source_digest": "bf4dc166267b130e57d90407234bfb7a13052add02e20c892c564dd830d58bc8"
+    },
+    "example-fcbe7863fb147205": {
+      "instructions_en": "After dismantling the helmet, recycle the plastic and put non-plastic parts in ordinary waste.",
+      "name_en": "Motorcycle helmet",
+      "source_digest": "f9bfacf65a963d3de0020b214f9bb7a127f4b91d12e1ba38dd5f77951fdb0306"
+    },
+    "example-ff904fd294539100": {
+      "instructions_en": "Triple-rinse empty containers, pour the rinse water into the sprayer, and bag the empty bottles separately for the recycling truck.",
+      "name_en": "Empty pesticide bottles",
+      "source_digest": "bdfd1766d9b53b4c148b6cf8fb2057b4cb2296f72bb3861a0126bc72460e4d94"
+    }
+  },
+  "taitung": {
+    "example-6200380a96cc3003": {
+      "instructions_en": "Taitung City excludes plastic flowerpots made with added lime from recycling.",
+      "name_en": "Plastic flowerpots containing lime",
+      "source_digest": "3ab37d08ca9eb26e938553ab18f33b131c34b722b7c8065aa5dd58d45f70623e"
+    },
+    "example-68774b34a95604da": {
+      "instructions_en": "Taitung City excludes bags soiled with soup, oil, blood or food residues, as well as dirty foam and foam that cannot be cleaned.",
+      "name_en": "Dirty plastic bags and foam that cannot be cleaned",
+      "source_digest": "a8e397ebf5c5ec56ca333a8ee301fc611baae582b8e4b0f5f5a452b2cb0519dd"
+    }
+  },
+  "yilan": {
+    "feed-1": {
+      "instructions_en": "Diapers, tissues and sanitary products, carbon paper, wax paper, sticker backing, transfer paper, sandpaper, glossy plastic-coated paper and thermal fax paper are excluded.",
+      "name_en": "Paper excluded from recycling",
+      "source_digest": "827be3cebb904d9e625265bbb8ac2ab767f5bbee5ddd89a5c8496e840d690edf"
+    },
+    "feed-10": {
+      "instructions_en": "Accepted examples include drink, milk, oil, cleaner and shower-gel bottles, toothpaste tubes, cassettes, storage boxes, plastic furniture, folders, basins, pots, acrylic, piping, hangers, buckets, baskets, clear drink cups and plastic lids. Remove cup sealing film, empty and rinse the containers, and bag them for the recycling truck.",
+      "name_en": "Recyclable plastic containers and goods",
+      "source_digest": "840a4ff49e6c149b15a15552d3ed86c8c4a489e92a1dd2f180d253e4db74aab5"
+    },
+    "feed-11": {
+      "instructions_en": "Excluded items include safety, insulating and fire-resistant glass, bathroom fixtures, door and window glass, mirrors, aquariums, glass pads, light fixtures and unfinished glass or raw materials. Wrap them in newspaper, mark them as waste glass and alert the crew.",
+      "name_en": "Specialty glass excluded from glass-container recycling",
+      "source_digest": "b41f80586262ce1069f09a4fd90df31cbe5654ba21e6f762b41cbfa35a0a7af1"
+    },
+    "feed-12": {
+      "instructions_en": "Remove lids and straws, empty ordinary glass jars and bottles, and rinse them lightly.",
+      "name_en": "Recyclable glass containers",
+      "source_digest": "71f6a22827a2060fca62dd5113f34c65c6bf0e093d5ac9c0e41e8d3579cfaacc"
+    },
+    "feed-13": {
+      "instructions_en": "The guide excludes dirty bags, including those with soup, grease, blood or residues.",
+      "name_en": "Soiled plastic bags excluded from recycling",
+      "source_digest": "fe69fcda17d380d9fe220f257d2d41ee08c55d548ebdd675609bffaee86ba9e2"
+    },
+    "feed-14": {
+      "instructions_en": "Put clean small bags into a larger bag. Once you have accumulated a batch, give them to the collection crew for recycling.",
+      "name_en": "Clean plastic bags for recycling",
+      "source_digest": "876ff567c17cf65c648e0d3aab3ca3b6cdb2a9e12008be7f745552b2372c5ce4"
+    },
+    "feed-15": {
+      "instructions_en": "Aluminum foil, chewing gum wrappers, unfinished foil cartons and their raw materials are excluded.",
+      "name_en": "Items excluded from foil-carton recycling",
+      "source_digest": "eccb9942c30fa072f02fdfb5bc89eaba3432bed801531a765f69950fcb292c7d"
+    },
+    "feed-16": {
+      "instructions_en": "The guide accepts foil-lined drink and dairy cartons. Remove straws, empty the contents and flatten the cartons where possible.",
+      "name_en": "Recyclable foil-lined cartons",
+      "source_digest": "fb8d240f022b490b1fdb85cd9c7f217cf22ef1c3a49216d44aedb7c1d1072716"
+    },
+    "feed-17": {
+      "instructions_en": "Keep advertising or election flags and vests, pillows, unfinished garments, quilts, scraps, socks, shoes, yarn, belts, rugs, rags, curtains, gloves, cushions, mats, tablecloths, aprons and stuffed toys out of clothing bins. Give these items to the collection crew as ordinary waste.",
+      "name_en": "Items excluded from used-clothing collection",
+      "source_digest": "4570ff008b1db7f36ef5d529ce87ad15bfdf610802bf5a3e55489b4f579284dd"
+    },
+    "feed-18": {
+      "instructions_en": "The county accepts clean, undamaged shirts, trousers, skirts, dresses, coats and suits. Bag them separately from other recyclables for the recycling truck.",
+      "name_en": "Wearable clothing for recycling",
+      "source_digest": "9f563dfaad8ec7ad433d974840c963c152ed99ebeae3f6a6a22e23ecde537e3b"
+    },
+    "feed-19": {
+      "instructions_en": "Military tires, solid tires and inner tubes are excluded. Return military tires to a tire dealer or repair shop.",
+      "name_en": "Tires excluded from normal tire recycling",
+      "source_digest": "833f396ff4b09e7fca6b31d7b838440c8dee853d126a09dddc7f0c8ff79d1220"
+    },
+    "feed-2": {
+      "instructions_en": "Remove plastic covers, tape, binding coils, staples and other non-paper parts. Box or bundle paper for the recycling truck. Accepted examples include magazines, copy and wrapping paper, paper tea canisters, notes, calendars, bags, newspapers, flyers, tissue rolls, directories, cardboard boxes, corrugated board, envelopes, business cards, gift boxes, books and notebooks.",
+      "name_en": "Recyclable paper",
+      "source_digest": "60ce1ef762cf3704e7be3e80892e0ec287b07465e60d1143b67972cacafaf7de"
+    },
+    "feed-20": {
+      "instructions_en": "Car, motorcycle and bicycle outer tires are accepted. Separate the inner tube and rim first. Use a tire dealer, vehicle or bicycle shop, repair shop or collection truck.",
+      "name_en": "Recyclable outer tires",
+      "source_digest": "95fcb3d744acfe648392ad7392a9206d3c97dac74ad291cb14b26a560f77b2f0"
+    },
+    "feed-21": {
+      "instructions_en": "The county excludes wooden speaker cabinets from electrical appliance recycling.",
+      "name_en": "Electrical items excluded from recycling",
+      "source_digest": "4b5a3f407b37a9ba4594a1dfd92a852d0cfa9bbc0dad518dd6d21c27c8306841"
+    },
+    "feed-22": {
+      "instructions_en": "The county lists TVs, refrigerators, washing machines, heating and cooling units, fans, copiers, audio equipment and range hoods. Call the cleaning team to arrange collection or return the appliance through a distributor.",
+      "name_en": "Recyclable large electrical appliances",
+      "source_digest": "8dd1c5c0399fac5a9ba25988390dd613ea15626289bc13caeba12d232bc01198"
+    },
+    "feed-23": {
+      "instructions_en": "The county lists computer parts in its excluded category. Its accepted equipment row separately names specific components.",
+      "name_en": "Items excluded from computer equipment recycling",
+      "source_digest": "3682b6dc890fd9fcb6dea12029ff440ba626d6cbb9fc9207217821e22b30f7b7"
+    },
+    "feed-24": {
+      "instructions_en": "The listed items include portable computers, motherboards, hard drives, power supplies, cases, monitors, printers and keyboards. Hand them to the recycling truck on collection day or return them through a distributor.",
+      "name_en": "Recyclable computer equipment",
+      "source_digest": "2b6956928a4202e77b1b115b18c1a82edc525ea18db98a18356a04f120da13ac"
+    },
+    "feed-25": {
+      "instructions_en": "This group includes telephones, radio recorders, video games, remotes, disc players, alarm clocks, cameras, calculators and unpowered hot-water flasks. Working items can go to a flea market or an organization. Recyclers and distributors may also accept returns.",
+      "name_en": "Small appliances outside the listed collection program",
+      "source_digest": "92e82be9c6d3b76fb3aaf6e618c2a5401092b986d036b924206d4552051e1879"
+    },
+    "feed-26": {
+      "instructions_en": "Give electric hot-water pots, induction cookers, spin dryers, rice cookers, water dispensers, microwaves, dryers, hair dryers, ovens, fans, heaters, dish dryers, fax machines, video recorders and coffee makers to the recycling truck on collection day.",
+      "name_en": "Recyclable small appliances",
+      "source_digest": "f0acb57451c3d56aef65c827176531f54cbcdd856cc7be46d33fb127c7922297"
+    },
+    "feed-27": {
+      "instructions_en": "The county excludes plastic forks and knives, chopsticks, toothpicks and dental floss.",
+      "name_en": "Disposable cutlery excluded from recycling",
+      "source_digest": "a0d3d8ac4f5078354c5d35b4ffd42ec9a4169fb6a5ca2f51cdec797e165857d1"
+    },
+    "feed-28": {
+      "instructions_en": "Paper, foam and plastic cups, bowls, lunch boxes, plates, trays and similar food containers are accepted. Remove food, rinse or wipe, and bag them separately for the recycling truck. Paper tableware can also go with paper. Food-service businesses can ask 保綠基金會 at 0800-011766.",
+      "name_en": "Recyclable disposable food containers and tableware",
+      "source_digest": "1d15cf63d46b16f592c8f52f1663a832fdd40252c75d2ba50270891f1fb060ac"
+    },
+    "feed-29": {
+      "instructions_en": "The current household guide sends bones to the garbage truck. The older open-data table lists drained leftovers, vegetable leaves, fruit other than acidic peels, fish, seafood and meat for the blue bin. Keep bones, shells, coconut shells, durian, chopsticks, wood, metal, foam, plastic bags or string and tissues out.",
+      "name_en": "Food scraps for the blue bin",
+      "source_digest": "d3deecd3770e72bf2144f8ba3f6e69422d23915ef309374754afc6e45ce9b9c5"
+    },
+    "feed-3": {
+      "instructions_en": "Paper cartons for drinks and dairy products, and flat paper pastry boxes are accepted. Remove straws, empty and lightly rinse the containers, and flatten them where possible.",
+      "name_en": "Recyclable paper containers",
+      "source_digest": "1bc15c5cc24bffaf546e01ca78771676918645ba112d4f835b8f45c0fd32f3c8"
+    },
+    "feed-30": {
+      "instructions_en": "The guide excludes balls, film, asbestos roofing, wooden toys, whiteboards, rubber goods other than used tires, phone cards, pens and erasers.",
+      "name_en": "Other items excluded from recycling",
+      "source_digest": "7432ce893c141b32c65618d0ca21a9e371b9d3b50d676135219f2a44095d4996"
+    },
+    "feed-31": {
+      "instructions_en": "Car and motorcycle recycling and lubricating-oil inquiries use 0800-085-717. The list also includes phones and foam appliance cushioning, cake bases and fish boxes. Clean fish boxes to prevent odors. The cleaning team can take small amounts of packaging foam. Take large quantities to a recycling plant.",
+      "name_en": "Other items listed for recycling",
+      "source_digest": "f31e2333507dce5e48712a66be609ca87506c49230792ae14aed89f026c89fd2"
+    },
+    "feed-32": {
+      "instructions_en": "CDs, VCDs and DVDs are accepted without their cases.",
+      "name_en": "Recyclable optical discs",
+      "source_digest": "3a5413a7528c82a103ba8b55ee810e466b84020a8feedb77847afe44d99672f4"
+    },
+    "feed-33": {
+      "instructions_en": "The county lists mobile phones, desktop charging cradles and travel chargers. Leave phones intact.",
+      "name_en": "Recyclable mobile phones and chargers",
+      "source_digest": "c90ab480da0bf8995893785820a75bdb5338ff8fbf37d0469ad42d869f577ea9"
+    },
+    "feed-34": {
+      "instructions_en": "Foil or plastic bags used to hold pesticide are excluded from this container category.",
+      "name_en": "Pesticide bags excluded from container recycling",
+      "source_digest": "9dcfc0c2f725c4966a8fc669167176824850533aa4a503439afe5438c71d72da"
+    },
+    "feed-35": {
+      "instructions_en": "Empty household insecticide bottles and agricultural pesticide containers are accepted. Ensure pesticide bottles and cans are empty and rinse them clean with water.",
+      "name_en": "Recyclable pesticide and household insecticide containers",
+      "source_digest": "97c7ba135127cdaef1a077e6b855802a8e1ec7198d3b7c1cceec12efa9fdd9b7"
+    },
+    "feed-36": {
+      "instructions_en": "Listed examples include straight and circular fluorescent tubes, globe energy-saving bulbs, spiral and U-shaped tubes and HID lamps. Protect them from breakage. For a broken lamp, the county table directs residents to seal the pieces in a plastic bag and give it to the garbage truck.",
+      "name_en": "Recyclable lamps and tubes",
+      "source_digest": "01e16bdc64fa9bb3bf9a4eeeb4f155b5d17913fb1238443452681efddf6b703b"
+    },
+    "feed-37": {
+      "instructions_en": "Foam with dirt or foreign material that cannot be removed is excluded.",
+      "name_en": "Packaging foam excluded from recycling",
+      "source_digest": "edac0512d1483b3efc63b219a13db9894603d8a0ae5c6386ab7affeb87e71ca4"
+    },
+    "feed-38": {
+      "instructions_en": "The county lists appliance cushioning and cake, fish, fruit and ice boxes. Rinse off cream or dirt and remove tape and debris before giving them to the recycling truck. Packaging cushioning has a separate downstream recycler from disposable foam food containers and supermarket trays.",
+      "name_en": "Recyclable expanded polystyrene packaging",
+      "source_digest": "12ee463482118e070354a7c900884f0d49619f084207f83697aad97cd3ceb61a"
+    },
+    "feed-39": {
+      "instructions_en": "Seal unwanted or expired oil in a PET bottle or wide-mouthed container for the cleaning team. Keep food scraps and other liquids out. Restaurants and other businesses must arrange collection with a qualified contractor.",
+      "name_en": "Used cooking oil for recycling",
+      "source_digest": "517bc32e9ae5dcd770467f7d263d119346a03442000b551eb1d761462bdb80d5"
+    },
+    "feed-4": {
+      "instructions_en": "The iron recycling stream excludes freezers, gas cylinders, metal ink pads and fire extinguishers. Leave cylinders and extinguishers intact. Contact a gas supplier or approved inspection facility for an LPG cylinder, and return a fire extinguisher to a seller.",
+      "name_en": "Iron goods excluded from ordinary metal recycling",
+      "source_digest": "b67623576e28c113bd7a85ade43e4e440a67fe5295eba08ecc0600652419e85b"
+    },
+    "feed-40": {
+      "instructions_en": "Branches and leaves affected by disease or pests are excluded.",
+      "name_en": "Branches and leaves excluded from recycling",
+      "source_digest": "1331694936d2ad2de137dfe1ffd049c55fcc098aa85d8e576d4c032bc399b831"
+    },
+    "feed-41": {
+      "instructions_en": "Branches and leaves that can be chipped are accepted. Cut garden prunings to a manageable size, no more than 15 cm in diameter, and tie them securely. Call the cleaning team to arrange collection.",
+      "name_en": "Branches and leaves for recycling",
+      "source_digest": "e0430a07a2a8ddfceb0ff3a0e446a95729bc02cc17b8cbc1ab3d9662aaf1c66d"
+    },
+    "feed-5": {
+      "instructions_en": "Empty and lightly rinse containers. The county lists iron cookware, cans, doors, window frames, cages, rails, boxes, tools, nails, wire, chains, rebar, umbrella frames, knife blades and small gas cartridges with a capacity of 300 g or less.",
+      "name_en": "Recyclable iron containers and goods",
+      "source_digest": "b1d09519458a9f03f3b3f9a941cc8b40ca3a58af7f4bf9adc6b6b555144f1fcf"
+    },
+    "feed-6": {
+      "instructions_en": "Empty, rinse and flatten containers, then bag them together. The guide includes aluminum cans, pots, basins, door and window frames and alloy rims.",
+      "name_en": "Recyclable aluminum containers and goods",
+      "source_digest": "6d9d9f78303f6c2f33d1682670a87567a4d5dc6317d091c50d886bc2041d943a"
+    },
+    "feed-7": {
+      "instructions_en": "Ceramics, ceramic vases and liquor bottles, bowls and spoons are excluded from this recycling category.",
+      "name_en": "Ceramic items excluded from recycling",
+      "source_digest": "7ad1ba3f5ead374c565619bcf0b6a6627cc463a5ac4db16ab0db06f50d90861a"
+    },
+    "feed-8": {
+      "instructions_en": "Examples include insulated copper wire, stainless steel goods, metal staplers and baskets, scissors, spoons, forks, keys, locks, metal hangers, copper goods, stainless steel gas stoves and wheel rims.",
+      "name_en": "Other recyclable metals",
+      "source_digest": "364882f2ac8202634d57a0c57593807f057d0e918ca4ca012c7b58bebc8efdb5"
+    },
+    "feed-9": {
+      "instructions_en": "The guide excludes plastic sheeting, child seats, flooring, laminating film, mats, cling wrap, plastic ink pads, foam, travel bags, tape, raincoats, pens, blinds, straws, records, brushes, film, correction-fluid bottles, pagers, board erasers, melamine dishes and dirty, damaged or degraded plastic goods.",
+      "name_en": "Plastic goods excluded from recycling",
+      "source_digest": "d4311bbe1961ac381817336458c1a77911fb01d7ed15ea0014d9ac057f308cc8"
+    }
+  },
+  "yunlin": {
+    "example-2bf8c4a521c7c873": {
+      "instructions_en": "The county standard lists branches up to 15 cm long and 1 cm in diameter as raw food scraps. Follow your own township’s sorting and collection instructions.",
+      "name_en": "Small branches within size limits",
+      "source_digest": "8b962883090bf9a3c0c3c10130ac0e2dd3395c292cf464a7f6e855de1bf63d1e"
+    },
+    "example-e0b3d27aacea843a": {
+      "instructions_en": "The county’s sorting standard directs residents to use manufacturer or distributor take-back as the primary route.",
+      "name_en": "Copiers and spent toner cartridges",
+      "source_digest": "3ace73bca48bf7f0e0f5309267d75d7257518abb30904e6871f55ba12e232779"
+    },
+    "example-f8eec00a07b9f255": {
+      "instructions_en": "Return fire extinguishers and gas cylinders to the original seller. Household gas cylinders can also go to a gas supplier.",
+      "name_en": "Gas cylinders and fire extinguishers",
+      "source_digest": "b58bbbfdc18ef7fb76c94d01753343ae8911f66b6456d2b4e615b2546dd8fbb7"
+    }
+  }
+}

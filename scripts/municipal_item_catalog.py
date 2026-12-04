@@ -86,6 +86,87 @@ def reviewed_translation(row, translations):
     return {**entry, **row}
 
 
+def variant_signature(rules, row):
+    # Evidence can appear on different pages. Compare all resident-facing rules
+    # together so a shared county default cannot hide different township exceptions.
+    semantic = []
+    for rule in rules:
+        fields = {k: v for k, v in rule.items() if k not in ("source_url", "source_links", "photos")}
+        if fields["action_url"] == rule["source_url"]:
+            fields["action_url"] = None
+        semantic.append(fields)
+    labels = [row.get(field) for field in ("condition", "condition_name", "condition_en")]
+    return json.dumps([labels, semantic], ensure_ascii=False, sort_keys=True)
+
+
+def merge_evidence(target, other):
+    photos = {entry["url"]: entry for entry in target.get("photos", [])}
+    photos.update((entry["url"], entry) for entry in other.get("photos", []))
+    if photos:
+        target["photos"] = list(photos.values())
+    links = {entry["url"]: entry for entry in target.get("source_links", [])}
+    if target["source_url"] != other["source_url"]:
+        links.setdefault(other["source_url"], {"label": "市府原始條目 · " + other["source_name"],
+                                               "url": other["source_url"]})
+    for entry in other.get("source_links", []):
+        if entry["url"] != target["source_url"]:
+            links.setdefault(entry["url"], entry)
+    if links:
+        target["source_links"] = list(links.values())
+
+
+def distinct_labels(variants, lang):
+    english = lang == "en"
+    labels = [((r.get("condition_en") or r.get("name_en")) if english else r.get("condition_name"))
+              or r["name"] for _, r in variants]
+    groups = defaultdict(list)
+    for i, label in enumerate(labels):
+        groups[label.casefold()].append(i)
+    for indexes in groups.values():
+        if len(indexes) == 1:
+            continue
+        # Prefer a resident-usable distinction such as different collection
+        # categories, then a short instruction. Some official pages differ only
+        # in punctuation, so retain separate labeled source entries as a fallback.
+        categories = [variants[i][1].get("category_en" if english else "category", "") for i in indexes]
+        guidance = [" ".join(variants[i][0][0]["instructions"][lang].split()) for i in indexes]
+        excerpt_limit = 80 if english else 38
+        excerpts = [v if len(v) <= excerpt_limit else v[:excerpt_limit - 1] + "…" for v in guidance]
+        choices = [categories, excerpts]
+        suffixes = next((xs for xs in choices if all(xs) and len(set(xs)) == len(xs)), None)
+        for number, i in enumerate(indexes, 1):
+            suffix = suffixes[number - 1] if suffixes else (
+                f"City entry {number}" if english else f"市府條目 {number}")
+            labels[i] += " · " + suffix
+    return labels
+
+
+def municipal_variants(groups):
+    result = []
+    for entries in groups.values():
+        unique = {}
+        for rules, row in entries:
+            ordered = sorted(rules, key=lambda r: (r.get("district", ""), r.get("village", "")))
+            signature = variant_signature(ordered, row)
+            prior = unique.get(signature)
+            if prior is None:
+                unique[signature] = (ordered, row)
+            else:
+                for target, other in zip(prior[0], ordered, strict=True):
+                    merge_evidence(target, other)
+        variants = list(unique.values())
+        zh = distinct_labels(variants, LANG)
+        en = distinct_labels(variants, "en")
+        for (rules, row), zh_label, en_label in zip(variants, zh, en, strict=True):
+            if row.get("condition") or len(variants) > 1:
+                condition = row.get("condition") or "source-" + sha256(row["key"].encode()).hexdigest()[:16]
+                for rule in rules:
+                    rule["condition"] = condition
+                    rule["condition_names"] = bilingual(zh_label, en_label)
+            result.extend(rules)
+    return result
+
+
 def build_municipal_overlay(root, area, known, names, dates, inline_checks):
     code = area["id"]
     data = root / "data"
@@ -94,8 +175,8 @@ def build_municipal_overlay(root, area, known, names, dates, inline_checks):
     translations = load(data / "municipal-guide-sources/translations.json", {}).get(code, {})
     photo_health = {photo_key(url): state for url, state in
                     load(data / "weekly" / ("municipal-photos-" + code + ".json"), {}).items()}
-    items, rules = {}, []
-    variants = defaultdict(set)
+    items = {}
+    groups = defaultdict(list)
     for source_row in rows:
         row = reviewed_translation(source_row, translations)
         source = row["url"]
@@ -121,7 +202,7 @@ def build_municipal_overlay(root, area, known, names, dates, inline_checks):
                 item_aliases(item, "en", [row["name_en"]])
             revised = dates.get(code, {}).get(row["key"], FIRST_REVIEW)
             date.fromisoformat(revised)
-            variants[ident].add(row["key"])
+            variant_rules = []
             common = {"item": ident, "covers_subareas": True, "listed": True, "effective_from": revised,
                       "source_name": name, "source_url": source, "official_category": row["category"]}
             if code == "taichung":
@@ -171,19 +252,12 @@ def build_municipal_overlay(root, area, known, names, dates, inline_checks):
                     rule["pickup_stream"] = handoff
                 if district:
                     rule["district"] = district
-                rules.append((rule, row))
+                variant_rules.append(rule)
             add(row, row.get("district"))
             for branch in row.get("district_rules", []):
                 for district in branch["districts"]:
                     add(branch, district)
-    # Different source entries for the same object remain selectable, including homonyms.
-    for rule, row in rules:
-        if row.get("condition"):
-            rule["condition"] = row["condition"]
-            rule["condition_names"] = bilingual(row["condition_name"], row["condition_en"])
-        elif len(variants[rule["item"]]) > 1:
-            rule["condition"] = "source-" + sha256(row["key"].encode()).hexdigest()[:16]
-            condition = row.get("condition_name") or row["name"]
-            rule["condition_names"] = bilingual(condition, row.get("condition_en") or row.get("name_en") or condition)
-    return {"area": code, "reviewed": max(r["effective_from"] for r, _ in rules),
-            "items": list(items.values()), "rules": [r for r, _ in rules], "source_count": len(rows)}
+            groups[ident].append((variant_rules, row))
+    rules = municipal_variants(groups)
+    return {"area": code, "reviewed": max(r["effective_from"] for r in rules),
+            "items": list(items.values()), "rules": rules, "source_count": len(rows)}
