@@ -33,9 +33,25 @@ export function setStopSaved(areaId, stopId, saved) {
   saveLocal("stops", entries);
 }
 
-export function walkingDirections(row) {
-  const destination = Number.isFinite(row.lat) && Number.isFinite(row.lon)
-    ? row.lat + "," + row.lon : row.addr;
+const pickupSides = {
+  opposite: ["正對面", "across the street from it"],
+  diagonally_opposite: ["斜對面", "diagonally across the street from it"],
+  beside: ["旁邊", "beside it"],
+  in_front: ["前方", "in front of it"],
+};
+
+export function houseReferenceNote(row) {
+  const reference = row.house_reference;
+  if (!reference) return "";
+  const [zh, en] = pickupSides[reference.pickup_side];
+  return t(`圖釘標示參考門牌「${reference.address}」，收運點在該門牌${zh}。`,
+    `The pin marks the reference house at ${reference.address}. The pickup is ${en}.`);
+}
+
+export function walkingDirections(row, city = "") {
+  let destination = row.addr;
+  if (row.house_reference) destination = [city, row.district, row.addr].filter(Boolean).join("");
+  else if (Number.isFinite(row.lat) && Number.isFinite(row.lon)) destination = row.lat + "," + row.lon;
   return "https://www.google.com/maps/dir/?api=1&travelmode=walking&destination=" + encodeURIComponent(destination);
 }
 

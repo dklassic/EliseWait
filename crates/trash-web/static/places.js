@@ -20,7 +20,7 @@ import { sourceDates } from "./provenance.js";
 import * as gps from "./gps.js";
 import { districtCalendar } from "./collection-days.js";
 import { trackedLayer } from "./truck-map.js";
-import { distance, eligible, loadPlaceSnapshot, mappedStopSegments, nearestScheduledWindow, pickupUrl, readSavedStops, setStopSaved, trackPickupLink, walkingDirections } from "./stop-schedules.js";
+import { distance, eligible, houseReferenceNote, loadPlaceSnapshot, mappedStopSegments, nearestScheduledWindow, pickupUrl, readSavedStops, setStopSaved, trackPickupLink, walkingDirections } from "./stop-schedules.js";
 import { pickupServices } from "./pickup-services.js";
 import { canReadNewTaipeiRoute, sameReviewedNewTaipeiRun } from "./new-taipei-live.js";
 import { chiayiVisit } from "./chiayi-live.js";
@@ -267,6 +267,7 @@ async function loadMode(p, id = generation) {
     const snap = await loadPlaceSnapshot(source);
     if (id !== generation || p.attempt !== attempt) return;
     p.snap = snap;
+    p.hasHouseOffsets = snap.records.some(row => row.house_reference);
     p.page = 0;
     clearRoute(p);
     if (p.isBins && map) {
@@ -390,9 +391,10 @@ function stopActions(p, r, saved) {
 function stopEvidence(row) {
   return Object.values(row.days_correction || {}).map(c => `<p><a href="${url(c.source_url)}">${c.published ? t("更新班表", "Revised timetable") : t("核實收運日", "Verified service days")} · ${esc(c.published || c.verified_from)}</a></p>`).join("");
 }
-function walkLink(r) {
-  const label = r.point_basis === "house_number" ? t("步行至門牌位置 ↗", "Walk to house number ↗") : t("步行路線 ↗", "Walk here ↗");
-  return `<a class="button" href="${url(walkingDirections(r))}">${label}</a>`;
+function walkLink(r, city) {
+  const label = r.house_reference ? t("依班表地點查詢步行路線 ↗", "Walking directions to the printed location ↗") :
+    r.point_basis === "house_number" ? t("步行至門牌位置 ↗", "Walk to house number ↗") : t("步行路線 ↗", "Walk here ↗");
+  return `<a class="button" href="${url(walkingDirections(r, city))}">${label}</a>`;
 }
 function mapPopup(p, row, kind) {
   const el = document.createElement("div");
@@ -403,12 +405,14 @@ function mapPopup(p, row, kind) {
        <small>${esc(observationTime(row))} · ${t("臺灣時間", "Taiwan time")}</small>`;
   } else {
     const isStop = p.mode === "stops";
-    el.innerHTML = `<span class="badge">${isStop ? (p.allDates ? t("收運站點", "Collection stop") : t("預定站點", "Scheduled stop")) : t("限時收受點", "Timed drop-off")}</span><h3>${wasteText(row.addr)}</h3>
+    const label = row.house_reference ? t("參考門牌", "Reference house") : isStop ?
+      (p.allDates ? t("收運站點", "Collection stop") : t("預定站點", "Scheduled stop")) : t("限時收受點", "Timed drop-off");
+    el.innerHTML = `<span class="badge">${label}</span><h3>${wasteText(row.addr)}</h3>
        <p>${isStop ? `${esc(row.time)}${row.end_time ? "–" + esc(row.end_time) : ""} · ${wasteText(row.route)} ${esc(row.run || "")}` : esc(row.operator)}</p>
-       ${row.point_basis === "house_number" ? `<p>${t("此點為市府門牌參考位置，候車請依班表所列路側。", "This pin shows the approximate house-number location. Follow the timetable address for the pickup side of the street.")} <a href="${url(row.point_source_url)}">${t("門牌資料", "Address source")}</a></p>` : ""}
+       ${row.point_basis === "house_number" ? `<p>${esc(houseReferenceNote(row) || t("此點為市府門牌參考位置，候車請依班表所列路側。", "This pin shows the approximate house-number location. Follow the timetable address for the pickup side of the street."))} <a href="${url(row.point_source_url)}">${t("門牌資料", "Address source")}</a></p>` : ""}
        ${stopEvidence(row)}
        ${row.note ? `<p>${wasteText(row.note)}</p>` : ""}
-       <div class="actions">${isStop ? stopActions(p, row, readSavedStops().get(p.area.id)?.has(row.id)) : ""}${walkLink(row)}</div><small data-popup-feedback role="status"></small>`;
+       <div class="actions">${isStop ? stopActions(p, row, readSavedStops().get(p.area.id)?.has(row.id)) : ""}${walkLink(row, p.area.name_zh)}</div><small data-popup-feedback role="status"></small>`;
     el.addEventListener("click", (event) => {
       if (event.target.closest("button")) {
         event.stopPropagation();
@@ -572,7 +576,8 @@ function updateList(fit = true) {
     $("pilot-routes").innerHTML = entries.map(r => `<a class="button" data-pilot-route href="${esc(pickupUrl(p.area.id, r, p.date, p.stream || "general", p.days.join(",")))}">${t("查看試辦路線", "Preview pilot route")} · ${esc(r.district)} · ${esc(r.route)} · ${esc(r.time)}</a>`).join("");
   }
   if ($("stop-key-label")) $("stop-key-label").textContent = p.mode === "facilities"
-    ? t("限時收受點", "Timed drop-off") : p.allDates ? t("收運站點", "Collection stop") : t("預定站點", "Scheduled stop");
+    ? t("限時收受點", "Timed drop-off") : p.hasHouseOffsets ? t("站點及參考門牌", "Pickup stops and reference houses") :
+      p.allDates ? t("收運站點", "Collection stop") : t("預定站點", "Scheduled stop");
   const query = p.q
     .trim()
     .normalize("NFKC")
@@ -657,11 +662,11 @@ function updateList(fit = true) {
               ? `${t(...names[r.kind])} · ${esc(r.operator)}`
               : `${esc(r.time)}${r.end_time ? "–" + esc(r.end_time) : ""} · ${wasteText(r.route)} ${esc(r.run || "")}`;
         return (
-          `<article class="place-row"><div><strong>${wasteText(r.addr)}</strong><p>${esc(r.district)} ${r.village ? esc(r.village) : ""}${dist !== null ? " · " + (dist >= 1000 ? (dist / 1000).toFixed(1) + " km" : dist + " m") : ""}</p><p>${note}</p>${r.note && r.kind !== "timed_facility" ? `<p>${wasteText(r.note)}</p>` : ""}</div><div class="actions">` +
+          `<article class="place-row"><div><strong>${wasteText(r.addr)}</strong><p>${esc(r.district)} ${r.village ? esc(r.village) : ""}${dist !== null ? " · " + (dist >= 1000 ? (dist / 1000).toFixed(1) + " km" : dist + " m") : ""}</p><p>${note}</p>${r.house_reference ? `<p>${esc(houseReferenceNote(r))}</p>` : ""}${r.note && r.kind !== "timed_facility" ? `<p>${wasteText(r.note)}</p>` : ""}</div><div class="actions">` +
           (p.mode === "stops"
             ? stopEvidence(r) + stopActions(p, r, saved?.has(r.id))
             : "") +
-          walkLink(r) +
+          walkLink(r, p.area.name_zh) +
           "</div></article>"
         );
       })

@@ -1,7 +1,7 @@
 import { areaName, esc, exception, icon, local, route, t, today, url, weekday, weekdayLabel } from "./common.js";
 import { pickupTrackerLinks } from "./pickup-services.js";
 import { districtCalendar } from "./collection-days.js";
-import { eligible, loadPlaceSnapshot, mappedStopSegments, pickupUrl } from "./stop-schedules.js";
+import { eligible, houseReferenceNote, loadPlaceSnapshot, mappedStopSegments, pickupUrl, walkingDirections } from "./stop-schedules.js";
 import { recentPositions } from "./run-observations.js";
 import { wasteLabel } from "./waste-types.js";
 import { chiayiVisit, watchChiayiVisit } from "./chiayi-live.js";
@@ -38,7 +38,8 @@ function mapRoute(element, stops, selected, ordered, vehicleOnly) {
     bounds.extend(point);
     const marker = L.circleMarker(point, {radius: target ? 9 : 4, color: target ? "#83340d" : "#24584a",
       fillColor: target ? "#ffbd83" : "#cbe1cc", fillOpacity: 1, weight: 2})
-      .addTo(map).bindTooltip(esc((ordered ? row.sequence + " · " : "") + row.addr + (row.point_basis === "house_number" ? t("（門牌參考位置）", " (house-number location)") : "")));
+      .addTo(map).bindTooltip(esc((ordered ? row.sequence + " · " : "") + row.addr +
+        (row.house_reference ? " · " + houseReferenceNote(row) : row.point_basis === "house_number" ? t("（門牌參考位置）", " (house-number location)") : "")));
     if (target) selectedMarker = marker;
   }
   selectedMarker?.bringToFront();
@@ -153,9 +154,11 @@ export function showStopPreview(container, guide, area, selection) {
       (stream === "general" || stream === "recycling");
     const segment = row.visit_kind === "segment";
     const mapLegend = [
+      row.house_reference ? t("橘色為參考門牌。", "Orange marks the reference house.") + " " + esc(houseReferenceNote(row)) :
       row.point_basis === "house_number" ? t("橘色為門牌參考位置，候車請依班表所列路側。", "Orange marks the approximate house-number location. Follow the timetable address for the pickup side of the street.") :
       hasPoint(row) ? t("橘色為選取站點。", "Orange marks your stop.") :
         t("所選站點的座標待確認。", "The selected stop’s coordinates are unverified."),
+      shownStops.some(r => r !== row && r.house_reference) ? t("其他門牌圖釘請依站名所列路側候車。", "For other house-number pins, use the pickup side in the stop name.") : "",
       ordered && row.route_complete !== false && shownStops.some((r, i) => i > 0 && hasPoint(r) && hasPoint(shownStops[i - 1]))
         ? t("虛線示意班表站序。", "Dashed lines show scheduled stop order.") : "",
     ].filter(Boolean).join(" ");
@@ -202,6 +205,7 @@ export function showStopPreview(container, guide, area, selection) {
         segment ? t("此班表未提供路段座標。", "The timetable does not supply segment coordinates.") :
         t("此班表未提供站點座標。", "The timetable does not supply stop coordinates.")}</p>
       <details data-recent-positions hidden><summary>${t("最近回報的車輛位置", "Recently reported truck positions")}</summary><ol></ol></details>
+      ${row.house_reference ? `<a href="${url(walkingDirections(row, area.name_zh))}">${t("依班表地點查詢步行路線", "Walking directions to the printed location")} ↗</a>` : ""}
       ${ordered ? `<ol class="pickup-order">${list}</ol>` : ""}</section><p class="source-line">${[...links, official(row.district)].join(" · ")}</p>`;
     panel.querySelector("[data-preview-date]").onchange = e => {
       if (e.target.validity.valid && e.target.value) location.hash = pickupUrl(area.id, row, e.target.value, stream, days);

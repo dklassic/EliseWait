@@ -1,7 +1,7 @@
 import { wasteText, wasteLabel } from "./waste-types.js";
 import { areaName, route, state, esc, exception, icon, local, offsetDate, t, url, weekday } from "./common.js";
 import { dayPlan, districtCalendar } from "./collection-days.js";
-import { distance, eligible, loadPlaceSnapshot, readSavedStops, stopAnnotation, trackPickupLink, walkingDirections } from "./stop-schedules.js";
+import { distance, eligible, houseReferenceNote, loadPlaceSnapshot, readSavedStops, stopAnnotation, trackPickupLink, walkingDirections } from "./stop-schedules.js";
 import { sourceDates, sourceTitle } from "./provenance.js";
 
 import { bindReminders, rememberReminderFocus, reminderControl, visitReminder } from "./pickup-reminders.js";
@@ -130,7 +130,7 @@ const minutes = time => Number(time.slice(0, 2)) * 60 + Number(time.slice(3));
 const lastPickupMinute = visit => minutes(visit.end || visit.time);
 const taiwanMinutes = date => Math.floor((Date.now() - Date.parse(date + "T00:00:00+08:00")) / 60000);
 const siteKey = v => Number.isFinite(v.row.lat) && Number.isFinite(v.row.lon)
-  ? [v.row.lat, v.row.lon].join(",") : JSON.stringify([v.area.id, v.row.district, v.row.addr || v.row.id]);
+  ? [v.row.lat, v.row.lon, v.row.house_reference ? v.row.addr : ""].join(",") : JSON.stringify([v.area.id, v.row.district, v.row.addr || v.row.id]);
 
 export function selectUpcoming(visits, nowMinutes) {
   const seen = new Set();
@@ -168,10 +168,15 @@ function countdown(delay) {
 let currentFix;
 function visitRow(v, homeArea, origin, reminder, delay) {
   const {row} = v;
-  const homeDistance = Number.isFinite(v.meters) ? t(`距住家 ${Math.round(v.meters)} 公尺`, `${Math.round(v.meters)} m from home`) : "";
+  const meters = Math.round(v.meters);
+  const homeDistance = Number.isFinite(v.meters) ? (row.house_reference ?
+    t(`參考門牌距住家 ${meters} 公尺`, `${meters} m from home to the reference house`) :
+    t(`距住家 ${meters} 公尺`, `${meters} m from home`)) : "";
   const walk = Math.ceil(distance(origin?.lat, origin?.lon, row.lat, row.lon) / 80);
-  const reference = row.point_basis === "house_number" && t("以門牌參考位置計算", "Approximate house-number location");
-  const distances = [reference, homeDistance, Number.isFinite(walk) && t(`步行約 ${walk} 分鐘`, `~${walk} min walk`)].filter(Boolean);
+  const reference = esc(houseReferenceNote(row)) || (row.point_basis === "house_number" && t("以門牌參考位置計算", "Approximate house-number location"));
+  const walking = row.house_reference ? t(`步行至參考門牌約 ${walk} 分鐘`, `~${walk} min walk to the reference house`) :
+    t(`步行約 ${walk} 分鐘`, `~${walk} min walk`);
+  const distances = [reference, homeDistance, Number.isFinite(walk) && walking].filter(Boolean);
   const address = row.addr || row.operator || row.route || row.id;
   const where = [v.area.id !== homeArea.id && areaName(v.area), row.district, row.operator || row.route, row.run]
     .filter(part => part && !address.includes(part)).join(" · ");
@@ -179,7 +184,7 @@ function visitRow(v, homeArea, origin, reminder, delay) {
   return `<li data-stop-id="${esc(row.id)}" data-time="${esc(v.time)}"${homeDistance ? ` data-distance="${v.meters}"` : ""} data-kind="${v.kind}">
     <div class="nearby-when"><strong>${esc(v.time)}${v.end && v.end !== v.time ? "–" + esc(v.end) : ""}</strong>
       ${delay === undefined ? "" : `<span class="nearby-countdown">${icon("clock")}${t("班表", "Timetable")} · ${countdown(delay)}</span>`}</div>
-    <div class="nearby-stop"><a href="${url(walkingDirections(row))}">${wasteText(address)}</a>
+    <div class="nearby-stop"><a href="${url(walkingDirections(row, v.area.name_zh))}">${wasteText(address)}</a>
       ${v.saved ? `<span class="nearby-saved">${icon("star")} ${t("已儲存", "Saved")}</span>` : ""}
       <small>${esc([v.kind === "facility" && t("限時收受點", "Timed drop-off"), where].filter(Boolean).join(" · "))}</small>
       ${distances.length ? `<small>${distances.join(" · ")}</small>` : ""}

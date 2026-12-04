@@ -18,6 +18,22 @@ struct HouseNumber {
     village: String,
     lat: f64,
     lon: f64,
+    house_reference: Option<HouseReference>,
+}
+
+#[derive(Deserialize, serde::Serialize)]
+struct HouseReference {
+    address: String,
+    pickup_side: PickupSide,
+}
+
+#[derive(Deserialize, serde::Serialize)]
+#[serde(rename_all = "snake_case")]
+enum PickupSide {
+    Opposite,
+    DiagonallyOpposite,
+    Beside,
+    InFront,
 }
 
 // The index is keyed by the complete, original published stop address. If a
@@ -33,7 +49,12 @@ pub fn apply(rows: &mut [Value], index: &str) -> Result<()> {
         fields.insert("district".into(), json!(""));
         fields.insert("lat".into(), Value::Null);
         fields.insert("lon".into(), Value::Null);
-        for key in ["village", "point_basis", "point_source_url"] {
+        for key in [
+            "village",
+            "point_basis",
+            "point_source_url",
+            "house_reference",
+        ] {
             fields.remove(key);
         }
         if let Some(p) = point {
@@ -43,6 +64,9 @@ pub fn apply(rows: &mut [Value], index: &str) -> Result<()> {
             fields.insert("lon".into(), json!(p.lon));
             fields.insert("point_basis".into(), json!("house_number"));
             fields.insert("point_source_url".into(), json!(register.catalog));
+            if let Some(reference) = &p.house_reference {
+                fields.insert("house_reference".into(), json!(reference));
+            }
         }
     }
     Ok(())
@@ -62,6 +86,13 @@ mod tests {
             "https://data.gov.tw/dataset/179401"
         );
         assert_eq!(rows[0]["point_basis"], "house_number");
+        rows[0]["addr"] = json!("健康十三路102號斜對面");
+        apply(&mut rows, CHIAYI).unwrap();
+        assert_eq!(rows[0]["house_reference"]["address"], "健康十三路102號");
+        assert_eq!(
+            rows[0]["house_reference"]["pickup_side"],
+            "diagonally_opposite"
+        );
         for (address, kind) in [
             ("民生南路510巷18弄", "stop"),
             ("興美六路216號對面", "stop"),
@@ -72,6 +103,7 @@ mod tests {
             apply(&mut rows, CHIAYI).unwrap();
             assert!(rows[0]["lat"].is_null() && rows[0]["lon"].is_null());
             assert!(rows[0].get("point_basis").is_none() && rows[0].get("village").is_none());
+            assert!(rows[0].get("house_reference").is_none());
             assert_eq!(rows[0]["district"], "");
         }
     }

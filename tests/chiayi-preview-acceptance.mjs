@@ -60,6 +60,24 @@ async function audit() {
   check([...one(".pickup-preview .source-line").querySelectorAll("a")].some(a => a.href === house.point_source_url) &&
     house.point_source_url === "https://data.gov.tw/dataset/179401", "Missing municipal coordinate source");
   check(!one(".tracker-vehicle, .city-estimate, .app-estimate") && reads === 1, "Static pin acquired vehicle information");
+  for (const [address, note] of [["健康十三路102號斜對面", "diagonally across the street"], ["健康三路65號對面(羽球館)", "across the street"]]) {
+    const visit = records.find(r => r.addr === address);
+    location.hash = pickupUrl(area.id, visit, date, "general");
+    await until(() => one(".pickup-preview h1")?.textContent === address, "Huzinei side-qualified stop");
+    const walking = one('.pickup-preview a[href*="maps/dir"]');
+    check(!one(".pickup-map").hidden && one(".pickup-map + .meta").textContent.includes(note), "Pickup side missing from map");
+    check(new URL(walking.href).searchParams.get("destination") === "嘉義市西區" + address, "Directions lost printed pickup side or landmark");
+    check(!one(".tracker-vehicle, .city-estimate, .app-estimate") && reads === 1, "Offset stop started live tracking");
+  }
+  location.hash = "trucks?" + new URLSearchParams({area:area.id, district:"西區", date, stream:"general", lang:"en"});
+  await until(() => one("#place-query") && one("#district")?.value === "西區", "West District pickup search");
+  const search = one("#place-query");
+  search.value = "羽球館"; search.dispatchEvent(new Event("input"));
+  await until(() => one("#listing .place-row strong")?.textContent === "健康三路65號對面(羽球館)", "Search by printed landmark");
+  check(one("#listing .place-row").textContent.includes("across the street") &&
+    one("#stop-key-label").textContent.includes("reference houses"), "Search or truck-map legend lost reference side");
+  const directions = one('#listing .place-row a[href*="maps/dir"]');
+  check(new URL(directions.href).searchParams.get("destination") === "嘉義市西區健康三路65號對面(羽球館)", "Search walks to the house pin");
   return {reads, id:row.id};
 }
 try { await realFetch("/__result", {method:"POST", body:JSON.stringify(await audit())}); }

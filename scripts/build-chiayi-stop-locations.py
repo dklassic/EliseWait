@@ -20,21 +20,33 @@ DIGEST = "94eef1f6e8edeeb7cdb601abc0d50c94eb42d0ab139b2c851e6239e95f848e98"
 DISTRICTS = {"1002001": "東區", "1002002": "西區"}
 ADDRESS_FIELDS = ["街路段", "地區", "巷", "弄", "號"]
 NOTE = re.compile(r"\((?:定點(?:[0-9]+分鐘)?|[週周][一二三四五六日](?:、(?:[週周])?[一二三四五六日])*)\)$")
+SIDES = {"斜對面": "diagonally_opposite", "對面": "opposite", "旁": "beside", "前": "in_front"}
+# Individually reviewed variants retain their complete labels in the timetable.
+LANDMARKS = {
+    "健康三路65號對面(羽球館)": ("健康三路65號", "opposite"),
+    "順興五街123號對面空地": ("順興五街123號", "opposite"),
+    "文雅街217號大樓前": ("文雅街217號", "in_front"),
+}
 
 
-def stop_key(address):
-    # These suffixes describe time or collection practice. Preserve spatial
-    # qualifiers such as opposite, beside, gates, landmarks and intersections.
+def house_reference(address):
     normalized = unicodedata.normalize("NFKC", address).strip()
     key = NOTE.sub("", normalized).rstrip()
+    if key in LANDMARKS:
+        return LANDMARKS[key]
+    side = None
+    for suffix, relation in SIDES.items():
+        if key.endswith(suffix):
+            key, side = key.removesuffix(suffix), relation
+            break
     if not re.fullmatch(r"[\u3400-\u9fff][\u3400-\u9fff0-9]*[0-9]號(?:之[0-9]+)?", key):
         return None
     if any(token in key for token in ("至", "及", "與", "往")) or key.count("號") != 1:
         return None
-    return key
+    return key, side
 
 
-def house_matches(handle, wanted):
+def unique_houses(handle, wanted):
     matches = defaultdict(list)
     reader = csv.DictReader(handle)
     required = {"省市縣市代碼", "鄉鎮市區代碼", "村里", "橫座標", "縱座標", *ADDRESS_FIELDS}
@@ -47,7 +59,7 @@ def house_matches(handle, wanted):
         key = unicodedata.normalize("NFKC", "".join(row[f] for f in ADDRESS_FIELDS)).strip()
         if key in wanted:
             matches[key].append((district, row["村里"], row["橫座標"], row["縱座標"]))
-    return matches
+    return {key: rows[0] for key, rows in matches.items() if len(rows) == 1}
 
 
 def main():
@@ -62,21 +74,23 @@ def main():
         if hashlib.file_digest(handle, "sha256").hexdigest() != DIGEST:
             raise ValueError("House-number CSV differs from the reviewed December 2026 release")
     visits = json.loads(args.snapshot.read_text())["records"]
-    targets = {row["addr"]: stop_key(row["addr"]) for row in visits if row.get("visit_kind") != "segment"}
-    wanted = set(targets.values()) - {None}
+    targets = {row["addr"]: match for row in visits if row.get("visit_kind") != "segment"
+               if (match := house_reference(row["addr"]))}
+    wanted = {address for address, _side in targets.values()}
     with args.csv.open(encoding="utf-8-sig", newline="") as handle:
-        matches = house_matches(handle, wanted)
+        matches = unique_houses(handle, wanted)
     project = Transformer.from_crs("EPSG:3826", "EPSG:4326", always_xy=True)
     points = {}
-    for label, key in sorted(targets.items()):
-        found = matches.get(key, [])
-        if len(found) != 1:
+    for label, (key, side) in sorted(targets.items()):
+        if key not in matches:
             continue
-        district, village, east, north = found[0]
+        district, village, east, north = matches[key]
         if not village or "?" in village or not east.strip() or not north.strip():
             continue
         lon, lat = project.transform(float(east), float(north), errcheck=True)
         points[label] = dict(district=district, village=village, lat=round(lat, 6), lon=round(lon, 6))
+        if side:
+            points[label]["house_reference"] = {"address": key, "pickup_side": side}
     labels = list(points)
     coordinates = [[p["district"], p["lat"], p["lon"]] for p in points.values()]
     checked = subprocess.run(["node", str(ROOT / "crates/trash-data/src/check-district-points.mjs"), "chiayi-city"],

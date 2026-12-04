@@ -1,4 +1,5 @@
 import { icon, t } from "./common.js";
+import { houseReferenceNote } from "./stop-schedules.js";
 
 const size = { vehicle: 30, stop: 16 };
 function markerIcon(kind) {
@@ -51,7 +52,7 @@ function trackedLayer(map, kind, popup) {
       const marker = L.marker([record.lat, record.lon], {
         icon: glyph,
         record,
-        title: kind === "vehicle" ? record.id : record.addr,
+        title: kind === "vehicle" ? record.id : [record.addr, houseReferenceNote(record)].filter(Boolean).join(" · "),
         riseOnHover: true,
       });
       marker.on("add", () => {

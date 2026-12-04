@@ -29,11 +29,81 @@
       "lat": 23.448037,
       "lon": 120.44001
     },
+    "健康三路65號對面(羽球館)": {
+      "district": "西區",
+      "village": "湖內里",
+      "lat": 23.447671,
+      "lon": 120.444929,
+      "house_reference": {
+        "address": "健康三路65號",
+        "pickup_side": "opposite"
+      }
+    },
+    "健康八街202號旁": {
+      "district": "西區",
+      "village": "湖內里",
+      "lat": 23.449895,
+      "lon": 120.442755,
+      "house_reference": {
+        "address": "健康八街202號",
+        "pickup_side": "beside"
+      }
+    },
+    "健康十一街27號旁": {
+      "district": "西區",
+      "village": "湖內里",
+      "lat": 23.451809,
+      "lon": 120.437549,
+      "house_reference": {
+        "address": "健康十一街27號",
+        "pickup_side": "beside"
+      }
+    },
+    "健康十一街91號旁": {
+      "district": "西區",
+      "village": "湖內里",
+      "lat": 23.451966,
+      "lon": 120.435931,
+      "house_reference": {
+        "address": "健康十一街91號",
+        "pickup_side": "beside"
+      }
+    },
     "健康十七街79號": {
       "district": "西區",
       "village": "湖內里",
       "lat": 23.454159,
       "lon": 120.444805
+    },
+    "健康十三路102號斜對面": {
+      "district": "西區",
+      "village": "湖內里",
+      "lat": 23.45262,
+      "lon": 120.444525,
+      "house_reference": {
+        "address": "健康十三路102號",
+        "pickup_side": "diagonally_opposite"
+      }
+    },
+    "健康十三路80號旁": {
+      "district": "西區",
+      "village": "湖內里",
+      "lat": 23.452612,
+      "lon": 120.444985,
+      "house_reference": {
+        "address": "健康十三路80號",
+        "pickup_side": "beside"
+      }
+    },
+    "健康十二路169號旁": {
+      "district": "西區",
+      "village": "湖內里",
+      "lat": 23.451616,
+      "lon": 120.442578,
+      "house_reference": {
+        "address": "健康十二路169號",
+        "pickup_side": "beside"
+      }
     },
     "健康十二路463號": {
       "district": "西區",
@@ -59,11 +129,71 @@
       "lat": 23.46578,
       "lon": 120.43396
     },
+    "文雅街217號大樓前(定點)": {
+      "district": "東區",
+      "village": "文雅里",
+      "lat": 23.48232,
+      "lon": 120.48421,
+      "house_reference": {
+        "address": "文雅街217號",
+        "pickup_side": "in_front"
+      }
+    },
     "湖美一路1219號": {
       "district": "西區",
       "village": "光路里",
       "lat": 23.460853,
       "lon": 120.447109
+    },
+    "湖美一路855號旁": {
+      "district": "西區",
+      "village": "光路里",
+      "lat": 23.456306,
+      "lon": 120.446839,
+      "house_reference": {
+        "address": "湖美一路855號",
+        "pickup_side": "beside"
+      }
+    },
+    "湖美三路320號對面": {
+      "district": "西區",
+      "village": "湖內里",
+      "lat": 23.451358,
+      "lon": 120.444236,
+      "house_reference": {
+        "address": "湖美三路320號",
+        "pickup_side": "opposite"
+      }
+    },
+    "環興街151號對面": {
+      "district": "東區",
+      "village": "興安里",
+      "lat": 23.457913,
+      "lon": 120.453182,
+      "house_reference": {
+        "address": "環興街151號",
+        "pickup_side": "opposite"
+      }
+    },
+    "環興街51號對面": {
+      "district": "東區",
+      "village": "興安里",
+      "lat": 23.458891,
+      "lon": 120.454172,
+      "house_reference": {
+        "address": "環興街51號",
+        "pickup_side": "opposite"
+      }
+    },
+    "環興街91號對面": {
+      "district": "東區",
+      "village": "興安里",
+      "lat": 23.459017,
+      "lon": 120.453095,
+      "house_reference": {
+        "address": "環興街91號",
+        "pickup_side": "opposite"
+      }
     },
     "義教西路76號": {
       "district": "東區",
@@ -77,6 +207,36 @@
       "lat": 23.459276,
       "lon": 120.453985
     },
+    "興美二路178號旁": {
+      "district": "東區",
+      "village": "興安里",
+      "lat": 23.457307,
+      "lon": 120.449132,
+      "house_reference": {
+        "address": "興美二路178號",
+        "pickup_side": "beside"
+      }
+    },
+    "興美二路78號旁": {
+      "district": "東區",
+      "village": "興安里",
+      "lat": 23.457312,
+      "lon": 120.45117,
+      "house_reference": {
+        "address": "興美二路78號",
+        "pickup_side": "beside"
+      }
+    },
+    "興美八街39號對面": {
+      "district": "東區",
+      "village": "興安里",
+      "lat": 23.459363,
+      "lon": 120.448841,
+      "house_reference": {
+        "address": "興美八街39號",
+        "pickup_side": "opposite"
+      }
+    },
     "興美六路216號(定點5分鐘)": {
       "district": "東區",
       "village": "興安里",
@@ -88,6 +248,16 @@
       "village": "興安里",
       "lat": 23.458667,
       "lon": 120.44933
+    },
+    "順興五街123號對面空地": {
+      "district": "東區",
+      "village": "興安里",
+      "lat": 23.461052,
+      "lon": 120.447633,
+      "house_reference": {
+        "address": "順興五街123號",
+        "pickup_side": "opposite"
+      }
     }
   }
 }
