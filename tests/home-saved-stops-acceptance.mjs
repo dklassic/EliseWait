@@ -101,7 +101,15 @@ async function audit() {
 
     const changed = (await readPreview()).filter(row => row.querySelector('[data-save][aria-pressed="true"]'));
     check(changed.map(row => row.dataset.time).join(",") === "21:00,22:00", "The home preview should show the newly saved Taipei market and omit the unsaved New Taipei market");
-    await toggleStops("taipei", [...taipeiFavorites, "market"], true);
+    get("home-saved-stops-link").click();
+    const savedPage = get("saved-stops-page");
+    await until(() => visible(savedPage) && savedPage.querySelectorAll("[data-remove]").length === 4, "full saved stops list");
+    const finished = savedPage.querySelector('[data-remove="finished"]');
+    check(finished && savedPage.querySelector('[data-remove="monday-only"]'), "full list omitted inactive stops");
+    finished.click();
+    await until(() => !savedPage.querySelector('[data-remove="finished"]'), "remove a saved stop from its list");
+    check(!JSON.parse(localStorage.getItem("tw-guide-stops"))["taipei|finished"], "removal was not persisted");
+    await toggleStops("taipei", ["library", "monday-only", "market"], true);
     const ordinary = (await readPreview()).map(row => row.dataset.stopId);
     return {noPin, pinned, ordinary};
 }

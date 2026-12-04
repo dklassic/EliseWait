@@ -25,6 +25,7 @@ import { showLocationPicker } from "./location-picker.js";
 import { districtsForArea, locationBounds, lookupHomePosition, lookupPosition } from "./location-boundaries.js";
 import { districtNames } from "./collection-days.js";
 import { renderHome } from "./home.js";
+import { renderSavedStops } from "./saved-stops.js";
 import { renderReminderList } from "./reminder-list.js";
 import { refreshSavedStopButtons } from "./home-nearby.js";
 import { setSourceRecords, showSourceDirectory, sourceDates } from "./provenance.js";
@@ -52,7 +53,7 @@ const routeFields = [
 ];
 function context() {
   if (state.view === "home") return { district: state.district, pickups: readRoute().params.get("pickups") };
-  if (state.view === "reminders") return { district: state.district };
+  if (["reminders", "saved-stops"].includes(state.view)) return { district: state.district };
   if (state.view === "bulky") return { district: state.district, category: state.category };
   if (state.view === "clothing-bins") return { district: state.district, query: state.query };
   if (state.view === "schedule") return { district: state.district, date: state.date };
@@ -225,8 +226,8 @@ function applyRoute(event) {
     "en"
       ? "en"
       : zh;
-  state.view = ["sources", "bulky", "reminders", "install"].includes(path) || Object.hasOwn(views, path) ? path : "home";
-  if (["home", "reminders", "install"].includes(state.view) && !state.area) state.area = savedArea() || "taipei";
+  state.view = ["sources", "bulky", "reminders", "saved-stops", "install"].includes(path) || Object.hasOwn(views, path) ? path : "home";
+  if (["home", "reminders", "saved-stops", "install"].includes(state.view) && !state.area) state.area = savedArea() || "taipei";
   for (const key of routeFields) state[key] = params.get(key) || "";
   const redirect = guide.item_redirects?.[state.item];
   if (typeof redirect === "string") {
@@ -265,6 +266,7 @@ function applyRoute(event) {
   $("location-page").hidden = !picking;
   $("schedule-page").hidden = picking || state.view !== "schedule";
   $("home-page").hidden = picking || state.view !== "home";
+  $("saved-stops-page").hidden = picking || state.view !== "saved-stops";
   $("reminders-page").hidden = picking || state.view !== "reminders";
   $("bulky-page").hidden = picking || state.view !== "bulky";
   $("guide").hidden = picking || state.view !== "guide";
@@ -279,6 +281,7 @@ function applyRoute(event) {
     : state.view === "install" ? t("加入手機主畫面", "Add to your home screen")
     : state.view === "sources" ? t("資料來源與授權", "Sources & licenses")
     : state.view === "bulky" ? t("大型廢棄物", "Bulky waste pickup")
+    : state.view === "saved-stops" ? t("已收藏站點", "Saved stops")
     : state.view === "reminders" ? t("收運提醒", "Pickup reminders")
     : state.view === "trucks" && state.stop ? t("收運班次", "Pickup preview")
     : t(...views[state.view]);
@@ -296,6 +299,7 @@ function applyRoute(event) {
   $("credit-link").textContent = t("資料來源與授權", "Sources & licenses");
   $("credit-link").href = route("sources", {district: state.district});
   if (["home", "guide", "schedule"].includes(state.view)) showDatedView();
+  else if (state.view === "saved-stops") disposeView = renderSavedStops($("saved-stops-page"), guide.areas);
   else if (state.view === "reminders") disposeView = renderReminderList($("reminders-page"), guide.areas);
   else if (state.view === "bulky") showBulky(guide, city());
   else if (state.view === "install") renderInstallGuide(pageName);
@@ -925,6 +929,8 @@ async function boot() {
   window.addEventListener("storage", event => {
     if (state.view === "reminders" && !disposePicker && ["tw-guide-pickup-push", "tw-guide-reminders", null].includes(event.key))
       $("reminders-page").dispatchEvent(new Event("refresh"));
+    if (state.view === "saved-stops" && !disposePicker && ["tw-guide-stops", null].includes(event.key))
+      $("saved-stops-page").dispatchEvent(new Event("refresh"));
     if (state.view !== "home" || disposePicker) return;
     if (event.key === "tw-guide-stops" && $("nearby-back")) {
       refreshSavedStopButtons($("home-nearby-results"));

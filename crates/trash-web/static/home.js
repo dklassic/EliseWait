@@ -139,6 +139,7 @@ export function renderHome(guide, area, date) {
        <h1 id="home-title">${full ? t("今日全部收運站點", "All pickup stops today") : t("今日收運", "Today’s collection")}</h1></div>
        <div class="home-mast-actions">
          <a id="home-reminders-link" href="${esc(route("reminders", context))}">${icon("bell")}${t("收運提醒", "Pickup reminders")}</a>
+         <a id="home-saved-stops-link" href="${esc(route("saved-stops", context))}">${icon("star")}${t("已收藏站點", "Saved stops")}</a>
          ${navigation}
        </div>
      </div>

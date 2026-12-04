@@ -188,6 +188,11 @@ async function post(path, data) {
   if (!response.ok) throw Error(t("無法儲存變更，請再試一次。", "Could not save the change. Try again."));
 }
 
+export function schedulePushReminder(token, subscription, visit, minutes, weekly) {
+  return post("", {token, subscription, pickup: visit.pickup, minutes, spot: visit.spot,
+    english: state.lang === "en", weekly: weekly ? visit.rule : null});
+}
+
 export async function cancelPushReminder(token) {
   await post("/cancel", {token});
   const all = pickupReminders();
@@ -199,9 +204,28 @@ export async function cancelPushReminder(token) {
     throw Error(t("無法更新此瀏覽器儲存的提醒。", "Could not update this browser’s saved reminders."));
 }
 
+function supportsPush() {
+  return typeof Notification !== "undefined" && "PushManager" in window && "serviceWorker" in navigator;
+}
+
+export async function reminderSubscription() {
+  if (!supportsPush()) throw Error(t("此瀏覽器無法推播。iPhone 或 iPad 請從主畫面開啟本站。", "Push is unavailable here. On iPhone or iPad, open this app from the Home Screen."));
+  const unavailable = t("目前無法連線至推播服務。", "The push service is unavailable.");
+  if (serviceUnavailable) {
+    void pushKey();
+    throw Error(unavailable);
+  }
+  const permission = Notification.permission === "default" ? await Notification.requestPermission() : Notification.permission;
+  if (permission !== "granted") throw Error(t("請在瀏覽器設定允許本站傳送通知。", "Allow notifications for this site in browser settings."));
+  const key = await pushKey();
+  if (!key) throw Error(unavailable);
+  const reg = await navigator.serviceWorker.getRegistration();
+  if (!reg?.active) throw Error(t("請重新載入後再試一次。", "Reload the page and try again."));
+  return await reg.pushManager.getSubscription() || await reg.pushManager.subscribe({userVisibleOnly: true, applicationServerKey: key});
+}
+
 export function bindReminders(output, visits) {
-  const supported = typeof Notification !== "undefined" && "PushManager" in window && "serviceWorker" in navigator;
-  if (supported) void pushKey();
+  if (supportsPush()) void pushKey();
   const panelFor = el => visits.get(el.closest("[data-reminder-id]")?.dataset.reminderId);
   function redraw(control, panel, focus) {
     const template = document.createElement("template");
@@ -297,22 +321,9 @@ export function bindReminders(output, visits) {
       const entry = savedFor(visit);
       if (button.hasAttribute("data-cancel")) {
         if (entry) await cancelPushReminder(entry.token);
-        repeatDrafts.delete(id);
         feedback.set(id, t("已取消提醒。", "Reminder cancelled."));
       } else {
-        if (!supported) throw Error(t("此瀏覽器無法推播。iPhone 或 iPad 請從主畫面開啟本站。", "Push is unavailable here. On iPhone or iPad, open this app from the Home Screen."));
-        const unavailable = t("目前無法連線至推播服務。", "The push service is unavailable.");
-        if (serviceUnavailable) {
-          void pushKey();
-          throw Error(unavailable);
-        }
-        const permission = Notification.permission === "default" ? await Notification.requestPermission() : Notification.permission;
-        if (permission !== "granted") throw Error(t("請在瀏覽器設定允許本站傳送通知。", "Allow notifications for this site in browser settings."));
-        const key = await pushKey();
-        if (!key) throw Error(unavailable);
-        const reg = await navigator.serviceWorker.getRegistration();
-        if (!reg?.active) throw Error(t("請重新載入後再試一次。", "Reload the page and try again."));
-        const sub = await reg.pushManager.getSubscription() || await reg.pushManager.subscribe({userVisibleOnly: true, applicationServerKey: key});
+        const sub = await reminderSubscription();
         const token = entry?.token || crypto.randomUUID().replaceAll("-", "");
         const all = pickupReminders();
         const detail = {token, pickup: visit.pickup, weekly, day: visit.day, time: visit.time, spot: visit.spot};
@@ -321,8 +332,7 @@ export function bindReminders(output, visits) {
           saveLocal("pickup-push", all);
         }
         if (savedFor(visit)?.token !== token) throw Error(t("請允許本站儲存提醒設定。", "Allow site storage to save this reminder."));
-        await post("", {token, subscription: sub, pickup: visit.pickup, minutes, spot: visit.spot,
-          english: state.lang === "en", weekly: weekly ? visit.rule : null});
+        await schedulePushReminder(token, sub, visit, minutes, weekly);
         const updated = pickupReminders();
         delete updated[visit.weeklyId];
         delete updated[id];
@@ -330,6 +340,8 @@ export function bindReminders(output, visits) {
         saveLocal("pickup-push", updated);
         feedback.delete(id);
       }
+      drafts.delete(id);
+      repeatDrafts.delete(id);
     } catch (err) {
       feedback.set(id, err.message || t("無法設定提醒。", "Could not set the reminder."));
     } finally {

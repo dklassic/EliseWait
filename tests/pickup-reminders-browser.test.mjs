@@ -20,6 +20,6 @@ function timetable(_req, res, path) {
 for (const lang of ["zh-Hant-TW", "en"]) {
     test(`homepage pickup notifications and tracker reminders can be managed in ${lang}`, async () => {
         const report = await runBrowserAudit("pickup-reminders-acceptance.mjs", `#home?area=taipei&lang=${lang}`, timetable);
-        assert.equal(report.changes, 3);
+        assert.equal(report.changes, 5);
     });
 }

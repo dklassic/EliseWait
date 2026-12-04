@@ -830,9 +830,9 @@ function checkReminders(p) {
   if (!p.snap || p.mode !== "stops" || document.hidden) return;
   const reminders = readLocal("reminders", {});
   const now = Date.now();
-  const lead = 5 * 60_000;
   let changed = false;
   for (const [key, entry] of Object.entries(reminders)) {
+    const lead = (entry.minutes ?? 5) * 60_000;
     if (trackerPickupTime(entry.date, "00:00") > now + lead) continue;
     if (entry.area !== p.area.id) {
       if (trackerPickupTime(entry.date, entry.time) >= now) continue;
@@ -841,7 +841,8 @@ function checkReminders(p) {
       if (row && eligible(row, entry.date, entry.stream, entry.days, p.cal, p.reportedStreams)) {
         const delta = trackerPickupTime(entry.date, row.time) - now;
         if (delta > lead) continue;
-        if (delta >= 0) {
+        // The tracker checks once a minute, including during the pickup minute.
+        if (delta >= 0 || (lead === 0 && delta > -60_000)) {
           const status = $("reminder-state");
           if (!status) continue;
           status.textContent = `${t("收運提醒", "Pickup reminder")} · ${row.time} · ${row.addr}`;

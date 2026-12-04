@@ -183,6 +183,24 @@ async function audit() {
     check(weekly().innerText.includes(english ? "Th" : "四") && weekly().innerText.includes(english ? "17 min" : "17 分鐘"),
         "missing weekly reminder schedule");
 
+    async function editAt(time, minutes, toggleRepeat) {
+        rowAt(time).querySelector("[data-edit]").click();
+        const form = rowAt(time).querySelector("form");
+        form.elements.minutes.value = minutes;
+        form.elements.minutes.dispatchEvent(new Event("input", {bubbles:true}));
+        if (toggleRepeat) form.elements.weekly.click();
+        form.requestSubmit();
+        await until(() => rowAt(time) && !rowAt(time).querySelector("form"), "save reminder from list");
+    }
+    await editAt("18:45", "12", false);
+    check(stored("reminders")[trackerKey].minutes === 12, "tracker lead was not persisted");
+    await editAt("00:07", "8", true);
+    check(changes.length === 4 && changes[3].token === changes[0].token && changes[3].minutes === 8 &&
+        changes[3].weekly === null && changes[3].pickup === changes[0].pickup,
+        "editing an older weekly reminder must reuse its token and next pickup");
+    await editAt("00:07", "9", true);
+    check(changes[4].weekly?.stop === "morning" && rows().length === 3, "weekly conversion duplicated the reminder");
+
     const removeAt = time => rowAt(time).querySelector("[data-remove]").click();
     weekly().querySelector("[data-remove]").focus();
     removeAt("00:07");
