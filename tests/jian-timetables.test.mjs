@@ -33,3 +33,13 @@ test("expired or ambiguous locations and conflicting bridge recycling weekdays s
   assert.equal(night.length, 50);
   assert.ok(night.every(row => !row.window_source_url));
 });
+
+test("Ji’an’s poster belongs to its own pickup panel and keeps the township’s regular material guidance", async () => {
+  const {pickupServices} = await import("../crates/trash-web/static/pickup-services.js");
+  const {weeklyPlan} = await import("../crates/trash-web/static/collection-days.js");
+  const guide = JSON.parse(await readFile("dist/data/guide.json", "utf8"));
+  const area = guide.areas.find(area => area.id === "hualien");
+  assert.ok(pickupServices(guide, area, "吉安鄉").includes(local));
+  assert.ok(!pickupServices(guide, area, "花蓮市").includes(local));
+  assert.deepEqual(weeklyPlan(guide.calendars.hualien, undefined, "吉安鄉", 1).streams.sort(), ["food", "garbage", "recycling"]);
+});

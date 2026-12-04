@@ -45,7 +45,8 @@ export function pickupServices(guide, area, district = "") {
   const operator = area.operator_services?.find(entry => entry.districts.includes(district));
   const lookup = operator?.url || area.tracker_url;
   const label = operator ? t(operator.zh, operator.en) : t("官方路線查詢", "Official pickup lookup");
-  const links = new Map((calendar?.pickup_link || []).map(entry => [entry.source_url, local(entry.label)]));
+  const publications = [...(calendar?.pickup_link || []), ...(locality?.pickup_link || [])];
+  const links = new Map(publications.map(entry => [entry.source_url, local(entry.label)]));
   if (locality) {
     for (const entry of [locality, ...(locality.weekday_service || [])]) {
       if (entry.source_url && entry.source_url !== lookup && !links.has(entry.source_url)) {

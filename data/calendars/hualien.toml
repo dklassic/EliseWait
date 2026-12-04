@@ -76,11 +76,9 @@ route_dependent = true
 source_url = "https://www.ji-an.gov.tw/clean/data/4?cate=5"
 scope = { zh-Hant-TW = "週三、六停收。一般垃圾及廚餘隨垃圾車，資收依村別，例如仁里、仁安週一五，吉安、福興週四日。", en = "No routes on Wed or Sat. Trucks take garbage and food scraps. Recycling varies by village, e.g. Mon/Fri in Renli and Ren’an, Thu/Sun in Ji’an and Fuxing." }
 
-[[district.weekday_service]]
-days = [1, 2, 4, 5, 7]
-streams = ["garbage"]
+[[district.pickup_link]]
 source_url = "https://www.ji-an.gov.tw/clean/news/RcffdTzw7ukv"
-scope = { zh-Hant-TW = "吉安鄉清潔隊：全鄉22處定時定點班表，各停20分鐘。北昌村於15:20–15:40在活動中心後方收運。", en = "Ji’an’s official timetable lists all 22 fixed sites and their 20-minute windows. The Beichang stop is behind the activity centre, 15:20–15:40." }
+label = { zh-Hant-TW = "吉安鄉清潔隊：全鄉22處定時定點班表，各停20分鐘。北昌村於15:20–15:40在活動中心後方收運。", en = "Ji’an’s official timetable lists all 22 fixed sites and their 20-minute windows. The Beichang stop is behind the activity centre, 15:20–15:40." }
 
 [[district]]
 name = "壽豐鄉"
