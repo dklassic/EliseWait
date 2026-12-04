@@ -28,7 +28,7 @@ On separate fresh browser visits at 20:37:13–17, the first, fifty-second and l
 
 ## Positions during the second departures
 
-The two assignments allow the app to display the assigned truck during each 26-stop Friday departure. A report must be at most two minutes old when read, within 60 metres of exactly one reviewed visit and within the signed stop window or its two-minute tolerance. At 20:16:11, the city supplied positions for both assigned trucks. At 20:31:11, both had a different fresh position. The gap between those fixes spans several stops on each route. The app shows the reported position and time. Stop-order progress requires a separate review of adjacent observations.
+The two assignments allow the app to display the assigned truck during each 26-stop Friday departure. A report must be at most two minutes old when read, within 60 metres of exactly one reviewed visit and within the signed stop window or its two-minute tolerance. At 20:16:11, the city supplied positions for both assigned trucks. At 20:31:11, both had a different fresh position. A third route-8 sighting arrived at 20:46:15. The gap between those fixes spans several stops on each route. The app shows the reported position and time. Stop-order progress requires a separate review of adjacent observations.
 
 | Receipt | Route and plate | Device time | Reviewed visit | Distance |
 |---|---|---|---|---|
@@ -36,5 +36,10 @@ The two assignments allow the app to display the assigned truck during each 26-s
 | 20:16:11 | 新營-08 · KER-3720 | 20:14:40 | 46 · 太子路53巷6弄15號(龍傳奇公寓) | 6 m |
 | 20:31:11 | 新營-01 · 495-N3 | 20:29:57 | 46 · 和平路95巷21號 | 46 m |
 | 20:31:11 | 新營-08 · KER-3720 | 20:29:40 | 49 · 南紙街29巷6弄7號 | 52 m |
+| 20:46:15 | 新營-08 · KER-3720 | 20:44:40 | 52 · 南紙街141號(新象社區) | 26 m |
 
 The 20:20 and 20:36 responses repeated older positions. Route 8's 20:19:40 report, received at 20:26:11, was 42 metres from stop 46 and 58 metres from stop 47. The 20:41:12 response was more than six minutes old for both vehicles. Its route-1 coordinate lay within 60 metres of two stops. The replay contains the two plates' original rows, receipt times, batch sizes and hashes of the full municipal responses. [Municipal fleet data](https://data.tainan.gov.tw/DataSet/Detail/de3c0118-9334-476a-bf3e-b64b107765d8) · [Field packet](../tests/fixtures/tainan-xinying-friday-gps.json) · [Offline replay checks](../tests/tainan-live.test.mjs)
+
+At stop 52, the operator still showed a 20:38 estimate at 20:40:30. At 20:45:16 the card showed 20:41:40 已到達. The following GPS fix was three minutes after the city card’s reported arrival. It confirms vehicle proximity during the allowable window.
+
+The deployed English preview for the route-8 final stop received 36 vehicles at 21:01:23 Taiwan. Its assigned plate reported at 20:59:40, 91 metres from the closest reviewed visit. The page displayed its scheduled 21:02–21:05 window, the city stop link and “No verified live position for this pickup.” The city supplied the same fix on the next hosted poll at 21:06:23. It was then 404 seconds old and the marker remained hidden. The operator’s own card displayed an estimate of 21:04 at 21:00:46 and a reported arrival of 21:02:40 已到達 when reopened at 21:06:26. Across the 13 fleet responses, none of the five timely, unambiguous sightings formed an adjacent pair on either route. [Final stop on the city map](https://clean.tnepb.gov.tw/index.aspx?seq=6130&keywordaddr=%E6%96%B0%E6%A6%AE%E4%BA%94%E8%A1%9759%E8%99%9F&area=730&weekday=5&time=3&type=1%2C2)

@@ -168,7 +168,7 @@ test("Xinying route 8 matches its own plate on the second Friday departure", asy
   assert.equal(tainanTrip(area, target, rows, "2026-12-05"), null);
   const field = JSON.parse(await readFile(new URL("./fixtures/tainan-xinying-friday-gps.json", import.meta.url)));
   const accepted = fieldFixTimes(trip, target, field.samples);
-  assert.deepEqual(accepted, ["2026-12-04 20:14:40", "2026-12-04 20:29:40"]);
+  assert.deepEqual(accepted, ["2026-12-04 20:14:40", "2026-12-04 20:29:40", "2026-12-04 20:44:40"]);
   const ambiguous = observations({success: true, data: field.samples[4].rows}, "tainan_positions").find(row => row.id === trip.plate);
   assert.equal(tainanObservation(trip, target, date, [ambiguous], ambiguous.when, 300), null);
 });

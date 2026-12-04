@@ -495,6 +495,19 @@
         "distance_m": 52,
         "reference": "tests/tainan-live.test.mjs",
         "source": "https://data.tainan.gov.tw/DataSet/Detail/de3c0118-9334-476a-bf3e-b64b107765d8"
+      },
+      {
+        "date": "2026-12-04",
+        "kind": "archived_gps_near_scheduled_visit",
+        "stream": "garbage",
+        "visits": [
+          "新營區-280-52"
+        ],
+        "observed_at": "2026-12-04T20:44:40+08:00",
+        "retrieved_at": "2026-12-04T20:46:15.968+08:00",
+        "distance_m": 26,
+        "reference": "tests/tainan-live.test.mjs",
+        "source": "https://data.tainan.gov.tw/DataSet/Detail/de3c0118-9334-476a-bf3e-b64b107765d8"
       }
     ],
     "kaohsiung": [
