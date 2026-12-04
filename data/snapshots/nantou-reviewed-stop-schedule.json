@@ -53,11 +53,6 @@
       "sha256": "985fa5c4aba5350645269389b27a967faa1d41dd3012fa58e85a3ddbe587902b",
       "url": "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6471463887&ddsPageID=LINEINFO"
     },
-    "M55630001": {
-      "count": 5,
-      "sha256": "6d3b2a56c53b76c571cacd4d8cc073375a97db273ea86d7ea33ea50aa21fa1f7",
-      "url": "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6351463899&ddsPageID=LINEINFO"
-    },
     "M55720011": {
       "count": 48,
       "sha256": "935e38f267d1e609c1f5d44825bbb6f860c3709b610247957ca9dce07229f2e1",
@@ -310,11 +305,6 @@
     {"addr":"東光","days":{"food":[1,2,3,5,6],"garbage":[1,2,3,5,6],"recycling":[1,2,3,5,6]},"district":"魚池鄉","id":"moenv-M55520002-2-2901063c7305","lat":null,"lon":null,"route":"乙線","route_id":"M55520002","sequence":2,"source_url":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6471463887&ddsPageID=LINEINFO","time":"16:40"},
     {"addr":"共和村","days":{"food":[1,2,3,5,6],"garbage":[1,2,3,5,6],"recycling":[1,2,3,5,6]},"district":"魚池鄉","id":"moenv-M55520002-3-bba6e2567946","lat":null,"lon":null,"route":"乙線","route_id":"M55520002","sequence":3,"source_url":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6471463887&ddsPageID=LINEINFO","time":"17:10"},
     {"addr":"大雁村","days":{"food":[1,2,3,5,6],"garbage":[1,2,3,5,6],"recycling":[1,2,3,5,6]},"district":"魚池鄉","id":"moenv-M55520002-4-eed0eb93969e","lat":null,"lon":null,"route":"乙線","route_id":"M55520002","sequence":4,"source_url":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6471463887&ddsPageID=LINEINFO","time":"18:10"},
-    {"addr":"隊部-琉璃橋停車場-公所(含其他機關)-羅娜-豐丘(測速器)-明德街-宜珍飯店-信義7-11-隊部","days":{"food":[1],"garbage":[1],"recycling":[1]},"district":"信義鄉","id":"moenv-M55630001-1-7c78706e1484","lat":null,"lon":null,"route":"信義線-羅娜 久美 明德","route_id":"M55630001","sequence":1,"source_url":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6351463899&ddsPageID=LINEINFO","time":"16:00"},
-    {"addr":"隊部-琉璃橋停車場-公所(含其他機關)-久美-千歲吊橋農路-新中橫阿滿商店-筆石牆-宜珍飯店-信義711-隊部","days":{"food":[2],"garbage":[2],"recycling":[2]},"district":"信義鄉","id":"moenv-M55630001-2-732b4326851b","lat":null,"lon":null,"route":"信義線-羅娜 久美 明德","route_id":"M55630001","sequence":2,"source_url":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6351463899&ddsPageID=LINEINFO","time":"16:00"},
-    {"addr":"隊部-琉璃橋停車場-公所(含其他機關)-羅娜-羅筆路-明德街-宜珍飯店-信義7-11-隊部","days":{"food":[3],"garbage":[3],"recycling":[3]},"district":"信義鄉","id":"moenv-M55630001-3-ea2ea2d0c5ef","lat":null,"lon":null,"route":"信義線-羅娜 久美 明德","route_id":"M55630001","sequence":3,"source_url":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6351463899&ddsPageID=LINEINFO","time":"16:00"},
-    {"addr":"隊部-琉璃橋停車場-公所(含其他機關)-新中橫阿滿商店-豐丘(測速器)-明德街-宜珍飯店-信義7-11-香蕉市場-隊部","days":{"food":[4],"garbage":[4],"recycling":[4]},"district":"信義鄉","id":"moenv-M55630001-4-24c229be62d8","lat":null,"lon":null,"route":"信義線-羅娜 久美 明德","route_id":"M55630001","sequence":4,"source_url":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6351463899&ddsPageID=LINEINFO","time":"16:00"},
-    {"addr":"隊部-土場宏茂機車-久美-千歲橋農路-羅娜-羅筆路-筆石橋-隊部","days":{"food":[5],"garbage":[5],"recycling":[5]},"district":"信義鄉","id":"moenv-M55630001-5-a84a85cc1bb9","lat":null,"lon":null,"route":"信義線-羅娜 久美 明德","route_id":"M55630001","sequence":5,"source_url":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6351463899&ddsPageID=LINEINFO","time":"16:00"},
     {"addr":"起點-包府千歲宮","days":{"food":[1,3,5,6],"garbage":[1,3,5,6],"recycling":[1,3,5,6]},"district":"竹山鎮","id":"moenv-M55720011-1-ecbfc0689dc2","lat":null,"lon":null,"route":"桂林.延和.延祥.中山.(興天宮.竹山文化園區.硘磘新村.圳頭坑福德祠)","route_id":"M55720011","sequence":1,"source_url":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6731487655&ddsPageID=LINEINFO","time":"15:10"},
     {"addr":"和育巷152號","days":{"food":[1,3,5,6],"garbage":[1,3,5,6],"recycling":[1,3,5,6]},"district":"竹山鎮","id":"moenv-M55720011-10-d477b9265c30","lat":null,"lon":null,"route":"桂林.延和.延祥.中山.(興天宮.竹山文化園區.硘磘新村.圳頭坑福德祠)","route_id":"M55720011","sequence":10,"source_url":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6731487655&ddsPageID=LINEINFO","time":"16:05"},
     {"addr":"過坑巷15之51號","days":{"food":[1,3,5,6],"garbage":[1,3,5,6],"recycling":[1,3,5,6]},"district":"竹山鎮","id":"moenv-M55720011-11-adf79e896fbc","lat":null,"lon":null,"route":"桂林.延和.延祥.中山.(興天宮.竹山文化園區.硘磘新村.圳頭坑福德祠)","route_id":"M55720011","sequence":11,"source_url":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6731487655&ddsPageID=LINEINFO","time":"16:10"},

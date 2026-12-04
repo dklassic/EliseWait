@@ -53,6 +53,27 @@ class MinistryDiagramTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"Directory and route diagram differ"):
             cards.reviewed(diagram(entry(dbid="222"),[good]),"臺北市",r)
 
+    def test_whole_xinyi_itineraries_and_qidu_institutional_bins_stay_out_of_both_stop_indexes(self):
+        directories = json.loads((ROOT / 'data/collection-route-directory.json').read_text())['areas']
+        def routes(kind, area):
+            return json.loads((ROOT / 'data' / kind / (area + '.json')).read_text())['routes']
+        nantou = routes('collection-route-diagrams', 'nantou')
+        for dbid in ('6351463899', '6231463906', '6111463918', '6091463920'):
+            self.assertEqual(nantou[dbid]['unavailable'], 'no_resident_stops')
+            self.assertEqual(nantou[dbid]['stops'], [])
+        xinyi = next(row for row in directories['nantou'] if row[4] == '6351463899')
+        self.assertEqual(cards.table_stops(xinyi, routes('collection-route-weekdays', 'nantou')[xinyi[4]]), [])
+        local = json.loads((ROOT / 'data/snapshots/nantou-reviewed-stop-schedule.json').read_text())
+        self.assertFalse(any(r['route_id'] == xinyi[2] for r in local['records']))
+        self.assertTrue(cards.resident_stop(xinyi[2], 6, '信義路88號'))
+
+        qidu = next(row for row in directories['keelung'] if row[4] == '6611441469')
+        public = routes('collection-route-diagrams', 'keelung')[qidu[4]]['stops']
+        table = cards.table_stops(qidu, routes('collection-route-weekdays', 'keelung')[qidu[4]])
+        self.assertEqual([s[:3] for s in table], [s[:3] for s in public])
+        self.assertEqual([s[0] for s in public], [1, *range(6, 31)])
+        self.assertTrue(cards.resident_stop(qidu[2], 2, '七堵國小正門對面人行道'))
+
     def test_conflicting_day_and_night_route_names_withhold_stop_times(self):
         night = entry(label="第五清運區(夜間)")
         day = entry(label="第五清運區(日間)")

@@ -336,12 +336,7 @@
       [13,"興隆竹仔腳","07:30","7750115051"],
       [14,"夜市","08:00","7650115063"],
       [15,"風坑","08:15","7550115075"]]},
-    "6091463920":{"area":"南投縣","district":"信義鄉","code":"M55630004","label":"地利線-人和 雙龍 地利 潭南","source":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEPIC&dbid=6091463920","sha256":"d3c47df4f02e220624d407446fc03855e66a1e3a2796d09d777a0f4e55c1fbbb","checked":"2026-12-04","stops":[
-      [1,"哇哇谷→右轉往鄉長宅返→活動中心→上5鄰回轉下經天主教教會→往洽坡石→田興家回轉收天主教教會→橋頭商","17:00","7950115732"],
-      [2,"潭南→雙龍","17:00","7850115744"],
-      [3,"人和部落→洽波石→人和6鄰→地利部落→國小→隊部","17:00","7750115756"],
-      [4,"哇哇谷→右轉往鄉長宅返→活動中心→上5鄰回轉下經天主教教會→往洽坡石→田興家回轉收天主教教會→橋頭商","17:00","7650115768"],
-      [5,"潭南→雙龍","17:00","7550115770"]]},
+    "6091463920":{"area":"南投縣","district":"信義鄉","code":"M55630004","label":"地利線-人和 雙龍 地利 潭南","source":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEPIC&dbid=6091463920","sha256":"d3c47df4f02e220624d407446fc03855e66a1e3a2796d09d777a0f4e55c1fbbb","unavailable":"no_resident_stops","checked":"2026-12-04","stops":[]},
     "6091487724":{"area":"南投縣","district":"竹山鎮","code":"M55720016","label":"中山.桶頭.瑞竹.坪頂.中崎.硘磘.雲林(天心寶宮.新市鎮.戶政.消防局)","source":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEPIC&dbid=6091487724","sha256":"b88a747806294b31be39bc8389685d75975f61ca7648a89258d5a6c8db55d151","checked":"2026-12-04","stops":[
       [1,"起點-集山路三段1309號","14:56","7752144751"],
       [2,"新生路180巷","15:03","7652144763"],
@@ -629,12 +624,7 @@
       [9,"高職","08:00","7350114899"],
       [10,"成城國小","08:20","7250114906"],
       [11,"堤防路","09:00","7150114918"]]},
-    "6111463918":{"area":"南投縣","district":"信義鄉","code":"M55630003","label":"自愛線-豐丘 自強 愛國 新鄉 卡里布安","source":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEPIC&dbid=6111463918","sha256":"b3d33597259255a8c2b0b53c5b4af0436bf03203cf9b7f11237d6e9ecb1e2681","checked":"2026-12-04","stops":[
-      [1,"新鄉→愛國橋頭→自強社區→工務段→愛國巷→土地公廟→隊部","17:00","7450115687"],
-      [2,"望鄉社區→豐丘國小→活動中心→公墓前葡萄園(折返)→舊敦福路→隊部","17:00","7350115699"],
-      [3,"忠信國小→集貨場→社區→回程→舊香蕉市場明德街→愛國橋頭→工務段→愛國巷→土地公廟→隊部","17:00","7250115706"],
-      [4,"新鄉→愛國橋頭→自強社區→工務段→愛國巷→土地公廟→隊部","17:00","7150115718"],
-      [5,"望鄉社區→豐丘國小→活動中心→公墓前葡萄園(折返)→舊敦福路→隊部","17:00","7050115720"]]},
+    "6111463918":{"area":"南投縣","district":"信義鄉","code":"M55630003","label":"自愛線-豐丘 自強 愛國 新鄉 卡里布安","source":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEPIC&dbid=6111463918","sha256":"b3d33597259255a8c2b0b53c5b4af0436bf03203cf9b7f11237d6e9ecb1e2681","unavailable":"no_resident_stops","checked":"2026-12-04","stops":[]},
     "6111487712":{"area":"南投縣","district":"竹山鎮","code":"M55720015","label":"桂林.延山.延平.延正.下坪(迦南美地.牛湖.半天寮.藤湖.江西路.下坪.李勇廟.木屐寮.護天宮)","source":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEPIC&dbid=6111487712","sha256":"f7b786a74d2227e4fa247c7d9842e1ab9b400041ac78ae76b0176d6263fd7211","checked":"2026-12-04","stops":[
       [1,"起點-中山路2之34號","15:10","7052159922"],
       [2,"慈善堂","15:20","7952159934"],
@@ -977,13 +967,7 @@
       [38,"民族路149巷","08:20","7350114794"],
       [39,"中山一街","08:30","7250114801"],
       [40,"中山一街6巷","08:40","7150114813"]]},
-    "6231463906":{"area":"南投縣","district":"信義鄉","code":"M55630002","label":"東埔線-東埔 同富 神木","source":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEPIC&dbid=6231463906","sha256":"2d5da44afe136a57db06b00dbb34a396ca957bfe72922fbd2ecade6f34ac8c92","checked":"2026-12-04","stops":[
-      [1,"隊部-東光部落-東埔國小-投60線-6鄰-同富社區-隊部","15:20","7050115625"],
-      [2,"A.萬聖宮→草坪頭→桐林社區→外坪頂→鐵皮屋→隊部 B.神木國小→隆華→油礦頂→同富國中→隊部","17:00","7950115637"],
-      [3,"1鄰部落→國小→3鄰→投60線→6鄰→同富社區街道→隊部","16:00","7850115649"],
-      [4,"1鄰部落→國小→3鄰→投60線→6鄰→同富社區街道→隊部","17:00","7750115651"],
-      [5,"草坪頭→外坪頂→桐林社區→土場(忠政幼稚園-子車)→隊部","17:00","7650115663"],
-      [6,"6鄰→沙里仙部落→國小→5鄰→3鄰→筆石(砂石場)→隊部","17:00","7550115675"]]},
+    "6231463906":{"area":"南投縣","district":"信義鄉","code":"M55630002","label":"東埔線-東埔 同富 神木","source":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEPIC&dbid=6231463906","sha256":"2d5da44afe136a57db06b00dbb34a396ca957bfe72922fbd2ecade6f34ac8c92","unavailable":"no_resident_stops","checked":"2026-12-04","stops":[]},
     "6351463099":{"area":"南投縣","district":"南投市","code":"M54020007","label":"第七區清運路線","source":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEPIC&dbid=6351463099","sha256":"7398d0fe02047c969872f554f8274c46683a73a2904ded8d1fbadce0a84e02e2","checked":"2026-12-04","stops":[
       [1,"139縣道323號","17:25","7250088509"],
       [2,"139縣道189號","17:26","7150088511"],
@@ -1390,12 +1374,7 @@
     "6351463794":{"area":"南投縣","district":"集集鎮","code":"M55220005","label":"外環線","source":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEPIC&dbid=6351463794","sha256":"6b0f751dbddbe21142990c05ea7444c961f4b2e68f1fe0386450fe50f12cc443","checked":"2026-12-04","stops":[
       [1,"集集加油站","08:00","7950114437"],
       [2,"隊部前","10:00","7050114425"]]},
-    "6351463899":{"area":"南投縣","district":"信義鄉","code":"M55630001","label":"信義線-羅娜 久美 明德","source":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEPIC&dbid=6351463899","sha256":"d8cef5e7063aafdb1784216fd54aa6b5c090675fac4f2181aefaa22b609c1d78","checked":"2026-12-04","stops":[
-      [1,"隊部-琉璃橋停車場-公所(含其他機關)-羅娜-豐丘(測速器)-明德街-宜珍飯店-信義7-11-隊部","16:00","7550115570"],
-      [2,"隊部-琉璃橋停車場-公所(含其他機關)-久美-千歲吊橋農路-新中橫阿滿商店-筆石牆-宜珍飯店-信義711-隊部","16:00","7450115582"],
-      [3,"隊部-琉璃橋停車場-公所(含其他機關)-羅娜-羅筆路-明德街-宜珍飯店-信義7-11-隊部","16:00","7350115594"],
-      [4,"隊部-琉璃橋停車場-公所(含其他機關)-新中橫阿滿商店-豐丘(測速器)-明德街-宜珍飯店-信義7-11-香蕉市場-隊部","16:00","7250115601"],
-      [5,"隊部-土場宏茂機車-久美-千歲橋農路-羅娜-羅筆路-筆石橋-隊部","16:00","7150115613"]]},
+    "6351463899":{"area":"南投縣","district":"信義鄉","code":"M55630001","label":"信義線-羅娜 久美 明德","source":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEPIC&dbid=6351463899","sha256":"d8cef5e7063aafdb1784216fd54aa6b5c090675fac4f2181aefaa22b609c1d78","unavailable":"no_resident_stops","checked":"2026-12-04","stops":[]},
     "6351488093":{"area":"南投縣","district":"中寮鄉","code":"M54110006","label":"日間北中寮清運路線","source":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEPIC&dbid=6351488093","sha256":"78c27ffff79b13827397facbc173a4f15f43002da4eb51407d7c3e70a427878a","checked":"2026-12-04","stops":[
       [1,"永和村花盆崎","08:30","7152212918"],
       [2,"永和國小","08:40","7152256611"],

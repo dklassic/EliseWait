@@ -397,7 +397,7 @@
       "area": "南投縣",
       "attribution": "環境部環境管理署、地方清潔隊，全國垃圾車清運路線查詢網。Selected stop names, times and days normalized from the original public timetables. Ministry declaration: https://www.moenv.gov.tw/announcement/publicdeclare/913.html",
       "catalog": "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=ROUTE",
-      "count": 294,
+      "count": 289,
       "id": "nantou-reviewed-stop-schedule",
       "license": "Creative Commons Attribution 4.0 International",
       "license_url": "https://creativecommons.org/licenses/by/4.0/",

@@ -1570,7 +1570,7 @@ rules = true
 schedule = true
 schedule_source = "nantou-reviewed-stop-schedule"
 schedule_partial = true
-schedule_districts = ["中寮鄉", "仁愛鄉", "信義鄉", "南投市", "名間鄉", "國姓鄉", "水里鄉", "竹山鎮", "草屯鎮", "集集鎮", "魚池鄉"]
+schedule_districts = ["中寮鄉", "仁愛鄉", "南投市", "名間鄉", "國姓鄉", "水里鄉", "竹山鎮", "草屯鎮", "集集鎮", "魚池鄉"]
 bins = false
 live = false
 

@@ -111,7 +111,7 @@ streams = ["garbage", "food", "recycling"]
 route_dependent = true
 partial_week = true
 source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6351463899&ddsPageID=LINEINFO"
-scope = { zh-Hant-TW = "僅限 M55630001「羅娜、豐丘、明德街（週一路線）」16:00 的班表，其他路線請另查。", en = "Published entry for 羅娜、豐丘、明德街（週一路線） at 16:00 on route M55630001. Check other routes separately." }
+scope = { zh-Hant-TW = "M55630001 週一經羅娜、豐丘及明德街，全線班表時間為 16:00。各地點的抵達時間請向清潔隊查詢。", en = "The Monday itinerary on M55630001 lists 羅娜, 豐丘 and 明德街 with one route-wide time of 16:00. Check with the cleaning team for times at individual places." }
 
 [[district]]
 name = "名間鄉"

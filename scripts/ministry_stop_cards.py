@@ -106,7 +106,30 @@ DISPUTED_JIAN = {code:{address for address, _, qualified in sites if qualified i
                  for code, sites in JIAN_FIXED.items()}
 
 
+# Mixed Qidu 13-1 has public hillside stops and a separate collection of institutional bins.
+QIDU_INSTITUTIONAL_BINS = {
+    "七堵國小(每週2.4.6/寒暑假週四)",
+    "五堵國小 (每週2.4.6/寒暑假週四)",
+    "北五堵(兵營)週二/週五",
+    "基隆商工",
+    "堵南國小(週五)",
+    "堵南街〔特教〕週四.週六",
+    "明德國中(每週2.4.6/寒暑假週四)",
+    "瑪南街/瑪南國小(週五)",
+    "百福國中 ( 每週2.4.6/寒暑假週四 )",
+    "監理站 ( 每週1.2.6 )",
+    "華新二路復興國小(週五)",
+    "長興國小(每週2.4.6/寒暑假週四)",
+    "高速公路(國道警察) 週五",
+}
+
 def resident_stop(code, sequence, address):
+    if code == "C20610002" and address in QIDU_INSTITUTIONAL_BINS:
+        return False
+    # Xinyi lists a day's entire route, sometimes with its return to the depot, under one clock.
+    if code in {"M55630001", "M55630002", "M55630003", "M55630004"} and (
+            "→" in address or (address.startswith("隊部-") and address.endswith("-隊部"))):
+        return False
     if address in DEPOTS or OPERATIONAL.search(address) or UNLOCATED.fullmatch(address):
         return False
     if re.search(r"(?:焚化廠|掩埋場|回收場)(?:內|區|卸料區)?$", address):
