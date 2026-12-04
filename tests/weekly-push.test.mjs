@@ -65,6 +65,7 @@ test("weekly queue rechecks service, survives restart, sends once and advances",
         assert.equal((await post("", request)).status, 200);
         await stop();
         db = new DatabaseSync(join(dir,"queue"));
+        db.exec("PRAGMA busy_timeout = 5000");
         receiver.listen(0, "127.0.0.1");
         await once(receiver, "listening");
         // Only the test queue is wired to a local push receiver. Move its clock

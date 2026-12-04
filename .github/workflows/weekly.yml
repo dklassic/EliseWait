@@ -18,6 +18,7 @@ jobs:
     timeout-minutes: 60
     outputs:
       changed: ${{ steps.diff.outputs.changed }}
+      compatible_base: ${{ steps.compatible.outputs.head }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -39,6 +40,34 @@ jobs:
       - name: Package validated data changes
         id: diff
         run: python scripts/weekly_update.py proposal
+      - name: Read current default-branch revision
+        id: current
+        if: steps.diff.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          head=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/$DEFAULT_BRANCH" --jq .object.sha)
+          echo "head=$head" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        if: steps.diff.outputs.changed == 'true' && steps.current.outputs.head != github.sha
+        with:
+          ref: ${{ steps.current.outputs.head }}
+          path: target/weekly-base
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check the proposal against the current default branch
+        id: compatible
+        if: steps.diff.outputs.changed == 'true'
+        env:
+          BASE_SHA: ${{ steps.current.outputs.head }}
+          CARGO_TARGET_DIR: ${{ github.workspace }}/target
+        run: |
+          if [[ "$BASE_SHA" != "$GITHUB_SHA" ]]; then
+            python scripts/weekly_publication.py target/weekly-base "$GITHUB_SHA" "$BASE_SHA" target/weekly-changes.patch
+            printf '\nValidated the proposal from `%s` against updated base `%s`.\n' "$GITHUB_SHA" "$BASE_SHA" | tee -a target/weekly-summary.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+          echo "head=$BASE_SHA" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -49,7 +78,7 @@ jobs:
             target/weekly-details
           if-no-files-found: warn
       - uses: actions/upload-artifact@v4
-        if: steps.diff.outputs.changed == 'true'
+        if: always() && steps.diff.outputs.changed == 'true'
         with:
           name: proposed-data
           path: target/weekly-changes.patch
@@ -59,7 +88,7 @@ jobs:
 
   propose:
     needs: refresh
-    if: always() && needs.refresh.outputs.changed == 'true' && !cancelled()
+    if: always() && needs.refresh.outputs.changed == 'true' && needs.refresh.outputs.compatible_base != '' && !cancelled()
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -78,6 +107,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+          COMPATIBLE_BASE: ${{ needs.refresh.outputs.compatible_base }}
         run: |
           set -euo pipefail
           branch=codex/weekly-data-refresh
@@ -85,8 +115,8 @@ jobs:
             branch="codex/weekly-partial-$GITHUB_RUN_ID"
           fi
           git fetch origin "$DEFAULT_BRANCH"
-          if [ "$(git rev-parse FETCH_HEAD)" != "$GITHUB_SHA" ]; then
-            echo 'Default branch changed during refresh. Rerun against its new registry.'
+          if [ "$(git rev-parse FETCH_HEAD)" != "$COMPATIBLE_BASE" ]; then
+            echo 'Default branch changed again after proposal validation. Rerun against its new revision.'
             exit 1
           fi
           old=$(git ls-remote --heads origin "refs/heads/$branch" | cut -f1)
