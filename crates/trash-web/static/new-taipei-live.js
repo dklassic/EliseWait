@@ -11,9 +11,12 @@ function authorized(feed, page) {
   if (!feed || !/^\d{6}$/.test(feed.routeId) || !feed.routes?.includes(feed.routeId) ||
     feed.url !== urlFor(feed.routeId) || !Number.isSafeInteger(feed.min_interval_seconds) ||
     feed.min_interval_seconds < 300) return false;
-  if (feed.status === "test_origin_only") return ["http:", "https:"].includes(page.protocol) &&
+  const loopback = ["http:", "https:"].includes(page.protocol) &&
     ["localhost", "127.0.0.1", "[::1]"].includes(page.hostname);
-  return feed.status === "verified" && page.protocol === "https:" && feed.verified_origin === page.origin;
+  if (feed.status === "test_origin_only") return loopback;
+  if (feed.status !== "verified") return false;
+  return (loopback && feed.allow_loopback === true) ||
+    (page.protocol === "https:" && feed.verified_origin === page.origin);
 }
 
 export function canReadNewTaipeiRoute(config, routeId, page = location) {

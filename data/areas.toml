@@ -34,7 +34,8 @@ clothing_bins_source = "new-taipei-clothing-bins"
 clothing_bins_url = "https://recycle.ntpc.gov.tw/Home/ClothesRecyclingBank"
 schedule_source = "new-taipei-stop-schedule"
 fallback_live_source = "new-taipei-truck-positions"
-route_relay = { routes = ["234078"], status = "test_origin_only", min_interval_seconds = 300, verified_origin = "" }
+# Production Chrome received one reporting vehicle for the Yonghe route on 2026-12-04 at 13:52 Taiwan time.
+route_relay = { routes = ["234078"], status = "verified", min_interval_seconds = 300, verified_origin = "https://elise-wait.chosenconcept.workers.dev", allow_loopback = true }
 name_en = "New Taipei City"
 name_zh = "新北市"
 guide_url = "https://recycle.ntpc.gov.tw/Article/Index/category16"

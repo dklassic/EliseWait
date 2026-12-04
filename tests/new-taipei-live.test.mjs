@@ -11,6 +11,10 @@ test("relay requires the selected route and an enabled, exact origin", () => {
   const prod = new URL("https://example.tw/"), loopback = new URL("http://127.0.0.1:8080");
   assert.ok(canReadNewTaipeiRoute(config, "234078", loopback));
   assert.ok(!canReadNewTaipeiRoute(config, "234078", prod));
+  const verified = {...config, status: "verified", verified_origin: prod.origin};
+  assert.ok(!canReadNewTaipeiRoute(verified, "234078", loopback));
+  assert.ok(canReadNewTaipeiRoute({...verified, allow_loopback: true}, "234078", loopback));
+  assert.ok(!canReadNewTaipeiRoute({...verified, allow_loopback: true}, "234078", new URL("https://other.tw")));
   assert.ok(!canReadNewTaipeiRoute(config, "234079", loopback));
   assert.ok(canReadNewTaipeiRoute({...config, status: "verified", verified_origin: prod.origin}, "234078", prod));
   assert.ok(!canReadNewTaipeiRoute({...config, status: "verified", verified_origin: "https://elsewhere.tw"}, "234078", prod));
