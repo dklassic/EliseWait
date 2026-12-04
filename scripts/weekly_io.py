@@ -1,12 +1,17 @@
 """Read publisher downloads and stage reproducible weekly data proposals."""
 from contextlib import contextmanager
 from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
+from http.client import IncompleteRead
 from hashlib import sha256
 import json
 import os
 from pathlib import Path
 import shutil
+import socket
+import time
 import tempfile
+from urllib.error import HTTPError, URLError
 from urllib.parse import quote, urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 from zoneinfo import ZoneInfo
@@ -29,6 +34,13 @@ def read_json(path, default=None):
 
 def json_bytes(value):
     return (json.dumps(value, ensure_ascii=False, indent=2, sort_keys=True) + "\n").encode()
+
+
+def snapshot_bytes(snapshot):
+    meta = {k: v for k, v in snapshot.items() if k != 'records'}
+    header = json.dumps(meta, ensure_ascii=False, indent=2, sort_keys=True)[:-2]
+    rows = [json.dumps(r, ensure_ascii=False, sort_keys=True, separators=(',', ':')) for r in snapshot['records']]
+    return (header + ',\n  "records": [\n    ' + ',\n    '.join(rows) + '\n  ]\n}\n').encode()
 
 
 def write(path, data):
@@ -76,6 +88,30 @@ def checked_url(url, hosts):
     return quote(url, safe=":/?%&=+,;()@!$'[]~*-._")
 
 
+def retry_delay(error):
+    if isinstance(error, HTTPError):
+        if error.code not in {408, 429, 500, 502, 503, 504}:
+            return None
+        after = error.headers.get("Retry-After") if error.headers is not None else None
+        if after:
+            after = after.strip()
+            if after.isascii() and after.isdigit():
+                seconds = int(after)
+            else:
+                try:
+                    until = parsedate_to_datetime(after)
+                    seconds = max(0, (until - datetime.now(timezone.utc)).total_seconds())
+                except (TypeError, ValueError, OverflowError):
+                    return None
+            # Respect a longer cooldown by leaving it for a subsequent run.
+            return seconds if seconds <= 5 else None
+        return 1
+    cause = error.reason if isinstance(error, URLError) else error
+    if isinstance(cause, socket.gaierror):
+        return 1 if cause.errno == socket.EAI_AGAIN else None
+    return 1 if isinstance(cause, (TimeoutError, ConnectionError, IncompleteRead)) else None
+
+
 def download(url, hosts, limit=32 << 20):
     class PublisherRedirect(HTTPRedirectHandler):
         def redirect_request(self, request, fp, code, msg, headers, newurl):
@@ -84,13 +120,26 @@ def download(url, hosts, limit=32 << 20):
     opener = build_opener(PublisherRedirect())
     request = Request(checked_url(url, hosts), headers={"User-Agent": "EliseWait-weekly-data/1.0",
                                                         "Accept": "*/*"})
-    with opener.open(request, timeout=60) as response:
-        if int(response.headers.get("Content-Length", "0")) > limit:
-            raise ValueError(f"Publisher download exceeds {limit} bytes")
-        data = response.read(limit + 1)
-        if not data or len(data) > limit:
-            raise ValueError("Empty or oversized publisher download")
-        return data
+    for attempt in range(2):
+        try:
+            with opener.open(request, timeout=60) as response:
+                header = response.headers.get("Content-Length")
+                length = int(header) if header is not None else None
+                if length is not None and length > limit:
+                    raise ValueError(f"Publisher download exceeds {limit} bytes")
+                data = response.read(limit + 1)
+                if length is not None and len(data) < length:
+                    raise IncompleteRead(data, length - len(data))
+                if not data or len(data) > limit:
+                    raise ValueError("Empty or oversized publisher download")
+                return data
+        except (OSError, IncompleteRead) as exc:
+            delay = retry_delay(exc)
+            if attempt or delay is None:
+                raise
+            if isinstance(exc, HTTPError):
+                exc.close()
+            time.sleep(delay)
 
 
 def catalogue(dataset_id):
