@@ -74,6 +74,10 @@ scope = { zh-Hant-TW = "一般沿街收運日期。每週三、六無例行沿�
 weekdays = [1, 2, 4, 5, 7]
 streams = ["garbage", "food", "recycling"]
 
+[[district.pickup_link]]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6471200483&ddsPageID=LINEINFO"
+label = { zh-Hant-TW = "羅東鎮日間定點十站班表：復興路二段128號週四不收資源回收，其他九站於五個服務日都收。", en = "Luodong daytime timetable, ten fixed stops. Thursday recycling skips 128 Fuxing Rd Sec. 2. The other nine take recycling on all five service days." }
+
 [[district.recycling_group]]
 days = [1, 5]
 name = { zh-Hant-TW = "紙類、舊衣與玻璃瓶", en = "Paper, used clothing and glass bottles" }

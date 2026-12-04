@@ -78,6 +78,47 @@ fn weekday_disagrees(route: &str, weekday: u8) -> bool {
     })
 }
 
+const LUODONG_PAGE: &str =
+    "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6471200483&ddsPageID=LINEINFO";
+const LUODONG_DAYS: [u8; 5] = [1, 2, 4, 5, 7];
+
+// The township's fixed collection run G26510012 publishes these sites in order.
+// Its material columns are per visit. Fuxing Road omits Thursday recycling.
+const LUODONG_SITES: [(&str, &str, &str); 10] = [
+    ("公正路390號", "07:30", "08:10"),
+    ("復興路二段128號", "08:20", "08:40"),
+    ("羅東火車站前站", "08:50", "09:10"),
+    ("東宜二路停車場", "09:20", "09:40"),
+    ("中正南路114號旁", "09:50", "10:10"),
+    ("清潭路76號", "10:20", "10:40"),
+    ("興東南路201號", "11:50", "12:20"),
+    ("國華國中側門", "12:30", "13:00"),
+    ("樟仔園", "13:10", "13:30"),
+    ("維揚路132號", "13:40", "14:10"),
+];
+
+fn luodong_window(stop: &Stop, visit: &Visit) -> Option<(&'static str, &'static [u8])> {
+    if stop.district != "羅東鎮"
+        || stop.route != "早上定時定點"
+        || !visit.days.iter().copied().eq(LUODONG_DAYS)
+        || !visit.disputed.is_empty()
+    {
+        return None;
+    }
+    let &(site, start, end) = LUODONG_SITES.get(stop.sequence.checked_sub(1)? as usize)?;
+    let (name, window) = stop.address.split_once("(日間定點)")?;
+    let (from, until) = window.split_once('~')?;
+    if name != site || stop.time != start || time(from).ok()? != start || time(until).ok()? != end {
+        return None;
+    }
+    let recycling: &[u8] = if stop.sequence == 2 {
+        &[1, 2, 5, 7]
+    } else {
+        &LUODONG_DAYS
+    };
+    Some((end, recycling))
+}
+
 pub fn normalize(bytes: &[u8], out: &mut Import) -> Result<()> {
     let mut csv = csv::ReaderBuilder::new()
         .trim(csv::Trim::All)
@@ -154,6 +195,7 @@ pub fn normalize(bytes: &[u8], out: &mut Import) -> Result<()> {
         if lat.is_none() {
             out.missing_coordinates += 1;
         }
+        let fixed_window = luodong_window(&s, &visit);
         let explicit_recycling = s.route.contains("資源回收車");
         let address = if s.address.is_empty() {
             format!("第 {} 站 / Stop {}", s.sequence, s.sequence)
@@ -161,6 +203,12 @@ pub fn normalize(bytes: &[u8], out: &mut Import) -> Result<()> {
             s.address
         };
         let mut record = json!({"id":id,"route_id":route_id,"route":s.route,"district":s.district,"sequence":s.sequence,"addr":address,"time":s.time,"lat":lat,"lon":lon,"service_days":visit.days});
+        if let Some((end, recycling)) = fixed_window {
+            record["end_time"] = end.into();
+            record["source_url"] = LUODONG_PAGE.into();
+            record["days"] =
+                json!({"garbage":LUODONG_DAYS,"food":LUODONG_DAYS,"recycling":recycling});
+        }
         if explicit_recycling {
             record["days"] = json!({"recycling":visit.days});
         }
@@ -181,6 +229,46 @@ pub fn normalize(bytes: &[u8], out: &mut Import) -> Result<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn luodong_fixed_sites_require_the_two_editions_to_agree() {
+        let cases = [
+            (2, "復興路二段128號(日間定點)08:20~8:40", "08:20", 5),
+            (3, "羅東火車站前站(日間定點)08:50~09:10", "08:50", 5),
+            (2, "復興路二段128號(日間定點)08:20~8:45", "08:20", 5),
+            (2, "復興路二段130號(日間定點)08:20~8:40", "08:20", 5),
+            (3, "羅東火車站前站(日間定點)08:50~09:10", "08:51", 5),
+            (1, "公正路390號(日間定點)07:30~08:10", "07:30", 4),
+        ];
+        let mut csv = String::from("星期,鄉鎮市,站序,表定時間,路線名稱,清運點名稱,緯度,經度\n");
+        for (sequence, name, time, count) in cases {
+            for day in LUODONG_DAYS.iter().take(count) {
+                csv.push_str(&format!(
+                    "{day},羅東鎮清潔隊,{sequence},{time},早上定時定點,{name},24.6,121.7\n"
+                ));
+            }
+        }
+        let mut out = Import::default();
+        normalize(csv.as_bytes(), &mut out).unwrap();
+        let joined: Vec<_> = out
+            .records
+            .iter()
+            .filter(|r| r["source_url"] == LUODONG_PAGE)
+            .collect();
+        assert_eq!(joined.len(), 2);
+        let fuxing = joined.iter().find(|r| r["sequence"] == 2).unwrap();
+        assert_eq!(fuxing["id"], "0eff117a6e57192c2e7f");
+        assert_eq!(fuxing["end_time"], "08:40");
+        assert_eq!(fuxing["days"]["recycling"], json!([1, 2, 5, 7]));
+        let station = joined.iter().find(|r| r["sequence"] == 3).unwrap();
+        assert_eq!(station["end_time"], "09:10");
+        assert_eq!(station["days"]["recycling"], json!(LUODONG_DAYS));
+        assert!(out
+            .records
+            .iter()
+            .filter(|r| r.get("source_url").is_none())
+            .all(|r| r.get("end_time").is_none() && r.get("days").is_none()));
+    }
 
     #[test]
     fn distinguishes_service_days_and_resolves_explicit_weekday_conflicts() {
