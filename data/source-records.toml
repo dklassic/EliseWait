@@ -6263,3 +6263,11 @@ url = "https://cihtong.yunlin.gov.tw/News_Content.aspx?n=9906&s=607643&sms=16436
 title = "莿桐鄉清潔隊｜垃圾車即時動態查詢服務"
 app_updated = 2026-12-04
 app_checked = 2026-12-04
+
+
+[[source]]
+url = "https://clean.tnepb.gov.tw/schedule-detailed.aspx"
+title = "臺南市垃圾清運查詢系統 · 清運班表查詢"
+publisher = "臺南市政府環境保護局"
+app_updated = 2026-12-04
+app_checked = 2026-12-04

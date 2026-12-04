@@ -1,5 +1,5 @@
 import { areaName, esc, exception, icon, local, route, t, today, url, weekday, weekdayLabel } from "./common.js";
-import { cleanbusRouteStatus, hsinchuStopStatus, keelungRouteStatus, countyRoutePicker, pickupTrackerLinks, taoyuanStopPicker } from "./pickup-services.js";
+import { cleanbusRouteStatus, hsinchuStopStatus, tainanStopStatus, keelungRouteStatus, countyRoutePicker, pickupTrackerLinks, taoyuanStopPicker } from "./pickup-services.js";
 import { districtCalendar } from "./collection-days.js";
 import { bindPickupShare, eligible, houseReferenceNote, loadPlaceSnapshot, mappedStopSegments, pickupUrl, relativeWindow, timetableMinute, timetableQualifier, walkingDirections } from "./stop-schedules.js";
 import { ministryStopCard, showMinistryStop } from "./ministry-stop.js";
@@ -262,7 +262,7 @@ export function showStopPreview(container, guide, area, selection) {
       `<a class="button" data-fleet-route href="${esc(route("trucks", {area:area.id, line:row.route_id, district:row.district, stream, date}))}">${t("查看路線 " + row.route_id + " 的車輛回報", "See vehicle reports for route " + row.route_id)}</a>` : "";
     const operatorStatus = scheduled && !notice ? (taoyuanStopPicker(area, row, stream, date, currentDate) ||
       keelungRouteStatus(area, row, stream, date, currentDate) || countyRoutePicker(area, row, stream, date, currentDate) ||
-      hsinchuStopStatus(area, row, stream, date, currentDate)) : "";
+      hsinchuStopStatus(area, row, stream, date, currentDate) || tainanStopStatus(area, row, stream, date, currentDate)) : "";
     const options = choices.map(key => `<a class="button" href="${esc(pickupUrl(area.id, row, date, key, days))}" ${key === stream ? 'aria-current="true"' : ""}>${wasteLabel(key)}</a>`).join("");
     const sources = new Map([[snapshot.catalog, snapshot.title || t("站點班表", "Stop timetable")]]);
     if (chiayi?.street) sources.set(chiayi.trip.sources[1], t("國華街門牌位置", "House numbers along Guohua Street"));

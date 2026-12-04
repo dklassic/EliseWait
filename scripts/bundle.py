@@ -15,6 +15,7 @@ from urllib.parse import parse_qs, urlsplit
 
 from bulky_updates import SOURCES as BULKY_FEEDS, merge_channels
 from cleanbus_routes import route_pages
+from tainan_stop_pages import tainan_stop_pages
 from bundle_validation import bilingual_text, https_link, validate_calendar
 from source_records import source_records, taiwan_date
 from new_taipei_catalog import build_overlay
@@ -392,7 +393,10 @@ for area in areas:
             # The Ministry assignment is on the timetable page and can change independently of the printed stops.
             if snapshot["resources"].get(run["route_id"], {}).get("sha256") == run["schedule_resource_sha256"]:
                 area["chiayi_street_trip"] = run
-        if status := area.get("official_stop_status"):
+        status = area.get("official_stop_status")
+        if status and area["id"] == "tainan":
+            status["stops"] = tainan_stop_pages(status, snapshot["records"])
+        elif status:
             stops = {row["id"]: row for row in snapshot["records"]}
             verified = []
             for ref in status["stops"]:

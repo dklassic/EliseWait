@@ -196,6 +196,69 @@ bins = false
 live = true
 
 
+[area.official_stop_status]
+source_url = "https://clean.tnepb.gov.tw/schedule-detailed.aspx"
+reviewed = 2026-12-04
+review_through = 2027-01-03
+route_id = "新營區-273"
+district = "新營區"
+district_code = "730"
+operator_route = "新營-01"
+weekdays = [5]
+# Stop identifiers come from the city's public Locate action on the Friday timetable.
+stops = [
+  { sequence = 1, addr = "中山路160號", time = "17:25", card = "12180" },
+  { sequence = 2, addr = "長春街2號 (交通台)", time = "17:33", card = "5667" },
+  { sequence = 3, addr = "延平路42-1號", time = "17:37", card = "8154" },
+  { sequence = 4, addr = "延平路112號 (上帝爺廟)", time = "17:43", card = "7862" },
+  { sequence = 5, addr = "延平路138-3號", time = "17:47", card = "12011" },
+  { sequence = 6, addr = "延平路129-1號", time = "17:54", card = "3073" },
+  { sequence = 7, addr = "新進路二段8號", time = "17:58", card = "12774" },
+  { sequence = 8, addr = "新進路二段90號", time = "18:02", card = "9854" },
+  { sequence = 9, addr = "新進路二段201號", time = "18:10", card = "9934" },
+  { sequence = 10, addr = "新進路二段79號", time = "18:16", card = "11599" },
+  { sequence = 11, addr = "延平路65號", time = "18:20", card = "4686" },
+  { sequence = 12, addr = "中山路235號", time = "18:22", card = "538" },
+  { sequence = 13, addr = "中興路4號", time = "18:26", card = "9722" },
+  { sequence = 14, addr = "康樂街1號", time = "18:31", card = "12715" },
+  { sequence = 15, addr = "康樂街44號", time = "18:36", card = "2979" },
+  { sequence = 16, addr = "新進路375號", time = "18:39", card = "8876" },
+  { sequence = 17, addr = "廠前街2號", time = "18:44", card = "4360" },
+  { sequence = 18, addr = "中興路62號 (南光中學)", time = "18:48", card = "1271" },
+  { sequence = 19, addr = "富源街2-1號", time = "18:50", card = "2826" },
+  { sequence = 20, addr = "康樂街16之2號", time = "18:54", card = "2182" },
+  { sequence = 21, addr = "新進路262號", time = "18:56", card = "14026" },
+  { sequence = 22, addr = "南昌街2號", time = "19:00", card = "2887" },
+  { sequence = 23, addr = "和平路50-5號", time = "19:05", card = "908" },
+  { sequence = 24, addr = "和平路9號(第1趟結束)", time = "19:09", card = "4129" },
+  { sequence = 25, addr = "裕民路6號(第2趟起點)", time = "19:40", card = "1975" },
+  { sequence = 26, addr = "裕民路12巷1號", time = "19:42", card = "10598" },
+  { sequence = 27, addr = "裕民路16巷23號", time = "19:44", card = "7038" },
+  { sequence = 28, addr = "裕民路34巷2號", time = "19:47", card = "4606" },
+  { sequence = 29, addr = "裕民路58巷22號", time = "19:49", card = "11996" },
+  { sequence = 30, addr = "裕民路64號", time = "19:53", card = "6552" },
+  { sequence = 31, addr = "南昌街171號", time = "19:54", card = "6429" },
+  { sequence = 32, addr = "興農街6號", time = "20:00", card = "2321" },
+  { sequence = 33, addr = "興農街47巷5號", time = "20:02", card = "5048" },
+  { sequence = 34, addr = "和平路32巷34號", time = "20:03", card = "7750" },
+  { sequence = 35, addr = "興農街47巷37號", time = "20:04", card = "8277" },
+  { sequence = 36, addr = "濟安街26號", time = "20:06", card = "5828" },
+  { sequence = 37, addr = "復興路161巷4號", time = "20:10", card = "4253" },
+  { sequence = 38, addr = "復興路159-3號", time = "20:13", card = "12842" },
+  { sequence = 39, addr = "富強街65號", time = "20:15", card = "9778" },
+  { sequence = 40, addr = "富強街5巷146號", time = "20:18", card = "11445" },
+  { sequence = 41, addr = "興農街136巷23號", time = "20:20", card = "2834" },
+  { sequence = 42, addr = "興農街138巷24號", time = "20:21", card = "12372" },
+  { sequence = 43, addr = "興農街140巷20號", time = "20:22", card = "1" },
+  { sequence = 44, addr = "和平路104巷48號", time = "20:26", card = "12143" },
+  { sequence = 45, addr = "和平路97巷1號", time = "20:29", card = "7983" },
+  { sequence = 46, addr = "和平路95巷21號", time = "20:31", card = "9635" },
+  { sequence = 47, addr = "和平路102巷1號", time = "20:33", card = "530" },
+  { sequence = 48, addr = "興農街136巷3號", time = "20:35", card = "8487" },
+  { sequence = 49, addr = "建業路2號", time = "20:38", card = "9527" },
+  { sequence = 50, addr = "新長勝二路160號", time = "20:44", card = "931" },
+]
+
 [[area.assigned_trips]]
 enabled = true
 route_id = "北區-28"

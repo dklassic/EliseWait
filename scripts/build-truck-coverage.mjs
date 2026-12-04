@@ -308,6 +308,7 @@ export async function buildTruckCoverage(stage, asOf) {
       ...(area.official_stop_status ? {official_stop_status_pages:area.official_stop_status.stops.map(stop =>
         ({visit:stop.id,route:stop.route_id,district:stop.district,url:stop.url,stream:"garbage",
           timetable:area.official_stop_status.source_url,reviewed:area.official_stop_status.reviewed,
+          ...(area.official_stop_status.weekdays ? {weekdays:area.official_stop_status.weekdays} : {}),
           review_through:area.official_stop_status.review_through}))} : {}),
       external_services:serviceAreas,
       resident_vehicle_map_districts:map.districts[area.id] || [], review:{next_input:contact.next_input, missing,

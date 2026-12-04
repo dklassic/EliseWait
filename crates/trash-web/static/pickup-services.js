@@ -50,6 +50,19 @@ export function taoyuanStopPicker(area, row, stream, date, currentDate) {
   return `<div data-taoyuan-stop-picker><a class="button" href="${url(area.tracker_url)}">${t("開啟桃園垃圾車即時動態", "Open Taoyuan’s live truck tracker")} ↗</a><p class="meta">${esc(instructions)}</p></div>`;
 }
 
+export function tainanStopStatus(area, row, stream, date, currentDate) {
+  const status = area.official_stop_status;
+  if (area.id !== "tainan" || stream !== "general" || date !== currentDate || !status ||
+      date < status.reviewed || date > status.review_through || !status.weekdays?.includes(weekday(date)) ||
+      !row.days?.garbage?.includes(weekday(date)) || row.route_id !== status.route_id) return "";
+  const stop = status.stops.find(ref => ref.id === row.id && ref.sequence === row.sequence && ref.addr === row.addr &&
+    ref.time === row.time && ref.district === row.district);
+  if (!stop) return "";
+  const instruction = t(`在市府地圖點選「${status.operator_route}」的「${row.addr}」，查看「預計時間」或「已到達」。`,
+    `Select “${row.addr}” on the city map for route ${status.operator_route} to see its estimated time or 已到達 (arrived) status.`);
+  return `<div data-tainan-stop-status><a class="button" href="${url(stop.url)}">${t("在臺南市地圖查看本站動態", "Check this stop on Tainan’s live map")} ↗</a><p class="meta">${esc(instruction)}</p></div>`;
+}
+
 export function hsinchuStopStatus(area, row, stream, date, currentDate) {
   const status = area.official_stop_status;
   if (area.id !== "hsinchu-city" || stream !== "general" || date !== currentDate || !status ||
