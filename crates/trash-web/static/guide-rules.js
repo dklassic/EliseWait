@@ -5,7 +5,7 @@ export function matchedItemTags(item, rule, choice) {
 
 // Each item refers back to the same source and wording as the municipal guide.
 // Expand only the selected area, keeping the offline bundle compact.
-export function municipalRules(guide, area, catalogRules = []) {
+export function municipalRules(guide, area, catalogRules = [], itemId) {
   const local = guide.sorting_guides[area.id];
   const help = area.guide_url || area.authority_url || area.tracker_url;
   const confirmation = {
@@ -16,8 +16,9 @@ export function municipalRules(guide, area, catalogRules = []) {
   };
   const choices = new Map([confirmation, ...guide.national_choices, ...local].map(c => [c.id, c]));
   const authored = guide.rules[area.id];
-  const rules = [...(authored?.rule || [])];
-  for (const row of catalogRules) rules.push({ ...row, catalog: true });
+  const includesItem = id => !itemId || itemId === id;
+  const rules = (authored?.rule || []).filter(row => includesItem(row.item));
+  for (const row of catalogRules) if (includesItem(row.item)) rules.push({ ...row, catalog: true });
   function expand(binding, comparisonOnly) {
     const choice = choices.get(binding.choice);
     const action = choice.action_kind || (choice.action === "bulky" ? "booking" : "pickup");
@@ -30,10 +31,10 @@ export function municipalRules(guide, area, catalogRules = []) {
       condition: choice.condition, condition_names: choice.condition_names,
     };
     const rows = [];
-    for (const item of binding.otherwise || []) rows.push({ ...template, item,
+    for (const item of binding.otherwise || []) if (includesItem(item)) rows.push({ ...template, item,
       condition: "other-condition", condition_names: { en: "Other condition or material", "zh-Hant-TW": "其他狀況或材質" } });
-    for (const item of binding.listed || []) rows.push({ ...template, item, listed: true });
-    for (const item of binding.matched || []) rows.push({ ...template, item });
+    for (const item of binding.listed || []) if (includesItem(item)) rows.push({ ...template, item, listed: true });
+    for (const item of binding.matched || []) if (includesItem(item)) rows.push({ ...template, item });
     return rows;
   }
   for (const binding of guide.guide_bindings[area.id]) rules.push(...expand(binding, false));

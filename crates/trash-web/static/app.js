@@ -424,19 +424,22 @@ const cityCatalogs = new Map();
 let activeGuide, activeCatalog;
 
 const noLocalCatalog = {rules: [], groups: new Map()};
-function selectedCatalog(area) {
-  if (!area.item_catalog) return noLocalCatalog;
+function catalogEntry(area) {
   if (!cityCatalogs.has(area.id)) {
     const entry = {};
     cityCatalogs.set(area.id, entry);
-    json("./" + area.item_catalog).then(data => {
+    entry.ready = json("./" + area.item_catalog).then(data => {
       if (data.area !== area.id) throw Error("Wrong municipal catalog");
       entry.catalog = {rules: data.evidence, groups: new Map((data.local_groups || []).map(item => [item.id, item]))};
     }).catch(() => { entry.failed = true; }).finally(() => {
       if (!disposePicker && state.view === "guide" && state.area === area.id) renderGuide();
     });
   }
-  const entry = cityCatalogs.get(area.id);
+  return cityCatalogs.get(area.id);
+}
+function selectedCatalog(area) {
+  if (!area.item_catalog) return noLocalCatalog;
+  const entry = catalogEntry(area);
   return entry.failed ? noLocalCatalog : entry.catalog;
 }
 function browseTagUrl(tag) {
@@ -625,6 +628,40 @@ function referencePhotos(item, rule) {
     : t(city().name_zh + "環保局圖文資料", "Reference images from " + city().name_en + " environmental authorities"))}</small></section>`;
 }
 
+function specificItemRule(row) {
+  return catalogSource(row) || row.item_evidence || !row.guide_choice ||
+    (row.listed && !row.guide_choice.startsWith("national-"));
+}
+
+async function fillMunicipalComparison(panel, item, areas) {
+  const date = state.date;
+  // A residual condition or source record belongs to the selected city's catalog.
+  const condition = state.condition === "other-condition" || state.condition.startsWith("source-") ? "" : state.condition;
+  const entries = await Promise.all(areas.map(async area => {
+    const entry = catalogEntry(area);
+    await entry.ready;
+    if (!panel.isConnected) return "";
+    if (entry.failed) return `<li>${esc(areaName(area))} · ${t("地方目錄暫時無法載入", "Municipal catalog unavailable")}</li>`;
+    const { file } = municipalRules(guide, area, entry.catalog.rules, item.id);
+    const rows = JSON.parse(resolve_rules(JSON.stringify(file), area.id, item.id, date, "", "", condition));
+    const specific = rows.filter(specificItemRule);
+    if (!specific.length) return "";
+    const labels = [...new Set(specific.map(row => {
+      const source = catalogSource(row);
+      return ruleVerdict(row.catalog_relation === "agreement" && (source?.official_status || source?.official_category) ? source : row);
+    }))].join(" / ");
+    const detailUrl = route("guide", { area: area.id, item: item.id, district: "", condition, date });
+    const varies = rows.length > 1 || specific.some(row => row.district || row.village || row.condition);
+    const detail = varies
+      ? `<a href="${esc(detailUrl)}">${t("查看適用地區與條件", "See applicable locations and conditions")}</a>`
+      : `${wasteText(local(specific[0].instructions))} <a href="${url(specific[0].source_url)}">${t("官方依據", "Official guidance")}</a>`;
+    return `<li><strong>${esc(areaName(area))}</strong> · ${labels}<br>${detail}</li>`;
+  }));
+  panel.querySelector("div").innerHTML = entries.some(Boolean)
+    ? `<p>${t("以下為其他縣市的品項指引，交付前請確認所在地的規定。", "These examples use other municipalities’ item guidance. Check your local guidance before disposal.")}</p><ul>${entries.join("")}</ul>`
+    : t("此日期與條件沒有其他縣市的品項指引。", "No other municipal item rules apply for this date and condition.");
+}
+
 function renderAnswer(pickup) {
   const item = itemMap.get(state.item);
   if (!item) {
@@ -778,6 +815,10 @@ function renderAnswer(pickup) {
     if (r?.guide_choice === "local-confirmation" && !r.catalog_evidence) content = "";
     content = `<nav class="group-members" aria-label="${t("選擇個別物品", "Choose an individual item")}"><strong>${t("選擇個別物品", "Choose an individual item")}</strong><ul>${links.join("")}</ul></nav>` + content;
   }
+  const namedAreas = guide.named_item_areas[item.id] || [];
+  const comparisonAreas = guide.areas.filter(area => area.id !== state.area && namedAreas.includes(area.id));
+  if (!records.some(specificItemRule) && comparisonAreas.length)
+    content += `<details class="item-sources municipal-comparison"><summary>${t("其他縣市如何分類這項物品", "How other municipalities sort this item")}</summary><div aria-live="polite">${t("載入中…", "Loading…")}</div></details>`;
   content += renderTags("item", item.tags);
   const sourcePath = "data/items/" + encodeURIComponent(item.id) + ".toml";
   const editUrl = guide.repository
@@ -787,6 +828,8 @@ function renderAnswer(pickup) {
     content += `<a class="meta" href="${esc(editUrl)}">${guide.repository ? t("改善這筆資料", "Edit this item") : t("查看詞條原始資料", "View dictionary entry")}</a>`;
   $("answer").innerHTML =
     `<article class="detail"><div class="row"><span class="smallcap">${icon("pin")} ${esc(areaName(city()))}</span><button data-close="1" aria-label="${t("關閉詳情", "Close details")}">×</button></div><h2 tabindex="-1">${wasteText(local(item.names))}</h2><small>${wasteText(item.names[t("en", zh)])}</small>${content}</article>`;
+  const comparison = $("answer").querySelector(".municipal-comparison");
+  comparison?.addEventListener("toggle", () => fillMunicipalComparison(comparison, item, comparisonAreas), { once: true });
   for (const img of $("answer").querySelectorAll(".reference-photos img"))
     img.addEventListener("error", () => { img.hidden = true; }, { once: true });
 }

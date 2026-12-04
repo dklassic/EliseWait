@@ -156,8 +156,22 @@ async function auditInterface() {
   location.hash = "#guide?area=taichung&lang=zh-Hant-TW&date=2026-12-04&item=" + tin.id;
   await until(() => answer.querySelector('[data-tags="matched"]')?.textContent.includes("金屬包裝罐")
     && answer.querySelector(".disposal-instruction")?.textContent.includes("將金屬罐"), "Taichung porridge tin instructions");
-  location.hash = "#guide?area=changhua&lang=en&item=suitcase&date=2026-12-03";
+  location.hash = "#guide?area=kaohsiung&district=鼓山區&lang=en&item=suitcase&date=2026-12-03";
+  await until(() => answer.querySelector(".municipal-comparison summary")?.textContent.includes("How other municipalities"), "comparison for nationwide guidance");
+  const comparison = answer.querySelector(".municipal-comparison");
+  comparison.querySelector("summary").click();
+  await until(() => comparison.querySelector("li strong"), "loaded comparison entries");
+  const entries = [...comparison.querySelectorAll("li")];
+  const entry = entries.find(li => li.querySelector("strong").textContent === "Changhua County");
+  assert.ok(entry.textContent.includes("Recycling") && entry.textContent.includes("General waste"));
+  assert.ok(!entries.some(li => ["Kaohsiung City", "Nantou County"].includes(li.querySelector("strong").textContent)));
+  const link = entry.querySelector("a");
+  const params = new URLSearchParams(link.hash.split("?")[1]);
+  assert.equal(params.get("district"), "");
+  assert.equal(params.get("date"), "2026-12-03");
+  link.click();
   await until(() => answer.querySelector("#subdivision-form"), "district picker");
+  assert.ok(!answer.querySelector(".municipal-comparison"), "specific local rules already available");
   const form = answer.querySelector("form");
   const select = form.elements.location;
   assert.equal([...select.options].find(o => o.value === "員林市").text, "Yuanlin City");
@@ -169,6 +183,8 @@ async function auditInterface() {
   location.hash = "#guide?area=keelung&district=仁愛區&lang=zh-Hant-TW&item=guava&date=2026-12-03";
   await until(() => answer.querySelector(".verdict-basis a"), "local inference");
   assert.ok(answer.querySelector(".verdict-basis").textContent.includes("芭樂"));
+  answer.querySelector(".municipal-comparison summary").click();
+  await until(() => answer.querySelector(".municipal-comparison").textContent.includes("花蓮縣"), "Chinese comparison");
   answer.querySelector(".verdict-basis a").click();
   await until(() => document.querySelector("#sort-question")?.textContent.includes("生"), "linked guide step");
   await auditTagBrowsing(until);

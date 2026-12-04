@@ -585,7 +585,19 @@ for overlay in overlays:
     catalog_paths.append(path)
 subprocess.run([*cargo, "validate-city-items", search_path, *catalog_paths], check=True)
 bindings = load(bindings_path)
+# Locate item-specific evidence without downloading every city catalog on item lookup.
+named_areas = defaultdict(list)
+for overlay in overlays:
+    area = overlay["area"]
+    named = {row["item"] for row in overlay["evidence"]}
+    named.update(row["item"] for file in rules if file["area"] == area for row in file["rule"])
+    for binding in bindings["items"][area]:
+        if not binding["choice"].startswith("national-"):
+            named.update(binding.get("listed", []))
+    for item in sorted(named):
+        named_areas[item].append(area)
 write(stage / "data/guide.json", {
+    "named_item_areas": named_areas,
     "areas": areas,
     "item_redirects": history["redirects"],
     "item_members": groups,
