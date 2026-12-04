@@ -12,20 +12,27 @@ const selected = rows.find(r => r.id === "65f15b315e1fc1c5020f64e4");
 const fri = "2026-12-04";
 const show = (row, date=fri, stream="general", now=date) => keelungRouteStatus(area, row, stream, date, now);
 
-test("Friday garbage pickups open the exact published city route and name the selected address and window", () => {
-  assert.deepEqual(area.official_status_routes.map(r => [r.route, r.visits.length]), [["1-1",15],["29-1",20]]);
+test("Published garbage pickups open the exact published city route and name the selected address and window", () => {
+  assert.equal(area.official_status_routes.length, 7);
+  assert.equal(new Set(area.official_status_routes.flatMap(r => r.visits)).size, 205);
+  const districts = new Set();
+  const serviceDates = ["2026-12-06", "2026-12-07", "2026-12-08", "2026-12-09", "2026-12-10", fri, "2026-12-05"];
   for (const service of area.official_status_routes) {
     const link = new URL(service.url);
     assert.equal(link.origin, "https://green-cycle.klcg.gov.tw");
     assert.equal(new URLSearchParams(link.hash.split("?")[1]).get("routeName"), service.label);
     for (const visit of service.visits) {
       const row = rows.find(r => r.id === visit);
-      assert.ok(eligible(row, fri, "general", [], guide.calendars.keelung, guide.daily_routes.keelung.reported_streams));
-      assert.ok(show(row).includes(service.url.replace("&", "&amp;")));
-      assert.ok(show(row).includes(row.addr));
-      assert.ok(show(row).includes(row.time + "–" + row.end_time));
+      districts.add(row.district);
+      const day = row.days.garbage.includes(5) ? 5 : row.days.garbage[0] % 7;
+      const date = serviceDates[day];
+      assert.ok(eligible(row, date, "general", [], guide.calendars.keelung, guide.daily_routes.keelung.reported_streams));
+      const rendered = show(row, date);
+      assert.ok(rendered.includes(service.url.replace("&", "&amp;")));
+      assert.ok(rendered.includes(row.addr) && rendered.includes(row.time + "–" + row.end_time));
     }
   }
+  assert.equal(districts.size, 7);
   assert.deepEqual([selected.addr, selected.time, selected.end_time], ["中山一路191號巷口","18:18","18:23"]);
 });
 

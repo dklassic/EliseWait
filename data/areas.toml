@@ -558,6 +558,46 @@ label = "29-1中山區中山一路"
 url = "https://green-cycle.klcg.gov.tw/#/routesScheduleStopsList?routeName=29-1%E4%B8%AD%E5%B1%B1%E5%8D%80%E4%B8%AD%E5%B1%B1%E4%B8%80%E8%B7%AF&routeId=65fab3f3d8d36e9688b82f8e"
 source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6971441233"
 
+[[area.official_status_routes]]
+route = "12-1"
+label = "12-1七堵區百一街119號"
+url = "https://green-cycle.klcg.gov.tw/#/routesScheduleStopsList?routeName=12-1%E4%B8%83%E5%A0%B5%E5%8D%80%E7%99%BE%E4%B8%80%E8%A1%97119%E8%99%9F&routeId=65fab3f3d8d36e9688b82f6a"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6351441495"
+reviewed = "2026-12-04"
+city_timetable_sha256 = "056baa03fe9425417092f57cf2cd9aa309af550d9bb050d49d3ce31c47303dd9"
+
+[[area.official_status_routes]]
+route = "15-1"
+label = "15-1仁愛區精一路口"
+url = "https://green-cycle.klcg.gov.tw/#/routesScheduleStopsList?routeName=15-1%E4%BB%81%E6%84%9B%E5%8D%80%E7%B2%BE%E4%B8%80%E8%B7%AF%E5%8F%A3&routeId=65fab3f3d8d36e9688b82f6f"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6591440976"
+reviewed = "2026-12-04"
+city_timetable_sha256 = "f85e18abefc89bfbf2aa7fb86c90c095a7c122436141ebbe656ae3ad89a9a5fe"
+
+[[area.official_status_routes]]
+route = "33-1"
+label = "33-1安樂區基金一路2-3號"
+url = "https://green-cycle.klcg.gov.tw/#/routesScheduleStopsList?routeName=33-1%E5%AE%89%E6%A8%82%E5%8D%80%E5%9F%BA%E9%87%91%E4%B8%80%E8%B7%AF2-3%E8%99%9F&routeId=65fab3f3d8d36e9688b82f98"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6091441326"
+reviewed = "2026-12-04"
+city_timetable_sha256 = "70846c254df84ab4408bf2b66c076e3b624189b972dbc1b3bef55f58769900c4"
+
+[[area.official_status_routes]]
+route = "44-1"
+label = "44-1信義區東峰街1"
+url = "https://green-cycle.klcg.gov.tw/#/routesScheduleStopsList?routeName=44-1%E4%BF%A1%E7%BE%A9%E5%8D%80%E6%9D%B1%E5%B3%B0%E8%A1%971&routeId=65fab3f3d8d36e9688b82fb2"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6611441069"
+reviewed = "2026-12-04"
+city_timetable_sha256 = "bfc6e55014517e33cab787716788b4e7a680ef38312241452078b81eb27127ea"
+
+[[area.official_status_routes]]
+route = "45-1"
+label = "45-1中正區調和街"
+url = "https://green-cycle.klcg.gov.tw/#/routesScheduleStopsList?routeName=45-1%E4%B8%AD%E6%AD%A3%E5%8D%80%E8%AA%BF%E5%92%8C%E8%A1%97&routeId=65fab3f3d8d36e9688b82fb4"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6591441176"
+reviewed = "2026-12-04"
+city_timetable_sha256 = "abb5bf1d576526ea8a06f8fef8ed68b5fc752ac0673aa9ef6081a25e8d0af03e"
+
 [[area]]
 id = "hsinchu-city"
 clothing_bins_source = "hsinchu-city-clothing-bins"
