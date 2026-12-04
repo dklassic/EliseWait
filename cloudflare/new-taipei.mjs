@@ -1,7 +1,7 @@
 import {fleetSnapshot} from "./fleet-cache.mjs";
 
 // New Taipei publishes its full CSV for application integrations under OGDL 1.0.
-// The connector accepts route IDs only. It never forwards client input upstream.
+// The fleet and route views share one fixed municipal download.
 export const NTPC_FEED = "https://data.ntpc.gov.tw/api/datasets/28ab4122-60e1-4065-98e5-abccb69aaca6/csv/file";
 export const NTPC_BASE = "/api/trucks/new-taipei/";
 const SOURCE = "new-taipei-truck-positions";
@@ -58,6 +58,7 @@ export function inspectNtpcFleet(text, now) {
     if (row.length !== header.length) continue;
     const val = key => row[index.get(key)].trim();
     const route = val("lineid"), plate = val("car"), observed_at = municipalTime(val("time"));
+    const address = index.has("location") ? val("location").slice(0, 240) : "";
     const lat = coordinate(val("latitude")), lon = coordinate(val("longitude"));
     if (!/^\d{6}$/.test(route) || !plate || plate.length > 30 || !observed_at ||
         !(lat >= 21 && lat <= 27 && lon >= 117 && lon <= 123)) continue;
@@ -79,7 +80,7 @@ export function inspectNtpcFleet(text, now) {
     }
     const previous = newest.get(plate);
     if (!previous || when > previous.when) {
-      newest.set(plate, {route, plate, lat, lon, observed_at, when});
+      newest.set(plate, {route, plate, lat, lon, observed_at, when, address});
     } else if (when === previous.when && (previous.route !== route || previous.lat !== lat || previous.lon !== lon)) {
       previous.ambiguous = true;
     }
@@ -134,6 +135,17 @@ export async function readNtpcRoute(state, storage, route, fetcher, clock, allow
     state.reports = {retrieved: snapshot.retrieved, recent,
       previous: gap > 0 && gap <= 2 * INTERVAL + 15000 ? prior.recent : null};
   }
+  if (route === null) {
+    const now = clock();
+    const vehicles = [];
+    for (const [line, records] of snapshot.routes) {
+      if (snapshot.conflicts.has(line)) continue;
+      for (const {plate, lat, lon, when, address} of records) {
+        if (now - when <= MAX_AGE) vehicles.push({id:plate, route:line, lat, lon, when, address});
+      }
+    }
+    return {status:200, body:{source:SOURCE, retrieved_at:new Date(snapshot.retrieved).toISOString(), vehicles}};
+  }
   const body = routeReport(snapshot, route, clock());
   const earlier = state.reports.previous?.get(route);
   if (earlier && body.vehicles.length === 1) {
@@ -153,7 +165,8 @@ export async function ntpcResponse(request, env) {
       request.headers.get("Sec-Fetch-Site") === "cross-site") return answer({error:"Unapproved origin"},403);
   if (request.method !== "GET") return answer({error:"GET required"},405,{Allow:"GET"});
   const route = url.pathname.slice(NTPC_BASE.length);
-  if (!/^\d{6}$/.test(route) || url.search) return answer({error:"Expected a six-digit route ID"},400);
+  const fleet = route === "fleet";
+  if ((!fleet && !/^\d{6}$/.test(route)) || url.search) return answer({error:"Expected a six-digit route ID"},400);
 
   // Read from this deployment's bundled registry before touching the fleet or
   // its cache. Only a reviewed pilot route can be checked before frontend promotion.
@@ -164,12 +177,13 @@ export async function ntpcResponse(request, env) {
   } catch {
     // A missing or unreadable release policy disables the relay.
   }
-  if (policy?.source !== SOURCE || policy.url !== NTPC_FEED || !Array.isArray(policy.routes) ||
-      !(policy.status === "test_origin_only" ||
-        (policy.status === "verified" && policy.verified_origin === url.origin)))
-    return answer({error:"Route relay unavailable"},503);
-  if (!policy.routes.includes(route)) return answer({error:"Route outside this pilot"},404);
-  const result = await env.NEW_TAIPEI_FLEET.getByName("municipal-fleet").route(route, policy.routes);
+  if (policy?.source !== SOURCE || policy.url !== NTPC_FEED || !Array.isArray(policy.routes))
+    return answer({error:"Municipal relay unavailable"},503);
+  const access = fleet ? policy.fleet_map : policy;
+  if (!(access?.status === "test_origin_only" || (access?.status === "verified" && access.verified_origin === url.origin)))
+    return answer({error:"Municipal relay unavailable"},503);
+  if (!fleet && !policy.routes.includes(route)) return answer({error:"Route outside this pilot"},404);
+  const result = await env.NEW_TAIPEI_FLEET.getByName("municipal-fleet").route(fleet ? null : route, policy.routes);
   if (result.status === 200) return answer(result.body,200);
   return answer({error:"Municipal report unavailable"},result.status,{"Retry-After":String(result.retry)});
 }

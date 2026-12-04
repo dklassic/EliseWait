@@ -285,7 +285,7 @@ for area in areas:
             area[feature] = False
     if area.get("live_source") not in live:
         area["live"] = False
-    if area.get("route_relay") and (not area.get("schedule") or area.get("fallback_live_source") not in live):
+    if area.get("route_relay") and (not area.get("schedule") or (area.get("live_source") or area.get("fallback_live_source")) not in live):
         area.pop("route_relay")
     if area.get("facilities_source"):
         facility_id = area["facilities_source"]
@@ -465,17 +465,25 @@ for area_id, entries in route_directory["areas"].items():
 
 new_taipei = next(area for area in areas if area["id"] == "new-taipei")
 config = new_taipei.get("route_relay", {})
-source_id = new_taipei.get("fallback_live_source")
+source_id = new_taipei.get("live_source") or new_taipei.get("fallback_live_source")
 feed = live.get(source_id)
 relay = {}
-if feed and config.get("status") in ("test_origin_only", "verified"):
+if feed:
     source = next(source for source in sources["source"] if source["id"] == source_id)
     if (feed["adapter"] != "new_taipei_positions" or source["reuse"] != "ogdl_v1"
-            or config.get("min_interval_seconds", 0) < 300 or not config.get("routes")
-            or any(not re.fullmatch(r"[0-9]{6}", route) for route in config["routes"])
-            or (config["status"] == "verified" and not https_link(config.get("verified_origin", "")))):
-        raise ValueError("Invalid New Taipei route relay configuration")
-    relay = {**config, "source": source_id, "url": feed["url"]}
+            or feed["url"] != "https://data.ntpc.gov.tw/api/datasets/28ab4122-60e1-4065-98e5-abccb69aaca6/csv/file"
+            or feed.get("min_interval_seconds", 0) < 300):
+        raise ValueError("Invalid New Taipei municipal fleet source")
+    relay = {"source": source_id, "url": feed["url"], "routes": []}
+    if config.get("status") in ("test_origin_only", "verified"):
+        if (config.get("min_interval_seconds", 0) < 300 or not config.get("routes")
+                or any(not re.fullmatch(r"[0-9]{6}", route) for route in config["routes"])
+                or (config["status"] == "verified" and not https_link(config.get("verified_origin", "")))):
+            raise ValueError("Invalid New Taipei route relay configuration")
+        relay.update(config)
+    if new_taipei.get("live") and feed["status"] in ("test_origin_only", "verified"):
+        relay["fleet_map"] = {"status":feed["status"], "verified_origin":feed.get("verified_origin", "")}
+        feed["url"] = "/api/trucks/new-taipei/fleet"
 write(stage / "data/new-taipei-relay.json", relay)
 
 chiayi = next(area for area in areas if area["id"] == "chiayi-city")

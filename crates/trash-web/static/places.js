@@ -82,8 +82,8 @@ function panelShell(p) {
     return `<div class="page-title"><span class="eyebrow">${icon("pin")}${esc(areaName(area))}</span><h1>${t("公共垃圾桶", "Public bins")}</h1><p class="sub">${t("行人垃圾桶限收隨身垃圾。家戶垃圾請交垃圾車或限時收受點。", "Street litter only. Take household waste to a truck or timed drop-off.")}</p></div>${placePanel}`;
   const hasStopPoints = area.schedule && p.guide.nearby_bounds?.[area.schedule_source]?.length !== 0;
   const hasMap = hasStopPoints || area.live;
-  const title = hasMap ? t("垃圾車地圖", "Truck map") : t("垃圾車查詢", "Truck tracker");
-  return `<div class="tracker-heading"><div><span class="eyebrow">${icon("pin")}${esc(areaName(area))}</span><h1>${title}</h1></div>
+  const title = p.line ? t(`路線 ${p.line} 垃圾車`, `Truck route ${p.line}`) : hasMap ? t("垃圾車地圖", "Truck map") : t("垃圾車查詢", "Truck tracker");
+  return `<div class="tracker-heading"><div><span class="eyebrow">${icon("pin")}${esc(areaName(area))}</span><h1>${title}</h1>${p.line ? `<a data-all-truck-routes href="${esc(route("trucks", {area:area.id, district:"", date:p.date, stream:p.stream}))}">${t("查看全市路線", "See all city routes")}</a>` : ""}</div>
       ${hasMap ? `<button id="map-locate">${icon("locate")} ${t("我的位置", "My location")}</button>` : ""}</div>
       <section class="tracker-frame" aria-label="${title}">
         <div id="live-box" class="tracker-status"></div>
@@ -106,19 +106,32 @@ function observationTime(row) {
     timeStyle: "medium",
   }).format(row.when);
 }
+function vehicleRouteLabel(p, line) {
+  if (p.area.id !== "new-taipei" || p.line === line || !/^\d{6}$/.test(line)) return wasteText(line || "—");
+  const href = route("trucks", {area:p.area.id, district:"", line, date:today(), stream:"general"});
+  return `<a data-vehicle-route href="${esc(href)}">${esc(line)}</a>`;
+}
+function watchPlaceFleet(p) {
+  const feed = p.line && p.date !== today() ? null : p.feed;
+  gps.attach(feed, info => {
+    if (active === p) {
+      p.live = info;
+      drawLive();
+    }
+  });
+}
 function drawLive(refit = false) {
   const p = active;
   if (!p || p.isBins) return;
-  const info = p.live ?? { status: "unavailable" },
+  const info = p.line && p.date !== today() ? {status:"different_day"} : p.live ?? { status: "unavailable" },
     rows = info.rows || [],
     now = Date.now();
   const fresh = (row) =>
     gps.freshObservation(row, p.feed?.min_interval_seconds || 600, now);
   const query = p.liveQuery.trim().toLowerCase();
   const matching = rows.filter(
-    (r) =>
-      !query ||
-      [r.id, r.route, r.address].join(" ").toLowerCase().includes(query),
+    (r) => (!p.line || r.route === p.line) && (!query ||
+      [r.id, r.route, r.address].join(" ").toLowerCase().includes(query)),
   );
   p.liveMarkers = matching.filter(fresh);
   const labels = {
@@ -127,6 +140,7 @@ function drawLive(refit = false) {
     paused: t("已暫停更新", "Updates paused"),
     failed: t("暫時無法讀取即時車況", "Live feed temporarily unavailable"),
     unavailable: t("本站無即時位置", "Live positions unavailable here"),
+    different_day: t("即時位置適用於今天的收運。", "Live positions are available for today’s service."),
     ok: !rows.length
       ? t("目前無回報車輛", "No reporting vehicles")
       : !matching.length
@@ -158,7 +172,7 @@ function drawLive(refit = false) {
       page
         .map(
           (r) =>
-            `<div class="place-row"><div><strong>${esc(r.id)}</strong> · ${wasteText(r.route)}<p>${esc(r.address)}</p><small>${esc(observationTime(r))} · ${fresh(r) ? t("最近回報", "Recent GPS fix") : t("歷史位置", "Stale GPS fix")}</small></div>${fresh(r) ? `<button data-gps="${esc(r.id)}">${t("地圖", "Map")}</button>` : ""}</div>`,
+            `<div class="place-row"><div><strong>${esc(r.id)}</strong> · ${vehicleRouteLabel(p, r.route)}<p>${esc(r.address)}</p><small>${esc(observationTime(r))} · ${fresh(r) ? t("最近回報", "Recent GPS fix") : t("歷史位置", "Stale GPS fix")}</small></div>${fresh(r) ? `<button data-gps="${esc(r.id)}">${t("地圖", "Map")}</button>` : ""}</div>`,
         )
         .join("") +
       (matching.length > page.length
@@ -209,6 +223,7 @@ async function showPlaces(guide, area) {
     page: 0,
     list: [],
     snap: null,
+    line: !isBins && area.id === "new-taipei" && /^\d{6}$/.test(state.line) ? state.line : "",
     liveQuery: "",
     liveLimit: 25,
     liveMarkers: [],
@@ -222,12 +237,7 @@ async function showPlaces(guide, area) {
       initMap(p);
       $("map-locate").onclick = () => locate(p);
     }
-    gps.attach(feed, (info) => {
-      if (active === p) {
-        p.live = info;
-        drawLive();
-      }
-    });
+    watchPlaceFleet(p);
     clockTimer = setInterval(() => {
       if (!document.hidden && active === p) {
         drawLive();
@@ -356,6 +366,7 @@ async function loadMode(p, id = generation) {
       $("date").onchange = (e) => {
         if (e.target.value) {
           p.date = e.target.value;
+          if (p.line) watchPlaceFleet(p);
           p.refreshDirectoryVisits?.();
           p.page = 0;
           updateList();
@@ -411,7 +422,7 @@ function mapPopup(p, row, kind) {
   el.className = "tracker-popup";
   if (kind === "vehicle") {
     el.innerHTML = `<span class="badge">${t("最近回報", "Recent GPS fix")}</span><h3>${esc(row.id)}</h3>
-       <p>${t("路線", "Route")} ${wasteText(row.route || "—")}</p><p>${esc(row.address)}</p>
+       <p>${t("路線", "Route")} ${vehicleRouteLabel(p, row.route)}</p><p>${esc(row.address)}</p>
        <small>${esc(observationTime(row))} · ${t("臺灣時間", "Taiwan time")}</small>`;
   } else {
     const isStop = p.mode === "stops";
@@ -558,7 +569,7 @@ function updateList(fit = true) {
     ids.push(...chiayi.map(trip => trip.route_id));
     const candidates = new Map(ids.map(id => [id, []]));
     for (const row of p.snap.records) {
-      if (!p.district || row.district === p.district) candidates.get(row.route_id)?.push(row);
+      if ((!p.line || p.line === row.route_id) && (!p.district || row.district === p.district)) candidates.get(row.route_id)?.push(row);
     }
     const serves = row => eligible(row, p.date, material, p.days, p.cal, p.reportedStreams);
     const entries = [];
@@ -605,6 +616,7 @@ function updateList(fit = true) {
   const englishDistricts = p.isClothing ? districtsForArea(p.area.id) : {};
   const matching = p.snap.records.filter(
     (r) =>
+      (!p.line || r.route_id === p.line) &&
       (!p.district || r.district === p.district) &&
       (!p.village || r.village === p.village) &&
       (!p.kind || r.kind === p.kind) &&

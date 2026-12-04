@@ -4,6 +4,7 @@ import { districtCalendar } from "./collection-days.js";
 import { bindPickupShare, eligible, houseReferenceNote, loadPlaceSnapshot, mappedStopSegments, pickupUrl, relativeWindow, timetableMinute, timetableQualifier, walkingDirections } from "./stop-schedules.js";
 import { ministryStopCard, showMinistryStop } from "./ministry-stop.js";
 import { bindJunctionLookup, junctionControl, junctionStreets } from "./junction-lookup.js";
+import { permitted } from "./gps.js";
 import { recentPositions } from "./run-observations.js";
 import { wasteLabel } from "./waste-types.js";
 import { chiayiVisit, watchChiayiVisit } from "./chiayi-live.js";
@@ -248,6 +249,9 @@ export function showStopPreview(container, guide, area, selection) {
     const timetable = `<div class="pickup-time"><span>${title}</span>${notice ? `<strong>${esc(local(notice.note))}</strong><a href="${url(notice.source_url)}">${t("官方公告", "Service notice")}</a>` :
       `<strong>${esc(schedule)}</strong>${scheduled && row.time_basis !== "departure" ? relativeClock(timedVisit.time, timedVisit.end_time, "schedule") : ""}${available ? `<small>${available}</small>` : ""}`}</div>`;
     const currentDate = today();
+    const fleetLink = area.id === "new-taipei" && area.live && permitted(guide.live[area.live_source]) && /^\d{6}$/.test(row.route_id) &&
+      scheduled && stream === "general" && !notice && currentDate === date ?
+      `<a class="button" data-fleet-route href="${esc(route("trucks", {area:area.id, line:row.route_id, district:row.district, stream, date}))}">${t("查看路線 " + row.route_id + " 的車輛回報", "See vehicle reports for route " + row.route_id)}</a>` : "";
     const operatorStatus = scheduled && !notice ? (taoyuanStopPicker(area, row, stream, date, currentDate) ||
       keelungRouteStatus(area, row, stream, date, currentDate) || countyRoutePicker(area, row, stream, date, currentDate) ||
       hsinchuStopStatus(area, row, stream, date, currentDate)) : "";
@@ -278,7 +282,7 @@ export function showStopPreview(container, guide, area, selection) {
       <div class="pickup-filters"><label>${t("收運日期（臺灣時間）", "Service date (Taiwan time)")}<input data-preview-date type="date" value="${esc(date)}"></label><span>${weekdayLabel(serviceDay)}</span></div>
       ${options || stream ? `<div class="pickup-materials" aria-label="${t("收運類型", "Collection type")}">${options}${stream && !choices.includes(stream) ? wasteLabel(stream) : ""}</div>` : ""}
       ${timetable}${segment ? `<p class="meta">${t("班表僅列行經這段路線的時間，各地點的抵達時間待確認。", "The published time applies to the whole segment. Arrival times at individual landmarks are unconfirmed.")}</p>` : ""}<p data-preview-elapsed class="meta" hidden></p><div data-preview-live role="status"></div>
-      ${operatorStatus}
+      ${operatorStatus}${fleetLink}
       ${date === currentDate && !notice && !(area.id === "kinmen" && operatorStatus) ? pickupTrackerLinks(guide, area, row.district, undefined,
         scheduled ? cleanbusRouteStatus(area, row, stream, date, currentDate) : "") : ""}
       <section>${ordered ? `<h2>${routeHeading}</h2>` : ""}

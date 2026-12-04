@@ -195,11 +195,13 @@ adapter = "new_taipei_positions"
 resources = { observations = "https://data.ntpc.gov.tw/api/datasets/28ab4122-60e1-4065-98e5-abccb69aaca6/csv/file" }
 
 [source.browser_live]
-status = "blocked_origin"
+status = "verified"
+verified_origin = "https://elise-wait.chosenconcept.workers.dev"
+allow_loopback = true
 min_interval_seconds = 300
 resource = "observations"
-checked = 2026-12-03
-evidence = "Chrome could not read either the full CSV or the documented paginated JSON from loopback. On 2026-12-03 at 12:31 Asia/Taipei, JSON page 0 from http://127.0.0.1:8080 returned HTTP 200 HTML without Access-Control-Allow-Origin. See docs/municipal-feed-access.md."
+checked = 2026-12-04
+evidence = "The city publishes line ID, plate, device time, location and coordinates under OGDL 1.0. Its full CSV returned 261 vehicle reports at 18:57 Taiwan time on 4 December. Browser access uses the app’s same-origin Worker and one shared municipal download per five minutes. The publisher download does not grant direct cross-origin browser access."
 fallback_url = "https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpMP.aspx?ddsPageID=MAP"
 
 # Candidate for the first direct browser integration during regional expansion.

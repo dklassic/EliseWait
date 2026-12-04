@@ -76,7 +76,7 @@ async function releasedScopes(guide, area, stops, dates, models) {
       add("stop_gps", null, "garbage", candidates, date);
     }
   }
-  if (area.id === "new-taipei" && area.route_relay?.status === "verified" && guide.live[area.fallback_live_source]) {
+  if (area.id === "new-taipei" && area.route_relay?.status === "verified" && guide.live[area.live_source || area.fallback_live_source]) {
     for (const route of area.route_relay.routes) {
       const rows = [...(routes.get(route) || [])].sort((a,b) => a.sequence-b.sequence);
       for (const date of dates) {
@@ -254,12 +254,19 @@ export async function buildTruckCoverage(stage, asOf) {
         geographic_schedule:counts(area,local),
         geographic_eligible_visits:Object.fromEntries(modes.map(mode => [mode,local.filter(r=>visitSets[mode].visits.has(r.id)).length]))};
     });
+    const fleet = verifiedFeed(guide,area,metadata.available_fleets?.[area.id]);
+    if (area.id === "new-taipei" && fleet?.in_app_fleet_map) {
+      const eligibleRows = stops.filter(row => /^\d{6}$/.test(row.route_id) && dates.some(date =>
+        eligible(row,date,"garbage",[],guide.calendars[area.id],guide.daily_routes[area.id]?.reported_streams)));
+      fleet.timetable_route_lookup = {routes:new Set(eligibleRows.map(r => r.route_id)).size, visits:eligibleRows.length,
+        districts:new Set(eligibleRows.map(r => r.district).filter(Boolean)).size, stream:"garbage"};
+    }
     areas.push({id:area.id,name:area.name_en,authority:{name:contact.name,url:contact.url}, schedule,
       ministry_route_entries:area.ministry_route_entries,
       ministry_published_stop_cards:area.ministry_published_stop_cards || 0,
       ministry_stop_card_previews:stops.filter(r=>area.ministry_stop_card_ids?.[r.id]).length,
       published_street_paths:streetPathCoverage(snap?.street_shapes || [],dates),
-      fleet:verifiedFeed(guide,area,metadata.available_fleets?.[area.id]), capabilities, scopes,
+      fleet, capabilities, scopes,
       reviewed_bindings:reviewedBindings(area,models,obs), field_evidence:obs,
       interface_replays:metadata.replays[area.id] || [],
       official_lookup:{url:area.tracker_url,source:area.evidence_url,checked:sources[area.tracker_url]?.app_checked},

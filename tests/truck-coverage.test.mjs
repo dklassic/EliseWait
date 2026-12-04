@@ -57,8 +57,11 @@ test("source windows, qualified route patterns, fleet samples and independent ob
     for (const review of sameRun) assert.ok(review.anchors.every(a => approved.has(a.stop) && a.distance_m <= 45));
   }
   const nt = areas.get("new-taipei");
-  assert.equal(nt.fleet.in_app_fleet_map,false);
+  assert.equal(nt.fleet.in_app_fleet_map,true);
+  assert.equal(nt.fleet.delivery,"same_origin_fleet_relay");
   assert.equal(nt.fleet.route_scoped_relay,true);
+  assert.ok(nt.fleet.timetable_route_lookup.routes > nt.capabilities.ordered_progress.route_ids);
+  assert.ok(nt.fleet.timetable_route_lookup.visits <= nt.schedule.visits && nt.fleet.timetable_route_lookup.visits > 26000);
   assert.ok(nt.field_evidence[0].matched_routes>=25);
   assert.ok(nt.field_evidence[0].distinct_matched_visits>nt.field_evidence[0].matched_routes);
   assert.ok(nt.capabilities.ordered_progress.visits>nt.field_evidence[0].distinct_matched_visits);

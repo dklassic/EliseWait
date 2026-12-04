@@ -30,3 +30,18 @@ test("a New Taipei fix needs a fresh route response, a unique vehicle and spatia
   assert.equal(show({...report, vehicles: [{...fix, lon: 121.40}]}), null);
   assert.equal(show(report, now, [{...stop, time: "13:30"}]), null);
 });
+
+test("selected pickup opens the exact line’s vehicles and visits, then the citywide fleet", async () => {
+  const {runBrowserAudit} = await import("./browser-harness.mjs");
+  const when = Date.parse("2026-12-04T18:57:00+08:00");
+  const audit = await runBrowserAudit("new-taipei-fleet-acceptance.mjs", "#guide?area=taipei&lang=en", (req,res,path) => {
+    if (path !== "/api/trucks/new-taipei/fleet") return false;
+    const vehicles = [
+      {id:"TEST-ONE",route:"234038",when,address:"民樂街",lat:25.01,lon:121.52},
+      {id:"TEST-TWO",route:"234039",when,address:"234038",lat:25.00,lon:121.50},
+    ];
+    res.writeHead(200,{"Content-Type":"application/json"}).end(JSON.stringify({source:"new-taipei-truck-positions",vehicles}));
+    return true;
+  });
+  assert.equal(audit.routes,2);
+});

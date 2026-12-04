@@ -91,6 +91,18 @@ test("Worker shares one authorized download across route viewers", {timeout:3000
     policy = {...pilot,status:"verified",verified_origin:origin,routes:["234078"]};
     assert.equal((await mf.dispatchFetch(origin+path+"234078")).status,200);
     assert.equal((await mf.dispatchFetch(origin+path+"234079")).status,404);
+    assert.equal((await mf.dispatchFetch(origin+path+"fleet")).status,503);
+    policy = {...pilot, fleet_map:{status:"verified",verified_origin:origin}};
+    const fleet = await (await mf.dispatchFetch(origin+path+"fleet")).json();
+    assert.equal(fleet.source,"new-taipei-truck-positions");
+    assert.deepEqual(fleet.vehicles.map(v=>[v.id,v.route,v.address]).sort(),[
+      ["OTHER","234079",'road, with "quotes"'],["TEST","234078",'road, with "quotes"']]);
+    assert.ok(fleet.vehicles.every(v => Number.isFinite(v.when)));
+    assert.equal((await mf.dispatchFetch(origin+path+"fleet?route=234079")).status,400);
+    assert.equal((await mf.dispatchFetch(origin+path+"fleet",{headers:{"Sec-Fetch-Site":"cross-site"}})).status,403);
+    policy = {...policy, status:"disabled", routes:[]};
+    assert.equal((await mf.dispatchFetch(origin+path+"fleet")).status,200);
+    assert.equal((await mf.dispatchFetch(origin+path+"234078")).status,503);
     policy = {};
     assert.equal((await mf.dispatchFetch(origin+path+"234078")).status,503);
     assert.deepEqual(calls,[NTPC_FEED]);

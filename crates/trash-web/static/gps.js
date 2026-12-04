@@ -14,13 +14,16 @@ function observationTime(value) {
   return Date.parse(wall + (match[4] || "") + zone);
 }
 
-const adapters = new Set(["taichung_positions", "kaohsiung_positions", "tainan_positions", "chiayi_city_positions"]);
+const adapters = new Set(["new_taipei_positions", "taichung_positions", "kaohsiung_positions", "tainan_positions", "chiayi_city_positions"]);
 
 export function permitted(feed, page = location, supported = adapters) {
   if (!supported.has(feed?.adapter) || !Number.isSafeInteger(feed.min_interval_seconds) ||
       feed.min_interval_seconds < 1 || !Array.isArray(feed.hosts)) return false;
   try {
-    if (feed.adapter === "chiayi_city_positions") {
+    if (feed.adapter === "new_taipei_positions") {
+      if (feed.url !== "/api/trucks/new-taipei/fleet" || feed.min_interval_seconds < 300 ||
+          !feed.hosts.includes("data.ntpc.gov.tw")) return false;
+    } else if (feed.adapter === "chiayi_city_positions") {
       if (feed.url !== "/api/trucks/chiayi-city" || feed.min_interval_seconds < 300 ||
           !feed.hosts.includes("cleaner.web.cycepb.gov.tw")) return false;
     } else {
@@ -45,13 +48,13 @@ function coordinate(value) {
   return Number(value);
 }
 
-function chiayiRows(payload) {
-  if (Array.isArray(payload)) {
+function relayRows(payload, source) {
+  if (source === "chiayi-city-truck-positions" && Array.isArray(payload)) {
     // Chiayi calls its latitude car_x, and its longitude car_y.
     return payload.map(row => ({car:row?.CarNo, linid:row?.CarName, location:row?.Caption,
       time:row?.LastUpdate, x:row?.car_y, y:row?.car_x}));
   }
-  if (payload?.source !== "chiayi-city-truck-positions" || !Array.isArray(payload.vehicles)) return null;
+  if (payload?.source !== source || !Array.isArray(payload.vehicles)) return null;
   return payload.vehicles.map(row => ({car:row?.id, linid:row?.route, location:row?.address,
     time:Number.isSafeInteger(row?.when) && Math.abs(row.when) <= 8640000000000000 ?
       new Date(row.when).toISOString() : "", x:row?.lon, y:row?.lat}));
@@ -59,7 +62,8 @@ function chiayiRows(payload) {
 
 export function observations(payload, adapter) {
   let rows;
-  if (adapter === "chiayi_city_positions") rows = chiayiRows(payload);
+  if (adapter === "chiayi_city_positions") rows = relayRows(payload, "chiayi-city-truck-positions");
+  if (adapter === "new_taipei_positions") rows = relayRows(payload, "new-taipei-truck-positions");
   if (adapter === "taichung_positions") rows = payload;
   if ((adapter === "kaohsiung_positions" || adapter === "tainan_positions") && payload?.success === true &&
       (payload.errorCode === undefined || payload.errorCode === 0)) rows = payload.data;
