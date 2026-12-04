@@ -168,7 +168,7 @@ export function refreshSavedStopButtons(container) {
 }
 
 let currentFix;
-function visitRow(v, homeArea, origin, reminder, {delay, full}) {
+function visitRow(v, homeArea, origin, reminder, delay) {
   const {row} = v;
   const meters = Math.round(v.meters);
   const homeDistance = Number.isFinite(v.meters) ? (row.house_reference ?
@@ -184,13 +184,12 @@ function visitRow(v, homeArea, origin, reminder, {delay, full}) {
     .filter(part => part && !address.includes(part)).join(" · ");
   const materials = v.streams.map(key => wasteLabel(key)).join(" ");
   const track = v.kind === "stop" ? trackPickupLink(v.area.id, row, v.serviceDate, v.streams.length === 1 ? v.streams[0] : "") : "";
-  const actions = full && track ? `<div class="actions">${track}
-    <button type="button" class="button" data-area="${esc(v.area.id)}" data-save="${esc(row.id)}">${icon("star")}<span></span></button></div>` : track;
+  const actions = track ? `<div class="actions">${track}
+    <button type="button" class="button" data-area="${esc(v.area.id)}" data-save="${esc(row.id)}">${icon("star")}<span></span></button></div>` : "";
   return `<li data-stop-id="${esc(row.id)}" data-time="${esc(v.time)}"${homeDistance ? ` data-distance="${v.meters}"` : ""} data-kind="${v.kind}">
     <div class="nearby-when"><strong>${esc(v.time)}${v.end && v.end !== v.time ? "–" + esc(v.end) : ""}</strong>
       ${delay === undefined ? "" : `<span class="nearby-countdown">${icon("clock")}${row.time_basis === "departure" ? t("預定駛離", "Scheduled departure") : t("班表", "Timetable")} · ${pickupCountdown(delay)}</span>`}</div>
     <div class="nearby-stop"><a href="${url(walkingDirections(row, v.area.name_zh))}">${wasteText(address)}</a>
-      ${v.saved ? `<span class="nearby-saved">${icon("star")} ${t("已儲存", "Saved")}</span>` : ""}
       <small>${esc([v.kind === "facility" && t("限時收受點", "Timed drop-off"), where].filter(Boolean).join(" · "))}</small>
       ${distances.length ? `<small>${distances.join(" · ")}</small>` : ""}
       <small>${materials || t("收運類別待確認", "Materials unconfirmed")}</small>${actions}${reminderControl(reminder)}</div></li>`;
@@ -297,7 +296,7 @@ export async function renderHomeNearby(container, guide, homeArea, date, point, 
       const reminder = visitReminder(v, date);
       reminder.week = () => scheduleFor(v);
       reminders.set(reminder.id, reminder);
-      return visitRow(v, homeArea, fix || point, reminder, {delay, full});
+      return visitRow(v, homeArea, fix || point, reminder, delay);
     };
     const list = vs => '<ol class="nearby-visits">' + vs.map(v => row(v)).join("") + '</ol>';
     let shown;
@@ -308,7 +307,6 @@ export async function renderHomeNearby(container, guide, homeArea, date, point, 
       nextExpiry = showPast.checked ? Infinity : rows.reduce((first, v) => Math.min(first, lastPickupMinute(v) + 1), Infinity);
       shown = rows.slice(0, limit);
       output.innerHTML = list(shown) + (rows.length > limit ? '<button data-more>' + t("顯示更多", "Show more") + '</button>' : "");
-      refreshSavedStopButtons(output);
       output.querySelector("[data-more]")?.addEventListener("click", () => { limit += 50; draw(); });
     } else {
       const {next, others, radius} = selectUpcoming(result.visits, now);
@@ -322,6 +320,7 @@ export async function renderHomeNearby(container, guide, homeArea, date, point, 
         (alternatives.length ? `<details class="nearby-alternatives" ${expanded ? "open" : ""}>
           <summary>${otherLabel}</summary>${list(alternatives)}</details>` : "");
     }
+    refreshSavedStopButtons(output);
     bindReminders(output, reminders);
     restoreFocus?.();
     if (!shown.length && (full || covered)) {
@@ -338,7 +337,7 @@ export async function renderHomeNearby(container, guide, homeArea, date, point, 
     if (shown.some(v => v.area.id !== homeArea.id)) output.insertAdjacentHTML("beforeend", "<p>" + t("跨縣市交付前，請確認當地收受規定。", "Check local acceptance rules for stops outside your municipality.") + "</p>");
     container.dataset.nearbyStatus = failed ? "partial" : shown.length ? "ready" : covered ? "empty" : "unavailable";
   }
-  if (full) output.addEventListener("click", event => {
+  output.addEventListener("click", event => {
     const button = event.target.closest("button[data-save]");
     if (!button) return;
     setStopSaved(button.dataset.area, button.dataset.save, button.getAttribute("aria-pressed") !== "true");

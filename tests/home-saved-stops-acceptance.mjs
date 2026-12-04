@@ -50,8 +50,21 @@ async function audit() {
     check(!localStorage.getItem("tw-guide-home-point") && first.every(row => !row.hasAttribute("data-distance")),
         "A preview without a home point should omit home distances");
     check(first[0].textContent.includes("New Taipei"), "The favorite in a different municipality should identify its city");
-    check(first.every((row, index) => Boolean(row.querySelector(".nearby-saved")) === (index < 2)),
-        "Only saved, upcoming pickups should have the saved label");
+    check(first.every((row, index) => (row.querySelector("[data-save]").getAttribute("aria-pressed") === "true") === (index < 2)),
+        "Only saved, upcoming pickups should be marked as saved");
+    for (const index of [0, 2]) {
+        const button = first[index].querySelector("[data-save]");
+        const saved = index === 0;
+        for (const expected of [!saved, saved]) {
+            button.click();
+            const stored = JSON.parse(localStorage.getItem("tw-guide-stops"));
+            check(Boolean(stored[button.dataset.area + "|" + button.dataset.save]) === expected &&
+                button.getAttribute("aria-pressed") === String(expected), "Preview toggle should persist and reflect the change");
+            const rows = [...get("home-nearby-results").querySelectorAll("li[data-stop-id]")];
+            check(rows.length === first.length && rows.every((row, i) => row === first[i]) && visible(button),
+                "Preview rows should stay in place so the same button can undo a tap");
+        }
+    }
     const noPin = first.map(row => row.dataset.stopId);
 
     localStorage.setItem("tw-guide-home-point", JSON.stringify({area: "taipei", district: "信義區", lat: 25.033964, lon: 121.564472}));
@@ -86,7 +99,7 @@ async function audit() {
     check(get("nearby-distance").value === "Infinity" && get("nearby-sort").value === "distance" &&
         !get("nearby-show-past").checked && times() === order, "Toggling stops should preserve the filtered timetable");
 
-    const changed = (await readPreview()).filter(row => row.querySelector(".nearby-saved"));
+    const changed = (await readPreview()).filter(row => row.querySelector('[data-save][aria-pressed="true"]'));
     check(changed.map(row => row.dataset.time).join(",") === "21:00,22:00", "The home preview should show the newly saved Taipei market and omit the unsaved New Taipei market");
     await toggleStops("taipei", [...taipeiFavorites, "market"], true);
     const ordinary = (await readPreview()).map(row => row.dataset.stopId);
