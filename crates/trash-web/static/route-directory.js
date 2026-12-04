@@ -1,4 +1,4 @@
-import {ministryVisitUrl} from "./ministry-stop.js";
+import {ministryVisitUrl, repeatedNumberNotice} from "./ministry-stop.js";
 import {esc, t} from "./common.js";
 import {districtNames} from "./collection-days.js";
 import {loadPlaceSnapshot, pickupUrl, timetableQualifier} from "./stop-schedules.js";
@@ -17,26 +17,28 @@ const emptyReasons = {
 };
 const fold = text => text.normalize("NFKC").replaceAll("台", "臺").toLowerCase().trim();
 const pageSize = 25;
-function cardList(cards, diagram, district, context) {
+function cardList(cards, diagram, district, context, repeated) {
   return cards.map(([sequence, address, time, id, info]) => {
     const href = ministryVisitUrl(context.area.id, diagram, id, context.date, context.stream, context.days.join(","), district);
     const clock = time && !info?.prefer_local && !info?.variants?.length ? ` <time>${esc(time)}</time>` : "";
-    return `<li value="${sequence}"><a data-ministry-visit="${id}" data-diagram="${diagram}" data-district="${esc(district)}" href="${esc(href)}">${esc(address)}</a>${clock}</li>`;
+    const number = repeated ? `<span>${t(`站號 ${sequence}`, `Stop ${sequence}`)} · </span>` : "";
+    return `<li${repeated ? "" : ` value="${sequence}"`}>${number}<a data-ministry-visit="${id}" data-diagram="${diagram}" data-district="${esc(district)}" href="${esc(href)}">${esc(address)}</a>${clock}</li>`;
   }).join("");
 }
 
-function stopList() {
-  return `<ol></ol><span class="meta" data-stop-count role="status"></span>
+function stopList(repeated = false) {
+  const list = repeated ? "<ul data-stop-list></ul>" : "<ol data-stop-list></ol>";
+  return `${list}<span class="meta" data-stop-count role="status"></span>
     <button type="button" data-more-stops hidden>${t("顯示更多站點", "Show more stops")}</button>`;
 }
 function appendStops(scope, rows, renderPage, focusNew = false) {
-  const ol = scope.querySelector("ol"), start = ol.children.length;
-  ol.insertAdjacentHTML("beforeend", renderPage(rows.slice(start, start + pageSize)));
-  const count = ol.children.length;
+  const list = scope.querySelector("[data-stop-list]"), start = list.children.length;
+  list.insertAdjacentHTML("beforeend", renderPage(rows.slice(start, start + pageSize)));
+  const count = list.children.length;
   scope.querySelector("[data-stop-count]").textContent = rows.length <= pageSize ? "" :
     t(`已顯示 ${count} / ${rows.length} 個站點`, `Showing ${count} of ${rows.length} stops`);
   scope.querySelector("[data-more-stops]").hidden = count >= rows.length;
-  if (focusNew) ol.children[start]?.querySelector("a")?.focus();
+  if (focusNew) list.children[start]?.querySelector("a")?.focus();
 }
 
 async function openLocalVisits(details, sources, context) {
@@ -80,7 +82,7 @@ function showRoutes(container, rows, names, context) {
   container.innerHTML = `<div class="filters">
     ${cityIndex ? "" : `<label>${t("行政區", "District")}<select data-directory-district><option value="">${t("全部行政區", "All districts")}</option>${options.join("")}</select></label>`}
     <label>${t("搜尋站名、地址、路線、編號或行政區", "Search by stop address, route, code or district")}<input type="search" data-directory-query></label></div>
-    <p class="meta">${t("時間取自路線圖。請開啟站點確認各類垃圾的收運日。", "Times come from the route diagram. Open a stop to check material-specific collection days.")}</p>
+    <p class="meta">${t("時間取自官方路線圖或路線班表。請開啟站點確認各類垃圾的收運日。", "Times come from the official route diagram or timetable. Open a stop to check material-specific collection days.")}</p>
     <p class="meta" data-directory-count role="status"></p><ul data-directory-list></ul>
     <button type="button" data-directory-more hidden>${t("顯示更多路線", "Show more routes")}</button>`;
   const district = container.querySelector("select"), query = container.querySelector("input");
@@ -97,7 +99,7 @@ function showRoutes(container, rows, names, context) {
 
   function showStops(details, focusNew = false) {
     const {id, district} = details.dataset;
-    appendStops(details, cardMatches.get(id), page => cardList(page, id, district, context), focusNew);
+    appendStops(details, cardMatches.get(id), page => cardList(page, id, district, context, details.hasAttribute("data-repeated")), focusNew);
   }
   function showNext(focusNew = false) {
     const page = matches.slice(displayed, displayed + pageSize);
@@ -107,10 +109,10 @@ function showRoutes(container, rows, names, context) {
       const local = sources ? `<details data-local-route="${esc(id)}"><summary>${t("在本站預覽站點", "Preview stops in this app")}</summary><div></div></details>` : "";
       const picker = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEPIC&amp;dbid=" + id;
       const cards = cardMatches.get(id);
-      const stopLinks = cards?.length ? `<details data-ministry-cards data-id="${id}" data-district="${esc(group)}" ${stopQuery ? "open" : ""}>
+      const stopLinks = cards?.length ? `<details data-ministry-cards ${row[10] ? "data-repeated" : ""} data-id="${id}" data-district="${esc(group)}" ${stopQuery ? "open" : ""}>
         <summary>${stopQuery ? t(`相符站點（${cards.length}）`, `Matching stops (${cards.length})`) :
           row[9] ? t(`班表站點（${cards.length}）`, `Timetable stops (${cards.length})`) : t(`路線圖站點（${cards.length}）`, `Stops on the route diagram (${cards.length})`)}</summary>
-        ${stopList()}</details>` :
+        ${row[10] ? `<p class="meta" data-repeated-numbers>${esc(repeatedNumberNotice(row[10]))}</p>` : ""}${stopList(!!row[10])}</details>` :
         Object.hasOwn(emptyReasons, reason) ? `<span data-diagram-status>${t(...emptyReasons[reason])}</span> <a href="${picker}">${t("環境部路線圖", "Ministry route diagram")} ↗</a>` :
         `<a href="${picker}">${t("在環境部路線圖選擇站點", "Choose a stop on the Ministry route diagram")} ↗</a>`;
       return `<li><a href="${href}">${esc(name || code)}</a> · ${esc([label(group), ...(name ? [code] : []), t(method, methods[method] || method)].join(" · "))}${local}<div>${stopLinks}</div></li>`;
@@ -157,7 +159,7 @@ function showRoutes(container, rows, names, context) {
   };
   list.addEventListener("toggle", event => {
     const details = event.target;
-    if (details.open && details.hasAttribute("data-ministry-cards") && !details.querySelector("ol").children.length) showStops(details);
+    if (details.open && details.hasAttribute("data-ministry-cards") && !details.querySelector("[data-stop-list]").children.length) showStops(details);
     const id = details.dataset.localRoute;
     if (localRoutes.has(id)) void openLocalVisits(event.target, localRoutes.get(id), context);
   }, true);

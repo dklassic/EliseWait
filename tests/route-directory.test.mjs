@@ -67,3 +67,21 @@ test("a city-sized offline directory finds a stop outside the first route page",
     });
   assert.equal(audit.selected, "ministry-990031-1031050");
 });
+
+test("repeated published numbers preserve card identity in both languages and never imply stop order", async () => {
+  // The three distinct public Yanchao stop cards share the diagram's printed #21.
+  const diagram = ["燕巢區", "沿線清運(不落地)", "E82420001", "第一責任區", "6971473739", null, [
+    [21,"燕北街32號","16:35","7450419580"], [21,"燕平街25號","16:35","7350419592"],
+    [21,"後角巷13號(葫蘆邨)","16:35","7250419609"]], "2026-12-04", null, null, [21]];
+  const indistinct = ["燕巢區", "", "TEST", "共用站點", "9990001", null, [
+    [21,"共用地點","15:15","900001"], [21,"共用地點","16:15","900002"]], "2026-12-04", null, null, [21]];
+  for (const lang of ["en", "zh-Hant-TW"]) {
+    const result = await runBrowserAudit("ministry-repeated-numbers-acceptance.mjs",
+      "#trucks?area=kaohsiung&district=燕巢區&date=2026-12-11&lang=" + lang, (req,res,path) => {
+        if (path !== "/data/snapshots/ministry-routes-kaohsiung.json") return false;
+        res.writeHead(200, {"Content-Type":"application/json"}).end(JSON.stringify([diagram,indistinct]));
+        return true;
+      });
+    assert.equal(result.lang,lang);
+  }
+});

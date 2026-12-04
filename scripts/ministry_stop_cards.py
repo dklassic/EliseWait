@@ -146,7 +146,7 @@ def reviewed(raw, area, record):
     if INTERNAL_ROUTE.search(label) or code == "II20024":
         result["unavailable"] = "restricted_service" if code != "II20024" else "ambiguous_stop_identity"
         return result
-    sequences, ids, seen_locations = {}, {}, set()
+    sequences, ids, seen_locations = defaultdict(list), {}, set()
     for item in diagram.rows:
         if not item.get("card"):
             continue
@@ -155,14 +155,14 @@ def reviewed(raw, area, record):
         sequence, card = int(item["sequence"]), item["card"]
         address, at = item["address"], item.get("time", "")
         stop = [sequence, address, at.zfill(5) if TIME.fullmatch(at) else "", card]
-        # Repeated identical markup describes one published visit. Conflicting
-        # identities would make a shared stop link or its sequence unreliable.
-        if sequence in sequences or card in ids:
-            if sequences.get(sequence) == stop and ids.get(card) == sequence:
+        # Identical markup can recur. One card identifying different visits is ambiguous.
+        if card in ids:
+            if ids[card] == stop:
                 continue
             result.update(stops=[], unavailable="ambiguous_stop_identity")
             return result
-        sequences[sequence], ids[card] = stop, sequence
+        ids[card] = stop
+        sequences[sequence].append(stop)
         if not resident_stop(code, sequence, address):
             continue
         if district == "北港鎮" and label.startswith("115年") and (address, at) in seen_locations:
@@ -171,8 +171,11 @@ def reviewed(raw, area, record):
         result["stops"].append(stop)
     if code in BEIGANG_RETURNS:
         seq, caption = BEIGANG_RETURNS[code]
-        if sequences.get(seq, [None, None])[1] != caption:
+        if [s[1] for s in sequences.get(seq, ())] != [caption]:
             raise ValueError(f"Recheck the published vehicle return on {dbid}")
+    repeated = sorted(number for number, rows in sequences.items() if len(rows) > 1)
+    if repeated and result["stops"]:
+        result["repeated_numbers"] = repeated
     if not result["stops"]:
         result["unavailable"] = "no_resident_stops" if diagram.rows else "no_published_stops"
     return result
@@ -248,7 +251,12 @@ def attach_cards(area, entries, visits, reviews, tables=None):
             continue
         if len(entry) == 5:
             entry.append(None)
-        if len({c[0] for c in cards}) != len(cards) or len({c[3] for c in cards}) != len(cards):
+        repeated = release.get("repeated_numbers", []) if release else []
+        numbers = Counter(c[0] for c in cards)
+        if (not isinstance(repeated, list) or any(type(n) is not int or n < 1 for n in repeated)
+                or repeated != sorted(set(repeated))
+                or any(n not in repeated for n, count in numbers.items() if count > 1)
+                or len({c[3] for c in cards}) != len(cards)):
             raise ValueError("Duplicate published stop in " + dbid)
         entry.append(cards)
         if table:
@@ -257,6 +265,11 @@ def attach_cards(area, entries, visits, reviews, tables=None):
             entry.append(release["checked"])
             if release.get("unavailable"):
                 entry.append(release["unavailable"])
+        if repeated:
+            # Keep the diagram status and table pagination slots distinct.
+            entry.extend([None] * (10 - len(entry)))
+            entry.append(repeated)
+        identities = Counter(tuple(c[:3]) for c in cards) if repeated else {}
         for stop in cards:
             sequence, address, at, card = stop[:4]
             detail = release.get("details", {}).get(card) if release else None
@@ -278,6 +291,11 @@ def attach_cards(area, entries, visits, reviews, tables=None):
                 if sources == {dbid} or (not sources and v["time"] == at and label and names[(district, label)] == 1
                         and v.get("district") == district and v.get("route") == label):
                     matches.append(v)
+            if repeated:
+                matches = [v for v in matches if route_identity(v.get("source_url")) == dbid
+                           and (v["sequence"], v["addr"], v["time"]) == (sequence, address, at)]
+                if len(matches) != 1 or identities[(sequence, address, at)] != 1:
+                    matches = []
             if len(matches) > 1:
                 # Some local tables split one Ministry entry into multiple published visits.
                 stop.append({"prefer_local":True, "variants":[

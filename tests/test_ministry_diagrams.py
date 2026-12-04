@@ -39,7 +39,7 @@ class MinistryDiagramTests(unittest.TestCase):
         match = cards.reviewed(diagram(r,rows,method="沿線清運"),"臺北市",r)
         self.assertEqual(match["stops"],[[1,good[1],"08:04","100"],[4,opaque[1],"","103"],[5,rows[-1][1],"11:00","104"]])
         self.assertEqual(match["diagram_method"],"沿線清運")
-        for conflict in [(1,"另一處","08:04","999"),(5,"另一處","08:05","100")]:
+        for conflict in [(1,"另一處","08:04","100"),(5,"另一處","08:05","100")]:
             result = cards.reviewed(diagram(r,[good,conflict]),"臺北市",r)
             self.assertEqual((result["stops"],result["unavailable"]),([], "ambiguous_stop_identity"))
         self.assertEqual(cards.reviewed(diagram(r,[]),"臺北市",r)["unavailable"],"no_published_stops")
@@ -52,6 +52,33 @@ class MinistryDiagramTests(unittest.TestCase):
         self.assertTrue(cards.resident_stop("E84920003",7,"民權國小對面路口"))
         with self.assertRaisesRegex(ValueError,"Directory and route diagram differ"):
             cards.reviewed(diagram(entry(dbid="222"),[good]),"臺北市",r)
+
+    def test_repeated_numbers_preserve_distinct_cards_and_only_exact_unique_crosswalks(self):
+        source = entry()
+        public = [[1,"興華一路243號對面","07:00","7652655465"], [1,"潭興路二段332巷30弄2-1號","07:00","7752655158"],
+                  [3,"中山路108號","07:30","103"], [3,"中山路108號","07:30","104"], [4,"溪口","08:12","105"]]
+        release = cards.reviewed(diagram(source,public+[public[1]]),"臺北市",source)
+        self.assertEqual((release["stops"], release["repeated_numbers"]), (public, [1,3]))
+        blocked = entry(code="II20024")
+        self.assertEqual(cards.reviewed(diagram(blocked,public),"臺北市",blocked)["unavailable"], "ambiguous_stop_identity")
+        release["checked"] = "2026-12-04"
+        url = cards.ROUTE+"?ddsPageID=LINEINFO&dbid=111"
+        def visit(stop, key, time=None):
+            return dict(id=key, sequence=stop[0], addr=stop[1], time=time or stop[2], source_url=url)
+        locals_ = [visit(public[0], "first", time="09:00"), visit(public[1], "second"),
+                   visit(public[2], "shared"), visit(public[4], "unknown-source") | {"source_url":None, "route":source[3], "district":source[0]}]
+        area = {"name_zh":"臺北市"}
+        cards.attach_cards(area,[source],locals_,{"111":release})
+        self.assertEqual(source[7:],["2026-12-04", None, None, [1,3]])
+        self.assertEqual([s[4].get("local") if len(s)>4 else None for s in source[6]], [None,"second",None,None,None])
+        self.assertEqual(area["ministry_stop_card_ids"], {"second":"7752655158"})
+        from ministry_route_weekdays import attach_weekdays
+        table = dict(district=source[0], code=source[2], label=source[3], checked="2026-12-04",
+                     rows=[s[:3]+[[1],[],[]] for s in (public[0],public[2])])
+        self.assertEqual(attach_weekdays([source],{"111":table}),1)
+        self.assertEqual(source[6][0][4]["material_days"]["days"]["general"],[1])
+        self.assertEqual(len(source[6][2]),4)
+        self.assertEqual(len(source[6][3]),4)
 
     def test_staging_resume_receipts_dates_and_native_detail_precedence(self):
         with TemporaryDirectory() as temp:
