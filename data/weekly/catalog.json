@@ -763,6 +763,30 @@
     "revised": "2026-09-14",
     "title": "屏東縣全縣門牌檔"
   },
+  "171571": {
+    "checked": "2026-12-04",
+    "license": "1",
+    "resources": [
+      [
+        "CSV",
+        "https://ws.kinmen.gov.tw/001/Upload/0/relfile/0/0/aa363159-f5a2-44b1-aa05-8bcc834e63fe.csv"
+      ],
+      [
+        "CSV",
+        "https://ws.kinmen.gov.tw/001/Upload/0/relfile/0/0/aa363159-f5a2-44b1-aa05-8bcc834e63fe.xlsx"
+      ],
+      [
+        "JSON",
+        "https://ws.kinmen.gov.tw/001/Upload/0/relfile/0/0/aa363159-f5a2-44b1-aa05-8bcc834e63fe.json"
+      ],
+      [
+        "XML",
+        "https://ws.kinmen.gov.tw/001/Upload/0/relfile/0/0/aa363159-f5a2-44b1-aa05-8bcc834e63fe.xml"
+      ]
+    ],
+    "revised": "2026-12-01",
+    "title": "金門縣門牌位置數值資料"
+  },
   "177460": {
     "checked": "2026-12-04",
     "license": "1",
