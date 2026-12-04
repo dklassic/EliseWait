@@ -5,7 +5,7 @@ import { eligible, houseReferenceNote, loadPlaceSnapshot, mappedStopSegments, pi
 import { recentPositions } from "./run-observations.js";
 import { wasteLabel } from "./waste-types.js";
 import { chiayiVisit, watchChiayiVisit } from "./chiayi-live.js";
-import { watchGushanVisit } from "./gushan-live.js";
+import { scopedCityEstimate, watchGushanVisit } from "./gushan-live.js";
 import { watchNewTaipeiVisit } from "./new-taipei-live.js";
 import { taichungVisit, watchTaichungVisit } from "./taichung-live.js";
 import { tainanTrip, watchTainanVisit } from "./tainan-live.js";
@@ -177,10 +177,11 @@ export function showStopPreview(container, guide, area, selection) {
     const reported = guide.daily_routes?.[area.id]?.reported_streams;
     const itemDays = (days || "").split(",").filter(Boolean).map(Number);
     const matches = (r, stream) => eligible(r, date, stream, itemDays, calendar, reported);
-    const pilot = area.arrival_routes?.includes(row.route_id) && !!area.arrivals_source;
     const serviceDay = weekday(date);
     const choices = materials.filter(key => matches(row, key));
     const stream = selection.stream === "garbage" ? "general" : selection.stream || choices[0] || "";
+    const estimateScope = scopedCityEstimate(area.city_estimate_scopes, row, date, stream);
+    const pilot = (estimateScope || area.arrival_routes?.includes(row.route_id)) && !!area.arrivals_source;
     const scheduled = matches(row, stream);
     const chiayi = chiayiVisit(area, row, date, stream);
     const allStops = snapshot.records.filter(r => r.route_id === row.route_id && r.run === row.run)
@@ -358,7 +359,9 @@ export function showStopPreview(container, guide, area, selection) {
     }
     refresh();
     if (onlinePilot) stopLive = watchGushanVisit({stop: row, routeStops: allStops, date, stream,
-      allowedRoutes: area.arrival_routes, allowedStreams: area.arrival_streams?.[row.route_id],
+      allowedRoutes: [...new Set([...(area.arrival_routes || []), ...(area.city_estimate_scopes || []).map(s => s.route)])],
+      cityRoutes: [...new Set([...(area.arrival_routes || []), ...(area.city_estimate_scopes || []).map(s => s.source_route)])],
+      allowedStreams: estimateScope ? [estimateScope.stream] : area.arrival_streams?.[row.route_id], estimateScope,
       gps: guide.live[area.live_source], arrivals: guide.live[area.arrivals_source]}, refresh);
     else if (chiayi && date === today() && scheduled && !notice)
       stopLive = watchChiayiVisit(chiayi, guide.live[area.live_source], refresh);

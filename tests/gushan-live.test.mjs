@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import {test} from "node:test";
-import {gushanView, indexGushanEstimates} from "../crates/trash-web/static/gushan-live.js";
+import {gushanView, indexGushanEstimates, scopedCityEstimate} from "../crates/trash-web/static/gushan-live.js";
 import {routeSignature} from "../crates/trash-web/static/arrival-estimator.js";
 
 const date = "2026-12-04"; // Friday in Taiwan
@@ -68,6 +68,30 @@ test("future dates, unconfirmed weekdays, prior-day responses and expired/plausi
     {now: localTime("16:05:00", "2026-12-05"), selected: {...selection, date: "2026-12-05"}, data: [...garbage, ...recycling]},
     {data: garbage.map(row => ({...row, estime_s: "23:50", estime_e: "23:51"}))},
   ]) assert.equal(view({now, ...changes}).estimate, null);
+});
+
+test("estimate-only visits require a reviewed weekday, exact stop, material, and exclusive published plate", () => {
+  const scope = {route,stream:"recycling",plate:"KEH-6336",weekday:5,visits:[stops[2].id]};
+  const selected = {...selection,stream:"recycling",estimateScope:scope};
+  const trail = [fix(2, "16:10:00", {id:scope.plate})];
+  const valid = view({selected,data:recycling,trail});
+  assert.deepEqual([valid.estimate.start,valid.estimate.end],["16:13","16:15"]);
+  assert.equal(valid.vehicle,null);
+  assert.equal(valid.progress,null);
+  assert.equal(valid.prediction,undefined);
+  assert.equal(scopedCityEstimate([scope],stops[1],date,"recycling"),undefined);
+  assert.equal(scopedCityEstimate([scope],stops[2],"2026-12-08","recycling"),undefined);
+  assert.equal(scopedCityEstimate([scope],stops[2],date,"general"),undefined);
+  assert.equal(scopedCityEstimate([scope],stops[2],date,"recycling"),scope);
+  for (const sample of [
+    {selected:{...selected,stop:stops[1]},data:recycling},
+    {selected:{...selected,stream:"garbage"},data:garbage},
+    {selected:{...selected,date:"2026-12-08"},data:recycling,now:localTime("16:10:00","2026-12-08")},
+    {selected,data:recycling.map(row => ({...row,car_licence:"SUBSTITUTE"}))},
+    {selected,data:[...recycling,{...recycling[2],area:"前鎮區"}]},
+    {selected,data:[...recycling,recycling[2]]},
+    {selected,data:recycling,meta:{started:localTime("15:59:00")}},
+  ]) assert.equal(view({...sample, trail}).estimate,null);
 });
 
 test("a fresh fix on a unique active assignment gives a last position; forward successive visits add remaining count", () => {

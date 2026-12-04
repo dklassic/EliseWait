@@ -24,6 +24,7 @@ import { distance, eligible, houseReferenceNote, loadPlaceSnapshot, mappedStopSe
 import { pickupServices } from "./pickup-services.js";
 import { canReadNewTaipeiRoute, sameReviewedNewTaipeiRun } from "./new-taipei-live.js";
 import { chiayiVisit } from "./chiayi-live.js";
+import { scopedCityEstimate } from "./gushan-live.js";
 import { tainanAssignments } from "./tainan-live.js";
 import { districtsForArea } from "./location-boundaries.js";
 import { clothingBinListRow, clothingBinMarkers } from "./clothing-bins.js";
@@ -542,7 +543,8 @@ function updateList(fit = true) {
     const material = !p.stream || p.stream === "general" ? "garbage" : p.stream;
     const trips = tainanAssignments(p.area, p.date);
     const chiayi = p.area.chiayi_trip && gps.permitted(p.feed) ? p.area.chiayi_trip : null;
-    const ids = [...routes, ...trips.map(trip => trip.route_id)];
+    const estimateScopes = (p.area.city_estimate_scopes || []).filter(scope => scope.stream === material);
+    const ids = [...routes, ...trips.map(trip => trip.route_id), ...estimateScopes.map(scope => scope.route)];
     if (chiayi) ids.push(chiayi.route_id);
     const candidates = new Map(ids.map(id => [id, []]));
     for (const row of p.snap.records) {
@@ -550,6 +552,11 @@ function updateList(fit = true) {
     }
     const serves = row => eligible(row, p.date, material, p.days, p.cal, p.reportedStreams);
     const entries = [];
+    for (const scope of estimateScopes) {
+      const visits = candidates.get(scope.route).filter(row => serves(row) && scopedCityEstimate([scope],row,p.date,material));
+      const visit = nearestScheduledWindow(visits, p.date);
+      if (visit) entries.push(visit);
+    }
     for (const id of routes) {
       const group = candidates.get(id).sort((a, b) => a.sequence - b.sequence);
       const visits = group.filter(serves);

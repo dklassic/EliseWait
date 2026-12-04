@@ -1,0 +1,292 @@
+{
+  "date": "2026-12-04",
+  "through": "2026-12-04T16:13:20.085+08:00",
+  "city_files": [
+    {
+      "file": "kaohsiung-stop-estimates-142313.json",
+      "sha256": "fa28459feb967d13b6782bc09b9e95f51cb5b7d23b03958194d6d67c6f626058",
+      "count": 24022,
+      "received": "2026-12-04T14:23:13.000+08:00"
+    },
+    {
+      "file": "20261204-155304-estimates.json.gz",
+      "sha256": "ab6de375abee458cf3d88eac52498f94b69a2cc3db84eec416a7b6cf1bb2a021",
+      "count": 24022,
+      "received": "2026-12-04T15:53:04.075+08:00"
+    },
+    {
+      "file": "20261204-160304-estimates.json.gz",
+      "sha256": "075d9fda8af1a67af80704f75f663809ebfa69a4f64c72695b174abf2654ef10",
+      "count": 21181,
+      "received": "2026-12-04T16:03:04.124+08:00"
+    },
+    {
+      "file": "20261204-161306-estimates.json.gz",
+      "sha256": "c96f7f67130bb2da55f6c41fc95fef7c441c8c916a214a4bcc0bc6dab668ed72",
+      "count": 21181,
+      "received": "2026-12-04T16:13:06.933+08:00"
+    }
+  ],
+  "fleet_files": 19,
+  "scopes": [
+    {
+      "route": "鼓山區-一-1",
+      "source_route": "鼓山區-一-1",
+      "stream": "garbage",
+      "plate": "KEH-6238",
+      "weekday": 5,
+      "visits": [
+        "gushan-966f48dd8f61ff627e23",
+        "gushan-d8488b6ea5c1828b2d92",
+        "gushan-07961dc893eb9e0e522f",
+        "gushan-439cd717cdeb7d05ab7f",
+        "gushan-75f5a72a735e7e6a9b6c",
+        "gushan-065773da54fe86b2194e"
+      ],
+      "city_windows": {
+        "gushan-966f48dd8f61ff627e23": [
+          [
+            "16:04",
+            "16:06"
+          ],
+          [
+            "16:04",
+            "16:06"
+          ],
+          [
+            "16:01",
+            "16:03"
+          ],
+          [
+            "16:04",
+            "16:06"
+          ]
+        ],
+        "gushan-d8488b6ea5c1828b2d92": [
+          [
+            "16:08",
+            "16:10"
+          ],
+          [
+            "16:08",
+            "16:10"
+          ],
+          [
+            "16:05",
+            "16:07"
+          ],
+          [
+            "16:08",
+            "16:10"
+          ]
+        ],
+        "gushan-07961dc893eb9e0e522f": [
+          [
+            "16:18",
+            "16:20"
+          ],
+          [
+            "16:18",
+            "16:20"
+          ],
+          [
+            "16:15",
+            "16:17"
+          ],
+          [
+            "16:18",
+            "16:20"
+          ]
+        ],
+        "gushan-439cd717cdeb7d05ab7f": [
+          [
+            "16:21",
+            "16:23"
+          ],
+          [
+            "16:21",
+            "16:23"
+          ],
+          [
+            "16:18",
+            "16:20"
+          ],
+          [
+            "16:21",
+            "16:23"
+          ]
+        ],
+        "gushan-75f5a72a735e7e6a9b6c": [
+          [
+            "16:28",
+            "16:30"
+          ],
+          [
+            "16:28",
+            "16:30"
+          ],
+          [
+            "16:25",
+            "16:27"
+          ],
+          [
+            "16:28",
+            "16:30"
+          ]
+        ],
+        "gushan-065773da54fe86b2194e": [
+          [
+            "16:38",
+            "16:39"
+          ],
+          [
+            "16:38",
+            "16:39"
+          ],
+          [
+            "16:35",
+            "16:36"
+          ],
+          [
+            "16:38",
+            "16:39"
+          ]
+        ]
+      },
+      "service_files": [
+        "20261204-160304-estimates.json.gz",
+        "20261204-161306-estimates.json.gz"
+      ],
+      "anchors": [
+        {
+          "stop": "gushan-966f48dd8f61ff627e23",
+          "address": "青海路、美術南二路口(青海路291號)",
+          "window": [
+            "16:04",
+            "16:06"
+          ],
+          "city_window": [
+            "16:01",
+            "16:03"
+          ],
+          "device_time": "2026-12-04T16:04:49.000+08:00",
+          "receipt": "2026-12-04T16:05:12.224+08:00",
+          "lat": 22.65127,
+          "lon": 120.28467,
+          "city_file": "20261204-160304-estimates.json.gz",
+          "distance_m": 26.5,
+          "file": "20261204-160512-observations.json.gz",
+          "sha256": "18a8b037c8bb7fafe8ca526b911c29dfd599ce00654450b4fcec3d8c2ce13f23"
+        },
+        {
+          "stop": "gushan-966f48dd8f61ff627e23",
+          "address": "青海路、美術南二路口(青海路291號)",
+          "window": [
+            "16:04",
+            "16:06"
+          ],
+          "city_window": [
+            "16:01",
+            "16:03"
+          ],
+          "device_time": "2026-12-04T16:05:49.000+08:00",
+          "receipt": "2026-12-04T16:06:13.163+08:00",
+          "lat": 22.65127,
+          "lon": 120.28467,
+          "city_file": "20261204-160304-estimates.json.gz",
+          "distance_m": 26.5,
+          "file": "20261204-160613-observations.json.gz",
+          "sha256": "49f5203f9232a88e20ba9fdf4a5e91c452f6778e030e327bdcf718628d6610b4"
+        }
+      ]
+    }
+  ],
+  "weekday_sources": {
+    "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6971471539&ddsPageID=LINEINFO": {
+      "ministry_route": "E80420001",
+      "ministry_plate": "KEH6238(備用車號:)",
+      "file": "6971471539.html",
+      "sha256": "5508690f78151c26be541fc060feb3a2d531e40c266c4cfe37b84759a99b9e9a",
+      "visits": [
+        {
+          "id": "gushan-966f48dd8f61ff627e23",
+          "sequence": 1,
+          "address": "青海路291號(青海路、美術南二路口)",
+          "time": "16:04",
+          "days": [
+            1,
+            2,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "id": "gushan-d8488b6ea5c1828b2d92",
+          "sequence": 2,
+          "address": "青海路1號(青海路、中華一路口民進黨部)前",
+          "time": "16:08",
+          "days": [
+            1,
+            2,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "id": "gushan-07961dc893eb9e0e522f",
+          "sequence": 4,
+          "address": "大順一路1009號(大順一路1011巷口)",
+          "time": "16:18",
+          "days": [
+            1,
+            2,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "id": "gushan-439cd717cdeb7d05ab7f",
+          "sequence": 5,
+          "address": "龍德路253號(埃及大樓)前",
+          "time": "16:21",
+          "days": [
+            1,
+            2,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "id": "gushan-75f5a72a735e7e6a9b6c",
+          "sequence": 7,
+          "address": "龍德路21號(龍德路、博愛一路口)",
+          "time": "16:28",
+          "days": [
+            1,
+            2,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "id": "gushan-065773da54fe86b2194e",
+          "sequence": 10,
+          "address": "大順一路123號前",
+          "time": "16:38",
+          "days": [
+            1,
+            2,
+            4,
+            5,
+            6
+          ]
+        }
+      ]
+    }
+  }
+}

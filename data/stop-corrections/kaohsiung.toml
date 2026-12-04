@@ -362,3 +362,59 @@ stream = "food"
 days = [1, 2, 3, 4, 5, 6, 7]
 source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6471148980&ddsPageID=LINEINFO"
 verified_from = 2026-12-04
+
+# General-waste dates from the individually matched Ministry pickup rows.
+
+[[stop]]
+id = "gushan-966f48dd8f61ff627e23"
+addr = "青海路、美術南二路口(青海路291號)"
+time = "16:04"
+stream = "garbage"
+days = [1, 2, 4, 5, 6]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6971471539&ddsPageID=LINEINFO"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "gushan-d8488b6ea5c1828b2d92"
+addr = "青海路、中華一路口(民進黨部)(青海路1號)前"
+time = "16:08"
+stream = "garbage"
+days = [1, 2, 4, 5, 6]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6971471539&ddsPageID=LINEINFO"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "gushan-07961dc893eb9e0e522f"
+addr = "大順一路1011巷口(大順一路1009號)"
+time = "16:18"
+stream = "garbage"
+days = [1, 2, 4, 5, 6]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6971471539&ddsPageID=LINEINFO"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "gushan-439cd717cdeb7d05ab7f"
+addr = "龍德路253號(埃及大樓)前"
+time = "16:21"
+stream = "garbage"
+days = [1, 2, 4, 5, 6]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6971471539&ddsPageID=LINEINFO"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "gushan-75f5a72a735e7e6a9b6c"
+addr = "龍德路、博愛一路口(龍德路21號)"
+time = "16:28"
+stream = "garbage"
+days = [1, 2, 4, 5, 6]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6971471539&ddsPageID=LINEINFO"
+verified_from = 2026-12-04
+
+[[stop]]
+id = "gushan-065773da54fe86b2194e"
+addr = "大順一路123號前"
+time = "16:38"
+stream = "garbage"
+days = [1, 2, 4, 5, 6]
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?dbid=6971471539&ddsPageID=LINEINFO"
+verified_from = 2026-12-04

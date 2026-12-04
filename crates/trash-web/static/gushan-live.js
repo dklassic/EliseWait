@@ -70,14 +70,39 @@ function allowedDay(stop, date, stream) {
   return Array.isArray(days) && days.includes(weekday(date));
 }
 
+export function scopedCityEstimate(scopes, stop, date, stream) {
+  const material = stream === "general" ? "garbage" : stream;
+  return scopes?.find(scope => scope.route === stop.route_id && scope.stream === material &&
+    (!scope.reviewed_on || date >= scope.reviewed_on) && scope.weekday === weekday(date) &&
+    allowedDay(stop, date, material) && scope.visits.includes(stop.id));
+}
+
+// A reviewed city window can be displayed independently of vehicle tracking.
+// Keep the entire forecast inside one citywide assignment for the reviewed plate.
+export function exclusiveCityWindow(stop, stream, city, plate) {
+  const target = reportedGushanVisit(stop, stream, city);
+  if (!plate || target?.plate !== plate || !target.validEstimate) return false;
+  const start = clock(target.start), end = clock(target.end);
+  if (start < clock(stop.time) - 60 || end > clock(stop.end_time) + 60) return false;
+  return soleCityAssignmentDuring(stop, stream, city, plate, start, end);
+}
+
+export function soleCityAssignmentDuring(stop, stream, city, plate, start, end) {
+  const run = runKey(stop, stream), spans = city.assignments.get(plate);
+  const own = spans?.get(run);
+  return !!own && start >= own.start && end < own.end + 1 &&
+    [...spans].every(([id, other]) => id === run || end < other.start - 2 || start > other.end + 2);
+}
+
 function previewPeriod(selection) {
   const {stop, date, routeStops, stream, allowedRoutes} = selection;
   if (!stop || !allowedRoutes?.includes(stop.route_id) ||
       !(selection.allowedStreams || ["garbage", "recycling"]).includes(stream) ||
       !allowedDay(stop, date, stream)) return false;
   if (!routeStops.length || !routeStops.some(row => row.id === stop.id)) return false;
+  if (selection.estimateScope && !scopedCityEstimate([selection.estimateScope], stop, date, stream)) return false;
   // A register without published sequence only supports the selected stop’s service period.
-  const ordered = stop.route_order_known !== false && stop.route_complete !== false;
+  const ordered = !selection.estimateScope && stop.route_order_known !== false && stop.route_complete !== false;
   const first = ordered ? routeStops[0] : stop, last = ordered ? routeStops.at(-1) : stop;
   return [timeOn(date, first.time) - 60 * minute, timeOn(date, last.end_time) + 30 * minute];
 }
@@ -221,11 +246,14 @@ export function gushanView(selection, estimates, vehicles, trail, now, models = 
   if (target === null || selection.routeStops.filter(row => staticKey(row) === staticKey(stop)).length !== 1)
     return noLive("ambiguous");
   if (!target?.plate) return noLive("unassigned");
+  if (selection.estimateScope && !exclusiveCityWindow(stop, stream, city, selection.estimateScope.plate))
+    return noLive("scheduled");
   const result = noLive("ok");
   const start = timeOn(date, target.start), end = timeOn(date, target.end);
   if (target.validEstimate && start >= timeOn(date, stop.time) - 60 * minute &&
       end <= timeOn(date, stop.end_time) + 60 * minute && end + minute > now)
     result.estimate = {start: target.start, end: target.end, received: estimates.received, undated: true};
+  if (selection.estimateScope) return result.estimate ? result : noLive("scheduled");
   if (["ok", "loading"].includes(vehicles.status) && vehicles.rows?.some(fix => fix.id === target.plate)) {
     const ordered = stop.route_order_known !== false && stop.route_complete !== false;
     if (!ordered)
@@ -281,7 +309,7 @@ export function watchGushanVisit(options, onUpdate) {
     return () => {};
   }
   // The city returns the entire 5.5 MB arrival file even for one selected stop.
-  arrivalPoller ??= createPoller(window, {decode: payload => indexGushanEstimates(payload, selection.allowedRoutes),
+  arrivalPoller ??= createPoller(window, {decode: payload => indexGushanEstimates(payload, selection.cityRoutes || selection.allowedRoutes),
     supported: estimateAdapters, timeoutMs:60_000});
   let estimates = {}, vehicles = {}, trail = [], observe = gushanObservationHistory();
   let subscribed = false, closed = false, timer;
@@ -289,11 +317,11 @@ export function watchGushanVisit(options, onUpdate) {
     if (!closed) onUpdate(gushanView(selection, estimates, vehicles, trail, Date.now()));
   }
   function update() {
-    trail = observe(selection, estimates, vehicles, Date.now());
+    if (!selection.estimateScope) trail = observe(selection, estimates, vehicles, Date.now());
     render();
   }
   function unsubscribe() {
-    if (subscribed) { arrivalPoller.pause(); if (gps?.adapter === "kaohsiung_positions") pause(); }
+    if (subscribed) { arrivalPoller.pause(); if (!selection.estimateScope && gps?.adapter === "kaohsiung_positions") pause(); }
     subscribed = false;
     trail = [];
     observe = gushanObservationHistory();
@@ -308,7 +336,7 @@ export function watchGushanVisit(options, onUpdate) {
       if (!subscribed) {
         subscribed = true;
         arrivalPoller.attach(arrivals, next => { estimates = next; update(); });
-        if (gps?.adapter === "kaohsiung_positions") attach(gps, next => { vehicles = next; update(); });
+        if (!selection.estimateScope && gps?.adapter === "kaohsiung_positions") attach(gps, next => { vehicles = next; update(); });
       }
       render();
     } else {

@@ -1,5 +1,5 @@
 """Assemble static metadata and a versioned offline manifest. Requires Python 3.11+."""
-from collections import defaultdict
+from collections import Counter, defaultdict
 from datetime import date
 import fcntl
 import hashlib
@@ -245,6 +245,7 @@ for area in areas:
             area.pop("arrivals_source")
             area.pop("arrival_routes", None)
             area.pop("arrival_streams", None)
+            area.pop("city_estimate_review", None)
         else:
             routes = area.get("arrival_routes", [])
             streams = area.get("arrival_streams", {})
@@ -267,6 +268,29 @@ for area in areas:
         snapshot = json.loads((output / (area["schedule_source"] + ".json")).read_text())
         if "street_shapes" in snapshot or "street_shape_schedule_sha256" in snapshot:
             raise ValueError("Street route references must come from reviewed shape publications")
+        if review_name := area.pop("city_estimate_review", None):
+            if review_name != area["id"] or "arrivals_source" not in area:
+                raise ValueError(f"Invalid city estimate review for {area['id']}")
+            review = json.loads((Path("data/stop-estimate-reviews") / (review_name + ".json")).read_text())
+            stops = {row["id"]: row for row in snapshot["records"]}
+            visit_fields = ("district", "responsibility", "run", "village", "addr", "time", "end_time")
+            keys = {row["id"]: tuple(row.get(k) for k in visit_fields) for row in stops.values()}
+            key_counts = Counter(keys.values())
+            reviewed_day = date.fromisoformat(review["date"]).isoweekday() % 7
+            seen = set()
+            for scope in review["scopes"]:
+                ids, stream = scope["visits"], scope["stream"]
+                if (not ids or not scope["plate"] or scope["weekday"] != reviewed_day or
+                        stream not in {"garbage", "recycling"} or scope["route"] in area.get("arrival_routes", []) or
+                        len(ids) != len(set(ids)) or any((visit, stream) in seen or visit not in stops or
+                        key_counts[keys[visit]] != 1 or stops[visit]["route_id"] != scope["route"] or "-".join(stops[visit].get(k, "") for k in
+                        ("district", "responsibility", "run")) != scope["source_route"] or reviewed_day not in
+                        stops[visit].get("days", {}).get(stream, []) for visit in ids) or
+                        not scope["anchors"] or any(a["stop"] not in ids for a in scope["anchors"])):
+                    raise ValueError(f"Invalid city estimate visits on {scope['route']}")
+                seen.update((visit, stream) for visit in ids)
+            area["city_estimate_scopes"] = [{key: scope[key] for key in ("route", "source_route", "stream", "plate", "weekday", "visits")}
+                                            | {"reviewed_on": review["date"]} for scope in review["scopes"]]
         enabled_routes = set(area.get("arrival_routes", [])) | set(area.get("route_relay", {}).get("routes", []))
         if enabled_routes - {row["route_id"] for row in snapshot["records"]}:
             raise ValueError(f"Unknown tracking route in {area['id']}")

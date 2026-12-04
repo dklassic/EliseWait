@@ -33,7 +33,7 @@ test("published report covers all municipal authorities and agrees with release 
   assert.deepEqual(period.cleanbus, guide.cleanbus);
   assert.equal(period.totals.scheduled_visits,period.areas.reduce((n,a)=>n+a.schedule.visits,0));
 });
-test("source windows, qualified route patterns, fleet samples and independent observations have distinct units", () => {
+test("source windows, qualified route patterns, fleet samples and independent observations have distinct units", async () => {
   assert.equal(taichung.schedule.route_ids,0);
   assert.equal(taichung.capabilities.stop_gps.route_ids,0);
   assert.equal(taichung.capabilities.ordered_progress.visits,0);
@@ -44,6 +44,15 @@ test("source windows, qualified route patterns, fleet samples and independent ob
   assert.ok(fixed.modes.city_estimate.visits && fixed.modes.stop_gps.visits);
   assert.equal(fixed.modes.ordered_progress,undefined);
   assert.ok(kaohsiung.scopes.find(s=>s.route==="鼓山區-三-1").modes.ordered_progress.visits);
+  const estimates = await json("data/stop-estimate-reviews/kaohsiung.json");
+  assert.ok(estimates.scopes.length);
+  for (const sameRun of Map.groupBy(estimates.scopes, s => JSON.stringify([s.route,s.stream])).values()) {
+    const {route,stream} = sameRun[0];
+    const approved = new Set(sameRun.flatMap(s => s.visits));
+    const scope = kaohsiung.scopes.find(s => s.route === route && s.stream === stream);
+    assert.deepEqual(scope.modes,{city_estimate:{visits:approved.size,weekdays:[5]}});
+    for (const review of sameRun) assert.ok(review.anchors.every(a => approved.has(a.stop) && a.distance_m <= 45));
+  }
   const nt = areas.get("new-taipei");
   assert.equal(nt.fleet.in_app_fleet_map,false);
   assert.equal(nt.fleet.route_scoped_relay,true);
