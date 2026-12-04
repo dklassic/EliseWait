@@ -352,6 +352,19 @@ for area in areas:
             # The Ministry assignment is on the timetable page and can change independently of the printed stops.
             if snapshot["resources"].get(run["route_id"], {}).get("sha256") == run["schedule_resource_sha256"]:
                 area["chiayi_street_trip"] = run
+        if status := area.get("official_stop_status"):
+            stops = {row["id"]: row for row in snapshot["records"]}
+            verified = []
+            for ref in status["stops"]:
+                if (area["id"] != "hsinchu-city" or not re.fullmatch(
+                        r"https://7966\.hccg\.gov\.tw/WEB/cleanPoint\.html\?lat=24\.\d+&lon=12[01]\.\d+&key=\d+_\d+_\d+", ref["url"])
+                        or not ref["url"].endswith("_" + str(ref["sequence"]))):
+                    raise ValueError("Invalid Hsinchu municipal stop card")
+                row = stops.get(ref["id"], {})
+                if row.get("timetable_source_url") == status["source_url"] and all(
+                        row.get(k) == value for k, value in ref.items() if k != "url"):
+                    verified.append(ref)
+            status["stops"] = verified
         if pickers := area.get("official_stop_pickers"):
             stops = {row["id"]: row for row in snapshot["records"]}
             seen_picker_visits = set()

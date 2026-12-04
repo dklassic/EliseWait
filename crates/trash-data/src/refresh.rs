@@ -114,7 +114,7 @@ fn has_house_numbers(s: &Source) -> bool {
 fn locate(s: &Source, rows: &mut [Value]) -> Result<()> {
     match s.adapter.as_str() {
         "taichung_schedule" => crate::taichung_stops::apply_house_numbers(rows),
-        "hsinchu_city_schedule" => crate::house_numbers::apply(rows, crate::house_numbers::HSINCHU),
+        "hsinchu_city_schedule" => crate::hsinchu_city_stops::apply_published_visits(rows),
         "ministry_reviewed_schedule" if s.id == "chiayi-city-reviewed-stop-schedule" => {
             crate::house_numbers::apply_chiayi(rows)
         }

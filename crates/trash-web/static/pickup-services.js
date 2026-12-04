@@ -50,6 +50,20 @@ export function taoyuanStopPicker(area, row, stream, date, currentDate) {
   return `<div data-taoyuan-stop-picker><a class="button" href="${url(area.tracker_url)}">${t("開啟桃園垃圾車即時動態", "Open Taoyuan’s live truck tracker")} ↗</a><p class="meta">${esc(instructions)}</p></div>`;
 }
 
+export function hsinchuStopStatus(area, row, stream, date, currentDate) {
+  const status = area.official_stop_status;
+  if (area.id !== "hsinchu-city" || stream !== "general" || date !== currentDate || !status ||
+      date < status.reviewed || date > status.review_through || row.timetable_source_url !== status.source_url ||
+      !row.days?.garbage?.includes(weekday(date))) return "";
+  const stop = status.stops.find(ref => ref.id === row.id && ref.route_id === row.route_id && ref.route === row.route &&
+    ref.addr === row.addr && ref.time === row.time && ref.end_time === row.end_time && ref.sequence === row.sequence &&
+    ref.district === row.district && ref.scheduled_plate === row.scheduled_plate);
+  if (!stop) return "";
+  return `<div data-hsinchu-stop-status><a class="button" href="${url(stop.url)}">${t("在新竹市即時地圖查看本站", "Open this stop on Hsinchu City’s live map")} ↗</a><p class="meta">${esc(t(
+    `市府地圖會選取「${row.addr}」。開啟站點卡可查看預估時間、車輛位置及行經路線。`,
+    `The city map selects “${row.addr}”. Its stop card shows the city’s estimate, vehicle location and route when available.`))}</p></div>`;
+}
+
 export function keelungRouteStatus(area, row, stream, date, currentDate) {
   if (area.id !== "keelung" || stream !== "general" || date !== currentDate ||
       !row.days?.garbage?.includes(weekday(date))) return "";

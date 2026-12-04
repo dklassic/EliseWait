@@ -2,8 +2,8 @@ use crate::adapters::{hash, Import};
 use anyhow::{ensure, Context, Result};
 use chrono::NaiveTime;
 use serde::Deserialize;
-use serde_json::json;
-use std::collections::BTreeSet;
+use serde_json::{json, Value};
+use std::collections::{BTreeMap, BTreeSet};
 
 #[derive(Deserialize)]
 struct Stop {
@@ -140,15 +140,112 @@ pub fn normalize(bytes: &[u8], out: &mut Import) -> Result<()> {
         }
         out.records.push(row);
     }
-    crate::house_numbers::apply(
-        &mut out.records[start_index..],
-        crate::house_numbers::HSINCHU,
-    )
+    apply_published_visits(&mut out.records[start_index..])
+}
+
+#[derive(Deserialize)]
+struct VisitEdition {
+    reviewed: String,
+    source_url: String,
+    visits: BTreeMap<String, VisitDetails>,
+}
+
+#[derive(Deserialize)]
+struct VisitDetails {
+    start: String,
+    end: String,
+    district: String,
+    garbage: Vec<u8>,
+    recycling: Vec<u8>,
+}
+
+pub fn apply_published_visits(rows: &mut [Value]) -> Result<()> {
+    crate::house_numbers::apply(rows, crate::house_numbers::HSINCHU)?;
+    let edition: VisitEdition = serde_json::from_str(include_str!(
+        "../../../data/stop-timetables/hsinchu-city.json"
+    ))?;
+    for row in rows {
+        crate::stop_updates::restore_source_days(row)?;
+        let fields = row.as_object_mut().context("invalid stop")?;
+        fields.remove("timetable_source_url");
+        if fields
+            .get("days")
+            .and_then(Value::as_object)
+            .is_some_and(|days| days.is_empty())
+        {
+            fields.remove("days");
+        }
+        // Our stable id includes route, shift, printed address and sequence.
+        let Some(details) = row["id"].as_str().and_then(|id| edition.visits.get(id)) else {
+            continue;
+        };
+        if row["time"] != details.start || row["end_time"] != details.end {
+            continue;
+        }
+        if !details.district.is_empty() {
+            if row["lat"].is_number() && row["district"] != details.district {
+                // The geocoded house and the source's cleaning district disagree.
+                row["lat"] = Value::Null;
+                row["lon"] = Value::Null;
+                for key in [
+                    "village",
+                    "point_basis",
+                    "point_source_url",
+                    "house_reference",
+                ] {
+                    row.as_object_mut().context("invalid stop")?.remove(key);
+                }
+            }
+            row["district"] = json!(details.district);
+        }
+        row["timetable_source_url"] = json!(edition.source_url);
+        if row["addr"]
+            .as_str()
+            .unwrap_or_default()
+            .contains("國定假日停收")
+            || row["note"].is_string()
+        {
+            continue;
+        }
+        for (material, published) in [
+            ("garbage", &details.garbage),
+            ("recycling", &details.recycling),
+        ] {
+            // Retain explicit narrower weekday restrictions from either city publication.
+            let existing: Option<Vec<u8>> = serde_json::from_value(row["days"][material].clone())?;
+            let days: Vec<_> = published
+                .iter()
+                .copied()
+                .filter(|day| existing.as_ref().is_none_or(|known| known.contains(day)))
+                .collect();
+            if existing.as_ref() != Some(&days) {
+                row["days_correction"][material] = json!({"original_days":existing,
+                    "verified_from":edition.reviewed, "source_url":edition.source_url});
+                row["days"][material] = json!(days);
+            }
+        }
+    }
+    Ok(())
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn revised_window_withdraws_the_link_and_restores_original_weekdays() {
+        let row = json!({"id":"hsinchu-5243073f4f29a56c70b6","addr":"八德路236號",
+            "time":"19:10","end_time":"19:25","days":{"recycling":[2,4,6]}});
+        let mut rows = vec![row];
+        apply_published_visits(&mut rows).unwrap();
+        assert_eq!(rows[0]["days"]["garbage"], json!([1, 2, 4, 5, 6]));
+        assert_eq!(rows[0]["district"], "東區");
+        rows[0]["time"] = "19:11".into();
+        apply_published_visits(&mut rows).unwrap();
+        assert_eq!(rows[0]["days"], json!({"recycling":[2,4,6]}));
+        assert!(rows[0].get("timetable_source_url").is_none());
+        assert_eq!(rows[0]["district"], "");
+    }
+
     #[test]
     fn distinguishes_shift_and_address_weekdays() {
         assert_eq!(

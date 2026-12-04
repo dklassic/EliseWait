@@ -1,5 +1,5 @@
 import { areaName, esc, exception, icon, local, route, t, today, url, weekday, weekdayLabel } from "./common.js";
-import { keelungRouteStatus, yilanRouteStatus, pickupTrackerLinks, taoyuanStopPicker } from "./pickup-services.js";
+import { hsinchuStopStatus, keelungRouteStatus, yilanRouteStatus, pickupTrackerLinks, taoyuanStopPicker } from "./pickup-services.js";
 import { districtCalendar } from "./collection-days.js";
 import { bindPickupShare, eligible, houseReferenceNote, loadPlaceSnapshot, mappedStopSegments, pickupUrl, relativeWindow, timetableMinute, timetableQualifier, walkingDirections } from "./stop-schedules.js";
 import { ministryStopCard, showMinistryStop } from "./ministry-stop.js";
@@ -249,7 +249,8 @@ export function showStopPreview(container, guide, area, selection) {
       `<strong>${esc(schedule)}</strong>${scheduled && row.time_basis !== "departure" ? relativeClock(timedVisit.time, timedVisit.end_time, "schedule") : ""}${available ? `<small>${available}</small>` : ""}`}</div>`;
     const currentDate = today();
     const operatorStatus = scheduled && !notice ? (taoyuanStopPicker(area, row, stream, date, currentDate) ||
-      keelungRouteStatus(area, row, stream, date, currentDate) || yilanRouteStatus(area, row, stream, date, currentDate)) : "";
+      keelungRouteStatus(area, row, stream, date, currentDate) || yilanRouteStatus(area, row, stream, date, currentDate) ||
+      hsinchuStopStatus(area, row, stream, date, currentDate)) : "";
     const options = choices.map(key => `<a class="button" href="${esc(pickupUrl(area.id, row, date, key, days))}" ${key === stream ? 'aria-current="true"' : ""}>${wasteLabel(key)}</a>`).join("");
     const sources = new Map([[snapshot.catalog, snapshot.title || t("站點班表", "Stop timetable")]]);
     if (chiayi?.street) sources.set(chiayi.trip.sources[1], t("國華街門牌位置", "House numbers along Guohua Street"));
@@ -257,6 +258,7 @@ export function showStopPreview(container, guide, area, selection) {
     if (row.point_source_url) sources.set(row.point_source_url, row.point_basis === "road_intersection"
       ? t("國土測繪中心路口坐標", "National Land Surveying and Mapping Center intersection coordinates") : row.point_basis === "operator_stop"
       ? t("市府清運點地圖", "City pickup point map") : t("政府門牌坐標", "Official house-number coordinates"));
+    if (row.timetable_source_url) sources.set(row.timetable_source_url, t("新竹市環保局清運班表", "Hsinchu EPB pickup timetable"));
     if (row.departure_source_url) sources.set(row.departure_source_url, t("鄉公所駛離時間公告", "Township departure notice"));
     if (row.window_source_url) sources.set(row.window_source_url, t("清潔隊收運時段", "Local collection team’s pickup window"));
     if (row.window_dataset_url) sources.set(row.window_dataset_url, t("縣府收運開放資料", "County open timetable data"));

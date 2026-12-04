@@ -50,6 +50,9 @@ def source_uses(data, catalog):
     for area in areas:
         citations(area.get("assigned_trips", area.get("assigned_trip")), area["id"], "calendars")
         citations(area.get("chiayi_trip"), area["id"], "calendars")
+        if stop_status := area.get("official_stop_status"):
+            add(stop_status["source_url"], area["id"], "calendars")
+            add(stop_status["license_url"], area["id"], "calendars")
         for service in area.get("official_status_routes", []):
             add(service.get("url", area["tracker_url"]), area["id"], "directory")
             add(service["source_url"], area["id"], "calendars")

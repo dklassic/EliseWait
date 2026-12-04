@@ -6019,3 +6019,15 @@ title = "羅東鎮G26520011 路線十一(公正集祥開明)清運班表"
 publisher = "環境部環境管理署、宜蘭縣羅東鎮公所"
 app_updated = 2026-12-04
 app_checked = 2026-12-04
+
+[[source]]
+url = "https://7966.hccg.gov.tw/WEB/schedule.html?_f=web"
+title = "新竹市環境保護局 · 清運班表全市匯出與站點定位"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://www.hccepb.gov.tw/about-open.php"
+title = "新竹市環境保護局 · 政府網站資料開放宣告"
+app_updated = 2026-12-04
+app_checked = 2026-12-04

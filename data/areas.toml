@@ -361,6 +361,36 @@ schedule_source = "hsinchu-city-stop-schedule"
 bins = false
 live = false
 
+[area.official_stop_status]
+source_url = "https://7966.hccg.gov.tw/WEB/schedule.html?_f=web"
+license_url = "https://www.hccepb.gov.tw/about-open.php"
+reviewed = 2026-12-04
+review_through = 2027-01-03
+
+[[area.official_stop_status.stops]]
+id = "hsinchu-5243073f4f29a56c70b6"
+addr = "八德路236號"
+district = "東區"
+route_id = "hsinchu-873d02b91781721ab234"
+route = "2-2光復東勢街(主、晚上)"
+scheduled_plate = "KEU-5673"
+sequence = 26
+time = "19:10"
+end_time = "19:25"
+url = "https://7966.hccg.gov.tw/WEB/cleanPoint.html?lat=24.80306&lon=120.9861&key=144_126_26"
+
+[[area.official_stop_status.stops]]
+id = "hsinchu-b10a7a754cee11554120"
+addr = "中山路314號"
+district = "北區"
+route_id = "hsinchu-d70e7280dc6c491041c0"
+route = "3-1水田中正路(主、晚上)"
+scheduled_plate = "KEP-2019"
+sequence = 16
+time = "18:50"
+end_time = "18:51"
+url = "https://7966.hccg.gov.tw/WEB/cleanPoint.html?lat=24.80174&lon=120.961&key=104_1892_16"
+
 [[area]]
 id = "chiayi-city"
 clothing_bins_source = "chiayi-city-clothing-bins"

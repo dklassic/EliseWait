@@ -35,6 +35,25 @@ struct Visit {
     end_time: String,
 }
 
+pub fn restore_source_days(row: &mut Value) -> Result<()> {
+    if let Some(prior) = row
+        .as_object_mut()
+        .context("invalid stop")?
+        .remove("days_correction")
+    {
+        for (stream, correction) in prior.as_object().context("invalid stop correction")? {
+            if correction["original_days"].is_null() {
+                if let Some(days) = row["days"].as_object_mut() {
+                    days.remove(stream);
+                }
+            } else {
+                row["days"][stream] = correction["original_days"].clone();
+            }
+        }
+    }
+    Ok(())
+}
+
 // Keep the reported values so a 304 response and a fresh download apply the same edits.
 pub fn apply(records: &mut [Value], path: &Path) -> Result<()> {
     let mut updates = BTreeMap::new();
@@ -72,21 +91,7 @@ pub fn apply(records: &mut [Value], path: &Path) -> Result<()> {
         }
     }
     for row in records {
-        if let Some(prior) = row
-            .as_object_mut()
-            .context("invalid stop")?
-            .remove("days_correction")
-        {
-            for (stream, correction) in prior.as_object().context("invalid stop correction")? {
-                if correction["original_days"].is_null() {
-                    if let Some(days) = row["days"].as_object_mut() {
-                        days.remove(stream);
-                    }
-                } else {
-                    row["days"][stream] = correction["original_days"].clone();
-                }
-            }
-        }
+        restore_source_days(row)?;
         let Some(changes) = updates.remove(row["id"].as_str().context("missing stop id")?) else {
             continue;
         };
