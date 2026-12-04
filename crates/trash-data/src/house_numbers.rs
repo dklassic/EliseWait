@@ -4,6 +4,8 @@ use serde_json::{json, Value};
 use std::collections::BTreeMap;
 
 pub const HSINCHU: &str = include_str!("../../../data/stop-locations/hsinchu-city.json");
+pub const PINGTUNG: &str = include_str!("../../../data/stop-locations/pingtung.json");
+pub const MIAOLI: &str = include_str!("../../../data/stop-locations/miaoli.json");
 pub const KINMEN: &str = include_str!("../../../data/stop-locations/kinmen.json");
 pub const CHIAYI: &str = include_str!("../../../data/stop-locations/chiayi-city.json");
 

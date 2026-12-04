@@ -17,6 +17,7 @@ from urllib.parse import unquote, urlsplit
 from zipfile import ZipFile
 
 from weekly_kinmen import refresh as kinmen_addresses
+from western_house_numbers import COUNTIES
 from weekly_csv import fetch_csv
 from weekly_io import (ROOT, TAIWAN, catalogue, checked_url, digest, distributions, download, json_bytes,
                        preserve_on_error, read_json, stamp, write)
@@ -238,7 +239,77 @@ def boundaries(tmp):
             "detail":f"Rebuilt 368 township boundaries from {layer}."}
 
 
+MIAOLI_EDITION = re.compile(r"苗栗縣迄(\d{3})年(\d{1,2})月(\d{1,2})日門牌點位維護系統門牌座標資料")
+
+
+def miaoli_edition(title):
+    match = MIAOLI_EDITION.fullmatch(title)
+    return date(int(match[1]) + 1911, int(match[2]), int(match[3])) if match else None
+
+
+def latest_miaoli_dataset(index, today):
+    # Each half-year is a separate dataset ID. Check the national directory when
+    # a succeeding half-year has ended; within one edition use its small metadata API.
+    current = date.fromisoformat(index["edition"])
+    last_period = date(today.year, 6, 30) if today >= date(today.year, 6, 30) else date(today.year - 1, 12, 31)
+    if today.month == 12 and today.day == 31:
+        last_period = today
+    current_id = int(index["catalog"].rsplit("/", 1)[1])
+    if current >= last_period:
+        return current_id
+    content = download("https://data.gov.tw/datasets/export/csv", {"data.gov.tw"}, 128 << 20)
+    editions = {}
+    for row in csv.DictReader(io.StringIO(content.decode("utf-8-sig"))):
+        when = miaoli_edition(row["資料集名稱"])
+        if not when or when > today:
+            continue
+        if when in editions:
+            raise ValueError("Duplicate Miaoli address-register edition")
+        editions[when] = int(row["資料集識別碼"])
+    if not editions or max(editions) < current or (current in editions and editions[current] != current_id):
+        raise ValueError("Cannot reconcile the latest Miaoli edition with the published register")
+    return editions[max(editions)]
+
+
+def western_address_register(tmp, area):
+    county = COUNTIES[area]
+    index = DATA / f"stop-locations/{area}.json"
+    old = read_json(index)
+    today = datetime.now(TAIWAN).date()
+    dataset = latest_miaoli_dataset(old, today) if area == "miaoli" else county["dataset"]
+    meta = catalogue(dataset)
+    edition = miaoli_edition(meta["title"]) if area == "miaoli" else date.fromisoformat(meta["modifiedDate"][:10])
+    if (meta.get("publisherOID") != county["oid"] or not meta["title"].startswith(county["name"])
+            or not edition or not date.fromisoformat(old["edition"]) <= edition <= today):
+        raise ValueError("Unexpected publisher, title or edition in the western county address register")
+    entry = single(distributions(meta, "CSV"), "county address CSV")
+    url = entry["resourceDownloadUrl"]
+    content = download(url, {county["host"]}, 48 << 20)
+    info = {"resource": url, "sha256": digest(content), "dataset": dataset, "edition": str(edition),
+            "title": meta["title"], "published": meta["publishedDate"][:10], "modified": meta["modifiedDate"][:10]}
+    source = area + "-reviewed-stop-schedule"
+    csv_path, release, staged = tmp / "register.csv", tmp / "release.json", tmp / "index.json"
+    csv_path.write_bytes(content)
+    release.write_bytes(json_bytes(info))
+    run(sys.executable, ROOT / "scripts/western_house_numbers.py", area, csv_path, "--release", release, "--output", staged)
+    return apply_address_index(area, source, index, staged)
+
+
+def apply_address_index(area, source, index, staged, report=None):
+    old, new = read_json(index), read_json(staged)
+    keep_coverage(len(old["points"]), len(new["points"]), area)
+    result = {"count": len(new["points"]), **(report or {})}
+    if old == new:
+        return {"status": "unchanged", **result}
+    with preserve_on_error([index, DATA / f"snapshots/{source}.json"]):
+        write(index, staged.read_bytes())
+        run("cargo", "run", "--quiet", "--locked", "-p", "trash-data", "--", "apply-locations", source)
+    return {"status": "changed", "detail": "Rebuilt exact municipal address matches.", **result}
+
+
 def address_register(tmp, area):
+    if area in COUNTIES:
+        return western_address_register(tmp, area)
     ids = {"hsinchu-city":157547, "chiayi-city":179401, "taichung":177460}
     source = {"hsinchu-city":"hsinchu-city-stop-schedule", "chiayi-city":"chiayi-city-reviewed-stop-schedule",
               "taichung":"taichung-stop-schedule"}[area]
@@ -246,7 +317,6 @@ def address_register(tmp, area):
     candidates = distributions(meta, "CSV")
     report = {}
     index = DATA / f"stop-locations/{area}.json"
-    snapshot = DATA / f"snapshots/{source}.json"
     staged = tmp / "index.json"
     release = tmp / "release.json"
     if area == "hsinchu-city":
@@ -300,14 +370,7 @@ def address_register(tmp, area):
         del content
         release.write_bytes(json_bytes(info))
         run(sys.executable, ROOT / "scripts" / script, csv_path, "--release", release, "--output", staged)
-    old, new = read_json(index), read_json(staged)
-    keep_coverage(len(old["points"]), len(new["points"]), area)
-    if old == new:
-        return {"status":"unchanged", "count":len(old["points"]), **report}
-    with preserve_on_error([index, snapshot]):
-        write(index, staged.read_bytes())
-        run("cargo", "run", "--quiet", "--locked", "-p", "trash-data", "--", "apply-locations", source)
-    return {"status":"changed", "count":len(new["points"]), "detail":"Rebuilt exact municipal address matches.", **report}
+    return apply_address_index(area, source, index, staged, report)
 
 
 def main():
@@ -321,7 +384,7 @@ def main():
     jobs = ({"cns-character-readings":cns, "regional-readings":regional, "township-geometry":boundaries}
             if args.phase == "references" else
             {area+"-address-register":(lambda tmp, a=area: address_register(tmp, a))
-             for area in ("hsinchu-city", "chiayi-city", "taichung")})
+             for area in ("hsinchu-city", "chiayi-city", "taichung", *COUNTIES)})
     if args.phase == "addresses":
         jobs["kinmen-address-register"] = kinmen_addresses
     successful = {}

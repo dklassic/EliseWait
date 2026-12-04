@@ -4847,7 +4847,14 @@ app_checked = 2026-12-04
 
 [[source]]
 url = "https://data.gov.tw/dataset/170847"
-title = "屏東縣門牌位置資料"
+title = "屏東縣全縣門牌檔"
+publisher = "屏東縣政府"
+license = "Open Government Data License, version 1.0"
+license_url = "https://data.gov.tw/license"
+weekly_reference = "pingtung-address-register"
+date_basis = "catalog"
+publisher_published = 2024-09-26
+publisher_updated = 2026-09-14
 app_updated = 2026-12-04
 app_checked = 2026-12-04
 

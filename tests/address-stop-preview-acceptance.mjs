@@ -43,6 +43,32 @@ async function audit() {
       "Taichung address source missing");
   }
 
+  for (const [area, district, addr, id, side] of [
+    ["miaoli", "竹南鎮", "維新路116號旁", "moenv-K35020002-101-5328471e588b", "beside it"],
+    ["pingtung", "琉球鄉", "三民路104號前", "moenv-T92920001-41-1625e1d76f0e", "in front of it"],
+  ]) {
+    const authority = guide.areas.find(a => a.id === area);
+    const records = await snapshot(authority);
+    const catalog = records.find(r => r.id === id)?.point_source_url;
+    check(/^https:\/\/data\.gov\.tw\/dataset\/\d+$/.test(catalog), "missing county source");
+    location.hash = "trucks?" + new URLSearchParams({area, district, date: "2026-12-07", stream: "general", lang: "en"});
+    await until(() => one("#district")?.value === district && one("#place-query"), "county district search");
+    const input = one("#place-query");
+    input.value = addr;
+    input.dispatchEvent(new Event("input", {bubbles: true}));
+    const link = () => [...document.querySelectorAll("#listing [data-track-pickup]")].find(a => a.hash.includes(id));
+    await until(link, "county stop " + addr);
+    link().click();
+    await until(() => one(".pickup-preview h1")?.textContent === addr, "county stop preview");
+    const destination = new URL(one('.pickup-preview a[href*="maps/dir"]').href).searchParams.get("destination");
+    const areaName = guide.areas.find(a => a.id === area).name_zh;
+    check(destination === areaName + district + addr, "walking directions lost printed pickup side");
+    check(one(".pickup-map.leaflet-container") && one("[data-map-legend]").textContent.includes(side), "house-reference map");
+    check([...one(".pickup-preview .source-line").querySelectorAll("a")].some(a => a.href === catalog),
+      "county register missing");
+    check(!one(".city-estimate, .app-estimate, .tracker-vehicle"), "unverified live map at county reference house");
+  }
+
   check(partial, "No reviewed municipality in the bundle");
   const published = await snapshot(partial);
   const row = published.find(r => r.source_url && !Number.isFinite(r.lat));

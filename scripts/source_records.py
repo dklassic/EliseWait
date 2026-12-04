@@ -114,6 +114,17 @@ def source_records(data, catalog, checks):
     rows = read_toml(data / "source-records.toml")["source"]
     reference_path = data / "weekly/reference-checks.json"
     reference_checks = json.loads(reference_path.read_text()) if reference_path.exists() else {}
+    # Miaoli issues a new dataset identifier for each half-year.
+    index = data / "stop-locations/miaoli.json"
+    if index.exists():
+        release = json.loads(index.read_bytes())
+        checked = reference_checks["miaoli-address-register"]
+        rows.append({"url": release["catalog"], "title": release["title"], "publisher": release["publisher"],
+                     "license": "Open Government Data License, version 1.0", "license_url": release["license"],
+                     "date_basis": "catalog", "weekly_reference": "miaoli-address-register",
+                     "publisher_updated": date.fromisoformat(release["publisher_updated"]),
+                     "publisher_published": date.fromisoformat(release["publisher_published"]),
+                     "app_checked": date.fromisoformat(checked["checked"]), "app_updated": date.fromisoformat(checked["updated"])})
     for path in sorted((data / "service-updates").glob("*-bulky.json")):
         snapshot = json.loads(path.read_text())
         rows.append({"url": snapshot["source_url"], "title": snapshot["title"], "publisher": snapshot["publisher"],
