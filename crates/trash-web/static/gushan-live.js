@@ -178,7 +178,10 @@ function progressFromTrail(selection, city, run, visits, target, history, now) {
   let stationary = true;
   for (let i = fixes.length - 2; i >= 0; i--) {
     const prior = fixes[i];
-    if (!assignedAt(prior.when) || !consecutiveFixes(prior, newer, gps.min_interval_seconds) ||
+    // The current fix already matches the assigned run at one stop. An earlier
+    // fix outside that assignment cannot establish direction across its boundary.
+    if (!assignedAt(prior.when)) return located;
+    if (!consecutiveFixes(prior, newer, gps.min_interval_seconds) ||
         last.when - prior.when > 6 * minute) return null;
     const prev = anchor(prior, ordered, visits, date);
     if (!prev) return located;
@@ -217,7 +220,7 @@ export function gushanView(selection, estimates, vehicles, trail, now, models = 
   const target = visits?.get(staticKey(stop));
   if (target === null || selection.routeStops.filter(row => staticKey(row) === staticKey(stop)).length !== 1)
     return noLive("ambiguous");
-  if (!target?.plate) return noLive("scheduled");
+  if (!target?.plate) return noLive("unassigned");
   const result = noLive("ok");
   const start = timeOn(date, target.start), end = timeOn(date, target.end);
   if (target.validEstimate && start >= timeOn(date, stop.time) - 60 * minute &&

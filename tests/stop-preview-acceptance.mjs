@@ -10,7 +10,7 @@ async function waitFor(test, message) {
 
 async function audit() {
   const clock = Date;
-  const instant = clock.parse("2026-12-07T22:00:00+08:00");
+  let instant = clock.parse("2026-12-07T22:00:00+08:00");
   window.Date = class extends clock {
     constructor(...args) { super(...(args.length ? args : [instant])); }
     static now() { return instant; }
@@ -50,6 +50,10 @@ async function audit() {
   window.dispatchEvent(new Event("offline"));
   await waitFor(() => one("[data-preview-live]")?.textContent.includes("離線"), "offline timetable");
   check(selected().value === 50, "Disconnected preview lost its cached visit");
+  instant = clock.parse("2026-12-07T15:31:30+08:00");
+  document.dispatchEvent(new Event("visibilitychange"));
+  check(one('[data-relative-window="schedule"]:not([hidden])')?.textContent.includes("2") &&
+    one('[data-preview-elapsed]').hidden, "Offline timetable countdown failed to resume after a clock correction");
   location.hash = shared.replace("seq=50", "seq=45");
   await waitFor(() => one(".pickup-preview")?.textContent.includes("Select the stop again"), "changed route selection guard");
   // Reload a clean app page in a separate frame to verify the link works without app memory.

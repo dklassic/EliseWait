@@ -46,7 +46,10 @@ test("the Gushan window matches district, run, exact visit, both timetable times
   assert.equal(view({selected: {...selected, routeStops: [...stops, {...stops[0], id: "second"}]}, now}).status, "ambiguous");
   assert.throws(() => indexed([{task: "垃圾"}]));
   assert.throws(() => indexGushanEstimates({success: false, data: []}));
-  assert.equal(view({data: []}).status, "scheduled");
+  assert.equal(view({data: []}).status, "unassigned");
+  const recycleFix = fix(0, "16:05:01", {id: "KEH-6336"});
+  assert.deepEqual(view({selected: {...selected, stream: "recycling"}, data: garbage, trail: [recycleFix],
+    now: localTime("16:06:00")}), {status: "unassigned", estimate: null, vehicle: null, progress: null});
 });
 
 test("future dates, unconfirmed weekdays, prior-day responses and expired/plausibly old city windows fall back", () => {
@@ -78,6 +81,17 @@ test("a fresh fix on a unique active assignment gives a last position; forward s
   const stale = view({trail: [prev, next], now: localTime("16:12:01")});
   assert.ok(stale.estimate);
   assert.equal(stale.vehicle, null);
+});
+
+test("a pre-service GPS fix cannot erase a verified position or establish progress across assignments", () => {
+  const before = fix(0, "16:04:00"), active = fix(0, "16:05:00");
+  const selected = {...selection, stop: stops[0]};
+  const result = view({selected, trail: [before, active], now: localTime("16:05:12")});
+  assert.deepEqual(result.vehicle, active);
+  assert.equal(result.progress, null);
+  const overlap = {...garbage[0], area: "前鎮區", trips_name: "2"};
+  const ambiguous = view({selected, trail: [before, active], data: [...garbage, overlap], now: localTime("16:05:12")});
+  assert.equal(ambiguous.vehicle, null);
 });
 
 test("conflicting assignments, partial runs, duplicate coordinates, reverse or implausible movement do not confirm progress", () => {

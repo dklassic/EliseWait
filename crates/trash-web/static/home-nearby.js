@@ -1,7 +1,7 @@
 import { wasteText, wasteLabel } from "./waste-types.js";
 import { areaName, route, state, esc, exception, icon, local, offsetDate, t, url, weekday } from "./common.js";
 import { dayPlan, districtCalendar } from "./collection-days.js";
-import { distance, eligible, houseReferenceNote, loadPlaceSnapshot, readSavedStops, stopAnnotation, trackPickupLink, walkingDirections } from "./stop-schedules.js";
+import { distance, eligible, houseReferenceNote, loadPlaceSnapshot, pickupCountdown, readSavedStops, stopAnnotation, timetableMinute, trackPickupLink, walkingDirections } from "./stop-schedules.js";
 import { sourceDates, sourceTitle } from "./provenance.js";
 
 import { bindReminders, rememberReminderFocus, reminderControl, visitReminder } from "./pickup-reminders.js";
@@ -126,8 +126,7 @@ export function nearbyVisits(guide, feeds, date, point, radius = INITIAL_RADIUS,
   return {visits, notices, evidence, uncertain};
 }
 
-const minutes = time => Number(time.slice(0, 2)) * 60 + Number(time.slice(3));
-const lastPickupMinute = visit => minutes(visit.end || visit.time);
+const lastPickupMinute = visit => timetableMinute(visit.end || visit.time);
 const taiwanMinutes = date => Math.floor((Date.now() - Date.parse(date + "T00:00:00+08:00")) / 60000);
 const siteKey = v => Number.isFinite(v.row.lat) && Number.isFinite(v.row.lon)
   ? [v.row.lat, v.row.lon, v.row.house_reference ? v.row.addr : ""].join(",") : JSON.stringify([v.area.id, v.row.district, v.row.addr || v.row.id]);
@@ -158,13 +157,6 @@ export function selectUpcoming(visits, nowMinutes) {
   return {next, radius, others};
 }
 
-function countdown(delay) {
-  if (delay <= 0) return t("收運中", "Available now");
-  const hours = Math.floor(delay / 60), remainder = delay % 60;
-  return hours ? t(`還有 ${hours} 小時 ${remainder} 分鐘`, `in ${hours} h ${remainder} min`)
-    : t(`還有 ${delay} 分鐘`, `in ${delay} min`);
-}
-
 let currentFix;
 function visitRow(v, homeArea, origin, reminder, delay) {
   const {row} = v;
@@ -183,7 +175,7 @@ function visitRow(v, homeArea, origin, reminder, delay) {
   const materials = v.streams.map(key => wasteLabel(key)).join(" ");
   return `<li data-stop-id="${esc(row.id)}" data-time="${esc(v.time)}"${homeDistance ? ` data-distance="${v.meters}"` : ""} data-kind="${v.kind}">
     <div class="nearby-when"><strong>${esc(v.time)}${v.end && v.end !== v.time ? "–" + esc(v.end) : ""}</strong>
-      ${delay === undefined ? "" : `<span class="nearby-countdown">${icon("clock")}${t("班表", "Timetable")} · ${countdown(delay)}</span>`}</div>
+      ${delay === undefined ? "" : `<span class="nearby-countdown">${icon("clock")}${t("班表", "Timetable")} · ${pickupCountdown(delay)}</span>`}</div>
     <div class="nearby-stop"><a href="${url(walkingDirections(row, v.area.name_zh))}">${wasteText(address)}</a>
       ${v.saved ? `<span class="nearby-saved">${icon("star")} ${t("已儲存", "Saved")}</span>` : ""}
       <small>${esc([v.kind === "facility" && t("限時收受點", "Timed drop-off"), where].filter(Boolean).join(" · "))}</small>
@@ -306,7 +298,7 @@ export async function renderHomeNearby(container, guide, homeArea, date, point, 
       const otherLabel = point && !alternatives.some(v => v.saved)
         ? t(`其他站點 · ${radius} 公尺內`, `Other stops within ${radius} m`) : t("其他站點", "Other stops");
       output.innerHTML = (featured ? `<ol class="nearby-visits" id="nearby-next">
-        ${row(featured, minutes(featured.time) - now)}</ol>` : "") +
+        ${row(featured, timetableMinute(featured.time) - now)}</ol>` : "") +
         (alternatives.length ? `<details class="nearby-alternatives" ${expanded ? "open" : ""}>
           <summary>${otherLabel}</summary>${list(alternatives)}</details>` : "");
     }
