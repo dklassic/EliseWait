@@ -25,6 +25,7 @@ import { showLocationPicker } from "./location-picker.js";
 import { districtsForArea, locationBounds, lookupHomePosition, lookupPosition } from "./location-boundaries.js";
 import { districtNames } from "./collection-days.js";
 import { renderHome } from "./home.js";
+import { refreshSavedStopButtons } from "./home-nearby.js";
 import { setSourceRecords, showSourceDirectory, sourceDates } from "./provenance.js";
 import { matchedItemTags, municipalRules } from "./guide-rules.js";
 import { clothingBinLink, isClothingBinQuery, sortingGuide, tagLinks, wearableClothingRule } from "./sorting-guide.js";
@@ -871,9 +872,11 @@ async function boot() {
   };
   window.addEventListener("storage", event => {
     if (state.view !== "home" || disposePicker) return;
-    if (event.key === "tw-guide-home-point" || event.key === null ||
-        (event.key === "tw-guide-stops" && !$("nearby-back")))
+    if (event.key === "tw-guide-stops" && $("nearby-back")) {
+      refreshSavedStopButtons($("home-nearby-results"));
+    } else if (event.key === "tw-guide-home-point" || event.key === "tw-guide-stops" || event.key === null) {
       showDatedView();
+    }
   });
   document.addEventListener("visibilitychange", checkServiceDate);
   window.addEventListener("pageshow", checkServiceDate);

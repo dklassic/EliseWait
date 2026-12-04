@@ -224,6 +224,8 @@ async function audit() {
     for (const id of ["nearby-sort", "nearby-show-past"]) {
         check(/[\u3400-\u9fff]/.test(get(id).labels[0]?.textContent), "Chinese full timetable control is missing its label");
     }
+    const saveStop = get("home-nearby-results").querySelector('li[data-stop-id] button[data-save]');
+    check(visible(saveStop) && saveStop.textContent.includes("儲存"), "The full timetable needs a visible Chinese save action");
     get("nearby-back").click();
     await until(() => get("nearby-next"), "return from the Chinese full timetable");
     await openEditor();

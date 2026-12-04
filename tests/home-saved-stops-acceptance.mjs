@@ -19,7 +19,8 @@ async function until(predicate, label) {
 async function toggleStops(area, ids, wasSaved) {
     location.hash = "trucks?area=" + area + "&lang=en&district=&date=2026-12-07";
     const button = id => get("listing")?.querySelector('[data-save="' + id + '"]');
-    await until(() => visible(get("stop-list-details")) && button(ids[0]), "tracker stop " + ids[0]);
+    const city = area === "taipei" ? "Taipei City" : "New Taipei City";
+    await until(() => get("area-place")?.textContent === city && visible(get("stop-list-details")) && button(ids[0]), "tracker stop " + ids[0]);
     if (!get("stop-list-details").open) get("stop-list-details").querySelector("summary").click();
     for (const id of ids) {
         check(visible(button(id)) && button(id).getAttribute("aria-pressed") === String(wasSaved), "Unexpected save state for " + id);
@@ -61,8 +62,33 @@ async function audit() {
         "Saved stops outside the local search radius should remain ahead of nearby pickups");
     const pinned = pinnedRows.map(row => row.dataset.stopId);
 
-    await toggleStops("new-taipei", ["market"], true);
-    await toggleStops("taipei", taipeiFavorites, true);
+    get("nearby-full").click();
+    await until(() => visible(get("nearby-distance")) && get("home-nearby-results").dataset.nearbyStatus === "ready", "the full timetable");
+    for (const [id, value] of [["nearby-distance", "Infinity"], ["nearby-sort", "distance"]]) {
+        get(id).value = value;
+        get(id).dispatchEvent(new Event("change", {bubbles: true}));
+    }
+    get("nearby-show-past").click();
+    const timetable = get("home-nearby-results");
+    // Both municipalities publish a stop with the same ID at different times.
+    const market = time => timetable.querySelector(`li[data-stop-id="market"][data-time="${time}"] button[data-save="market"]`);
+    const newTaipei = () => market("20:00");
+    const taipei = () => market("22:00");
+    check(visible(newTaipei()) && newTaipei().getAttribute("aria-pressed") === "true" &&
+        visible(taipei()) && taipei().getAttribute("aria-pressed") === "false", "The timetable should reflect each municipality’s saved state");
+    const times = () => [...timetable.querySelectorAll("li[data-time]")].map(row => row.dataset.time).join(",");
+    const order = times();
+    newTaipei().click();
+    check(newTaipei()?.getAttribute("aria-pressed") === "false", "Unsaving a stop should update its button in place");
+    taipei().click();
+    check(taipei()?.getAttribute("aria-pressed") === "true" && newTaipei()?.getAttribute("aria-pressed") === "false",
+        "Saving the Taipei stop should leave the New Taipei stop unsaved");
+    check(get("nearby-distance").value === "Infinity" && get("nearby-sort").value === "distance" &&
+        !get("nearby-show-past").checked && times() === order, "Toggling stops should preserve the filtered timetable");
+
+    const changed = (await readPreview()).filter(row => row.querySelector(".nearby-saved"));
+    check(changed.map(row => row.dataset.time).join(",") === "21:00,22:00", "The home preview should show the newly saved Taipei market and omit the unsaved New Taipei market");
+    await toggleStops("taipei", [...taipeiFavorites, "market"], true);
     const ordinary = (await readPreview()).map(row => row.dataset.stopId);
     return {noPin, pinned, ordinary};
 }

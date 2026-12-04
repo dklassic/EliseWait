@@ -21,6 +21,8 @@
 }
 .nearby-when { font-variant-numeric: tabular-nums; }
 .nearby-stop > small { margin-top: .25rem; }
+.nearby-stop > .actions { margin-top: .5rem; }
+.nearby-stop [data-save][aria-pressed="true"] .ico { fill: currentColor; }
 .nearby-saved {
   display: inline-flex;
   align-items: center;

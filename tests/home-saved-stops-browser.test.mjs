@@ -17,6 +17,7 @@ function timetable(_req, res, path) {
             stop("station", "18:00", 0.0002),
             stop("early-run", "12:20", 0.01),
             stop("library", "21:00", 0.01),
+            stop("market", "22:00", 0.055),
             stop("monday-only", "12:30", 0.00015, {days: {garbage: [1]}}),
             stop("finished", "10:00", 0.00015),
             stop("other-district", "12:05", 0.02, {district: "大安區"}),
@@ -29,7 +30,7 @@ function timetable(_req, res, path) {
     return true;
 }
 
-test("home fills one four-stop preview with upcoming favorites, then ordinary pickups", async () => {
+test("the full timetable and tracker share municipal favorites with the four-stop home preview", async () => {
     const report = await runBrowserAudit("home-saved-stops-acceptance.mjs", "#trucks?area=taipei&lang=en&date=2026-12-07", timetable);
     assert.deepEqual(report.noPin, ["market", "library", "next", "park"]);
     assert.deepEqual(report.pinned, ["market", "library", "next", "closest"]);
