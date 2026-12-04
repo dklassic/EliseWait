@@ -355,9 +355,9 @@ for area in areas:
             visit_fields = ("district", "responsibility", "run", "village", "addr", "time", "end_time")
             keys = {row["id"]: tuple(row.get(k) for k in visit_fields) for row in stops.values()}
             key_counts = Counter(keys.values())
-            reviewed_day = date.fromisoformat(review["date"]).isoweekday() % 7
             seen = set()
             for scope in review["scopes"]:
+                reviewed_day = date.fromisoformat(scope.get("capture", review)["date"]).isoweekday() % 7
                 ids, stream = scope["visits"], scope["stream"]
                 if (not ids or not scope["plate"] or scope["weekday"] != reviewed_day or
                         stream not in {"garbage", "recycling"} or scope["route"] in area.get("arrival_routes", []) or
@@ -369,7 +369,7 @@ for area in areas:
                     raise ValueError(f"Invalid city estimate visits on {scope['route']}")
                 seen.update((visit, stream) for visit in ids)
             area["city_estimate_scopes"] = [{key: scope[key] for key in ("route", "source_route", "stream", "plate", "weekday", "visits")}
-                                            | {"reviewed_on": review["date"]} for scope in review["scopes"]]
+                                            | {"reviewed_on": scope.get("capture", review)["date"]} for scope in review["scopes"]]
         enabled_routes = set(area.get("arrival_routes", [])) | set(area.get("route_relay", {}).get("routes", []))
         if enabled_routes - {row["route_id"] for row in snapshot["records"]}:
             raise ValueError(f"Unknown tracking route in {area['id']}")

@@ -2,6 +2,7 @@
 import {createHash} from "node:crypto";
 import {readFile} from "node:fs/promises";
 import {basename} from "node:path";
+import {gunzipSync} from "node:zlib";
 import {pathToFileURL} from "node:url";
 import {weekday} from "../crates/trash-web/static/common.js";
 import {freshObservation, observations} from "../crates/trash-web/static/gps.js";
@@ -101,7 +102,8 @@ export function reviewCityEstimates(stops, baseline, archive, date, through) {
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const [baselineFile, baselineReceipt, archiveDir, cutoff] = process.argv.slice(2);
   if (!cutoff) throw Error("Usage: node scripts/review-kaohsiung-city-estimates.mjs BASELINE_JSON RECEIPT_ISO ARCHIVE CUTOFF_ISO");
-  const bytes = await readFile(baselineFile);
+  const input = await readFile(baselineFile);
+  const bytes = baselineFile.endsWith(".gz") ? gunzipSync(input) : input;
   const baseline = {file:basename(baselineFile), sha256:createHash("sha256").update(bytes).digest("hex"),
     received:Date.parse(baselineReceipt),payload:JSON.parse(bytes)};
   const stops = JSON.parse(await readFile(new URL("../data/snapshots/kaohsiung-gushan-stop-schedule.json",import.meta.url))).records;

@@ -734,6 +734,22 @@
           "route_order_advance_confirmed": false
         },
         "independently_timestamped_pickup_events": 0
+      },
+      {
+        "date": "2026-12-04",
+        "kind": "field_city_estimate_assignment",
+        "stream": "recycling",
+        "route": "北鳳山區-十-1",
+        "plate": "KEM-2321",
+        "visits": [
+          "kaohsiung-9673cb29474afb3c06e3"
+        ],
+        "observed_at": "2026-12-04T17:34:27+08:00",
+        "retrieved_at": "2026-12-04T17:35:12.607+08:00",
+        "distance_m": 35.5,
+        "source": "https://data.gov.tw/dataset/117726",
+        "gps_source": "https://data.gov.tw/dataset/138256",
+        "reference": "docs/kaohsiung-city-estimate-review.md"
       }
     ],
     "chiayi-city": [

@@ -40,7 +40,11 @@ The archive receipt for a GPS fix can follow a new city download. On the same 16
 
 ## North Fengshan 十, trip 1, Friday recycling
 
-The completed afternoon capture through 16:47:54 contained 54 GPS downloads and six forecast downloads, in addition to the 14:23 baseline. Eight distinct fresh KEM-2321 device timestamps fell within 45 m of at least one Friday pickup on this run. None was within an unambiguous point's printed pickup window. At 16:32:47 the truck was 38.5 m from 建國路一段241號. Both the published timetable and the city forecast available at that instant ended at 16:31. A revised 16:31–16:32 forecast arrived at 16:33:23. At 16:45:27 the truck was within 45 m of both 埤北路301號 and 埤北路267號, after both printed windows. This run received no city-estimate approval. All five previously approved estimate-only bindings retained the same 41 visit IDs in this final replay. [Fengshan stop register](https://data.gov.tw/dataset/107046) · [City forecast dataset](https://data.gov.tw/dataset/117726) · [City GPS dataset](https://data.gov.tw/dataset/138256)
+The completed afternoon capture through 16:47:54 contained 54 GPS downloads and six forecast downloads, in addition to the 14:23 baseline. Eight distinct fresh KEM-2321 device timestamps fell within 45 m of at least one Friday pickup on this run. None was within an unambiguous point's printed pickup window. At 16:32:47 the truck was 38.5 m from 建國路一段241號. Both the published timetable and the city forecast available at that instant ended at 16:31. A revised 16:31–16:32 forecast arrived at 16:33:23. At 16:45:27 the truck was within 45 m of both 埤北路301號 and 埤北路267號, after both printed windows. The afternoon evidence alone did not qualify this run. All five previously approved estimate-only bindings retained the same 41 visit IDs in this final replay. [Fengshan stop register](https://data.gov.tw/dataset/107046) · [City forecast dataset](https://data.gov.tw/dataset/117726) · [City GPS dataset](https://data.gov.tw/dataset/138256)
+
+The evening archive qualified 54 individually identified Friday recycling pickups on this run. KEM-2321 remained exclusively assigned during each accepted forecast window, in the complete 16:43:18, 17:32:14, 17:42:13 and 17:52:12 publications, each containing 21,181 city rows. Although the city listed KEM-2321 on a later second trip, its assignment did not overlap the accepted windows. Each approved visit has a named point, a unique city key and an explicit Friday recycling day in district register 107046. The selected-stop preview shows the current municipal forecast only for the enumerated Friday visits. [District stop register](https://data.gov.tw/dataset/107046) · [City forecasts](https://data.gov.tw/dataset/117726)
+
+At 17:34:27 GPS placed KEM-2321 35.5 m from 曹公路85號 during its printed 17:34–17:35 pickup. The 17:32:14 city publication reported a 17:33–17:34 forecast at that stop. The GPS response arrived at 17:35:12.607. This single observation corroborates the assignment for the run. The city did not report a completed pickup. Each accepted visit's windows and the exact archive cutoff appear under its scope in the evidence file. [City GPS](https://data.gov.tw/dataset/138256) · [Friday evidence](../data/stop-estimate-reviews/kaohsiung.json)
 
 ## Reproducing the offline review
 
@@ -51,5 +55,7 @@ node scripts/review-kaohsiung-city-estimates.mjs \
   "$BASELINE_JSON" 2026-12-04T14:23:13+08:00 "$OBSERVATIONS_ARCHIVE" \
   2026-12-04T16:33:43.389+08:00
 ```
+
+For the evening review use the archived gzip baseline at 16:43:18.224, the evening archive directory and the cutoff under the scope’s `capture.through` field. The command accepts either plain JSON or a gzip baseline.
 
 The independent Ministry weekday crosswalk can be checked against the saved HTML pages with `python3 scripts/review-kaohsiung-weekdays.py "$MINISTRY_HTML_ARCHIVE"`. It checks the original file digests, printed plate, published weekday column, source sequence and city stop identity.
