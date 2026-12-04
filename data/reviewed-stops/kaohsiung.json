@@ -73,6 +73,23 @@
       "sha256": "17cf3a6a78f924aeb55123146621aff6ad78b98c646e22ab58314712b087133f",
       "url": "https://tauyuan.kcg.gov.tw/News_Content.aspx?n=7798FAE536E46054&s=92311934BB33DB9E&sms=6AA55A85D10DF9F8",
       "workbook_scope": {
+        "layout": {
+          "hidden_columns": [
+            [
+              "1",
+              "1"
+            ]
+          ],
+          "hidden_rows": [],
+          "merged_ranges": [
+            "B1:H1",
+            "H25:H46",
+            "H3:H24",
+            "H47:H68",
+            "H69:H90",
+            "H91:H106"
+          ]
+        },
         "notes": [
           [
             "梅山里",

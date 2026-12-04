@@ -79,9 +79,14 @@ def taoyuan(folder, records, sources):
     file = folder / "taoyuan.xlsx"
     cells = list(workbook_rows(file))
     sheet = iter(cells)
-    if (next(sheet).get("B") != "高雄市桃源區清潔隊垃圾車、資源回收車清運時間表" or
-            list(next(sheet).values()) != ["行政區", "里別", "清運點", "清運方式", "週一最早抵達", "週三最早抵達", "週五最早抵達", "備註"]):
-        raise ValueError("Review the new Taoyuan workbook layout and material scope")
+    title, header = next(sheet, {}), next(sheet, {})
+    if title.get("B") != "高雄市桃源區清潔隊垃圾車、資源回收車清運時間表":
+        raise ValueError(f"Review Taoyuan workbook material scope or title: {title}")
+    expected = dict(zip("ABCDEFGH", ["行政區", "里別", "清運點", "清運方式", "週一最早抵達", "週三最早抵達", "週五最早抵達", "備註"]))
+    if header != expected:
+        changed = {col: [expected.get(col), header.get(col)] for col in sorted(header.keys() | expected.keys())
+                   if header.get(col) != expected.get(col)}
+        raise ValueError(f"Taoyuan workbook columns changed (old, new): {changed}")
     for sequence, row in enumerate(sheet, start=1):
         if row.get("A") != "桃源區" or not row.get("B") or not row.get("C") or row.get("D") not in ("定點", "沿街"):
             raise ValueError(f"Unexpected Taoyuan entry at {sequence}")

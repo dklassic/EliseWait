@@ -63,7 +63,7 @@ def workbook_scope(rows, file):
     data = json.dumps(structure, ensure_ascii=False, sort_keys=True, separators=(',', ':')).encode()
     with ZipFile(file) as archive:
         sheet = ET.fromstring(archive.read('xl/worksheets/sheet1.xml'))
-    if any(True for _ in sheet.iter(NS + 'hyperlink')):
+    if sheet.find(NS + 'hyperlinks') is not None:
         raise ValueError('Review timetable hyperlinks before accepting linked service conditions')
     layout = {
         'merged_ranges': sorted(cell.get('ref') for cell in sheet.iter(NS + 'mergeCell')),

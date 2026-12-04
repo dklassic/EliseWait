@@ -91,7 +91,7 @@ The weekly report includes the following additional checks.
 | Taipei and New Taipei bulky booking | Update booking fields from the cities’ structured releases. Compare district phone numbers with the national cleaning-team directory. |
 | Ministry and municipal clothing rosters | Monitor documented downloads and reconcile permits. Preserve reviewed locations where the source cannot verify access or coordinates. |
 | Penghu timetables | Compare the Magong, Xiyu and Baisha CSVs with local published schedules. Apply corroborated windows and list discrepancies for review. |
-| Kaohsiung district timetables | Compare the Taoyuan District office workbook and Maolin’s seasonal windows with their reviewed schedules. Report the Ministry routes that need a new published timetable. |
+| Kaohsiung district timetables | Apply Taoyuan District office time changes that preserve the reviewed stop, weekday and collection method. Compare Maolin’s two seasonal windows and flag changes to the Ministry routes for review. |
 | Collection notices and calendar exceptions | Monitor the Ministry holiday board and Taipei collection notices. Report upcoming vehicle-assignment expiries and areas with limited dated notices. |
 | Government source records | Check catalogue revision dates, licence and distribution links. Editorial review dates advance when the underlying advice is checked. |
 | Geographic data | Rebuild the 368-township map from the licensed NLSC archive and check existing map pins against it. Match Taichung, Hsinchu City and Chiayi City house-number releases to their timetables. |

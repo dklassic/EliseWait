@@ -1,5 +1,6 @@
 """Cross-check Kaohsiung district publications against their locally reviewed edition."""
 from collections import defaultdict
+from datetime import datetime
 from html.parser import HTMLParser
 import json
 from pathlib import Path
@@ -9,8 +10,7 @@ from urllib.parse import urljoin, urlsplit
 from zipfile import BadZipFile
 
 from taoyuan_workbook import retain_ids
-from weekly_io import ROOT, digest, preserve_on_error, snapshot_bytes, stamp, TAIWAN, write
-from datetime import datetime
+from weekly_io import ROOT, TAIWAN, digest, preserve_on_error, snapshot_bytes, stamp, write
 
 
 class Workbooks(HTMLParser):
@@ -116,8 +116,9 @@ def district_publications(registry, fetch):
                 if same_bytes and delta:
                     raise ValueError('The accepted bytes differ from the local district visit times')
                 if scope != accepted and not same_bytes:
-                    if accepted and accepted['notes'] != scope['notes']:
-                        result['notes'] = {'before': accepted['notes'], 'after': scope['notes']}
+                    for field in ('notes', 'layout'):
+                        if accepted and accepted.get(field) != scope[field]:
+                            result[field] = {'before': accepted.get(field), 'after': scope[field]}
                     raise ValueError('Workbook scope changed. Review notes, places, methods, weekdays, ordering and layout.')
                 retain_ids(records, parsed, strict=True)
                 next_source = dict(edition, sha256=result['sha256'], resource=links[0], workbook_scope=scope)
