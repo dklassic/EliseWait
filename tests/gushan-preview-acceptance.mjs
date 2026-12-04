@@ -27,15 +27,15 @@ async function audit() {
     caption: r.addr, task: "垃圾", car_licence: "KEF-5687", today_s: r.time, today_e: r.end_time, estime_s: r.time, estime_e: r.end_time}));
   const recycling = garbage.map(r => ({...r, task: "資收", car_licence: "KEH-6336", estime_s: r.caption === stops[2].addr ? "16:14" : r.estime_s}));
   const reply = data => Response.json({success: true, errorCode: 0, data});
-  let gpsReads = 0, estimateReads = 0;
+  let gpsReads = 0, estimateReads = 0, cityRows = [...garbage, ...recycling], fleetPlate = "KEF-5687";
   window.fetch = async (url, options) => {
     if (url === guide.live[area.arrivals_source].url) {
       estimateReads++;
-      return reply([...garbage, ...recycling]);
+      return reply(cityRows);
     }
     if (url === guide.live[area.live_source].url) {
       const r = stops[gpsReads++];
-      return reply([{car: "KEF-5687", linid: "garbage-unit", x: r.lon, y: r.lat, time: new clock(now).toISOString()}]);
+      return reply([{car: fleetPlate, linid: "garbage-unit", x: r.lon, y: r.lat, time: new clock(now).toISOString()}]);
     }
     return realFetch(url, options);
   };
@@ -57,6 +57,15 @@ async function audit() {
   await waitFor(() => one(".city-estimate strong")?.textContent.includes("16:14"), "recycling-specific window");
   check(countdown("city") === "in 4–5 min" && countdown("schedule") === "in 3–5 min", "City forecast replaced the timetable countdown");
   check(one("[data-recent-positions]").hidden && !one("[data-observed-stop]") && !one(".pickup-map .tracker-vehicle") && !one("[data-preview-live]").textContent.includes("KEF-5687"), "Garbage vehicle carried over to recycling");
+  location.hash = pickupUrl(area.id, stops[8], date, "recycling");
+  await waitFor(() => one(".city-estimate strong")?.textContent.includes("16:32"), "upcoming recycling visit");
+  cityRows = garbage;
+  fleetPlate = "KEH-6336";
+  now = clock.parse(date + "T16:18:06+08:00");
+  document.dispatchEvent(new Event("visibilitychange"));
+  await waitFor(() => one("[data-preview-live]")?.textContent.includes("no vehicle assignment"), "city dropped the recycling run");
+  check(!one(".city-estimate") && !one(".pickup-map .tracker-vehicle") && !one("[data-observed-stop]") &&
+    countdown("schedule") === "in 14–17 min", "Withdrawn city assignment kept its estimate or hid the timetable");
   location.hash = pickupUrl(area.id, stops[2], "2026-12-08", "recycling");
   await waitFor(() => one("[data-preview-date]")?.value === "2026-12-08", "future service date");
   check(!countdown("schedule") && !countdown("city") && !one(".city-estimate") && !one(".pickup-map .tracker-vehicle"), "Future service used an undated city response");

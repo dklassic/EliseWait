@@ -348,6 +348,7 @@ export function showStopPreview(container, guide, area, selection) {
         loading: t("查詢市府資料中…", "Checking city reports…"),
         offline, paused: t("即時更新已暫停。", "Live updates paused."),
         failed: t("目前無法讀取市府回報。", "City reports are temporarily unavailable."),
+        unassigned: t("市府最新資料沒有列出此班次的車輛，可參考上方班表。", "The latest city report has no vehicle assignment for this pickup. See the timetable above."),
         ambiguous: t("市府回報無法確認是哪一班車。", "The city reports could match multiple visits."),
       };
       const text = !navigator.onLine ? offline : notice || date !== today() ? "" :
