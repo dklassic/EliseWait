@@ -74,6 +74,19 @@ class MinistryDiagramTests(unittest.TestCase):
         self.assertEqual([s[0] for s in public], [1, *range(6, 31)])
         self.assertTrue(cards.resident_stop(qidu[2], 2, '七堵國小正門對面人行道'))
 
+    def test_lugu_timetables_omit_depot_returns_and_keep_published_pickup_numbers(self):
+        depot = "中正路一段236巷3號"
+        for code, mid, last in [("M55820001", 230, 297), ("M55820002", 123, 295), ("M55820003", 209, 299)]:
+            with self.subTest(route=code):
+                entry = ["鹿谷鄉", "沿線清運(不落地)", code, "路線", "111"]
+                rows = [[mid, depot + "回清潔隊", "15:56"], [mid + 2, depot, "16:34"],
+                        [last - 1, "清潔隊對面路口", "19:46"], [last, depot + "回清潔隊結束清運", "19:47"]]
+                table = {"district": entry[0], "code": code, "label": entry[3], "rows": rows}
+                self.assertEqual([stop[:3] for stop in cards.table_stops(entry, table)], [rows[1], rows[2]])
+                self.assertEqual(len(table["rows"]), 4)
+        self.assertTrue(cards.resident_stop("T94720004", 29, "清溪路口 完成回清潔隊,"))
+        self.assertTrue(cards.resident_stop("Q61320004", 23, "結束清運進焚化爐 每週一及週四支援東線-縣府行政區域定點清運(祥和國小北側大門)"))
+
     def test_self_linked_blank_ministry_record_differs_from_an_identified_empty_route(self):
         r = entry()
         fields = ("縣市別", "鄉鎮市區", "清運路線序號", "清運路線名稱", "清運方式", "清運車輛車號")

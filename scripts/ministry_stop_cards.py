@@ -124,6 +124,10 @@ QIDU_INSTITUTIONAL_BINS = {
 }
 
 def resident_stop(code, sequence, address):
+    # Lugu's three routes return to this depot between trips and after the last pickup.
+    if code in {"M55820001", "M55820002", "M55820003"} and address in {
+            "中正路一段236巷3號回清潔隊", "中正路一段236巷3號回清潔隊結束清運"}:
+        return False
     if code == "C20610002" and address in QIDU_INSTITUTIONAL_BINS:
         return False
     # Xinyi lists a day's entire route, sometimes with its return to the depot, under one clock.
