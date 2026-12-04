@@ -157,7 +157,10 @@ async function audit() {
         frame.style.width = width + "px";
         await new Promise(requestAnimationFrame);
         const doc = frame.contentDocument;
-        check(doc.documentElement.scrollWidth <= width + 1, "horizontal overflow at " + width);
+        if (doc.documentElement.scrollWidth > width + 1) {
+            const overflowing = [...doc.querySelectorAll("body *")].find(el => el.getBoundingClientRect().right > width + 1);
+            throw Error(`Horizontal overflow at ${width}px: ${doc.documentElement.scrollWidth}px wide, first overflowing element ${overflowing?.outerHTML.slice(0, 150)}`);
+        }
         const nav = doc.querySelector("#navigation").getBoundingClientRect();
         const pref = doc.querySelector(".preferences").getBoundingClientRect();
         check(nav.right <= pref.left + 1 || nav.top >= pref.bottom - 1, "overlapping header at " + width);

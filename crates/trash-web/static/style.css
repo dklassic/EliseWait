@@ -651,6 +651,10 @@ section[hidden] {
   }
 }
 @media (max-width: 410px) {
+  .bar nav {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
   .hero h1 {
     font-size: 37px;
   }
