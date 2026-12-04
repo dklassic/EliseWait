@@ -33,10 +33,11 @@ def source_uses(data):
 
     registry = read_toml(data / "areas.toml")
     citations(registry["sorting_help"], "national", "rules")
+    citations(registry["clothing_bins"], "national", "directory")
     areas = registry["area"]
     area_ids = {area["name_zh"]: area["id"] for area in areas}
     for area in areas:
-        for key in ("evidence_url", "guide_url", "lookup_url", "tracker_url", "authority_url"):
+        for key in ("evidence_url", "guide_url", "lookup_url", "tracker_url", "authority_url", "clothing_bins_url"):
             add(area.get(key), area["id"], "directory")
     for directory in ("rules", "sorting-guides", "calendars", "stop-corrections", "bulky"):
         for path in sorted((data / directory).glob("*.toml")):

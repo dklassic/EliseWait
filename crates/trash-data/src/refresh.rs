@@ -81,6 +81,12 @@ pub fn validate_snapshot(reg: &Registry, s: &Source, snap: &Value) -> Result<()>
         .context("snapshot is missing records")?;
     ensure!(!rows.is_empty(), "empty static snapshot");
     index_records(rows)?;
+    if s.adapter == "taipei_clothing_bins" {
+        ensure!(
+            crate::clothing_bins::district_mismatches(rows)?.is_empty(),
+            "clothing-bin coordinates disagree with their published district"
+        );
+    }
     if s.adapter == "tainan_schedule" {
         let mut verified = rows.clone();
         crate::stop_updates::apply(
@@ -287,7 +293,11 @@ fn import(
     for (name, url) in &s.resources {
         allowed_resource(url, &reg.access[&s.access])?;
         let prior = &previous["resources"][name];
-        let use_prior = prior["url"].as_str() == Some(url) && previous["adapter_version"] == 1;
+        // Read the original clothing coordinates again after local boundary updates,
+        // including points previously retained only as searchable addresses.
+        let use_prior = s.adapter != "taipei_clothing_bins"
+            && prior["url"].as_str() == Some(url)
+            && previous["adapter_version"] == 1;
         let dl = fetch(url, if use_prior { prior } else { &Value::Null })?;
         if let Some(bytes) = dl.bytes {
             let before = out.records.len();
@@ -304,6 +314,15 @@ fn import(
                     ensure!(
                         (n as u64) * 5 >= old * 4,
                         "{name} lost over 20% of its rows ({old} → {n}); review source coverage"
+                    );
+                }
+                if s.adapter == "taipei_clothing_bins" {
+                    let mappable =
+                        |rows: &[Value]| rows.iter().filter(|r| r["lat"].is_number()).count();
+                    let usable = mappable(&out.records[before..]);
+                    ensure!(
+                        usable > 0 && usable * 5 >= mappable(original) * 4,
+                        "abnormal loss of district-matched clothing-bin coordinates"
                     );
                 }
             }
@@ -381,7 +400,8 @@ fn import(
     }
     Ok(
         json!({"status":if update{"changed"}else{"unchanged"},"added":added,"removed":removed,"changed":changed,
-        "count":out.records.len(),"resources":metas,"missing_coordinates":out.missing_coordinates,"swapped_coordinates":out.swapped_coordinates}),
+        "count":out.records.len(),"resources":metas,"missing_coordinates":out.missing_coordinates,
+        "district_mismatches":out.district_mismatches,"swapped_coordinates":out.swapped_coordinates}),
     )
 }
 
@@ -482,6 +502,57 @@ mod tests {
             modified: None,
         }
     }
+    #[test]
+    fn clothing_inventory_keeps_unmapped_permits_and_checks_districts() {
+        let mut reg = registry();
+        reg.source.retain(|s| s.adapter == "taipei_clothing_bins");
+        let dir = tempfile::tempdir().unwrap();
+        let source = &reg.source[0];
+        let csv = "核准編號,行政區,里別,臺北市核准地點,團體名稱,電話,經度,緯度\n\
+                   540,信義區,景新,莊敬路239巷12號對面(1弄路口),台北市角落關懷協會,(02)25537117,121.5630116,25.02999655\n\
+                   1060,文山區,景仁,景福街43號對面,台北市身障就業發展協會,,121.56559,25.02987\n\
+                   501,中山區,中央,松江路123巷與伊通街口變電箱旁,臺北市視障藝文發展協會,,121.5347569,25.0529210.\n";
+        let load = |csv: &str| {
+            let (encoded, _, bad_encoding) = encoding_rs::BIG5.encode(csv);
+            assert!(!bad_encoding);
+            import(
+                &reg,
+                source,
+                dir.path(),
+                &|_, _| {
+                    Ok(Download {
+                        bytes: Some(encoded.to_vec()),
+                        etag: None,
+                        modified: None,
+                    })
+                },
+                "2026-12-03T18:00:00Z",
+            )
+        };
+        let result = load(csv).unwrap();
+        assert_eq!(result["count"], 3);
+        assert_eq!(result["missing_coordinates"], 1);
+        assert_eq!(result["district_mismatches"], 1);
+        let path = dir.path().join("taipei-clothing-bins.json");
+        let original = fs::read(&path).unwrap();
+        let mut snapshot: Value = serde_json::from_slice(&original).unwrap();
+        validate_snapshot(&reg, source, &snapshot).unwrap();
+        let rows = snapshot["records"].as_array_mut().unwrap();
+        assert_eq!(rows[0]["permit"], "1060");
+        assert!(rows[0]["lat"].is_null() && rows[0]["lon"].is_null());
+        assert_eq!(rows[1]["permit"], "501");
+        assert!(rows[1]["lat"].is_null() && rows[1]["lon"].is_null());
+        assert_eq!(rows[2]["permit"], "540");
+        assert_eq!(rows[2]["lat"], 25.02999655);
+        assert_eq!(rows[2]["operator"], "台北市角落關懷協會");
+        rows[0]["lat"] = 25.02987.into();
+        rows[0]["lon"] = 121.56559.into();
+        assert!(validate_snapshot(&reg, source, &snapshot).is_err());
+        assert_eq!(load(csv).unwrap()["status"], "unchanged");
+        assert!(load(&csv.replace("1060,", "540,")).is_err());
+        assert_eq!(original, fs::read(path).unwrap());
+    }
+
     #[test]
     fn replay_and_failure_keep_atomic_place_snapshot() {
         let mut reg = registry();

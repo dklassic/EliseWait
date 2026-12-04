@@ -7,7 +7,7 @@ Run from the repository root with `cargo run --locked -p trash-api`. The default
 | GET | Parameters and result |
 | --- | --- |
 | `/api/stops` | List scheduled stops. Optional `area`, `district`, `stream` (garbage, recycling, food), and `day` (Monday = 1 through Sunday = 7). The alias `general` selects garbage. |
-| `/api/facilities` | List places. Optional `area`, `district`, and `kind` (city_bin, venue_bin, timed_facility). The original `note` records opening hours and restrictions when published. |
+| `/api/facilities` | List places. Optional `area`, `district`, and `kind` (city_bin, venue_bin, clothing_bin, timed_facility). For clothing bins, `permit`, `addr` and `operator` identify the municipal listing. A bin awaiting coordinate review is included in address listings and excluded from geographic queries. |
 | `/api/routes?area=new-taipei&id=207001` | Return the complete route's stop records in sequence. Read the `route_id` from a stop result. |
 | `/api/calendars?area=taipei` | Return the reviewed calendar for any of the 22 area slugs, including district schedules, published materials, dated changes, events and source links. An unknown area returns HTTP 404. |
 | `/api/sources` | Return the snapshot catalogue with titles, publishers, retrieval dates, licenses and attribution. Join against the `source_id` in each result. |

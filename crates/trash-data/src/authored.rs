@@ -90,6 +90,8 @@ struct Area {
     bins: bool,
     schedule: bool,
     bins_source: Option<String>,
+    clothing_bins_source: Option<String>,
+    clothing_bins_url: Option<String>,
     schedule_source: Option<String>,
     facilities_source: Option<String>,
     guide_url: Option<String>,
@@ -218,6 +220,9 @@ pub fn validate_rules(
         if let Some(guide) = &area.guide_url {
             https(guide)?;
         }
+        if let Some(url) = &area.clothing_bins_url {
+            https(url)?;
+        }
         ensure!(
             area.schedule == area.schedule_source.is_some()
                 && area.bins == area.bins_source.is_some()
@@ -228,6 +233,7 @@ pub fn validate_rules(
         for (source_id, adapters) in [
             (&area.schedule_source, crate::adapters::SCHEDULE_ADAPTERS),
             (&area.bins_source, &["taipei_bins"][..]),
+            (&area.clothing_bins_source, &["taipei_clothing_bins"][..]),
             (&area.facilities_source, &["taipei_facilities"][..]),
         ] {
             if let Some(id) = source_id {

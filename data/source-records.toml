@@ -6,6 +6,71 @@
 # the build uses the actual snapshot and successful refresh times for these fields.
 
 [[source]]
+url = "https://recycle.moenv.gov.tw/utmap/stations?class=8"
+title = "全國維修地圖實體站點與舊衣回收箱"
+publisher = "環境部資源循環署"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://www.dep.gov.taipei/News_Content.aspx?n=00CB5204D6AA86C0&s=661C32697296742E&sms=1F1277311DE8F7A5"
+title = "臺北市核准社福團體（機構）舊衣回收箱地點表及回收量與收益"
+publisher = "臺北市政府環境保護局"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://recycle.ntpc.gov.tw/Home/ClothesRecyclingBank"
+title = "新北市舊衣收集再利用設施設置地圖"
+publisher = "新北市政府環境保護局"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://recycle.tyoem.gov.tw/A_Activity_Page.aspx?id=71"
+title = "桃園市清潔隊定點設置舊衣回收箱"
+publisher = "桃園市政府環境保護局"
+publisher_published = 2025-11-27
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://recycle.epb.taichung.gov.tw/recying/recying_07.asp"
+title = "臺中市舊衣回收與回收站點查詢"
+publisher = "臺中市政府環境保護局"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://recycle.tnepb.gov.tw/mode03_view.aspx?item=20210408161835247"
+title = "臺南市核准舊衣回收箱設置地點"
+publisher = "臺南市政府環境保護局"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://ksepb.kcg.gov.tw/FileList/form?SubCategoryID=ee1300fe-36ef-415a-99ac-99bb4ebf4884"
+title = "高雄市許可設置之廢棄舊衣物回收箱設置地點"
+publisher = "高雄市政府環境保護局"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://www.klepb.klcg.gov.tw/tw/klepb1/3879-265704.html"
+title = "基隆市轄內社福團體申請舊衣回收箱位置"
+publisher = "基隆市環境保護局"
+publisher_updated = 2026-10-08
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://hccepb.ihc-recycle.com.tw/clothing_drop_boxes"
+title = "新竹市舊衣回收資訊民眾專區"
+publisher = "新竹市環境保護局"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
 url = "https://1999.gov.taipei/Front/main"
 title = "臺北市陳情系統派工申請"
 app_updated = 2026-12-03
@@ -135,6 +200,15 @@ publisher_updated = 2026-02-23
 date_basis = "resource"
 app_updated = 2026-12-03
 app_checked = 2026-12-03
+
+[[source]]
+url = "https://data.taipei/dataset/detail?id=33de0950-24df-463d-b199-da3fbf612ef1"
+title = "臺北市社會福利團體(機構)設置舊衣回收設施據點"
+publisher = "臺北市政府環境保護局"
+publisher_updated = 2026-11-25
+date_basis = "resource"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
 
 [[source]]
 url = "https://data.taipei/dataset/detail?id=6bb3304b-4f46-4bb0-8cd1-60c66dcd1cae"

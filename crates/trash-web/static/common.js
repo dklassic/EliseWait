@@ -86,6 +86,7 @@ const paths = {
   truck:
     '<path d="M2 5h12v12H2zM14 9h4l4 4v4h-8"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/>',
   bin: '<path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7M14 10v7"/>',
+  clothing: '<path d="m8 3-6 4 3 5 3-2v11h8V10l3 2 3-5-6-4a4 4 0 0 1-8 0Z"/>',
   arrow: '<path d="M4 12h15m-6-6 6 6-6 6"/>',
   next: '<path d="m9 5 7 7-7 7"/>',
   calendar:

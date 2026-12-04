@@ -17,6 +17,7 @@ pub struct Area {
     bins: bool,
     schedule_source: Option<String>,
     bins_source: Option<String>,
+    clothing_bins_source: Option<String>,
     facilities_source: Option<String>,
 }
 
@@ -186,9 +187,13 @@ pub fn load(dir: &Path) -> Result<Dataset> {
             }
             stops.extend(rows);
         }
-        for source in [&area.bins_source, &area.facilities_source]
-            .into_iter()
-            .flatten()
+        for source in [
+            &area.bins_source,
+            &area.clothing_bins_source,
+            &area.facilities_source,
+        ]
+        .into_iter()
+        .flatten()
         {
             let rows = records(dir, &meta, area, source)?;
             if rows.iter().any(|r| !r["kind"].is_string()) {

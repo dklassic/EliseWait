@@ -4,7 +4,7 @@ See what is scheduled for collection today where you live in Taiwan. From the ho
 
 ## Run locally
 
-Install Rust through rustup, Python 3.11 or later, and the matching WebAssembly binding generator. Run these commands from the root of the `EliseWait` repository.
+Install Rust through rustup, Python 3.11 or later, Node.js 24, and the matching WebAssembly binding generator. Node runs the same township boundary checks during data validation that the browser uses for location lookup. Run these commands from the root of the `EliseWait` repository.
 
 ```sh
 cargo install --locked wasm-bindgen-cli --version "$(python3 scripts/wasm-bindgen-version.py)"
@@ -46,6 +46,7 @@ On your first visit, the dashboard shows Taipei. Select the map pin or place nam
 - On the homepage, open **收運通知設定 / Pickup notification settings** beside a stop. Choose a day in the seven-day collection schedule, then a pickup time. Choose a one-time reminder or repeat on that weekday. Set the lead time with the + and − buttons, type whole minutes, or choose 5, 10, 15 or 30 minutes. Check the reminder date and time in Taiwan, then choose **設定提醒通知 / Set reminder**. You can update or cancel the reminder at the stop. Weekly reminders also appear under **每週收運提醒 / Weekly pickup reminders** on the homepage and skip weeks without a confirmed pickup. Background delivery uses the [Cloudflare deployment](#deploy-from-github-to-cloudflare) or the [self-hosted push sender](crates/trash-api/README.md#homepage-pickup-notifications).
 - The truck view opens on a map. Zoom into a numbered group and select a vehicle for its plate, route and last GPS time, or a scheduled stop for its timetable, route, save and reminder controls. The text lists open on demand. Choose a district, route, address, or date to narrow the scheduled stops. The calendar uses Taiwan time. Published date exceptions suppress the regular timetable and reminders for the affected date. [Calendar and municipal notices](data/calendars/taipei.toml)
 - In Taipei's public-bin view, browse either inventory, sort by a point on the map or your device location, and get walking directions. Addresses, facility names and publisher notes retain their original Chinese. Timed household drop-offs are a separate layer in the truck view. [Taipei's bin inventory](https://data.taipei/dataset/detail?id=a835f3ba-7f50-4b0d-91a6-9df128632d1c)
+- Open **舊衣回收箱 / Clothing bins** or search the disposal guide for `舊衣回收箱` or `clothing bin`. In Taipei, search placements by district, street, operator or permit. Use your location or tap the map to rank the mapped bins by straight-line distance. Addresses whose coordinates need review remain searchable. Other areas link to official clothing recycling information. [Taipei permit inventory](https://data.taipei/dataset/detail?id=33de0950-24df-463d-b199-da3fbf612ef1) · [Coverage survey](docs/clothing-bin-survey.md)
 
 ## Coverage
 

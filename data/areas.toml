@@ -8,10 +8,15 @@ schema_version = 1
 phone = "0800-085-717"
 source_url = "https://recycle.moenv.gov.tw/Vfooter/ResourceRecoveryLine"
 
+[clothing_bins]
+source_url = "https://recycle.moenv.gov.tw/utmap/stations?class=8"
+
 [[area]]
 id = "taipei"
 schedule_source = "taipei-stop-schedule"
 bins_source = "taipei-pedestrian-bins"
+clothing_bins_source = "taipei-clothing-bins"
+clothing_bins_url = "https://www.dep.gov.taipei/News_Content.aspx?n=00CB5204D6AA86C0&s=661C32697296742E&sms=1F1277311DE8F7A5"
 facilities_source = "taipei-timed-facilities"
 name_en = "Taipei City"
 name_zh = "臺北市"
@@ -25,6 +30,7 @@ live = false
 
 [[area]]
 id = "new-taipei"
+clothing_bins_url = "https://recycle.ntpc.gov.tw/Home/ClothesRecyclingBank"
 schedule_source = "new-taipei-stop-schedule"
 fallback_live_source = "new-taipei-truck-positions"
 name_en = "New Taipei City"
@@ -39,6 +45,7 @@ live = false
 
 [[area]]
 id = "taoyuan"
+clothing_bins_url = "https://recycle.tyoem.gov.tw/A_Activity_Page.aspx?id=71"
 name_en = "Taoyuan City"
 name_zh = "桃園市"
 guide_url = "https://recycle.tyoem.gov.tw/E_Recycling_Dictionary.aspx"
@@ -51,6 +58,7 @@ live = false
 
 [[area]]
 id = "taichung"
+clothing_bins_url = "https://recycle.epb.taichung.gov.tw/recying/recying_07.asp"
 name_en = "Taichung City"
 name_zh = "臺中市"
 guide_url = "https://recycle.epb.taichung.gov.tw/recying/resource.asp"
@@ -64,6 +72,7 @@ live_source = "taichung-truck-positions"
 
 [[area]]
 id = "tainan"
+clothing_bins_url = "https://recycle.tnepb.gov.tw/mode03_view.aspx?item=20210408161835247"
 live_source = "tainan-truck-positions"
 schedule_source = "tainan-stop-schedule"
 name_en = "Tainan City"
@@ -78,6 +87,7 @@ live = true
 
 [[area]]
 id = "kaohsiung"
+clothing_bins_url = "https://ksepb.kcg.gov.tw/FileList/form?SubCategoryID=ee1300fe-36ef-415a-99ac-99bb4ebf4884"
 name_en = "Kaohsiung City"
 name_zh = "高雄市"
 guide_url = "https://recycle.ksepb.kcg.gov.tw/StaticPage/classify"
@@ -91,6 +101,7 @@ live_source = "kaohsiung-truck-positions"
 
 [[area]]
 id = "keelung"
+clothing_bins_url = "https://www.klepb.klcg.gov.tw/tw/klepb1/3879-265704.html"
 schedule_source = "keelung-stop-schedule"
 name_en = "Keelung City"
 name_zh = "基隆市"
@@ -104,6 +115,7 @@ live = false
 
 [[area]]
 id = "hsinchu-city"
+clothing_bins_url = "https://hccepb.ihc-recycle.com.tw/clothing_drop_boxes"
 name_en = "Hsinchu City"
 name_zh = "新竹市"
 guide_url = "https://www.hccepb.gov.tw/service/file/FileDownload/20250505165001-1.pdf"

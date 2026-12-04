@@ -69,6 +69,11 @@ function serviceCards(date) {
       title: t("公共垃圾桶", "Public trash cans"),
     },
     {
+      view: "clothing-bins",
+      i: "clothing",
+      title: t("舊衣回收箱", "Clothing recycling bins"),
+    },
+    {
       view: "bulky",
       i: "bulky",
       title: t("大型廢棄物", "Bulky waste pickup"),

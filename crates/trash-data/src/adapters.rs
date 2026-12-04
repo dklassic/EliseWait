@@ -27,6 +27,7 @@ pub struct Import {
     pub observation_times: Vec<NaiveDateTime>,
     pub missing_coordinates: usize,
     pub swapped_coordinates: usize,
+    pub district_mismatches: usize,
 }
 struct Row<'a> {
     headers: &'a BTreeMap<String, usize>,
@@ -110,6 +111,7 @@ fn required_columns(adapter: &str) -> Result<Vec<String>> {
             "city lineid linename rank name village longitude latitude time memo"
         }
         "taipei_bins" => "行政區 地址 經度 緯度 備註 設置單位",
+        "taipei_clothing_bins" => "核准編號 行政區 里別 臺北市核准地點 團體名稱 電話 經度 緯度",
         "taipei_facilities" => "行政區 分隊 電話 地址 備註 經度 緯度",
         "taipei_recycling" => "序號 大類別 子類別 說明 回收時間",
         "new_taipei_positions" => "lineid car time latitude longitude",
@@ -207,6 +209,7 @@ pub fn normalize(adapter: &str, part: &str, bytes: &[u8], out: &mut Import) -> R
     for column in required_columns(adapter)? {
         ensure!(headers.contains_key(&column), "missing column {column}");
     }
+    let start = out.records.len();
     for (i, record) in csv.records().enumerate() {
         let record = record?;
         let row = Row {
@@ -217,6 +220,15 @@ pub fn normalize(adapter: &str, part: &str, bytes: &[u8], out: &mut Import) -> R
             .with_context(|| format!("{part}: CSV row {}", i + 2))?
         {
             out.records.push(v);
+        }
+    }
+    if adapter == "taipei_clothing_bins" {
+        let rows = &mut out.records[start..];
+        let mismatches = crate::clothing_bins::district_mismatches(rows)?;
+        out.district_mismatches += mismatches.len();
+        for index in mismatches {
+            rows[index]["lat"] = Value::Null;
+            rows[index]["lon"] = Value::Null;
         }
     }
     Ok(())
@@ -247,6 +259,13 @@ fn normalize_row(adapter: &str, part: &str, r: &Row, out: &mut Import) -> Result
                 v["note"] = r.get("memo").into();
             }
             v
+        }
+        "taipei_clothing_bins" => {
+            let permit = r.required("核准編號")?;
+            let (lat, lon) = r.point("經度", "緯度", out, true)?;
+            json!({"id":permit,"permit":permit,"kind":"clothing_bin","district":r.required("行政區")?,
+                "village":r.get("里別"),"addr":r.required("臺北市核准地點")?,"operator":r.required("團體名稱")?,
+                "phone":r.get("電話"),"lat":lat,"lon":lon})
         }
         "taipei_bins" | "taipei_facilities" => {
             let (lat, lon) = r.point("經度", "緯度", out, true)?;
@@ -344,6 +363,7 @@ pub fn validate_record(adapter: &str, v: &Value) -> Result<()> {
             &["district", "route_id", "route", "addr", "time"][..]
         }
         "taipei_bins" | "taipei_facilities" => &["district", "addr", "operator", "kind"],
+        "taipei_clothing_bins" => &["district", "addr", "operator", "kind", "permit"],
         "taipei_recycling" => &["category", "subcategory", "description", "collection"],
         _ => bail!("unsupported static snapshot: {adapter}"),
     };
@@ -359,7 +379,7 @@ pub fn validate_record(adapter: &str, v: &Value) -> Result<()> {
             (Some(Value::Null), Some(Value::Null)) => {
                 matches!(
                     adapter,
-                    "taipei_bins" | "taipei_facilities" | "yilan_schedule"
+                    "taipei_bins" | "taipei_facilities" | "taipei_clothing_bins" | "yilan_schedule"
                 )
             }
             (Some(lat), Some(lon)) => {
@@ -402,6 +422,11 @@ pub fn validate_record(adapter: &str, v: &Value) -> Result<()> {
         if matches!(adapter, "taipei_schedule" | "keelung_schedule") {
             time(v["end_time"].as_str().context("missing end time")?)?;
         }
+    } else if adapter == "taipei_clothing_bins" {
+        ensure!(
+            v["kind"] == "clothing_bin" && v["id"] == v["permit"],
+            "wrong clothing-bin kind or permit identifier"
+        );
     } else if matches!(adapter, "taipei_bins" | "taipei_facilities") {
         ensure!(
             matches!(

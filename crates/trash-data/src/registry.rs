@@ -161,6 +161,7 @@ impl Registry {
                         &["stops"]
                     }
                     ("snapshot", "taipei_bins") => &["city", "venue"],
+                    ("snapshot", "taipei_clothing_bins") => &["bins"],
                     ("snapshot", "taipei_facilities") => &["facilities"],
                     ("snapshot", "taipei_recycling") => &["categories"],
                     ("release_check", "nlsc_boundary_catalog") => &["metadata"],

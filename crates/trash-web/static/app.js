@@ -27,7 +27,7 @@ import { districtNames } from "./collection-days.js";
 import { renderHome } from "./home.js";
 import { setSourceRecords, showSourceDirectory, sourceDates } from "./provenance.js";
 import { matchedItemTags, municipalRules } from "./guide-rules.js";
-import { sortingGuide, tagLinks } from "./sorting-guide.js";
+import { clothingBinLink, isClothingBinQuery, sortingGuide, tagLinks, wearableClothingRule } from "./sorting-guide.js";
 import { renderSchedule } from "./schedule.js";
 import { showBulky } from "./bulky.js";
 import { itemPickupPlan, itemPickupSummary } from "./item-days.js";
@@ -48,6 +48,7 @@ const routeFields = [
 function context() {
   if (state.view === "home") return { district: state.district, pickups: readRoute().params.get("pickups") };
   if (state.view === "bulky") return { district: state.district, category: state.category };
+  if (state.view === "clothing-bins") return { district: state.district, query: state.query };
   if (state.view === "schedule") return { district: state.district, date: state.date };
   const params = Object.fromEntries(routeFields.map(key => [key, state[key]]));
   // Ordinary searches follow Taiwan's current date, including after a link is reopened.
@@ -63,6 +64,7 @@ const views = {
   schedule: ["收運日程", "Agenda", "calendar"],
   trucks: ["垃圾車", "Truck tracker", "truck"],
   bins: ["公共垃圾桶", "Public bins", "bin"],
+  "clothing-bins": ["舊衣回收箱", "Clothing bins", "clothing"],
 };
 function updateLocationLink() {
   const {params} = readRoute();
@@ -247,7 +249,7 @@ function applyRoute(event) {
   $("home-page").hidden = picking || state.view !== "home";
   $("bulky-page").hidden = picking || state.view !== "bulky";
   $("guide").hidden = picking || state.view !== "guide";
-  $("places").hidden = picking || !["bins", "trucks"].includes(state.view);
+  $("places").hidden = picking || !["bins", "clothing-bins", "trucks"].includes(state.view);
   $("credits").hidden = picking || state.view !== "sources";
   $("area").hidden = picking;
   $("navigation").hidden = picking;
@@ -384,16 +386,17 @@ function renderGuide() {
   const hits = state.query ? JSON.parse(dictionary.find(state.query, showAll ? 100 : 10)) : [];
   const results = showAll ? hits : hits.slice(0, 9);
   const selected = itemMap.get(state.item);
-  const noMatch = Boolean(state.query && !results.length && !selected);
+  const clothesSearch = !selected && isClothingBinQuery(state.query);
+  const noMatch = Boolean(state.query && !results.length && !selected && !clothesSearch);
   const noLocalRule = selected && !pickup(selected).records.length;
   const allSuggestions = results.length > 0 && results.every(hit => hit.suggestion);
   const withoutLocalResult = results.length > 0 && results.every(hit => !pickup(itemMap.get(hit.id)).records.length);
-  const automaticGuide = selected ? noLocalRule : (noMatch || allSuggestions || withoutLocalResult);
+  const automaticGuide = selected ? noLocalRule : !clothesSearch && (noMatch || allSuggestions || withoutLocalResult);
   const showSteps = state.step || automaticGuide;
   const stepUrl = step => route("guide", {...context(), category: state.tag ? state.category : "", step});
   const start = `<a class="sort-start" data-sort-step="start" href="${esc(stepUrl("start"))}">${t("依特徵判斷", "Sort by item type")}</a>`;
   const resultTitle = noMatch ? t("查無此物品", "No matching item")
-    : allSuggestions ? t("你想找的是？", "Did you mean…") : t("搜尋結果", "Matches");
+    : allSuggestions && !clothesSearch ? t("你想找的是？", "Did you mean…") : t("搜尋結果", "Matches");
   let matches = "";
   if (state.query && !state.step) {
     const cards = results.map(hit => {
@@ -402,7 +405,8 @@ function renderGuide() {
         matchedPronunciation(item, hit.term)];
       return listItem(item, pickup, hints.filter(Boolean).join(" · "));
     }).join("");
-    const grid = cards ? `<div class="item-grid">${cards}</div>` : "";
+    const shortcut = clothesSearch ? clothingBinLink() : "";
+    const grid = shortcut + (cards ? `<div class="item-grid">${cards}</div>` : "");
     const more = hits.length > results.length
       ? `<button class="light-link" data-more="1">${t("更多結果", "More matches")}</button>` : "";
     matches = selected && cards
@@ -564,6 +568,7 @@ function renderAnswer(pickup) {
     if (plan.notice) content += `<p class="notice">${wasteText(local(plan.notice.note))} <a href="${url(plan.notice.source)}">${t("官方調整公告", "Official schedule notice")} ↗</a>${sourceDates(plan.notice.source)}</p>`;
     if (plan.serviceScope) content += `<p>${wasteText(local(plan.serviceScope))}</p>`;
     content += `<div class="actions">`;
+    if (wearableClothingRule(r, item.tags)) content += clothingBinLink();
     if (plan.kind === "scheduled" && !city().schedule) {
       content += `<a class="button" href="${esc(route("schedule", { district: state.district, date: plan.next || state.date }))}">${icon("calendar")}${t("查看當地班表", "Local schedule")}</a>`;
     }
@@ -707,6 +712,7 @@ async function boot() {
   };
   $("schedule-page").addEventListener("change", renderHeader);
   $("bulky-page").addEventListener("change", renderHeader);
+  $("places").addEventListener("clothing-filters-changed", renderHeader);
   $("skip").onclick = (event) => {
     event.preventDefault();
     $("content").focus();

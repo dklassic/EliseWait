@@ -107,6 +107,18 @@ adapter = "taipei_bins"
 resources = { city = "https://data.taipei/api/frontstage/tpeod/dataset/resource.download?rid=267d550f-c6ec-46e0-b8af-fd5a464eb098", venue = "https://data.taipei/api/frontstage/tpeod/dataset/resource.download?rid=2030d728-9597-437d-81a4-cf2a44c7f114" }
 
 [[source]]
+id = "taipei-clothing-bins"
+area = "臺北市"
+publisher = "臺北市政府環境保護局"
+title = "臺北市社會福利團體(機構)設置舊衣回收設施據點"
+catalog = "https://data.taipei/dataset/detail?id=33de0950-24df-463d-b199-da3fbf612ef1"
+access = "taipei_open"
+reuse = "ogdl_v1"
+weekly = "snapshot"
+adapter = "taipei_clothing_bins"
+resources = { bins = "https://data.taipei/api/dataset/33de0950-24df-463d-b199-da3fbf612ef1/resource/67d4ce6f-3137-4e6f-b490-fd127ccdff5b/download" }
+
+[[source]]
 id = "taipei-timed-facilities"
 area = "臺北市"
 publisher = "臺北市政府環境保護局"

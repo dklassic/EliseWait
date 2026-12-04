@@ -6,6 +6,7 @@ import {
   local,
   areaName,
   esc,
+  route,
   url,
   readLocal,
   saveLocal,
@@ -20,6 +21,8 @@ import * as gps from "./gps.js";
 import { districtCalendar } from "./collection-days.js";
 import { trackedLayer } from "./truck-map.js";
 import { distance, eligible, loadPlaceSnapshot } from "./stop-schedules.js";
+import { districtsForArea } from "./location-boundaries.js";
+import { clothingBinListRow, clothingBinMarkers } from "./clothing-bins.js";
 
 let generation = 0,
   map,
@@ -49,8 +52,13 @@ function taiwanTime() {
     hourCycle: "h23",
   }).format(new Date());
 }
-function link(area) {
-  const label = state.view === "bins" ? t("當地清運服務", "Local waste service") : t("官方垃圾車查詢", "Official tracker");
+function link({area, guide, isClothing, isBins}) {
+  if (isClothing) {
+    const label = area.clothing_bins_url ? t("地方政府舊衣回收資訊", "Local clothing recycling information")
+      : t("環境部資源回收地圖", "Ministry of Environment recycling map");
+    return `<a class="button" href="${url(area.clothing_bins_url || guide.clothing_bins.source_url)}">${label} ↗</a>`;
+  }
+  const label = isBins ? t("當地清運服務", "Local waste service") : t("官方垃圾車查詢", "Official tracker");
   return `<a class="button" href="${url(area.tracker_url)}">${label} ↗</a>`;
 }
 const names = {
@@ -62,6 +70,8 @@ const names = {
 function panelShell(p) {
   const { area, isBins } = p;
   const placePanel = `<section class="panel" id="place-panel"><p role="status">${t("載入資料中…", "Loading places…")}</p></section>`;
+  if (p.isClothing)
+    return `<div class="page-title"><span class="eyebrow">${icon("pin")}${esc(areaName(area))}</span><h1>${t("舊衣回收箱", "Clothing recycling bins")}</h1>${area.id === "taipei" ? `<p class="sub">${t("請投入已洗淨、乾燥且仍可穿著的外衣褲。", "Drop off clean, dry outer clothing that can still be worn.")}</p>` : ""}</div>${placePanel}`;
   if (isBins)
     return `<div class="page-title"><span class="eyebrow">${icon("pin")}${esc(areaName(area))}</span><h1>${t("公共垃圾桶", "Public bins")}</h1><p class="sub">${t("行人垃圾桶限收隨身垃圾。家戶垃圾請交垃圾車或限時收受點。", "Street litter only. Take household waste to a truck or timed drop-off.")}</p></div>${placePanel}`;
   const hasMap = area.schedule || area.live;
@@ -122,7 +132,7 @@ function drawLive(refit = false) {
           : t("僅有歷史回報", "Only stale GPS reports"),
   };
   $("live-box").innerHTML =
-    `<span role="status" class="tracker-signal ${info.status === "ok" && p.liveMarkers.length ? "reporting" : ""}"><i></i>${esc(labels[info.status])}</span>${link(p.area)}`;
+    `<span role="status" class="tracker-signal ${info.status === "ok" && p.liveMarkers.length ? "reporting" : ""}"><i></i>${esc(labels[info.status])}</span>${link(p)}`;
   const reports = $("vehicle-reports");
   if (rows.length) {
     if (!$("vehicle-list-details")) {
@@ -167,20 +177,22 @@ function drawLive(refit = false) {
 
 async function showPlaces(guide, area) {
   const id = ++generation,
-    isBins = state.view === "bins";
+    isClothing = state.view === "clothing-bins",
+    isBins = isClothing || state.view === "bins";
   const cal = guide.calendars[area.id];
   const feed = guide.live[area.live_source || area.fallback_live_source];
   const p = {
     area,
     isBins,
+    isClothing,
     feed,
     cal,
     allDates: false,
     reportedStreams: guide.daily_routes?.[area.id]?.reported_streams,
     mode: isBins ? "bins" : "stops",
-    q: "",
+    q: isClothing ? state.query : "",
     district: state.district,
-    village: state.village,
+    village: isClothing ? "" : state.village,
     date: state.date || today(),
     stream: state.stream,
     days: state.days.split(",").filter(Boolean).map(Number),
@@ -217,17 +229,28 @@ async function showPlaces(guide, area) {
     }, 60_000);
   }
   $("places").onclick = (e) => clickPlace(e, p);
-  if (isBins ? !area.bins : !area.schedule) {
+  if (isClothing && !area.clothing_bins_source) {
+    $("place-panel").innerHTML = `<p>${t("本站尚未收錄此地區的舊衣回收箱。可透過官方資訊查詢收受地點。", "We haven’t added clothing bins for this area yet. Check the official recycling service for local options.")}</p>${link(p)}`;
+    return;
+  }
+  if (!isClothing && (isBins ? !area.bins : !area.schedule)) {
     $("place-panel").innerHTML = isBins
-      ? `<p>${t("當地垃圾桶清冊待確認。", "Local bin inventory unverified.")}</p>${link(area)}`
+      ? `<p>${t("當地垃圾桶清冊待確認。", "Local bin inventory unverified.")}</p>${link(p)}`
       : `<p class="meta">${t("當地站點班表待確認。", "Local stop timetable unverified.")}</p>`;
     return;
   }
   await loadMode(p, id);
 }
+function syncClothingFilters(p) {
+  if (!p.isClothing) return;
+  state.query = p.q;
+  state.district = p.district;
+  history.replaceState(null, "", route("clothing-bins", {district: p.district, query: p.q}));
+  $("places").dispatchEvent(new Event("clothing-filters-changed"));
+}
 async function loadMode(p, id = generation) {
   const source =
-    p.mode === "facilities"
+    p.isClothing ? p.area.clothing_bins_source : p.mode === "facilities"
       ? p.area.facilities_source
       : p.isBins
         ? p.area.bins_source
@@ -244,22 +267,26 @@ async function loadMode(p, id = generation) {
       map.remove();
       map = null;
     }
-    const districts = [...new Set(snap.records.map((r) => r.district))]
+    const districts = [...new Set([...snap.records.map((r) => r.district), p.district])]
       .filter(Boolean)
       .sort((a, b) => a.localeCompare(b, "zh-TW"));
     const opts = (value, label, current) =>
       `<option value="${esc(value)}" ${value === current ? "selected" : ""}>${esc(label)}</option>`;
+    const englishDistricts = districtsForArea(p.area.id);
+    const districtLabel = d => p.isClothing && state.lang === "en" ? englishDistricts[d] || d : d;
+    const searchLabel = p.isClothing ? t("地址、地標、設置單位或許可證號", "Address, landmark, operator or permit")
+      : p.isBins ? t("地址", "Address") : t("地址或路線", "Address or route");
     $("place-panel").innerHTML =
       `${p.isBins ? "" : `<div class="row"><h2>${t(...names[p.mode])}</h2>${p.area.facilities_source ? `<button id="switch-mode">${p.mode === "stops" ? t(...names.facilities) : t(...names.stops)}</button>` : ""}</div>`}
-        <div class="filters"><label>${t("行政區", "District")}<select id="district">${opts("", t("全部行政區", "All districts"), p.district)}${districts.map((d) => opts(d, d, p.district)).join("")}</select></label>
-        <label>${p.isBins ? t("地址", "Address") : t("地址或路線", "Address or route")}<input id="place-query" type="search" value="${esc(p.q)}"></label>
+        <div class="filters"><label>${t("行政區", "District")}<select id="district">${opts("", t("全部行政區", "All districts"), p.district)}${districts.map((d) => opts(d, districtLabel(d), p.district)).join("")}</select></label>
+        <label>${searchLabel}<input id="place-query" type="search" value="${esc(p.q)}"></label>
         ${p.mode === "stops" ? `<label>${t("收運日期", "Collection date")}<input id="date" type="date" value="${esc(p.date)}"></label><fieldset id="stream" class="material-filter"><legend>${t("收運類型", "Material")}</legend>${["", "general", "recycling", "food"].map(key =>
           `<label><input type="radio" name="pickup-stream" value="${key}"${key === (p.stream || "") ? " checked" : ""}>${key ? wasteLabel(key) : t("全部類型", "All streams")}</label>`).join("")}</fieldset>` : ""}
         ${p.mode === "stops" && p.reportedStreams ? `<button id="all-stop-dates" aria-pressed="false">${t("不限日期", "All dates")}</button>` : ""}
-        ${p.isBins ? `<label>${t("管理單位", "Inventory")}<select id="bin-kind">${opts("", t("全部", "Both inventories"), "")}${["city_bin", "venue_bin"].map((k) => opts(k, t(...names[k]), "")).join("")}</select></label>` : ""}
+        ${p.isBins && !p.isClothing ? `<label>${t("管理單位", "Inventory")}<select id="bin-kind">${opts("", t("全部", "Both inventories"), "")}${["city_bin", "venue_bin"].map((k) => opts(k, t(...names[k]), "")).join("")}</select></label>` : ""}
         ${p.isBins ? `<button id="locate">${icon("locate")} ${t("我的位置", "Use my location")}</button>` : ""}
         ${p.mode === "stops" ? `<button id="saved" aria-pressed="${p.onlySaved}">${icon("star")} ${t("已儲存站點", "Saved stops")}</button>` : ""}</div>
-        ${p.isBins ? `<p class="meta" id="geo-status" role="status"></p><div id="place-map" class="map" aria-label="${t("垃圾桶地圖", "Bin map")}"></div><p class="meta">${t("點地圖可依距離排序。開放時間待確認。", "Tap the map to sort by distance. Opening hours unverified.")}</p>` : ""}
+        ${p.isBins ? `<p class="meta" id="geo-status" role="status"></p><div id="place-map" class="map" aria-label="${p.isClothing ? t("舊衣回收箱地圖", "Clothing recycling bin map") : t("垃圾桶地圖", "Bin map")}"></div><p class="meta">${p.isClothing ? t("使用定位或點選地圖，依直線距離排序。", "Use your location or select a map point to sort by straight-line distance.") : t("點地圖可依距離排序。開放時間待確認。", "Tap the map to sort by distance. Opening hours unverified.")}</p>` : ""}
         <div id="service-note"></div>
         ${p.isBins ? '<div id="listing"></div>' : `<details class="tracker-details" id="stop-list-details"><summary><span>${p.mode === "stops" ? t("站點班表", "Stop timetable") : t("收受點清單", "Drop-off list")}</span><small id="stop-count"></small></summary><div class="details-body" id="listing"></div></details>`}
         <p id="reminder-state" class="meta" role="status"></p>
@@ -268,11 +295,13 @@ async function loadMode(p, id = generation) {
       p.district = e.target.value;
       p.village = "";
       p.page = 0;
+      syncClothingFilters(p);
       updateList();
     };
     $("place-query").oninput = (e) => {
       p.q = e.target.value;
       p.page = 0;
+      syncClothingFilters(p);
       updateList();
     };
     if ($("all-stop-dates")) $("all-stop-dates").onclick = () => {
@@ -325,7 +354,7 @@ async function loadMode(p, id = generation) {
   } catch (e) {
     if (id !== generation || p.attempt !== attempt) return;
     $("place-panel").innerHTML =
-      `<p role="alert">${t("班表或地點資料載入失敗。", "The local dataset could not be loaded.")}</p><button id="retry-data">${t("重試", "Retry")}</button> ${link(p.area)}`;
+      `<p role="alert">${t("班表或地點資料載入失敗。", "The local dataset could not be loaded.")}</p><button id="retry-data">${t("重試", "Retry")}</button> ${link(p)}`;
     $("retry-data").onclick = () => loadMode(p);
   }
 }
@@ -373,7 +402,7 @@ function clearRoute(p) {
 
 function initMap(p) {
   if (!globalThis.L) return;
-  map = L.map("place-map", { scrollWheelZoom: false }).setView(
+  map = L.map("place-map", { scrollWheelZoom: false, preferCanvas: p.isClothing }).setView(
     p.focus ||
       { taichung: [24.15, 120.67], kaohsiung: [22.63, 120.3] }[p.area.id] || [
         25.04, 121.54,
@@ -400,11 +429,12 @@ function initMap(p) {
     map.getContainer().addEventListener("keydown", preserveView);
     return;
   }
-  drawMarkers();
+  if (p.isClothing) p.clothingMarkers = clothingBinMarkers(map, walkLink);
   map.on("click", (e) => {
     if (!p.snap) return;
     p.focus = [e.latlng.lat, e.latlng.lng];
     p.page = 0;
+    if (p.isClothing) $("geo-status").textContent = t("已依所選地圖位置排序", "Sorted from the selected map point");
     updateList(false);
   });
 }
@@ -450,10 +480,10 @@ function locate(p) {
     { timeout: 10000, maximumAge: 300000 },
   );
 }
-function drawMarkers() {
+function drawMarkers(rows) {
   if (!map || !active) return;
   layer.clearLayers();
-  for (const row of active.list) {
+  for (const row of rows) {
     if (!coordinates(row)) continue;
     const label = document.createElement("span");
     label.textContent = row.addr;
@@ -484,6 +514,7 @@ function updateList(fit = true) {
     .replaceAll("台", "臺");
   const saved = readLocal("stops", {}),
     ex = exception(districtCalendar(p.cal, p.district), p.date) || exception(p.cal, p.date);
+  const englishDistricts = p.isClothing ? districtsForArea(p.area.id) : {};
   const matching = p.snap.records.filter(
     (r) =>
       (!p.district || r.district === p.district) &&
@@ -491,7 +522,7 @@ function updateList(fit = true) {
       (!p.kind || r.kind === p.kind) &&
       (!p.onlySaved || saved[p.area.id + "|" + r.id]) &&
       (!query ||
-        [r.addr, r.route, r.route_id, r.operator, r.village, r.district]
+        [r.addr, r.route, r.route_id, r.operator, r.village, r.district, r.permit, englishDistricts[r.district]]
           .join(" ")
           .normalize("NFKC")
           .toLowerCase()
@@ -535,7 +566,7 @@ function updateList(fit = true) {
       : null;
   $("service-note").innerHTML =
     (p.mode === "stops" && p.reportedStreams && p.stream && !p.reportedStreams.includes(p.stream === "general" ? "garbage" : p.stream)
-      ? `<p class="notice">${t("站點資料未列此類收運日。", "The stop dataset does not publish days for this material.")} ${link(p.area)}</p>` : "") +
+      ? `<p class="notice">${t("站點資料未列此類收運日。", "The stop dataset does not publish days for this material.")} ${link(p)}</p>` : "") +
     (ex && p.mode === "stops" && !p.allDates
       ? `<p class="notice">${wasteText(local(ex.note))} <a href="${url(ex.source_url)}">${t("官方公告", "Service notice")}</a>${sourceDates(ex.source_url)}</p>`
       : "") +
@@ -546,10 +577,11 @@ function updateList(fit = true) {
       ? `<p class="notice">${t("下次預定收運", "Next scheduled pickup")} <button data-date="${nextDate}">${nextDate} ${icon("arrow")}</button></p>`
       : "");
   $("listing").innerHTML =
-    `<div class="section-line"><h3>${total ? `${p.page * p.limit + 1}–${Math.min((p.page + 1) * p.limit, total)} / ${total}` : t("沒有符合的地點", "No matching locations")}</h3>${p.mode === "stops" ? `<span>${p.allDates ? t("不限日期 · 臺灣時間", "All dates · Taiwan time") : t("預定班表 · 臺灣時間", "Scheduled · Taiwan time")}</span>` : ""}</div>` +
+    `<div class="section-line"><h3${p.isClothing ? ' role="status"' : ""}>${total ? `${p.page * p.limit + 1}–${Math.min((p.page + 1) * p.limit, total)} / ${total}` : t("沒有符合的地點", "No matching locations")}</h3>${p.mode === "stops" ? `<span>${p.allDates ? t("不限日期 · 臺灣時間", "All dates · Taiwan time") : t("預定班表 · 臺灣時間", "Scheduled · Taiwan time")}</span>` : ""}</div>` +
     p.list
       .map((r) => {
         const dist = p.focus && coordinates(r) ? Math.round(d(r)) : null;
+        if (p.isClothing) return clothingBinListRow(r, dist, walkLink, !!map);
         const note =
           r.kind === "timed_facility"
             ? `${esc(r.operator || "")} · ${wasteText(r.note || t("開放時間未確認", "Hours unverified"))}`
@@ -577,7 +609,12 @@ function updateList(fit = true) {
     }
     return;
   }
-  drawMarkers();
+  p.clothingMarkers?.update(results);
+  drawMarkers(p.isClothing ? [] : p.list);
+  if (p.clothingMarkers && fit && !p.focus) {
+    p.clothingMarkers.fit();
+    return;
+  }
   if (fit && map) {
     const coords = p.list.filter(coordinates).map((r) => [r.lat, r.lon]);
     if (coords.length)
@@ -598,6 +635,10 @@ function clickPlace(e, p) {
     $(p.isBins ? "place-map" : "stop-list-details")?.scrollIntoView({
       block: "nearest",
     });
+  }
+  if (d.mapBin) {
+    p.clothingMarkers?.open(d.mapBin);
+    $("place-map").scrollIntoView({block: "nearest"});
   }
   if (d.date) {
     p.date = d.date;

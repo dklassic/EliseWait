@@ -20,6 +20,8 @@ Remember the selected service area on the device and keep its name visible on ev
 
 ## Data to integrate first
 
+For nearby 舊衣回收箱, Taipei publishes a licensed permit register with coordinates. The [clothing-bin survey](clothing-bin-survey.md) tests distance ranking against district boundaries and reviews coverage in eight cities.
+
 | Area | Source and scope | How to use it |
 | --- | --- | --- |
 | Taipei | The city lists vehicle/run, stop address and coordinates, and scheduled arrival and departure. Its recycling CSV gives category, subcategory, instructions, and collection times. [Route CSV](https://data.taipei/dataset/detail?id=6bb3304b-4f46-4bb0-8cd1-60c66dcd1cae) · [Recycling CSV](https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7) · [Service calendar and exceptions](https://www.dep-trash-can.gov.taipei/tcr/) | Render scheduled stops. Join the service calendar and item-specific days before offering the next pickup. A vehicle number in a timetable supplies no current position. |

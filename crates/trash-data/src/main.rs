@@ -1,5 +1,6 @@
 mod adapters;
 mod authored;
+mod clothing_bins;
 mod guide_items;
 mod keelung_stops;
 mod refresh;

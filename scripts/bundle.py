@@ -213,7 +213,7 @@ def place_bounds(snapshot):
 daily_routes = {}
 nearby_bounds = {}
 for area in areas:
-    for feature in ("schedule", "bins", "facilities"):
+    for feature in ("schedule", "bins", "facilities", "clothing_bins"):
         key = feature + "_source"
         if key in area and area[key] not in snapshot_ids:
             del area[key]
@@ -265,6 +265,7 @@ write(stage / "data/guide.json", {
     "areas": areas,
     "source_records": records,
     "sorting_help": sorting_help,
+    "clothing_bins": area_registry["clothing_bins"],
     "tags": read("data/item-tags.toml")["tags"],
     "sorting_guides": sorting_guides,
     "national_verdicts_from": national_guide["verdicts_from"],

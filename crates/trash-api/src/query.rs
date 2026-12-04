@@ -50,11 +50,12 @@ impl Nearby {
                 "stream and day apply to stops. Facility acceptance and opening hours are in note.",
             );
         }
-        if self
-            .kind
-            .as_deref()
-            .is_some_and(|k| !matches!(k, "city_bin" | "venue_bin" | "timed_facility"))
-        {
+        if self.kind.as_deref().is_some_and(|k| {
+            !matches!(
+                k,
+                "city_bin" | "venue_bin" | "clothing_bin" | "timed_facility"
+            )
+        }) {
             return Err("Unknown facility kind.");
         }
         Ok(())
