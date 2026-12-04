@@ -252,8 +252,9 @@ export function watchGushanVisit(options, onUpdate) {
     onUpdate(noLive("unavailable"));
     return () => {};
   }
+  // The city returns the entire 5.5 MB arrival file even for one selected stop.
   arrivalPoller ??= createPoller(window, {decode: payload => indexGushanEstimates(payload, selection.allowedRoutes),
-    supported: estimateAdapters});
+    supported: estimateAdapters, timeoutMs:60_000});
   let estimates = {}, vehicles = {}, trail = [], newest, subscribed = false, closed = false, timer;
   function render() {
     if (!closed) onUpdate(gushanView(selection, estimates, vehicles, trail, Date.now()));

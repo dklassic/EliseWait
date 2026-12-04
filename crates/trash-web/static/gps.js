@@ -96,7 +96,7 @@ function retryTime(value, now) {
 }
 
 // A map and list share this controller. Per-feed history and deadlines live only in this tab.
-export function createPoller(browser, {decode = observations, supported = adapters, authorize = permitted} = {}) {
+export function createPoller(browser, {decode = observations, supported = adapters, authorize = permitted, timeoutMs = 20_000} = {}) {
   const feeds = new Map();
   let current, listener, timer, flight;
   let pageActive = true;
@@ -135,7 +135,7 @@ export function createPoller(browser, {decode = observations, supported = adapte
     last.due = now + interval;
     feeds.set(feed.url, last);
     const controller = new AbortController();
-    const timeout = browser.setTimeout(() => controller.abort("timeout"), 20000);
+    const timeout = browser.setTimeout(() => controller.abort("timeout"), timeoutMs);
     flight = {controller, timeout};
     listener({...last, status: "loading"});
     if (!controller.signal.aborted) void read();

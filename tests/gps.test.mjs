@@ -19,7 +19,7 @@ const kh = (...data) => ({success: true, errorCode: 0, data});
 const settle = () => new Promise(resolve => setImmediate(resolve));
 
 // Each poller has an isolated tab, manual clock, and deferred publisher requests.
-function tab() {
+function tab(options) {
   const browser = new EventTarget();
   const document = Object.assign(new EventTarget(), {hidden: false});
   let time = start;
@@ -42,7 +42,7 @@ function tab() {
       });
     }
   });
-  const poller = createPoller(browser);
+  const poller = createPoller(browser, options);
   return {
     browser, requests, updates,
     get latest() { return updates.at(-1); },
@@ -266,4 +266,24 @@ test("a timed-out fetch backs off and an absolute Retry-After date also delays r
   assert.equal(t.requests.length, 2);
   await t.advance(1);
   assert.equal(t.requests.length, 3);
+});
+
+test("a slow city-estimate body can finish after 20 seconds without repolling the city", async () => {
+  const adapter = "kaohsiung_estimates";
+  const t = tab({supported:new Set([adapter]), decode:payload => payload.data, timeoutMs:60_000});
+  t.attach({...kaohsiung, adapter, min_interval_seconds:600});
+  const body = Promise.withResolvers();
+  t.requests[0].resolve({ok:true, headers:new Headers(), json:() => body.promise});
+  await settle();
+  await t.advance(38_000);
+  assert.equal(t.requests[0].options.signal.aborted,false);
+  body.resolve({data:["reviewed stop"]});
+  await settle();
+  assert.deepEqual(t.latest.rows,["reviewed stop"]);
+  await t.advance(561_999);
+  assert.equal(t.requests.length,1);
+  await t.advance(1);
+  assert.equal(t.requests.length,2);
+  await t.advance(60_000);
+  assert.equal(t.requests[1].options.signal.reason,"timeout");
 });
