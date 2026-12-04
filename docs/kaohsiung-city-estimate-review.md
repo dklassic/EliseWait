@@ -38,6 +38,10 @@ The archive receipt for a GPS fix can follow a new city download. On the same 16
 | Lingya 一 general waste | 13 / 13 | 8 / 8 | Same evidence |
 | Gushan 一 general waste | 6 / 6 | 4 / 4 | Same evidence |
 
+## North Fengshan 十, trip 1, Friday recycling
+
+The completed afternoon capture through 16:47:54 contained 54 GPS downloads and six forecast downloads, in addition to the 14:23 baseline. Eight distinct fresh KEM-2321 device timestamps fell within 45 m of at least one Friday pickup on this run. None was within an unambiguous point's printed pickup window. At 16:32:47 the truck was 38.5 m from 建國路一段241號. Both the published timetable and the city forecast available at that instant ended at 16:31. A revised 16:31–16:32 forecast arrived at 16:33:23. At 16:45:27 the truck was within 45 m of both 埤北路301號 and 埤北路267號, after both printed windows. This run received no city-estimate approval. All five previously approved estimate-only bindings retained the same 41 visit IDs in this final replay. [Fengshan stop register](https://data.gov.tw/dataset/107046) · [City forecast dataset](https://data.gov.tw/dataset/117726) · [City GPS dataset](https://data.gov.tw/dataset/138256)
+
 ## Reproducing the offline review
 
 The checked-in evidence lists the exact approved IDs, forecast windows per visit in city-file order, file SHA-256 digests, named GPS anchors and Ministry source rows. Gzip archive digests in the collector index refer to the uncompressed response bytes. To review a separately held complete archive using the checked-in timetable, run the command below with local paths. It reads no network resources. Previously approved pilots may also satisfy this audit. [Dated evidence](../data/stop-estimate-reviews/kaohsiung.json)
