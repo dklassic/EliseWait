@@ -1,6 +1,6 @@
 # New Taipei garbage-route review, 4 December 2026
 
-Two Friday reviews qualified **27 routes across 6 districts**, covering 1,553 Friday garbage visits. The first review qualified 25 routes. The [later review](#afternoon-follow-up) added 2 after checking the earlier readings for contradictions. Other weekdays can show progress when their full garbage stop order matches Friday’s reviewed order. [Release registry](../data/areas.toml)
+Three Friday reviews qualified **29 garbage routes in 7 districts**, covering 1,609 scheduled Friday visits. A different weekday is eligible when its complete general-waste stop order matches the reviewed run. [Release registry](../data/areas.toml)
 
 ## Initial afternoon review
 
@@ -100,3 +100,22 @@ The earlier Tucheng pilot 236074 also illustrates the runtime fallback. At 15:15
 To repeat the cross-check, run the same offline command on the three later files, then on all six files in receipt order. New lines passed both evaluations.
 
 When two consecutive public fleet reads are already available, a newly opened pickup can show progress immediately. The relay keeps one preceding unique report per approved line in memory and returns it only alongside the same plate on the same civil day. The browser checks both receipts and device times, matches both reports to the selected weekday’s stop order and suppresses progress on a gap or ambiguous match. A cold relay starts with the current position. Only the upstream cooldown is stored across restarts. [Relay](../cloudflare/new-taipei.mjs) · [Resident preview matcher](../crates/trash-web/static/new-taipei-live.js)
+
+## Evening collection
+
+The municipality supplied 102, 102, 109 vehicle records at 17:09:09, 17:14:11, 17:19:12 Taiwan time. In the evening sample, 4 routes showed forward progress under the criteria above. After checking all nine receipts from the day, 2 additional routes qualified for 56 scheduled Friday visits. A change between the afternoon and evening receipts was too far apart in time to count as an advance. [City GPS exchange](https://data.gov.tw/dataset/122972) · [City stop order](https://data.gov.tw/dataset/125664)
+
+| District and line | First receipt | Second receipt | Third receipt |
+| --- | --- | --- | --- |
+| 三重區 241015 | — | #8 · 17:13:03 · 26 m | #9 · 17:18:43 · 15 m |
+| 三重區 241018 | #11 · 17:08:33 · 7 m | #12 · 17:13:13 · 19 m | #13 · 17:18:33 · 15 m |
+
+A Chromium replay opened stop 11 on line 241015 and stop 14 on line 241018. On each route, the first real fix showed the assigned truck's position and the second showed two scheduled stops remaining. Both previews displayed separate device times and the published timetable. [Line 241015 stop 11](https://elise-wait.chosenconcept.workers.dev/#trucks?area=new-taipei&stop=241015-11&date=2026-12-04&stream=general&lang=en) · [Line 241018 stop 14](https://elise-wait.chosenconcept.workers.dev/#trucks?area=new-taipei&stop=241018-14&date=2026-12-04&stream=general&lang=en)
+
+2 other evening lines had conflicting evidence in the cumulative replay and retain their timetable previews.
+
+| Receipt (UTC) | Original city CSV SHA-256 |
+| --- | --- |
+| 2026-12-04T09:09:09.997+00:00 | `f9888691603d13c488a09e40aecccbf97293d8a90a08d3693979d8c8c1f0e23b` |
+| 2026-12-04T09:14:11.298+00:00 | `704a589b1397a337f8932e5e8a3f7190489551b5380676196a3d8234cd0705eb` |
+| 2026-12-04T09:19:12.611+00:00 | `9d783f26df10d58247dcc58ab50af24e94ab47ed0c564dd9304e0dc08ac3a7e8` |

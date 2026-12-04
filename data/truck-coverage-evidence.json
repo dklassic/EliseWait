@@ -267,6 +267,30 @@
         },
         "reference": "docs/new-taipei-route-review.md",
         "source": "https://data.gov.tw/dataset/122972"
+      },
+      {
+        "date": "2026-12-04",
+        "kind": "field_ordered_progress",
+        "stream": "garbage",
+        "read_vehicle_rows": [
+          102,
+          102,
+          109
+        ],
+        "distinct_fleet_line_ids": 116,
+        "observed_sequences_by_route": {
+          "241015": [
+            8,
+            9
+          ],
+          "241018": [
+            11,
+            12,
+            13
+          ]
+        },
+        "reference": "docs/new-taipei-route-review.md#evening-collection",
+        "source": "https://data.gov.tw/dataset/122972"
       }
     ],
     "taichung": [
@@ -890,6 +914,14 @@
           "231013"
         ],
         "reference": "tests/new-taipei-afternoon-acceptance.mjs"
+      },
+      {
+        "kind": "recorded_gps_with_replayed_clock",
+        "routes": [
+          "241015",
+          "241018"
+        ],
+        "reference": "docs/new-taipei-route-review.md#evening-collection"
       }
     ],
     "taichung": [
