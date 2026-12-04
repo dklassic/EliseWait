@@ -58,6 +58,13 @@ try {
   assert(multi, "Multi-photo item missing");
   location.hash = "#guide?area=new-taipei&item=" + multi.item + (multi.condition ? "&condition=" + multi.condition : "");
   await until(() => $("#answer").querySelectorAll("a[href*='/Upload/']").length === 3, "All three original photo links");
+  location.hash = "#guide?area=keelung&lang=en&item=" + multi.item;
+  const originals = multi.photos.map(photo => photo.url);
+  await until(() => {
+    const links = [...document.querySelectorAll("#answer [data-photo-area='new-taipei'] a")].map(a => a.href);
+    return JSON.stringify(links.filter(url => originals.includes(url))) === JSON.stringify(originals) &&
+      $("#answer .item-photo-examples [data-photo-area='new-taipei']");
+  }, "Keelung offers every stone furniture example once in publisher order");
   location.hash = "#guide?area=taipei&lang=en&item=ntpc-led-desk-lamp";
   await until(() => $("#answer .badge") && $("#answer a[href*='dep-recycle.gov.taipei']"), "Taipei's own LED desk-lamp rule");
   location.hash = "#guide?area=taipei&lang=en&query=LED檯燈";
@@ -65,7 +72,11 @@ try {
   assert($("#matches [data-item='ntpc-led-desk-lamp']"), "Taipei LED lamp source match");
   location.hash = "#guide?area=keelung&lang=en&item=ntpc-led-desk-lamp";
   await until(() => $("#answer h2")?.textContent === "LED desk lamp" && $("#answer .badge"), "Shared lamp in Keelung");
-  assert(!$("#answer a[href*='recycle.ntpc.gov.tw']"), "New Taipei disposal rule leaked into Keelung");
+  await until(() => $("#answer [data-photo-area='new-taipei'] img") &&
+    $("#answer [data-photo-area='taipei'] a"), "Keelung lamp shows both municipal examples");
+  await $("#answer [data-photo-area='new-taipei'] img").decode();
+  assert([...document.querySelectorAll("#answer a[href*='recycle.ntpc.gov.tw']")].every(link => link.closest(".reference-photos")),
+    "New Taipei disposal rule leaked into Keelung");
   location.hash = "#guide?area=keelung&lang=en&query=LED檯燈";
   await until(() => $("#matches [data-item='ntpc-led-desk-lamp']") && !$("#answer h2"), "Shared lamp search in Keelung");
   location.hash = "#guide?area=keelung&lang=en&item=ntpc-trousers";

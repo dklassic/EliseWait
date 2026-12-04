@@ -593,8 +593,11 @@ index_hash = hashlib.sha256(search_path.read_bytes()).hexdigest()
 bindings = load(bindings_path)
 # Locate item-specific evidence without downloading every city catalog on item lookup.
 named_areas = defaultdict(list)
+photo_areas = defaultdict(list)
 for overlay in overlays:
     area = overlay["area"]
+    for item in sorted({row["item"] for row in overlay["evidence"] if row.get("photos")}):
+        photo_areas[item].append(area)
     named = {row["item"] for row in overlay["evidence"]}
     named.update(row["item"] for file in rules if file["area"] == area for row in file["rule"])
     for binding in bindings["items"][area]:
@@ -604,6 +607,7 @@ for overlay in overlays:
         named_areas[item].append(area)
 write(stage / "data/guide.json", {
     "named_item_areas": named_areas,
+    "item_photo_areas": photo_areas,
     "areas": areas,
     "item_redirects": history["redirects"],
     "item_members": groups,

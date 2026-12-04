@@ -19,7 +19,7 @@ async function openItem(area, term, district = "") {
 try {
   await openItem("changhua", "行李箱", "埤頭鄉");
   await wait(() => $("#answer .disposal-instruction")?.textContent.includes("回收車"), "Pitou suitcase recycling");
-  if (!$("#answer [href*='chepb.gov.tw']") || $("#answer .reference-photos img")) throw Error("Expect illustrated Changhua source link");
+  if (!$("#answer [href*='chepb.gov.tw']") || $("#answer [data-photo-area='changhua'] img")) throw Error("Expect illustrated Changhua source link");
   await openItem("changhua", "行李箱", "彰化市");
   await wait(() => $("#answer .disposal-instruction")?.textContent.includes("垃圾車"), "Changhua City suitcase garbage");
   await openItem("taichung", "冷凝墊");
@@ -30,7 +30,8 @@ try {
     $("#answer .reference-photos img")?.src.includes("recycle.tyoem.gov.tw"), "Taoyuan mannequin and reference");
   await openItem("taipei", "LED檯燈");
   await wait(() => $("#answer .reference-photos a")?.href.includes("dep-recycle.gov.taipei") &&
-    $("#answer .disposal-instruction")?.textContent.includes("回收車") && !$("#answer .reference-photos img"), "Taipei lamp and illustrated source");
+    $("#answer .disposal-instruction")?.textContent.includes("回收車") && !$("#answer [data-photo-area='taipei'] img") &&
+    $("#answer [data-photo-area='new-taipei'] img"), "Taipei lamp and illustrated source");
   await fetch("/__result", {method:"POST", body:JSON.stringify({checked:true})});
 } catch (error) {
   await fetch("/__result", {method:"POST", body:JSON.stringify({error:String(error.stack || error)})});

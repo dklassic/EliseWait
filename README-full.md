@@ -52,7 +52,7 @@ On your first visit, the dashboard shows Taipei. Select the map pin or place nam
 
 All 22 cities and counties share one searchable item list. Municipal directories contribute names alongside the original 246 household entries. Changing cities keeps the item and applies the selected municipality’s sorting rules to its tags. An explicit local instruction can change the classification or the receiving service. The item card links to the relevant authority when the guidance leaves the handoff open. [Municipal sorting guides](data/sorting-guides) · [Shared item directory sources](docs/municipal-item-directories.md)
 
-New Taipei contributes names from its 970 published recycling entries. Its bilingual instructions and reference photos are available on the New Taipei item cards. For example, the city classifies an LED desk lamp as nonrecyclable and asks residents to give it to the recycling truck for separate collection. Residents can look up the same lamp in other cities and see the guidance for the selected city. [New Taipei item catalog](docs/new-taipei-recycling-catalog-plan.md)
+New Taipei contributes names from its 970 published recycling entries. Its bilingual instructions appear on New Taipei item cards. Across Taiwan, item cards also show matching photo examples from municipal sorting directories. Each example identifies the publisher and links to the original photo or illustrated guide. For example, the city classifies an LED desk lamp as nonrecyclable and asks residents to give it to the recycling truck for separate collection. Residents can look up the same lamp in other cities and see the guidance for the selected city. [New Taipei item catalog](docs/new-taipei-recycling-catalog-plan.md)
 
 | Area | Integrated coverage |
 | --- | --- |

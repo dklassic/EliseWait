@@ -621,20 +621,43 @@ function handoffSteps(item, steps, days) {
   }).join("")}</ol>`;
 }
 
-function referencePhotos(item, rule) {
+function referencePhotos(item, rule, area) {
   if (!rule.photos?.length) return "";
   const sourceName = rule.source_name || item.names[zh];
   const name = state.lang === "en" && item.names.en !== sourceName ? `${item.names.en} (${sourceName})` : sourceName;
-  return `<section class="reference-photos" aria-label="${t("市府參考照片", "City reference photos")}">${rule.photos.map((photo, index) => {
+  return `<section class="reference-photos" data-photo-area="${esc(area.id)}" aria-label="${t("市府參考照片", "City reference photos")}">${rule.photos.map((photo, index) => {
     const number = rule.photos.length > 1 ? " " + (index + 1) : "";
     const label = (photo.source_page ? t("查看官方圖文指引", "View the illustrated municipal guide")
       : t("查看市府參考照片", "Open city reference photo")) + number;
     const alt = t(`${name}的市府參考照片`, `City reference photo of ${name}`) + number;
     const inline = photo.thumbnail || (photo.inline && photo.url);
     const thumbnail = inline ? `<img src="${esc(inline)}" loading="lazy" decoding="async" alt="${esc(alt)}">` : "";
-    return `<figure>${thumbnail}<figcaption><a href="${url(photo.url)}" aria-label="${esc(label + " · " + name)}">${esc(label)} ↗</a></figcaption></figure>`;
-  }).join("")}<small>${esc(state.area === "new-taipei" ? t("照片由新北市政府環境保護局提供", "Photos from the New Taipei City Environmental Protection Department")
-    : t(city().name_zh + "環保局圖文資料", "Reference images from " + city().name_en + " environmental authorities"))}</small></section>`;
+    return `<figure>${thumbnail}<figcaption>${esc(sourceName)} · <a href="${url(photo.url)}" aria-label="${esc(label + " · " + name)}">${esc(label)} ↗</a></figcaption></figure>`;
+  }).join("")}<small>${esc(area.id === "new-taipei" ? t("照片由新北市政府環境保護局提供", "Photos from the New Taipei City Environmental Protection Department")
+    : t(area.name_zh + "環保局圖文資料", "Reference images from " + area.name_en + " environmental authorities"))}</small></section>`;
+}
+
+async function fillPhotoExamples(panel, item, areas) {
+  const date = state.date;
+  const sections = await Promise.all(areas.map(async area => {
+    const entry = catalogEntry(area);
+    await entry.ready;
+    if (!panel.isConnected || entry.failed) return "";
+    const seen = new Set();
+    const groups = [];
+    for (const row of entry.catalog.rules) {
+      if (row.item !== item.id || !row.photos || row.effective_from > date || (row.effective_to && row.effective_to < date)) continue;
+      const photos = row.photos.filter(photo => {
+        const key = JSON.stringify([row.source_name, photo.url]);
+        if (seen.has(key)) return false;
+        seen.add(key);
+        return true;
+      });
+      if (photos.length) groups.push(referencePhotos(item, {...row, photos}, area));
+    }
+    return groups.join("");
+  }));
+  if (panel.isConnected) panel.innerHTML = sections.join("");
 }
 
 function specificItemRule(row) {
@@ -807,7 +830,7 @@ function renderAnswer(pickup) {
     content += `</div>
         <details class="item-sources"><summary>${t("資料來源", "Sources")}</summary><p class="source-line"><a href="${url(r.source_url)}">${national ? t("全國指引或回收方案來源", "Nationwide guidance or take-back program") : t("官方分類依據", "Municipal guidance")}</a>${sourceDates(r.source_url)}
         ${plan.source && plan.source !== r.source_url ? `<a href="${url(plan.source)}">${t("收運日資料來源", "Pickup schedule source")}</a>${sourceDates(plan.source)}` : ""}</p></details>`;
-    content += referencePhotos(item, source);
+    content += referencePhotos(item, source, city());
   } else {
     content = `<p>${t("此地尚無這項物品的專屬指引。", "Local item rule unavailable.")}</p>`;
     if (bulkyType && bulkyUrl)
@@ -824,6 +847,10 @@ function renderAnswer(pickup) {
     if (r?.guide_choice === "local-confirmation" && !r.catalog_evidence) content = "";
     content = `<nav class="group-members" aria-label="${t("選擇個別物品", "Choose an individual item")}"><strong>${t("選擇個別物品", "Choose an individual item")}</strong><ul>${links.join("")}</ul></nav>` + content;
   }
+  const photoAreaIds = guide.item_photo_areas[item.id] || [];
+  const photoAreas = guide.areas.filter(area => photoAreaIds.includes(area.id) &&
+    (area.id !== state.area || !r));
+  if (photoAreas.length) content += '<div class="item-photo-examples"></div>';
   const namedAreas = guide.named_item_areas[item.id] || [];
   const comparisonAreas = guide.areas.filter(area => area.id !== state.area && namedAreas.includes(area.id));
   if (!records.some(specificItemRule) && comparisonAreas.length)
@@ -839,8 +866,12 @@ function renderAnswer(pickup) {
     `<article class="detail"><div class="row"><span class="smallcap">${icon("pin")} ${esc(areaName(city()))}</span><button data-close="1" aria-label="${t("關閉詳情", "Close details")}">×</button></div><h2 tabindex="-1">${wasteText(local(item.names))}</h2><small>${wasteText(item.names[t("en", zh)])}</small>${content}</article>`;
   const comparison = $("answer").querySelector(".municipal-comparison");
   comparison?.addEventListener("toggle", () => fillMunicipalComparison(comparison, item, comparisonAreas), { once: true });
-  for (const img of $("answer").querySelectorAll(".reference-photos img"))
-    img.addEventListener("error", () => { img.hidden = true; }, { once: true });
+  const article = $("answer").firstElementChild;
+  article.addEventListener("error", event => {
+    if (event.target.matches(".reference-photos img")) event.target.hidden = true;
+  }, true);
+  const examples = article.querySelector(".item-photo-examples");
+  if (examples) fillPhotoExamples(examples, item, photoAreas);
 }
 function regionalDirectory(key, language) {
   const members = items.filter(item => Object.keys(item[key] || {}).length)
