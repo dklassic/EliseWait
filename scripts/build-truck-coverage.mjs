@@ -201,7 +201,7 @@ function verifiedFeed(guide, area, available) {
   const feed = guide.live[id];
   if (!feed) return available ? {published_feed:available, browser_status:"unverified", in_app_fleet_map:false, route_scoped_relay:false} : null;
   const direct = !!area.live && feed.status === "verified";
-  const relay = area.route_relay?.status === "verified";
+  const relay = area.route_relay?.status === "verified" && area.route_relay.routes.length > 0;
   const delivery = direct && feed.url?.startsWith("/") ? "same_origin_fleet_relay" : direct ? "direct_browser_fleet" :
     relay ? "same_origin_route_relay" : "available_source";
   return {source: id, catalog: feed.catalog, delivery, ...(available ? {published_feed:available} : {}), checked: feed.checked, browser_status: feed.status,

@@ -168,8 +168,8 @@ export async function ntpcResponse(request, env) {
   const fleet = route === "fleet";
   if ((!fleet && !/^\d{6}$/.test(route)) || url.search) return answer({error:"Expected a six-digit route ID"},400);
 
-  // Read from this deployment's bundled registry before touching the fleet or
-  // its cache. Only a reviewed pilot route can be checked before frontend promotion.
+  // Check the release policy before reading the shared cache or municipal fleet.
+  // Fleet-map access and individual reviewed routes can be withdrawn separately.
   let policy;
   try {
     const asset = await env.ASSETS.fetch(new URL(RELAY_ASSET, url).href);
