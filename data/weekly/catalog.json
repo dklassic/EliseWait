@@ -1,0 +1,890 @@
+{
+  "106982": {
+    "checked": "2026-12-04",
+    "license": "1",
+    "resources": [
+      [
+        "CSV",
+        "https://data.kcg.gov.tw/File/DirectDownload/7ce09ffa-17e1-4f1a-ab72-3d55ca95b2e5"
+      ],
+      [
+        "JSON",
+        "https://openapi.kcg.gov.tw/Api/Service/Get/7ce09ffa-17e1-4f1a-ab72-3d55ca95b2e5"
+      ]
+    ],
+    "revised": "2025-06-30",
+    "title": "高雄市三民西區垃圾清運路線及時間"
+  },
+  "107033": {
+    "checked": "2026-12-04",
+    "license": "1",
+    "resources": [
+      [
+        "CSV",
+        "https://data.kcg.gov.tw/File/DirectDownload/1ab01cc5-13f1-435c-b3df-55ba1899f7fc"
+      ],
+      [
+        "JSON",
+        "https://openapi.kcg.gov.tw/Api/Service/Get/1ab01cc5-13f1-435c-b3df-55ba1899f7fc"
+      ]
+    ],
+    "revised": "2025-06-30",
+    "title": "高雄市前金區垃圾清運路線及時間"
+  },
+  "107034": {
+    "checked": "2026-12-04",
+    "license": "1",
+    "resources": [
+      [
+        "CSV",
+        "https://data.kcg.gov.tw/File/DirectDownload/6cb25697-b1e3-4dad-9221-3348e42950d2"
+      ],
+      [
+        "JSON",
+        "https://openapi.kcg.gov.tw/Api/Service/Get/6cb25697-b1e3-4dad-9221-3348e42950d2"
+      ]
+    ],
+    "revised": "2025-06-30",
+    "title": "高雄市苓雅區垃圾清運路線及時間"
+  },
+  "107035": {
+    "checked": "2026-12-04",
+    "license": "1",
+    "resources": [
+      [
+        "CSV",
+        "https://data.kcg.gov.tw/File/DirectDownload/1bbbf953-5758-4d93-97ab-601cac7353b7"
+      ],
+      [
+        "JSON",
+        "https://openapi.kcg.gov.tw/Api/Service/Get/1bbbf953-5758-4d93-97ab-601cac7353b7"
+      ]
+    ],
+    "revised": "2025-06-30",
+    "title": "高雄市梓官區垃圾清運路線及時間"
+  },
+  "107036": {
+    "checked": "2026-12-04",
+    "license": "1",
+    "resources": [
+      [
+        "CSV",
+        "https://data.kcg.gov.tw/File/DirectDownload/eb2de68e-6a47-4635-b059-3eab7948d8a7"
+      ],
+      [
+        "JSON",
+        "https://openapi.kcg.gov.tw/Api/Service/Get/eb2de68e-6a47-4635-b059-3eab7948d8a7"
+      ]
+    ],
+    "revised": "2025-06-30",
+    "title": "高雄市燕巢區垃圾清運路線及時間"
+  },
+  "107037": {
+    "checked": "2026-12-04",
+    "license": "1",
+    "resources": [
+      [
+        "CSV",
+        "https://data.kcg.gov.tw/File/DirectDownload/f313b733-ce41-40d3-8dab-62145770f763"
+      ],
+      [
+        "JSON",
+        "https://openapi.kcg.gov.tw/Api/Service/Get/f313b733-ce41-40d3-8dab-62145770f763"
+      ]
+    ],
+    "revised": "2025-06-30",
+    "title": "高雄市茄萣區垃圾清運路線及時間"
+  },
+  "107038": {
+    "checked": "2026-12-04",
+    "license": "1",
+    "resources": [
+      [
+        "CSV",
+        "https://data.kcg.gov.tw/File/DirectDownload/53fa3c3d-19a6-4bed-b864-9ae8e3734f7b"
+      ],
+      [
+        "JSON",
+        "https://openapi.kcg.gov.tw/Api/Service/Get/53fa3c3d-19a6-4bed-b864-9ae8e3734f7b"
+      ]
+    ],
+    "revised": "2025-06-30",
+    "title": "高雄市林園區垃圾清運路線及時間"
+  },
+  "107040": {
+    "checked": "2026-12-04",
+    "license": "1",
+    "resources": [
+      [
+        "CSV",
+        "https://data.kcg.gov.tw/File/DirectDownload/13d70f9a-b426-4b6e-a056-fd611171a645"
+      ],
+      [
+        "JSON",
+        "https://openapi.kcg.gov.tw/Api/Service/Get/13d70f9a-b426-4b6e-a056-fd611171a645"
+      ]
+    ],
+    "revised": "2025-06-30",
+    "title": "高雄市南鳳山區垃圾清運路線及時間"
+  },
+  "107041": {
+    "checked": "2026-12-04",
+    "license": "1",
+    "resources": [
+      [
+        "CSV",
+        "https://data.kcg.gov.tw/File/DirectDownload/4c170a24-5124-48a0-ba2f-3d3870a6bfc6"
+      ],
+      [
+        "JSON",
+        "https://openapi.kcg.gov.tw/Api/Service/Get/4c170a24-5124-48a0-ba2f-3d3870a6bfc6"
+      ]
+    ],
+    "revised": "2025-06-30",
+    "title": "高雄市岡山區垃圾清運路線及時間"
+  },
+  "107042": {
+    "checked": "2026-12-04",
+    "license": "1",
+    "resources": [
+      [
+        "CSV",
+        "https://data.kcg.gov.tw/File/DirectDownload/28d23cf4-4b41-43d7-ad2e-57ab1b13470f"
+      ],
+      [
+        "JSON",
+        "https://openapi.kcg.gov.tw/Api/Service/Get/28d23cf4-4b41-43d7-ad2e-57ab1b13470f"
+      ]
+    ],
+    "revised": "2025-06-30",
+    "title": "高雄市甲仙區垃圾清運路線及時間"
+  },
+  "107043": {
+    "checked": "2026-12-04",
+    "license": "1",
+    "resources": [
+      [
+        "CSV",
+        "https://data.kcg.gov.tw/File/DirectDownload/9854e42e-f38e-416c-915b-df480a102a12"
+      ],
+      [
+        "JSON",
+        "https://openapi.kcg.gov.tw/Api/Service/Get/9854e42e-f38e-416c-915b-df480a102a12"
+      ]
+    ],
+    "revised": "2025-06-30",
+    "title": "高雄市仁武區垃圾清運路線及時間"
+  },
+  "107044": {
+    "checked": "2026-12-04",
+    "license": "1",
+    "resources": [
+      [
+        "CSV",
+        "https://data.kcg.gov.tw/File/DirectDownload/229f7031-13a9-410b-9586-3ce04539dd62"
+      ],
+      [
+        "JSON",
+        "https://openapi.kcg.gov.tw/Api/Service/Get/229f7031-13a9-410b-9586-3ce04539dd62"
+      ]
+    ],
+    "revised": "2025-06-30",
+    "title": "高雄市左營區垃圾清運路線及時間"
+  },
+  "107045": {
+    "checked": "2026-12-04",
+    "license": "1",
+    "resources": [
+      [
+        "CSV",
+        "https://data.kcg.gov.tw/File/DirectDownload/7392cdeb-d7fe-4913-a528-ff7fea13c031"
+      ],
+      [
+        "JSON",
+        "https://openapi.kcg.gov.tw/Api/Service/Get/7392cdeb-d7fe-4913-a528-ff7fea13c031"
+      ]
+    ],
+    "revised": "2025-06-30",
+    "title": "高雄市田寮區垃圾清運路線及時間"
+  },
+  "107046": {
+    "checked": "2026-12-04",
+    "license": "1",
+    "resources": [
+      [
+        "CSV",
+        "https://data.kcg.gov.tw/File/DirectDownload/7650abef-10ae-43b8-b584-a678fbfb43cd"
+      ],
+      [
+        "JSON",
+        "https://openapi.kcg.gov.tw/Api/Service/Get/7650abef-10ae-43b8-b584-a678fbfb43cd"
+      ]
+    ],
+    "revised": "2025-06-30",
+    "title": "高雄市北鳳山區垃圾清運路線及時間"
+  },
+  "107047": {
+    "checked": "2026-12-04",
+    "license": "1",
+    "resources": [
+      [
+        "CSV",
+        "https://data.kcg.gov.tw/File/DirectDownload/2e9d826c-756b-47be-8ee0-1406329bc319"
+      ],
+      [
+        "JSON",
+        "https://openapi.kcg.gov.tw/Api/Service/Get/2e9d826c-756b-47be-8ee0-1406329bc319"
+      ]
+    ],
+    "revised": "2025-06-30",
+    "title": "高雄市小港區垃圾清運路線及時間"
+  },
+  "107048": {
+    "checked": "2026-12-04",
+    "license": "1",
+    "resources": [
+      [
+        "CSV",
+        "https://data.kcg.gov.tw/File/DirectDownload/4a8ff3de-043e-40c3-8337-8f9d30a82375"
+      ],
+      [
+        "JSON",
+        "https://openapi.kcg.gov.tw/Api/Service/Get/4a8ff3de-043e-40c3-8337-8f9d30a82375"
+      ]
+    ],
+    "revised": "2025-06-30",
+    "title": "高雄市大樹區垃圾清運路線及時間"
+  },
+  "107049": {
+    "checked": "2026-12-04",
+    "license": "1",
+    "resources": [
+      [
+        "CSV",
+        "https://data.kcg.gov.tw/File/DirectDownload/ef7e61e0-1e88-4b74-bf26-84defbb32917"
+      ],
+      [
+        "JSON",
+        "https://openapi.kcg.gov.tw/Api/Service/Get/ef7e61e0-1e88-4b74-bf26-84defbb32917"
+      ]
+    ],
+    "revised": "2025-06-30",
+    "title": "高雄市大寮區垃圾清運路線及時間"
+  },
+  "107050": {
+    "checked": "2026-12-04",
+    "license": "1",
+    "resources": [
+      [
+        "CSV",
+        "https://data.kcg.gov.tw/File/DirectDownload/a1e813f1-ae52-4b22-9fa7-e15512e41186"
+      ],
+      [
+        "JSON",
+        "https://openapi.kcg.gov.tw/Api/Service/Get/a1e813f1-ae52-4b22-9fa7-e15512e41186"
+      ]
+    ],
+    "revised": "2025-06-30",
+    "title": "高雄市三民東區垃圾清運路線及時間"
+  },
+  "107051": {
+    "checked": "2026-12-04",
+    "license": "1",
+    "resources": [
+      [
+        "CSV",
+        "https://data.kcg.gov.tw/File/DirectDownload/cc1a20ad-5731-46c2-ae8c-4375e138bf2c"
+      ],
+      [
+        "JSON",
+        "https://openapi.kcg.gov.tw/Api/Service/Get/cc1a20ad-5731-46c2-ae8c-4375e138bf2c"
+      ]
+    ],
+    "revised": "2025-06-30",
+    "title": "高雄市鹽埕區垃圾清運路線及時間"
+  },
+  "107052": {
+    "checked": "2026-12-04",
+    "license": "1",
+    "resources": [
+      [
+        "CSV",
+        "https://data.kcg.gov.tw/File/DirectDownload/b35ae5f6-c622-4a42-9a7b-08adfc43dea0"
+      ],
+      [
+        "JSON",
+        "https://openapi.kcg.gov.tw/Api/Service/Get/b35ae5f6-c622-4a42-9a7b-08adfc43dea0"
+      ]
+    ],
+    "revised": "2025-06-30",
+    "title": "高雄市彌陀區垃圾清運路線及時間"
+  },
+  "107053": {
+    "checked": "2026-12-04",
+    "license": "1",
+    "resources": [
+      [
+        "CSV",
+        "https://data.kcg.gov.tw/File/DirectDownload/0c7c97e7-2b7f-4bec-bc1d-0cbfbff346f3"
+      ],
+      [
+        "JSON",
+        "https://openapi.kcg.gov.tw/Api/Service/Get/0c7c97e7-2b7f-4bec-bc1d-0cbfbff346f3"
+      ]
+    ],
+    "revised": "2025-06-30",
+    "title": "高雄市橋頭區垃圾清運路線及時間"
+  },
+  "107054": {
+    "checked": "2026-12-04",
+    "license": "1",
+    "resources": [
+      [
+        "CSV",
+        "https://data.kcg.gov.tw/File/DirectDownload/885c8c43-3c72-4c45-ab9a-8f466ef3ec98"
+      ],
+      [
+        "JSON",
+        "https://openapi.kcg.gov.tw/Api/Service/Get/885c8c43-3c72-4c45-ab9a-8f466ef3ec98"
+      ]
+    ],
+    "revised": "2025-06-30",
+    "title": "高雄市旗津區垃圾清運路線及時間"
+  },
+  "107055": {
+    "checked": "2026-12-04",
+    "license": "1",
+    "resources": [
+      [
+        "CSV",
+        "https://data.kcg.gov.tw/File/DirectDownload/11b45c9e-d5ef-4abc-a970-82a03d4fe758"
+      ],
+      [
+        "JSON",
+        "https://openapi.kcg.gov.tw/Api/Service/Get/11b45c9e-d5ef-4abc-a970-82a03d4fe758"
+      ]
+    ],
+    "revised": "2025-06-30",
+    "title": "高雄市旗山區垃圾清運路線及時間"
+  },
+  "107056": {
+    "checked": "2026-12-04",
+    "license": "1",
+    "resources": [
+      [
+        "CSV",
+        "https://data.kcg.gov.tw/File/DirectDownload/89cdab3d-b395-46cc-a1d3-086b3f195e32"
+      ],
+      [
+        "JSON",
+        "https://openapi.kcg.gov.tw/Api/Service/Get/89cdab3d-b395-46cc-a1d3-086b3f195e32"
+      ]
+    ],
+    "revised": "2025-06-30",
+    "title": "高雄市鼓山區垃圾清運路線及時間"
+  },
+  "107057": {
+    "checked": "2026-12-04",
+    "license": "1",
+    "resources": [
+      [
+        "CSV",
+        "https://data.kcg.gov.tw/File/DirectDownload/888f41a8-e5cd-4ae5-8855-86e746fa52dc"
+      ],
+      [
+        "JSON",
+        "https://openapi.kcg.gov.tw/Api/Service/Get/888f41a8-e5cd-4ae5-8855-86e746fa52dc"
+      ]
+    ],
+    "revised": "2025-06-30",
+    "title": "高雄市路竹區垃圾清運路線及時間"
+  },
+  "107058": {
+    "checked": "2026-12-04",
+    "license": "1",
+    "resources": [
+      [
+        "CSV",
+        "https://data.kcg.gov.tw/File/DirectDownload/3bf0099f-c848-4983-b238-d99ce9632cec"
+      ],
+      [
+        "JSON",
+        "https://openapi.kcg.gov.tw/Api/Service/Get/3bf0099f-c848-4983-b238-d99ce9632cec"
+      ]
+    ],
+    "revised": "2025-06-30",
+    "title": "高雄市楠梓區垃圾清運路線及時間"
+  },
+  "107059": {
+    "checked": "2026-12-04",
+    "license": "1",
+    "resources": [
+      [
+        "CSV",
+        "https://data.kcg.gov.tw/File/DirectDownload/6bbc7e64-054b-4df0-a7f2-5789d1801496"
+      ],
+      [
+        "JSON",
+        "https://openapi.kcg.gov.tw/Api/Service/Get/6bbc7e64-054b-4df0-a7f2-5789d1801496"
+      ]
+    ],
+    "revised": "2025-06-30",
+    "title": "高雄市新興區垃圾清運路線及時間"
+  },
+  "107060": {
+    "checked": "2026-12-04",
+    "license": "1",
+    "resources": [
+      [
+        "CSV",
+        "https://data.kcg.gov.tw/File/DirectDownload/5888b615-2c27-411f-9153-15e1fae45bb6"
+      ],
+      [
+        "JSON",
+        "https://openapi.kcg.gov.tw/Api/Service/Get/5888b615-2c27-411f-9153-15e1fae45bb6"
+      ]
+    ],
+    "revised": "2025-06-30",
+    "title": "高雄市湖內區垃圾清運路線及時間"
+  },
+  "107061": {
+    "checked": "2026-12-04",
+    "license": "1",
+    "resources": [
+      [
+        "CSV",
+        "https://data.kcg.gov.tw/File/DirectDownload/eb7ef936-6cc3-41f7-9c2f-934fdb503802"
+      ],
+      [
+        "JSON",
+        "https://openapi.kcg.gov.tw/Api/Service/Get/eb7ef936-6cc3-41f7-9c2f-934fdb503802"
+      ]
+    ],
+    "revised": "2025-06-30",
+    "title": "高雄市鳥松區垃圾清運路線及時間"
+  },
+  "107866": {
+    "checked": "2026-12-04",
+    "license": "1",
+    "resources": [
+      [
+        "CSV",
+        "https://data.kcg.gov.tw/File/DirectDownload/f27d99dd-a453-4674-b260-cef29129e194"
+      ],
+      [
+        "JSON",
+        "https://openapi.kcg.gov.tw/Api/Service/Get/f27d99dd-a453-4674-b260-cef29129e194"
+      ]
+    ],
+    "revised": "2025-06-30",
+    "title": "高雄市前鎮區垃圾清運路線及時間"
+  },
+  "107867": {
+    "checked": "2026-12-04",
+    "license": "1",
+    "resources": [
+      [
+        "CSV",
+        "https://data.kcg.gov.tw/File/DirectDownload/dad491d5-bd94-4ead-9b42-aad8274741f3"
+      ],
+      [
+        "JSON",
+        "https://openapi.kcg.gov.tw/Api/Service/Get/dad491d5-bd94-4ead-9b42-aad8274741f3"
+      ]
+    ],
+    "revised": "2025-06-30",
+    "title": "高雄市阿蓮區垃圾清運路線及時間"
+  },
+  "107868": {
+    "checked": "2026-12-04",
+    "license": "1",
+    "resources": [
+      [
+        "CSV",
+        "https://data.kcg.gov.tw/File/DirectDownload/c4b6327f-e53a-45d7-ad49-01c1a3358ccc"
+      ],
+      [
+        "JSON",
+        "https://openapi.kcg.gov.tw/Api/Service/Get/c4b6327f-e53a-45d7-ad49-01c1a3358ccc"
+      ]
+    ],
+    "revised": "2025-06-30",
+    "title": "高雄市永安區垃圾清運路線及時間"
+  },
+  "107869": {
+    "checked": "2026-12-04",
+    "license": "1",
+    "resources": [
+      [
+        "CSV",
+        "https://data.kcg.gov.tw/File/DirectDownload/f13d89e9-33ee-4f12-b5e7-ac967cfdd410"
+      ],
+      [
+        "JSON",
+        "https://openapi.kcg.gov.tw/Api/Service/Get/f13d89e9-33ee-4f12-b5e7-ac967cfdd410"
+      ]
+    ],
+    "revised": "2025-06-30",
+    "title": "高雄市六龜區垃圾清運路線及時間"
+  },
+  "107870": {
+    "checked": "2026-12-04",
+    "license": "1",
+    "resources": [
+      [
+        "CSV",
+        "https://data.kcg.gov.tw/File/DirectDownload/6c9776d0-49bf-42b6-8e00-5bb56a407b9c"
+      ],
+      [
+        "JSON",
+        "https://openapi.kcg.gov.tw/Api/Service/Get/6c9776d0-49bf-42b6-8e00-5bb56a407b9c"
+      ]
+    ],
+    "revised": "2025-06-30",
+    "title": "高雄市內門區垃圾清運路線及時間"
+  },
+  "107871": {
+    "checked": "2026-12-04",
+    "license": "1",
+    "resources": [
+      [
+        "CSV",
+        "https://data.kcg.gov.tw/File/DirectDownload/986c3b9a-4784-4972-a54b-22575c0f8d4b"
+      ],
+      [
+        "JSON",
+        "https://openapi.kcg.gov.tw/Api/Service/Get/986c3b9a-4784-4972-a54b-22575c0f8d4b"
+      ]
+    ],
+    "revised": "2025-06-30",
+    "title": "高雄市大社區垃圾清運路線及時間"
+  },
+  "107887": {
+    "checked": "2026-12-04",
+    "license": "1",
+    "resources": [
+      [
+        "CSV",
+        "https://data.kcg.gov.tw/File/DirectDownload/5f29ccae-ad8e-405b-9fc0-20895e4670f7"
+      ],
+      [
+        "JSON",
+        "https://openapi.kcg.gov.tw/Api/Service/Get/5f29ccae-ad8e-405b-9fc0-20895e4670f7"
+      ]
+    ],
+    "revised": "2025-06-30",
+    "title": "高雄市美濃區垃圾清運路線及時間"
+  },
+  "113083": {
+    "checked": "2026-12-04",
+    "license": "1",
+    "resources": [
+      [
+        "CSV",
+        "https://opendata.penghu.gov.tw/dataset/34471ad1-b1e9-46b1-a18b-b84dfd9610f1/resource/614a7103-f207-4c98-9a61-cd7e41f378c6/download/mf90000-2017-06-08-1496903435.csv"
+      ],
+      [
+        "JSON",
+        "https://opendata.penghu.gov.tw/dataset/34471ad1-b1e9-46b1-a18b-b84dfd9610f1/resource/a688df60-41f4-4a89-98de-39181c3bee75/download/mf90000-2017-06-08-1496903435.json"
+      ],
+      [
+        "XML",
+        "https://opendata.penghu.gov.tw/dataset/34471ad1-b1e9-46b1-a18b-b84dfd9610f1/resource/e443bdaf-3b89-40ca-bb52-861dccb1c5b4/download/mf90000-2017-06-08-1496903435.xml"
+      ]
+    ],
+    "revised": "2026-09-24",
+    "title": "馬公市清潔隊各清運路線時刻表"
+  },
+  "113112": {
+    "checked": "2026-12-04",
+    "license": "1",
+    "resources": [
+      [
+        "CSV",
+        "https://opendata.penghu.gov.tw/dataset/5fc23da5-5ba6-4cec-90a3-f54b54062680/resource/4fc68473-38d0-4ac9-9387-977b23c5ea82/download/ma11000-2017-07-20-1500522676.csv"
+      ],
+      [
+        "JSON",
+        "https://opendata.penghu.gov.tw/dataset/5fc23da5-5ba6-4cec-90a3-f54b54062680/resource/5722eda7-8eb2-4110-8ba2-6c688f0da5f7/download/ma11000-2017-07-20-1500522676.json"
+      ],
+      [
+        "XML",
+        "https://opendata.penghu.gov.tw/dataset/5fc23da5-5ba6-4cec-90a3-f54b54062680/resource/7b06d278-9eb0-4a92-be75-23033687e7c8/download/ma11000-2017-07-20-1500522676.xml"
+      ]
+    ],
+    "revised": "2026-08-11",
+    "title": "澎湖縣西嶼鄉垃圾清運路線時間"
+  },
+  "117726": {
+    "checked": "2026-12-04",
+    "license": "1",
+    "resources": [
+      [
+        "JSON",
+        "https://openapi.kcg.gov.tw/Api/Service/Get/14fe516d-ac62-4905-9325-70daae7616bd"
+      ]
+    ],
+    "revised": "2025-06-24",
+    "title": "垃圾車到點時間預估"
+  },
+  "122972": {
+    "checked": "2026-12-04",
+    "license": "1",
+    "resources": [
+      [
+        "CSV",
+        "https://data.ntpc.gov.tw/api/datasets/28ab4122-60e1-4065-98e5-abccb69aaca6/csv/file"
+      ]
+    ],
+    "revised": "2026-12-04",
+    "title": "新北市垃圾清運車輛所在位置"
+  },
+  "125664": {
+    "checked": "2026-12-04",
+    "license": "1",
+    "resources": [
+      [
+        "CSV",
+        "https://data.ntpc.gov.tw/api/datasets/edc3ad26-8ae7-4916-a00b-bc6048d19bf8/csv/file"
+      ]
+    ],
+    "revised": "2026-12-01",
+    "title": "新北市垃圾車路線"
+  },
+  "128678": {
+    "checked": "2026-12-04",
+    "license": "1",
+    "resources": [
+      [
+        "CSV",
+        "https://opendata-kl.askeycloud.com/route_klepb.csv"
+      ]
+    ],
+    "revised": "2024-06-27",
+    "title": "基隆市環保局垃圾清運相關資料"
+  },
+  "128901": {
+    "checked": "2026-12-04",
+    "license": "1",
+    "resources": [
+      [
+        "CSV",
+        "https://opendata.ilepb.gov.tw/ILEPB04004?format=csv&media=file"
+      ],
+      [
+        "JSON",
+        "https://opendata.ilepb.gov.tw/ILEPB04004?media=file"
+      ],
+      [
+        "XML",
+        "https://opendata.ilepb.gov.tw/ILEPB04004?format=xml&media=file"
+      ]
+    ],
+    "revised": "2025-06-20",
+    "title": "「宜蘭垃圾車APP」各鄉鎮市清運點資料"
+  },
+  "138256": {
+    "checked": "2026-12-04",
+    "license": "1",
+    "resources": [
+      [
+        "JSON",
+        "https://openapi.kcg.gov.tw/Api/Service/Get/aaf4ce4b-4ca8-43de-bfaf-6dc97e89cac0"
+      ]
+    ],
+    "revised": "2025-06-24",
+    "title": "垃圾車及資源回收車動態資訊"
+  },
+  "157547": {
+    "checked": "2026-12-04",
+    "license": "1",
+    "resources": [
+      [
+        "CSV",
+        "https://odws.hccg.gov.tw/001/Upload/25/opendataback/9059/800/0a1a3db3-ddab-4868-9191-29c2bf5ad28b.csv"
+      ],
+      [
+        "CSV",
+        "https://odws.hccg.gov.tw/001/Upload/25/opendataback/9059/800/3f6843a3-1dda-4690-82e2-3a613d0433d9.csv"
+      ],
+      [
+        "CSV",
+        "https://odws.hccg.gov.tw/001/Upload/25/opendataback/9059/800/7b0186f0-6bad-45db-8ddf-dfaa97a942da.csv"
+      ],
+      [
+        "JSON",
+        "https://odws.hccg.gov.tw/001/Upload/25/opendataback/9059/800/0a1a3db3-ddab-4868-9191-29c2bf5ad28b.json"
+      ],
+      [
+        "JSON",
+        "https://odws.hccg.gov.tw/001/Upload/25/opendataback/9059/800/3f6843a3-1dda-4690-82e2-3a613d0433d9.json"
+      ],
+      [
+        "JSON",
+        "https://odws.hccg.gov.tw/001/Upload/25/opendataback/9059/800/7b0186f0-6bad-45db-8ddf-dfaa97a942da.json"
+      ],
+      [
+        "XLSX",
+        "https://odws.hccg.gov.tw/001/Upload/25/opendataback/9059/800/0a1a3db3-ddab-4868-9191-29c2bf5ad28b.xlsx"
+      ],
+      [
+        "XLSX",
+        "https://odws.hccg.gov.tw/001/Upload/25/opendataback/9059/800/3f6843a3-1dda-4690-82e2-3a613d0433d9.xlsx"
+      ],
+      [
+        "XLSX",
+        "https://odws.hccg.gov.tw/001/Upload/25/opendataback/9059/800/7b0186f0-6bad-45db-8ddf-dfaa97a942da.xlsx"
+      ],
+      [
+        "XML",
+        "https://odws.hccg.gov.tw/001/Upload/25/opendataback/9059/800/0a1a3db3-ddab-4868-9191-29c2bf5ad28b.xml"
+      ],
+      [
+        "XML",
+        "https://odws.hccg.gov.tw/001/Upload/25/opendataback/9059/800/3f6843a3-1dda-4690-82e2-3a613d0433d9.xml"
+      ],
+      [
+        "XML",
+        "https://odws.hccg.gov.tw/001/Upload/25/opendataback/9059/800/7b0186f0-6bad-45db-8ddf-dfaa97a942da.xml"
+      ]
+    ],
+    "revised": "2026-06-23",
+    "title": "新竹市門牌坐標資料-僅供參考"
+  },
+  "170847": {
+    "checked": "2026-12-04",
+    "license": "1",
+    "resources": [
+      [
+        "CSV",
+        "https://www-ws.pthg.gov.tw/Upload/2015pthg/0/relfile/0/0/f8e414e9-e224-41af-9178-c40890489764.csv"
+      ]
+    ],
+    "revised": "2026-09-14",
+    "title": "屏東縣全縣門牌檔"
+  },
+  "177460": {
+    "checked": "2026-12-04",
+    "license": "1",
+    "resources": [
+      [
+        "CSV",
+        "https://newdatacenter.taichung.gov.tw/api/v1/no-auth/resource.download?rid=7090c8eb-fcc7-4cb8-8d0e-843f0654ad95"
+      ]
+    ],
+    "revised": "2026-11-04",
+    "title": "臺中市115年1月至各月份GIS門牌資料"
+  },
+  "179401": {
+    "checked": "2026-12-04",
+    "license": "1",
+    "resources": [
+      [
+        "CSV",
+        "https://data.chiayi.gov.tw/opendata/api/getResource?oid=3993920c-97cd-4492-b7ec-7ee892d54ece&rid=45e9ea25-c555-439e-94eb-8429f8082713"
+      ]
+    ],
+    "revised": "2026-12-03",
+    "title": "嘉義市門牌位置"
+  },
+  "52385": {
+    "checked": "2026-12-04",
+    "license": "1",
+    "resources": [
+      [
+        "CSV",
+        "https://data.chiayi.gov.tw/opendata/api/getResource?oid=f7cc65cd-0248-4382-b39b-4c8dcec5f5ab&rid=2bb687c2-606a-4db9-98b9-4ef49c57ee59"
+      ]
+    ],
+    "revised": "2025-04-28",
+    "title": "嘉義市舊衣回收箱核准設置點"
+  },
+  "5961": {
+    "checked": "2026-12-04",
+    "license": "1",
+    "resources": [
+      [
+        "CSV",
+        "https://data.cns11643.gov.tw/opendata/OpenDataFilesList.csv"
+      ],
+      [
+        "TXT",
+        "https://data.cns11643.gov.tw/opendata/release.txt"
+      ],
+      [
+        "ZIP",
+        "https://data.cns11643.gov.tw/opendata/Fonts_Kai.zip"
+      ],
+      [
+        "ZIP",
+        "https://data.cns11643.gov.tw/opendata/Fonts_Sung.zip"
+      ],
+      [
+        "ZIP",
+        "https://data.cns11643.gov.tw/opendata/MapingTables.zip"
+      ],
+      [
+        "ZIP",
+        "https://data.cns11643.gov.tw/opendata/Properties.zip"
+      ],
+      [
+        "ZIP",
+        "https://data.cns11643.gov.tw/opendata/Voice.zip"
+      ]
+    ],
+    "revised": "2026-11-16",
+    "title": "CNS11643中文標準交換碼全字庫(簡稱全字庫)"
+  },
+  "67582": {
+    "checked": "2026-12-04",
+    "license": "1",
+    "resources": [
+      [
+        "CSV",
+        "https://7966.hccg.gov.tw/WEB/_IMP/API/CleanWeb/SummaryCsvForOpenData/City/hcc"
+      ]
+    ],
+    "revised": "2026-12-01",
+    "title": "新竹市垃圾清運路線總表"
+  },
+  "7441": {
+    "checked": "2026-12-04",
+    "license": "1",
+    "resources": [
+      [
+        "SHP",
+        "https://www.tgos.tw/tgos/VirtualDir/Product/3fe61d4a-ca23-4f45-8aca-4a536f40f290/鄉(鎮、市、區)界線1140318.zip"
+      ]
+    ],
+    "revised": "2025-12-24",
+    "title": "鄉鎮市區界線(TWD97經緯度)"
+  },
+  "83558": {
+    "checked": "2026-12-04",
+    "license": "1",
+    "resources": [
+      [
+        "JSON",
+        "https://newdatacenter.taichung.gov.tw/api/v1/no-auth/resource.download?rid=c923ad20-2ec6-43b9-b3ab-54527e99f7bc"
+      ]
+    ],
+    "revised": "2026-08-10",
+    "title": "臺中市垃圾清運及資源回收車動態資訊"
+  },
+  "84004": {
+    "checked": "2026-12-04",
+    "license": "1",
+    "resources": [
+      [
+        "CSV",
+        "https://newdatacenter.taichung.gov.tw/api/v1/no-auth/resource.download?rid=3275290e-2375-437e-b7b1-998a4b4907b8"
+      ],
+      [
+        "JSON",
+        "https://newdatacenter.taichung.gov.tw/api/v1/no-auth/resource.download?rid=68d1a87f-7baa-4b50-8408-c36a3a7eda68"
+      ]
+    ],
+    "revised": "2026-07-31",
+    "title": "臺中市定時定點垃圾收運地點"
+  }
+}

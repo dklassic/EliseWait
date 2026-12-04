@@ -94,6 +94,10 @@ async function audit() {
         if (inventory.coverage) check(find("#place-panel .coverage")?.textContent === inventory.coverage.en, "Missing scope for " + area.id);
         const hasPins = inventory.records.some(r => Number.isFinite(r.lat) && Number.isFinite(r.lon));
         check(Boolean(find("#place-map")) === hasPins && Boolean(find("#locate")) === hasPins, "Wrong map controls for " + area.id);
+        if (!inventory.records.length) {
+            check(rows().length === 0, "An empty permit register displayed a clothing bin in " + area.id);
+            continue;
+        }
         const example = inventory.records.find(r => r.note) || inventory.records[0];
         input("#place-query", example.addr);
         const result = rows().find(el => el.dataset.binId === example.id);

@@ -1,0 +1,418 @@
+{
+  "app_checked": "2026-12-04",
+  "app_updated": "2026-12-04",
+  "area": "new-taipei",
+  "license": "Open Government Data License, version 1.0",
+  "license_url": "https://data.gov.tw/license",
+  "publisher": "新北市政府環境保護局",
+  "resource": "https://data.ntpc.gov.tw/api/datasets/58ad9706-2fc0-4dd2-a4d3-181540ef7014/json?size=100",
+  "rows": [
+    {
+      "district": "三峽區",
+      "method": "詳情請洽清潔隊",
+      "phones": [
+        "0226722143"
+      ],
+      "weekdays": [
+        1,
+        2,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "district": "三芝區",
+      "method": "詳情請洽清潔隊",
+      "phones": [
+        "0226368160"
+      ],
+      "weekdays": [
+        1,
+        2,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "district": "三重區",
+      "method": "詳情請洽清潔隊",
+      "phones": [
+        "0285122125"
+      ],
+      "weekdays": [
+        1,
+        2,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "district": "中和區",
+      "method": "詳情請洽清潔隊",
+      "phones": [
+        "0222480889"
+      ],
+      "weekdays": [
+        1,
+        2,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "district": "五股區",
+      "method": "詳情請洽清潔隊",
+      "phones": [
+        "0222910304",
+        "0229870476"
+      ],
+      "weekdays": [
+        1,
+        2,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "district": "八里區",
+      "method": "詳情請洽清潔隊",
+      "phones": [
+        "0226104569"
+      ],
+      "weekdays": [
+        5
+      ]
+    },
+    {
+      "district": "土城區",
+      "method": "詳情請洽清潔隊",
+      "phones": [
+        "0222683797",
+        "0222684977"
+      ],
+      "weekdays": [
+        1,
+        2,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "district": "坪林區",
+      "method": "詳情請洽清潔隊",
+      "phones": [
+        "0226657249"
+      ],
+      "weekdays": [
+        1,
+        2,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "district": "平溪區",
+      "method": "詳情請洽清潔隊",
+      "phones": [
+        "0224951751"
+      ],
+      "weekdays": [
+        1,
+        2,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "district": "新店區",
+      "method": "詳情請洽清潔隊",
+      "phones": [
+        "0222117860"
+      ],
+      "weekdays": [
+        1,
+        2,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "district": "新莊區",
+      "method": "詳情請洽清潔隊",
+      "phones": [
+        "0222019811"
+      ],
+      "weekdays": [
+        1,
+        2,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "district": "板橋區",
+      "method": "詳情請洽清潔隊",
+      "phones": [
+        "0222591106"
+      ],
+      "weekdays": [
+        1,
+        2,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "district": "林口區",
+      "method": "詳情請洽清潔隊",
+      "phones": [
+        "0226016711"
+      ],
+      "weekdays": [
+        1,
+        2,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "district": "樹林區",
+      "method": "詳情請洽清潔隊",
+      "phones": [
+        "0226874446"
+      ],
+      "weekdays": [
+        1,
+        2,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "district": "永和區",
+      "method": "詳情請洽清潔隊",
+      "phones": [
+        "0231517728"
+      ],
+      "weekdays": [
+        1,
+        2,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "district": "汐止區",
+      "method": "詳情請洽清潔隊",
+      "phones": [
+        "0226430403"
+      ],
+      "weekdays": [
+        1,
+        2,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "district": "泰山區",
+      "method": "詳情請洽清潔隊",
+      "phones": [
+        "0222977508"
+      ],
+      "weekdays": [
+        1,
+        2,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "district": "淡水區",
+      "method": "詳情請洽清潔隊",
+      "phones": [
+        "0226282616"
+      ],
+      "weekdays": [
+        1,
+        2,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "district": "深坑區",
+      "method": "詳情請洽清潔隊",
+      "phones": [
+        "0226644090"
+      ],
+      "weekdays": [
+        1,
+        2,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "district": "烏來區",
+      "method": "詳情請洽清潔隊",
+      "phones": [
+        "0226617586"
+      ],
+      "weekdays": [
+        1,
+        2,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "district": "瑞芳區",
+      "method": "詳情請洽清潔隊",
+      "phones": [
+        "0224975611"
+      ],
+      "weekdays": [
+        1,
+        2,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "district": "石碇區",
+      "method": "詳情請洽清潔隊",
+      "phones": [
+        "0226633876"
+      ],
+      "weekdays": [
+        1,
+        2,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "district": "石門區",
+      "method": "詳情請洽清潔隊",
+      "phones": [
+        "0226382522"
+      ],
+      "weekdays": [
+        1,
+        2,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "district": "萬里區",
+      "method": "詳情請洽清潔隊",
+      "phones": [
+        "0224921774"
+      ],
+      "weekdays": [
+        1,
+        2,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "district": "蘆洲區",
+      "method": "詳情請洽清潔隊",
+      "phones": [
+        "0282922001"
+      ],
+      "weekdays": [
+        1,
+        2,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "district": "貢寮區",
+      "method": "詳情請洽清潔隊",
+      "phones": [
+        "0224942221"
+      ],
+      "weekdays": [
+        1,
+        2,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "district": "金山區",
+      "method": "詳情請洽清潔隊",
+      "phones": [
+        "0224082523"
+      ],
+      "weekdays": [
+        1,
+        2,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "district": "雙溪區",
+      "method": "詳情請洽清潔隊",
+      "phones": [
+        "0224931111"
+      ],
+      "weekdays": [
+        1,
+        2,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "district": "鶯歌區",
+      "method": "詳情請洽清潔隊",
+      "phones": [
+        "0226780217"
+      ],
+      "weekdays": [
+        1,
+        2,
+        4,
+        5,
+        6
+      ]
+    }
+  ],
+  "sha256": "0d70a996e9570b5be8c8de39f87ad816f009e81a3c319d36bb5d5bff987ead0a",
+  "source_url": "https://data.ntpc.gov.tw/datasets/58ad9706-2fc0-4dd2-a4d3-181540ef7014",
+  "title": "新北市巨大廢棄物清運時間流程"
+}

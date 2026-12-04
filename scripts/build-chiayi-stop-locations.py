@@ -69,9 +69,11 @@ def main():
     parser.add_argument("csv", type=Path, help="CSV downloaded from Chiayi City through dataset 179401")
     parser.add_argument("--snapshot", type=Path, default=ROOT / "data/snapshots/chiayi-city-reviewed-stop-schedule.json")
     parser.add_argument("--output", type=Path, default=ROOT / "data/stop-locations/chiayi-city.json")
+    parser.add_argument("--release", type=Path, help="resource and digest of the staged municipal CSV")
     args = parser.parse_args()
+    release = json.loads(args.release.read_bytes()) if args.release else {"resource": RESOURCE, "sha256": DIGEST}
     with args.csv.open("rb") as handle:
-        if hashlib.file_digest(handle, "sha256").hexdigest() != DIGEST:
+        if hashlib.file_digest(handle, "sha256").hexdigest() != release["sha256"]:
             raise ValueError("House-number CSV differs from the reviewed December 2026 release")
     visits = json.loads(args.snapshot.read_text())["records"]
     targets = {row["addr"]: match for row in visits if row.get("visit_kind") != "segment"
@@ -98,7 +100,7 @@ def main():
     for index in json.loads(checked.stdout):
         del points[labels[index]]
     data = dict(catalog=CATALOG, publisher="嘉義市政府", license="https://data.gov.tw/license",
-                resource=RESOURCE, sha256=DIGEST, points=points)
+                resource=release["resource"], sha256=release["sha256"], points=points)
     args.output.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
     print(f"{len(points)} printed addresses, {sum(r['addr'] in points for r in visits)} scheduled visits")
 

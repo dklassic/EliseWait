@@ -1,0 +1,65 @@
+{
+  "notices": {
+    "https://www.dep.gov.taipei/News_Content.aspx?n=CB6D5C560DE4D2DD&s=096FA00CF164FAA0": {
+      "published": "2026-10-22",
+      "sha256": "9b93797a264fabe626e2397abafb8dedadd159c3bb1689aefc18225d773043f6",
+      "title": "因應薔琵颱風來襲  臺北市10/23（週五）停收垃圾"
+    },
+    "https://www.dep.gov.taipei/News_Content.aspx?n=CB6D5C560DE4D2DD&s=11B9EEE103BEF7A5": {
+      "published": "2026-11-18",
+      "sha256": "6e5892a030b4032263cd9a350031a89da481f683a141c0455cf8077db70e832d",
+      "title": "守護珍貴回憶！  紀念項鍊誤丟垃圾車 北市環保局深夜暖心助尋回"
+    },
+    "https://www.dep.gov.taipei/News_Content.aspx?n=CB6D5C560DE4D2DD&s=28A391F9E0A298FB": {
+      "published": "2026-09-21",
+      "sha256": "b1d553e71953d942f5fb6a952fa5f857a353e4a001863b8f33137a9121e8ac19",
+      "title": "中秋教師節4天連假 臺北市垃圾正常收運"
+    },
+    "https://www.dep.gov.taipei/News_Content.aspx?n=CB6D5C560DE4D2DD&s=379528BC2715C08B": {
+      "published": "2026-10-23",
+      "sha256": "c0bf5f6999a1544ebcc58723145c10783eae3760ad50e469be047d39adcf7bb6",
+      "title": "薔琵颱風影響逐漸減弱 臺北市10/24（週六）晚間垃圾恢復正常收運"
+    },
+    "https://www.dep.gov.taipei/News_Content.aspx?n=CB6D5C560DE4D2DD&s=459524019F47A785": {
+      "published": "2026-11-17",
+      "sha256": "339eae988a81165f7364824327eb417e327dc6916a60432537bc13c9a7debf7f",
+      "title": "因應11/20-11/22「萬華大鬧熱」及11/28-11/30「2026 艋舺青山宮暗訪暨遶境活動」交管 萬華區垃圾車收運配合調整"
+    },
+    "https://www.dep.gov.taipei/News_Content.aspx?n=CB6D5C560DE4D2DD&s=4C779586457EF5DD": {
+      "published": "2026-10-05",
+      "sha256": "0669d15f71cf8ca13ae1f50919a7602633f9cfa2eda1c9e5a3f10cd04089ae34",
+      "title": "115年雙十國慶3天連假 臺北市垃圾正常收運"
+    },
+    "https://www.dep.gov.taipei/News_Content.aspx?n=CB6D5C560DE4D2DD&s=5FABDBFF917E28D1": {
+      "published": "2026-10-28",
+      "sha256": "07605e0f20a7cbc5cd6be43f2f9e37abd250223f9b334340fe4756193b41b435",
+      "title": "回收廢行動電源享好康！  北市環保局攜手3家業者回收3顆換50元好禮"
+    },
+    "https://www.dep.gov.taipei/News_Content.aspx?n=CB6D5C560DE4D2DD&s=853B046160494518": {
+      "published": "2026-10-24",
+      "sha256": "4af897237a7d7a8a2a38994d2de6de15cafbee52b73b18ca3bbf3466a013e9c4",
+      "title": "薔琵颱風逐漸遠離 北市清潔隊總動員搶復舊  蔣萬安市長視察關心基層同仁 今晚垃圾正常收運"
+    },
+    "https://www.dep.gov.taipei/News_Content.aspx?n=CB6D5C560DE4D2DD&s=AEF43E5CE45104A3": {
+      "published": "2026-09-29",
+      "sha256": "a11f69df12aed181f7aa825b5e2b92fd3bc93d15b418f982a2a3a80e1f0dc5d1",
+      "title": "讓舊手機重獲新生命  10月回收廢手機抽iPhone17等好禮"
+    },
+    "https://www.dep.gov.taipei/News_Content.aspx?n=CB6D5C560DE4D2DD&s=DD8880E7E306DA7A": {
+      "published": "2026-11-07",
+      "sha256": "346876ce0da8dff8882712c326efb6ada95aef6cc5f74142c658d6a5f226231c",
+      "title": "駁斥垃圾車廣播「拉票」不實謠言    北市環保局嚴正闢謠：只宣傳「公費疫苗接種」"
+    },
+    "https://www.dep.gov.taipei/News_Content.aspx?n=CB6D5C560DE4D2DD&s=DFE6E2C09F06E44E": {
+      "published": "2026-08-24",
+      "sha256": "0e32e27d9573c1628ebfcc48d948fea61ea184e4cf43490d590c5ca04220191f",
+      "title": "物盡其用 循環減廢   北市攜手臺灣華歌爾 女性舊內衣加碼回收"
+    },
+    "https://www.dep.gov.taipei/News_Content.aspx?n=CB6D5C560DE4D2DD&s=F8A85F870C12EDDE": {
+      "published": "2026-10-19",
+      "sha256": "175e17b57fd89fbc99be1dda265044fca7a634f19e48082679a1ee40e807f99c",
+      "title": "115年光復節連假3天 臺北市垃圾正常收運"
+    }
+  },
+  "source": "https://www.dep.gov.taipei/OpenData.aspx?SN=2C2095BE4C8C9540"
+}

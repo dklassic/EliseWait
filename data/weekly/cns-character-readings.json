@@ -1,0 +1,14 @@
+{
+  "resources": {
+    "unicode": {
+      "sha256": "605cadc2074cb5399bf03a268ab1f66a52384f08acb27021178c13d041cb87d2",
+      "url": "https://data.cns11643.gov.tw/opendata/MapingTables.zip"
+    },
+    "zhuyin": {
+      "sha256": "dd5275cbb7a75a4f3211623f47c2e5f90c0bc9f312d0513711a8cc00bdfc62bb",
+      "url": "https://data.cns11643.gov.tw/opendata/Properties.zip"
+    }
+  },
+  "rows": 97063,
+  "sha256": "c9d9df2b1424d02453e48283d353711536872a417b4321248f5e18accd5f82ad"
+}

@@ -63,8 +63,10 @@ def read_layer(archive, layer):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive", nargs="?", type=Path, help="already-downloaded NLSC source ZIP")
+    parser.add_argument("--source", type=Path, default=ROOT / "data/location/source.toml")
+    parser.add_argument("--output", type=Path, default=OUTPUT)
     args = parser.parse_args()
-    source = tomllib.loads((ROOT / "data/location/source.toml").read_text())
+    source = tomllib.loads(args.source.read_text())
     if args.archive:
         content = args.archive.read_bytes()
     else:
@@ -101,10 +103,10 @@ def main():
         counties[area] = packed(union_all(list(districts.values()), grid_size=0.0000001))
         towns[area] = {name: packed(geom) for name, geom in sorted(districts.items())}
     payload = {"scale": SCALE, "margin_m": 30, "counties": counties, "districts": towns}
-    (OUTPUT / "location-boundaries.json").write_text(
+    (args.output / "location-boundaries.json").write_text(
         json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + "\n"
     )
-    (OUTPUT / "location-districts.js").write_text(
+    (args.output / "location-districts.js").write_text(
         "// Generated from NLSC township names by scripts/build-location-boundaries.py.\n"
         + "export const districtNames = " + json.dumps(names, ensure_ascii=False, sort_keys=True, indent=2) + ";\n"
     )

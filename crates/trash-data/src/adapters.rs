@@ -374,7 +374,9 @@ pub fn validate_record(adapter: &str, v: &Value) -> Result<()> {
             &["district", "route_id", "route", "addr", "time"][..]
         }
         "taipei_bins" | "taipei_facilities" => &["district", "addr", "operator", "kind"],
-        "taipei_clothing_bins" => &["district", "addr", "operator", "kind", "permit"],
+        "taipei_clothing_bins" | "tainan_clothing_bins" => {
+            &["district", "addr", "operator", "kind", "permit"]
+        }
         "reviewed_clothing_bins" => &["addr", "kind"],
         "taipei_recycling" => &["category", "subcategory", "description", "collection"],
         _ => bail!("unsupported static snapshot: {adapter}"),
@@ -404,6 +406,7 @@ pub fn validate_record(adapter: &str, v: &Value) -> Result<()> {
                         | "taipei_facilities"
                         | "taipei_clothing_bins"
                         | "reviewed_clothing_bins"
+                        | "tainan_clothing_bins"
                         | "yilan_schedule"
                         | "kaohsiung_district_schedules"
                         | "hsinchu_city_schedule"
@@ -458,7 +461,7 @@ pub fn validate_record(adapter: &str, v: &Value) -> Result<()> {
         if matches!(adapter, "taipei_schedule" | "keelung_schedule") {
             time(v["end_time"].as_str().context("missing end time")?)?;
         }
-    } else if adapter == "reviewed_clothing_bins" {
+    } else if matches!(adapter, "reviewed_clothing_bins" | "tainan_clothing_bins") {
         ensure!(
             v["kind"] == "clothing_bin",
             "wrong clothing-bin record type"

@@ -12,6 +12,7 @@ import subprocess
 import sys
 import tomllib
 
+from bulky_updates import SOURCES as BULKY_FEEDS, merge_channels
 from bundle_validation import bilingual_text, https_link, validate_calendar
 from source_records import source_records
 from street_shapes import bundle_shapes
@@ -116,6 +117,9 @@ def bundle_bulky_services(area_ids, sorting_guides):
                 raise ValueError(f"Missing bilingual {key} in {path}")
         if not service["channel"]:
             raise ValueError(f"Missing contact channels in {path}")
+        if area in BULKY_FEEDS:
+            snapshot = json.loads((Path("data/service-updates") / (area + "-bulky.json")).read_text())
+            service["channel"] = merge_channels(service, snapshot)
         districts = {c["district"] for c in service["channel"] if c.get("district")}
         for choice in sorting_guides[area]:
             if "action_district" in choice and choice["action_district"] not in districts:
@@ -395,6 +399,8 @@ write(stage / "data/guide.json", {
 })
 (stage / "data/guide-bindings.json").unlink()
 subprocess.run(["node", "scripts/build-truck-coverage.mjs", str(stage)], check=True)
+if sys.argv[2:] == ["--check-data"]:
+    sys.exit(0)
 # Cache the dictionary and shell together. Geographic snapshots are cached on first use.
 files = [p for p in sorted(stage.rglob("*")) if p.is_file() and
          "snapshots" not in p.parts and p.name not in ("sw.js", "location-boundaries.json")]

@@ -68,21 +68,36 @@ The editable registry separates the **permission to make a request** from the **
 
 | Registry decision | Planned weekly behavior |
 | --- | --- |
-| Documented machine access + applicable reuse terms + `snapshot` | Fetch the named resources. The pilot includes Taipei’s two bin inventories, schedules, timed facilities, recycling categories, and New Taipei’s stop schedule. Both city portals document access for developers. [Taipei access](https://data.taipei/about/aboutus) · [New Taipei access](https://data.ntpc.gov.tw/faq/c0e463c5-f153-4608-b32c-7a8077a7c58a) · [OGDL attribution](https://data.gov.tw/license) |
+| Documented machine access and applicable reuse terms with `snapshot` | Import the approved municipal source as one unit. This includes the structured collection timetables, Taipei place and recycling data, and dated Tainan clothing permits. [Registry](../data/sources.toml) |
 | Local editorial review + `manual_snapshot` | Validate registered public Ministry route tables offline. Missing pages and gaps in published stop order are marked partial. [Offline importer](../scripts/import-reviewed-routes.py) |
-| Documented machine access + `health_check` | The weekly job samples New Taipei GPS once and publishes only diagnostic metadata for maintainers. The New Taipei preview has a separate on-demand, same-origin Worker connector. Its bounded, server-side read of the official CSV was verified in production on 4 December for Yonghe route 234078. The catalog says two minutes, the developer guide says three and asks users planning large, frequent integrations to contact the platform. [GPS catalog](https://data.gov.tw/dataset/122972) · [Developer guide](https://data.ntpc.gov.tw/applications) |
-| Permission unverified, denied, withdrawn or disabled | Skip the resource before making a request. Keep editorial citations available to readers. For CNS, a maintainer can pin and checksum a documented downloadable release for building the phonetic index. The registry leaves recurring retrieval disabled while its scope is unverified. [CNS download catalog](https://data.gov.tw/dataset/5961) |
+| Documented machine access with `health_check` | Sample New Taipei, Taichung, Tainan, Kaohsiung and Chiayi City GPS. Report counts, fresh observations and the newest device time. For Kaohsiung arrival windows, report availability and format. The publisher supplies no prediction timestamp. [Live checks](../crates/trash-data/src/check-live-feed.mjs) |
+| Permission unverified, denied, withdrawn or disabled | Skip the resource before making a request. Keep editorial citations available to readers and record the reason in the weekly report. |
 
 Any contributor may propose a registry change. Require maintainer review of endpoint and permission changes on the GitHub default branch. Keep source adapters in Rust and their selectable IDs in the registry. Unknown policies, missing evidence, unsupported adapters, or out-of-scope redirects fail validation. A policy withdrawal disables future pulls across all affected records and triggers a review of the terms for already published material.
 
 ## Weekly refresh and publication
 
-Plan a GitHub Actions schedule of `17 19 * * 0` UTC, **Monday at 03:17 in Taiwan**, plus a manual rerun on the default branch. GitHub may delay a run and disables schedules in public repositories after 60 days without repository activity. Show the last successful import time and flag missed refreshes so a maintainer can re-enable the schedule and rerun it. [GitHub scheduled workflows](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)
+The schedule is Monday **17:17 Asia/Taipei** (`17 9 * * 1` UTC). Maintainers can also dispatch it from the default branch. The full local entry point and dependencies are in [the project guide](../README-full.md#maintain-the-data).
 
 1. Validate contributor PRs with read-only permissions, local fixtures, and no source fetches. Only the reviewed registry on the default branch drives the scheduled job. Limit write permissions to publishing the refresh PR.
 2. For each eligible source, download the listed files once and respect documented request limits and retry hints. Use HTTP validators when supplied, otherwise compare content hashes. Record resource hashes, retrieved time, provider release or observation time when available, attributed source, license and adapter version.
 3. Stage and validate the source as a unit. Check encoding, required fields, coordinates, stable IDs and abnormal row loss. If one Taipei bin file fails, retain the previous pair. Preserve the last good snapshot for a failed source, report the failure, and continue with independent sources. A valid empty live response has its own health state.
-4. On a semantic change, create or update one refresh PR showing added, changed and removed records plus attribution. Ignore ordering and download timestamps when comparing content. Successful snapshot checks advance the per-source check record in the refresh PR, including when the snapshot content is unchanged. A failed or skipped source retains its previous successful date. Publish reviewed snapshots atomically after merge and keep the previous release available for rollback.
+4. Build and validate the resident-facing data bundle. Package a Git patch for the generated data, including file removals and binary pronunciation tables. A partial source failure can still propose independently validated changes in a separate PR. The default branch must still match the revision used for the refresh. Merging the reviewed proposal triggers release CI.
+
+The weekly report includes the following additional checks.
+
+| Publisher data | Weekly action |
+| --- | --- |
+| Taipei and New Taipei bulky booking | Update booking fields from the cities’ structured releases. Compare district phone numbers with the national cleaning-team directory. |
+| Ministry and municipal clothing rosters | Monitor documented downloads and reconcile permits. Preserve reviewed locations where the source cannot verify access or coordinates. |
+| Penghu timetables | Compare the Magong, Xiyu and Baisha CSVs with local published schedules. Apply corroborated windows and list discrepancies for review. |
+| Kaohsiung district timetables | Apply Taoyuan District office time changes that preserve the reviewed stop, weekday and collection method. Compare Maolin’s two seasonal windows and flag changes to the Ministry routes for review. |
+| Collection notices and calendar exceptions | Monitor the Ministry holiday board and Taipei collection notices. Report upcoming vehicle-assignment expiries and areas with limited dated notices. |
+| Government source records | Check catalogue revision dates, licence and distribution links. Editorial review dates advance when the underlying advice is checked. |
+| Geographic data | Rebuild the 368-township map from the licensed NLSC archive and check existing map pins against it. Match Taichung, Hsinchu City and Chiayi City house-number releases to their timetables. |
+| Search readings | Rebuild the CNS character table and Taiwanese/Sixian pronunciation keys from the published mapping and dictionary files. Preserve authored whole-word readings. |
+
+The JSON report records every check. The PR summary links the run artifact. See [the weekly entry point](../scripts/weekly_update.py), [source registry](../data/sources.toml) and [manually reviewed route importer](../scripts/import-reviewed-routes.py).
 
 ## Implementation order
 

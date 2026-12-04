@@ -2,6 +2,8 @@
 
 Government guidance reviewed on 3 December 2026 covers all 22 cities and counties. Each area has its own booking and contact information. Selecting an item shows the local instructions alongside applicable national services. When a town publishes its own procedure, its name appears with the instruction. Selecting another town removes that instruction.
 
+The weekly service refresh imports Taipei booking numbers and hours for the cleaning teams serving each village. New Taipei publishes its district booking numbers, pickup weekdays and collection method. The site combines those fields with the local eligibility and booking instructions. The weekly report also compares district phone numbers with the Ministry’s national cleaning-team register and lists discrepancies for review. The register includes general offices, so use the municipal booking source when deciding whether a resident can book on a changed number. [Taipei booking teams](https://data.taipei/dataset/detail?id=d47fe546-e26e-4079-9eca-73c2d45a8575) · [New Taipei booking lines](https://data.ntpc.gov.tw/datasets/58ad9706-2fc0-4dd2-a4d3-181540ef7014) · [National cleaning-team register](https://data.gov.tw/dataset/6360)
+
 | Item or situation | What changes the next step |
 | --- | --- |
 | Appliances | When a new fridge, washer, TV or air conditioner is delivered, the seller can take away the same number and type of old units at the same address and time for free. Keelung also has a dedicated recycling line for large appliances, massage chairs and treadmills. [National appliance FAQ](https://recycle.moenv.gov.tw/Services/QA/7) · [Keelung recycling contacts](https://www.klcg.gov.tw/tw/klcg1/3168-310472.html) |
