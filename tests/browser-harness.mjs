@@ -25,7 +25,7 @@ export async function runBrowserAudit(script, hash, intercept) {
                 result.resolve(JSON.parse(body));
                 return;
             }
-            if (path === pagePath) {
+            if (path === pagePath && req.headers["sec-fetch-dest"] === "document") {
                 res.setHeader("Content-Type", "text/html; charset=utf-8");
                 res.setHeader("Content-Security-Policy", "connect-src 'self'; img-src 'self' data:");
                 res.end(shell.replace("</body>", '<script type="module" src="' + auditPath + '"></script></body>'));
@@ -33,7 +33,7 @@ export async function runBrowserAudit(script, hash, intercept) {
             }
             if (intercept && await intercept(req, res, path)) return;
             const file = path === auditPath ? resolve("tests", script)
-                : resolve(dist, "." + path);
+                : resolve(dist, path === "/" ? "index.html" : "." + path);
             if (path !== auditPath && !file.startsWith(dist + sep)) {
                 res.writeHead(404).end();
                 return;

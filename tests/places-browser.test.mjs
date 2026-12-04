@@ -14,6 +14,11 @@ test("local collection, bin inventories and the offline dictionary work in the r
             res.writeHead(503, {"Cache-Control": "no-store"}).end("network unavailable");
             return true;
         }
+        if (path === "/index.html") {
+            const {search} = new URL(req.url, "http://localhost");
+            res.writeHead(307, {Location: "/" + search}).end();
+            return true;
+        }
         return false;
     };
     const report = await runBrowserAudit("places-acceptance.mjs",

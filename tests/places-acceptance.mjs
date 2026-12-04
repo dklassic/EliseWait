@@ -86,6 +86,12 @@ async function audit() {
     require(!get("answer").getClientRects().length, "invalid area displayed another city’s answer");
 
     await waitFor(() => navigator.serviceWorker.controller, "service worker to control the built guide");
+    const sharedPage = document.createElement("iframe");
+    sharedPage.src = "/?shared#guide?area=taipei&lang=en&item=pet-bottle";
+    document.body.append(sharedPage);
+    await waitFor(() => sharedPage.contentDocument?.querySelector("#answer .badge")?.textContent === "Recycling",
+        "shared root link to open with the installed service worker");
+    sharedPage.remove();
     const dataPage = document.createElement("iframe");
     dataPage.src = "/data/bulky/taipei.json";
     document.body.append(dataPage);

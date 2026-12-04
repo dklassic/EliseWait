@@ -2,7 +2,12 @@ const prefix = "tw-waste-" + self.registration.scope + "-";
 const cacheName = prefix + "BUILD_VERSION";
 const core = ["BUILD_FILES"];
 self.addEventListener("install", (event) => {
-  event.waitUntil(caches.open(cacheName).then((cache) => cache.addAll(core)));
+  // Cloudflare redirects index.html to the directory. Navigations need a
+  // cached response that hasn't already followed that redirect.
+  const urls = core.map((path) =>
+    path === "index.html" ? self.registration.scope : path,
+  );
+  event.waitUntil(caches.open(cacheName).then((cache) => cache.addAll(urls)));
 });
 self.addEventListener("activate", (event) => {
   event.waitUntil(
@@ -25,7 +30,9 @@ self.addEventListener("fetch", (event) => {
   const path = url.pathname.slice(
     new URL(self.registration.scope).pathname.length,
   );
-  const appPage = event.request.mode === "navigate" && (path === "" || path === "index.html");
+  const appPage = event.request.mode === "navigate"
+    ? path === "" || path === "index.html"
+    : path === "index.html" && !url.search;
   if (
     !appPage &&
     !core.includes(path) &&
@@ -36,14 +43,11 @@ self.addEventListener("fetch", (event) => {
   event.respondWith(
     (async () => {
       const cache = await caches.open(cacheName);
-      const key =
-        appPage
-          ? new URL("index.html", self.registration.scope).href
-          : event.request;
+      const key = appPage ? self.registration.scope : event.request;
       const saved = await cache.match(key);
       if (saved) return saved;
       const response = await fetch(event.request);
-      if (response.ok && response.type === "basic")
+      if (response.ok && response.type === "basic" && !(appPage && response.redirected))
         await cache.put(key, response.clone());
       return response;
     })(),
