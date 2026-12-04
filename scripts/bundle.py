@@ -22,7 +22,7 @@ from compile_item_catalog import compile_catalog
 from municipal_item_catalog import load
 from street_shapes import bundle_shapes
 from ministry_stop_cards import attach_cards, load_card_edition
-from ministry_route_weekdays import attach_weekdays, load_weekday_tables
+from ministry_route_weekdays import attach_weekdays, load_weekday_tables, material_source_counts
 from ministry_repeated_weekdays import load_certified_tables
 from new_taipei_routes import apply_route_review
 
@@ -323,6 +323,7 @@ for area in areas:
         material_tables = {dbid:table for dbid,table in repeated_weekdays.items()
                            if dbid not in weekday_tables or table["checked"] > weekday_tables[dbid]["checked"]}
         attach_weekdays(entries, weekday_tables | material_tables, snapshot["records"])
+        area["ministry_material_sources"] = material_source_counts(entries, weekday_tables, material_tables)
         if pages := route_pages(cleanbus_review, area["id"], snapshot["records"]):
             area["cleanbus_routes"] = pages
         for service in area.get("official_status_routes", []):

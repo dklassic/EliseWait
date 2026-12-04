@@ -144,7 +144,7 @@ const labels = {
   schedule: "Obtain the full licensed register with stable visit IDs, coordinates, order and material weekdays.",
   position: "Obtain timestamped vehicle positions with reuse terms and dated route/stream assignments, including substitutes.",
   progress: "Verify ordered stops and consecutive on-service GPS matches for additional runs and material variants.",
-  city_estimate: "Request visit-specific forecasts with their issue time, service date and supported materials.",
+  city_estimate: "Check published visit-specific forecasts for an issue time, service date and supported materials.",
   app_estimate: "Obtain independent arrival outcomes and prospectively logged forecasts. Evaluate the timetable baseline on held-out service dates.",
 };
 function reviewedBindings(area, models, samples) {
@@ -235,6 +235,30 @@ function ministryDiagramCoverage(entries) {
   };
 }
 
+const materialSourceFields = ["ordinary_routes", "complete_ordinary_routes", "partial_ordinary_routes",
+  "printed_ordinary_rows", "certified_repeated_routes", "certified_repeated_cards"];
+
+export function ministryMaterialCoverage(entries, publishedSources) {
+  // Older built sites lack the source inventory. Their displayed stop calendars still count.
+  const result = Object.fromEntries(materialSourceFields.map(key => [key, publishedSources?.[key] ?? null]));
+  let diagram = 0, fallback = 0, individual = 0;
+  for (const route of entries) {
+    if (route[8]) continue;
+    for (const [, , , , info] of route[6] || []) {
+      if (!info || info.prefer_local || info.variants?.length) continue;
+      // Match the resident preview's precedence. Explicit empty weekday arrays also carry information.
+      if (info.materials) {
+        if (Object.values(info.materials).some(material => Array.isArray(material.days))) individual++;
+      } else if (Object.values(info.material_days?.days || {}).some(Array.isArray)) {
+        if (route[9]) fallback++;
+        else diagram++;
+      }
+    }
+  }
+  return {...result, diagram_cards_with_route_weekdays:diagram, timetable_only_stops_with_weekdays:fallback,
+    individual_cards_with_weekdays:individual, resident_stops_with_material_calendars:diagram + fallback + individual};
+}
+
 export async function buildTruckCoverage(stage, asOf) {
   const data = join(stage, "data"), guide = await read(join(data, "guide.json"));
   const metadata = await read(new URL("../data/truck-coverage-evidence.json", import.meta.url));
@@ -288,6 +312,7 @@ export async function buildTruckCoverage(stage, asOf) {
     const tableStops = tableRoutes.flatMap(row => row[6]);
     areas.push({id:area.id,name:area.name_en,authority:{name:contact.name,url:contact.url}, schedule,
       ministry_diagrams:ministryDiagramCoverage(ministryRoutes),
+      ministry_material_timetables:ministryMaterialCoverage(ministryRoutes, area.ministry_material_sources),
       ministry_junction_candidates:ministryRoutes.reduce((n, row) => n + (row[6] || []).filter(card => ministryJunction(area, row[0], card)).length, 0),
       ministry_route_tables:{routes:tableRoutes.length, stops:tableStops.length,
         stops_with_weekdays:tableStops.filter(stop => stop[4]?.material_days).length,
@@ -317,7 +342,10 @@ export async function buildTruckCoverage(stage, asOf) {
         ...(contact.rights_evidence ? {rights_evidence:contact.rights_evidence} : {})}});
   }
   const sum = f => areas.reduce((n,a) => n + f(a), 0);
-  const totals = {municipalities:areas.length, ministry_route_entries:sum(a=>a.ministry_route_entries),
+  const materialTotals = Object.fromEntries(Object.keys(areas[0].ministry_material_timetables).map(key => [
+    key, areas.some(area => area.ministry_material_timetables[key] === null) ? null : sum(area => area.ministry_material_timetables[key])
+  ]));
+  const totals = {municipalities:areas.length, ministry_material_timetables:materialTotals, ministry_route_entries:sum(a=>a.ministry_route_entries),
     ministry_diagrams_checked:sum(a=>a.ministry_diagrams.routes_checked),
     ministry_diagrams_with_stops:sum(a=>a.ministry_diagrams.routes_with_stops),
     ministry_stops_with_route_weekdays:sum(a=>a.ministry_diagrams.stops_with_route_weekdays),
@@ -338,7 +366,7 @@ export async function buildTruckCoverage(stage, asOf) {
       route_ids:sum(a=>a.capabilities[m].route_ids), visits:sum(a=>a.capabilities[m].visits)}]))};
   return {version:1, revision:guide.revision, eligibility_period:{from:dates[0],through:dates.at(-1),timezone:"Asia/Taipei"},
     authority_directory:{url:metadata.authority_source,checked:metadata.authority_checked},
-    review_roles:{operator_liaison:"Verify permissions and dispatch with the listed authority or township team.",
+    review_roles:{operator_liaison:"Check the listed authority’s or township team’s published reuse terms and dispatch information.",
       data_reviewer:"Verify sources, active assignments, clocks and replay against the published visits.",
       release_maintainer:"Review held-out model results and enable or withdraw each route and stream."},
     missing_input_definitions:Object.fromEntries(Object.entries(labels).map(([id, action]) => [id, {action,

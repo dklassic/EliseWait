@@ -106,6 +106,34 @@ def load_weekday_tables(data_dir, area):
     return doc["routes"]
 
 
+def material_source_counts(entries, ordinary, certificates):
+    """Count verified published rows before applying resident-stop and local timetable precedence."""
+    directory = {row[4]:row for row in entries}
+    if ordinary.keys() - directory.keys():
+        raise ValueError("Material timetable outside the municipal directory")
+    complete = partial = printed = 0
+    for dbid, table in ordinary.items():
+        entry = directory[dbid]
+        if [table["district"], table["code"], table["label"]] != [entry[0], entry[2], entry[3]]:
+            raise ValueError("Material timetable identity differs from the directory for " + dbid)
+        if not table["rows"] or dbid in certificates:
+            continue
+        pages, total = table["pages"], table["total_pages"]
+        if (type(total) is not int or total < 1 or not pages
+                or any(not k.isascii() or not k.isdecimal() or str(int(k)) != k or not 1 <= int(k) <= total
+                       or not re.fullmatch(r"[0-9a-f]{64}", digest) for k, digest in pages.items())):
+            raise ValueError("Invalid material timetable page evidence for " + dbid)
+        if len(pages) == total:
+            complete += 1
+        else:
+            partial += 1
+        printed += len(table["rows"])
+    selected = [certificates[dbid] for dbid in directory.keys() & certificates.keys()]
+    return dict(ordinary_routes=complete + partial, complete_ordinary_routes=complete,
+                partial_ordinary_routes=partial, printed_ordinary_rows=printed,
+                certified_repeated_routes=len(selected), certified_repeated_cards=sum(len(t["rows"]) for t in selected))
+
+
 def attach_weekdays(entries, tables, visits=()):
     """Enrich exact current diagram rows, letting qualified local and individual evidence win."""
     local = {v["id"]:v for v in visits}

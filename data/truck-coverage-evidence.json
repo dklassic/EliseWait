@@ -5,7 +5,7 @@
     "keelung": {
       "name": "基隆市環境保護局",
       "url": "https://www.klepb.klcg.gov.tw/",
-      "next_input": "Request device and prediction times keyed to the existing stops. Distinguish fixed backup and street pickups."
+      "next_input": "Check published device and prediction times keyed to the existing stops. Distinguish fixed backup and street pickups."
     },
     "taipei": {
       "name": "臺北市政府環境保護局",
@@ -25,17 +25,17 @@
     "hsinchu-city": {
       "name": "新竹市環境保護局",
       "url": "https://www.hccepb.gov.tw/",
-      "next_input": "Request route/plate assignments and device and receipt timestamps for regular and Sunday services."
+      "next_input": "Check published route and plate assignments, device times and receipt times for regular and Sunday services."
     },
     "hsinchu-county": {
       "name": "新竹縣政府環境保護局",
       "url": "https://www.hcepb.gov.tw/",
-      "next_input": "Start with Zhubei’s cleaning team and identify the operators and assignment feeds for the remaining townships."
+      "next_input": "Review Zhubei’s cleaning-team publications and identify published operator assignments for the remaining townships."
     },
     "miaoli": {
       "name": "苗栗縣政府環境保護局",
       "url": "https://www.mlepb.gov.tw/",
-      "next_input": "Obtain an authorized Tongluo export, then verify assignments separately with other township offices."
+      "next_input": "Check Tongluo’s published tracker exports and reuse terms, then review the other townships’ published assignments."
     },
     "taichung": {
       "name": "臺中市政府環境保護局",
@@ -45,7 +45,7 @@
     "changhua": {
       "name": "彰化縣環境保護局",
       "url": "https://www.chepb.gov.tw/w5478374105618308247/index",
-      "next_input": "Obtain a dated assignment export from one participating township and verify other cleaning teams separately."
+      "next_input": "Check a township’s published dated assignments and review each other cleaning team’s publications separately."
     },
     "nantou": {
       "name": "南投縣政府環境保護局",
@@ -55,7 +55,7 @@
     "yunlin": {
       "name": "雲林縣環境保護局",
       "url": "https://www.ylepb.gov.tw/",
-      "next_input": "Verify the township-specific trackers, including Linnei, and request route and vehicle identifiers for each team."
+      "next_input": "Verify township-specific trackers, including Linnei, against the route and vehicle identifiers each team publishes."
     },
     "chiayi-city": {
       "name": "嘉義市政府環境保護局",
@@ -65,7 +65,7 @@
     "chiayi-county": {
       "name": "嘉義縣環境保護局",
       "url": "https://cyepb.cyhg.gov.tw",
-      "next_input": "Use Puzi’s tracking service to request dated assignments and verify the other township timetables."
+      "next_input": "Check Puzi’s tracking service for published dated assignments and verify the other township timetables."
     },
     "tainan": {
       "name": "臺南市政府環境保護局",
@@ -80,7 +80,7 @@
     "pingtung": {
       "name": "屏東縣政府環保局",
       "url": "https://www.ptepb.gov.tw/Default.aspx",
-      "next_input": "Request Pingtung City and Donggang position exports and verify remote and island services separately."
+      "next_input": "Check for published Pingtung City and Donggang position exports and verify remote and island services separately."
     },
     "yilan": {
       "name": "宜蘭縣政府環境保護局",
@@ -90,12 +90,12 @@
     "hualien": {
       "name": "花蓮縣環境保護局",
       "url": "https://www.hlepb.gov.tw/cht/index.php?",
-      "next_input": "Verify township-specific road and service calendars with the local teams, then request timed vehicle assignments."
+      "next_input": "Review published township road and service calendars and check for timestamped vehicle assignments."
     },
     "taitung": {
       "name": "臺東縣環境保護局",
       "url": "https://ttepb.taitung.gov.tw/",
-      "next_input": "Request an authorized Taitung City export. Verify townships and the offshore island collection teams individually."
+      "next_input": "Check Taitung City’s tracker exports and published reuse terms. Verify township and offshore island services individually."
     },
     "penghu": {
       "name": "澎湖縣政府環境保護局",
@@ -105,13 +105,13 @@
     "kinmen": {
       "name": "金門縣環境保護局",
       "url": "https://kepb.kinmen.gov.tw/",
-      "next_input": "Ask each township or its tracker contractor for written reuse permission and dated dispatch. The county’s 2022 reply assigns release rights to the townships/contractor. Verify Wuqiu separately.",
+      "next_input": "Check each township’s or tracker contractor’s published reuse terms and dated dispatch. The county’s 2022 reply assigns release rights to the townships or contractor. Verify Wuqiu separately.",
       "rights_evidence": "https://data.gov.tw/suggests/83475"
     },
     "lienchiang": {
       "name": "連江縣環境資源局",
       "url": "https://www.matsuerb.gov.tw/",
-      "next_input": "Request dated assignments per island and village for the public truck map. Verify arrival events locally."
+      "next_input": "Check published island and village vehicle assignments for the public truck map. Verify independently recorded arrival events."
     }
   },
   "observations": {

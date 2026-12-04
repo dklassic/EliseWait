@@ -3,7 +3,7 @@ import {cp, mkdtemp, readFile, rm, writeFile} from "node:fs/promises";
 import {tmpdir} from "node:os";
 import {join} from "node:path";
 import test from "node:test";
-import {buildTruckCoverage} from "../scripts/build-truck-coverage.mjs";
+import {buildTruckCoverage, ministryMaterialCoverage} from "../scripts/build-truck-coverage.mjs";
 
 const json = async path => JSON.parse(await readFile(path,"utf8"));
 const period = await buildTruckCoverage("dist","2026-12-04");
@@ -36,6 +36,50 @@ test("published report covers all municipal authorities and agrees with release 
   assert.deepEqual(period.cleanbus, guide.cleanbus);
   assert.equal(period.totals.scheduled_visits,period.areas.reduce((n,a)=>n+a.schedule.visits,0));
 });
+test("material timetable inventory distinguishes source pages from published resident calendars in all areas", async () => {
+  const certificates = (await json("data/collection-route-repeated-weekdays.json")).routes;
+  const sums = {};
+  for (const area of period.areas) {
+    const result = area.ministry_material_timetables;
+    const routes = await json(`dist/data/snapshots/ministry-routes-${area.id}.json`);
+    const ordinary = (await json(`data/collection-route-weekdays/${area.id}.json`)).routes;
+    const named = Object.entries(ordinary).filter(([id, t]) => t.rows.length &&
+      !(certificates[id]?.checked > t.checked && routes.some(r => r[4] === id && r[10]?.length))).map(([, t]) => t);
+    assert.equal(result.ordinary_routes, named.length);
+    assert.equal(result.complete_ordinary_routes, named.filter(t => Object.keys(t.pages).length === t.total_pages).length);
+    assert.equal(result.partial_ordinary_routes, result.ordinary_routes - result.complete_ordinary_routes);
+    assert.equal(result.printed_ordinary_rows, named.reduce((n, t) => n + t.rows.length, 0));
+    const repeated = routes.filter(r => {
+      const certificate = certificates[r[4]], normal = ordinary[r[4]];
+      return certificate && r[10]?.length && (!normal || certificate.checked > normal.checked);
+    });
+    assert.equal(result.certified_repeated_routes, repeated.length);
+    assert.equal(result.certified_repeated_cards, repeated.reduce((n, r) => n + certificates[r[4]].cards.length, 0));
+    assert.equal(result.resident_stops_with_material_calendars, result.diagram_cards_with_route_weekdays +
+      result.timetable_only_stops_with_weekdays + result.individual_cards_with_weekdays);
+    for (const [key, value] of Object.entries(result)) sums[key] = (sums[key] || 0) + value;
+  }
+  assert.deepEqual(period.totals.ministry_material_timetables, sums);
+});
+
+test("one usable record counts once and redirected local, restricted and unknown calendars do not count", () => {
+  const days = {general:[1], food:[], recycling:[2]};
+  const card = (id, info) => [1, "公園", "08:00", id, info];
+  const fromTable = {material_days:{days}}, individual = {materials:{general:{days:[]}}, ...fromTable};
+  const route = (id, stops, reason, pages) => ["區", "", "R", "", id, null, stops, "2026-12-04", reason, pages];
+  const entries = [route("1", [card("11", fromTable), card("12", individual),
+    card("13", {...fromTable, prefer_local:true}), card("14", {...individual, variants:[{id:"local"}]}),
+    card("15", {materials:{general:{days:null}}})]),
+    route("2", [card("row-1", fromTable)], null, {pages:1,total_pages:2}),
+    route("3", [card("31", fromTable)], "restricted_service"), route("4", [], "empty_publisher_record")];
+  const coverage = ministryMaterialCoverage(entries);
+  assert.equal(coverage.ordinary_routes, null);
+  assert.equal(coverage.diagram_cards_with_route_weekdays, 1);
+  assert.equal(coverage.timetable_only_stops_with_weekdays, 1);
+  assert.equal(coverage.individual_cards_with_weekdays, 1);
+  assert.equal(coverage.resident_stops_with_material_calendars, 3);
+});
+
 test("source windows, qualified route patterns, fleet samples and independent observations have distinct units", async () => {
   assert.equal(taichung.schedule.route_ids,0);
   assert.equal(taichung.capabilities.stop_gps.route_ids,0);

@@ -5,7 +5,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from ministry_route_weekdays import assemble, attach_weekdays, load_weekday_tables, read_page
+from ministry_route_weekdays import assemble, attach_weekdays, load_weekday_tables, material_source_counts, read_page
 
 
 class MinistryWeekdayTest(unittest.TestCase):
@@ -22,6 +22,18 @@ class MinistryWeekdayTest(unittest.TestCase):
                 '<dt>清運路線序號</dt><dd>J30220008</dd><dt>清運路線名稱</dt><dd>竹北006晚上</dd>'
                 '<tr>'+''.join(f'<th>{v}</th>' for v in headers)+'</tr>'
                 '<tr>'+''.join(f'<td>{v}</td>' for v in fields)+'</tr>').encode()
+
+    def test_material_read_counts_require_identified_rows_and_valid_published_page_digests(self):
+        dbid, number, page = read_page(self.html(), self.index, "2026-12-04")
+        table = assemble({dbid:[(number, page)]}, self.index)["hsinchu-county"][dbid]
+        totals = material_source_counts([self.entry], {dbid:table}, {})
+        self.assertEqual((totals["complete_ordinary_routes"], totals["printed_ordinary_rows"]), (1, 1))
+        self.assertEqual(material_source_counts([self.entry], {dbid:table | {"rows":[]}}, {})["ordinary_routes"], 0)
+        replaced = material_source_counts([self.entry], {dbid:table}, {dbid:{"rows":table["rows"]}})
+        self.assertEqual((replaced["ordinary_routes"], replaced["certified_repeated_cards"]), (0, 1))
+        for edits in ({"district":"其他區"}, {"pages":{"1":"invalid"}}, {"pages":{}}, {"pages":{"2":"a" * 64}}):
+            with self.assertRaises(ValueError):
+                material_source_counts([self.entry], {dbid:table | edits}, {})
 
     def test_identity_requires_the_registered_ministry_route_and_all_labels(self):
         for part, replacement in [("新竹縣", "新竹市"), ("竹北市", "新埔鎮"), ("J30220008", "X88020001"),
