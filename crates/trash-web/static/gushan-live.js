@@ -183,9 +183,14 @@ function atSelectedStop(selection, city, run, visits, target, fix, now) {
   return nearby.length === 1 && nearby[0].id === stop.id ? fix : null;
 }
 
+function namesStop(fix, stop) {
+  const label = fix.address?.trim();
+  return label === stop.addr || label === stop.village + " " + stop.addr;
+}
+
 // The garbage pilot's public GPS sometimes names the street between two stops.
 // Use that statement and the measured coordinates only. Never generate a vehicle position.
-function recentDeparture(fixes, ordered, anchorAt, assignedAt, interval) {
+function recentDeparture(fixes, ordered, anchorAt, assignedAt, interval, nextStopFix) {
   const last = fixes.at(-1);
   let start = fixes.length - 1;
   while (start > 0 && anchorAt(fixes[start]) === undefined) {
@@ -196,15 +201,24 @@ function recentDeparture(fixes, ordered, anchorAt, assignedAt, interval) {
   }
   const from = anchorAt(fixes[start]), to = from && ordered[ordered.indexOf(from) + 1];
   if (!to || start === fixes.length - 1) return null;
-  const reportedStop = fixes[start].address?.trim();
-  if (reportedStop !== from.addr && reportedStop !== from.village + " " + from.addr) return null;
+  if (!namesStop(fixes[start], from)) return null;
+  // Once both stops have been independently observed, a report on either named
+  // street can support their order within one consecutive-fix interval.
+  if (nextStopFix && (anchorAt(nextStopFix) !== to || !namesStop(nextStopFix, to) ||
+      !consecutiveFixes(fixes[start], nextStopFix, interval))) return null;
   const span = distance(from.lat, from.lon, to.lat, to.lon);
   if (span > 1000) return null;
   const meters = (stop, fix) => distance(stop.lat, stop.lon, fix.lat, fix.lon);
   let away = meters(from, fixes[start]), remaining = meters(to, fixes[start]);
-  for (const fix of fixes.slice(start + 1)) {
-    const street = fix.address?.trim().match(/^高雄市鼓山區\s+([\p{Script=Han}]{1,12}(?:路|街|大道))$/u)?.[1];
-    if (!street || !from.addr.startsWith(street) || !to.addr.startsWith(street)) return null;
+  const movement = fixes.slice(start + 1);
+  if (nextStopFix) movement.push(nextStopFix);
+  for (const fix of movement) {
+    if (fix !== nextStopFix) {
+      const street = fix.address?.trim().match(/^高雄市鼓山區\s+([\p{Script=Han}]{1,12}(?:路|街|大道))$/u)?.[1];
+      if (!street) return null;
+      const onFrom = from.addr.startsWith(street), onTo = to.addr.startsWith(street);
+      if (nextStopFix ? !(onFrom || onTo) : !(onFrom && onTo)) return null;
+    }
     const nextAway = meters(from, fix), nextRemaining = meters(to, fix);
     // A 15 m gain at both ends excludes jitter/reversals. The 30 m excess rejects detours.
     if (nextAway - away < 15 || remaining - nextRemaining < 15 || nextAway + nextRemaining > span + 30) return null;
@@ -214,12 +228,11 @@ function recentDeparture(fixes, ordered, anchorAt, assignedAt, interval) {
   return {stop: from, index: start};
 }
 
-function progressFromTrail(selection, city, run, visits, target, history, now) {
+function progressFromTrail(selection, city, run, visits, target, fixes, now, allowStreetAdvance = true) {
   const {routeStops, stream, date, stop, gps} = selection;
   const ordered = orderedVisits(routeStops, visits, target.plate, stream, date);
-  const fixes = history.filter(fix => fix.id === target.plate);
   const last = fixes.at(-1);
-  if (!ordered || !last || !freshObservation(last, gps.min_interval_seconds, now) ||
+  if (!ordered || !last || fixes.some(fix => fix.id !== target.plate) || !freshObservation(last, gps.min_interval_seconds, now) ||
       last.when > now || serviceDate(last.when) !== date) return null;
   const targetIndex = ordered.findIndex(row => row.id === stop.id);
   if (targetIndex < 0) return null;
@@ -228,8 +241,8 @@ function progressFromTrail(selection, city, run, visits, target, history, now) {
   const anchorAt = fix => anchor(fix, ordered, visits, date);
   const latestStop = anchorAt(last);
   // Other ordered runs and streams need their own field evidence.
-  const departure = latestStop === undefined && last.route && fixes.length === history.length &&
-    stop.route_id === "鼓山區-三-1" && stream === "garbage"
+  const streetPilot = stop.route_id === "鼓山區-三-1" && stream === "garbage" && last.route;
+  const departure = latestStop === undefined && streetPilot
     ? recentDeparture(fixes, ordered, anchorAt, assignedAt, gps.min_interval_seconds) : null;
   const at = latestStop || departure?.stop;
   if (!at) return null;
@@ -248,8 +261,20 @@ function progressFromTrail(selection, city, run, visits, target, history, now) {
     if (!assignedAt(prior.when)) return located;
     if (!consecutiveFixes(prior, newer, gps.min_interval_seconds) ||
         last.when - prior.when > 6 * minute) return null;
-    const prev = anchorAt(prior);
-    if (!prev) return located;
+    let prev = anchorAt(prior);
+    let bridged = false;
+    if (!prev) {
+      if (prev === null || !allowStreetAdvance || !streetPilot || departure ||
+          !fixes.slice(i + 1).every(fix => namesStop(fix, at))) return located;
+      const approach = recentDeparture(fixes.slice(0, i + 1), ordered, anchorAt, assignedAt, gps.min_interval_seconds, firstNear);
+      if (!approach) return located;
+      // Verify that the earlier stop also survived the normal assignment and direction checks
+      // on the evidence available at its own timestamp. Only directly observed endpoints count.
+      const originTrail = fixes.slice(0, approach.index + 1);
+      if (!progressFromTrail(selection, city, run, visits, target, originTrail, originTrail.at(-1).when, false)) return located;
+      prev = approach.stop;
+      bridged = true;
+    }
     if (prev.sequence > at.sequence) return null;
     if (prev.sequence < at.sequence) {
       const index = ordered.indexOf(at);
@@ -258,7 +283,7 @@ function progressFromTrail(selection, city, run, visits, target, history, now) {
         remaining: Math.max(0, targetIndex - index), passed: index > targetIndex}};
       // A pair of near points only confirms direction. A dwell following entry
       // supplies the same upstream anchor definition used in the evaluation.
-      if (stationary && last.when - firstNear.when >= 45 * 1000)
+      if (!bridged && stationary && last.when - firstNear.when >= 45 * 1000)
         result.dwell = {stop: at, observed: firstNear.when};
       return result;
     }

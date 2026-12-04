@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
+import {routeSignature} from "../crates/trash-web/static/arrival-estimator.js";
 import {gushanObservationHistory, gushanView, indexGushanEstimates} from "../crates/trash-web/static/gushan-live.js";
 
 const route = "鼓山區-三-1", date = "2026-12-04", plate = "KEF-5687";
@@ -21,10 +22,10 @@ const samples = [
   [10,22.66236,120.28174,street],
   [11,22.66375,120.28286,"前峰里 九如四路口1339巷口(九如四路1337號)"],
 ].map(([minute,lat,lon,address]) => ({id:plate,route:"4081435892",when:time(minute),lat,lon,address}));
-function replay(fixes, rows = assigned, selection = selected, now = fixes.at(-1).when + 17000) {
+function replay(fixes, rows = assigned, selection = selected, now = fixes.at(-1).when + 17000, models) {
   const city = {status:"ok", received:now, started:now - 500,
     rows:indexGushanEstimates({success:true,errorCode:0,data:rows},selection.allowedRoutes)};
-  return gushanView(selection,city,{status:"ok",rows:fixes.slice(-1)},fixes,now);
+  return gushanView(selection,city,{status:"ok",rows:fixes.slice(-1)},fixes,now,models);
 }
 
 test("Gushan’s three street reports after its uniquely matched first stop retain only the reported GPS position", () => {
@@ -82,4 +83,57 @@ test("a later delivery correcting the same GPS timestamp clears street evidence"
   assert.equal(receive(following).length,2);
   assert.deepEqual(receive({...following,address:"高雄市鼓山區 內惟路"}),[]);
   assert.deepEqual(receive(following),[]);
+});
+
+// The 16:13 city file still uniquely assigned the same plate to all nine garbage visits.
+const atThree = {...samples[0],when:time(15),lat:22.66599,lon:120.28604,address:"前峰里 翠華路497巷11號前"};
+const onCuihua = {...samples[0],when:time(16),lat:22.66526,lon:120.28613,address:"高雄市鼓山區 翠華路"};
+const atFour = {...samples[0],when:time(17),lat:22.6649,lon:120.28522,address:"前峰里 銘傳路24巷口(維多利亞大樓)銘傳路28號"};
+
+test("two independently named adjacent stops establish observed order across one corroborated street reading", () => {
+  const trail = [atThree,onCuihua,atFour];
+  assert.equal(replay(trail.slice(0,2)).vehicle,null);
+  const onward = replay(trail);
+  assert.deepEqual(onward.vehicle,atFour);
+  assert.deepEqual(onward.progress,{sequence:4,stopId:stops[3].id,remaining:5,passed:false});
+  assert.equal(replay(trail,assigned,{...selected,stop:stops[1]}).progress.passed,true);
+
+  // A model eligible for a directly established dwell must still abstain on this evidence.
+  const later = {...atFour,when:time(18)}, stop = stops[5];
+  const missingEstimate = assigned.map(r=>r.caption===stop.addr?{...r,estime_s:"",estime_e:""}:r);
+  const model = {version:1,area:"kaohsiung",route,stream:"garbage",evaluated_through:"2026-12-03",
+    valid_through:"2026-12-06",signature:routeSignature(stops,"garbage"),
+    bands:{"5–10":{low:-1,high:1,pairs:[[stops[3].id,stop.id]]}}};
+  const atDwell = history => replay(history,missingEstimate,{...selected,stop},later.when,[model]);
+  assert.ok(atDwell([atThree,atFour,later]).prediction);
+  const retained = atDwell([...trail,later]);
+  assert.equal(retained.progress.sequence,4);
+  assert.equal(retained.estimate,null);
+  assert.equal(retained.prediction,undefined);
+});
+
+test("uncorroborated, interrupted, ambiguous or reversed observations cannot bridge named stops", () => {
+  const other = stops[4], priorReverse = {...atFour,when:time(14)};
+  const tests = [
+    [atThree,{...onCuihua,address:street},atFour],
+    [atThree,{...onCuihua,address:""},atFour],
+    [atThree,{...onCuihua,address:stops[3].addr},atFour],
+    [atThree,{...onCuihua,lat:22.6696},atFour],
+    [atThree,{...onCuihua,id:"another"},atFour],
+    [atThree,{...onCuihua,route:"another"},atFour],
+    [atThree,{...onCuihua,when:atThree.when+1000},atFour],
+    [atThree,onCuihua,{...atFour,when:atFour.when+16000}],
+    [atThree,onCuihua,{...atFour,address:other.village+" "+other.addr}],
+    [{...atThree,address:stops[0].addr},onCuihua,atFour],
+    [priorReverse,atThree,onCuihua,atFour],
+    [atThree,onCuihua,{...atFour,lat:other.lat,lon:other.lon,address:other.village+" "+other.addr}],
+    [atFour,{...onCuihua,when:time(18)},{...atThree,when:time(19)}],
+    [atThree,onCuihua,atFour,{...atFour,when:time(18),address:stops[0].addr}],
+    samples, // The 16:11 fix was simultaneously near stops 2 and 6.
+  ];
+  for (const trail of tests) assert.equal(replay(trail).progress,null,JSON.stringify(trail));
+  const firstThree = [atThree,onCuihua,atFour];
+  const competing = {...assigned[2],area:"鳳山區"};
+  assert.equal(replay(firstThree,[...assigned,competing]).progress,null);
+  assert.equal(replay(firstThree,assigned.map(x=>({...x,task:"資收"})),{...selected,stream:"recycling"}).progress,null);
 });

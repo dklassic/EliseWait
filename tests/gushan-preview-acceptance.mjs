@@ -125,6 +125,21 @@ async function audit() {
     "Raw street location did not move the pin or preserve the report");
   check(!one("[data-observed-stop],.app-estimate") && !one("[data-preview-live]").textContent.includes("stops remaining"),
     "An intermediate position established a pickup or stop count");
+  function deliver(minute, x, y, location) {
+    now = clock.parse(friday + "T16:" + minute + ":00+08:00");
+    streetReport = {x, y, location};
+    document.dispatchEvent(new Event("visibilitychange"));
+  }
+  deliver("15", 120.28604, 22.66599, "前峰里 翠華路497巷11號前");
+  await waitFor(() => one("[data-preview-live]").textContent.includes("16:15:00") && one(".tracker-vehicle"), "named stop 3");
+  deliver("16", 120.28613, 22.66526, "高雄市鼓山區 翠華路");
+  await waitFor(() => !one(".tracker-vehicle"), "street reading before the next stop was observed");
+  check(!one("[data-observed-stop]"), "The turn between two streets established progress prematurely");
+  deliver("17", 120.28522, 22.6649, "前峰里 銘傳路24巷口(維多利亞大樓)銘傳路28號");
+  await waitFor(() => one("[data-observed-stop]")?.parentElement.dataset.visitId === stops[3].id, "named stop 4 across a corroborated intermediate reading");
+  check(one("[data-preview-live]").textContent.includes("5 stops remaining by route order") &&
+    one(".pickup-order [aria-current]")?.dataset.visitId === stops[8].id && !one(".app-estimate"),
+    "Observed stop, selected stop, remaining count or ETA changed scope");
   return {gpsReads, estimateReads};
 }
 try {
