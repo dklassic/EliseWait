@@ -33,7 +33,7 @@ async function audit() {
   await until(() => one(".pickup-map .tracker-vehicle") && one("[data-preview-live]")?.textContent.includes("last reported near"), "verified vehicle on the lane");
   const info = one("[data-preview-live]").textContent;
   check(info.includes("14:34:41") && info.includes("KEH-0912") && info.includes(row.addr), "Missing observation");
-  check(!one(".pickup-map .leaflet-overlay-pane path, .app-estimate, .city-estimate, [data-observed-stop]") &&
+  check(!one(".pickup-map .leaflet-overlay-pane path, .pickup-map .leaflet-overlay-pane canvas, .app-estimate, .city-estimate, [data-observed-stop]") &&
     !info.includes("stops remaining"), "Unverified stop pin, route or progress");
   check([...one(".pickup-preview .source-line").querySelectorAll("a")].some(a => a.href === area.chiayi_trip.stops[0].source_url),
     "City house-number source missing");
@@ -50,6 +50,16 @@ async function audit() {
   location.hash = pickupUrl(area.id, next, date, "general");
   await until(() => one(".pickup-preview h1")?.textContent === next.addr, "onward timetable");
   check(!one(".tracker-vehicle") && one(".pickup-map").hidden && reads === 1, "Sighting attached to another stop");
+  const house = records.find(r => r.addr === "北社尾路570號（週一、五）" && r.point_basis === "house_number");
+  check(house?.district === "西區" && house.village === "北湖里", "Missing West District house-number match");
+  location.hash = pickupUrl(area.id, house, date, "general");
+  await until(() => one(".pickup-preview h1")?.textContent === house.addr &&
+    one(".pickup-map .leaflet-overlay-pane canvas"), "House-number reference map");
+  check(!one(".pickup-map").hidden && one(".pickup-map + .meta").textContent.includes("approximate house-number"),
+    "Missing house-number qualifier");
+  check([...one(".pickup-preview .source-line").querySelectorAll("a")].some(a => a.href === house.point_source_url) &&
+    house.point_source_url === "https://data.gov.tw/dataset/179401", "Missing municipal coordinate source");
+  check(!one(".tracker-vehicle, .city-estimate, .app-estimate") && reads === 1, "Static pin acquired vehicle information");
   return {reads, id:row.id};
 }
 try { await realFetch("/__result", {method:"POST", body:JSON.stringify(await audit())}); }

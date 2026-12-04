@@ -52,6 +52,10 @@ def source_uses(data, catalog):
         if path.stem not in area_ids.values():
             raise ValueError(f"Unknown municipality in stop-location index {path.name}")
         add(json.loads(path.read_text())["catalog"], path.stem, "dataset")
+    for path in sorted((data / "stop-windows").glob("*.json")):
+        for source in json.loads(path.read_text())["sources"].values():
+            add(source["timetable"], path.stem, "calendars")
+            add(source["dataset"], path.stem, "dataset")
     for directory in ("rules", "sorting-guides", "calendars", "stop-corrections", "bulky"):
         for path in sorted((data / directory).glob("*.toml")):
             citations(read_toml(path), path.stem, {"sorting-guides": "rules", "stop-corrections": "calendars"}.get(directory, directory))

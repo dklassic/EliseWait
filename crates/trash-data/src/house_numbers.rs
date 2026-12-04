@@ -1,0 +1,78 @@
+use anyhow::{Context, Result};
+use serde::Deserialize;
+use serde_json::{json, Value};
+use std::collections::BTreeMap;
+
+pub const HSINCHU: &str = include_str!("../../../data/stop-locations/hsinchu-city.json");
+pub const CHIAYI: &str = include_str!("../../../data/stop-locations/chiayi-city.json");
+
+#[derive(Deserialize)]
+struct HouseNumberRegister {
+    catalog: String,
+    points: BTreeMap<String, HouseNumber>,
+}
+
+#[derive(Deserialize)]
+struct HouseNumber {
+    district: String,
+    village: String,
+    lat: f64,
+    lon: f64,
+}
+
+// The index is keyed by the complete, original published stop address. If a
+// revision changes a landmark or qualifier, its old reference point falls away.
+pub fn apply(rows: &mut [Value], index: &str) -> Result<()> {
+    let register: HouseNumberRegister = serde_json::from_str(index)?;
+    for row in rows.iter_mut() {
+        let point = row["addr"]
+            .as_str()
+            .filter(|_| row["visit_kind"] != "segment")
+            .and_then(|addr| register.points.get(addr));
+        let fields = row.as_object_mut().context("invalid house-number stop")?;
+        fields.insert("district".into(), json!(""));
+        fields.insert("lat".into(), Value::Null);
+        fields.insert("lon".into(), Value::Null);
+        for key in ["village", "point_basis", "point_source_url"] {
+            fields.remove(key);
+        }
+        if let Some(p) = point {
+            fields.insert("district".into(), json!(p.district));
+            fields.insert("village".into(), json!(p.village));
+            fields.insert("lat".into(), json!(p.lat));
+            fields.insert("lon".into(), json!(p.lon));
+            fields.insert("point_basis".into(), json!("house_number"));
+            fields.insert("point_source_url".into(), json!(register.catalog));
+        }
+    }
+    Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn chiayi_assigns_an_exact_published_address_and_removes_obsolete_pins() {
+        let mut rows = [json!({"addr":"興美六路216號(定點5分鐘)"})];
+        apply(&mut rows, CHIAYI).unwrap();
+        assert_eq!(rows[0]["district"], "東區");
+        assert_eq!(
+            rows[0]["point_source_url"],
+            "https://data.gov.tw/dataset/179401"
+        );
+        assert_eq!(rows[0]["point_basis"], "house_number");
+        for (address, kind) in [
+            ("民生南路510巷18弄", "stop"),
+            ("興美六路216號對面", "stop"),
+            ("興美六路216號(定點5分鐘)", "segment"),
+        ] {
+            rows[0]["addr"] = json!(address);
+            rows[0]["visit_kind"] = json!(kind);
+            apply(&mut rows, CHIAYI).unwrap();
+            assert!(rows[0]["lat"].is_null() && rows[0]["lon"].is_null());
+            assert!(rows[0].get("point_basis").is_none() && rows[0].get("village").is_none());
+            assert_eq!(rows[0]["district"], "");
+        }
+    }
+}

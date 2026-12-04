@@ -81,6 +81,9 @@ fn boundary_area(s: &Source) -> Result<Option<&str>> {
         ),
         "kaohsiung_district_schedules" => Some("kaohsiung"),
         "hsinchu_city_schedule" => Some("hsinchu-city"),
+        "ministry_reviewed_schedule" if s.id == "chiayi-city-reviewed-stop-schedule" => {
+            Some("chiayi-city")
+        }
         "taichung_schedule" => Some("taichung"),
         _ => None,
     })
@@ -142,12 +145,20 @@ pub fn validate_snapshot(reg: &Registry, s: &Source, snap: &Value) -> Result<()>
             "Taichung house-number index changed; refresh the snapshot"
         );
     }
-    if s.adapter == "hsinchu_city_schedule" {
+    let house_number_index = match s.adapter.as_str() {
+        "hsinchu_city_schedule" => Some(crate::house_numbers::HSINCHU),
+        "ministry_reviewed_schedule" if s.id == "chiayi-city-reviewed-stop-schedule" => {
+            Some(crate::house_numbers::CHIAYI)
+        }
+        _ => None,
+    };
+    if let Some(index) = house_number_index {
         let mut located = rows.clone();
-        crate::hsinchu_city_stops::apply_house_numbers(&mut located)?;
+        crate::house_numbers::apply(&mut located, index)?;
         ensure!(
             located == *rows,
-            "Hsinchu house-number index changed; refresh the snapshot"
+            "{}: house-number index changed; refresh the snapshot",
+            s.id
         );
     }
     if let Some(path) = stop_corrections(&s.adapter) {
@@ -186,13 +197,26 @@ pub fn validate_snapshot(reg: &Registry, s: &Source, snap: &Value) -> Result<()>
                 .resources
                 .get(route)
                 .context("unregistered Ministry route ID")?;
+            let window = row.get("window_part").map(|v| v.as_str().unwrap_or(""));
+            if let Some(part) = window {
+                ensure!(
+                    s.id == "chiayi-city-reviewed-stop-schedule"
+                        && !part.is_empty()
+                        && row["id"]
+                            .as_str()
+                            .is_some_and(|id| id.ends_with(&format!("-{part}")))
+                        && row["window_source_url"]
+                            == "https://epb.chiayi.gov.tw/News_Content.aspx?n=4116&s=954686",
+                    "unidentified municipal window on {route} #{sequence}"
+                );
+            }
             ensure!(
-                row["source_url"].as_str() == Some(url) && visits.insert((route, sequence)),
+                row["source_url"].as_str() == Some(url) && visits.insert((route, sequence, window)),
                 "incorrect source page or duplicate sequence for Ministry route {route}"
             );
             ensure!(
-                row["lat"].is_null() && row["lon"].is_null(),
-                "reviewed stop lists contain address-only visits"
+                house_number_index.is_some() || (row["lat"].is_null() && row["lon"].is_null()),
+                "coordinates on a reviewed stop require a verified house-number index"
             );
             if let Some(end) = row.get("end_time") {
                 crate::adapters::time(end.as_str().context("invalid end time")?)?;

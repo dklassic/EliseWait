@@ -123,6 +123,15 @@ def reviewed_page(source, code, url, page, number):
 def build_snapshot(source, policy, folder, stamp):
     records = []
     resources = {}
+    if source["id"] == "penghu-reviewed-stop-schedule":
+        from penghu_timetables import apply_windows, read_windows
+        town_windows = read_windows()
+    else:
+        town_windows = None
+    city_register = None
+    if source["id"] == "chiayi-city-reviewed-stop-schedule":
+        from chiayi_timetables import apply as apply_chiayi
+        city_register = json.loads((ROOT / "data/stop-locations/chiayi-city.json").read_text())
     for code, url in sorted(source["resources"].items()):
         content = (folder / (code + ".html")).read_bytes()
         rows, pages, complete = reviewed_page(source, code, url, content, 1)
@@ -139,12 +148,19 @@ def build_snapshot(source, policy, folder, stamp):
             rows.extend(extra)
             complete = complete and intact
             digest.update(content)
+        if town_windows is not None and rows:
+            rows, full_town_route = apply_windows(rows, code, town_windows)
+            complete = complete and full_town_route
+        if city_register is not None:
+            before = {row["sequence"] for row in rows}
+            rows = apply_chiayi(rows, code, city_register)
+            complete = complete and before == {row["sequence"] for row in rows}
         if not rows:
             raise ValueError(f"No eligible stop visits in {code}")
         sequence = {row["sequence"] for row in rows}
-        if len(sequence) != len(rows):
+        if len({(r["sequence"], r.get("window_part")) for r in rows}) != len(rows):
             raise ValueError(f"Repeated sequence across reviewed pages for {code}")
-        if not complete or max(sequence) != len(rows):
+        if not complete or max(sequence) != len(sequence):
             for row in rows:
                 row["route_complete"] = False
         resources[code] = dict(url=url, count=len(rows), sha256=digest.hexdigest())

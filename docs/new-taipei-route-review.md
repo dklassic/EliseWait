@@ -1,5 +1,9 @@
 # New Taipei garbage-route review, 4 December 2026
 
+Two Friday reviews qualified **27 routes across 6 districts**, covering 1,553 Friday garbage visits. The first review qualified 25 routes. The [later review](#afternoon-follow-up) added 2 after checking the earlier readings for contradictions. Other weekdays can show progress when their full garbage stop order matches Friday’s reviewed order. [Release registry](../data/areas.toml)
+
+## Initial afternoon review
+
 Three reads of the city’s published full CSV, taken five minutes apart during Friday afternoon collection, contained 149, 149, 146 vehicle rows. The union covered 150 line IDs. **25 routes across 6 districts** met the live-position and stop-order criteria below. The last column lists the next scheduled sequence after the most recent matched fix. The observations establish a vehicle’s proximity to a scheduled location. Independent stop-arrival events are still needed to measure arrival accuracy. [Vehicle dataset](https://data.ntpc.gov.tw/datasets/28ab4122-60e1-4065-98e5-abccb69aaca6) · [Official order and times](https://data.gov.tw/dataset/125664)
 
 The app displays the most recent position of a sole reporting truck after a time and location match to the active run. A second, distinct matching observation can show the number of scheduled stops remaining. Service dates with a different stop list, recycling and food-scrap visits keep their independent timetables. No ETA model was enabled in this review. [Route matcher](../crates/trash-web/static/new-taipei-live.js) · [Route registry](../data/areas.toml)
@@ -71,3 +75,26 @@ node scripts/review-new-taipei-routes.mjs data/snapshots/new-taipei-stop-schedul
 | 3 | 2026-12-04T06:14:13.057+00:00 | `56acce2d981ddbcdf38c7795ce96003b9d91e6b4165d197139f5bc9b22f6461a` |
 
 The published stop file used for this crosswalk contains 26,521 visits, SHA-256 `c33c3342a10cdf680e1b46906edacc21b0ca946c388975482421afba5464e83c`.
+
+## Afternoon follow-up
+
+Three further city CSV reads at 15:16:44, 15:21:46, 15:26:48 Taiwan time contained 61, 56, 51 rows, covering 64 distinct reporting lines. 8 routes outside the initial pilot produced an eligible consecutive advance. Replaying the earlier and later CSV files together left **2 new routes** across 2 districts, with 92 Friday garbage visits. The five-minute freshness, unique-vehicle, spatial separation and ordered-stop criteria above applied to both windows. The hour between the two windows cannot provide a consecutive advance. [Official full CSV](https://data.ntpc.gov.tw/api/datasets/28ab4122-60e1-4065-98e5-abccb69aaca6/csv/file) · [Official timetable](https://data.gov.tw/dataset/125664)
+
+Columns give the matched sequence, device time and distance in metres for each later read. The next visit is the next published stop following the latest match. The final column lists weekdays with the same complete general-waste visit list as Friday, using Monday = 1.
+
+| District and line ID | Read 1 | Read 2 | Read 3 | Next scheduled visit | Eligible weekdays |
+| --- | --- | --- | --- | --- | --- |
+| 新店區 231013 | #27 · 15:15:25 · 30 m | #28 · 15:21:05 · 20 m | #30 · 15:26:05 · 12 m | #31 · 15:33 | 1, 2, 4, 5, 6 |
+| 土城區 236029 | #36 · 15:15:03 · 5 m | #41 · 15:21:03 · 12 m | #43 · 15:26:03 · 24 m | #44 · 15:19 | 1, 2, 4, 5, 6 |
+
+6 additional lines passed the later window but had conflicting evidence in the full six-read review. These were 220112, 231003, 231028, 231034, 236013, 236016. They retain scheduled previews.
+
+The earlier Tucheng pilot 236074 also illustrates the runtime fallback. At 15:15:23 the assigned vehicle was outside the stop matcher’s 100 m radius. At 15:21:03, near the start of a 34-minute timetable gap, its reported location was about 1.6 km from the nearest published site on that run. Neither reading establishes progress for that stop preview.
+
+| Follow-up read | Receipt UTC | Raw CSV SHA-256 |
+| --- | --- | --- |
+| 1 | 2026-12-04T07:16:44.567+00:00 | `e05a6028174013d2f567e4b203c4e0536620249a0fb208f08a193ef1d96ea1e8` |
+| 2 | 2026-12-04T07:21:46.736+00:00 | `0867197f178e6c9260370f7101c4f98ac18f377a5919ceaca46666dded3cbb6c` |
+| 3 | 2026-12-04T07:26:48.865+00:00 | `e4229d7d0f63d0f0abfb3880f18c61d5226a96147f36baad379d341b0bd03ff6` |
+
+To repeat the cross-check, run the same offline command on the three later files, then on all six files in receipt order. New lines passed both evaluations.

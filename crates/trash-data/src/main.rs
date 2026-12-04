@@ -2,6 +2,7 @@ mod adapters;
 mod authored;
 mod district_points;
 mod guide_items;
+mod house_numbers;
 mod hsinchu_city_stops;
 mod kaohsiung_stops;
 mod keelung_stops;

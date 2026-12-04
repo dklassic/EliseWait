@@ -120,6 +120,9 @@ def validate_calendar(calendar, area_ids):
     if area not in area_ids:
         raise ValueError(f"Unknown calendar area {area}")
     validate_timetable(calendar, area)
+    for link in calendar.get("pickup_link", []):
+        if not https_link(link.get("source_url")) or not bilingual_text(link.get("label")):
+            raise ValueError(f"Invalid pickup timetable link in {area}")
     if "stop_notes" in calendar:
         validate_stop_notes(calendar["stop_notes"], area)
     if "facility_hours" in calendar:

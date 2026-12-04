@@ -82,7 +82,7 @@ function previewPeriod(selection) {
   return [timeOn(date, first.time) - 60 * minute, timeOn(date, last.end_time) + 30 * minute];
 }
 
-function inPreviewPeriod(selection, now) {
+export function inGushanPreviewPeriod(selection, now) {
   const period = previewPeriod(selection);
   return period && serviceDate(now) === selection.date && now >= period[0] && now <= period[1];
 }
@@ -202,7 +202,7 @@ function progressFromTrail(selection, city, run, visits, target, history, now) {
 }
 
 export function gushanView(selection, estimates, vehicles, trail, now, models = approvedModels) {
-  if (!inPreviewPeriod(selection, now)) return noLive("scheduled");
+  if (!inGushanPreviewPeriod(selection, now)) return noLive("scheduled");
   if (!["ok", "loading"].includes(estimates.status)) return noLive(estimates.status || "loading");
   const {stop, date, stream, arrivals} = selection;
   if (!validReceipt(estimates, now, date, arrivals.min_interval_seconds * 1000))
@@ -240,6 +240,31 @@ export function gushanView(selection, estimates, vehicles, trail, now, models = 
   return result;
 }
 
+export function reportedGushanVisit(stop, stream, city) {
+  return city?.runs?.get(runKey(stop, stream))?.get(staticKey(stop));
+}
+
+// A viewer retains only fixes actually delivered while this visit is open.
+export function gushanObservationHistory() {
+  let trail = [], newest;
+  return ({stop, stream, gps}, estimates, vehicles, now) => {
+    const assigned = reportedGushanVisit(stop, stream, estimates.rows)?.plate;
+    const fix = vehicles.rows?.find(row => row.id === assigned);
+    if (!assigned || !fix || !["ok", "loading"].includes(vehicles.status) ||
+        !["ok", "loading"].includes(estimates.status) || !freshObservation(fix, gps.min_interval_seconds, now)) {
+      trail = [];
+    } else if (vehicles.status === "ok") {
+      trail = trail.filter(row => row.id === assigned && row.when >= now - 6 * minute);
+      if (!newest || newest.id !== fix.id || fix.when > newest.when) {
+        newest = fix;
+        trail.push(fix);
+      } else if (fix.when < newest.when || fix.lon !== newest.lon || fix.lat !== newest.lat || fix.route !== newest.route)
+        trail = [];
+    }
+    return trail;
+  };
+}
+
 let arrivalPoller, activeCleanup;
 export function watchGushanVisit(options, onUpdate) {
   activeCleanup?.();
@@ -255,31 +280,20 @@ export function watchGushanVisit(options, onUpdate) {
   // The city returns the entire 5.5 MB arrival file even for one selected stop.
   arrivalPoller ??= createPoller(window, {decode: payload => indexGushanEstimates(payload, selection.allowedRoutes),
     supported: estimateAdapters, timeoutMs:60_000});
-  let estimates = {}, vehicles = {}, trail = [], newest, subscribed = false, closed = false, timer;
+  let estimates = {}, vehicles = {}, trail = [], observe = gushanObservationHistory();
+  let subscribed = false, closed = false, timer;
   function render() {
     if (!closed) onUpdate(gushanView(selection, estimates, vehicles, trail, Date.now()));
   }
   function update() {
-    const assigned = estimates.rows?.runs?.get(runKey(stop, selection.stream))?.get(staticKey(stop))?.plate;
-    const fix = vehicles.rows?.find(row => row.id === assigned);
-    if (!assigned || !fix || !["ok", "loading"].includes(vehicles.status) ||
-        !["ok", "loading"].includes(estimates.status) || !freshObservation(fix, gps.min_interval_seconds)) {
-      trail = [];
-    } else if (vehicles.status === "ok") {
-      trail = trail.filter(row => row.id === assigned && row.when >= Date.now() - 6 * minute);
-      if (!newest || newest.id !== fix.id || fix.when > newest.when) {
-        newest = fix;
-        trail.push(fix);
-      } else if (fix.when < newest.when || fix.lon !== newest.lon || fix.lat !== newest.lat || fix.route !== newest.route)
-        trail = [];
-    }
+    trail = observe(selection, estimates, vehicles, Date.now());
     render();
   }
   function unsubscribe() {
     if (subscribed) { arrivalPoller.pause(); if (gps?.adapter === "kaohsiung_positions") pause(); }
     subscribed = false;
     trail = [];
-    newest = null;
+    observe = gushanObservationHistory();
     estimates = {};
     vehicles = {};
   }
@@ -287,7 +301,7 @@ export function watchGushanVisit(options, onUpdate) {
     clearTimeout(timer);
     if (closed) return;
     const now = Date.now();
-    if (inPreviewPeriod(selection, now)) {
+    if (inGushanPreviewPeriod(selection, now)) {
       if (!subscribed) {
         subscribed = true;
         arrivalPoller.attach(arrivals, next => { estimates = next; update(); });

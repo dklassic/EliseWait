@@ -38,6 +38,17 @@ async function audit() {
     const template = document.createElement("div");
     template.innerHTML = pickupServices(guide, area);
     check(template.querySelector(".pickup-services a.button").href === area.tracker_url, area.id + " wrong official lookup");
+    if (area.id === "chiayi-city") {
+      for (const district of ["", "東區", "西區"]) {
+        template.innerHTML = pickupServices(guide, area, district);
+        const links = [...template.querySelectorAll("a")];
+        check(links.some(a => a.href === "https://icmp-ws.chiayi.gov.tw/001/Upload/399/relpic/9150/954686/ed452588-2076-48df-af8d-3608c97d9b1b.png" &&
+          a.textContent.includes("fixed-stop timetable (23 sites citywide)")), "Missing official fixed-stop sheet in " + district);
+        check(links.some(a => a.href === "https://epb.chiayi.gov.tw/News_Content.aspx?n=4116&s=954686" &&
+          a.textContent.includes("October 15")), "Missing fixed-stop source notice in " + district);
+      }
+      template.innerHTML = pickupServices(guide, area);
+    }
     if (area.schedule_partial) {
       check(!guide.daily_routes[area.id] && template.querySelector(".pickup-services p"), area.id + " scope ambiguous");
       scoped++;

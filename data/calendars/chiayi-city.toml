@@ -6,6 +6,14 @@ partial_week = true
 source_url = "https://epb.chiayi.gov.tw/News_Content.aspx?n=4116&s=815020"
 scope = { zh-Hant-TW = "下列星期為湖子內專區43號車定點班表。市府另列20、48、5號車特定路段試辦每週四天回收；其他班次請查站點。", en = "These days apply to the Huzinei fixed-stop service on truck 43. The city also lists four-day recycling trials on parts of routes 20, 48 and 5. Check the timetable for other stops." }
 
+[[pickup_link]]
+source_url = "https://icmp-ws.chiayi.gov.tw/001/Upload/399/relpic/9150/954686/ed452588-2076-48df-af8d-3608c97d9b1b.png"
+label = { zh-Hant-TW = "嘉義市環保局定時定點班表（全市 23 處）", en = "Chiayi City’s official fixed-stop timetable (23 sites citywide)" }
+
+[[pickup_link]]
+source_url = "https://epb.chiayi.gov.tw/News_Content.aspx?n=4116&s=954686"
+label = { zh-Hant-TW = "10 月 15 日定時定點收運異動公告", en = "October 15 changes to fixed-stop collection times" }
+
 [[weekday_service]]
 days = [6]
 streams = ["garbage"]

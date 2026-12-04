@@ -1,0 +1,93 @@
+{
+  "catalog": "https://data.gov.tw/dataset/179401",
+  "publisher": "嘉義市政府",
+  "license": "https://data.gov.tw/license",
+  "resource": "https://data.chiayi.gov.tw/opendata/api/getResource?oid=3993920c-97cd-4492-b7ec-7ee892d54ece&rid=45e9ea25-c555-439e-94eb-8429f8082713",
+  "sha256": "94eef1f6e8edeeb7cdb601abc0d50c94eb42d0ab139b2c851e6239e95f848e98",
+  "points": {
+    "世賢路一段580巷82號": {
+      "district": "西區",
+      "village": "北新里",
+      "lat": 23.49633,
+      "lon": 120.42842
+    },
+    "世賢路三段401號": {
+      "district": "西區",
+      "village": "福民里",
+      "lat": 23.46179,
+      "lon": 120.43678
+    },
+    "世賢路四段350巷67號": {
+      "district": "西區",
+      "village": "美源里",
+      "lat": 23.46246,
+      "lon": 120.4512
+    },
+    "健康三路326號": {
+      "district": "西區",
+      "village": "湖內里",
+      "lat": 23.448037,
+      "lon": 120.44001
+    },
+    "健康十七街79號": {
+      "district": "西區",
+      "village": "湖內里",
+      "lat": 23.454159,
+      "lon": 120.444805
+    },
+    "健康十二路463號": {
+      "district": "西區",
+      "village": "湖內里",
+      "lat": 23.452762,
+      "lon": 120.434096
+    },
+    "北社尾路570號（週一、五）": {
+      "district": "西區",
+      "village": "北湖里",
+      "lat": 23.48737,
+      "lon": 120.41873
+    },
+    "安業街3號": {
+      "district": "東區",
+      "village": "興安里",
+      "lat": 23.46227,
+      "lon": 120.45178
+    },
+    "文海街11號": {
+      "district": "西區",
+      "village": "車店里",
+      "lat": 23.46578,
+      "lon": 120.43396
+    },
+    "湖美一路1219號": {
+      "district": "西區",
+      "village": "光路里",
+      "lat": 23.460853,
+      "lon": 120.447109
+    },
+    "義教西路76號": {
+      "district": "東區",
+      "village": "新店里",
+      "lat": 23.49411,
+      "lon": 120.46667
+    },
+    "興安街47巷6號": {
+      "district": "東區",
+      "village": "興安里",
+      "lat": 23.459276,
+      "lon": 120.453985
+    },
+    "興美六路216號(定點5分鐘)": {
+      "district": "東區",
+      "village": "興安里",
+      "lat": 23.458677,
+      "lon": 120.450926
+    },
+    "興美六路300號(定點5分鐘)": {
+      "district": "東區",
+      "village": "興安里",
+      "lat": 23.458667,
+      "lon": 120.44933
+    }
+  }
+}

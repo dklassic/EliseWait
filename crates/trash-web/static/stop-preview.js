@@ -68,10 +68,12 @@ function mapRoute(element, stops, selected, ordered, vehicleOnly) {
   };
 }
 
-function stopMatches(row, selection) {
+export function stopMatches(row, selection) {
+  const matchesTimeAndSequence = visit =>
+    (!selection.seq || String(visit.sequence) === selection.seq) && (!selection.at || visit.time === selection.at);
   return row.id === selection.stop && (!selection.line || row.route_id === selection.line) &&
-    (!selection.seq || String(row.sequence) === selection.seq) && (!selection.at || row.time === selection.at) &&
-    (!selection.addr || row.addr === selection.addr);
+    (!selection.addr || row.addr === selection.addr) &&
+    (matchesTimeAndSequence(row) || !!row.previous_visit && matchesTimeAndSequence(row.previous_visit));
 }
 
 export function showStopPreview(container, guide, area, selection) {
@@ -167,6 +169,8 @@ export function showStopPreview(container, guide, area, selection) {
     const sources = new Map([[snapshot.catalog, snapshot.title || t("站點班表", "Stop timetable")]]);
     if (chiayi) sources.set(chiayi.stop.source_url, t("市府路段門牌資料", "City house numbers on this street"));
     if (row.point_source_url) sources.set(row.point_source_url, t("市府門牌坐標", "City house-number coordinates"));
+    if (row.window_source_url) sources.set(row.window_source_url, t("清潔隊收運時段", "Local collection team’s pickup window"));
+    if (row.window_dataset_url) sources.set(row.window_dataset_url, t("縣府收運開放資料", "County open timetable data"));
     if (row.source_url) sources.set(row.source_url, t("官方路線班表", "Official route timetable"));
     if (tainan) {
       sources.set(tainan.source_url, t("官方班次與車輛表", "Official trip and vehicle assignment"));
