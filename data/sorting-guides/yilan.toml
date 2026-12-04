@@ -271,7 +271,7 @@ guidance = { zh-Hant-TW = "縣府明列魚缸與隔熱或強化玻璃不可當�
 source_url = "https://opendata.e-land.gov.tw/dataset/117011-2016-12-20-1482211887"
 stream = "general"
 listed_items = ["glass-aquarium"]
-items = ["glass-cooking-pot", "municipal-6a1b659406760ade23cf", "municipal-91afae6725247ba58b82", "municipal-995b6f5d1cdd2daa8a91", "municipal-3da19765e6461c981bd2", "municipal-258bcd8f10041803a8bb", "ntpc-heat-insulating-glass", "municipal-db35f8b0e9a1afc363c4", "municipal-62eba843ced7e42c0597", "municipal-06c120ff1518a4d0e731", "municipal-4cf70e44127b449a98ea", "ntpc-door-or-window-glass", "municipal-e9bab15f9749144dccbc"]
+items = ["glass-cooking-pot", "municipal-91afae6725247ba58b82", "municipal-995b6f5d1cdd2daa8a91", "municipal-3da19765e6461c981bd2", "municipal-258bcd8f10041803a8bb", "ntpc-heat-insulating-glass", "municipal-db35f8b0e9a1afc363c4", "municipal-62eba843ced7e42c0597", "municipal-06c120ff1518a4d0e731", "municipal-4cf70e44127b449a98ea", "ntpc-door-or-window-glass", "municipal-e9bab15f9749144dccbc"]
 action_kind = "consult"
 match_tags = ["glass-mirrors", "tempered-glass"]
 
@@ -419,7 +419,7 @@ label = { zh-Hant-TW = "市內電話機", en = "Landline telephone" }
 guidance = { zh-Hant-TW = "宜蘭小家電表將家用電話機排除。先向當地清潔隊確認一般廢棄物的交付方式。", en = "Yilan excludes landline telephones from its small-appliance table. Confirm disposal of the household unit with the local crew." }
 source_url = "https://opendata.e-land.gov.tw/dataset/117011-2016-12-20-1482211887"
 stream = "general"
-listed_items = ["landline-telephone", "municipal-5154b7cf78edfe9c3375"] # 電話
+listed_items = ["landline-telephone"] # 電話
 action_kind = "consult"
 
 [[choice]]

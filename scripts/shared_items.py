@@ -179,8 +179,16 @@ def build_shared_items(root, base_items, overlays, splits=None):
         if owner not in items:
             # If the primary publisher withdraws its row, a reviewed synonym still
             # uses the stable identity even before the weekly snapshot is reconciled.
-            source = inputs.get(owner, inputs[ident])[0][0]
-            items[owner] = identity(owner, source["names"][LANG], source["names"]["en"])
+            source = inputs[ident][0][0]["names"]
+            if owner != ident:
+                # A synonym can be the only city listing for a reviewed physical member.
+                split = splits.get("new_items", {}).get(owner)
+                example = member_review.get("examples", {}).get(owner)
+                if split:
+                    source = split["names"]
+                elif example:
+                    source = bilingual(*example)
+            items[owner] = identity(owner, source[LANG], source["en"])
         for obj, include_aliases in inputs[ident]:
             combine_names(items[owner], obj, include_aliases)
         categories[owner].update(categories[ident])

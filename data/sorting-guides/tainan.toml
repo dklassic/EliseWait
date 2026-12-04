@@ -1,7 +1,7 @@
 area = "tainan"
 reviewed = 2026-12-03
 verdicts_from = 2026-12-03
-complete_conditions = ["glass-aquarium", "raincoat", "municipal-6a1b659406760ade23cf", "municipal-3da19765e6461c981bd2"]
+complete_conditions = ["glass-aquarium", "raincoat", "municipal-91afae6725247ba58b82", "municipal-3da19765e6461c981bd2"]
 
 [[choice]]
 id = "paper"
@@ -223,7 +223,7 @@ listed_items = ["glass-aquarium"]
 action_kind = "consult"
 condition = "ordinary"
 condition_names = { zh-Hant-TW = "非強化玻璃", en = "Ordinary non-tempered glass" }
-items = ["municipal-91afae6725247ba58b82", "municipal-6a1b659406760ade23cf", "municipal-3da19765e6461c981bd2"]
+items = ["municipal-91afae6725247ba58b82", "municipal-3da19765e6461c981bd2"]
 
 [[choice]]
 id = "safety-glass"
@@ -233,7 +233,7 @@ label = { zh-Hant-TW = "強化或安全玻璃魚缸", en = "Tempered or safety-g
 guidance = { zh-Hant-TW = "強化及安全玻璃不在本市可回收玻璃清單，請告知清潔隊尺寸及材質，依指示另行交付。", en = "Tempered and safety glass are on the non-recyclable list. Tell the cleaning crew what the tank is made of and arrange separate handling." }
 source_url = "https://w3fs.tainan.gov.tw/Download.ashx?n=6LOH5rqQ5Zue5pS25a6j5bCOLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvMTE3L3JlbGZpbGUvMTI0ODMvMTI3ODg2L2NkN2FlZWMzLTQxY2ItNDA5ZC05YjgxLWZmZWE3YzNjYzUwOC5wZGY%3D"
 stream = "general"
-items = ["glass-aquarium", "municipal-995b6f5d1cdd2daa8a91", "municipal-6a1b659406760ade23cf", "municipal-3da19765e6461c981bd2"]
+items = ["glass-aquarium", "municipal-995b6f5d1cdd2daa8a91", "municipal-91afae6725247ba58b82", "municipal-3da19765e6461c981bd2"]
 action_kind = "consult"
 condition = "tempered"
 condition_names = { zh-Hant-TW = "強化、安全玻璃", en = "Tempered or safety glass" }
@@ -290,7 +290,7 @@ label = { zh-Hant-TW = "塑膠管、臉盆及塑膠花盆", en = "Plastic pipes,
 guidance = { zh-Hant-TW = "市表將塑膠水管、臉盆、花盆與壓克力列為一般塑膠類回收。除去接頭、泥土等雜物。", en = "The city lists plastic pipe, basins, flowerpots and acrylic for plastics recycling. Remove fittings and soil." }
 source_url = "https://w3fs.tainan.gov.tw/Download.ashx?n=6LOH5rqQ5Zue5pS25a6j5bCOLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvMTE3L3JlbGZpbGUvMTI0ODMvMTI3ODg2L2NkN2FlZWMzLTQxY2ItNDA5ZC05YjgxLWZmZWE3YzNjYzUwOC5wZGY%3D"
 stream = "recycling"
-listed_items = ["washbasin", "plastic-flowerpot", "acrylic-sheet"]
+listed_items = ["washbasin", "plastic-flowerpot", "acrylic-sheet", "municipal-e94fdad27304875b6d9c"]
 items = ["plastic-hose"]
 
 [[choice]]

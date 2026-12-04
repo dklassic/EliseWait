@@ -1,6 +1,7 @@
 """Read the Taichung and Changhua household directories, including their local handoffs."""
 from dataclasses import dataclass, field
 from hashlib import sha256
+from html import unescape
 from html.parser import HTMLParser
 import json
 import re
@@ -185,7 +186,7 @@ def parse_page(city, body, number, reviews, translations, bindings=None):
             ordinal = int(first[1])
             label = first[2]
             names = re.fullmatch(r"(.+?)\s*[（(]\s*([A-Za-z].*)[)）]", label)
-            name, english = (names[1].strip(), names[2].strip()) if names else (label, None)
+            name, english = (names[1].strip(), unescape(names[2]).strip()) if names else (label, None)
             photo, category, guidance = cells[1], cells[2].text, cells[3]
             if category not in ("是", "否"):
                 raise ValueError(f"Unknown Taichung status on {name}: {category}")
@@ -210,7 +211,7 @@ def parse_page(city, body, number, reviews, translations, bindings=None):
         if is_tc:
             row["source_label"] = label
         row.update((bindings or {}).get(name, {}))
-        if english:
+        if english and "name_en" not in row:
             row["name_en"] = english
         links = []
         for label, href in guidance.links:

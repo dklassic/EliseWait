@@ -19,6 +19,21 @@ def write_json(root, name, value):
 
 
 class SharedItemsTests(unittest.TestCase):
+    def test_merged_directory_alias_keeps_reviewed_example_name(self):
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / "data").mkdir()
+            (root / "data/shared-guide-members.toml").write_text(
+                '[examples]\nfoam-box = ["保麗龍冰品箱", "Foam frozen-dessert box"]\n')
+            (root / "data/shared-item-review.toml").write_text(
+                '[redirects]\nice-box = "foam-box"\n')
+            listed = identity("ice-box", "冰品盒", "Ice box")
+            areas = [{"area": "taichung", "items": [listed], "rules": []}]
+            items, links = build_shared_items(root, [], areas)
+            self.assertEqual(links["ice-box"], "foam-box")
+            self.assertEqual(items[0]["names"][LANG], "保麗龍冰品箱")
+            self.assertIn("冰品盒", items[0]["aliases"][LANG])
+
     def test_group_evidence_is_reviewed_for_one_source_edition_and_city(self):
         source = {"key": "feed-10", "name": "塑膠容器（可以回收的）", "category": "塑膠",
                   "instructions": "鮮奶等飲品之塑膠瓶", "classification": "recycling",

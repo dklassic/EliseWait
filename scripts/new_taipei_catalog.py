@@ -140,8 +140,15 @@ def build_overlay(root, base_items, area):
         raise ValueError("An excluded city item needs a review reason")
     bindings = {name: binding for name, binding in bindings.items() if name not in exclusions}
     memberships = {name: [binding["id"], *binding.get("also_ids", [])] for name, binding in bindings.items()}
+    # A directory row can also supply evidence for an independently catalogued subtype.
+    # Validate those secondary IDs without adding other cities' items to this directory.
+    additional_ids = set(base)
+    for filename, section in (("shared-item-identities.json", "items"), ("shared-item-splits.json", "new_items")):
+        path = data / filename
+        if path.exists():
+            additional_ids.update(read_json(path).get(section, {}))
     for name, ids in memberships.items():
-        if len(set(ids)) != len(ids) or any(i not in base for i in ids[1:]):
+        if len(set(ids)) != len(ids) or not additional_ids.issuperset(ids[1:]):
             raise ValueError(f"Invalid additional dictionary bindings on {name}")
     counts = Counter(item_id for ids in memberships.values() for item_id in ids)
     items, rules = {}, []

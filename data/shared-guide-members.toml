@@ -155,7 +155,7 @@ mobile-phone = ["手機", "Mobile phone"]
 municipal-027f3b26b0015404378c = ["鋼圈", "Steel rings"]
 municipal-0b43461d8fad18fcf6e2 = ["塑膠製資料夾", "Plastic file folders"]
 municipal-0d78f65fa11c1382e007 = ["汽機車坐墊", "Car and motorcycle seat cushions"]
-municipal-15fe74f0e7d705793e78 = ["飲水機", "water cooler&#160;"]
+municipal-15fe74f0e7d705793e78 = ["飲水機", "water cooler"]
 municipal-399893f69b9b91c914e0 = ["筷子", "chopsticks"]
 municipal-3c46c0a59a460f0ff794 = ["塑膠桌椅", "Plastic tables and chairs"]
 municipal-44c078181b2138fcdff6 = ["塑膠菜籃", "Plastic vegetable baskets"]
@@ -755,3 +755,19 @@ items = [
 digest = "428a5a497d0bdca29aaa5ad04234696b393812e2b6e7e8f8d05bf64245cb77bf"
 identity_only = true
 items = ["municipal-ceaba3e47c215d18bf75"]
+
+[taichung.572a391be4199d18]
+digest = "be1b39a92c66b397e861d5b1bdcebce064fa7d05eba1aae788ea91d50605f609"
+items = ["municipal-0aed2ee0a359cc4b447c"]
+
+[taoyuan.366]
+digest = "90e236612ffc427dbb8868b87be0baf6d0541823150b3b347705bd5b431a91e6"
+items = ["plastic-milk-bottle"]
+
+[taichung.39473562e78c85b8]
+digest = "cec59f2ee969656d4c1ee94ffe763316f152681844c2fef19f8dc99a0d52b154"
+items = ["municipal-39473562e78c85b80ac1"]
+
+[taipei.d13fc322c1798ab307a0]
+digest = "3b1fd900e2bff92e87bbcc3d7ee0d1970c127f9ace578e98014211beb9531ce6"
+items = ["municipal-d13fc322c1798ab307a0"]

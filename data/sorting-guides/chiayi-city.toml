@@ -30,7 +30,7 @@ source_url = "https://www.gpes.cy.edu.tw/uploads/1569829153385ZTyBmXKM.pdf"
 stream = "bulky"
 listed_items = ["glass-aquarium"]
 action_kind = "booking"
-items = ["municipal-6a1b659406760ade23cf", "municipal-91afae6725247ba58b82", "municipal-995b6f5d1cdd2daa8a91", "municipal-3da19765e6461c981bd2"]
+items = ["municipal-91afae6725247ba58b82", "municipal-995b6f5d1cdd2daa8a91", "municipal-3da19765e6461c981bd2"]
 
 [[choice]]
 id = "everyday"

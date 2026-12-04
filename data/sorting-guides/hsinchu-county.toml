@@ -338,7 +338,7 @@ stream = "general"
 listed_items = ["glass-aquarium"]
 action_kind = "consult"
 match_tags = ["tempered-glass"]
-items = ["municipal-6a1b659406760ade23cf", "municipal-91afae6725247ba58b82", "municipal-995b6f5d1cdd2daa8a91", "municipal-3da19765e6461c981bd2", "municipal-d2ab7e184c5a0d419b45"]
+items = ["municipal-91afae6725247ba58b82", "municipal-995b6f5d1cdd2daa8a91", "municipal-3da19765e6461c981bd2", "municipal-d2ab7e184c5a0d419b45"]
 
 [[choice]]
 id = "local-lookup"

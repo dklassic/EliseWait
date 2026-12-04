@@ -19,6 +19,7 @@ export async function runBrowserAudit(script, hash, intercept) {
         try {
             const path = new URL(req.url, "http://localhost").pathname;
             if (path === "/__result" && req.method === "POST") {
+                req.setEncoding("utf8");
                 let body = "";
                 for await (const chunk of req) body += chunk;
                 res.end("ok");

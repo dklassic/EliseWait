@@ -4564,7 +4564,10 @@
     "id": "curtain",
     "en": "Curtain",
     "aliases_zh": [],
-    "aliases_en": []
+    "aliases_en": [],
+    "also_ids": [
+      "municipal-a6cbc0b6a79b65306ebe"
+    ]
   },
   "棉線": {
     "id": "ntpc-cotton-thread",
@@ -6959,7 +6962,10 @@
     "id": "fluorescent-tube",
     "en": "Straight fluorescent tube",
     "aliases_zh": [],
-    "aliases_en": []
+    "aliases_en": [],
+    "also_ids": [
+      "municipal-9e6211ad8587fd49c2ef"
+    ]
   },
   "白熾燈泡【燈帽直徑為2.6公分(含)以上】": {
     "id": "ntpc-incandescent-bulb-with-cap-of-at-least-2-6-cm",
@@ -7994,6 +8000,9 @@
     "aliases_en": [
       "glass beer bottle",
       "glass wine bottle"
+    ],
+    "also_ids": [
+      "municipal-25f04b6fa409a1858fb0"
     ]
   },
   "香水玻璃瓶": {

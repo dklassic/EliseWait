@@ -1703,3 +1703,14 @@ taiwanese = [
 taiwanese = [
   { word = "膨紗", readings = ["phòng-se"], source = "https://sutian.moe.edu.tw/zh-hant/su/11871/" },
 ]
+
+[municipal-9cfabe109da9ede3e039]
+hakka = [
+  { word = "豬骨頭", readings = ["zu24 gud2 teu11", "zhu53 gud5 teu55", "zhu33 gud21 teu113", "zhu11 gud2 teu55", "zhi11 gud24 teu53"], source = "https://hakkadict.moe.edu.tw/resource_download/" },
+]
+
+[municipal-25f04b6fa409a1858fb0]
+taiwanese = [
+  { word = "酒矸", readings = ["tsiú-kan"], source = "https://sutian.moe.edu.tw/zh-hant/su/6831/" },
+  { word = "酒瓶", readings = ["tsiú-pân"], source = "https://sutian.moe.edu.tw/zh-hant/su/6831/" },
+]

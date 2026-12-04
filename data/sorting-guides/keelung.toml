@@ -302,7 +302,7 @@ label = { zh-Hant-TW = "魚缸或玻璃炊具", en = "Aquariums and glass cookwa
 guidance = { zh-Hant-TW = "基隆的資源項目為玻璃容器，非容器的板材、強化或耐火玻璃排除。包妥易碎物，較大的先洽清潔隊。", en = "Keelung collects glass packaging and excludes flat, safety and fire-resistant glass. Secure the non-container glass and consult the crew about large pieces." }
 source_url = "https://exlaw.klcg.gov.tw/LawContent.aspx?id=GL000659"
 stream = "general"
-items = ["glass-aquarium", "glass-cooking-pot", "municipal-6a1b659406760ade23cf", "municipal-91afae6725247ba58b82", "municipal-995b6f5d1cdd2daa8a91", "municipal-3da19765e6461c981bd2"]
+items = ["glass-aquarium", "glass-cooking-pot", "municipal-91afae6725247ba58b82", "municipal-995b6f5d1cdd2daa8a91", "municipal-3da19765e6461c981bd2"]
 action_kind = "consult"
 
 [[choice]]

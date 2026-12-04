@@ -14,10 +14,6 @@ zh-Hant-TW = ["酒瓶"]
 en = []
 zh-Hant-TW = []
 
-[taiwanese]
-"酒矸" = ["tsiú-kan"]
-"酒瓶" = ["tsiú-pân"]
-
 [hakka]
 "玻璃盎" = ["bo24 li11 ang24", "bo53 li55 ang53", "bo33 li113 ang35", "bo11 li55 ang11", "boo11 li53 ang11"]
 # Regional vocabulary review · https://hakkadict.moe.edu.tw/resource_download/

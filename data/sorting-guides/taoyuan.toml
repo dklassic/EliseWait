@@ -321,7 +321,7 @@ guidance = { zh-Hant-TW = "魚缸玻璃請妥善包裝防穿刺，單獨交垃�
 source_url = "https://recycle.tyoem.gov.tw/E_Recycling_Dictionary.aspx"
 stream = "general"
 listed_items = ["glass-aquarium"]
-items = ["municipal-6a1b659406760ade23cf", "municipal-91afae6725247ba58b82", "municipal-995b6f5d1cdd2daa8a91", "municipal-3da19765e6461c981bd2"]
+items = ["municipal-91afae6725247ba58b82", "municipal-995b6f5d1cdd2daa8a91", "municipal-3da19765e6461c981bd2"]
 
 [[choice]]
 id = "clean-packing-film"

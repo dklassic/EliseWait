@@ -233,7 +233,7 @@ stream = "general"
 listed_items = ["glass-aquarium"]
 match_tags = ["ceramic", "glass-mirrors", "tempered-glass"]
 action_kind = "consult"
-items = ["municipal-6a1b659406760ade23cf", "municipal-91afae6725247ba58b82", "municipal-995b6f5d1cdd2daa8a91", "municipal-3da19765e6461c981bd2", "municipal-db35f8b0e9a1afc363c4", "municipal-06c120ff1518a4d0e731", "municipal-e9bab15f9749144dccbc"]
+items = ["municipal-91afae6725247ba58b82", "municipal-995b6f5d1cdd2daa8a91", "municipal-3da19765e6461c981bd2", "municipal-db35f8b0e9a1afc363c4", "municipal-06c120ff1518a4d0e731", "municipal-e9bab15f9749144dccbc"]
 
 [[choice]]
 id = "ordinary-glass"

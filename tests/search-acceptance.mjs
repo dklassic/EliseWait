@@ -289,6 +289,7 @@ async function audit() {
         const params = new URLSearchParams({area: "new-taipei", district: "三重區", lang: language, date: "2026-12-04", query: "Lamp"});
         location.hash = "guide?" + params;
         await waitFor(() => document.documentElement.lang === language && ids().includes("ntpc-desk-lamp"), "New Taipei lamp results");
+        get("matches").querySelector("[data-more]")?.click();
         const recyclingTruck = en ? "Recycling truck" : "資源回收車";
         checkResultCard("compact-fluorescent", en ? "Compact fluorescent bulb" : "省電燈泡", recyclingTruck);
         checkResultCard("ntpc-desk-lamp", en ? "Desk lamp" : "檯燈", recyclingTruck);

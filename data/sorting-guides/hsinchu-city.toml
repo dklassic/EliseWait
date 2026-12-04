@@ -1,7 +1,7 @@
 area = "hsinchu-city"
 reviewed = 2026-12-04
 verdicts_from = 2026-12-03
-complete_conditions = ["glass-aquarium", "raincoat", "municipal-6a1b659406760ade23cf", "municipal-3da19765e6461c981bd2"]
+complete_conditions = ["glass-aquarium", "raincoat", "municipal-91afae6725247ba58b82", "municipal-3da19765e6461c981bd2"]
 
 [[choice]]
 id = "paper"
@@ -509,7 +509,7 @@ stream = "recycling"
 listed_items = ["glass-aquarium"]
 condition = "plain"
 condition_names = { zh-Hant-TW = "一般家戶玻璃魚缸", en = "Ordinary household glass tank" }
-items = ["municipal-6a1b659406760ade23cf", "municipal-3da19765e6461c981bd2"]
+items = ["municipal-91afae6725247ba58b82", "municipal-3da19765e6461c981bd2"]
 
 [[choice]]
 id = "tempered-tank"
@@ -523,7 +523,7 @@ listed_items = ["glass-aquarium"]
 action_kind = "booking"
 condition = "tempered"
 condition_names = { zh-Hant-TW = "強化玻璃魚缸", en = "Tempered-glass aquarium" }
-items = ["municipal-995b6f5d1cdd2daa8a91", "municipal-6a1b659406760ade23cf", "municipal-3da19765e6461c981bd2"]
+items = ["municipal-995b6f5d1cdd2daa8a91", "municipal-91afae6725247ba58b82", "municipal-3da19765e6461c981bd2"]
 
 [[choice]]
 id = "ethernet"

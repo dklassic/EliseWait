@@ -180,7 +180,7 @@ source_url = "https://www.matsuerb.gov.tw/upload/pdf-20250610140208.pdf#page=2"
 stream = "general"
 listed_items = ["glass-aquarium"]
 match_tags = ["glass-mirrors", "tempered-glass"]
-items = ["municipal-6a1b659406760ade23cf", "municipal-91afae6725247ba58b82", "municipal-995b6f5d1cdd2daa8a91", "municipal-3da19765e6461c981bd2", "municipal-62eba843ced7e42c0597", "municipal-06c120ff1518a4d0e731", "ntpc-door-or-window-glass"]
+items = ["municipal-91afae6725247ba58b82", "municipal-995b6f5d1cdd2daa8a91", "municipal-3da19765e6461c981bd2", "municipal-62eba843ced7e42c0597", "municipal-06c120ff1518a4d0e731", "ntpc-door-or-window-glass"]
 
 [[choice]]
 id = "electrical-goods"

@@ -319,7 +319,7 @@ stream = "recycling"
 action_kind = "consult"
 condition = "ordinary"
 condition_names = { zh-Hant-TW = "確定為普通未強化玻璃", en = "Confirmed ordinary, non-tempered glass" }
-items = ["glass-aquarium", "municipal-91afae6725247ba58b82", "municipal-6a1b659406760ade23cf", "municipal-3da19765e6461c981bd2"]
+items = ["glass-aquarium", "municipal-91afae6725247ba58b82", "municipal-3da19765e6461c981bd2"]
 label = { zh-Hant-TW = "普通平板玻璃", en = "Ordinary sheet glass" }
 guidance = { zh-Hant-TW = "普通未強化魚缸使用平板玻璃，屬環境部列出的可回收玻璃製品。先向清潔隊說明尺寸及黏合的外框，安排整缸交付。", en = "An aquarium made of ordinary sheet glass falls under the ministry’s recyclable flat-glass category. Give the crew the dimensions and frame details to arrange handover of the intact tank." }
 source_url = "https://hwms.moenv.gov.tw/dispPageBox/pubweb/pubwebCP.aspx?dbid=4852921145&ddsPageID=RESOURCEANDRESOURCES"
@@ -331,7 +331,7 @@ stream = "check"
 action_kind = "consult"
 condition = "special"
 condition_names = { zh-Hant-TW = "耐熱、強化或材質不明", en = "Heat-resistant, tempered or unidentified glass" }
-items = ["glass-baby-bottle", "glass-food-container", "glass-aquarium", "municipal-6a1b659406760ade23cf", "municipal-3da19765e6461c981bd2", "municipal-96d715d598be7b1d78e4", "ntpc-glass-container"]
+items = ["glass-baby-bottle", "glass-food-container", "glass-aquarium", "municipal-91afae6725247ba58b82", "municipal-3da19765e6461c981bd2", "municipal-96d715d598be7b1d78e4", "ntpc-glass-container"]
 label = { zh-Hant-TW = "耐熱、強化或材質不明的玻璃", en = "Heat-resistant, tempered or unidentified glass" }
 guidance = { zh-Hant-TW = "一般玻璃製品的回收規則無法決定這種玻璃的去向。交付時向清潔隊說明材質、是否破損及尺寸，確認是否另外收運。", en = "The ordinary glassware rule does not settle the destination for this material. Tell the crew its type, size and condition to establish whether there is a separate glass collection or a residual-waste handoff." }
 source_url = "https://hwms.moenv.gov.tw/dispPageBox/pubweb/pubwebCP.aspx?dbid=4852921145&ddsPageID=RESOURCEANDRESOURCES"
@@ -525,7 +525,7 @@ id = "national-pen"
 tags = ["stationery", "plastic"]
 stream = "general"
 action_kind = "consult"
-items = ["ballpoint-pen-barrel", "municipal-c3e3a39ce4824b07aef9", "ntpc-ballpoint-or-mechanical-pencil-barrel"]
+items = ["ballpoint-pen-barrel", "ntpc-ballpoint-or-mechanical-pencil-barrel"]
 label = { zh-Hant-TW = "原子筆零件", en = "Ballpoint pen parts" }
 guidance = { zh-Hant-TW = "一般廢塑膠指引排除原子筆。將無法再使用的筆桿當一般垃圾交付。", en = "The waste-plastics guide excludes pens. Discard the unusable pen barrel as general waste." }
 source_url = "https://hwms.moenv.gov.tw/dispPageBox/pubweb/pubwebCP.aspx?dbid=4852921145&ddsPageID=RESOURCEANDRESOURCES"
@@ -793,14 +793,12 @@ listed_items = [
   "ntpc-venetian-blinds", # 百葉窗
   "ntpc-photographic-film-or-film-roll", # 底片、底片捲
   "ntpc-vinyl-record", # 黑膠唱片
-  "municipal-da7efa96d4ffeaf896ac", # 唱片
   "municipal-be5dc844d347e45d5eea", # 錄音帶
   "ntpc-audio-cassette-tape-ribbon", # 錄音帶內帶
   "ntpc-floor-mat", # 腳踏墊
   "municipal-b8a6160c5498708bb784", # 化學纖維物品
   "municipal-ab3c37242f64a7aab9b4", # 樹脂
   "ntpc-adhesive-tape", # 膠帶
-  "municipal-39eb1c823991215cf954", # PP封箱帶
   "ntpc-laminating-pouch", # 護貝膠膜
   "municipal-6b8086be72b65e99898e", # PU巧拼地墊
 ]
