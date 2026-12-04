@@ -405,6 +405,11 @@ review_until = 2027-01-09
         self.assertEqual(set(notices), {"example-assignment-expired", "example-assignment-due", "due-calendar", "empty-calendar"})
         self.assertIn("2026-12-10", notices["due-calendar"]["detail"])
 
+    def test_missing_street_assignment_reports_a_review(self):
+        (self.data / "areas.toml").write_text('[[area]]\nid = "chiayi-city"\nchiayi_street_review = "chiayi-guohua"\n')
+        result = catalog.review_deadlines(self.data, date(2026, 12, 4))
+        self.assertEqual(result["chiayi-city-assignment-chiayi-guohua"]["status"], "review_required")
+
     def test_taoyuan_picker_and_shape_share_one_notice_per_route_and_deadline(self):
         published = catalog.ROOT / "data"
         areas = (published / "areas.toml").read_bytes()

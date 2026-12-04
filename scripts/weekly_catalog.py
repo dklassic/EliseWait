@@ -84,7 +84,13 @@ def review_deadlines(data, today):
             map_deadline(area["id"], picker["route"], picker["review_through"], "official stop picker", area["tracker_url"])
         trips = area.get("assigned_trips", []) + [area.get("assigned_trip", {}), area.get("chiayi_trip", {})]
         if review := area.get("chiayi_street_review"):
-            trips.append(read_json(data / "vehicle-reviews" / (review + ".json")))
+            assignment = read_json(data / "vehicle-reviews" / (review + ".json"))
+            if assignment:
+                trips.append(assignment)
+            else:
+                results[f"{area['id']}-assignment-{review}"] = {
+                    "status": "review_required", "detail": "The published vehicle assignment review is missing.",
+                    "source": area.get("tracker_url")}
         for trip in trips:
             expires = trip.get("review_until")
             if isinstance(expires, str):
