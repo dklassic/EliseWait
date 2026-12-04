@@ -81,8 +81,9 @@ def review_deadlines(data, today):
 
     for area in areas:
         if status := area.get("official_stop_status"):
-            for stop in status["stops"]:
-                map_deadline(area["id"], stop.get("route_id", status.get("route_id")), status["review_through"], "official stop card", status["source_url"])
+            for scope in [status, *status.get("additional_routes", [])]:
+                for stop in scope["stops"]:
+                    map_deadline(area["id"], stop.get("route_id", scope.get("route_id")), status["review_through"], "official stop card", status["source_url"])
         for picker in area.get("official_stop_pickers", []):
             map_deadline(area["id"], picker["route"], picker["review_through"], "official stop picker", area["tracker_url"])
         trips = area.get("assigned_trips", []) + [area.get("assigned_trip", {}), area.get("chiayi_trip", {})]

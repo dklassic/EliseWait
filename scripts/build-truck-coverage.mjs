@@ -95,7 +95,7 @@ async function releasedScopes(guide, area, stops, dates, models) {
       if (!trip) continue;
       const active = trip.stops.filter(r => allowed(r, date, "garbage"));
       add("stop_gps", trip.route_id, "garbage", active, date);
-      if (active.length > 1) add("ordered_progress", trip.route_id, "garbage", active, date);
+      if (trip.ordered_progress !== false && active.length > 1) add("ordered_progress", trip.route_id, "garbage", active, date);
     }
   }
   if (area.id === "kaohsiung" && approved(guide, area.arrivals_source)) {
@@ -159,6 +159,7 @@ function reviewedBindings(area, models, samples) {
   for (const trip of area.assigned_trips || (area.assigned_trip ? [{...area.assigned_trip,enabled:true}] : [])) {
     reviews.push({mode:"published_vehicle_assignment", route:trip.route_id, stream:"garbage",enabled:trip.enabled,
       visits:trip.visits.length, weekdays:trip.weekdays, reviewed_on:trip.reviewed, valid_through:trip.review_until,
+      ...(trip.ordered_progress === false ? {ordered_progress:false} : {}),
       sources:[trip.source_url,...(trip.sources || [])]});
   }
   if (area.arrival_routes) {

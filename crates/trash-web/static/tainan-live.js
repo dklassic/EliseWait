@@ -74,6 +74,7 @@ export function tainanObservation(trip, selected, date, history, now, intervalSe
     if (!previous || visit.sequence - previous.sequence > 1) return located;
     if (previous.sequence > visit.sequence) return null;
     if (previous.sequence + 1 === visit.sequence) {
+      if (trip.ordered_progress === false) return located;
       const remaining = selected.sequence - visit.sequence;
       return {vehicle: last, progress: {sequence: visit.sequence, stopId: visit.id,
         remaining: Math.max(0, remaining), passed: remaining < 0}};

@@ -259,6 +259,155 @@ stops = [
   { sequence = 50, addr = "新長勝二路160號", time = "20:44", card = "931" },
 ]
 
+[[area.official_stop_status.additional_routes]]
+route_id = "新營區-280"
+operator_route = "新營-08"
+stops = [
+  { sequence = 1, addr = "長榮路二段78號(環保局新營辦公室)", time = "17:09", card = "7779" },
+  { sequence = 2, addr = "長榮路二段112號", time = "17:13", card = "11068" },
+  { sequence = 3, addr = "長榮路二段1096號", time = "17:18", card = "4971" },
+  { sequence = 4, addr = "長榮路二段907號", time = "17:22", card = "2101" },
+  { sequence = 5, addr = "明清三街26號之2", time = "17:27", card = "12500" },
+  { sequence = 6, addr = "明清三街29巷22號", time = "17:30", card = "9295" },
+  { sequence = 7, addr = "明清一街125號", time = "17:33", card = "392" },
+  { sequence = 8, addr = "明清街14號", time = "17:36", card = "5443" },
+  { sequence = 9, addr = "明清二街97號", time = "17:40", card = "13143" },
+  { sequence = 10, addr = "明清街46號(楓丹白露公寓)", time = "17:43", card = "9942" },
+  { sequence = 11, addr = "民治路230巷50號", time = "17:47", card = "5928" },
+  { sequence = 12, addr = "民治路230巷67號", time = "17:49", card = "9192" },
+  { sequence = 13, addr = "新北街34號", time = "17:51", card = "3916" },
+  { sequence = 14, addr = "新北二街6巷50號", time = "17:53", card = "5476" },
+  { sequence = 15, addr = "新北二街9巷11號", time = "17:55", card = "11848" },
+  { sequence = 16, addr = "新北二街9巷62弄", time = "17:58", card = "6805" },
+  { sequence = 17, addr = "新北街99號", time = "18:10", card = "2750" },
+  { sequence = 18, addr = "新北四街53號", time = "18:14", card = "3523" },
+  { sequence = 19, addr = "新北六街20號", time = "18:16", card = "6185" },
+  { sequence = 20, addr = "新北六街5巷8弄82號", time = "18:18", card = "13529" },
+  { sequence = 21, addr = "新北八街74號", time = "18:21", card = "4248" },
+  { sequence = 22, addr = "民生路385巷13弄", time = "18:25", card = "916" },
+  { sequence = 23, addr = "新北六街5巷8弄84號", time = "18:29", card = "8540" },
+  { sequence = 24, addr = "新北街277號", time = "18:33", card = "10880" },
+  { sequence = 25, addr = "新北三街30號", time = "18:39", card = "11409" },
+  { sequence = 26, addr = "秦漢街30號", time = "18:42", card = "5188" },
+  { sequence = 27, addr = "新南路10號", time = "18:43", card = "10036" },
+  { sequence = 28, addr = "新北五街145號", time = "18:47", card = "8390" },
+  { sequence = 29, addr = "新北七街143巷30號", time = "18:49", card = "9935" },
+  { sequence = 30, addr = "長榮路二段903號", time = "18:52", card = "10616" },
+  { sequence = 31, addr = "長榮路二段751號(第1趟結束)", time = "18:54", card = "3059" },
+  { sequence = 32, addr = "太子路8號(第2趟起點)", time = "19:27", card = "12501" },
+  { sequence = 33, addr = "太子路44巷1之1號(將相雲台公寓)巷口", time = "19:29", card = "10214" },
+  { sequence = 34, addr = "太子路44巷42號", time = "19:32", card = "1213" },
+  { sequence = 35, addr = "太子路62號", time = "19:34", card = "5639" },
+  { sequence = 36, addr = "太子路200巷103號", time = "19:38", card = "2675" },
+  { sequence = 37, addr = "太子路200巷79弄32號", time = "19:40", card = "4086" },
+  { sequence = 38, addr = "太子路238巷17弄33號", time = "19:42", card = "13173" },
+  { sequence = 39, addr = "太子路240號", time = "19:44", card = "10428" },
+  { sequence = 40, addr = "太子路280號", time = "19:47", card = "12280" },
+  { sequence = 41, addr = "太子路191號", time = "19:52", card = "2755" },
+  { sequence = 42, addr = "太子路139巷27號(台電住宅)", time = "19:57", card = "6754" },
+  { sequence = 43, addr = "太子路23號", time = "20:04", card = "6495" },
+  { sequence = 44, addr = "太子路33巷1弄1號", time = "20:06", card = "13153" },
+  { sequence = 45, addr = "太子路53巷1弄2號", time = "20:09", card = "6538" },
+  { sequence = 46, addr = "太子路53巷6弄15號(龍傳奇公寓)", time = "20:12", card = "5182" },
+  { sequence = 47, addr = "太子路53巷8弄10號", time = "20:18", card = "7429" },
+  { sequence = 48, addr = "公園路與太子路口", time = "20:21", card = "3583" },
+  { sequence = 49, addr = "南紙街29巷6弄7號", time = "20:26", card = "122" },
+  { sequence = 50, addr = "太子路139巷104號", time = "20:29", card = "11700" },
+  { sequence = 51, addr = "南紙街102號", time = "20:33", card = "9420" },
+  { sequence = 52, addr = "南紙街141號(新象社區)", time = "20:37", card = "12656" },
+  { sequence = 53, addr = "建業路195號", time = "20:44", card = "3205" },
+  { sequence = 54, addr = "建業路79-1號", time = "20:48", card = "6609" },
+  { sequence = 55, addr = "新榮四街28號", time = "20:54", card = "11475" },
+  { sequence = 56, addr = "新榮三街50號", time = "20:58", card = "5540" },
+  { sequence = 57, addr = "新榮五街59號", time = "21:02", card = "6130" },
+]
+
+[[area.assigned_trips]]
+enabled = true
+ordered_progress = false
+route_id = "新營區-273"
+district = "新營區"
+label = "新營-01 第二車次"
+plate = "495-N3"
+first_sequence = 25
+source_url = "https://clean.tnepb.gov.tw/schedule-detailed.aspx"
+sources = ["https://www.tnepb.gov.tw/upload/115%e8%87%ba%e5%8d%97%e5%b8%82%e6%96%b0%e7%87%9f%e5%8d%80%e5%af%a6%e6%96%bd%e3%80%8c%e6%ba%96%e6%99%82%e5%9e%83%e5%9c%be%e4%b8%8d%e8%90%bd%e5%9c%b0%e6%b8%85%e9%81%8b%e6%9c%8d%e5%8b%99%e3%80%8d%e5%81%9c%e7%95%99%e9%bb%9e%e3%80%81%e6%99%82%e9%96%93%e4%b8%80%e8%a6%bd%e8%a1%a8(%e8%b7%af%e7%b7%9a)%e5%85%ac%e5%91%8a%20mail%20%e7%b5%a6%e5%bf%97%e5%81%89%e5%93%a5-.pdf#page=9"]
+published = 2026-03-16
+reviewed = 2026-12-04
+review_until = 2027-01-03
+weekdays = [5]
+visits = [
+  { stop = "新營區-273-25", address = "裕民路6號(第2趟起點)", start = "19:40", end = "19:41", lat = 23.30269800, lon = 120.30718800 },
+  { stop = "新營區-273-26", address = "裕民路12巷1號", start = "19:42", end = "19:43", lat = 23.30254000, lon = 120.30703500 },
+  { stop = "新營區-273-27", address = "裕民路16巷23號", start = "19:44", end = "19:45", lat = 23.30217200, lon = 120.30659900 },
+  { stop = "新營區-273-28", address = "裕民路34巷2號", start = "19:47", end = "19:48", lat = 23.30182400, lon = 120.30705500 },
+  { stop = "新營區-273-29", address = "裕民路58巷22號", start = "19:49", end = "19:50", lat = 23.30146200, lon = 120.30649200 },
+  { stop = "新營區-273-30", address = "裕民路64號", start = "19:53", end = "19:53", lat = 23.30115700, lon = 120.30727000 },
+  { stop = "新營區-273-31", address = "南昌街171號", start = "19:54", end = "19:55", lat = 23.29982600, lon = 120.30732000 },
+  { stop = "新營區-273-32", address = "興農街6號", start = "20:00", end = "20:01", lat = 23.30291600, lon = 120.30843900 },
+  { stop = "新營區-273-33", address = "興農街47巷5號", start = "20:02", end = "20:02", lat = 23.30174200, lon = 120.30850500 },
+  { stop = "新營區-273-34", address = "和平路32巷34號", start = "20:03", end = "20:03", lat = 23.30125400, lon = 120.30882500 },
+  { stop = "新營區-273-35", address = "興農街47巷37號", start = "20:04", end = "20:04", lat = 23.30104800, lon = 120.30871700 },
+  { stop = "新營區-273-36", address = "濟安街26號", start = "20:06", end = "20:07", lat = 23.30236500, lon = 120.30972200 },
+  { stop = "新營區-273-37", address = "復興路161巷4號", start = "20:10", end = "20:12", lat = 23.30307800, lon = 120.30598800 },
+  { stop = "新營區-273-38", address = "復興路159-3號", start = "20:13", end = "20:13", lat = 23.30316200, lon = 120.30616100 },
+  { stop = "新營區-273-39", address = "富強街65號", start = "20:15", end = "20:16", lat = 23.30193400, lon = 120.30479500 },
+  { stop = "新營區-273-40", address = "富強街5巷146號", start = "20:18", end = "20:19", lat = 23.30141600, lon = 120.30423900 },
+  { stop = "新營區-273-41", address = "興農街136巷23號", start = "20:20", end = "20:21", lat = 23.29934800, lon = 120.30734400 },
+  { stop = "新營區-273-42", address = "興農街138巷24號", start = "20:21", end = "20:22", lat = 23.29905100, lon = 120.30731900 },
+  { stop = "新營區-273-43", address = "興農街140巷20號", start = "20:22", end = "20:23", lat = 23.29879000, lon = 120.30733900 },
+  { stop = "新營區-273-44", address = "和平路104巷48號", start = "20:26", end = "20:28", lat = 23.29897400, lon = 120.30858400 },
+  { stop = "新營區-273-45", address = "和平路97巷1號", start = "20:29", end = "20:31", lat = 23.29916300, lon = 120.31005800 },
+  { stop = "新營區-273-46", address = "和平路95巷21號", start = "20:31", end = "20:33", lat = 23.29953600, lon = 120.31073000 },
+  { stop = "新營區-273-47", address = "和平路102巷1號", start = "20:33", end = "20:35", lat = 23.29936400, lon = 120.30978100 },
+  { stop = "新營區-273-48", address = "興農街136巷3號", start = "20:35", end = "20:37", lat = 23.29940700, lon = 120.30834600 },
+  { stop = "新營區-273-49", address = "建業路2號", start = "20:38", end = "20:43", lat = 23.29919500, lon = 120.31254700 },
+  { stop = "新營區-273-50", address = "新長勝二路160號", start = "20:44", end = "20:45", lat = 23.29999100, lon = 120.30413800 },
+]
+
+[[area.assigned_trips]]
+enabled = true
+ordered_progress = false
+route_id = "新營區-280"
+district = "新營區"
+label = "新營-08 第二車次"
+plate = "KER-3720"
+first_sequence = 32
+source_url = "https://clean.tnepb.gov.tw/schedule-detailed.aspx"
+sources = ["https://www.tnepb.gov.tw/upload/115%e8%87%ba%e5%8d%97%e5%b8%82%e6%96%b0%e7%87%9f%e5%8d%80%e5%af%a6%e6%96%bd%e3%80%8c%e6%ba%96%e6%99%82%e5%9e%83%e5%9c%be%e4%b8%8d%e8%90%bd%e5%9c%b0%e6%b8%85%e9%81%8b%e6%9c%8d%e5%8b%99%e3%80%8d%e5%81%9c%e7%95%99%e9%bb%9e%e3%80%81%e6%99%82%e9%96%93%e4%b8%80%e8%a6%bd%e8%a1%a8(%e8%b7%af%e7%b7%9a)%e5%85%ac%e5%91%8a%20mail%20%e7%b5%a6%e5%bf%97%e5%81%89%e5%93%a5-.pdf#page=27"]
+published = 2026-03-16
+reviewed = 2026-12-04
+review_until = 2027-01-03
+weekdays = [5]
+visits = [
+  { stop = "新營區-280-32", address = "太子路8號(第2趟起點)", start = "19:27", end = "19:28", lat = 23.30451800, lon = 120.30046500 },
+  { stop = "新營區-280-33", address = "太子路44巷1之1號(將相雲台公寓)巷口", start = "19:29", end = "19:30", lat = 23.30397800, lon = 120.30037800 },
+  { stop = "新營區-280-34", address = "太子路44巷42號", start = "19:32", end = "19:33", lat = 23.30305600, lon = 120.29684400 },
+  { stop = "新營區-280-35", address = "太子路62號", start = "19:34", end = "19:35", lat = 23.30348000, lon = 120.29837500 },
+  { stop = "新營區-280-36", address = "太子路200巷103號", start = "19:38", end = "19:39", lat = 23.30362300, lon = 120.29448600 },
+  { stop = "新營區-280-37", address = "太子路200巷79弄32號", start = "19:40", end = "19:41", lat = 23.30398900, lon = 120.29940400 },
+  { stop = "新營區-280-38", address = "太子路238巷17弄33號", start = "19:42", end = "19:43", lat = 23.30154500, lon = 120.29893700 },
+  { stop = "新營區-280-39", address = "太子路240號", start = "19:44", end = "19:45", lat = 23.30155800, lon = 120.29489800 },
+  { stop = "新營區-280-40", address = "太子路280號", start = "19:47", end = "19:48", lat = 23.30061700, lon = 120.29275000 },
+  { stop = "新營區-280-41", address = "太子路191號", start = "19:52", end = "19:55", lat = 23.30184200, lon = 120.29544000 },
+  { stop = "新營區-280-42", address = "太子路139巷27號(台電住宅)", start = "19:57", end = "20:03", lat = 23.30045100, lon = 120.29625400 },
+  { stop = "新營區-280-43", address = "太子路23號", start = "20:04", end = "20:05", lat = 23.30395900, lon = 120.29987900 },
+  { stop = "新營區-280-44", address = "太子路33巷1弄1號", start = "20:06", end = "20:08", lat = 23.30347500, lon = 120.29963900 },
+  { stop = "新營區-280-45", address = "太子路53巷1弄2號", start = "20:09", end = "20:11", lat = 23.30323500, lon = 120.29915100 },
+  { stop = "新營區-280-46", address = "太子路53巷6弄15號(龍傳奇公寓)", start = "20:12", end = "20:17", lat = 23.30247600, lon = 120.29886900 },
+  { stop = "新營區-280-47", address = "太子路53巷8弄10號", start = "20:18", end = "20:20", lat = 23.30181800, lon = 120.29952300 },
+  { stop = "新營區-280-48", address = "公園路與太子路口", start = "20:21", end = "20:23", lat = 23.30299200, lon = 120.29773200 },
+  { stop = "新營區-280-49", address = "南紙街29巷6弄7號", start = "20:26", end = "20:28", lat = 23.30004900, lon = 120.29485200 },
+  { stop = "新營區-280-50", address = "太子路139巷104號", start = "20:29", end = "20:31", lat = 23.29918100, lon = 120.29602200 },
+  { stop = "新營區-280-51", address = "南紙街102號", start = "20:33", end = "20:36", lat = 23.29922600, lon = 120.29428100 },
+  { stop = "新營區-280-52", address = "南紙街141號(新象社區)", start = "20:37", end = "20:43", lat = 23.29751200, lon = 120.29415400 },
+  { stop = "新營區-280-53", address = "建業路195號", start = "20:44", end = "20:47", lat = 23.29843300, lon = 120.29804300 },
+  { stop = "新營區-280-54", address = "建業路79-1號", start = "20:48", end = "20:53", lat = 23.29820200, lon = 120.30151300 },
+  { stop = "新營區-280-55", address = "新榮四街28號", start = "20:54", end = "20:57", lat = 23.30085600, lon = 120.29954800 },
+  { stop = "新營區-280-56", address = "新榮三街50號", start = "20:58", end = "21:00", lat = 23.30007800, lon = 120.30155700 },
+  { stop = "新營區-280-57", address = "新榮五街59號", start = "21:02", end = "21:05", lat = 23.29979000, lon = 120.29988000 },
+]
+
 [[area.assigned_trips]]
 enabled = true
 route_id = "北區-28"

@@ -10,8 +10,10 @@ test("Tainan’s Friday stop links point to the city’s matching address and ev
   const area = areas.find(a => a.id === "tainan"), status = area.official_stop_status;
   const rows = (await json("dist/data/snapshots/tainan-stop-schedule.json")).records;
   const source = new Map(rows.map(r => [r.id,r]));
-  assert.equal(status.stops.length,50);
-  assert.deepEqual(status.stops.map(s => s.sequence),Array.from({length:50},(_,i)=>i+1));
+  assert.equal(status.stops.length, 107);
+  for (const [route, length] of [["新營區-273", 50], ["新營區-280", 57]]) {
+    assert.deepEqual(status.stops.filter(stop => stop.route_id === route).map(stop => stop.sequence), Array.from({length}, (_, i) => i + 1));
+  }
   const cards = new Set();
   for (const ref of status.stops) {
     const row = source.get(ref.id), target = new URL(ref.url);
@@ -29,11 +31,22 @@ test("Tainan’s Friday stop links point to the city’s matching address and ev
     assert.equal(tainanStopStatus(area,row,"general","2026-12-07","2026-12-07"),"");
     assert.equal(tainanStopStatus(area,{...row,addr:row.addr+"旁"},"general","2026-12-04","2026-12-04"),"");
   }
-  assert.equal(cards.size,50);
+  assert.equal(cards.size,107);
   const report = (await json("dist/data/truck-coverage.json")).areas.find(a=>a.id==="tainan");
-  assert.equal(report.official_stop_status_pages.length,50);
+  assert.equal(report.official_stop_status_pages.length,107);
   assert.ok(report.official_stop_status_pages.every(v=>v.weekdays.join(",")==="5" && v.stream==="garbage"));
 });
 test("Tainan's selected Friday pickup offers the operator's stop-specific status", async () => {
-  assert.deepEqual(await runBrowserAudit("tainan-stop-status-acceptance.mjs","#guide?area=taipei&lang=en"),{stop:"9778"});
+  assert.deepEqual(await runBrowserAudit("tainan-stop-status-acceptance.mjs","#guide?area=taipei&lang=en"),{stops:["9778", "12656"]});
+});
+
+test("Xinying's two position-only departures add no ordered-progress visits", async () => {
+  const report = (await json("dist/data/truck-coverage.json")).areas.find(area => area.id === "tainan");
+  for (const route of ["新營區-273", "新營區-280"]) {
+    const trip = report.reviewed_bindings.find(trip => trip.route === route);
+    assert.equal(trip.ordered_progress, false);
+    assert.deepEqual(trip.weekdays, [5]);
+    assert.equal(trip.visits, 26);
+  }
+  assert.equal(report.capabilities.stop_gps.visits - report.capabilities.ordered_progress.visits, 52);
 });

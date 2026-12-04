@@ -110,3 +110,65 @@ test("Jiali resolves the first departure, touching dwell boundaries and its own 
     assert.equal(tainanObservation(run, rows[6], date, fix, local(receipt), 300), null);
   }
 });
+
+function fieldFixTimes(trip, target, samples) {
+  const accepted = [];
+  for (const sample of samples) {
+    const rows = sample.rows.filter(row => row.car === trip.plate);
+    const fixes = observations({success: true, data: rows}, "tainan_positions");
+    const result = tainanObservation(trip, target, date, fixes, Date.parse(sample.retrieved_at), 300);
+    if (result) {
+      assert.equal(result.vehicle.id, trip.plate);
+      assert.equal(result.progress, null);
+      accepted.push(rows[0].time);
+    }
+  }
+  return accepted;
+}
+
+test("Xinying route 1 recognizes its assigned second departure within the city’s published stop windows", async () => {
+  const rows = snapshot.records.filter(row => row.route_id === "新營區-273").sort((a, b) => a.sequence - b.sequence);
+  const target = rows.at(-1), trip = tainanTrip(area, target, rows, date);
+  assert.equal(trip.plate, "495-N3");
+  assert.equal(trip.stops.length, 26);
+  assert.deepEqual([trip.stops[0].time, trip.stops.at(-1).end_time], ["19:40", "20:45"]);
+  assert.equal(tainanTrip(area, rows[23], rows, date), null);
+  assert.equal(tainanTrip(area, target, rows, "2026-12-07"), null);
+
+  const city = (time, x, y) => observations({success: true, data: [{
+    car: "495-N3", linid: "976597450", time: "2026-12-04 " + time, x, y
+  }]}, "tainan_positions")[0];
+  const see = (fixes, receipt) => tainanObservation(trip, target, date, fixes, local(receipt), 300);
+
+  const field = JSON.parse(await readFile(new URL("./fixtures/tainan-xinying-friday-gps.json", import.meta.url)));
+  const accepted = fieldFixTimes(trip, target, field.samples);
+  assert.deepEqual(accepted, ["2026-12-04 20:14:56", "2026-12-04 20:29:57"]);
+  const between = observations({success: true, data: field.samples[1].rows}, "tainan_positions").filter(row => row.id === trip.plate);
+  assert.equal(tainanObservation(trip, target, date, between, between[0].when, 300), null);
+
+  // Even adjacent, on-time test coordinates cannot grant a position-only
+  // review permission to display a stop count.
+  const [from, to] = rows.slice(38, 40);
+  const adjacent = [city("20:15:00", from.lon, from.lat), city("20:18:15", to.lon, to.lat)];
+  const checked = see(adjacent, "20:18:20");
+  assert.equal(checked?.vehicle.id, "495-N3");
+  assert.equal(checked.progress, null);
+  assert.equal(tainanObservation({...trip, ordered_progress: true}, target, date, adjacent, local("20:18:20"), 300)?.progress.sequence, 40);
+  const overlapping = {...trip, label: "Other same-plate run"};
+  assert.equal(tainanTrip({...area, assigned_trips: [...area.assigned_trips, overlapping]}, target, rows, date), null);
+});
+
+
+test("Xinying route 8 matches its own plate on the second Friday departure", async () => {
+  const rows = snapshot.records.filter(row => row.route_id === "新營區-280").sort((a, b) => a.sequence - b.sequence);
+  const target = rows.at(-1), trip = tainanTrip(area, target, rows, date);
+  assert.deepEqual([trip.plate, trip.stops.length, trip.stops[0].sequence, trip.stops.at(-1).end_time],
+    ["KER-3720", 26, 32, "21:05"]);
+  assert.equal(tainanTrip(area, rows[30], rows, date), null);
+  assert.equal(tainanTrip(area, target, rows, "2026-12-05"), null);
+  const field = JSON.parse(await readFile(new URL("./fixtures/tainan-xinying-friday-gps.json", import.meta.url)));
+  const accepted = fieldFixTimes(trip, target, field.samples);
+  assert.deepEqual(accepted, ["2026-12-04 20:14:40", "2026-12-04 20:29:40"]);
+  const ambiguous = observations({success: true, data: field.samples[4].rows}, "tainan_positions").find(row => row.id === trip.plate);
+  assert.equal(tainanObservation(trip, target, date, [ambiguous], ambiguous.when, 300), null);
+});

@@ -395,7 +395,13 @@ for area in areas:
                 area["chiayi_street_trip"] = run
         status = area.get("official_stop_status")
         if status and area["id"] == "tainan":
-            status["stops"] = tainan_stop_pages(status, snapshot["records"])
+            routes = status.pop("additional_routes", [])
+            stops = tainan_stop_pages(status, snapshot["records"])
+            for route in routes:
+                stops.extend(tainan_stop_pages({**status, **route}, snapshot["records"]))
+            if len({stop["id"] for stop in stops}) != len(stops):
+                raise ValueError("Conflicting Tainan stop reviews")
+            status["stops"] = stops
         elif status:
             stops = {row["id"]: row for row in snapshot["records"]}
             verified = []

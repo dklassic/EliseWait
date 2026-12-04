@@ -33,5 +33,5 @@ def tainan_stop_pages(status, records):
         params = urlencode({"seq":ref["card"], "keywordaddr":ref["addr"], "area":status["district_code"],
                             "weekday":"5", "time":period, "type":"1,2"})
         verified.append({**{key:row[key] for key in ("id","route_id","district","sequence","addr","time")},
-                         "url":"https://clean.tnepb.gov.tw/index.aspx?" + params})
+                         "operator_route":status["operator_route"], "url":"https://clean.tnepb.gov.tw/index.aspx?" + params})
     return verified

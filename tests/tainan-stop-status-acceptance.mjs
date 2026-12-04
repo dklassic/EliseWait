@@ -21,7 +21,13 @@ async function run() {
   location.hash = pickupUrl("tainan",row,"2026-12-11","general");
   await wait(() => q("[data-preview-date]")?.value === "2026-12-11");
   if (q("[data-tainan-stop-status]")) throw Error("Future Friday offered today's city status");
-  return {stop:link.searchParams.get("seq")};
+  const other = records.find(v => v.id === "新營區-280-52");
+  location.hash = pickupUrl("tainan", other, "2026-12-04", "general");
+  await wait(() => q("[data-tainan-stop-status]")?.textContent.includes("新營-08"));
+  const second = new URL(q("[data-tainan-stop-status] a").href);
+  if (second.searchParams.get("seq") !== "12656" || second.searchParams.get("keywordaddr") !== other.addr)
+    throw Error("Route 8 city map or stop identity changed");
+  return {stops: [link, second].map(url => url.searchParams.get("seq"))};
 }
 try { await fetch("/__result", {method:"POST",body:JSON.stringify(await run())}); }
 catch (e) { await fetch("/__result", {method:"POST",body:JSON.stringify({error:e.stack||String(e)})}); }
