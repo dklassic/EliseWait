@@ -1,6 +1,6 @@
 schema_version = 1
 id = "toothpaste-tube"
-tags = ["container", "flexible-packaging", "packaging", "personal-care"]
+tags = ["container", "flexible-packaging", "packaging", "personal-care", "plastic-cosmetic-tubes"]
 
 [names]
 en = "Toothpaste tube"

@@ -28,11 +28,12 @@ guidance = { zh-Hant-TW = "辨認蛋盒、泡殼、托盤、杯或牙膏軟管�
 source_url = "https://www.chepb.gov.tw/GetFile.ashx?ID=5299769726051902050"
 stream = "recycling"
 listed_items = ["plastic-egg-carton", "plastic-blister-shell", "toothpaste-tube"]
-match_tags = ["plastic-trays"]
+match_tags = ["plastic-trays", "plastic-cosmetic-tubes", "plastic-packaging-cups", "plastic-sheet-packaging"]
 items = ["rigid-plastic-food-tray", "plastic-drink-cup"]
 
 [[choice]]
 id = "fruit-net"
+match_tags = ["bubble-film"]
 tags = ["foam", "flexible-packaging"]
 parent = "packaging"
 label = { zh-Hant-TW = "水果網套或氣泡紙", en = "Fruit netting or bubble wrap" }
@@ -126,6 +127,7 @@ source_url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx"
 id = "edible-leftovers"
 tags = ["food", "food-scrap"]
 parent = "food-remains"
+match_tags = ["edible-powders", "soy-food-scraps"]
 label = { zh-Hant-TW = "飯麵、豆製品、奶粉與其他熟食", en = "Rice, noodles, tofu, milk powder and leftovers" }
 guidance = { zh-Hant-TW = "去除食物包裝，依縣府表列將可食用的主食、豆腐及食用粉末交廚餘收運。", en = "Remove packaging and give edible starches, tofu and food powders to food-waste collection, as listed in the county table." }
 source_url = "https://www.chepb.gov.tw/GetFile.ashx?ID=5299769726051902050"
@@ -143,6 +145,7 @@ source_url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx"
 id = "meat-raw"
 tags = ["food", "meat"]
 parent = "kitchen-trimmings"
+match_tags = ["uncooked-meat"]
 label = { zh-Hant-TW = "生肉或內臟", en = "Raw meat or organs" }
 guidance = { zh-Hant-TW = "生肉與內臟列為一般垃圾，包好交垃圾車。", en = "The guide excludes raw meat and organs from food waste. Bag them for the garbage truck." }
 source_url = "https://www.chepb.gov.tw/GetFile.ashx?ID=5299769726051902050"
@@ -155,6 +158,7 @@ condition_names = { zh-Hant-TW = "生肉", en = "Uncooked" }
 id = "meat-cooked"
 tags = ["food", "food-scrap", "meat"]
 parent = "kitchen-trimmings"
+match_tags = ["cooked-meat"]
 label = { zh-Hant-TW = "煮熟的剩肉", en = "Cooked leftover meat" }
 guidance = { zh-Hant-TW = "取出骨頭，將熟肉瀝乾交熟廚餘收集。", en = "Remove bones and drain the cooked meat for cooked-food collection." }
 source_url = "https://www.chepb.gov.tw/GetFile.ashx?ID=5299769726051902050"
@@ -193,6 +197,7 @@ items = ["thermal-fax-paper"]
 
 [[choice]]
 id = "food-foam"
+match_tags = ["eps-foodware"]
 tags = ["foam", "food-packaging"]
 parent = "plastic-packing"
 label = { zh-Hant-TW = "乾淨保麗龍餐具與托盤", en = "Clean foam tableware and trays" }
@@ -295,7 +300,7 @@ source_url = "https://www.chepb.gov.tw/Custom/z6Recycle.aspx?pagen=12"
 stream = "recycling"
 listed_items = ["glass-bottle", "glass-jar"]
 items = ["glass-candle-jar", "glass-baby-bottle", "glass-food-container"]
-match_tags = ["food-glass-bottles"]
+match_tags = ["food-glass-bottles", "glass-packaging"]
 
 [[choice]]
 id = "plastic-packs"
@@ -368,6 +373,7 @@ action_kind = "consult"
 [[choice]]
 id = "computers-phones"
 tags = ["electronics", "communication-equipment"]
+match_tags = ["mobile-handsets"]
 parent = "electrical-equipment"
 label = { zh-Hant-TW = "手機、筆電及螢幕", en = "Phones, laptops and displays" }
 guidance = { zh-Hant-TW = "清除個資後將資訊設備交回收車。", en = "Remove personal data and hand the equipment to the recycling crew." }
@@ -397,6 +403,7 @@ listed_items = ["led-tube", "compact-fluorescent"]
 
 [[choice]]
 id = "account-paper"
+match_tags = ["absorbent-hygiene"]
 tags = ["paper", "treated-paper", "personal-care", "hygiene-products"]
 parent = "paper-items"
 label = { zh-Hant-TW = "特殊處理紙與衛生用品", en = "Treated paper and hygiene products" }
@@ -417,6 +424,7 @@ listed_items = ["plastic-cling-film"]
 
 [[choice]]
 id = "household-foam"
+match_tags = ["eps-packing"]
 tags = ["foam", "packaging"]
 parent = "plastic-packing"
 label = { zh-Hant-TW = "包裝保麗龍", en = "Foam packaging" }
@@ -457,6 +465,7 @@ items = ["detergent-refill-pouch"]
 
 [[choice]]
 id = "clean-bag"
+match_tags = ["clean-film-bags", "single-resin-bags"]
 tags = ["plastic", "bags", "flexible-packaging"]
 parent = "plastic-packing"
 label = { zh-Hant-TW = "乾淨塑膠袋", en = "Clean plastic bag" }
@@ -469,6 +478,7 @@ condition_names = { zh-Hant-TW = "乾淨單一材質", en = "Clean, single mater
 
 [[choice]]
 id = "dirty-bag"
+match_tags = ["dirty-film-bags", "single-resin-bags"]
 tags = ["plastic", "bags", "flexible-packaging"]
 parent = "plastic-packing"
 label = { zh-Hant-TW = "沾油或髒污的塑膠袋", en = "Soiled plastic bag" }

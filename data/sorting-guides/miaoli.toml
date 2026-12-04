@@ -200,6 +200,7 @@ condition_names = { zh-Hant-TW = "乾淨、單一且可辨識回收塑膠", en =
 
 [[choice]]
 id = "laminate-reject"
+match_tags = ["foil-lined-bags"]
 tags = ["plastic", "flexible-packaging", "components"]
 parent = "nonpackaging"
 label = { zh-Hant-TW = "無法分離的混合材質", en = "Inseparable mixed materials" }
@@ -258,6 +259,7 @@ district = "頭份市"
 id = "cooked-meat"
 tags = ["food", "meat"]
 parent = "food"
+match_tags = ["cooked-meat"]
 label = { zh-Hant-TW = "已煮熟的肉類", en = "Cooked meat" }
 guidance = { zh-Hant-TW = "苗栗縣家戶表列煮熟的雞、豬、魚肉與肉類加工品為熟廚餘，去掉骨頭再交付。", en = "The county table lists cooked chicken, pork, fish and processed meat as cooked food waste. Remove the bones before handoff." }
 source_url = "https://www.miaoli.gov.tw/News_Content2.aspx?n=285&s=871558"
@@ -274,7 +276,18 @@ label = { zh-Hant-TW = "生肉或內臟", en = "Uncooked meat or organs" }
 guidance = { zh-Hant-TW = "苗栗的生廚餘只列蔬果、茶渣和咖啡渣，肉類列在煮熟後欄位。生肉先洽所在地清潔隊確認收運。", en = "Miaoli’s raw-food list covers produce and brewing grounds. Its meat entry applies to cooked leftovers. Check raw meat with the township crew." }
 source_url = "https://www.miaoli.gov.tw/News_Content2.aspx?n=285&s=871558"
 stream = "check"
-match_tags = ["meat"]
+match_tags = ["meat", "uncooked-meat"]
 action_kind = "consult"
 condition = "raw"
 condition_names = { zh-Hant-TW = "生肉或內臟", en = "Uncooked meat or organs" }
+
+[[choice]]
+id = "toufen-separate-glass"
+tags = ["glass", "glassware"]
+label = { zh-Hant-TW = "頭份市的家戶玻璃製品", en = "Household glass articles in Toufen" }
+guidance = { zh-Hant-TW = "頭份市收玻璃杯碗盤、鏡子、平面與強化玻璃。少量玻璃或碎片請用堅固的容器防護，標明玻璃，直接告知資源回收車人員。大件先聯絡清潔隊。", en = "Toufen collects household glass tableware, mirrors, panes and tempered glass. Secure small pieces or fragments in a sturdy labelled container and alert the recycling crew. Contact the crew first for large items." }
+source_url = "https://webws.miaoli.gov.tw/Download.ashx?n=6IuX5qCX57ij6aCt5Lu95biC6LOH5rqQ5Zue5pS25YiG6aGe5oyH5byVLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDU1L3JlbGZpbGUvMTA0NzUvNzQ2NjQyL2Q5Mjg0YjU2LWJmNDAtNDYxZS04ZmM2LTM4ZjRjOTY1YzE1OC5wZGY%3D#page=5"
+stream = "recycling"
+match_tags = ["glass-tableware", "glass-mirrors", "flat-glass", "tempered-glass"]
+district = "頭份市"
+parent = "glass-and-metal"

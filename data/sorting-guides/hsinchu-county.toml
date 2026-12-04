@@ -68,6 +68,8 @@ parent = "glass"
 label = { zh-Hant-TW = "鏡子、陶瓷或衛浴設備", en = "A mirror, ceramic object or bathroom fixture" }
 guidance = { zh-Hant-TW = "鏡子、陶瓷、磁磚與衛浴設備不可混入玻璃回收。請分開存放，向所在地清潔隊確認交付方式。", en = "The county excludes these from glass recycling. Keep them separate and contact the township cleaning team to identify the proper handoff." }
 source_url = "https://www.hcepb.gov.tw/convenience/recycling"
+stream = "check"
+match_tags = ["ceramic-housewares"]
 
 [[choice]]
 id = "oil"
@@ -115,10 +117,11 @@ source_url = "https://www.hcepb.gov.tw/convenience/recycling"
 action = "trucks"
 stream = "recycling"
 listed_items = ["plastic-blister-shell"]
-match_tags = ["plastic-bottles", "plastic-trays"]
+match_tags = ["plastic-bottles", "plastic-trays", "plastic-sheet-packaging"]
 
 [[choice]]
 id = "plastic-bag"
+match_tags = ["foil-lined-bags"]
 tags = ["plastic", "flexible-packaging"]
 parent = "plastic"
 label = { zh-Hant-TW = "沾油袋或鋁箔內層零食袋", en = "A greasy bag or foil-lined snack wrapper" }
@@ -141,6 +144,7 @@ action_kind = "booking"
 
 [[choice]]
 id = "clean-bag"
+match_tags = ["clean-film-bags", "single-resin-bags"]
 tags = ["plastic", "bags", "flexible-packaging"]
 parent = "plastic"
 label = { zh-Hant-TW = "乾淨塑膠袋", en = "Clean plastic bag" }
@@ -153,6 +157,7 @@ condition_names = { zh-Hant-TW = "乾淨單一材質", en = "Clean, single mater
 
 [[choice]]
 id = "dirty-bag"
+match_tags = ["dirty-film-bags", "single-resin-bags"]
 tags = ["plastic", "bags", "flexible-packaging"]
 parent = "plastic"
 label = { zh-Hant-TW = "沾油或髒污的塑膠袋", en = "Soiled plastic bag" }
@@ -212,6 +217,7 @@ items = ["plastic-storage-box", "plastic-laundry-basket", "plastic-flowerpot"]
 
 [[choice]]
 id = "plastic-tubes"
+match_tags = ["acrylic-sheet-stock"]
 tags = ["plastic", "personal-care"]
 parent = "plastic-materials"
 label = { zh-Hant-TW = "牙膏管或壓克力板", en = "Toothpaste tube or acrylic sheet" }
@@ -267,7 +273,7 @@ guidance = { zh-Hant-TW = "清除個人資料後，將指引收受的設備與�
 source_url = "https://www.hcepb.gov.tw/convenience/recycling"
 stream = "recycling"
 listed_items = ["mobile-phone", "tablet", "charging-cable", "computer-motherboard", "laptop", "computer-monitor", "keyboard", "printer", "compact-disc", "phone-charger", "hard-drive", "computer-case", "computer-power-supply"]
-match_tags = ["computers"]
+match_tags = ["computers", "mobile-handsets"]
 
 [[choice]]
 id = "home-appliances"
@@ -292,6 +298,7 @@ listed_items = ["dvd-player", "hair-dryer", "electric-fan", "rice-cooker", "hot-
 
 [[choice]]
 id = "foam-packaging"
+match_tags = ["eps-foodware", "eps-packing"]
 tags = ["plastic", "foam", "packaging"]
 parent = "plastic-materials"
 label = { zh-Hant-TW = "乾淨保麗龍包材或餐盤", en = "Clean foam packaging or trays" }
@@ -330,6 +337,8 @@ source_url = "https://www.esco-reduction.com/%E8%AA%8D%E8%AD%98%E5%9B%9E%E6%94%B
 stream = "general"
 listed_items = ["glass-aquarium"]
 action_kind = "consult"
+match_tags = ["tempered-glass"]
+items = ["municipal-6a1b659406760ade23cf", "municipal-91afae6725247ba58b82", "municipal-995b6f5d1cdd2daa8a91", "municipal-3da19765e6461c981bd2", "municipal-d2ab7e184c5a0d419b45"]
 
 [[choice]]
 id = "local-lookup"

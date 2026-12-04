@@ -379,3 +379,196 @@ zh-Hant-TW = "混合材質"
 [tags.directory-item]
 en = "Published item, material unspecified"
 zh-Hant-TW = "官方條目（材質未詳）"
+
+[tags.eps-packing]
+en = "Expanded polystyrene packing and boxes"
+zh-Hant-TW = "保麗龍包材與箱盒"
+
+[tags.eps-foodware]
+en = "Expanded polystyrene food containers"
+zh-Hant-TW = "保麗龍餐飲容器"
+
+[tags.formed-plastic-packaging]
+en = "Formed plastic containers, shells and inserts"
+zh-Hant-TW = "成型塑膠容器、泡殼與襯墊"
+
+[tags.plastic-packaging-cups]
+en = "Disposable plastic drink and dessert cups"
+zh-Hant-TW = "塑膠飲料杯與點心杯"
+
+[tags.plastic-sheet-packaging]
+en = "Thermoformed plastic packaging and inserts"
+zh-Hant-TW = "塑膠平板包材與襯墊"
+
+[tags.paper-food-packaging]
+en = "Paper food and beverage containers"
+zh-Hant-TW = "紙製餐飲容器"
+
+[tags.absorbent-hygiene]
+en = "Disposable absorbent hygiene products"
+zh-Hant-TW = "拋棄式衛生棉與尿布"
+
+[tags.single-resin-bags]
+en = "Single-material plastic film bags"
+zh-Hant-TW = "單一材質薄膜塑膠袋"
+
+[tags.clean-film-bags]
+en = "Clean single-material plastic bags"
+zh-Hant-TW = "乾淨單一材質塑膠袋"
+
+[tags.dirty-film-bags]
+en = "Soiled plastic film bags"
+zh-Hant-TW = "髒污薄膜塑膠袋"
+
+[tags.foil-lined-bags]
+en = "Foil-laminated packaging bags"
+zh-Hant-TW = "含鋁箔內層的複合包裝袋"
+
+[tags.bubble-film]
+en = "Plastic bubble cushioning"
+zh-Hant-TW = "氣泡緩衝膜"
+
+[tags.silicone]
+en = "Silicone"
+zh-Hant-TW = "矽膠"
+
+[tags.plastic-sheet-film]
+en = "Plastic wrapping and sealing film"
+zh-Hant-TW = "塑膠包覆膜與封膜"
+
+[tags.plastic-housewares]
+en = "Moulded plastic household wares"
+zh-Hant-TW = "成型塑膠日用品"
+
+[tags.acrylic-sheet-stock]
+en = "Acrylic sheet material"
+zh-Hant-TW = "壓克力板材"
+
+[tags.clear-acrylic]
+en = "Clear uncoated acrylic"
+zh-Hant-TW = "透明單一材質壓克力"
+
+[tags.coated-acrylic]
+en = "Coated or laminated acrylic"
+zh-Hant-TW = "貼膜或上色壓克力"
+
+[tags.plastic-pipe]
+en = "Plastic pipes and tubing"
+zh-Hant-TW = "塑膠水管"
+
+[tags.pe-pvc-pipe]
+en = "PE or PVC pipes"
+zh-Hant-TW = "PE、PVC 水管"
+
+[tags.plastic-cosmetic-tubes]
+en = "Soft plastic toiletry tubes"
+zh-Hant-TW = "塑膠盥洗用品軟管"
+
+
+[tags.glass-tableware]
+en = "Glass cups, plates and bowls"
+zh-Hant-TW = "玻璃杯碗盤"
+
+[tags.glass-mirrors]
+en = "Glass mirrors"
+zh-Hant-TW = "玻璃鏡子"
+
+[tags.tempered-glass]
+en = "Tempered glass"
+zh-Hant-TW = "強化玻璃"
+
+[tags.glass-bottle-fragments]
+en = "Broken or intact packaging bottles"
+zh-Hant-TW = "完整或破碎的玻璃包裝瓶"
+
+[tags.flat-glass]
+en = "Plain flat glass"
+zh-Hant-TW = "普通平板玻璃"
+
+[tags.metal-stock]
+en = "Iron and aluminum hardware and sections"
+zh-Hant-TW = "鐵鋁五金與型材"
+
+[tags.ceramic-housewares]
+en = "Household ceramic ware"
+zh-Hant-TW = "家用陶瓷器皿"
+
+[tags.underwear]
+en = "Underwear"
+zh-Hant-TW = "貼身內衣褲"
+
+[tags.soft-toys]
+en = "Stuffed toys"
+zh-Hant-TW = "填充布偶"
+
+[tags.mobile-handsets]
+en = "Mobile phones"
+zh-Hant-TW = "行動電話"
+
+[tags.outer-tires]
+en = "Pneumatic outer tires"
+zh-Hant-TW = "充氣外胎"
+
+[tags.lead-acid-batteries]
+en = "Lead-acid batteries"
+zh-Hant-TW = "鉛蓄電池"
+
+[tags.road-motor-vehicles]
+en = "Cars and registered motorcycles"
+zh-Hant-TW = "汽車與掛牌機車"
+
+[tags.disposable-pressure-cans]
+en = "Disposable household pressurized cans"
+zh-Hant-TW = "家用拋棄式高壓罐"
+
+[tags.fire-extinguishers]
+en = "Fire extinguishers"
+zh-Hant-TW = "滅火器"
+
+[tags.baked-leftovers]
+en = "Leftover bread and pastries"
+zh-Hant-TW = "麵包與糕餅剩食"
+
+[tags.soft-produce-scraps]
+en = "Soft produce scraps"
+zh-Hant-TW = "軟質蔬果殘料"
+
+[tags.edible-powders]
+en = "Powdered foods"
+zh-Hant-TW = "粉狀食品"
+
+[tags.soy-food-scraps]
+en = "Soy food scraps"
+zh-Hant-TW = "豆製品廚餘"
+
+[tags.cooked-leftovers]
+en = "Cooked meal leftovers"
+zh-Hant-TW = "熟食剩菜"
+
+[tags.uncooked-meat]
+en = "Uncooked meat and offal"
+zh-Hant-TW = "生肉及內臟"
+
+[tags.cooked-meat]
+en = "Cooked meat"
+zh-Hant-TW = "熟肉"
+
+[tags.raw-pork]
+en = "Raw pork and pig offal"
+zh-Hant-TW = "生豬肉與豬內臟"
+
+[tags.mercury-instruments]
+en = "Mercury thermometers and pressure gauges"
+zh-Hant-TW = "水銀溫度計與血壓計"
+
+[tags.pesticide-containers]
+en = "Pesticide containers"
+zh-Hant-TW = "農藥及環境用藥容器"
+
+[tags.used-lubricants]
+en = "Used lubricating oil"
+zh-Hant-TW = "廢潤滑油"
+
+[tags.medicine]
+en = "Medicines"
+zh-Hant-TW = "藥品"

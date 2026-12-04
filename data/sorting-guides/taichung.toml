@@ -29,7 +29,7 @@ guidance = { zh-Hant-TW = "清空剩食、簡單擦拭或沖洗。紙餐具和�
 source_url = "https://recycle.epb.taichung.gov.tw/recying/recying_11.asp"
 action = "trucks"
 stream = "recycling"
-match_tags = ["paper-tableware", "drink-cartons"]
+match_tags = ["paper-tableware", "drink-cartons", "paper-food-packaging"]
 
 [[choice]]
 id = "treated-paper"
@@ -60,7 +60,7 @@ action = "trucks"
 stream = "recycling"
 listed_items = ["glass-tableware", "glass-aquarium"]
 items = ["glass-candle-jar", "glass-baby-bottle", "glass-food-container"]
-match_tags = ["food-glass-bottles", "glass-packaging"]
+match_tags = ["food-glass-bottles", "glass-packaging", "glass-tableware", "glass-bottle-fragments"]
 
 [[choice]]
 id = "ceramics"
@@ -129,7 +129,7 @@ source_url = "https://recycle.epb.taichung.gov.tw/recying/recying_15.asp"
 stream = "food"
 listed_items = ["tea-leaves", "coffee-grounds"]
 items = ["banana-peel", "orange-peel", "watermelon-rind", "pomelo-peel"]
-match_tags = ["raw-leaves", "soft-fruit", "raw-vegetables"]
+match_tags = ["raw-leaves", "raw-vegetables", "soft-fruit", "soft-produce-scraps"]
 
 [[choice]]
 id = "hard-food-refuse"
@@ -147,6 +147,7 @@ items = ["mango-stone", "corn-husk"]
 id = "meat-raw"
 tags = ["food", "meat"]
 parent = "kitchen-scraps"
+match_tags = ["uncooked-meat"]
 label = { zh-Hant-TW = "生肉或內臟", en = "Raw meat or organs" }
 guidance = { zh-Hant-TW = "生肉與內臟列為一般垃圾，包好交垃圾車。", en = "The guide excludes raw meat and organs from food waste. Bag them for the garbage truck." }
 source_url = "https://recycle.epb.taichung.gov.tw/recying/recying_15.asp"
@@ -159,6 +160,7 @@ condition_names = { zh-Hant-TW = "生肉", en = "Uncooked" }
 id = "meat-cooked"
 tags = ["food", "food-scrap", "meat"]
 parent = "kitchen-scraps"
+match_tags = ["cooked-meat"]
 label = { zh-Hant-TW = "煮熟的剩肉", en = "Cooked leftover meat" }
 guidance = { zh-Hant-TW = "取出骨頭，將熟肉瀝乾交熟廚餘收集。", en = "Remove bones and drain the cooked meat for cooked-food collection." }
 source_url = "https://recycle.epb.taichung.gov.tw/recying/recying_15.asp"
@@ -199,17 +201,32 @@ guidance = { zh-Hant-TW = "市府收有回收標誌的塑膠瓶罐及盛裝食�
 source_url = "https://recycle.epb.taichung.gov.tw/recying/recying_11.asp"
 stream = "recycling"
 listed_items = ["plastic-drink-cup", "pudding-cup"]
-match_tags = ["plastic-bottles", "plastic-trays"]
+match_tags = ["plastic-bottles", "plastic-trays", "plastic-packaging-cups"]
 
 [[choice]]
 id = "plastic-products"
 tags = ["plastic", "rigid-plastic-goods"]
 parent = "plastic-materials"
-label = { zh-Hant-TW = "可回收硬質塑膠用品", en = "Accepted rigid plastic articles" }
-guidance = { zh-Hant-TW = "將圖表列出的硬塑膠用品清空，拆除其他材質附件，再交回收。", en = "Empty the accepted rigid plastic item, remove other materials and give it to the recycling crew." }
+label = { zh-Hant-TW = "市府收受的塑膠日用品", en = "Accepted household plastic articles" }
+guidance = { zh-Hant-TW = "將市府表列的塑膠用品與其他垃圾分開，拆除容易分離的異材質附件，交資源回收車。", en = "Separate the listed plastic item, remove detachable fittings made of other materials and give it to the recycling truck." }
 source_url = "https://recycle.epb.taichung.gov.tw/recying/recying_11.asp"
 stream = "recycling"
-listed_items = ["acrylic-sheet", "plastic-hose", "plastic-flowerpot", "plastic-clothes-hanger", "plastic-film-canister", "washbasin", "plastic-laundry-basket", "plastic-food-box", "plastic-bucket"]
+listed_items = [
+  "acrylic-sheet",
+  "plastic-hose",
+  "plastic-flowerpot",
+  "plastic-clothes-hanger",
+  "plastic-film-canister",
+  "washbasin",
+  "plastic-laundry-basket",
+  "plastic-food-box",
+  "plastic-bucket",
+  "ntpc-plastic-children-s-toy", # Plastic toys
+  "municipal-db91213b0fd793ad8e14", # Discarded helmet
+  "municipal-2f9b9b4f1e8b9d01bef8", # Helmet shell
+  "ntpc-construction-hard-hat", # Safety helmet
+  "ntpc-plastic-rope", # Plastic rope
+]
 items = ["plastic-storage-box"]
 
 [[choice]]
@@ -242,6 +259,7 @@ listed_items = ["ethernet-cable", "mouse"]
 [[choice]]
 id = "information-equipment"
 tags = ["electronics", "communication-equipment"]
+match_tags = ["mobile-handsets"]
 parent = "electrical-equipment"
 label = { zh-Hant-TW = "電腦設備、手機及配件", en = "Computers, phones and accessories" }
 guidance = { zh-Hant-TW = "清除個人資料後，將指引收受的設備與配件分開交回收。", en = "Erase personal data and hand the accepted equipment and accessories to recycling separately." }
@@ -300,6 +318,7 @@ source_url = "https://recycle.epb.taichung.gov.tw/recying/resource.asp"
 
 [[choice]]
 id = "clean-bag"
+match_tags = ["clean-film-bags", "single-resin-bags"]
 tags = ["plastic", "bags", "flexible-packaging"]
 parent = "plastic-packing"
 label = { zh-Hant-TW = "乾淨塑膠袋", en = "Clean plastic bag" }
@@ -312,6 +331,7 @@ condition_names = { zh-Hant-TW = "乾淨單一材質", en = "Clean, single mater
 
 [[choice]]
 id = "dirty-bag"
+match_tags = ["dirty-film-bags", "single-resin-bags"]
 tags = ["plastic", "bags", "flexible-packaging"]
 parent = "plastic-packing"
 label = { zh-Hant-TW = "沾油或髒污的塑膠袋", en = "Soiled plastic bag" }
@@ -324,6 +344,7 @@ condition_names = { zh-Hant-TW = "髒污或殘留油漬", en = "Dirty or greasy"
 
 [[choice]]
 id = "foam-packaging"
+match_tags = ["eps-foodware", "eps-packing"]
 tags = ["plastic", "foam", "packaging"]
 parent = "plastic-packing"
 label = { zh-Hant-TW = "乾淨保麗龍包材或餐盤", en = "Clean foam packaging or trays" }
@@ -382,6 +403,7 @@ listed_items = ["fruit-foam-net"]
 
 [[choice]]
 id = "bubble-wrap"
+match_tags = ["bubble-film"]
 tags = ["film", "flexible-packaging"]
 parent = "plastic-packing"
 label = { zh-Hant-TW = "氣泡紙", en = "Bubble wrap" }
@@ -503,6 +525,7 @@ guidance = { zh-Hant-TW = "臺中可原型再利用蠟燭玻璃罐。剩餘蠟�
 source_url = "https://recycle.epb.taichung.gov.tw/recying/resource.asp?Page=6"
 stream = "recycling"
 listed_items = ["glass-candle-jar"]
+items = ["municipal-9fc29e56802f5130136e"]
 
 [[choice]]
 id = "bleach-container"
@@ -533,3 +556,48 @@ guidance = { zh-Hant-TW = "市府列為一般垃圾，無再使用價值時裝�
 source_url = "https://recycle.epb.taichung.gov.tw/recying/resource.asp?Page=9"
 stream = "general"
 listed_items = ["pillow", "curtain"]
+
+[[choice]]
+id = "plastic-blinds"
+tags = ["plastic", "household-equipment"]
+parent = "plastic-materials"
+label = { zh-Hant-TW = "塑膠百葉窗", en = "Plastic Venetian blinds" }
+guidance = { zh-Hant-TW = "臺中市在一般塑膠回收清單中列出百葉窗。將塑膠葉片與可拆除的其他材質分開，交資源回收車。", en = "Taichung lists Venetian blinds in its household plastics collection. Separate plastic slats from detachable fittings and hand them to the recycling truck." }
+source_url = "https://recycle.epb.taichung.gov.tw/recying/recying_11.asp"
+stream = "recycling"
+listed_items = ["ntpc-venetian-blinds"]
+condition = "plastic"
+condition_names = { zh-Hant-TW = "塑膠葉片", en = "Plastic slats" }
+
+[[choice]]
+id = "other-blinds"
+tags = ["household-equipment"]
+parent = "plastic-materials"
+label = { zh-Hant-TW = "其他材質百葉窗", en = "Other Venetian blinds" }
+guidance = { zh-Hant-TW = "向清潔隊說明葉片材質與尺寸，確認金屬、木質或混合部件應如何交付。", en = "Give the cleaning team the slat material and dimensions to confirm the handoff for metal, wood or mixed components." }
+source_url = "https://recycle.epb.taichung.gov.tw/recying/recying_11.asp"
+stream = "check"
+action_kind = "consult"
+items = ["ntpc-venetian-blinds"]
+condition = "other-material"
+condition_names = { zh-Hant-TW = "其他或不明材質", en = "Other or unknown material" }
+
+[[choice]]
+id = "cassette-shells"
+tags = ["plastic", "leisure-equipment", "household-equipment"]
+parent = "plastic-materials"
+label = { zh-Hant-TW = "錄音帶及錄影帶外殼", en = "Audio and video cassette shells" }
+guidance = { zh-Hant-TW = "拆出磁帶，將塑膠外殼交資源回收車；內部磁帶交垃圾車。", en = "Remove the magnetic tape. Give the plastic cassette shell to the recycling truck and the loose tape to the garbage truck." }
+source_url = "https://recycle.epb.taichung.gov.tw/recying/resource.asp?Page=1"
+stream = "recycling"
+listed_items = ["municipal-1758475dfac6ee7ff2cc", "municipal-ee4d0e40bb863e89fce7", "ntpc-audio-cassette-shell"]
+
+[[choice]]
+id = "cassette-ribbon"
+tags = ["plastic", "leisure-equipment"]
+parent = "plastic-materials"
+label = { zh-Hant-TW = "錄音帶或錄影帶內帶", en = "Loose magnetic recording tape" }
+guidance = { zh-Hant-TW = "將內部磁帶交垃圾車。已拆下的塑膠外殼另交資源回收車。", en = "Give the loose tape to the garbage truck. The empty plastic cassette shell goes to recycling separately." }
+source_url = "https://recycle.epb.taichung.gov.tw/recying/resource.asp?Page=1"
+stream = "general"
+listed_items = ["ntpc-audio-cassette-tape-ribbon", "ntpc-vhs-tape-ribbon"]

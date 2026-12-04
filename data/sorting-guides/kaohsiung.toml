@@ -42,6 +42,7 @@ source_url = "https://ksepb.kcg.gov.tw/staticpage/management07"
 id = "food-cooked"
 tags = ["food", "meat"]
 parent = "food"
+match_tags = ["cooked-leftovers", "edible-powders", "soy-food-scraps"]
 label = { zh-Hant-TW = "煮熟的飯麵、肉或海鮮", en = "Cooked rice, noodles, meat or seafood" }
 guidance = { zh-Hant-TW = "飯麵、豆腐、奶粉、肉類及蝦殼列於熟廚餘。瀝水並挑出包材、免洗餐具與粽葉。", en = "Put rice, noodles, tofu, milk powder, meat and shrimp shells in the cooked-food bin. Drain and remove wrappers, utensils and dumpling leaves." }
 source_url = "https://ksepb.kcg.gov.tw/staticpage/management07"
@@ -81,6 +82,7 @@ match_tags = ["plastic-bottles", "plastic-trays"]
 
 [[choice]]
 id = "foam-food-tray"
+match_tags = ["eps-foodware"]
 tags = ["foam", "food-packaging"]
 parent = "plastic"
 label = { zh-Hant-TW = "保麗龍生鮮托盤或餐碗", en = "A foam food tray or bowl" }
@@ -146,6 +148,7 @@ listed_items = ["dumpling-leaf", "tea-bag"]
 
 [[choice]]
 id = "used-paper"
+match_tags = ["absorbent-hygiene"]
 tags = ["paper", "personal-care", "hygiene-products"]
 parent = "paper"
 label = { zh-Hant-TW = "不能再生的紙與衛生用品", en = "Non-recyclable paper and hygiene waste" }
@@ -200,6 +203,7 @@ match_tags = ["lamps"]
 [[choice]]
 id = "discs-phones"
 tags = ["electronics", "optical-media", "communication-equipment"]
+match_tags = ["mobile-handsets"]
 parent = "electronics-lighting"
 label = { zh-Hant-TW = "手機與光碟", en = "Mobile phones and optical discs" }
 guidance = { zh-Hant-TW = "市府將光碟片與廢手機列為資收日交回收車的物品。", en = "Give mobile phones and optical discs to the recycling truck on a recycling day." }
@@ -227,8 +231,9 @@ guidance = { zh-Hant-TW = "魚缸、安全玻璃與陶瓷屬不可回收物。�
 source_url = "https://recycle.ksepb.kcg.gov.tw/Announcement/bulletin?PageType=1&SiteDirectory=recycle&id=644b2e74-cb2d-47b6-974f-830f04bf2143"
 stream = "general"
 listed_items = ["glass-aquarium"]
-match_tags = ["ceramic"]
+match_tags = ["ceramic", "glass-mirrors", "tempered-glass"]
 action_kind = "consult"
+items = ["municipal-6a1b659406760ade23cf", "municipal-91afae6725247ba58b82", "municipal-995b6f5d1cdd2daa8a91", "municipal-3da19765e6461c981bd2", "municipal-db35f8b0e9a1afc363c4", "municipal-06c120ff1518a4d0e731", "municipal-e9bab15f9749144dccbc"]
 
 [[choice]]
 id = "ordinary-glass"
@@ -239,6 +244,7 @@ guidance = { zh-Hant-TW = "普通玻璃杯、碗、盤列於回收項目。與�
 source_url = "https://ksepb.kcg.gov.tw/StaticPage/management06"
 stream = "recycling"
 listed_items = ["glass-tableware"]
+match_tags = ["glass-tableware"]
 
 [[choice]]
 id = "computer-peripherals"
@@ -252,6 +258,7 @@ listed_items = ["mouse", "computer-motherboard", "hard-drive", "tablet", "phone-
 
 [[choice]]
 id = "plastics-rigid"
+match_tags = ["plastic-pipe"]
 tags = ["plastic"]
 parent = "plastic"
 label = { zh-Hant-TW = "塑膠水管、塑膠花盆與臉盆", en = "Plastic pipe, plant pots and basins" }
@@ -275,6 +282,7 @@ items = ["plastic-cup-sealing-film"]
 
 [[choice]]
 id = "clean-bags"
+match_tags = ["clean-film-bags", "single-resin-bags"]
 tags = ["plastic", "bags", "flexible-packaging"]
 parent = "plastic"
 label = { zh-Hant-TW = "乾淨塑膠袋", en = "Clean plastic bags" }

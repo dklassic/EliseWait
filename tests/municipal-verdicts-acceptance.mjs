@@ -11,6 +11,7 @@ const assert = {
 let guide, items;
 const municipalities = new Map();
 const municipality = id => municipalities.get(id);
+const glassCup = "municipal-51e25edb9bb7259f1b2b";
 
 async function loadMunicipality(area) {
   const catalog = await (await fetch("/" + area.item_catalog)).json();
@@ -82,6 +83,21 @@ function auditCatalog() {
 
 function auditExceptions() {
   const taichung = municipality("taichung");
+  for (const area of guide.areas) {
+    const cupRules = municipality(area.id).resolve(glassCup);
+    assert.ok(cupRules.length && cupRules.every(rule => rule.stream === "recycling"), area.id + " glass drinking cup");
+  }
+  assert.deepEqual(taichung.resolve(glassCup).map(rule => rule.guide_choice), ["glass-container"]);
+  assert.deepEqual(taichung.resolve("ntpc-plastic-rope").map(rule => rule.stream), ["recycling"]);
+  assert.deepEqual(taichung.resolve("ntpc-venetian-blinds", undefined, "plastic").map(rule => rule.stream), ["recycling"]);
+  assert.deepEqual(taichung.resolve("ntpc-audio-cassette-tape-ribbon").map(rule => rule.stream), ["general"]);
+  const miaoli = municipality("miaoli");
+  for (const [district, choice, stream] of [["頭份市", "toufen-separate-glass", "recycling"], ["苗栗市", "national-glass-mirrors", "general"]]) {
+    assert.deepEqual(miaoli.resolve("ntpc-mirror", district).map(rule => [rule.guide_choice, rule.stream]), [[choice, stream]]);
+  }
+  const heading = items.find(item => item.names["zh-Hant-TW"] === "金屬容器及金屬用品" && item.names.en === "Metal containers and utensils");
+  assert.ok(heading, "bilingual metal containers and utensils heading");
+  assert.deepEqual(taichung.resolve(heading.id).map(rule => [rule.guide_choice, rule.listed]), [["metal-articles", true]]);
   const tin = items.find(item => item.names["zh-Hant-TW"] === "八寶粥鐵罐");
   const [tinRule] = taichung.resolve(tin.id);
   assert.equal(tinRule.guide_choice, "metal-articles");
@@ -132,6 +148,11 @@ async function auditInterface() {
     }
   };
   const answer = document.querySelector("#answer");
+  location.hash = "#guide?area=taichung&lang=zh-Hant-TW&date=2026-12-04&item=" + glassCup;
+  await until(() => answer.querySelector(".badge")?.textContent === "資源回收"
+    && answer.querySelector('[data-tags="matched"] a[data-tag="glass-tableware"]')
+    && answer.querySelector('.verdict-basis a[data-sort-step="glass-container"]')
+    && answer.querySelector(".disposal-instruction")?.textContent.includes("家戶玻璃瓶、碗、杯可回收"), "Taichung glass cup recycling card");
   const tin = items.find(item => item.names["zh-Hant-TW"] === "八寶粥鐵罐");
   location.hash = "#guide?area=taichung&lang=zh-Hant-TW&date=2026-12-04&item=" + tin.id;
   await until(() => answer.querySelector('[data-tags="matched"]')?.textContent.includes("金屬包裝罐")

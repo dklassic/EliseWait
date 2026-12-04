@@ -46,7 +46,7 @@ source_url = "https://cyepb.cyhg.gov.tw/cp.aspx?n=3992"
 stream = "food"
 listed_items = ["vegetable-leaves", "banana-peel", "cooked-rice", "tofu"]
 items = ["orange-peel", "watermelon-rind", "pomelo-peel"]
-match_tags = ["soft-fruit", "cooked-food", "raw-leaves"]
+match_tags = ["baked-leftovers", "cooked-food", "raw-leaves", "soft-fruit"]
 
 [[choice]]
 id = "hard"
@@ -61,6 +61,7 @@ items = ["mango-stone"]
 
 [[choice]]
 id = "hygiene"
+match_tags = ["absorbent-hygiene"]
 tags = ["hygiene-products"]
 label = { zh-Hant-TW = "衛生紙、紙尿布或使用過的吸管", en = "Used tissue, diapers or drinking straws" }
 guidance = { zh-Hant-TW = "這些日用品屬一般垃圾，請交垃圾車；塑膠飲料瓶另交回收。", en = "Put these items on the general garbage truck. Separate plastic drink bottles for recycling." }
@@ -83,7 +84,7 @@ guidance = { zh-Hant-TW = "清空洗淨，依褐色、綠色、透明分開，�
 source_url = "https://cyepb.cyhg.gov.tw/cp.aspx?n=3992"
 stream = "recycling"
 listed_items = ["glass-bottle"]
-match_tags = ["food-glass-bottles"]
+match_tags = ["food-glass-bottles", "glass-bottle-fragments"]
 
 [[choice]]
 id = "batteries"
@@ -123,6 +124,7 @@ match_tags = ["metal-cans", "plastic-bottles", "plastic-trays"]
 
 [[choice]]
 id = "foam"
+match_tags = ["eps-foodware", "eps-packing"]
 tags = ["foam", "packaging"]
 parent = "special"
 label = { zh-Hant-TW = "乾淨保麗龍", en = "Clean foam" }
@@ -140,10 +142,11 @@ guidance = { zh-Hant-TW = "縣圖表列出照明光源、電腦設備和光碟�
 source_url = "https://cyepb.cyhg.gov.tw/cp.aspx?n=3992"
 stream = "recycling"
 listed_items = ["compact-disc", "compact-fluorescent", "fluorescent-tube", "desktop-computer", "laptop", "computer-monitor", "keyboard", "tablet", "mobile-phone"]
-match_tags = ["computers"]
+match_tags = ["computers", "mobile-handsets"]
 
 [[choice]]
 id = "snacks-and-receipts"
+match_tags = ["foil-lined-bags"]
 tags = ["paper", "treated-paper", "flexible-packaging", "food-packaging"]
 parent = "paper"
 label = { zh-Hant-TW = "複合零食袋、電子發票", en = "Multilayer snack bags and thermal receipts" }
@@ -160,7 +163,7 @@ label = { zh-Hant-TW = "吃剩的熟肉", en = "Cooked meat left on the plate" }
 guidance = { zh-Hant-TW = "縣府圖表把沒吃完的食物列為廚餘，並以熟香腸為例。將熟肉從包材和骨頭分出，交廚餘。", en = "The county poster includes leftover food and illustrates cooked sausage. Remove packaging and bones and put cooked meat scraps in food waste." }
 source_url = "https://cyepb.cyhg.gov.tw/cp.aspx?n=3992"
 stream = "food"
-match_tags = ["meat"]
+match_tags = ["cooked-meat", "meat"]
 condition = "cooked"
 condition_names = { zh-Hant-TW = "煮熟的肉", en = "Cooked meat" }
 
@@ -172,7 +175,7 @@ label = { zh-Hant-TW = "生肉與內臟", en = "Raw meat or offal" }
 guidance = { zh-Hant-TW = "縣府圖卡以吃剩的熟食為例，生肉和內臟的處理方式未說明；交付前向所在地清潔隊說明品項。", en = "The county’s poster illustrates cooked leftovers but gives no entry for raw meat or offal. Identify the material to the township crew and confirm the handover." }
 source_url = "https://cyepb.cyhg.gov.tw/cp.aspx?n=3992"
 stream = "check"
-match_tags = ["meat"]
+match_tags = ["meat", "uncooked-meat"]
 action_kind = "consult"
 condition = "raw"
 condition_names = { zh-Hant-TW = "生肉或內臟", en = "Raw meat or offal" }

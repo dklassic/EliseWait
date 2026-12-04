@@ -76,6 +76,7 @@ match_tags = ["plain-paper"]
 
 [[choice]]
 id = "hygiene"
+match_tags = ["absorbent-hygiene"]
 tags = ["hygiene-products"]
 parent = "papers"
 label = { zh-Hant-TW = "衛生紙、尿布或沾油的紙", en = "Used tissue, diapers or greasy paper" }
@@ -93,7 +94,7 @@ guidance = { zh-Hant-TW = "瓶罐去蓋、倒空並洗淨瀝乾後回收。碎�
 source_url = "https://www.matsuerb.gov.tw/upload/pdf-20250610140208.pdf#page=1"
 stream = "recycling"
 listed_items = ["glass-bottle", "glass-jar"]
-match_tags = ["food-glass-bottles"]
+match_tags = ["food-glass-bottles", "glass-bottle-fragments", "glass-packaging"]
 
 [[choice]]
 id = "bulky"
@@ -146,7 +147,7 @@ source_url = "https://www.matsuerb.gov.tw/upload/pdf-20250610140208.pdf#page=2"
 stream = "recycling"
 listed_items = ["plastic-milk-bottle", "plastic-oil-bottle", "body-wash-bottle", "plastic-drink-cup", "plastic-hose", "plastic-clothes-hanger", "plastic-film-canister", "washbasin", "toothpaste-tube"]
 items = ["plastic-storage-box", "plastic-laundry-basket", "pudding-cup"]
-match_tags = ["plastic-bottles", "plastic-trays"]
+match_tags = ["plastic-bottles", "plastic-trays", "plastic-pipe"]
 
 [[choice]]
 id = "plastic-rejects"
@@ -160,6 +161,7 @@ listed_items = ["plastic-cup-sealing-film", "plastic-cling-film", "plastic-straw
 
 [[choice]]
 id = "foam-net"
+match_tags = ["eps-foodware", "eps-packing"]
 tags = ["foam", "packaging"]
 parent = "containers"
 label = { zh-Hant-TW = "保麗龍與水果網套", en = "Foam packaging and fruit nets" }
@@ -177,6 +179,8 @@ guidance = { zh-Hant-TW = "縣表不收魚缸、強化玻璃、門窗玻璃與�
 source_url = "https://www.matsuerb.gov.tw/upload/pdf-20250610140208.pdf#page=2"
 stream = "general"
 listed_items = ["glass-aquarium"]
+match_tags = ["glass-mirrors", "tempered-glass"]
+items = ["municipal-6a1b659406760ade23cf", "municipal-91afae6725247ba58b82", "municipal-995b6f5d1cdd2daa8a91", "municipal-3da19765e6461c981bd2", "municipal-62eba843ced7e42c0597", "municipal-06c120ff1518a4d0e731", "ntpc-door-or-window-glass"]
 
 [[choice]]
 id = "electrical-goods"
@@ -210,6 +214,7 @@ action_kind = "booking"
 [[choice]]
 id = "electronics"
 tags = ["electronics", "communication-equipment"]
+match_tags = ["mobile-handsets"]
 parent = "electrical-goods"
 label = { zh-Hant-TW = "手機、光碟及碳粉匣", en = "Phones, discs and toner cartridges" }
 guidance = { zh-Hant-TW = "手機與充電器保持完整。光碟及碳粉匣裝箱或裝袋，分項交回收。", en = "Keep phones and chargers intact. Box or bag discs and toner cartridges separately for recycling." }
@@ -262,6 +267,7 @@ condition_names = { zh-Hant-TW = "乾淨可穿", en = "Clean and wearable" }
 [[choice]]
 id = "textile-exclusions"
 tags = ["textile", "clothing", "footwear"]
+match_tags = ["underwear", "soft-toys"]
 parent = "clothes-linen"
 label = { zh-Hant-TW = "鞋襪、玩偶與內衣", en = "Shoes, socks, toys and underwear" }
 guidance = { zh-Hant-TW = "縣分類表不收鞋、襪、布偶及內衣褲，放一般垃圾。", en = "The county excludes shoes, socks, plush toys and underwear from used-clothing collection. Bag these as general garbage." }
@@ -294,6 +300,7 @@ items = ["mango-stone"]
 id = "meat-and-powder"
 tags = ["food", "meat"]
 parent = "food"
+match_tags = ["cooked-meat", "edible-powders", "uncooked-meat"]
 label = { zh-Hant-TW = "肉類與可食用粉末", en = "Meat and edible powders" }
 guidance = { zh-Hant-TW = "縣表將生肉、內臟與熟肉都列作廚餘；奶粉同屬表列的可食用粉末。拆去包裝。", en = "The county lists raw meat and offal, cooked meat and edible powders such as milk powder as food waste. Remove the packaging." }
 source_url = "https://www.matsuerb.gov.tw/upload/pdf-20250610140208.pdf#page=5"
@@ -302,6 +309,7 @@ listed_items = ["meat-scraps", "milk-powder"]
 
 [[choice]]
 id = "clean-bag-nangan"
+match_tags = ["clean-film-bags", "single-resin-bags"]
 tags = ["plastic", "bags", "flexible-packaging"]
 parent = "containers"
 label = { zh-Hant-TW = "南竿乾淨塑膠袋", en = "Clean bags in Nangan" }
@@ -337,6 +345,7 @@ condition_names = { zh-Hant-TW = "橡膠製", en = "Rubber boots" }
 
 [[choice]]
 id = "uncoloured-acrylic"
+match_tags = ["clear-acrylic"]
 tags = ["plastic"]
 parent = "rigid-materials"
 label = { zh-Hant-TW = "透明純壓克力", en = "Clear pure acrylic" }
@@ -349,6 +358,7 @@ condition_names = { zh-Hant-TW = "透明單一材質", en = "Clear and single-ma
 
 [[choice]]
 id = "decorated-acrylic"
+match_tags = ["coated-acrylic"]
 tags = ["plastic"]
 parent = "rigid-materials"
 label = { zh-Hant-TW = "非透明或複合壓克力", en = "Opaque or composite acrylic" }

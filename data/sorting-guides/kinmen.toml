@@ -56,7 +56,7 @@ source_url = "https://kepb.kinmen.gov.tw/cp.aspx?n=72B1C2142CAF66CB"
 stream = "recycling"
 listed_items = ["glass-bottle", "glass-tableware"]
 items = ["perfume-glass-bottle"]
-match_tags = ["food-glass-bottles"]
+match_tags = ["food-glass-bottles", "glass-tableware", "glass-bottle-fragments", "glass-packaging"]
 
 [[choice]]
 id = "kitchen"
@@ -74,7 +74,7 @@ source_url = "https://kepb.kinmen.gov.tw/cp.aspx?n=C219D4DEF1A9AB4F"
 stream = "food"
 listed_items = ["vegetable-leaves"]
 items = ["tofu", "banana-peel", "orange-peel", "watermelon-rind"]
-match_tags = ["cooked-food", "soft-fruit", "raw-leaves", "raw-vegetables", "meat"]
+match_tags = ["cooked-food", "cooked-leftovers", "meat", "raw-leaves", "raw-vegetables", "soft-fruit", "soft-produce-scraps"]
 
 [[choice]]
 id = "food-container"
@@ -157,7 +157,7 @@ guidance = { zh-Hant-TW = "先倒空洗淨。縣表按材質列出飲料與食�
 source_url = "https://kepb.kinmen.gov.tw/cp.aspx?n=72B1C2142CAF66CB"
 stream = "recycling"
 listed_items = ["plastic-milk-bottle", "plastic-oil-bottle", "pet-bottle", "probiotic-drink-bottle", "rigid-plastic-food-tray", "plastic-blister-shell", "plastic-egg-carton", "foam-food-tray", "packing-foam"]
-match_tags = ["plastic-bottles"]
+match_tags = ["plastic-bottles", "eps-foodware", "eps-packing", "plastic-sheet-packaging"]
 
 [[choice]]
 id = "plastic-articles"
@@ -168,6 +168,7 @@ source_url = "https://kepb.kinmen.gov.tw/cp.aspx?n=72B1C2142CAF66CB"
 
 [[choice]]
 id = "plastic-household"
+match_tags = ["plastic-pipe"]
 tags = ["plastic", "rigid-plastic-goods"]
 parent = "plastic-articles"
 label = { zh-Hant-TW = "硬塑膠製品", en = "Rigid plastic articles" }
@@ -186,7 +187,7 @@ guidance = { zh-Hant-TW = "縣表不收保鮮膜、膠帶、雨鞋、橡膠製�
 source_url = "https://kepb.kinmen.gov.tw/cp.aspx?n=72B1C2142CAF66CB"
 stream = "general"
 listed_items = ["plastic-cling-film", "packing-tape", "rain-boots", "acrylic-sheet"]
-match_tags = ["rubber"]
+match_tags = ["rubber", "acrylic-sheet-stock"]
 
 [[choice]]
 id = "light-poncho"
@@ -250,7 +251,7 @@ guidance = { zh-Hant-TW = "金門列出電腦周邊、手機和電器供回收�
 source_url = "https://kepb.kinmen.gov.tw/cp.aspx?n=72B1C2142CAF66CB"
 stream = "recycling"
 listed_items = ["desktop-computer", "laptop", "keyboard", "mouse", "printer", "hard-drive", "computer-monitor", "computer-motherboard", "electric-fan", "rice-cooker", "hair-dryer", "mobile-phone"]
-match_tags = ["large-appliances"]
+match_tags = ["large-appliances", "mobile-handsets"]
 action_kind = "consult"
 
 [[choice]]
@@ -282,8 +283,9 @@ guidance = { zh-Hant-TW = "魚缸、陶瓷及安全玻璃不可和一般玻璃�
 source_url = "https://kepb.kinmen.gov.tw/cp.aspx?n=72B1C2142CAF66CB"
 stream = "general"
 listed_items = ["glass-aquarium"]
-match_tags = ["ceramic"]
+match_tags = ["ceramic", "glass-mirrors", "flat-glass", "tempered-glass"]
 action_kind = "consult"
+items = ["municipal-6a1b659406760ade23cf", "municipal-91afae6725247ba58b82", "municipal-995b6f5d1cdd2daa8a91", "municipal-3da19765e6461c981bd2", "municipal-62eba843ced7e42c0597", "municipal-06c120ff1518a4d0e731", "ntpc-door-or-window-glass", "municipal-e9bab15f9749144dccbc"]
 
 [[choice]]
 id = "cables"
@@ -297,6 +299,7 @@ items = ["ethernet-cable", "charging-cable"]
 
 [[choice]]
 id = "clean-bag"
+match_tags = ["clean-film-bags", "single-resin-bags"]
 tags = ["plastic", "bags", "flexible-packaging"]
 parent = "plastic-articles"
 label = { zh-Hant-TW = "乾淨塑膠袋", en = "Clean plastic bags" }

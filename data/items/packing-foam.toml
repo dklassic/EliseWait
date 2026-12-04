@@ -1,6 +1,6 @@
 schema_version = 1
 id = "packing-foam"
-tags = ["foam", "packaging", "plastic", "rigid-packaging"]
+tags = ["eps-packing", "foam", "packaging", "plastic", "rigid-packaging"]
 
 [names]
 en = "Foam packaging block"

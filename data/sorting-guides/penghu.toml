@@ -67,6 +67,7 @@ source_url = "https://www.npu.edu.tw/df_ufiles/087/114%E5%AD%B8%E5%B9%B4%E5%BA%A
 [[choice]]
 id = "tissue"
 tags = ["hygiene-products", "food-utensil", "textile"]
+match_tags = ["soft-toys"]
 parent = "household"
 label = { zh-Hant-TW = "衛生紙、免洗筷或布偶", en = "Used tissue, chopsticks or plush toy" }
 guidance = { zh-Hant-TW = "衛生紙、用過的免洗筷和廢棄布偶交一般垃圾車。", en = "Give used tissues, disposable chopsticks and discarded plush toys to the general garbage truck." }
@@ -124,6 +125,7 @@ condition_names = { zh-Hant-TW = "豬、牛、羊大骨", en = "Large pork, beef
 id = "meals"
 tags = ["food"]
 parent = "food"
+match_tags = ["edible-powders", "soy-food-scraps"]
 label = { zh-Hant-TW = "麵食、豆製品與奶粉", en = "Noodles, soy products and milk powder" }
 guidance = { zh-Hant-TW = "澎湖收米麵、豆製品與可食用粉末，不分生熟，瀝去水分後交廚餘。", en = "Penghu accepts noodles, soy products and edible powders in its combined food collection. Remove water before handover." }
 source_url = "https://www.phepb.gov.tw/home.jsp?act=view&dataserno=202506250001&id=18"
@@ -140,7 +142,7 @@ guidance = { zh-Hant-TW = "縣府分類表將乾淨的保麗龍、容器及廢�
 source_url = "https://www.npu.edu.tw/df_ufiles/087/114%E5%AD%B8%E5%B9%B4%E5%BA%A6%E6%96%B0%E7%94%9F%E5%85%A5%E5%AD%B8%E8%BC%94%E5%B0%8E%E6%89%8B%E5%86%8A%E3%80%90%E6%A0%B8%E5%AE%9A%E7%89%88%E3%80%91.pdf#page=131"
 stream = "recycling"
 items = ["packing-foam", "foam-food-tray"]
-match_tags = ["plain-paper"]
+match_tags = ["plain-paper", "eps-foodware", "eps-packing"]
 
 [[choice]]
 id = "clothes"
@@ -163,7 +165,7 @@ guidance = { zh-Hant-TW = "縣表將電子電器、資訊物品、光碟與手�
 source_url = "https://www.npu.edu.tw/df_ufiles/087/114%E5%AD%B8%E5%B9%B4%E5%BA%A6%E6%96%B0%E7%94%9F%E5%85%A5%E5%AD%B8%E8%BC%94%E5%B0%8E%E6%89%8B%E5%86%8A%E3%80%90%E6%A0%B8%E5%AE%9A%E7%89%88%E3%80%91.pdf#page=131"
 stream = "recycling"
 listed_items = ["mobile-phone", "compact-disc", "laptop", "desktop-computer", "television", "washing-machine", "air-conditioner"]
-match_tags = ["computers", "large-appliances"]
+match_tags = ["computers", "large-appliances", "mobile-handsets"]
 action_kind = "consult"
 
 [[choice]]
@@ -181,6 +183,7 @@ match_tags = ["batteries"]
 id = "cooked-meat"
 tags = ["food", "meat"]
 parent = "food"
+match_tags = ["cooked-meat"]
 label = { zh-Hant-TW = "煮熟的肉類", en = "Cooked meat" }
 guidance = { zh-Hant-TW = "廚餘廠列熟的雞、鴨、魚、肉類為可收項目。去除骨殼、包材及水分。", en = "The food plant accepts cooked poultry, fish and meat. Remove excluded bones, shells, packaging and excess water." }
 source_url = "https://www.phepb.gov.tw/home.jsp?act=view&dataserno=202506250001&id=18"
@@ -201,6 +204,7 @@ items = ["bamboo-shoot-husk", "pineapple-crown"]
 
 [[choice]]
 id = "clean-bags"
+match_tags = ["clean-film-bags", "single-resin-bags"]
 tags = ["plastic", "bags", "flexible-packaging"]
 parent = "packaging"
 label = { zh-Hant-TW = "乾淨塑膠袋", en = "Clean plastic bags" }
@@ -243,7 +247,7 @@ label = { zh-Hant-TW = "生肉與內臟", en = "Raw meat or offal" }
 guidance = { zh-Hant-TW = "縣廚餘廠明列熟肉，未明列生肉與內臟。先向所在地清潔隊說明品項，確認去向。", en = "Penghu’s published intake specifies cooked meat. Ask the township crew how to hand over raw meat or offal before using the food bin." }
 source_url = "https://www.phepb.gov.tw/home.jsp?act=view&dataserno=202506250001&id=18"
 stream = "check"
-match_tags = ["meat"]
+match_tags = ["meat", "uncooked-meat"]
 action_kind = "consult"
 condition = "raw"
 condition_names = { zh-Hant-TW = "生肉或內臟", en = "Raw meat or offal" }

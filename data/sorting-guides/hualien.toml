@@ -91,7 +91,7 @@ source_url = "https://www.hlepb.gov.tw/cht/index.php?article_id=864&code=list&fl
 stream = "food"
 listed_items = ["guava", "apple", "pear", "vegetable-leaves", "pomelo-peel", "orange-peel", "banana-peel", "tea-leaves", "coffee-grounds"]
 items = ["watermelon-rind"]
-match_tags = ["soft-fruit", "raw-leaves"]
+match_tags = ["raw-leaves", "soft-fruit", "soft-produce-scraps"]
 
 [[choice]]
 id = "meals"
@@ -103,7 +103,7 @@ source_url = "https://www.hlepb.gov.tw/cht/index.php?article_id=864&code=list&fl
 stream = "food"
 listed_items = ["cooked-rice", "noodles"]
 items = ["tofu"]
-match_tags = ["cooked-food"]
+match_tags = ["baked-leftovers", "cooked-food", "cooked-leftovers"]
 
 [[choice]]
 id = "hard-scraps"
@@ -116,6 +116,7 @@ source_url = "https://www.hlepb.gov.tw/cht/index.php?article_id=864&code=list&fl
 id = "plant-exclusions"
 tags = ["food", "food-scrap", "plant-fiber"]
 parent = "hard-scraps"
+match_tags = ["edible-powders"]
 label = { zh-Hant-TW = "硬果殼、粗纖維與奶粉", en = "Hard husks, fibres and milk powder" }
 guidance = { zh-Hant-TW = "縣表不收椰子、榴槤殼、玉米芯、玉米殼、竹筍殼、甘蔗渣及奶粉等粉末。這些請交一般垃圾。", en = "Keep hard husks, corncobs and husks, bamboo shoot husks, cane pulp and powdered foods like milk powder out of the food bin. Use general garbage." }
 source_url = "https://www.hlepb.gov.tw/cht/index.php?article_id=864&code=list&flag=detail&ids=68"
@@ -148,7 +149,7 @@ guidance = { zh-Hant-TW = "縣局列出電視、冰箱、洗衣機、冷暖氣�
 source_url = "https://www.hlepb.gov.tw/cht/index.php?article_id=317&code=list&flag=detail&ids=142"
 stream = "recycling"
 listed_items = ["television", "refrigerator", "washing-machine", "air-conditioner", "electric-fan", "compact-disc", "mobile-phone", "phone-charger"]
-match_tags = ["computers"]
+match_tags = ["computers", "mobile-handsets"]
 action_kind = "consult"
 
 [[choice]]
@@ -182,6 +183,7 @@ source_url = "https://www.hlepb.gov.tw/cht/index.php?article_id=864&code=list&fl
 id = "pork-exclusion"
 tags = ["food", "meat"]
 parent = "meat-products"
+match_tags = ["raw-pork"]
 label = { zh-Hant-TW = "生豬肉及豬內臟", en = "Raw pork and pig offal" }
 guidance = { zh-Hant-TW = "縣廚餘圖卡在生肉類另列生豬肉與豬隻內臟為排除項目，交一般垃圾。", en = "The county chart specifically excludes uncooked pork and pig offal. Put them in general garbage." }
 source_url = "https://www.hlepb.gov.tw/cht/index.php?article_id=864&code=list&flag=detail&ids=68"

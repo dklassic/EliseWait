@@ -1,6 +1,6 @@
 schema_version = 1
 id = "bubble-wrap"
-tags = ["film", "flexible-packaging", "packaging", "plastic"]
+tags = ["bubble-film", "film", "flexible-packaging", "packaging", "plastic"]
 
 [names]
 en = "Bubble wrap"

@@ -1,7 +1,7 @@
 area = "tainan"
 reviewed = 2026-12-03
 verdicts_from = 2026-12-03
-complete_conditions = ["glass-aquarium", "raincoat"]
+complete_conditions = ["glass-aquarium", "raincoat", "municipal-6a1b659406760ade23cf", "municipal-3da19765e6461c981bd2"]
 
 [[choice]]
 id = "paper"
@@ -31,7 +31,7 @@ source_url = "https://w3fs.tainan.gov.tw/Download.ashx?n=6LOH5rqQ5Zue5pS25a6j5bC
 action = "trucks"
 stream = "recycling"
 listed_items = ["drink-carton", "paper-cup", "paper-bowl", "paper-lunch-box"]
-match_tags = ["drink-cartons"]
+match_tags = ["drink-cartons", "paper-food-packaging"]
 
 [[choice]]
 id = "treated-paper"
@@ -73,6 +73,7 @@ match_tags = ["metal-cans", "food-glass-bottles", "plastic-bottles"]
 
 [[choice]]
 id = "plastic-bag"
+match_tags = ["clean-film-bags", "single-resin-bags"]
 tags = ["plastic", "bags", "flexible-packaging"]
 parent = "packaging"
 label = { zh-Hant-TW = "塑膠袋或有鋁箔內層的袋子", en = "A plastic bag or a foil-lined wrapper" }
@@ -86,6 +87,7 @@ condition_names = { zh-Hant-TW = "乾淨單一材質", en = "Clean and single-ma
 
 [[choice]]
 id = "packing-foam"
+match_tags = ["eps-packing"]
 tags = ["foam", "packaging"]
 parent = "packaging"
 label = { zh-Hant-TW = "包裝電器或食品的保麗龍", en = "Packing foam from an appliance or food box" }
@@ -120,6 +122,7 @@ items = ["mattress"]
 
 [[choice]]
 id = "rejected-bags"
+match_tags = ["dirty-film-bags", "single-resin-bags"]
 tags = ["plastic", "bags", "flexible-packaging"]
 parent = "packaging"
 label = { zh-Hant-TW = "髒污或複合包裝袋", en = "Soiled or multilayer bags" }
@@ -132,6 +135,7 @@ condition_names = { zh-Hant-TW = "髒污或複合材質", en = "Soiled or mixed-
 
 [[choice]]
 id = "snack-bags"
+match_tags = ["foil-lined-bags"]
 tags = ["flexible-packaging", "food-packaging"]
 parent = "packaging"
 label = { zh-Hant-TW = "鋁箔複合食品袋", en = "Foil-lined snack packaging" }
@@ -165,7 +169,7 @@ guidance = { zh-Hant-TW = "臺南將吃剩的米麵食品、豆腐、肉類及�
 source_url = "https://tnda.tainan.gov.tw/civilbook/page.asp?page=83"
 stream = "food"
 listed_items = ["meat-scraps", "milk-powder", "tofu"]
-match_tags = ["cooked-food"]
+match_tags = ["cooked-food", "cooked-leftovers", "soy-food-scraps"]
 
 [[choice]]
 id = "tea-peels"
@@ -219,6 +223,7 @@ listed_items = ["glass-aquarium"]
 action_kind = "consult"
 condition = "ordinary"
 condition_names = { zh-Hant-TW = "非強化玻璃", en = "Ordinary non-tempered glass" }
+items = ["municipal-91afae6725247ba58b82", "municipal-6a1b659406760ade23cf", "municipal-3da19765e6461c981bd2"]
 
 [[choice]]
 id = "safety-glass"
@@ -228,7 +233,7 @@ label = { zh-Hant-TW = "強化或安全玻璃魚缸", en = "Tempered or safety-g
 guidance = { zh-Hant-TW = "強化及安全玻璃不在本市可回收玻璃清單，請告知清潔隊尺寸及材質，依指示另行交付。", en = "Tempered and safety glass are on the non-recyclable list. Tell the cleaning crew what the tank is made of and arrange separate handling." }
 source_url = "https://w3fs.tainan.gov.tw/Download.ashx?n=6LOH5rqQ5Zue5pS25a6j5bCOLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvMTE3L3JlbGZpbGUvMTI0ODMvMTI3ODg2L2NkN2FlZWMzLTQxY2ItNDA5ZC05YjgxLWZmZWE3YzNjYzUwOC5wZGY%3D"
 stream = "general"
-items = ["glass-aquarium"]
+items = ["glass-aquarium", "municipal-995b6f5d1cdd2daa8a91", "municipal-6a1b659406760ade23cf", "municipal-3da19765e6461c981bd2"]
 action_kind = "consult"
 condition = "tempered"
 condition_names = { zh-Hant-TW = "強化、安全玻璃", en = "Tempered or safety glass" }
@@ -243,6 +248,7 @@ source_url = "https://w3fs.tainan.gov.tw/Download.ashx?n=6LOH5rqQ5Zue5pS25a6j5bC
 stream = "recycling"
 listed_items = ["glass-tableware"]
 items = ["glass-candle-jar"]
+match_tags = ["glass-tableware"]
 
 [[choice]]
 id = "rainwear"
@@ -277,6 +283,7 @@ condition_names = { zh-Hant-TW = "橡膠或複合材質", en = "Rubber or mixed 
 
 [[choice]]
 id = "single-plastic-items"
+match_tags = ["acrylic-sheet-stock", "plastic-pipe"]
 tags = ["plastic", "rigid-plastic-goods"]
 parent = "packaging"
 label = { zh-Hant-TW = "塑膠管、臉盆及塑膠花盆", en = "Plastic pipes, basins and plant pots" }

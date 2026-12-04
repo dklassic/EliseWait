@@ -1,6 +1,6 @@
 schema_version = 1
 id = "diaper"
-tags = ["hygiene-products", "personal-care"]
+tags = ["absorbent-hygiene", "hygiene-products", "personal-care"]
 
 [names]
 en = "Disposable diaper"

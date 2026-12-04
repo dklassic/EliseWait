@@ -48,7 +48,7 @@ guidance = { zh-Hant-TW = "玻璃瓶罐可於當地資源回收日交回收車�
 source_url = "https://exlaw.klcg.gov.tw/LawContent.aspx?id=GL000659"
 action = "trucks"
 stream = "recycling"
-match_tags = ["food-glass-bottles"]
+match_tags = ["food-glass-bottles", "glass-packaging"]
 
 [[choice]]
 id = "glass-excluded"
@@ -57,9 +57,14 @@ parent = "glass"
 label = { zh-Hant-TW = "鏡子、窗玻璃或強化玻璃", en = "A mirror, window pane or safety glass" }
 guidance = { zh-Hant-TW = "基隆不收這些物品作玻璃容器回收。請分開存放，告知清潔隊種類與尺寸，再確認交付方式。", en = "Keelung excludes these from glass-container recycling. Keep them apart and contact the cleaning team for the handoff that fits the size and glass type." }
 source_url = "https://exlaw.klcg.gov.tw/LawContent.aspx?id=GL000659"
+stream = "general"
+action_kind = "consult"
+match_tags = ["glass-mirrors", "tempered-glass"]
+items = ["municipal-258bcd8f10041803a8bb", "municipal-62eba843ced7e42c0597", "ntpc-door-or-window-glass"]
 
 [[choice]]
 id = "plastic"
+match_tags = ["eps-packing"]
 tags = ["plastic"]
 label = { zh-Hant-TW = "塑膠袋或保麗龍包材", en = "A plastic bag or foam packaging" }
 guidance = { zh-Hant-TW = "乾淨塑膠袋、包裝用保麗龍可交回收車。保麗龍先去除膠帶與髒污。", en = "Give clean plastic bags and clean packing foam to the recycling crew. Remove tape from packing foam and clear away dirt first." }
@@ -116,6 +121,7 @@ match_tags = ["plastic-bottles", "plastic-trays"]
 
 [[choice]]
 id = "clean-bag"
+match_tags = ["clean-film-bags", "single-resin-bags"]
 tags = ["plastic", "bags", "flexible-packaging"]
 parent = "other-plastic"
 label = { zh-Hant-TW = "乾淨塑膠袋", en = "Clean plastic bag" }
@@ -128,6 +134,7 @@ condition_names = { zh-Hant-TW = "乾淨單一材質", en = "Clean, single mater
 
 [[choice]]
 id = "dirty-bag"
+match_tags = ["dirty-film-bags", "single-resin-bags"]
 tags = ["plastic", "bags", "flexible-packaging"]
 parent = "other-plastic"
 label = { zh-Hant-TW = "沾油或髒污的塑膠袋", en = "Soiled plastic bag" }
@@ -153,7 +160,7 @@ guidance = { zh-Hant-TW = "床單、襪子、鞋子及貼身內衣褲列於不�
 source_url = "https://exlaw.klcg.gov.tw/LawContent.aspx?id=GL000659"
 stream = "general"
 listed_items = ["bedsheet", "socks", "shoes", "bra", "pillow"]
-match_tags = ["footwear"]
+match_tags = ["footwear", "underwear"]
 
 [[choice]]
 id = "kitchen-scraps"
@@ -170,7 +177,7 @@ guidance = { zh-Hant-TW = "基隆市清除辦法將熟廚餘列為回收項目�
 source_url = "https://exlaw.klcg.gov.tw/LawContent.aspx?id=GL000659"
 stream = "general"
 items = ["clam-shell", "oyster-shell", "shrimp-shell", "crab-shell", "fish-bones", "peanut-shell", "eggshell", "animal-bones", "milk-powder"]
-match_tags = ["raw-leaves", "soft-fruit", "raw-vegetables", "plant-fiber", "fruit-parts", "brewing-grounds"]
+match_tags = ["brewing-grounds", "fruit-parts", "plant-fiber", "raw-leaves", "raw-vegetables", "soft-fruit", "soft-produce-scraps"]
 
 [[choice]]
 id = "leftovers"
@@ -180,12 +187,13 @@ label = { zh-Hant-TW = "煮熟的剩飯麵食", en = "Cooked rice and noodles" }
 guidance = { zh-Hant-TW = "可回收熟廚餘。將剩飯或熟麵瀝乾、取出包裝，再倒進廚餘桶。", en = "Cooked leftovers are accepted. Drain rice or noodles and remove packaging before tipping them into the food-waste bucket." }
 source_url = "https://exlaw.klcg.gov.tw/LawContent.aspx?id=GL000659"
 stream = "food"
-match_tags = ["cooked-food"]
+match_tags = ["baked-leftovers", "cooked-food", "cooked-leftovers"]
 
 [[choice]]
 id = "meat-raw"
 tags = ["food", "meat"]
 parent = "kitchen-scraps"
+match_tags = ["uncooked-meat"]
 label = { zh-Hant-TW = "生肉或內臟", en = "Raw meat or organs" }
 guidance = { zh-Hant-TW = "生肉與內臟列為一般垃圾，包好交垃圾車。", en = "The guide excludes raw meat and organs from food waste. Bag them for the garbage truck." }
 source_url = "https://exlaw.klcg.gov.tw/LawContent.aspx?id=GL000659"
@@ -198,6 +206,7 @@ condition_names = { zh-Hant-TW = "生肉", en = "Uncooked" }
 id = "meat-cooked"
 tags = ["food", "food-scrap", "meat"]
 parent = "kitchen-scraps"
+match_tags = ["cooked-meat"]
 label = { zh-Hant-TW = "煮熟的剩肉", en = "Cooked leftover meat" }
 guidance = { zh-Hant-TW = "取出骨頭，將熟肉瀝乾交熟廚餘收集。", en = "Remove bones and drain the cooked meat for cooked-food collection." }
 source_url = "https://exlaw.klcg.gov.tw/LawContent.aspx?id=GL000659"
@@ -242,7 +251,7 @@ source_url = "https://exlaw.klcg.gov.tw/LawContent.aspx?id=GL000659"
 stream = "recycling"
 listed_items = ["compact-disc", "mobile-phone", "phone-charger"]
 items = ["charging-cable", "mouse"]
-match_tags = ["computers"]
+match_tags = ["computers", "mobile-handsets"]
 
 [[choice]]
 id = "home-appliances"
@@ -293,7 +302,7 @@ label = { zh-Hant-TW = "魚缸或玻璃炊具", en = "Aquariums and glass cookwa
 guidance = { zh-Hant-TW = "基隆的資源項目為玻璃容器，非容器的板材、強化或耐火玻璃排除。包妥易碎物，較大的先洽清潔隊。", en = "Keelung collects glass packaging and excludes flat, safety and fire-resistant glass. Secure the non-container glass and consult the crew about large pieces." }
 source_url = "https://exlaw.klcg.gov.tw/LawContent.aspx?id=GL000659"
 stream = "general"
-items = ["glass-aquarium", "glass-cooking-pot"]
+items = ["glass-aquarium", "glass-cooking-pot", "municipal-6a1b659406760ade23cf", "municipal-91afae6725247ba58b82", "municipal-995b6f5d1cdd2daa8a91", "municipal-3da19765e6461c981bd2"]
 action_kind = "consult"
 
 [[choice]]
@@ -320,6 +329,7 @@ condition_names = { zh-Hant-TW = "單一可回收塑膠", en = "One listed resin
 
 [[choice]]
 id = "mixed-material"
+match_tags = ["foil-lined-bags", "silicone"]
 tags = ["plastic", "flexible-packaging", "components", "clothing"]
 parent = "other-plastic"
 label = { zh-Hant-TW = "多層複合、橡膠及塗層用品", en = "Multilayer, rubber or coated articles" }

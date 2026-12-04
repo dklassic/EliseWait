@@ -1,6 +1,6 @@
 schema_version = 1
 id = "washbasin"
-tags = ["container", "household-cleaning", "household-goods", "personal-care", "plastic", "rigid-plastic-goods"]
+tags = ["container", "household-cleaning", "household-goods", "personal-care", "plastic", "plastic-housewares", "rigid-plastic-goods"]
 
 [names]
 en = "Plastic washbasin"

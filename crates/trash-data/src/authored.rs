@@ -333,8 +333,22 @@ pub fn validate_rules(
         tags: Bindings::new(),
     };
     let all_ids: BTreeSet<_> = index.items().iter().map(|item| item.id.clone()).collect();
+    // Municipal directories also publish whole guide headings as searchable items.
+    // Bind the complete bilingual name only; aliases on these headings can name
+    // individual examples with different conditions or collection services.
+    let mut headings = BTreeMap::new();
+    for item in index
+        .items()
+        .iter()
+        .filter(|i| allow_confirmation.contains(&i.id))
+    {
+        headings
+            .entry((&item.names.zh, &item.names.en))
+            .and_modify(|entry| *entry = None)
+            .or_insert(Some(&item.id));
+    }
     for p in tomls(Path::new("data/sorting-guides"))? {
-        let guide: SortingGuide = read(&p)?;
+        let mut guide: SortingGuide = read(&p)?;
         ensure!(
             p.file_stem().and_then(|v| v.to_str()) == Some(&guide.area)
                 && area_ids.contains_key(&guide.area),
@@ -348,7 +362,17 @@ pub fn validate_rules(
             matches.add(&choice.id, &choice.classification, index, false)?;
             tag_matches.add_tags(&choice.id, &choice.classification, index, false)?;
         }
-        for choice in &guide.choice {
+        for choice in &mut guide.choice {
+            if !choice.classification.listed_items.is_empty()
+                && choice.classification.condition.is_none()
+                && choice.action_district.is_none()
+            {
+                if let Some(Some(item)) = headings.get(&(&choice.label.zh, &choice.label.en)) {
+                    if !choice.classification.listed_items.contains(item) {
+                        choice.classification.listed_items.push((*item).clone());
+                    }
+                }
+            }
             ensure!(
                 !choice.id.starts_with("national-"),
                 "reserved choice ID {}",

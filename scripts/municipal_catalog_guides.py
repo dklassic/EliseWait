@@ -186,6 +186,7 @@ def reviewed_rows(area):
     """Reuse only names that the reviewed guide identifies in its cited source."""
     choices = tomllib.loads((DATA / "sorting-guides" / (area + ".toml")).read_text())["choice"]
     rows = []
+    shared = json.loads((DATA / "shared-item-identities.json").read_text())["items"]
     for choice in choices:
         if not choice.get("listed_items") or not choice.get("guidance"):
             continue
@@ -203,7 +204,8 @@ def reviewed_rows(area):
             extra["district"] = district
         aliases = []
         for item in choice["listed_items"]:
-            identity = tomllib.loads((DATA / "items" / (item + ".toml")).read_text())["names"]
+            identity = (shared[item] if item in shared else
+                        tomllib.loads((DATA / "items" / (item + ".toml")).read_text()))["names"]
             aliases.extend((identity[ZH], identity["en"]))
         # The shared authored item bindings already preserve conditional service
         # actions. These supplemental name groups only expose the source prose.

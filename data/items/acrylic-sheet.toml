@@ -1,6 +1,6 @@
 schema_version = 1
 id = "acrylic-sheet"
-tags = ["household-goods", "plastic", "rigid-plastic-goods"]
+tags = ["acrylic-sheet-stock", "household-goods", "plastic", "rigid-plastic-goods"]
 
 [names]
 en = "Acrylic sheet"

@@ -18,7 +18,7 @@ source_url = "https://www.ylepb.gov.tw/form/index-1.asp?Parser=9,3,24,,,,6697,22
 stream = "food"
 listed_items = ["eggshell", "coffee-grounds", "tea-leaves", "peanut-shell", "vegetable-leaves", "noodles", "cooked-rice", "meat-scraps"]
 items = ["tofu"]
-match_tags = ["soft-fruit", "raw-leaves", "raw-vegetables"]
+match_tags = ["raw-leaves", "raw-vegetables", "soft-fruit", "soft-produce-scraps"]
 
 [[choice]]
 id = "kouhu"
@@ -29,7 +29,7 @@ guidance = { zh-Hant-TW = "口湖鄉把廚餘交黑水虻處理，生熟廚餘�
 source_url = "https://kouhu.yunlin.gov.tw/News_Content.aspx?n=22610&s=541955"
 stream = "food"
 items = ["eggshell", "peanut-shell", "meat-scraps", "tofu"]
-match_tags = ["soft-fruit", "raw-leaves", "raw-vegetables", "cooked-food", "brewing-grounds"]
+match_tags = ["brewing-grounds", "cooked-food", "cooked-leftovers", "raw-leaves", "raw-vegetables", "soft-fruit", "soft-produce-scraps"]
 district = "口湖鄉"
 
 [[choice]]
@@ -58,7 +58,7 @@ guidance = { zh-Hant-TW = "餐盒、紙碗及杯子清除殘渣後擦拭或沖�
 source_url = "https://www.ylepb.gov.tw/df_ufiles/a/1080430%E5%9B%9E%E6%94%B6%E5%88%86%E9%A1%9E%E6%A8%99%E6%BA%96%E5%85%AC%E5%91%8A%E7%89%88.pdf"
 stream = "recycling"
 listed_items = ["paper-lunch-box", "paper-cup", "paper-bowl", "drink-carton"]
-match_tags = ["drink-cartons"]
+match_tags = ["drink-cartons", "paper-food-packaging"]
 
 [[choice]]
 id = "broken-glass"
@@ -82,6 +82,7 @@ condition_names = { zh-Hant-TW = "乾淨可穿", en = "Clean and wearable" }
 
 [[choice]]
 id = "residual"
+match_tags = ["absorbent-hygiene", "foil-lined-bags", "soft-toys"]
 tags = ["packaging"]
 label = { zh-Hant-TW = "一般垃圾與複合包材", en = "Residual waste and multilayer packaging" }
 guidance = { zh-Hant-TW = "縣表將尿布、衛生紙、吸管、免洗筷、布偶、複合零食袋、電子發票及魚缸列為一般垃圾。破陶瓷請妥善包好。", en = "The county lists hygiene waste, straws, chopsticks, plush toys, multilayer snack packaging, thermal receipts, aquariums and ceramics with general garbage. Wrap sharp fragments." }
@@ -144,7 +145,7 @@ guidance = { zh-Hant-TW = "瓶罐去蓋倒空、洗淨瀝乾，玻璃杯盤也�
 source_url = "https://www.ylepb.gov.tw/df_ufiles/a/1080430%E5%9B%9E%E6%94%B6%E5%88%86%E9%A1%9E%E6%A8%99%E6%BA%96%E5%85%AC%E5%91%8A%E7%89%88.pdf"
 stream = "recycling"
 listed_items = ["glass-bottle", "glass-tableware"]
-match_tags = ["food-glass-bottles"]
+match_tags = ["food-glass-bottles", "glass-tableware"]
 
 [[choice]]
 id = "plastic-metal"

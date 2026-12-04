@@ -29,7 +29,7 @@ guidance = { zh-Hant-TW = "清掉剩食、沖洗、晾乾，再按紙容器交�
 source_url = "https://recycle.tyoem.gov.tw/A_news_Page.aspx?id=345"
 action = "trucks"
 stream = "recycling"
-match_tags = ["paper-tableware", "drink-cartons"]
+match_tags = ["paper-tableware", "drink-cartons", "paper-food-packaging"]
 
 [[choice]]
 id = "treated-paper"
@@ -77,7 +77,7 @@ action = "trucks"
 stream = "food"
 listed_items = ["guava", "eggshell", "crab-shell", "shrimp-shell", "meat-scraps", "tofu", "milk-powder", "coffee-grounds", "tea-leaves", "sugarcane-pulp", "cooked-rice", "corn-husk", "noodles", "pomelo-peel", "vegetable-leaves", "apple", "banana", "grape", "strawberry", "watermelon", "pineapple", "papaya", "pear", "wax-apple", "dragon-fruit", "cabbage", "spinach", "cauliflower"]
 items = ["orange-peel", "watermelon-rind", "banana-peel", "mango-stone"]
-match_tags = ["soft-fruit", "raw-leaves", "raw-vegetables"]
+match_tags = ["cooked-leftovers", "raw-leaves", "raw-vegetables", "soft-fruit", "soft-produce-scraps"]
 
 [[choice]]
 id = "food-excluded"
@@ -142,7 +142,7 @@ guidance = { zh-Hant-TW = "清空、沖淨標有回收材質碼的容器。塑�
 source_url = "https://recycle.tyoem.gov.tw/E_Recycling_Dictionary.aspx"
 stream = "recycling"
 listed_items = ["plastic-blister-shell", "detergent-bottle", "dish-soap-bottle", "bleach-bottle", "soy-milk-bottle"]
-match_tags = ["plastic-bottles", "plastic-trays"]
+match_tags = ["plastic-bottles", "plastic-trays", "plastic-packaging-cups", "plastic-sheet-packaging"]
 
 [[choice]]
 id = "plastic-products"
@@ -202,6 +202,7 @@ listed_items = ["compact-fluorescent", "fluorescent-tube", "alkaline-battery", "
 [[choice]]
 id = "information-equipment"
 tags = ["electronics", "communication-equipment"]
+match_tags = ["mobile-handsets"]
 parent = "electrical-equipment"
 label = { zh-Hant-TW = "電腦設備、手機及配件", en = "Computers, phones and accessories" }
 guidance = { zh-Hant-TW = "清除個人資料後，將指引收受的設備與配件分開交回收。", en = "Erase personal data and hand the accepted equipment and accessories to recycling separately." }
@@ -265,6 +266,7 @@ source_url = "https://recycle.tyoem.gov.tw/E_Recycling_Dictionary.aspx"
 
 [[choice]]
 id = "foam-packaging"
+match_tags = ["eps-foodware", "eps-packing"]
 tags = ["plastic", "foam", "packaging"]
 parent = "plastic-packing"
 label = { zh-Hant-TW = "乾淨保麗龍包材或餐盤", en = "Clean foam packaging or trays" }
@@ -276,6 +278,7 @@ items = ["fruit-foam-net"]
 
 [[choice]]
 id = "clean-bag"
+match_tags = ["clean-film-bags", "single-resin-bags"]
 tags = ["plastic", "bags", "flexible-packaging"]
 parent = "plastic-packing"
 label = { zh-Hant-TW = "乾淨塑膠袋", en = "Clean plastic bag" }
@@ -288,6 +291,7 @@ condition_names = { zh-Hant-TW = "乾淨單一材質", en = "Clean, single mater
 
 [[choice]]
 id = "dirty-bag"
+match_tags = ["dirty-film-bags", "single-resin-bags"]
 tags = ["plastic", "bags", "flexible-packaging"]
 parent = "plastic-packing"
 label = { zh-Hant-TW = "沾油或髒污的塑膠袋", en = "Soiled plastic bag" }
@@ -317,9 +321,11 @@ guidance = { zh-Hant-TW = "魚缸玻璃請妥善包裝防穿刺，單獨交垃�
 source_url = "https://recycle.tyoem.gov.tw/E_Recycling_Dictionary.aspx"
 stream = "general"
 listed_items = ["glass-aquarium"]
+items = ["municipal-6a1b659406760ade23cf", "municipal-91afae6725247ba58b82", "municipal-995b6f5d1cdd2daa8a91", "municipal-3da19765e6461c981bd2"]
 
 [[choice]]
 id = "clean-packing-film"
+match_tags = ["bubble-film"]
 tags = ["plastic", "film", "flexible-packaging"]
 parent = "plastic-packing"
 label = { zh-Hant-TW = "透明包裝氣泡紙與水管", en = "Clear bubble wrap and plastic hose" }
@@ -347,7 +353,7 @@ guidance = { zh-Hant-TW = "市府舊衣項目排除鞋、襪、雨衣、布偶�
 source_url = "https://recycle.tyoem.gov.tw/E_Recycling_Dictionary.aspx"
 stream = "general"
 listed_items = ["shoes", "socks", "raincoat", "stuffed-toy", "bra", "bedsheet", "towel", "curtain", "pillow"]
-match_tags = ["footwear"]
+match_tags = ["footwear", "underwear", "soft-toys"]
 
 [[choice]]
 id = "case-hard"
@@ -418,3 +424,14 @@ stream = "general"
 items = ["phone-case"]
 condition = "mixed"
 condition_names = { zh-Hant-TW = "矽膠、橡膠或無法分離的複合材質", en = "Silicone, rubber or an inseparable composite" }
+
+[[choice]]
+id = "glass-tableware"
+tags = ["glass", "tableware"]
+label = { zh-Hant-TW = "玻璃杯、碗與盤子", en = "Glass cups, bowls and plates" }
+guidance = { zh-Hant-TW = "清空家戶普通玻璃餐具後，妥善包裝避免刺穿，分開交給資源回收車人員。", en = "Empty ordinary household glass tableware, wrap it to prevent cuts and hand it separately to the recycling crew." }
+source_url = "https://recycle.tyoem.gov.tw/E_Recycling_Dictionary.aspx"
+stream = "recycling"
+match_tags = ["glass-tableware"]
+action_kind = "pickup"
+parent = "metal-and-glass"

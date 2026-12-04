@@ -29,10 +29,11 @@ guidance = { zh-Hant-TW = "倒空並洗淨，與其他紙容器一併在容器�
 source_url = "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
 action = "trucks"
 stream = "recycling"
-match_tags = ["paper-tableware", "drink-cartons"]
+match_tags = ["paper-tableware", "drink-cartons", "paper-food-packaging"]
 
 [[choice]]
 id = "treated-paper"
+match_tags = ["absorbent-hygiene"]
 tags = ["paper", "treated-paper"]
 parent = "paper"
 label = { zh-Hant-TW = "貼紙底襯或塑膠覆膜紙", en = "Sticker backing or laminated paper" }
@@ -59,7 +60,7 @@ action = "trucks"
 stream = "food"
 listed_items = ["corn-cob", "corn-husk", "bamboo-shoot-husk", "crab-shell", "clam-shell", "orange-peel", "pomelo-peel", "watermelon-rind", "tea-leaves", "coffee-grounds", "meat-scraps", "cooked-rice", "noodles", "vegetable-leaves"]
 items = ["banana-peel", "oyster-shell", "mango-stone", "tofu"]
-match_tags = ["soft-fruit", "raw-leaves", "raw-vegetables"]
+match_tags = ["cooked-leftovers", "cooked-meat", "raw-leaves", "raw-vegetables", "soft-fruit", "soft-produce-scraps", "uncooked-meat"]
 
 [[choice]]
 id = "food-excluded"
@@ -120,7 +121,7 @@ action = "trucks"
 stream = "recycling"
 listed_items = ["packing-foam", "fruit-foam-net", "foam-food-tray"]
 items = ["plastic-flowerpot"]
-match_tags = ["plastic-bottles", "plastic-trays"]
+match_tags = ["plastic-bottles", "plastic-trays", "eps-foodware", "eps-packing", "plastic-packaging-cups"]
 
 [[choice]]
 id = "plastic-bag"
@@ -161,6 +162,7 @@ source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx"
 [[choice]]
 id = "small-electrics"
 tags = ["electronics", "appliance", "small-appliances"]
+match_tags = ["mobile-handsets"]
 parent = "electrical-equipment"
 label = { zh-Hant-TW = "小型家電", en = "Small electrical appliances" }
 guidance = { zh-Hant-TW = "這些家用電器按小家電回收，交資源回收車或指定回收點。", en = "Hand the appliances to the recycling crew or a designated appliance collection point." }
@@ -188,3 +190,24 @@ guidance = { zh-Hant-TW = "一、兩只家戶行李箱可交清潔隊資源回�
 source_url = "https://www.gov.taipei/News_Content.aspx?n=EEC70A4186D4C828&s=E58586B9A3DF8B7A&sms=87415A8B9CE81B16"
 stream = "recycling"
 listed_items = ["suitcase"]
+
+[[choice]]
+id = "glass-tableware"
+tags = ["glass", "tableware"]
+label = { zh-Hant-TW = "玻璃杯、碗與盤子", en = "Glass cups, bowls and plates" }
+guidance = { zh-Hant-TW = "清空家戶普通玻璃餐具後，妥善包裝避免刺穿，分開交給資源回收車人員。", en = "Empty ordinary household glass tableware, wrap it to prevent cuts and hand it separately to the recycling crew." }
+source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=89"
+stream = "recycling"
+match_tags = ["glass-tableware"]
+action_kind = "pickup"
+
+[[choice]]
+id = "household-ceramics"
+tags = ["ceramic", "ceramic-housewares"]
+label = { zh-Hant-TW = "家戶陶瓷碗盤、容器與花瓶", en = "Household ceramic dishes, containers and vases" }
+guidance = { zh-Hant-TW = "陶瓷器屬不可回收物。請包妥後單獨交給資源回收車人員處理，若有尖銳碎片，請在包裝上註明。", en = "Taipei collects household ceramics separately as non-recyclable waste. Wrap them securely, mark any sharp fragments and hand the package directly to the recycling crew." }
+source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=25"
+stream = "general"
+pickup_stream = "recycling"
+action = "trucks"
+match_tags = ["ceramic-housewares"]

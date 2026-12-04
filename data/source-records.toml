@@ -4291,6 +4291,12 @@ app_updated = 2026-12-03
 app_checked = 2026-12-03
 
 [[source]]
+url = "https://recycle.epb.taichung.gov.tw/recying/resource.asp?Page=1"
+title = "臺中市資源回收網 · 錄音帶外殼與膠卷"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
 url = "https://recycle.epb.taichung.gov.tw/recying/resource.asp?Page=2"
 title = "臺中市資源回收網 · 資源回收物查詢（第 2 頁）"
 app_updated = 2026-12-03
@@ -6942,5 +6948,23 @@ app_checked = 2026-12-04
 url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6851441340"
 title = "C20420007 · 全國垃圾車清運路線查詢網班表"
 publisher = "環境部環境管理署、基隆市環境保護局"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://webws.miaoli.gov.tw/Download.ashx?n=6IuX5qCX57ij6aCt5Lu95biC6LOH5rqQ5Zue5pS25YiG6aGe5oyH5byVLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDU1L3JlbGZpbGUvMTA0NzUvNzQ2NjQyL2Q5Mjg0YjU2LWJmNDAtNDYxZS04ZmM2LTM4ZjRjOTY1YzE1OC5wZGY%3D#page=5"
+title = "苗栗縣頭份市資源回收分類指引（玻璃類，第 5 頁）"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://recycle.moenv.gov.tw/Services/QA/9999"
+title = "資源回收網：家戶廢潤滑油回收站"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://www.fda.gov.tw/tc/newsContent.aspx?cid=4&id=t624044"
+title = "食藥署：廢棄藥品處理"
 app_updated = 2026-12-04
 app_checked = 2026-12-04

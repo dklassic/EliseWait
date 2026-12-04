@@ -39,7 +39,7 @@ source_url = "https://www.ttdaren.gov.tw/home/attachments/article/1876/1100322-%
 stream = "food"
 listed_items = ["vegetable-leaves", "cooked-rice", "noodles", "meat-scraps", "tea-leaves", "coffee-grounds", "sugarcane-pulp", "tofu"]
 items = ["banana-peel", "orange-peel", "watermelon-rind"]
-match_tags = ["soft-fruit", "raw-leaves", "raw-vegetables"]
+match_tags = ["cooked-meat", "raw-leaves", "raw-vegetables", "soft-fruit", "soy-food-scraps"]
 
 [[choice]]
 id = "city"
@@ -74,6 +74,7 @@ district = "臺東市"
 
 [[choice]]
 id = "clean-bag"
+match_tags = ["eps-foodware", "eps-packing"]
 tags = ["plastic", "foam"]
 parent = "city"
 label = { zh-Hant-TW = "臺東市的塑膠袋或保麗龍", en = "Plastic bag or foam packaging in Taitung City" }
@@ -144,6 +145,7 @@ district = "臺東市"
 
 [[choice]]
 id = "clean-plastic-bags"
+match_tags = ["clean-film-bags", "single-resin-bags"]
 tags = ["plastic", "bags", "flexible-packaging"]
 parent = "city"
 label = { zh-Hant-TW = "乾淨的單一材質塑膠袋", en = "Clean single-material plastic bags" }
@@ -240,13 +242,14 @@ district = "臺東市"
 id = "city-aquarium"
 tags = ["glass"]
 parent = "city"
-label = { zh-Hant-TW = "臺東市的平板玻璃魚缸", en = "Flat-glass aquarium in Taitung City" }
+label = { zh-Hant-TW = "臺東市的平板玻璃或魚缸", en = "Flat glass or an aquarium in Taitung City" }
 guidance = { zh-Hant-TW = "市公所排除門窗、桌面等平面玻璃。由平板玻璃組裝的魚缸符合該項，先告知清潔隊尺寸，確認包裹與交付處。", en = "The city excludes flat glass, including windowpanes and tabletops. An aquarium assembled from flat panes falls under the same exclusion. Confirm wrapping and handover for its size with the crew." }
 source_url = "https://www.taitungcity.gov.tw/article/%E5%B8%B8%E8%A6%8B%E5%95%8F%E9%A1%8C%E5%8F%8A%E7%AD%94%E8%A6%86"
 stream = "general"
-items = ["glass-aquarium"]
+items = ["glass-aquarium", "municipal-6a1b659406760ade23cf", "municipal-91afae6725247ba58b82", "municipal-995b6f5d1cdd2daa8a91", "municipal-3da19765e6461c981bd2"]
 action_kind = "consult"
 district = "臺東市"
+match_tags = ["flat-glass"]
 
 [[choice]]
 id = "county-bulky"

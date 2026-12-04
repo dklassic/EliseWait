@@ -18,7 +18,7 @@ guidance = { zh-Hant-TW = "將果醬、調味料等玻璃瓶倒空後交回收�
 source_url = "https://www.gpes.cy.edu.tw/uploads/1569829153385ZTyBmXKM.pdf"
 stream = "recycling"
 listed_items = ["glass-jar", "glass-bottle"]
-match_tags = ["food-glass-bottles"]
+match_tags = ["food-glass-bottles", "glass-bottle-fragments"]
 
 [[choice]]
 id = "large-glass"
@@ -30,6 +30,7 @@ source_url = "https://www.gpes.cy.edu.tw/uploads/1569829153385ZTyBmXKM.pdf"
 stream = "bulky"
 listed_items = ["glass-aquarium"]
 action_kind = "booking"
+items = ["municipal-6a1b659406760ade23cf", "municipal-91afae6725247ba58b82", "municipal-995b6f5d1cdd2daa8a91", "municipal-3da19765e6461c981bd2"]
 
 [[choice]]
 id = "everyday"
@@ -51,6 +52,7 @@ match_tags = ["plain-paper"]
 
 [[choice]]
 id = "hygiene"
+match_tags = ["absorbent-hygiene"]
 tags = ["hygiene-products"]
 parent = "everyday"
 label = { zh-Hant-TW = "用過的衛生紙、紙尿布或竹筷", en = "Used tissues, diapers or bamboo chopsticks" }
@@ -128,7 +130,7 @@ source_url = "https://www.gpes.cy.edu.tw/uploads/1569829153385ZTyBmXKM.pdf"
 stream = "recycling"
 listed_items = ["pet-bottle", "washbasin", "plastic-storage-box", "plastic-egg-carton", "plastic-drink-cup", "plastic-milk-bottle"]
 items = ["pudding-cup"]
-match_tags = ["plastic-bottles", "plastic-trays"]
+match_tags = ["plastic-bottles", "plastic-trays", "plastic-packaging-cups"]
 
 [[choice]]
 id = "straws-clean"
@@ -156,6 +158,7 @@ condition_names = { zh-Hant-TW = "髒污或複合材質", en = "Soiled or mixed-
 
 [[choice]]
 id = "packing"
+match_tags = ["bubble-film", "eps-packing"]
 tags = ["plastic", "foam", "film", "flexible-packaging"]
 parent = "plastic-accessories"
 label = { zh-Hant-TW = "氣泡紙、保麗龍包裝與乾淨塑膠袋", en = "Bubble wrap, packing foam and clean bags" }
@@ -166,6 +169,7 @@ listed_items = ["bubble-wrap", "packing-foam"]
 
 [[choice]]
 id = "excluded-mixed"
+match_tags = ["foil-lined-bags", "soft-toys"]
 tags = ["foam", "flexible-packaging", "footwear"]
 parent = "plastic-accessories"
 label = { zh-Hant-TW = "水果防撞網、鞋子與複合包裝", en = "Fruit nets, footwear and multilayer packaging" }
@@ -195,7 +199,7 @@ guidance = { zh-Hant-TW = "市清單的電器與資訊物品需保持機體完�
 source_url = "https://www.gpes.cy.edu.tw/uploads/1569829153385ZTyBmXKM.pdf"
 stream = "recycling"
 listed_items = ["blender", "bug-zapper", "rice-cooker", "microwave-oven", "electric-fan", "hot-water-dispenser", "mobile-phone", "desktop-computer", "keyboard", "compact-disc", "printer", "computer-monitor", "computer-motherboard"]
-match_tags = ["computers", "small-appliances"]
+match_tags = ["computers", "small-appliances", "mobile-handsets"]
 
 [[choice]]
 id = "clothing-textiles"
@@ -276,6 +280,7 @@ source_url = "https://www.gpes.cy.edu.tw/uploads/1569829153385ZTyBmXKM.pdf"
 
 [[choice]]
 id = "clean-plastic-bags"
+match_tags = ["clean-film-bags", "single-resin-bags"]
 tags = ["plastic", "bags", "flexible-packaging"]
 parent = "plastic-accessories"
 label = { zh-Hant-TW = "乾淨的單一材質塑膠袋", en = "Clean single-material plastic bags" }
@@ -381,7 +386,7 @@ label = { zh-Hant-TW = "剩下的熟肉", en = "Leftover cooked meat" }
 guidance = { zh-Hant-TW = "剩菜屬市府廚餘類，熟肉適用；去除骨頭、包材後瀝水交廚餘桶。", en = "Cooked meat falls under the city’s leftover-food category. Remove bones and packaging, drain and use the food bin." }
 source_url = "https://www.gpes.cy.edu.tw/uploads/1569829153385ZTyBmXKM.pdf"
 stream = "food"
-match_tags = ["meat"]
+match_tags = ["cooked-meat", "meat"]
 condition = "cooked"
 condition_names = { zh-Hant-TW = "煮熟的肉", en = "Cooked meat" }
 
@@ -393,7 +398,7 @@ label = { zh-Hant-TW = "生肉與內臟", en = "Raw meat or offal" }
 guidance = { zh-Hant-TW = "市府的剩菜類別未單列生肉和內臟，應先向清潔隊確認亦適用廚餘收運。", en = "The city’s leftover-food entry does not identify raw meat or offal. Ask the crew whether the food collection takes this material." }
 source_url = "https://www.gpes.cy.edu.tw/uploads/1569829153385ZTyBmXKM.pdf"
 stream = "check"
-match_tags = ["meat"]
+match_tags = ["meat", "uncooked-meat"]
 action_kind = "consult"
 condition = "raw"
 condition_names = { zh-Hant-TW = "生肉或內臟", en = "Raw meat or offal" }

@@ -16,7 +16,7 @@ label = { zh-Hant-TW = "冰淇淋紙盒或紙杯", en = "Ice cream carton or pap
 guidance = { zh-Hant-TW = "清洗容器、晾乾後交回收，和一般廢紙分開。", en = "Rinse the carton or cup and let it dry. Recycle it separately from ordinary paper." }
 source_url = "https://www.ntepb.gov.tw/sub/news/Details.aspx?Parser=9,19,333,320,,,15730"
 stream = "recycling"
-match_tags = ["paper-tableware", "drink-cartons"]
+match_tags = ["paper-tableware", "drink-cartons", "paper-food-packaging"]
 
 [[choice]]
 id = "glass"
@@ -26,7 +26,7 @@ label = { zh-Hant-TW = "玻璃瓶罐", en = "Glass bottle or jar" }
 guidance = { zh-Hant-TW = "清空瓶罐、取下瓶蓋，小心保持完整，再交回收。", en = "Empty the glass container and remove the lid. Keep the glass intact for recycling." }
 source_url = "https://www.ntepb.gov.tw/sub/news/Details.aspx?Parser=9,19,333,320,,,15730"
 stream = "recycling"
-match_tags = ["food-glass-bottles"]
+match_tags = ["food-glass-bottles", "glass-packaging"]
 
 [[choice]]
 id = "plastic-bag"
@@ -114,6 +114,7 @@ source_url = "https://www.ntepb.gov.tw/sub/news/Details.aspx?Parser=9,19,333,320
 
 [[choice]]
 id = "clean-bag"
+match_tags = ["clean-film-bags", "single-resin-bags"]
 tags = ["plastic", "bags", "flexible-packaging"]
 parent = "other-plastic"
 label = { zh-Hant-TW = "乾淨塑膠袋", en = "Clean plastic bag" }
@@ -126,6 +127,7 @@ condition_names = { zh-Hant-TW = "乾淨單一材質", en = "Clean, single mater
 
 [[choice]]
 id = "dirty-bag"
+match_tags = ["dirty-film-bags", "single-resin-bags"]
 tags = ["plastic", "bags", "flexible-packaging"]
 parent = "other-plastic"
 label = { zh-Hant-TW = "沾油或髒污的塑膠袋", en = "Soiled plastic bag" }
@@ -138,6 +140,7 @@ condition_names = { zh-Hant-TW = "髒污或殘留油漬", en = "Dirty or greasy"
 
 [[choice]]
 id = "foam-packaging"
+match_tags = ["eps-foodware", "eps-packing"]
 tags = ["plastic", "foam", "packaging"]
 parent = "other-plastic"
 label = { zh-Hant-TW = "乾淨保麗龍包材或餐盤", en = "Clean foam packaging or trays" }
@@ -172,10 +175,11 @@ guidance = { zh-Hant-TW = "清除個人資料後，將指引收受的設備與�
 source_url = "https://www.ntepb.gov.tw/df_ufiles/sub6/11350102-2%E5%8D%97%E6%8A%95%E7%B8%A3%E8%B3%87%E6%BA%90%E5%9B%9E%E6%94%B6%E6%88%90%E6%9E%9C%E7%B5%B1%E8%A8%88%E7%B7%A8%E8%A3%BD%E8%AA%AA%E6%98%8E.pdf#page=2"
 stream = "recycling"
 listed_items = ["mobile-phone", "phone-charger", "laptop", "tablet", "computer-motherboard", "hard-drive", "computer-monitor", "printer", "keyboard", "computer-case", "computer-power-supply"]
-match_tags = ["computers"]
+match_tags = ["computers", "mobile-handsets"]
 
 [[choice]]
 id = "foil-lined-bags"
+match_tags = ["foil-lined-bags"]
 tags = ["flexible-packaging", "packaging", "food-packaging"]
 parent = "other-plastic"
 label = { zh-Hant-TW = "鍍鋁零食包裝袋", en = "Foil-lined snack wrapper" }
@@ -266,6 +270,7 @@ guidance = { zh-Hant-TW = "縣府的其他玻璃製品含玻璃杯、碗盤和�
 source_url = "https://www.ntepb.gov.tw/df_ufiles/sub6/11350102-2%E5%8D%97%E6%8A%95%E7%B8%A3%E8%B3%87%E6%BA%90%E5%9B%9E%E6%94%B6%E6%88%90%E6%9E%9C%E7%B5%B1%E8%A8%88%E7%B7%A8%E8%A3%BD%E8%AA%AA%E6%98%8E.pdf#page=2"
 stream = "recycling"
 listed_items = ["glass-tableware"]
+match_tags = ["glass-tableware"]
 
 [[choice]]
 id = "metal-articles"

@@ -48,13 +48,13 @@ id = "food-scraps"
 tags = ["food", "food-scrap", "vegetable"]
 parent = "food"
 label = { zh-Hant-TW = "蔬果或煮熟的剩菜飯", en = "Vegetables, fruit or cooked leftovers" }
-guidance = { zh-Hant-TW = "可回收的蔬果與熟食瀝水後，倒進垃圾車的廚餘桶。家戶廚餘免分生熟。", en = "Drain accepted scraps and empty them into the truck’s food-waste bucket. Household raw and cooked scraps share one bucket." }
-source_url = "https://recycle.ntpc.gov.tw/Article/Index/category43"
+guidance = { zh-Hant-TW = "蔬果、熟飯麵與熟肉先去除包裝和骨頭，瀝水後倒進垃圾車的廚餘桶。家戶廚餘免分生熟。", en = "Remove packaging and bones from produce, cooked grains and cooked meat. Drain the scraps and empty them into the truck’s food-waste bucket. Household raw and cooked scraps share one bucket." }
+source_url = "https://www.epd.ntpc.gov.tw/StaticPage/food-waste"
 action = "trucks"
 stream = "food"
 listed_items = ["guava", "tofu", "peanut-shell", "mango-stone", "apple", "banana", "grape", "strawberry", "watermelon", "pineapple", "papaya", "mango", "pear", "wax-apple", "dragon-fruit", "cabbage", "spinach", "cauliflower"]
 items = ["banana-peel"]
-match_tags = ["soft-fruit", "raw-leaves", "raw-vegetables"]
+match_tags = ["soft-fruit", "raw-leaves", "raw-vegetables", "cooked-meat", "cooked-leftovers"]
 
 [[choice]]
 id = "food-excluded"
@@ -66,6 +66,7 @@ source_url = "https://www.epd.ntpc.gov.tw/StaticPage/food-waste"
 action = "trucks"
 stream = "general"
 listed_items = ["animal-bones"]
+match_tags = ["uncooked-meat"]
 
 [[choice]]
 id = "glass"
@@ -90,6 +91,9 @@ label = { zh-Hant-TW = "陶瓷杯、餐盤或花瓶", en = "A ceramic mug, plate
 guidance = { zh-Hant-TW = "陶瓷器具不屬回收玻璃。少量家戶陶瓷請單獨交給資源回收車，交付時告知人員內容物。", en = "The city asks the recycling crew to take small quantities of household ceramics separately for handling. Tell the crew what the item is when handing it over." }
 source_url = "https://recycle.ntpc.gov.tw/Article/Index/category15"
 action = "trucks"
+stream = "general"
+pickup_stream = "recycling"
+match_tags = ["ceramic-housewares"]
 
 [[choice]]
 id = "plastic"
@@ -166,6 +170,7 @@ listed_items = ["fruit-foam-net", "phone-case", "acrylic-sheet", "melamine-table
 
 [[choice]]
 id = "household-pipe"
+match_tags = ["plastic-pipe"]
 tags = ["plastic"]
 parent = "other-plastic"
 label = { zh-Hant-TW = "家用 PE 或 PVC 水管", en = "Household PE or PVC hose" }
@@ -239,3 +244,14 @@ stream = "general"
 listed_items = ["suitcase"]
 condition = "fabric"
 condition_names = { zh-Hant-TW = "軟殼布面", en = "Soft fabric shell" }
+
+[[choice]]
+id = "glass-tableware"
+tags = ["glass", "tableware"]
+label = { zh-Hant-TW = "玻璃杯、碗與盤子", en = "Glass cups, bowls and plates" }
+guidance = { zh-Hant-TW = "清空家戶普通玻璃餐具後，妥善包裝避免刺穿，分開交給資源回收車人員。", en = "Empty ordinary household glass tableware, wrap it to prevent cuts and hand it separately to the recycling crew." }
+source_url = "https://recycle.ntpc.gov.tw/Article/Index/category16"
+stream = "recycling"
+match_tags = ["glass-tableware"]
+action_kind = "pickup"
+parent = "glass"

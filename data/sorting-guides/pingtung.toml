@@ -20,6 +20,7 @@ listed_items = ["paper-lunch-box", "paper-cup", "paper-bowl", "milk-carton", "dr
 
 [[choice]]
 id = "foam"
+match_tags = ["eps-foodware", "eps-packing"]
 tags = ["foam", "packaging"]
 parent = "packaging"
 label = { zh-Hant-TW = "保麗龍生鮮托盤或電器緩衝材", en = "Foam food tray or appliance packaging" }
@@ -108,10 +109,11 @@ source_url = "https://recycledpt.com/index.php/about-recycle"
 stream = "recycling"
 listed_items = ["plastic-blister-shell", "rigid-plastic-food-tray", "plastic-clothes-hanger", "washbasin", "plastic-laundry-basket"]
 items = ["pudding-cup"]
-match_tags = ["plastic-trays", "plastic-bottles"]
+match_tags = ["plastic-trays", "plastic-bottles", "plastic-sheet-packaging"]
 
 [[choice]]
 id = "plastic-rejects"
+match_tags = ["foil-lined-bags"]
 tags = ["flexible-packaging", "packaging"]
 parent = "packaging"
 label = { zh-Hant-TW = "薄膜、吸管與複合零食袋", en = "Film, straws and multilayer wrappers" }
@@ -123,6 +125,7 @@ items = ["plastic-cup-sealing-film"]
 
 [[choice]]
 id = "clean-bags"
+match_tags = ["clean-film-bags", "single-resin-bags"]
 tags = ["plastic", "bags", "flexible-packaging"]
 parent = "packaging"
 label = { zh-Hant-TW = "乾淨單一材質塑膠袋", en = "Clean single-material bags" }
@@ -135,6 +138,7 @@ condition_names = { zh-Hant-TW = "乾淨單一材質", en = "Clean and single-ma
 
 [[choice]]
 id = "dirty-bags"
+match_tags = ["dirty-film-bags", "single-resin-bags"]
 tags = ["plastic", "bags", "flexible-packaging"]
 parent = "packaging"
 label = { zh-Hant-TW = "髒污或複合塑膠袋", en = "Soiled or multilayer bags" }
@@ -154,7 +158,7 @@ guidance = { zh-Hant-TW = "容器先去蓋、倒空再略沖洗，玻璃杯盤�
 source_url = "https://recycledpt.com/index.php/about-recycle"
 stream = "recycling"
 listed_items = ["glass-sauce-bottle", "glass-bottle", "glass-tableware"]
-match_tags = ["food-glass-bottles"]
+match_tags = ["food-glass-bottles", "glass-tableware"]
 
 [[choice]]
 id = "ceramics"
@@ -165,6 +169,7 @@ guidance = { zh-Hant-TW = "縣表排除陶瓷、鏡子及磁磚。碎片包妥�
 source_url = "https://recycledpt.com/index.php/about-recycle"
 stream = "general"
 listed_items = ["ceramic-shards"]
+match_tags = ["ceramic-housewares", "glass-mirrors"]
 
 [[choice]]
 id = "metal-pots"
@@ -191,6 +196,7 @@ action_kind = "booking"
 [[choice]]
 id = "electronics"
 tags = ["electronics", "communication-equipment"]
+match_tags = ["mobile-handsets"]
 parent = "household"
 label = { zh-Hant-TW = "電腦、手機及光碟", en = "Computer equipment, phones and discs" }
 guidance = { zh-Hant-TW = "保持設備完整、清除個人資料，光碟拆掉外盒後裝袋。手機、充電器及電腦交回收。", en = "Erase personal data and keep equipment intact. Remove optical disc cases. Hand over the equipment, discs, phones and chargers for recycling." }
@@ -262,6 +268,7 @@ action_kind = "consult"
 id = "household-meat"
 tags = ["food", "food-scrap", "meat"]
 parent = "kitchen-scraps"
+match_tags = ["cooked-meat", "uncooked-meat"]
 label = { zh-Hant-TW = "家戶肉類廚餘", en = "Household meat scraps" }
 guidance = { zh-Hant-TW = "縣府圖卡列肉類為廚餘，去除包裝並瀝水。是否另分生熟依各鄉鎮市處理方式。", en = "The county chart includes meat in food recycling. Remove packaging, drain and follow the township’s practice for separating raw and cooked scraps." }
 source_url = "https://uc.udn.com.tw/photo/2024/09/12/0/30495014.png"
