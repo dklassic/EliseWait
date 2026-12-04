@@ -11,6 +11,10 @@ import re
 import tomllib
 from urllib.parse import parse_qs, urlsplit
 
+from island_timetables import EXCLUDED as ISLAND_EXCLUDED
+from jian_timetables import SITES as JIAN_FIXED
+from yunlin_timetables import SKIP as BEIGANG_EXCLUDED, RETURN as BEIGANG_RETURNS
+
 ROOT = Path(__file__).resolve().parents[1]
 ROUTE = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx"
 CARD = "/dispCore/pmCustom/Route_Cont.aspx"
@@ -28,6 +32,7 @@ class StopDiagram(HTMLParser):
         self.meta = {}
         self.links = set()
         self.rows = []
+        self.saw_menu = False
         self.menu = False
         self.item = None
         self.field = self.field_tag = self.label = ""
@@ -45,7 +50,7 @@ class StopDiagram(HTMLParser):
                     and params.get("ddsPageID") == ["LINEPIC"]):
                 self.links.update(params.get("dbid", []))
         if tag == "ul" and "routeMenu" in classes:
-            self.menu = True
+            self.saw_menu = self.menu = True
         if self.menu and tag == "li":
             self.item = {}
         if tag in ("dt", "dd"):
@@ -82,33 +87,99 @@ class StopDiagram(HTMLParser):
             self.menu = False
 
 
+# Whole routes explicitly designated for institutions or commercial waste.
+# A school, market, factory or station in a street route's name is insufficient.
+INTERNAL_ROUTE = re.compile(
+    r"鎮內各學校|^機關(?:及|、)?學校(?:縣|線|寧埔國小.*)?$|"
+    r"(?:各機關學校吊桶|機關學校吊桶[)）]?$|[-－]機關學校$|日間機關、學校收運)|"
+    r"事業廢棄物專車|^週[一二三四五六日]事業單位定點清運$|^飯店線(?:[A-Z0-9-]+)?$"
+)
+OPERATIONAL = re.compile(r"返回隊部|回隊部|回車庫|(?:車庫|隊部)(?:出發|集合)|自資收站出發|不對外開放|僅限(?:員工|住戶|會員)")
+UNLOCATED = re.compile(r"(?:第?[零一二三四五六七八九十百\d]+(?:站|點|號)?|(?:清運點|停靠點|定點回收站|回收站|第?站點)[-－ ]*\d*|[?？]+|未定|無|沿途|同上)")
+DEPOTS = {"車庫", "隊部", "清潔隊", "清潔隊部", "垃圾場", "回收場", "兩棲連", "金西守備隊", "金門監獄", "清潔車庫", "清潔隊車庫"}
+
+
+# The island/township reviews identify particular unlocatable, operational,
+# or excluded premises. Do not restrict a diagram to a previously sampled page.
+KAOHSIUNG_EXCLUDED = import_module("import-kaohsiung-townships").EXCLUDE
+DISPUTED_JIAN = {code:{address for address, _, qualified in sites if qualified is None}
+                 for code, sites in JIAN_FIXED.items()}
+
+
+def resident_stop(code, sequence, address):
+    if address in DEPOTS or OPERATIONAL.search(address) or UNLOCATED.fullmatch(address):
+        return False
+    if re.search(r"(?:焚化廠|掩埋場|回收場)(?:內|區|卸料區)?$", address):
+        return False
+    if (address in ISLAND_EXCLUDED.get(code, ()) or address in BEIGANG_EXCLUDED.get(code, ())
+            or address in KAOHSIUNG_EXCLUDED.get(code, ()) or address in DISPUTED_JIAN.get(code, ())):
+        return False
+    if code in BEIGANG_RETURNS and sequence >= BEIGANG_RETURNS[code][0]:
+        return False
+    if code == "Z21120002" and address in {"敬恆國中小", "西莒發電廠"}:
+        return False
+    if code == "Z20920003" and (re.search(r"[-、]", address) or address in {"縣府員工宿舍", "介壽污水處理"}):
+        return False
+    if (code == "II20039" and (sequence, address) != (5, "大雅路二段234巷口（定點）")) or (code, sequence) in {("II10037", 3), ("II20021", 18)}:
+        return False
+    return True
+
+
 def reviewed(raw, area, record):
-    district, _, code, label, dbid = record
+    district, method, code, label, dbid = record[:5]
     diagram = StopDiagram()
     diagram.feed(raw.decode("utf-8-sig"))
+    diagram.close()
     same = lambda a, b: clean(a).replace("台", "臺") == clean(b).replace("台", "臺")
     if (diagram.links != {dbid} or diagram.meta.get("清運路線序號") != code
             or not same(diagram.meta.get("清運路線名稱", ""), label)
             or not same(diagram.meta.get("縣市別", ""), area)
             or not same(diagram.meta.get("鄉鎮市區", ""), district)):
         raise ValueError(f"Directory and route diagram differ for {dbid}")
-    rows, sequences, ids = [], set(), set()
+    if not diagram.saw_menu:
+        raise ValueError(f"Missing Ministry stop list in {dbid}")
+    result = {"area":area, "district":district, "code":code, "label":label,
+              "source":f"{ROUTE}?ddsPageID=LINEPIC&dbid={dbid}", "sha256":sha256(raw).hexdigest(), "stops":[]}
+    printed_method = diagram.meta.get("清運方式")
+    if printed_method and not same(printed_method, method):
+        result["diagram_method"] = printed_method
+    if INTERNAL_ROUTE.search(label) or code == "II20024":
+        result["unavailable"] = "restricted_service" if code != "II20024" else "ambiguous_stop_identity"
+        return result
+    sequences, ids, seen_locations = {}, {}, set()
     for item in diagram.rows:
         if not item.get("card"):
             continue
         if not re.fullmatch(r"[1-9][0-9]*", item.get("sequence", "")) or not item.get("address"):
             raise ValueError(f"Incomplete named stop in {dbid}")
         sequence, card = int(item["sequence"]), item["card"]
-        if sequence in sequences or card in ids:
-            raise ValueError(f"Repeated sequence or stop card in {dbid}")
-        sequences.add(sequence)
-        ids.add(card)
         address, at = item["address"], item.get("time", "")
-        if re.search("焚化廠|掩埋場|回車庫|回隊部", address):
+        stop = [sequence, address, at.zfill(5) if TIME.fullmatch(at) else "", card]
+        # Repeated identical markup describes one published visit. Conflicting
+        # identities would make a shared stop link or its sequence unreliable.
+        if sequence in sequences or card in ids:
+            if sequences.get(sequence) == stop and ids.get(card) == sequence:
+                continue
+            result.update(stops=[], unavailable="ambiguous_stop_identity")
+            return result
+        sequences[sequence], ids[card] = stop, sequence
+        if not resident_stop(code, sequence, address):
             continue
-        rows.append([sequence, address, at.zfill(5) if TIME.fullmatch(at) else "", card])
-    return {"area":area, "code":code, "source":f"{ROUTE}?ddsPageID=LINEPIC&dbid={dbid}",
-            "sha256":sha256(raw).hexdigest(), "stops":rows}
+        if district == "北港鎮" and label.startswith("115年") and (address, at) in seen_locations:
+            continue
+        seen_locations.add((address, at))
+        result["stops"].append(stop)
+    if code in BEIGANG_RETURNS:
+        seq, caption = BEIGANG_RETURNS[code]
+        if sequences.get(seq, [None, None])[1] != caption:
+            raise ValueError(f"Recheck the published vehicle return on {dbid}")
+    if not result["stops"]:
+        result["unavailable"] = "no_resident_stops" if diagram.rows else "no_published_stops"
+    return result
+
+
+def ministry_visit_id(code, sequence, address):
+    return f"moenv-{code}-{sequence}-{sha256(address.encode()).hexdigest()[:12]}"
 
 
 def read_materials(raw, sequence, address):
@@ -145,6 +216,7 @@ def attach_cards(area, entries, visits, reviews):
     by_visit = defaultdict(list)
     for v in visits:
         by_visit[(v["sequence"], v["addr"])].append(v)
+    by_id = {v["id"]: v for v in visits}
     native = defaultdict(set)
     count = 0
     for entry in entries:
@@ -153,6 +225,7 @@ def attach_cards(area, entries, visits, reviews):
         if release is None:
             continue
         if (release["area"] != area["name_zh"] or release["code"] != code or
+                release.get("district", district) != district or release.get("label", label) != label or
                 release["source"] != f"{ROUTE}?ddsPageID=LINEPIC&dbid={dbid}"):
             raise ValueError("Stop card route differs from current directory: " + dbid)
         if len(entry) == 5:
@@ -161,6 +234,10 @@ def attach_cards(area, entries, visits, reviews):
         if len({c[0] for c in cards}) != len(cards) or len({c[3] for c in cards}) != len(cards):
             raise ValueError("Duplicate published stop in " + dbid)
         entry.append(cards)
+        if release.get("checked"):
+            entry.append(release["checked"])
+            if release.get("unavailable"):
+                entry.append(release["unavailable"])
         for stop in cards:
             sequence, address, at, card = stop[:4]
             detail = release.get("details", {}).get(card)
@@ -168,7 +245,13 @@ def attach_cards(area, entries, visits, reviews):
                 raise ValueError("Invalid published stop in " + dbid)
             count += 1
             matches = []
-            for v in by_visit.get((sequence, address), []):
+            candidates = list(by_visit.get((sequence, address), []))
+            # Some municipalities corrected the displayed address but retained
+            # the original Ministry ID. Require the same authoritative edition.
+            original = by_id.get(ministry_visit_id(code, sequence, address))
+            if original and original not in candidates and route_identity(original.get("source_url")) == dbid:
+                candidates.extend(v for v in by_visit[original["sequence"], original["addr"]] if v not in candidates)
+            for v in candidates:
                 sources = {route_identity(v.get("source_url"))}
                 sources.update(route_identity(c.get("source_url")) for c in v.get("days_correction", {}).values())
                 sources.discard(None)
@@ -182,15 +265,55 @@ def attach_cards(area, entries, visits, reviews):
                      "end":v.get("end_time", "")} for v in sorted(matches, key=lambda v: (v["time"],v["id"]))]})
             elif len(matches) == 1:
                 v = matches[0]
-                if v["time"] == at and not v.get("time_basis"):
+                prefer_local = v["time"] != at or bool(v.get("time_basis")) or v["addr"] != address or v["sequence"] != sequence
+                if not prefer_local:
                     native[v["id"]].add(card)
-                stop.append({"local": v["id"], "prefer_local": v["time"] != at or bool(v.get("time_basis"))})
+                stop.append({"local": v["id"], "prefer_local": prefer_local})
             if detail:
                 if len(stop) == 4:
                     stop.append({})
                 stop[4]["materials"] = detail["materials"]
+                if detail.get("reviewed"):
+                    stop[4]["materials_reviewed"] = detail["reviewed"]
     area["ministry_published_stop_cards"] = count
     area["ministry_stop_card_ids"] = {v:next(iter(cards)) for v, cards in native.items() if len(cards) == 1}
+
+
+def load_card_edition(data_dir, directory):
+    """Overlay committed regional diagram stages onto the individually reviewed stop tables."""
+    edition = json.loads((data_dir / "collection-route-stop-cards.json").read_text())
+    reviewed_on = edition["reviewed"]
+    date.fromisoformat(reviewed_on)
+    routes = edition["routes"]
+    for route in routes.values():
+        route.setdefault("checked", reviewed_on)
+        for detail in route.get("details", {}).values():
+            detail.setdefault("reviewed", reviewed_on)
+    for path in sorted((data_dir / "collection-route-diagrams").glob("*.json")):
+        shard = json.loads(path.read_text())
+        if path.stem != shard["area"] or path.stem not in directory["areas"]:
+            raise ValueError(f"Unknown Ministry area in {path.name}")
+        entries = {entry[4]:entry for entry in directory["areas"][path.stem]}
+        for dbid, stage in shard["routes"].items():
+            row = entries.get(dbid)
+            if (not row or [stage["district"], stage["code"], stage["label"]] != [row[0], row[2], row[3]]
+                    or stage["source"] != f"{ROUTE}?ddsPageID=LINEPIC&dbid={dbid}"
+                    or not re.fullmatch(r"[0-9a-f]{64}", stage["sha256"]) or date.fromisoformat(stage["checked"]).isoformat() != stage["checked"]):
+                raise ValueError(f"Diagram stage differs from directory for {dbid}")
+            if stage.get("unavailable") not in (None, "no_published_stops", "no_resident_stops", "restricted_service", "ambiguous_stop_identity"):
+                raise ValueError("Unknown diagram outcome for " + dbid)
+            if bool(stage.get("unavailable")) == bool(stage["stops"]) or "details" in stage:
+                raise ValueError("Contradictory Ministry diagram outcome for " + dbid)
+            prior = routes.get(dbid, {})
+            # A diagram cannot prove new material flags. Carry a previously
+            # reviewed table only while the same named, numbered card remains.
+            same = {tuple(stop) for stop in prior.get("stops", [])}
+            details = {row[3]:prior["details"][row[3]] for row in stage["stops"]
+                       if tuple(row) in same and row[3] in prior.get("details", {})}
+            if details:
+                stage["details"] = details
+            routes[dbid] = stage
+    return edition
 
 
 def main():

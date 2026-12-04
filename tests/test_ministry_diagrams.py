@@ -1,0 +1,107 @@
+"""Offline Ministry diagram import and resident-scope regressions."""
+from hashlib import sha256
+from importlib import import_module
+import json
+from pathlib import Path
+import sys
+from tempfile import TemporaryDirectory
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+import ministry_stop_cards as cards
+stage = import_module("import-route-diagrams")
+
+
+def entry(dbid="111", code="A10001", label="溪畔"):
+    return ["中山區", "定點清運", code, label, dbid]
+
+
+def diagram(record, stops, method=None):
+    district, mode, code, label, dbid = record
+    metadata = {"縣市別":"臺北市", "鄉鎮市區":district, "清運路線序號":code, "清運路線名稱":label,
+                "清運方式":method or mode}
+    fields = "".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in metadata.items())
+    items = "".join(f'<li><span class="num">{seq}</span><span class="time">{time}</span>'
+                    f'<a class="btn-mfp" href="{cards.CARD}?dbid={card}">{addr}</a></li>'
+                    for seq,addr,time,card in stops)
+    return (f'<a href="{cards.ROUTE}?ddsPageID=LINEPIC&amp;dbid={dbid}">圖</a>'
+            f'<dl>{fields}</dl><ul class="routeMenu">{items}</ul>').encode()
+
+
+class MinistryDiagramTests(unittest.TestCase):
+    def test_decimal_sequences_duplicates_empty_and_nonresident_sites(self):
+        r = entry()
+        good = (1,"市立國小校門外溪路6號","8:04","100")
+        opaque = (4,"市民廣場","電話洽詢","103")
+        rows = [good, good, (2,"回車庫","10:00","101"),(3,"定點回收站2","10:01","102"), opaque,
+                (5,"焚化廠對面環保路口","11:00","104")]
+        match = cards.reviewed(diagram(r,rows,method="沿線清運"),"臺北市",r)
+        self.assertEqual(match["stops"],[[1,good[1],"08:04","100"],[4,opaque[1],"","103"],[5,rows[-1][1],"11:00","104"]])
+        self.assertEqual(match["diagram_method"],"沿線清運")
+        for conflict in [(1,"另一處","08:04","999"),(5,"另一處","08:05","100")]:
+            result = cards.reviewed(diagram(r,[good,conflict]),"臺北市",r)
+            self.assertEqual((result["stops"],result["unavailable"]),([], "ambiguous_stop_identity"))
+        self.assertEqual(cards.reviewed(diagram(r,[]),"臺北市",r)["unavailable"],"no_published_stops")
+        self.assertEqual(cards.reviewed(diagram(r,[(1,"垃圾場","18:00","100")]),"臺北市",r)["unavailable"],"no_resident_stops")
+        restricted = entry(label="事業廢棄物專車")
+        self.assertEqual(cards.reviewed(diagram(restricted,[good]),"臺北市",restricted)["unavailable"],"restricted_service")
+        self.assertTrue(cards.resident_stop("X88720001",51,"未曾收錄的中山路10號"))
+        self.assertFalse(cards.resident_stop("P65120013",24,"北港路99號"))
+        self.assertFalse(cards.resident_stop("E84920003",7,"民權國小"))
+        self.assertTrue(cards.resident_stop("E84920003",7,"民權國小對面路口"))
+        with self.assertRaisesRegex(ValueError,"Directory and route diagram differ"):
+            cards.reviewed(diagram(entry(dbid="222"),[good]),"臺北市",r)
+
+    def test_staging_resume_receipts_dates_and_native_detail_precedence(self):
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            data, raw = root/"data", root/"html"
+            data.mkdir(); raw.mkdir()
+            shards = data/"collection-route-diagrams"
+            a, b = entry(), entry("222","A10002","其他路線")
+            directory = {"areas":{"taipei":[a,b]}}
+            (data/"collection-route-directory.json").write_text(json.dumps(directory))
+            (data/"areas.toml").write_text('[[area]]\nid="taipei"\nname_zh="臺北市"')
+            one, two = [1,"溪路6號","08:04","100"], [2,"市民廣場","09:05","200"]
+            old = cards.reviewed(diagram(a,[one,two]),"臺北市",a)
+            detail = {"sha256":"1"*64,"materials":{"general":{"days":[1,5],"time":"08:04"}}}
+            old["details"] = {s[3]:dict(detail) for s in [one,two]}
+            (data/"collection-route-stop-cards.json").write_text(json.dumps({"reviewed":"2026-12-04","routes":{"111":old}}))
+            blob = diagram(a,[one, [2,"市民廣場別處","09:05","200"]])
+            (raw/"111.html").write_bytes(blob)
+            records = [{"id":"111","saved":True,"bytes":len(blob),"sha256":sha256(blob).hexdigest(),"received":"2026-12-04T16:02:14Z"}]
+            manifest = root/"receipts";manifest.write_text("\n".join(map(json.dumps,records))+"\n")
+            receipts = stage.read_receipts(manifest)
+            result = stage.stage(raw,data,shards,None,None,receipts,False)
+            self.assertEqual(result["taipei"]["missing"],["222"])
+            first = (shards/"taipei.json").read_bytes()
+            with self.assertRaisesRegex(ValueError,"no saved diagram"):
+                stage.stage(raw,data,shards,None,None,receipts,True)
+            (raw/"111.html").write_bytes(blob+b" ")
+            with self.assertRaisesRegex(ValueError,"differs from its receipt"):
+                stage.stage(raw,data,shards,None,None,receipts,False)
+            self.assertEqual((shards/"taipei.json").read_bytes(),first)
+            (raw/"111.html").unlink()
+            (raw/"222.html").write_bytes(diagram(b,[]))
+            stage.stage(raw,data,shards,"2026-12-06",["taipei"],None,True)
+            edition = cards.load_card_edition(data,directory)
+            self.assertEqual(set(edition["routes"]),{"111","222"})
+            self.assertEqual(set(edition["routes"]["111"]["details"]),{"100"})
+            self.assertEqual(edition["routes"]["111"]["details"]["100"]["reviewed"],"2026-12-04")
+            town = {"name_zh":"臺北市"}
+            changed = {"id":cards.ministry_visit_id("A10001",1,"溪路6號"),"addr":"溪路6號公園口","time":"08:15","sequence":1,
+                       "source_url":f"{cards.ROUTE}?ddsPageID=LINEINFO&dbid=111"}
+            variant = dict(changed,id=changed["id"]+"-1600", time="16:00")
+            cards.attach_cards(town,directory["areas"]["taipei"],[changed,variant],edition["routes"])
+            self.assertEqual(a[7],"2026-12-05")
+            self.assertEqual(b[6:],[[],"2026-12-06","no_published_stops"])
+            info = a[6][0][4]
+            self.assertEqual(info["materials_reviewed"],"2026-12-04")
+            self.assertTrue(info["prefer_local"])
+            self.assertEqual([v["time"] for v in info["variants"]],["08:15","16:00"])
+            self.assertEqual(town["ministry_stop_card_ids"],{})
+
+
+if __name__ == "__main__":
+    unittest.main()
