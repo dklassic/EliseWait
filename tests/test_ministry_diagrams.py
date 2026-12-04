@@ -74,6 +74,20 @@ class MinistryDiagramTests(unittest.TestCase):
         self.assertEqual([s[0] for s in public], [1, *range(6, 31)])
         self.assertTrue(cards.resident_stop(qidu[2], 2, '七堵國小正門對面人行道'))
 
+    def test_self_linked_blank_ministry_record_differs_from_an_identified_empty_route(self):
+        r = entry()
+        fields = ("縣市別", "鄉鎮市區", "清運路線序號", "清運路線名稱", "清運方式", "清運車輛車號")
+        def blank(dbid="111", metadata=fields, items=""):
+            return (f'<a href="{cards.ROUTE}?ddsPageID=LINEPIC&amp;dbid={dbid}">路線圖</a>' +
+                    '<dl>' + ''.join(f'<dt>{f}</dt><dd></dd>' for f in metadata) + '</dl>' +
+                    f'<ul class="routeMenu">{items}</ul>').encode()
+        self.assertEqual(cards.reviewed(blank(), "臺北市", r)["unavailable"], "empty_publisher_record")
+        self.assertEqual(cards.reviewed(diagram(r, []), "臺北市", r)["unavailable"], "no_published_stops")
+        for page in (blank(dbid="222"), blank(metadata=fields[:-1]), blank(items="<li>停靠點</li>"),
+                     blank().replace(b'routeMenu', b'other'), b'<html>Maintenance</html>'):
+            with self.assertRaises(ValueError):
+                cards.reviewed(page, "臺北市", r)
+
     def test_conflicting_day_and_night_route_names_withhold_stop_times(self):
         night = entry(label="第五清運區(夜間)")
         day = entry(label="第五清運區(日間)")

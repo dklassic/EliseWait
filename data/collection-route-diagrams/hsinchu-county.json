@@ -1219,6 +1219,13 @@
       [6,"德美路","17:00","7349676799"]]},
     "6591450278":{"area":"新竹縣","district":"湖口鄉","code":"J30310023","label":"紫藤園","source":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEPIC&dbid=6591450278","sha256":"6ae7ba938c7837e1c15288f2d5da1368c5455cc5166ecf823cd88cca29d65c1c","checked":"2026-12-04","stops":[
       [1,"紫藤園","14:30","7849676949"]]},
+    "6591450373":{"area":"新竹縣","district":"湖口鄉","code":"J30320033","label":"成功全區010晚上","source":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEPIC&dbid=6591450373","sha256":"ca7ecda232a1b539688af719d7f3d98873c553319dddd637d25c15656f63669f","checked":"2026-12-04","stops":[
+      [1,"新興路595號","17:00","7849677044"],
+      [2,"老皮牛肉麵","17:08","7749677056"],
+      [3,"成功路&達生路口","17:50","7649677068"],
+      [4,"力行街&新湖路口","19:00","7549677070"],
+      [5,"成德路","19:30","7449677082"],
+      [6,"成功路1250號","19:55","7349677094"]]},
     "6591450478":{"area":"新竹縣","district":"新豐鄉","code":"J30410012","label":"資源回收清運-康福街87號對面(7-11欣樂門市進去約250公尺右側)","source":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEPIC&dbid=6591450478","sha256":"d0c799c6852d99a7b93310bb01faef1255706383a9baba378c31d88f58c531b0","checked":"2026-12-04","stops":[
       [1,"康福街87號對面(7-11欣樂門市進去約250公尺右側)","21:00","7149678218"]]},
     "6591450573":{"area":"新竹縣","district":"新埔鎮","code":"J30520004","label":"文山大線","source":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEPIC&dbid=6591450573","sha256":"2ecea5b5a35a075014f9d7bd317cbe4963ef192601d0ea4fb6df6ab9867e6700","checked":"2026-12-04","stops":[
@@ -1488,6 +1495,8 @@
       [6,"長安路","17:00","7449676682"]]},
     "6611450266":{"area":"新竹縣","district":"湖口鄉","code":"J30310022","label":"中勢村集會所","source":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEPIC&dbid=6611450266","sha256":"7a3b41b77b2683186600c793d65da158f1084a66877b8d7c8b8a30b6892d1d21","checked":"2026-12-04","stops":[
       [1,"中勢村集會所","14:00","7949676937"]]},
+    "6611450361":{"area":"新竹縣","district":"湖口鄉","code":"J30310032","label":"中科帝苑","source":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEPIC&dbid=6611450361","sha256":"798e5ddf5f213ea6e04c8d311abd88b214636da829e499e66f53b2311d59b8d6","checked":"2026-12-04","stops":[
+      [1,"中科帝苑","14:40","7949677032"]]},
     "6611450466":{"area":"新竹縣","district":"新豐鄉","code":"J30410011","label":"公園.休憩區","source":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEPIC&dbid=6611450466","sha256":"8ee585351cd6ca4ea3e9664220874ed928d29df6e8a7e85f42db96d42f3dcedf","checked":"2026-12-04","stops":[
       [1,"公園.休憩區","07:30","7349678199"],
       [2,"新庄子巿場","11:30","7249678206"]]},

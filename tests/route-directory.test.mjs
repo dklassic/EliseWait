@@ -52,7 +52,7 @@ test("a city-sized offline directory finds a stop outside the first route page",
     return ["竹北市", "沿線清運(不落地)", "QA" + (r + 1), "Test route " + (r + 1),
       String(990000 + r), null, cards, "2026-12-03"];
   });
-  for (const [index, reason] of ["no_published_stops", "no_resident_stops", "restricted_service", "ambiguous_stop_identity", "conflicting_route_name"].entries()) {
+  for (const [index, reason] of ["no_published_stops", "no_resident_stops", "restricted_service", "ambiguous_stop_identity", "conflicting_route_name", "empty_publisher_record"].entries()) {
     rows.push(["竹北市", "定點清運", "EMPTY" + index, "Empty route", String(980000 + index), null, [], "2026-12-03", reason]);
   }
   let offline = false;

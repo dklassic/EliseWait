@@ -128,6 +128,8 @@
       [1,"僑善國小旁","06:00","7449762281"]]},
     "6091454323":{"area":"苗栗縣","district":"頭份市","code":"K35120018","label":"第1線 後庄里、合興里、文化里、中興里 收集時間表","source":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEPIC&dbid=6091454323","sha256":"0a30ad03e21f8bb4c636d90bdfbb3099e40f3dd4a73c17bb465e67e2c1e11160","checked":"2026-12-04","stops":[
       [1,"後庄里、合興里、文化里、中興里 收集時間表","17:00","7549762879"]]},
+    "6091454428":{"area":"苗栗縣","district":"頭份市","code":"K35120028","label":"第5線 頭份里、仁愛里、信義里、自強里、東庄里 收集時間表","source":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEPIC&dbid=6091454428","sha256":"859c4baa0356ddd67cdc6e65f960a8a96a72a213b333d0922aaad5c2cd9bdf49","checked":"2026-12-04","stops":[
+      [1,"頭份里、仁愛里、信義里、自強里、東庄里 收集時間表","17:00","7549763079"]]},
     "6091454523":{"area":"苗栗縣","district":"南庄鄉","code":"K35320002","label":"田美南埔線","source":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEPIC&dbid=6091454523","sha256":"2375900491896bed18dc2f90c41d89c172d6189807bc78cc8aca528f79da05c8","checked":"2026-12-04","stops":[
       [1,"蓬萊垃圾場","14:20","7349764798"],
       [2,"田心(古早味雷茶坊)旁廣場","15:15","7249764805"],
@@ -1482,6 +1484,8 @@
       [3,"勝興車站","10:30","7449785380"],
       [4,"市場","11:30","7349785392"],
       [5,"水美街","11:40","7249785409"]]},
+    "6351488293":{"area":"苗栗縣","district":"頭份市","code":"K35110030","label":"6-8定點 永貞宮","source":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEPIC&dbid=6351488293","sha256":"16fb29e6256813f8c16d8b36c37c5190d973e52186ffa1c504636cdce148c6ae","checked":"2026-12-04","stops":[
+      [1,"永貞宮","06:00","7052348222"]]},
     "6471453880":{"area":"苗栗縣","district":"竹南鎮","code":"K35020001","label":"垃圾不落地第一條收集路線","source":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEPIC&dbid=6471453880","sha256":"edc16b60df759c4172777ea62f3b5419a2bb782754ad879ee6716b3d27f4e2ab","checked":"2026-12-04","stops":[
       [1,"保福路335號","17:00","7552292871"],
       [2,"保福路278號","17:00","7452292883"],
@@ -3769,6 +3773,8 @@
     "6971454335":{"area":"苗栗縣","district":"頭份市","code":"K35120019","label":"第11線 上埔里、興隆里、頭份里、土牛里、新華里、山下里、建國里 收集時間表","source":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEPIC&dbid=6971454335","sha256":"4e02da37e9f7e460ffa20d13c5e9af0985afce32b6548cf331bc2804bb544cce","checked":"2026-12-04","stops":[
       [1,"上埔里、興隆里、頭份里、土牛里、新華里、山下里、建國里","17:00","7449762881"],
       [2,"上埔里、興隆里、頭份里、土牛里、新華里、山下里、建國里","17:00","7349762893"]]},
+    "6971454430":{"area":"苗栗縣","district":"頭份市","code":"K35120029","label":"第12線 流東里、珊湖里、斗煥里、興隆里 收集時間表","source":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEPIC&dbid=6971454430","sha256":"aa11b4b34ece726b862249aa683222be6f407263a5f0e7f24651c7190cf9e111","checked":"2026-12-04","stops":[
+      [1,"流東里、珊湖里、斗煥里、興隆里 收集時間表","17:00","7449763081"]]},
     "6971454535":{"area":"苗栗縣","district":"南庄鄉","code":"K35320003","label":"蓬萊員林線","source":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEPIC&dbid=6971454535","sha256":"36b0c6b7116b5788e39fbc98f991dac3918bed8900c5e54ed30cb2d5d2db1553","checked":"2026-12-04","stops":[
       [1,"蓬萊垃圾場","14:40","7749765150"],
       [2,"蓬萊生態園區(清景)","14:52","7649765162"],
@@ -4054,6 +4060,8 @@
       [17,"中正路文峰橋","18:20","7049785728"],
       [18,"中山路與光明路口","18:35","7949785730"],
       [19,"中山路與三和路口","18:40","7849785742"],
-      [20,"中正西路","18:50","7749785754"]]}
+      [20,"中正西路","18:50","7749785754"]]},
+    "6971488136":{"area":"苗栗縣","district":"竹南鎮","code":"K35000021","label":"五穀宮牌樓對面停車場","source":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEPIC&dbid=6971488136","sha256":"b6833c8b027c38d34486afda69b718b44fe41c429338349ba08dabc5580e3fb5","checked":"2026-12-04","stops":[
+      [1,"五穀宮牌樓對面停車場","16:00","7252292302"]]}
   }
 }

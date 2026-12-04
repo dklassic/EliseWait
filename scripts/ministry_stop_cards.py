@@ -155,15 +155,20 @@ def reviewed(raw, area, record):
     diagram.close()
     same = lambda a, b: clean(a).replace("台", "臺") == clean(b).replace("台", "臺")
     printed_label = diagram.meta.get("清運路線名稱")
-    if (diagram.links != {dbid} or diagram.meta.get("清運路線序號") != code
-            or printed_label is None
-            or not same(diagram.meta.get("縣市別", ""), area)
-            or not same(diagram.meta.get("鄉鎮市區", ""), district)):
+    if diagram.links != {dbid}:
         raise ValueError(f"Directory and route diagram differ for {dbid}")
     if not diagram.saw_menu:
         raise ValueError(f"Missing Ministry stop list in {dbid}")
     result = {"area":area, "district":district, "code":code, "label":label,
               "source":f"{ROUTE}?ddsPageID=LINEPIC&dbid={dbid}", "sha256":sha256(raw).hexdigest(), "stops":[]}
+    fields = {"縣市別", "鄉鎮市區", "清運路線序號", "清運路線名稱", "清運方式", "清運車輛車號"}
+    if fields <= diagram.meta.keys() and not any(diagram.meta.values()) and not diagram.rows:
+        result["unavailable"] = "empty_publisher_record"
+        return result
+    if (diagram.meta.get("清運路線序號") != code or printed_label is None
+            or not same(diagram.meta.get("縣市別", ""), area)
+            or not same(diagram.meta.get("鄉鎮市區", ""), district)):
+        raise ValueError(f"Directory and route diagram differ for {dbid}")
     if not same(printed_label, label):
         result.update(unavailable="conflicting_route_name", diagram_label=printed_label)
         return result
@@ -375,7 +380,7 @@ def load_card_edition(data_dir, directory):
                     or stage["source"] != f"{ROUTE}?ddsPageID=LINEPIC&dbid={dbid}"
                     or not re.fullmatch(r"[0-9a-f]{64}", stage["sha256"]) or date.fromisoformat(stage["checked"]).isoformat() != stage["checked"]):
                 raise ValueError(f"Diagram stage differs from directory for {dbid}")
-            if stage.get("unavailable") not in (None, "no_published_stops", "no_resident_stops", "restricted_service", "ambiguous_stop_identity", "conflicting_route_name"):
+            if stage.get("unavailable") not in (None, "no_published_stops", "no_resident_stops", "restricted_service", "ambiguous_stop_identity", "conflicting_route_name", "empty_publisher_record"):
                 raise ValueError("Unknown diagram outcome for " + dbid)
             if bool(stage.get("unavailable")) == bool(stage["stops"]) or "details" in stage:
                 raise ValueError("Contradictory Ministry diagram outcome for " + dbid)
