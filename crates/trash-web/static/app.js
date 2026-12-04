@@ -38,8 +38,8 @@ import { showPlaces, stopPlaces } from "./places.js";
 import { showStopPreview } from "./stop-preview.js";
 
 let guide,
-  baseIndex,
   sharedMap,
+  membersByName,
   dictionary,
   items,
   itemMap,
@@ -406,9 +406,7 @@ function guidePickupLookup(file) {
 }
 function listItem(item, pickup, condition) {
   const result = pickup(item, condition);
-  const chooseMember = guide.item_members?.[item.id] && result.records.length === 1
-    && result.records[0].guide_choice === "local-confirmation";
-  const label = chooseMember ? t("選擇個別物品", "Choose an individual item") : itemDisposalLabel(result);
+  const label = itemDisposalLabel(result);
   return `<button class="item" data-item="${esc(item.id)}"${condition ? ` data-item-condition="${esc(condition)}"` : ""}>
     <strong>${esc(local(item.names))}</strong> <small>${label}</small></button>`;
 }
@@ -448,6 +446,15 @@ function browseTagUrl(tag) {
 function renderTags(kind, slugs) {
   return tagLinks(kind, slugs, guide.tags, browseTagUrl);
 }
+function groupNameKey(name) {
+  return name.normalize("NFKC").toLowerCase().replace(/\s+/gu, "");
+}
+function searchItems(query, limit) {
+  if (!query) return [];
+  const members = membersByName.get(groupNameKey(query));
+  if (members) return [...members].slice(0, limit).map(id => ({id, suggestion: false}));
+  return JSON.parse(dictionary.find(query, limit));
+}
 function renderGuide() {
   const focusStep = document.activeElement?.closest("[data-sort-step]");
   const focusTag = document.activeElement?.closest("[data-tag], #browse-tag");
@@ -483,7 +490,7 @@ function renderGuide() {
   }
   const file = activeGuide.file;
   const pickup = guidePickupLookup(file);
-  const hits = state.query ? JSON.parse(dictionary.find(state.query, showAll ? 100 : 10)) : [];
+  const hits = searchItems(state.query, showAll ? 100 : 10);
   const results = showAll ? hits : hits.slice(0, 9);
   const selected = itemMap.get(state.item);
   const clothesSearch = !selected && isClothingBinQuery(state.query);
@@ -834,7 +841,7 @@ function renderAnswer(pickup) {
     img.addEventListener("error", () => { img.hidden = true; }, { once: true });
 }
 function regionalDirectory(key, language) {
-  const members = baseIndex.items.filter(item => Object.keys(item[key] || {}).length)
+  const members = items.filter(item => Object.keys(item[key] || {}).length)
     .sort((a, b) => local(a.names).localeCompare(local(b.names), state.lang));
   const rows = members.map(item => {
     const names = Object.entries(item[key]).map(([headword, readings]) =>
@@ -893,9 +900,16 @@ async function boot() {
   ]);
   guide = data;
   setSourceRecords(data.source_records);
-  baseIndex = index;
   items = index.items;
-  sharedMap = new Map(items.map(item => [item.id, item]));
+  sharedMap = new Map([...items, ...guide.source_groups].map(item => [item.id, item]));
+  membersByName = new Map();
+  for (const [group, members] of Object.entries(guide.item_members)) {
+    for (const name of Object.values(sharedMap.get(group).names)) {
+      const key = groupNameKey(name);
+      if (!membersByName.has(key)) membersByName.set(key, new Set());
+      for (const member of members) membersByName.get(key).add(member);
+    }
+  }
   dictionary = new Dictionary(JSON.stringify(index));
   document
     .querySelectorAll("[data-icon]")

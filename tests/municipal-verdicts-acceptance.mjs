@@ -35,7 +35,7 @@ function auditCatalog() {
     const evidence = { named: 0, inferred: 0, national: 0, confirmation: 0, conditional: 0 };
     coverage[area.id] = evidence;
     const { resolve, choices, citySources } = municipality(area.id);
-    for (const item of items) {
+    for (const item of [...items, ...guide.source_groups]) {
       const label = area.id + "/" + item.id;
       const matches = resolve(item.id);
       assert.ok(matches.length, label);
@@ -96,7 +96,7 @@ function auditExceptions() {
   for (const [district, choice, stream] of [["頭份市", "toufen-separate-glass", "recycling"], ["苗栗市", "national-glass-mirrors", "general"]]) {
     assert.deepEqual(miaoli.resolve("ntpc-mirror", district).map(rule => [rule.guide_choice, rule.stream]), [[choice, stream]]);
   }
-  const heading = items.find(item => item.names["zh-Hant-TW"] === "金屬容器及金屬用品" && item.names.en === "Metal containers and utensils");
+  const heading = guide.source_groups.find(item => item.names["zh-Hant-TW"] === "金屬容器及金屬用品" && item.names.en === "Metal containers and utensils");
   assert.ok(heading, "bilingual metal containers and utensils heading");
   assert.deepEqual(taichung.resolve(heading.id).map(rule => [rule.guide_choice, rule.listed]), [["metal-articles", true]]);
   const tin = items.find(item => item.names["zh-Hant-TW"] === "八寶粥鐵罐");
@@ -105,7 +105,7 @@ function auditExceptions() {
   assert.equal(tinRule.stream, "recycling");
   assert.ok(tin.tags.includes("metal-cans"));
   for (const id of ["ntpc-butane-cartridge-or-household-pressurized-canister", "ntpc-spray-paint-can"]) {
-    const item = items.find(entry => entry.id === id);
+    const item = [...items, ...guide.source_groups].find(entry => entry.id === id);
     assert.ok(item.tags.includes("pressure-container") && !item.tags.includes("metal-cans"));
     assert.ok(taichung.resolve(id).every(rule => rule.guide_choice !== tinRule.guide_choice));
   }
@@ -151,6 +151,7 @@ async function auditInterface() {
     }
   };
   const answer = document.querySelector("#answer");
+  await auditIndividualItems(until);
   await auditGlassGroup(until, answer);
   const tin = items.find(item => item.names["zh-Hant-TW"] === "八寶粥鐵罐");
   location.hash = "#guide?area=taichung&lang=zh-Hant-TW&date=2026-12-04&item=" + tin.id;
@@ -188,6 +189,29 @@ async function auditInterface() {
   answer.querySelector(".verdict-basis a").click();
   await until(() => document.querySelector("#sort-question")?.textContent.includes("生"), "linked guide step");
   await auditTagBrowsing(until);
+}
+
+async function auditIndividualItems(until) {
+  const group = "municipal-2fab102f32f7d9995e39";
+  const label = "小家電、行動電話、呼叫 器、電熱水瓶、電磁爐、脫水機、電鍋、飲水機、微波爐";
+  location.hash = "#guide?" + new URLSearchParams({area: "taipei", lang: "zh-Hant-TW", category: "all"});
+  const browse = () => [...document.querySelectorAll("#browse [data-item]")].map(el => el.dataset.item);
+  await until(() => browse().includes("ntpc-pager"), "individual items in category browsing");
+  const listed = browse();
+  assert.ok(listed.every(id => !guide.item_members[id]), "source group in browse results");
+  assert.equal(listed.length, items.length);
+  for (const item of items) {
+    const headword = item.names["zh-Hant-TW"].replace(/[（(][^（）()]*[）)]/gu, "");
+    assert.ok(!headword.includes("、"), "enumerated item label: " + headword);
+  }
+  const results = () => [...document.querySelectorAll("#matches [data-item]")].map(el => el.dataset.item);
+  for (const [query, expected] of [[label, guide.item_members[group]], ["呼叫 器", ["ntpc-pager"]],
+    ["行動電話", ["mobile-phone"]], ["烘乾機", ["ntpc-clothes-dryer"]]]) {
+    location.hash = "#guide?" + new URLSearchParams({area: "taipei", lang: "zh-Hant-TW", query});
+    await until(() => document.querySelector("#query").value === query && results().length, "search " + query);
+    assert.deepEqual(results().slice(0, expected.length), expected);
+    assert.ok(results().every(id => !guide.item_members[id]), "source group in search results");
+  }
 }
 
 async function auditGlassGroup(until, answer) {
@@ -287,7 +311,7 @@ try {
   const coverage = auditCatalog();
   auditExceptions();
   await auditInterface();
-  await fetch("/__result", { method: "POST", body: JSON.stringify({ pairs: guide.areas.length * items.length, coverage }) });
+  await fetch("/__result", { method: "POST", body: JSON.stringify({ pairs: guide.areas.length * (items.length + guide.source_groups.length), coverage }) });
 } catch (e) {
   await fetch("/__result", { method: "POST", body: JSON.stringify({ error: e.stack || e.message }) });
 }

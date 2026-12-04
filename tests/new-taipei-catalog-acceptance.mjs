@@ -17,11 +17,11 @@ function search(value) {
 try {
   const catalog = await (await fetch("/data/new-taipei-items.json")).json();
   const baseline = await (await fetch("/data/search.json")).json();
-  const merged = new Map(baseline.items.map(item => [item.id,item]));
+  const guide = await (await fetch("/data/guide.json")).json();
+  const merged = new Map([...baseline.items, ...guide.source_groups].map(item => [item.id,item]));
   const fold = value => value.normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]+/gu," ").trim();
   const terms = new Map([...merged].map(([id,item]) =>
     [id,new Set([item.names["zh-Hant-TW"], ...item.aliases["zh-Hant-TW"]].map(fold))]));
-  const guide = await (await fetch("/data/guide.json")).json();
   const city = guide.areas.find(area => area.id === "new-taipei");
   const {file} = municipalRules(guide, city, catalog.evidence);
   const byItem = Map.groupBy(file.rule, rule => rule.item);

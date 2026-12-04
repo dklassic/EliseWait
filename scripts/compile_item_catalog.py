@@ -6,7 +6,7 @@ import tomllib
 
 from item_identity_history import reconcile_identities
 from municipal_item_catalog import build_municipal_overlay, load, name_index, safe_source
-from new_taipei_catalog import LANG, build_overlay, search_key
+from new_taipei_catalog import LANG, build_overlay, item_aliases, search_key
 from regional_item_readings import apply_regional_readings
 from shared_items import build_shared_items
 
@@ -30,7 +30,17 @@ def separate_group_aliases(items, splits, redirects):
             aliases = by_id[group]["aliases"][lang]
             group_aliases[lang] = [term for term in aliases if search_key(term) not in terms]
         by_id[group]["aliases"] = group_aliases
-    return members_by_group
+    # Older bookmarks can point to a group whose member was later split as well.
+    def leaves(group, path):
+        if group in path:
+            raise ValueError(f"Cyclic item group: {group}")
+        for member in members_by_group[group]:
+            if member in members_by_group:
+                yield from leaves(member, path | {group})
+            else:
+                yield member
+
+    return {group: list(dict.fromkeys(leaves(group, set()))) for group in members_by_group}
 
 
 def compile_catalog(root, areas):
@@ -72,6 +82,16 @@ def compile_catalog(root, areas):
     shared, redirects = build_shared_items(root, base, overlays, splits)
     shared, history, changes = reconcile_identities(
         shared, {item["id"] for item in base}, redirects, previous)
+    # Keep the publisher headwords in identity history for matching future editions.
+    by_id = {item["id"]: item for item in shared}
+    review = tomllib.loads((data / "shared-item-review.toml").read_text())
+    for ident, (zh, en) in review.get("list_names", {}).items():
+        item = by_id[history["redirects"].get(ident, ident)]
+        previous_names, previous_aliases = item["names"], item["aliases"]
+        item["names"] = {LANG: zh, "en": en}
+        item["aliases"] = {LANG: [], "en": []}
+        for lang in (LANG, "en"):
+            item_aliases(item, lang, [previous_names[lang], *previous_aliases[lang]])
     groups = separate_group_aliases(shared, splits, history["redirects"])
     apply_regional_readings(data, shared, history["redirects"])
     index = {"schema_version": 1, "items": shared, "zhuyin": tomllib.loads((data / "search/zhuyin.toml").read_text())}

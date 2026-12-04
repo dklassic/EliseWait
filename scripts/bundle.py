@@ -573,17 +573,23 @@ item_source["app_checked"] = max(item_source["app_checked"], item_source["app_up
                                  taiwan_date(photo_state["catalog_last_ok"]) if photo_state.get("catalog_last_ok") else date.min)
 item_source["license"] = sources["reuse"]["new_taipei_editorial"]["license"]
 item_source["license_url"] = sources["reuse"]["new_taipei_editorial"]["terms"]
-write(search_path, index)
-index_hash = hashlib.sha256(search_path.read_bytes()).hexdigest()
+# Municipal rules and old bookmarks can still reference a publisher group.
+# Validate those records alongside the physical items before publishing the search index.
+catalog_index = stage / "data/catalog-index.json"
+write(catalog_index, index)
 cargo = ["cargo", "run", "--quiet", "--locked", "-p", "trash-data", "--"]
 bindings_path = stage / "data/guide-bindings.json"
-subprocess.run([*cargo, "validate-shared-index", search_path, bindings_path], check=True)
+subprocess.run([*cargo, "validate-shared-index", catalog_index, bindings_path], check=True)
 catalog_paths = []
 for overlay in overlays:
     path = stage / "data" / (overlay["area"] + "-items.json")
     write(path, overlay)
     catalog_paths.append(path)
-subprocess.run([*cargo, "validate-city-items", search_path, *catalog_paths], check=True)
+subprocess.run([*cargo, "validate-city-items", catalog_index, *catalog_paths], check=True)
+catalog_index.unlink()
+listed = [item for item in shared if item["id"] not in groups]
+write(search_path, {**index, "items": listed})
+index_hash = hashlib.sha256(search_path.read_bytes()).hexdigest()
 bindings = load(bindings_path)
 # Locate item-specific evidence without downloading every city catalog on item lookup.
 named_areas = defaultdict(list)
@@ -601,6 +607,7 @@ write(stage / "data/guide.json", {
     "areas": areas,
     "item_redirects": history["redirects"],
     "item_members": groups,
+    "source_groups": [item for item in shared if item["id"] in groups],
     "authored_item_ids": sorted(p.stem for p in Path("data/items").glob("*.toml")),
     "source_records": records,
     "sorting_help": sorting_help,
