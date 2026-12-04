@@ -11,6 +11,7 @@ import shutil
 import subprocess
 import sys
 import tomllib
+from urllib.parse import parse_qs, urlsplit
 
 from bulky_updates import SOURCES as BULKY_FEEDS, merge_channels
 from bundle_validation import bilingual_text, https_link, validate_calendar
@@ -194,6 +195,21 @@ snapshot_ids = {s["id"] for s in catalog["sources"]}
 output = stage / "data/snapshots"
 output.mkdir()
 shutil.copy2(snapshot_dir / "catalog.json", output)
+route_directory = json.loads(Path("data/collection-route-directory.json").read_text())
+directory_source = next(s for s in sources["source"] if s["id"] == "national-route-directory")
+if set(route_directory["areas"]) != area_ids or route_directory["source"] != directory_source["catalog"]:
+    raise ValueError("National route directory and source registry differ")
+directory_ids = set()
+for area in areas:
+    rows = route_directory["areas"][area["id"]]
+    for district, method, code, name, dbid in rows:
+        if not district or not method or not code or not re.fullmatch(r"[0-9]+", dbid) or dbid in directory_ids:
+            raise ValueError(f"Invalid Ministry route directory entry {dbid}")
+        directory_ids.add(dbid)
+    area["ministry_route_entries"] = len(rows)
+
+if len(directory_ids) != sum(page["entries"] for page in route_directory["pages"]):
+    raise ValueError("Published route index count differs from its source pages")
 for source in catalog["sources"]:
     path = source["path"]
     if path != source["id"] + ".json" or Path(path).name != path:
@@ -270,6 +286,21 @@ for area in areas:
         nearby_bounds[facility_id] = place_bounds(json.loads((output / (facility_id + ".json")).read_text()))
     if area.get("schedule") and area.get("schedule_source"):
         snapshot = json.loads((output / (area["schedule_source"] + ".json")).read_text())
+        # Join only an exact Ministry timetable link within this jurisdiction.
+        # Printed codes can be reused for different published timetables.
+        linked_sources = {r["source_url"] for r in snapshot["records"] if r.get("source_url")}
+        matches = {}
+        for link in linked_sources:
+            page = urlsplit(link)
+            params = parse_qs(page.query)
+            if (page.scheme == "https" and page.netloc == "hwms.moenv.gov.tw" and
+                    page.path == "/dispPageBox/route/routeCP.aspx" and params.get("ddsPageID") == ["LINEINFO"]
+                    and len(params.get("dbid", [])) == 1):
+                matches.setdefault(params["dbid"][0], []).append(link)
+        for row in route_directory["areas"][area["id"]]:
+            dbid = row[4]
+            if dbid in matches:
+                row.append(sorted(matches[dbid]))
         if "street_shapes" in snapshot or "street_shape_schedule_sha256" in snapshot:
             raise ValueError("Street route references must come from reviewed shape publications")
         if review_name := area.pop("city_estimate_review", None):
@@ -326,6 +357,9 @@ for calendar in calendars:
 bundle_shapes(Path("data/street-shapes"), output, areas)
 
 # The Worker consults this small release asset before requesting a municipal fleet.
+for area_id, entries in route_directory["areas"].items():
+    write(output / ("ministry-routes-" + area_id + ".json"), entries)
+
 new_taipei = next(area for area in areas if area["id"] == "new-taipei")
 config = new_taipei.get("route_relay", {})
 source_id = new_taipei.get("fallback_live_source")
@@ -382,6 +416,8 @@ write(stage / "data/guide.json", {
     "sorting_help": sorting_help,
     "clothing_bins": area_registry["clothing_bins"],
     "resident_vehicle_map": area_registry["resident_vehicle_map"],
+    "ministry_route_directory": {"source": route_directory["source"], "published": route_directory["published"],
+                                "terms": sources["reuse"][directory_source["reuse"]]["terms"]},
     "cleanbus": cleanbus,
     "tags": read("data/item-tags.toml")["tags"],
     "sorting_guides": sorting_guides,

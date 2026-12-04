@@ -21,6 +21,7 @@ import * as gps from "./gps.js";
 import { districtCalendar } from "./collection-days.js";
 import { trackedLayer } from "./truck-map.js";
 import { distance, eligible, houseReferenceNote, loadPlaceSnapshot, mappedStopSegments, nearestScheduledWindow, pickupUrl, readSavedStops, setStopSaved, trackPickupLink, timetableQualifier, walkingDirections } from "./stop-schedules.js";
+import { bindRouteDirectory } from "./route-directory.js";
 import { pickupServices } from "./pickup-services.js";
 import { canReadNewTaipeiRoute, sameReviewedNewTaipeiRun } from "./new-taipei-live.js";
 import { chiayiVisit } from "./chiayi-live.js";
@@ -216,6 +217,7 @@ async function showPlaces(guide, area) {
   active = p;
   $("places").innerHTML = panelShell(p);
   if (!isBins) {
+    bindRouteDirectory($("pickup-services"), p);
     if ($("place-map")) {
       initMap(p);
       $("map-locate").onclick = () => locate(p);
@@ -318,7 +320,11 @@ async function loadMode(p, id = generation) {
     if (p.mode === "stops" && !snap.records.some(coordinates)) $("stop-list-details").open = true;
     $("district").onchange = (e) => {
       p.district = e.target.value;
-      if (!p.isBins) $("pickup-services").innerHTML = pickupServices(p.guide, p.area, p.district);
+      if (!p.isBins) {
+        p.refreshDirectoryVisits = null;
+        $("pickup-services").innerHTML = pickupServices(p.guide, p.area, p.district);
+        bindRouteDirectory($("pickup-services"), p);
+      }
       p.village = "";
       p.page = 0;
       syncClothingFilters(p);
@@ -342,6 +348,7 @@ async function loadMode(p, id = generation) {
       $("stream").onchange = (e) => {
         p.stream = e.target.value;
         p.days = [];
+        p.refreshDirectoryVisits?.();
         p.page = 0;
         updateList();
       };
@@ -349,6 +356,7 @@ async function loadMode(p, id = generation) {
       $("date").onchange = (e) => {
         if (e.target.value) {
           p.date = e.target.value;
+          p.refreshDirectoryVisits?.();
           p.page = 0;
           updateList();
         }

@@ -244,6 +244,7 @@ export async function buildTruckCoverage(stage, asOf) {
         geographic_eligible_visits:Object.fromEntries(modes.map(mode => [mode,local.filter(r=>visitSets[mode].visits.has(r.id)).length]))};
     });
     areas.push({id:area.id,name:area.name_en,authority:{name:contact.name,url:contact.url}, schedule,
+      ministry_route_entries:area.ministry_route_entries,
       published_street_paths:streetPathCoverage(snap?.street_shapes || [],dates),
       fleet:verifiedFeed(guide,area,metadata.available_fleets?.[area.id]), capabilities, scopes,
       reviewed_bindings:reviewedBindings(area,models,obs), field_evidence:obs,
@@ -254,7 +255,8 @@ export async function buildTruckCoverage(stage, asOf) {
         ...(contact.rights_evidence ? {rights_evidence:contact.rights_evidence} : {})}});
   }
   const sum = f => areas.reduce((n,a) => n + f(a), 0);
-  const totals = {municipalities:areas.length, published_street_path_variants:sum(a=>a.published_street_paths.variants),
+  const totals = {municipalities:areas.length, ministry_route_entries:sum(a=>a.ministry_route_entries),
+    published_street_path_variants:sum(a=>a.published_street_paths.variants),
     street_path_variants_in_period:sum(a=>a.published_street_paths.variants_in_period), published_fleet_sources:sum(a=>Number(!!a.fleet)),
     in_app_fleet_maps:sum(a=>Number(a.fleet?.in_app_fleet_map === true)), scheduled_visits:sum(a=>a.schedule.visits), route_ids:sum(a=>a.schedule.route_ids),
     mapped_visits:sum(a=>a.schedule.mapped_visits), house_number_visits:sum(a=>a.schedule.house_number_visits),
@@ -269,6 +271,7 @@ export async function buildTruckCoverage(stage, asOf) {
       release_maintainer:"Review held-out model results and enable or withdraw each route and stream."},
     missing_input_definitions:Object.fromEntries(Object.entries(labels).map(([id, action]) => [id, {action,
       review_roles:id === "app_estimate" ? ["data_reviewer","release_maintainer"] : ["operator_liaison","data_reviewer"]}])),
+    ministry_route_directory:guide.ministry_route_directory,
     resident_vehicle_map:{name:map.name,url:map.url,checked:map.checked},cleanbus:guide.cleanbus,totals,areas};
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

@@ -72,5 +72,9 @@ export function pickupServices(guide, area, district = "") {
     <a class="button" href="${url(lookup)}">${esc(label)} ↗</a>
     ${pickupTrackerLinks(guide, area, district, lookup)}
     ${links.size ? `<ul>${[...links].map(([href, title]) => `<li><a href="${url(href)}">${esc(title)}</a></li>`).join("")}</ul>` : ""}
+    ${area.ministry_route_entries ? `<details data-route-directory class="tracker-details"><summary>${t("依路線查環境部官方班表", "Find an official timetable by route")}</summary>
+      <div class="details-body"><div data-directory-controls></div>
+      <p class="source-line"><a href="${url(guide.ministry_route_directory.source)}">${t("環境部及地方清潔隊", "Ministry of Environment and local cleaning teams")}</a>
+      · ${esc(guide.ministry_route_directory.published)} · <a href="${url(guide.ministry_route_directory.terms)}">CC BY 4.0</a></p></div></details>` : ""}
     ${towns}</section>`;
 }
