@@ -1,0 +1,875 @@
+{
+  "sources": [
+    {
+      "area": "hsinchu-county",
+      "baseline": {
+        "attachments": [],
+        "sha256": "137c15dfb2f8b157e22523316d0951c4956ca1b5605241329c3b6a71ccc9106a"
+      },
+      "id": "hsinchu-county-0",
+      "kind": "html",
+      "label": "County announcement",
+      "url": "https://www.hsinchu.gov.tw/News_Content.aspx?n=153&s=274211",
+      "xpath": "//*[contains(@class,'essay') and contains(.,'1,400')]//div[@class='p']"
+    },
+    {
+      "area": "hsinchu-county",
+      "attachments_xpath": "//main//img[contains(@src,'2024/12')]/@src",
+      "baseline": {
+        "attachments": [
+          {
+            "sha256": "6407a572c5f794b6b423a45adfcca559afe79d909253b6c1fc1088756412e66e",
+            "url": "https://www.esco-reduction.com/wp-content/uploads/2024/12/螢幕擷取畫面-2024-12-26-235556.png"
+          }
+        ],
+        "sha256": "1adcd691de8f9521d06c1eb9256da3c91cfa470195642ab0250642deafab928b"
+      },
+      "id": "hsinchu-county-1",
+      "kind": "html",
+      "label": "Public lookup instructions",
+      "url": "https://www.esco-reduction.com/%E5%9B%9E%E6%94%B6%E6%96%B9%E5%BC%8F/",
+      "xpath": "//main"
+    },
+    {
+      "area": "hsinchu-county",
+      "baseline": {
+        "attachments": [],
+        "sha256": "9fdeed3c6faf25eada65cb94239aa742d471ff1a238ec2ba9867983adfe3c69e"
+      },
+      "id": "hsinchu-county-2",
+      "kind": "html",
+      "label": "Material guide",
+      "url": "https://www.esco-reduction.com/%E8%AA%8D%E8%AD%98%E5%9B%9E%E6%94%B6/",
+      "xpath": "//main"
+    },
+    {
+      "area": "yilan",
+      "baseline": {
+        "attachments": [],
+        "sha256": "ca2700760ee47c4c7385fc04d3832c83401acf311aa585b7582c520ede0ef966"
+      },
+      "id": "yilan-0",
+      "kind": "html",
+      "label": "Dataset record",
+      "url": "https://opendata.e-land.gov.tw/dataset/117011-2016-12-20-1482211887",
+      "xpath": "//article//h1|//article//*[contains(@class,'notes')]"
+    },
+    {
+      "area": "kaohsiung",
+      "attachments_xpath": "//a[contains(@href,'getFile') and contains(.,'pdf')]/@href",
+      "baseline": {
+        "attachments": [
+          {
+            "sha256": "2b5cae5727ce38e1a7f1e53bc7c5b61f89fbf223f846ca559fa4aa83f7cc3ed0",
+            "url": "https://recycle.ksepb.kcg.gov.tw/uploadplugin/getFile?file=YqzHdTEBzkuTK%2BcfhUEXsJa86Pb9mmCHOsQxrYYmZC3WX%2Bz3lKqxozvUQfSTM38J&Caption=%E9%AB%98%E5%B8%82%E8%B3%87%E6%BA%90%E5%9B%9E%E6%94%B6%E5%88%86%E9%A1%9E%E9%9B%BB%E5%AD%90%E6%9B%B8-1150901%E4%BF%AE.pdf"
+          }
+        ],
+        "sha256": "90ad51b1852e16fdaa0e4690171d01abe0540a8eeccebba4729d9c78ec1615f0"
+      },
+      "id": "kaohsiung-0",
+      "kind": "html",
+      "label": "Handbook download",
+      "url": "https://recycle.ksepb.kcg.gov.tw/Announcement/bulletin?PageType=1&SiteDirectory=recycle&id=644b2e74-cb2d-47b6-974f-830f04bf2143",
+      "xpath": "//*[contains(@class,'kf-det-content')]"
+    },
+    {
+      "area": "kaohsiung",
+      "attachments_xpath": "//*[contains(@class,'main_body')]//*[contains(@class,'row')]//img/@src",
+      "baseline": {
+        "attachments": [
+          {
+            "sha256": "94d60ab332394efcbe2b71a011b63e1f93da6b384125d27c7563f456a30ec429",
+            "url": "https://recycle.ksepb.kcg.gov.tw/uploadplugin/getFile?file=gVfrSt62lhesmkYKsdALXg3MJ96AiyaeC1G9v5NSSbatka%2bu4WAW%2fXG0SC3HOr1%2b&Caption=20250625141531326639028.jpg"
+          },
+          {
+            "sha256": "0332700daa47c72e5b39b0cbbbf16964c11c0dcb8a051bf39482cacc15e3449b",
+            "url": "https://recycle.ksepb.kcg.gov.tw/uploadplugin/getFile?file=gVfrSt62lhesmkYKsdALXgBJRUcl6bO1KUyoHeIWailyEjsV%2fSm4SJWwYfqxufFW&Caption=20250625142249946597586.jpg"
+          },
+          {
+            "sha256": "9b64ffd5de2a995d983633d5d0f7e228498e3e945df701dc137eb8d619bf1a3a",
+            "url": "https://recycle.ksepb.kcg.gov.tw/uploadplugin/getFile?file=gVfrSt62lhesmkYKsdALXhadIwb8nojQIUnFT0c5GXPHyppVr8cJVUVAWS36Aeaa&Caption=20250625120829932052176.jpg"
+          },
+          {
+            "sha256": "416f6292808248d593d6eb488f857135cc00a388387f5236d5a0855da4c75b1c",
+            "url": "https://recycle.ksepb.kcg.gov.tw/uploadplugin/getFile?file=gVfrSt62lhesmkYKsdALXiTedvz%2fR%2bya0iB48INNMX5gjmyg3Dr8ddT3RGwVvW3S&Caption=20250625143149077978160.jpg"
+          },
+          {
+            "sha256": "d8339e5e73631c0aa83329fc213be7bfc71d9861ac24b3f36e34d12f8c36b714",
+            "url": "https://recycle.ksepb.kcg.gov.tw/uploadplugin/getFile?file=gVfrSt62lhesmkYKsdALXjUAuQSEmekyB6Gd164Wg3hN3INB8XA3XTJPkgJ1u6Rt&Caption=20250625142530182529762.jpg"
+          },
+          {
+            "sha256": "f87f605b21c4ed4747474120877017f7e88e9033961b384215ac55675ce285ed",
+            "url": "https://recycle.ksepb.kcg.gov.tw/uploadplugin/getFile?file=gVfrSt62lhesmkYKsdALXk3nv0dJhqt293Z6GZ%2fmdmo1rfyIeuz34bZKrfsulWDh&Caption=20250625142053371780783.jpg"
+          },
+          {
+            "sha256": "5019d286639d3c76dcd1c5ae71dc90f59adec72e1e9aa14721daeb8a38fb1e7a",
+            "url": "https://recycle.ksepb.kcg.gov.tw/uploadplugin/getFile?file=gVfrSt62lhesmkYKsdALXna6OcFdx%2bnYRfc1BvG9YUA5ZgzLLszZnW5qj7D6%2fllu&Caption=20250625143349666163686.jpg"
+          },
+          {
+            "sha256": "94aefb2c23d8988f3aa2d51ec67f0f991ddecb707b880eb64f1e683265f797b5",
+            "url": "https://recycle.ksepb.kcg.gov.tw/uploadplugin/getFile?file=gVfrSt62lhesmkYKsdALXnvDfFxBsvSufDbgOPqXx8lb%2fHhtRNRUk5P0GW6VSHGJ&Caption=20250625140148434019619.jpg"
+          },
+          {
+            "sha256": "05278edb96e90fdb38141f2fd9dd0ac87ea4a80fadc62b113c2de14f450aee14",
+            "url": "https://recycle.ksepb.kcg.gov.tw/uploadplugin/getFile?file=gVfrSt62lhesmkYKsdALXpvIwideGeJ82RpQLvnAkq9wgb1Ym8f8Gzqw9dMEVq1Y&Caption=20250625141954248123565.jpg"
+          },
+          {
+            "sha256": "4e533d560f31e5adf78e40d429615bf973dc2a4ae9ac5a01e337f4904691257e",
+            "url": "https://recycle.ksepb.kcg.gov.tw/uploadplugin/getFile?file=gVfrSt62lhesmkYKsdALXqsmBQ8gcEi4cTJSQLlFgmMA7NzqIpS3GwTajiWvqj7Q&Caption=20250625141716183087978.jpg"
+          },
+          {
+            "sha256": "060bc7e5f26e1ffff6e06dfd491a8f18b3607ede41166716cdb88f76c6700d0a",
+            "url": "https://recycle.ksepb.kcg.gov.tw/uploadplugin/getFile?file=gVfrSt62lhesmkYKsdALXrVjSUtrkN0CEWCmtUQua2PhmjV%2fTISUFFX5R8L4tR%2bK&Caption=20250625141827105784940.jpg"
+          },
+          {
+            "sha256": "7a011bda855c10523aba05f76b8d71b0d71ff173be6703c3c63ba1261c01fa13",
+            "url": "https://recycle.ksepb.kcg.gov.tw/uploadplugin/getFile?file=gVfrSt62lhesmkYKsdALXsM51bK%2fKHRVs2ioPSHXSmMF71mXKe3gRU5%2ffY2xM%2bh1&Caption=20250625140011028931012.jpg"
+          },
+          {
+            "sha256": "aa3c632803734d6f2563f0736315570c584a5d6f7d774fbca9a2f461ceeba94d",
+            "url": "https://recycle.ksepb.kcg.gov.tw/uploadplugin/getFile?file=gVfrSt62lhesmkYKsdALXtAsO4Z8%2bpwurhJiyjbLJxLDLxOu2bh3TcMs8S5VTj50&Caption=20250625143011094178780.jpg"
+          },
+          {
+            "sha256": "4fad4a744823a75ad04874f613bfa974f77bf16c8fc87cb97a6f81c31c16a70b",
+            "url": "https://recycle.ksepb.kcg.gov.tw/uploadplugin/getFile?file=gVfrSt62lhesmkYKsdALXv%2btknRpGdCiTVzJZMJ6h0epmWaWohoKZpJqYCpH%2fCNm&Caption=20250625120436043820653.jpg"
+          },
+          {
+            "sha256": "220d1db963bf5ebe230e3b44e20be2d6f095f11eccd52b78986870e09daf079e",
+            "url": "https://recycle.ksepb.kcg.gov.tw/uploadplugin/getFile?file=gVfrSt62lhesmkYKsdALXvi7Mep3kXpHZ3KqWbNXrBuFkEcvGmGBwfkRzbRAJT70&Caption=20250625141326189497528.jpg"
+          }
+        ],
+        "sha256": "41d995c5cfcd8305ac9df164aba6c83847704fe464ea1fce5d1d626eec0428e6"
+      },
+      "id": "kaohsiung-1",
+      "kind": "html",
+      "label": "HTML guide",
+      "url": "https://recycle.ksepb.kcg.gov.tw/StaticPage/table",
+      "xpath": "//*[contains(@class,'kf-det-title')]|//*[contains(@class,'kf-image-text')]"
+    },
+    {
+      "area": "tainan",
+      "attachment_hosts": [
+        "w3fs.tainan.gov.tw"
+      ],
+      "attachments_xpath": "//*[contains(@class,'file-download-multiple')]//a[contains(@href,'Download.ashx')]/@href",
+      "baseline": {
+        "attachments": [
+          {
+            "status": "404",
+            "url": "https://w3fs.tainan.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMTU5L3JlbGZpbGUvMTc0NzcvNjAzNC81ZWYyMDY4NS01MmFmLTRhYjMtYWJmNC0zZmEyY2U3ZWQwYjQub2Rw&n=6Ie65Y2X5biC5Yqg5by35Z6D5Zy%2b5by35Yi25YiG6aGe5oe25Lq65YyFICgyKS5vZHA%3d"
+          },
+          {
+            "sha256": "7febb4196a893aed69f211746221810d7f97dfc3fe34773e7c891463d7cafaa1",
+            "url": "https://w3fs.tainan.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMTU5L3JlbGZpbGUvMTc0NzcvNjAzNC81ZWYyMDY4NS01MmFmLTRhYjMtYWJmNC0zZmEyY2U3ZWQwYjQucGRm&n=6Ie65Y2X5biC5Yqg5by35Z6D5Zy%2b5by35Yi25YiG6aGe5oe25Lq65YyFICgyKS5wZGY%3d"
+          },
+          {
+            "sha256": "7e58828d12c7526b918d42cdccc92e716a37204a0b1ac68867e3507f61e4008d",
+            "url": "https://w3fs.tainan.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMTU5L3JlbGZpbGUvMTc0NzcvNjAzNC81ZWYyMDY4NS01MmFmLTRhYjMtYWJmNC0zZmEyY2U3ZWQwYjQucHB0eA%3d%3d&n=6Ie65Y2X5biC5Yqg5by35Z6D5Zy%2b5by35Yi25YiG6aGe5oe25Lq65YyFICgyKS5wcHR4"
+          },
+          {
+            "sha256": "b5aa2a85ff722392331142da4534927522e158e84e3a3e2714a303d3c6afdddc",
+            "url": "https://w3fs.tainan.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMTU5L3JlbGZpbGUvMTc0NzcvNjAzNC8xNTMyNTIxZi1jNDk0LTQ3YzQtYjFhNy01NTNhYWE3MTg2ZDQucGRm&n=5bua6aSY5YiG6aGe6KGoLnBkZg%3d%3d"
+          },
+          {
+            "status": "404",
+            "url": "https://w3fs.tainan.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMTU5L3JlbGZpbGUvMTc0NzcvNjAzNC9hZmM3YjkzNy0yYzhjLTQ4MDYtYWY1ZC04MDJlMzUwMWU4MmEub2Rw&n=5Z6D5Zy%2b5YiG6aGe5rCR55y%2b5ZWP6IiH562UICgyKS5vZHA%3d"
+          },
+          {
+            "sha256": "852a54e8ca29ea7a861548809e930c65f5d6dc16d786a04a47cf1753dc1984ec",
+            "url": "https://w3fs.tainan.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMTU5L3JlbGZpbGUvMTc0NzcvNjAzNC9hZmM3YjkzNy0yYzhjLTQ4MDYtYWY1ZC04MDJlMzUwMWU4MmEucGRm&n=5Z6D5Zy%2b5YiG6aGe5rCR55y%2b5ZWP6IiH562UICgyKS5wZGY%3d"
+          },
+          {
+            "sha256": "a3f757979cb1274f57b0b8cc409ace35d58e02195f13282533c2806433ec0da9",
+            "url": "https://w3fs.tainan.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMTU5L3JlbGZpbGUvMTc0NzcvNjAzNC9hZmM3YjkzNy0yYzhjLTQ4MDYtYWY1ZC04MDJlMzUwMWU4MmEucHB0eA%3d%3d&n=5Z6D5Zy%2b5YiG6aGe5rCR55y%2b5ZWP6IiH562UICgyKS5wcHR4"
+          }
+        ],
+        "sha256": "e4607a95eddad1d04c74ba611d3b55ca4019d805f39aa42395617ba1a54e8d37"
+      },
+      "id": "tainan-0",
+      "kind": "html",
+      "label": "Bureau downloads",
+      "unavailable_alternatives": {
+        "https://w3fs.tainan.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMTU5L3JlbGZpbGUvMTc0NzcvNjAzNC81ZWYyMDY4NS01MmFmLTRhYjMtYWJmNC0zZmEyY2U3ZWQwYjQub2Rw&n=6Ie65Y2X5biC5Yqg5by35Z6D5Zy%2b5by35Yi25YiG6aGe5oe25Lq65YyFICgyKS5vZHA%3d": "404",
+        "https://w3fs.tainan.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMTU5L3JlbGZpbGUvMTc0NzcvNjAzNC9hZmM3YjkzNy0yYzhjLTQ4MDYtYWY1ZC04MDJlMzUwMWU4MmEub2Rw&n=5Z6D5Zy%2b5YiG6aGe5rCR55y%2b5ZWP6IiH562UICgyKS5vZHA%3d": "404"
+      },
+      "url": "https://web.tainan.gov.tw/epb/cp.aspx?n=16262",
+      "xpath": "//*[contains(@class,'file-download-multiple')]"
+    },
+    {
+      "area": "tainan",
+      "baseline": {
+        "attachments": [],
+        "sha256": "cbf9004676e55543b0bae484f8b11f58c8083ca8a467866e93b706f30c88d759"
+      },
+      "id": "tainan-1",
+      "kind": "html",
+      "label": "Items accepted by recycling machines",
+      "url": "https://recycle.tnepb.gov.tw/mode02.aspx?boss=20250416152033702",
+      "xpath": "//*[@id='DataContent']"
+    },
+    {
+      "area": "keelung",
+      "baseline": {
+        "attachments": [],
+        "sha256": "452c7a1a0eb8a5228b3e696cf1e36bffb13623c7d49311401d2c4ac98d51ae08"
+      },
+      "id": "keelung-0",
+      "kind": "html",
+      "label": "City ordinance, arts. 5–9",
+      "url": "https://exlaw.klcg.gov.tw/LawContent.aspx?id=GL000659",
+      "xpath": "//*[contains(@class,'law-article')]"
+    },
+    {
+      "area": "keelung",
+      "attachments_xpath": "//*[contains(@class,'file_download')]//a/@href",
+      "baseline": {
+        "attachments": [
+          {
+            "sha256": "f4afb09de960198360b4651eb65cf1c64141be6752294f51076250bc528e4e75",
+            "url": "https://www.klepb.klcg.gov.tw/wSite/public/Attachment/02610/f1663207687527.jpg"
+          },
+          {
+            "sha256": "3816668a8bf592574122b69305966949332236bf229495df3dea4ea1c43d1a8d",
+            "url": "https://www.klepb.klcg.gov.tw/wSite/public/Attachment/02610/f1663207714624.pdf"
+          },
+          {
+            "sha256": "89e0c75318fb31ffa1467c792fd1ec78c5d45ccd7ff063de534f353546746ed7",
+            "url": "https://www.klepb.klcg.gov.tw/wSite/public/Attachment/02610/f1663211772559.pdf"
+          }
+        ],
+        "sha256": "fa64da47662ebb67b030611b2f93056ca7677de7a814c31d11919f8fad861199"
+      },
+      "id": "keelung-1",
+      "kind": "html",
+      "label": "Paper tableware",
+      "url": "https://www.klepb.klcg.gov.tw/tw/klepb1/3879-261422.html",
+      "xpath": "//section[@class='cp']"
+    },
+    {
+      "area": "hsinchu-city",
+      "baseline": {
+        "attachments": [],
+        "sha256": "6205d20ad7c244636fca161ec2d1eb8d62687c49de9e4beb91b7989447f89708"
+      },
+      "id": "hsinchu-city-0",
+      "kind": "html",
+      "label": "Bureau reply",
+      "url": "https://www.hccepb.gov.tw/service-05-detail.php?Qid=14803",
+      "xpath": "//*[@id='maincontent']//*[contains(@class,'table-bordered')]"
+    },
+    {
+      "area": "hsinchu-city",
+      "id": "hsinchu-city-1",
+      "kind": "external",
+      "label": "Item lookup",
+      "reason": "Published lookup uses a JavaScript client; the item-introduction screen displayed 維修中. Open the bureau reply and chart for reviewed guidance.",
+      "url": "https://hccepb.ihc-recycle.com.tw/introduction"
+    },
+    {
+      "area": "miaoli",
+      "attachments_xpath": "//*[contains(@class,'txt editor')]//img/@src",
+      "baseline": {
+        "attachments": [
+          {
+            "sha256": "537f6260da7d066e557c4bcab8216478a8f609e155861bb41dd723daec919f85",
+            "url": "https://happy-resources.mlepb-aetc.tw/upload/web/%e4%b8%ad%e6%96%87.jpg"
+          },
+          {
+            "sha256": "c4da5bb74cefb863e66cf08e15b59a7270e6406f8cf9bcb3423320fb85444dbc",
+            "url": "https://happy-resources.mlepb-aetc.tw/upload/web/%e5%8d%b0%e5%b0%bc%e6%96%87.jpg"
+          },
+          {
+            "sha256": "ee9727233f3d977e67be89fe101bac1c7e0cd7af87d73ac8e76bf77926e7d0c2",
+            "url": "https://happy-resources.mlepb-aetc.tw/upload/web/%e5%ae%a2%e8%aa%9e.jpg"
+          },
+          {
+            "sha256": "8a362f9c87c422ff13b4f1cf64c338d6f688d603b5160859480619217dc8ebc6",
+            "url": "https://happy-resources.mlepb-aetc.tw/upload/web/%e8%8b%b1%e6%96%87.jpg"
+          },
+          {
+            "sha256": "5c1aab730356da8186ab40d43c7899340044bc979d9daa13f6c6bca0c3874b4c",
+            "url": "https://happy-resources.mlepb-aetc.tw/upload/web/%e8%b6%8a%e5%8d%97%e6%96%87.jpg"
+          }
+        ],
+        "sha256": "de10de8e669838e232c5836ea79eb9f211ed0679a07336b5cb7695e0be46b733"
+      },
+      "id": "miaoli-0",
+      "kind": "html",
+      "label": "County posters",
+      "url": "https://happy-resources.mlepb-aetc.tw/page/about/index.aspx?kind=1348&lang=TW",
+      "xpath": "//*[contains(@class,'txt editor')]"
+    },
+    {
+      "area": "miaoli",
+      "attachment_hosts": [
+        "webws.miaoli.gov.tw"
+      ],
+      "attachments_xpath": "//*[contains(@class,'file-download-multiple')]//a[contains(@href,'Download.ashx')]/@href",
+      "baseline": {
+        "attachments": [
+          {
+            "sha256": "2d68b49f2a7199356dac7485f2f1369734426f338a1e09179d1b444d0ead87a9",
+            "url": "https://webws.miaoli.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDU1L3JlbGZpbGUvMTA0NzUvNzQ2NjQyL2Q5Mjg0YjU2LWJmNDAtNDYxZS04ZmM2LTM4ZjRjOTY1YzE1OC5wZGY%3d&n=6IuX5qCX57ij6aCt5Lu95biC6LOH5rqQ5Zue5pS25YiG6aGe5oyH5byVLnBkZg%3d%3d"
+          }
+        ],
+        "sha256": "1a8c463e670f8db2e05f6d9d1a899e3e94530a6ba8088facd93d4521d0397aea"
+      },
+      "id": "miaoli-1",
+      "kind": "html",
+      "label": "Toufen guide",
+      "url": "https://www.toufen.gov.tw/News_Content.aspx?n=4927&s=746642",
+      "xpath": "//*[contains(@class,'file-download-multiple')]"
+    },
+    {
+      "area": "nantou",
+      "attachments_xpath": "//*[@id='div_content']//a[contains(@href,'.jpg')]/@href",
+      "baseline": {
+        "attachments": [
+          {
+            "sha256": "0da955f0be6e1e38cbfdaec9db89706b9a54816c0fa4722a47665d70020caf23",
+            "url": "https://www.ntepb.gov.tw/df_ufiles/sub4/s_南投縣資源回收分類指引-01(1).jpg"
+          },
+          {
+            "sha256": "f251e3e93763a5f470b2d3e8b66548d266965ec78678c9d6ab9b66851f51dac3",
+            "url": "https://www.ntepb.gov.tw/df_ufiles/sub4/s_南投縣資源回收分類指引-02_0.jpg"
+          }
+        ],
+        "sha256": "e02206063356a4fd22f1a3006cd64f3b23b89fa0ad9cf4354106523d05951780"
+      },
+      "id": "nantou-0",
+      "kind": "html",
+      "label": "Sorting notice",
+      "url": "https://www.ntepb.gov.tw/sub/news/Details.aspx?Parser=9,19,333,320,,,15730",
+      "xpath": "//*[@id='div_content']"
+    },
+    {
+      "area": "nantou",
+      "baseline": {
+        "attachments": [],
+        "sha256": "71de320e506f9db7917fcf3e9908e87ed707e41cf24c00d90a49dcf0bfd3591f"
+      },
+      "id": "nantou-1",
+      "kind": "html",
+      "label": "County FAQ",
+      "url": "https://www.ntepb.gov.tw/sub/faq/Details.aspx?Parser=27,19,325,,,,954,111",
+      "xpath": "//*[contains(@class,'faq_txt')]"
+    },
+    {
+      "area": "yunlin",
+      "attachments_xpath": "//*[@id='div_content']//a[contains(@href,'df_ufiles')]/@href",
+      "baseline": {
+        "attachments": [
+          {
+            "sha256": "bd22f1f6c036d885b115a6c26d084534e07b0f04d7621f354a561ce92ca9c73d",
+            "url": "https://www.ylepb.gov.tw/df_ufiles/a/1080430回收分類標準公告版.docx"
+          },
+          {
+            "status": "html",
+            "url": "https://www.ylepb.gov.tw/df_ufiles/a/1080430回收分類標準公告版.odt"
+          },
+          {
+            "sha256": "56b47560d98e60bcfe35ecd96a9f9d8ac1957549b6329c2e81c4e4e6118c2019",
+            "url": "https://www.ylepb.gov.tw/df_ufiles/a/1080430回收分類標準公告版.pdf"
+          }
+        ],
+        "sha256": "b13d9b5f7c6255d71fea4e3ef62c642af830405a6a17173043a851d6f92a6766"
+      },
+      "id": "yunlin-0",
+      "kind": "html",
+      "label": "County sorting standard",
+      "unavailable_alternatives": {
+        "https://www.ylepb.gov.tw/df_ufiles/a/1080430回收分類標準公告版.odt": "html"
+      },
+      "url": "https://www.ylepb.gov.tw/form/index-1.asp?Parser=3,3,24,,,,4233,1156,,,2",
+      "xpath": "//*[@id='div_content']"
+    },
+    {
+      "area": "yunlin",
+      "id": "yunlin-1",
+      "kind": "external",
+      "label": "Taixi rules",
+      "reason": "The township returns HTTP 403 to automated retrieval; check this township-only notice manually.",
+      "url": "https://taihsi.yunlin.gov.tw/News_Content.aspx?n=25170&s=534415"
+    },
+    {
+      "area": "chiayi-city",
+      "baseline": {
+        "attachments": [],
+        "sha256": "df3a26d4937ce81de295c3d3e7dd58355588f479c175eca28fe8deee732c35a0"
+      },
+      "id": "chiayi-city-0",
+      "kind": "pdf",
+      "label": "City handbook on a municipal school site",
+      "url": "https://www.gpes.cy.edu.tw/uploads/1569829153385ZTyBmXKM.pdf"
+    },
+    {
+      "area": "chiayi-county",
+      "attachment_hosts": [
+        "nextws.cyhg.gov.tw"
+      ],
+      "attachments_xpath": "//a[contains(@title,'農藥廢容器宣導')]/ancestor::*[contains(@class,'file-download-multiple')][last()]//a[contains(@href,'Download.ashx')]/@href",
+      "baseline": {
+        "attachments": [
+          {
+            "sha256": "1dd9e9d7e31a3355addf7f4c5900537c414153fb3bc19a94f2e8b941110e7d5c",
+            "url": "https://nextws.cyhg.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMTUxMy9yZWxmaWxlLzE3Mjg2LzMyMjkvM2FjODhlMGMtMGNmMy00M2I3LTgyZWUtNDliMThmYmUwMmI4LnBkZg%3d%3d&n=5Lm%2b6Zu75rGg5a6j5bCOLnBkZg%3d%3d"
+          },
+          {
+            "sha256": "524a8ea704fd80378af597e2821b55c0e6e3d0ec9b4b9ff699811b584c0015cb",
+            "url": "https://nextws.cyhg.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMTUxMy9yZWxmaWxlLzE3Mjg2LzMyMjkvM2JmYTY2ZWUtNWM5Mi00OTRlLWI2YTAtOWM1YTVhNzc3ZmU3LnBkZg%3d%3d&n=54Wn5piO5YWJ5rqQ5a6j5bCOLnBkZg%3d%3d"
+          },
+          {
+            "sha256": "20e09c763ceb78d0252b62b11f2e00d6f08e5c3c8169d6b1ace082a1da192fd9",
+            "url": "https://nextws.cyhg.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMTUxMy9yZWxmaWxlLzE3Mjg2LzMyMjkvMDJkYjEyYTItMTYwMS00ZTE1LWJmMjQtMDMzOTIzNGUwZTMwLnBkZg%3d%3d&n=6LOH5rqQ5Zue5pS254mp5YiG6aGe5paH5a6jLnBkZg%3d%3d"
+          },
+          {
+            "sha256": "db09376078e1d84b2b43bbf9b83b208abe66898cbc7ca7c195ac3f5cac20a58d",
+            "url": "https://nextws.cyhg.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMTUxMy9yZWxmaWxlLzE3Mjg2LzMyMjkvMWVhNWEyNDAtYmIxMC00NmFkLTk3NzktYjg0MmM2MTAwZmUxLnBkZg%3d%3d&n=6L6y6Jel5bui5a655Zmo5a6j5bCOLnBkZg%3d%3d"
+          },
+          {
+            "sha256": "ef4f33afcc3b9c1f7ae814c2233ba5fbc8b92f6c2eb0f760069916e83b16c714",
+            "url": "https://nextws.cyhg.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMTUxMy9yZWxmaWxlLzE3Mjg2LzMyMjkvN2JjZGRiYjEtM2Y5OS00YjlkLWEzNjEtOTYzMjJhOGNlMzc4LnBkZg%3d%3d&n=5bmz5p2%2f5YyF5p2Q5Zue5pS25paH5a6jLnBkZg%3d%3d"
+          },
+          {
+            "sha256": "eaa7255c9480e72110eedb1f2194007d8ee433086acf828c4c4ed272e0de512c",
+            "url": "https://nextws.cyhg.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMTUxMy9yZWxmaWxlLzE3Mjg2LzMyMjkvN2ZlZDc0MDMtYjA3Ny00ZTMwLTlmNjgtZmIwZjIwNTQyM2U5LnBkZg%3d%3d&n=57SZ6aGe57SZ5a655Zmo5YiG6ZaL5Zue5pS25paH5a6jLnBkZg%3d%3d"
+          },
+          {
+            "sha256": "cc444f07ce623e6e90c2d3b7d1ba5ee7de92c23b4525e972132589dd7b179529",
+            "url": "https://nextws.cyhg.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMTUxMy9yZWxmaWxlLzE3Mjg2LzMyMjkvNGZjYTNjY2YtMjRjNC00ZmMyLTgxMjItNmViYjYxMmFiMGM5LnBkZg%3d%3d&n=546755KD5a655Zmo5Zue5pS25paH5a6jLnBkZg%3d%3d"
+          },
+          {
+            "sha256": "47a3723d1f6af9485bbf39b730f32571f86aa736314f0b2fbb7cc7abed000038",
+            "url": "https://nextws.cyhg.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMTUxMy9yZWxmaWxlLzE3Mjg2LzMyMjkvNWE4MGNiMGUtNjg2Mi00MGZmLThiZjUtYTcyMDdmMzIwMTBlLnBkZg%3d%3d&n=5Zue5pS26KeA5b%2b1LnBkZg%3d%3d"
+          },
+          {
+            "sha256": "4a80957f9a37b4caa91d92c81c2847d5124a25799e5192ecbd469422f71bbf18",
+            "url": "https://nextws.cyhg.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMTUxMy9yZWxmaWxlLzE3Mjg2LzMyMjkvNWM1MDAyZmMtYjNlNi00Y2U0LWE3ZDItYmRhNWY4NjUxNzFhLnBkZg%3d%3d&n=5bui54Wn5piO5YWJ5rqQ5Zue5pS25paH5a6jLnBkZg%3d%3d"
+          },
+          {
+            "sha256": "4eefd0f18f736b6dcdcc91151b1300e486f4633440d2723a9bd6e9c024d1c119",
+            "url": "https://nextws.cyhg.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMTUxMy9yZWxmaWxlLzE3Mjg2LzMyMjkvY2Q0M2ZiODYtODQxNy00MDM2LTgyMDAtYTMxZjA3YjJkNzc4LnBkZg%3d%3d&n=5bui5Lm%2b6Zu75rGg5Zue5pS25paH5a6jLnBkZg%3d%3d"
+          },
+          {
+            "sha256": "9145159b106eb69301f5cdb0ff0b8e87a282ce9b928666d19fd13132c1a3fe39",
+            "url": "https://nextws.cyhg.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMTUxMy9yZWxmaWxlLzE3Mjg2LzMyMjkvZDY3N2MzZDQtNTVhZS00ZjZjLTk4NjItNWIyYjJiMGMyNWI2LnBkZg%3d%3d&n=6auY5aOT5a655Zmo5Zue5pS25paH5a6jLnBkZg%3d%3d"
+          },
+          {
+            "sha256": "44b1d1cfb6917de7aebd5d09c7d3febbbb6e26679e9f7731236aaf874c7f0f6a",
+            "url": "https://nextws.cyhg.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMTUxMy9yZWxmaWxlLzE3Mjg2LzMyMjkvZGMwYjM4MGMtYjA3Yi00MWVkLWE0OTItMjJlYTQ4MzQyNmNjLnBkZg%3d%3d&n=57SZ5a655Zmo5a6j5bCOLnBkZg%3d%3d"
+          },
+          {
+            "sha256": "b0cd46fc7cc8f459da1636df2e38c44affd144b15a08992508de2014fd4d37b4",
+            "url": "https://nextws.cyhg.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMTUxMy9yZWxmaWxlLzE3Mjg2LzMyMjkvZTVhODEwNjctYWRiNC00NGMzLTg0ZTQtYjFiMjQzZGRiZDYxLnBkZg%3d%3d&n=5Z6D5Zy%2b5YiG5LiJ6aGe5paH5a6jLnBkZg%3d%3d"
+          },
+          {
+            "sha256": "b1045e9a2c1f3bcc558c38f5405af4e508a5c6a4d4c4fb03a4621dbe491a988c",
+            "url": "https://nextws.cyhg.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMTUxMy9yZWxmaWxlLzE3Mjg2LzMyMjkvZWY3Nzc4NzItNDc1Yi00ZGRkLTkzMGItNzQ1OTUyOWQzMGYyLnBkZg%3d%3d&n=6L6y6Jel5bui5a655Zmo5Zue5pS25paH5a6jLnBkZg%3d%3d"
+          },
+          {
+            "sha256": "c3f35edc0ea9c5f914fe6053a5524f6fe19edc1e233ee52bbcd3aa705fd9cdfc",
+            "url": "https://nextws.cyhg.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMTUxMy9yZWxmaWxlLzE3Mjg2LzMyMjkvZjA5NTliZDItNjIyZC00MDU1LTk0YTItMjU1MGM5OTY2ZDVjLnBkZg%3d%3d&n=6auY5aOT5a655Zmo5a6j5bCOLnBkZg%3d%3d"
+          },
+          {
+            "sha256": "29559cd2a9788108850a44f0d5b00a4a7c75a93c6237689316259615c876ba36",
+            "url": "https://nextws.cyhg.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMTUxMy9yZWxmaWxlLzE3Mjg2LzMyMjkvZjUwNzU0M2QtMmE4Ni00NzM0LTlhMWYtMjQ0NDA3YWJjNGQzLnBkZg%3d%3d&n=57SZ6aSQ5YW35riF5YiG55aK5paH5a6jLnBkZg%3d%3d"
+          }
+        ],
+        "sha256": "69a23d16927edf9341326861edb10b1df455f06f70f91dc2dfafa93affd45df6"
+      },
+      "id": "chiayi-county-0",
+      "kind": "html",
+      "label": "County publications",
+      "url": "https://cyepb.cyhg.gov.tw/cp.aspx?n=3992",
+      "xpath": "//*[contains(@class,'user-edit')]|//a[contains(@title,'農藥廢容器宣導')]/ancestor::*[contains(@class,'file-download-multiple')][last()]"
+    },
+    {
+      "area": "pingtung",
+      "baseline": {
+        "attachments": [],
+        "sha256": "df940456f009183a9d699c5ed7e3d65af0475da63329c1962f0b6ea08ebef2b7"
+      },
+      "id": "pingtung-0",
+      "kind": "html",
+      "label": "County recycling table",
+      "url": "https://recycledpt.com/index.php/about-recycle",
+      "xpath": "//article//table"
+    },
+    {
+      "area": "hualien",
+      "baseline": {
+        "attachments": [],
+        "sha256": "378185596e3d3b59949eecaae185a1f88febefa0cf8c69d84c6a61d9741b1c60"
+      },
+      "id": "hualien-0",
+      "kind": "html",
+      "label": "Bureau handling notice",
+      "url": "https://www.hlepb.gov.tw/cht/index.php?article_id=5129&code=list&flag=detail&ids=38",
+      "xpath": "//div[@class='article']"
+    },
+    {
+      "area": "hualien",
+      "baseline": {
+        "attachments": [],
+        "sha256": "df225fa859dad95d908382c4c45b734777e6f8deeea9d8cc7aaf3a185e5f1990"
+      },
+      "id": "hualien-1",
+      "kind": "html",
+      "label": "County FAQ",
+      "url": "https://www.hlepb.gov.tw/cht/index.php?article_id=317&code=list&flag=detail&ids=142",
+      "xpath": "//div[@class='article']"
+    },
+    {
+      "area": "taitung",
+      "baseline": {
+        "attachments": [],
+        "sha256": "f1b04cf2274354ce77d5d04153a5ec2cc239e3cb0d19675614068f8d4c3b4462"
+      },
+      "id": "taitung-0",
+      "kind": "html",
+      "label": "County bulky-waste FAQ",
+      "url": "https://ttepb.taitung.gov.tw/News_Content.aspx?n=15185&s=107174",
+      "xpath": "//div[@class='essay' and contains(.,'清運時間')]"
+    },
+    {
+      "area": "taitung",
+      "baseline": {
+        "attachments": [],
+        "sha256": "b3c67ec59944b19df33b2d8a063cb694595ea8b0896da086986dd97c8c01394e"
+      },
+      "id": "taitung-1",
+      "kind": "html",
+      "label": "Taitung City FAQ",
+      "url": "https://www.taitungcity.gov.tw/article/%E5%B8%B8%E8%A6%8B%E5%95%8F%E9%A1%8C%E5%8F%8A%E7%AD%94%E8%A6%86",
+      "xpath": "//div[contains(@class,'toggle faq') and (contains(./div[1],'資源回收的種類') or contains(./div[1],'何謂「廚餘」'))]"
+    },
+    {
+      "area": "penghu",
+      "attachments_xpath": "//*[@id='centent']//*[@class='annex']//a[contains(@href,'uploaddowndoc')]/@href",
+      "baseline": {
+        "attachments": [
+          {
+            "sha256": "ab4202a298534acd9f18ca1dc18ccf075e292d8b20aad2eab0da4e9984b0cbe9",
+            "url": "https://www.phepb.gov.tw/uploaddowndoc?file=Guidance/202508221628250.pdf&filedisplay=%E6%BE%8E%E6%B9%96%E7%B8%A3%E5%BB%9A%E9%A4%98%E5%88%86%E9%A1%9E%E9%A1%9E%E5%88%A5%E5%8F%8A%E5%B0%8D%E6%87%89%E8%99%95%E7%90%86%E6%96%B9%E5%BC%8F.pdf&flag=doc"
+          }
+        ],
+        "sha256": "5bc468f63ea19e70a48ba67098bdf034a107292892b257621c26d27d64aa8a7a"
+      },
+      "id": "penghu-0",
+      "kind": "html",
+      "label": "Food-waste chart",
+      "url": "https://www.phepb.gov.tw/home.jsp?act=view&dataserno=202506250001&id=18",
+      "xpath": "//*[@id='centent']//*[@class='annex']"
+    },
+    {
+      "area": "penghu",
+      "baseline": {
+        "attachments": [],
+        "sha256": "febf69690251303e1af6a7f39e29701ecfd277afcbe5c50ab573f38e7303faf8"
+      },
+      "id": "penghu-1",
+      "kind": "html",
+      "label": "October notice",
+      "url": "https://www.penghu.gov.tw/phepb/home.jsp?act=view&dataserno=11510220004&id=52",
+      "xpath": "//*[@id='centent']//li[@class='con']"
+    },
+    {
+      "area": "kinmen",
+      "attachment_hosts": [
+        "ws.kinmen.gov.tw"
+      ],
+      "attachments_xpath": "//*[contains(@class,'user-edit')]//img/@src",
+      "baseline": {
+        "attachments": [
+          {
+            "sha256": "d37b296aee780c07e255a455b3d059ef5901d94bc2dfdd710d5c7bc6f92bdea6",
+            "url": "https://ws.kinmen.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMzE3L2NrZmlsZS80MDY4MDU3Zi0xY2QyLTRjNjYtOGY3NC0xNWVhNzgwMmU2OTcucG5n&n=MjgucG5n"
+          },
+          {
+            "sha256": "907f037e15638c15b2d3d555cab0c605101fc53bac75391591e996034ab2bb77",
+            "url": "https://ws.kinmen.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMzE3L2NrZmlsZS80OWRhYmYwYy04M2U0LTQ2YTUtOWI2YS1iOTM5NTFiMGEyOWMuanBn&n=NzEuanBn"
+          },
+          {
+            "sha256": "6c7597d5abc0d2fc3a90ff9a8bcf4a8c1887ef96b9ee3fc6f3581e2ec5ba2731",
+            "url": "https://ws.kinmen.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMzE3L2NrZmlsZS80YThhNTZmNy02NTc4LTQ0YTYtYmY4MS1iMjE3ODRmMjkwMmEucG5n&n=NDUucG5n"
+          },
+          {
+            "sha256": "aba6b5214cdbeb9ec60487ffadd96864bd1d729bdc75b9676cc1bc64c1ad044f",
+            "url": "https://ws.kinmen.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMzE3L2NrZmlsZS81OGZlNDAyZi1jNDdjLTQ3M2ItYWFmNi02ZDRhMDRhYzQ5NjAuanBn&n=MjMuanBn"
+          },
+          {
+            "sha256": "e7086a23698cdd67c028f2c9a5d521641bda3947c49dc38b7670f0717ddbf47a",
+            "url": "https://ws.kinmen.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMzE3L2NrZmlsZS81ZWI4MGUyNS1mYWYzLTRmMGQtYTIxMS02YTNiZjEyMDRhNWYucG5n&n=OTEucG5n"
+          },
+          {
+            "sha256": "139248e86bc98ada08003daa7f2d6f6b5db9e732fdfd193df5c147cd7fe0de34",
+            "url": "https://ws.kinmen.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMzE3L2NrZmlsZS82OTk2Yjc2Yy00M2Y2LTRkOTYtOTUzZS02ZTkxMDkzMmM3MWQucG5n&n=Ni5wbmc%3d"
+          },
+          {
+            "sha256": "a54cb47846f0d1a2b87bdbd58283289186c0e7d6dfdbaa0ded53b0bf50e7b53c",
+            "url": "https://ws.kinmen.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMzE3L2NrZmlsZS82OWE5YzRkOS02ZjE4LTRlM2ItYTU1OC03YjIxZTAyNGMwMTkucG5n&n=NTEucG5n"
+          },
+          {
+            "sha256": "561c9465cc431517bf2488915f5c288569e4ddc6ef251a09bd4c8a3e9d3c3344",
+            "url": "https://ws.kinmen.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMzE3L2NrZmlsZS83MmEzNTNiNy05ZDY0LTRjNjctOGMzOS1kYTYzOTBjMjZkNWEucG5n&n=NzkucG5n"
+          },
+          {
+            "sha256": "aa1a531d839a0ba2f4d67e5547b11f39861ca15ff635fa3ae4db508bd129cc17",
+            "url": "https://ws.kinmen.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMzE3L2NrZmlsZS83NTkzNTAxOC1mYjBmLTQ0YjUtOWY0OC00ZTZjODNjM2YxNjQuanBn&n=NDMuanBn"
+          },
+          {
+            "sha256": "c53957eb1e0a3556f6dca149ebaad9df2b3647026b0ba4ad3896d92baa4fb1ea",
+            "url": "https://ws.kinmen.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMzE3L2NrZmlsZS83OGI1Nzc4NC1iNGI1LTQ5MGQtYWRlZC0zYjQyZDAxYTBmNmIucG5n&n=NzMucG5n"
+          },
+          {
+            "sha256": "d28c0c8a231ad28db7ca90400562f0d92ae50b3536762ceea7979ada3e4517a6",
+            "url": "https://ws.kinmen.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMzE3L2NrZmlsZS83Y2QzMjViNi1mZDg0LTQ5NTQtOWQzZi1kMmM4YTMzODgyZTQucG5n&n=NDkucG5n"
+          },
+          {
+            "sha256": "28867ca9db52d7e769d01ba6274bca7a90ed8fdde1c60a95f9c47c7765a6113a",
+            "url": "https://ws.kinmen.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMzE3L2NrZmlsZS83YTBlZjZlNC05MzRkLTQzMzYtYjkzYy1jMTIyYjg2MmE1OTUucG5n&n=MzkucG5n"
+          },
+          {
+            "sha256": "f555b75e0f79185141872792103222ee6dfaab07582b00a93cb0d611e9e8f007",
+            "url": "https://ws.kinmen.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMzE3L2NrZmlsZS83ZDg5M2EwZi00NjA0LTQwMjEtYTM1Yy03YjFjZDI0NjBjMDQuanBn&n=MjkuanBn"
+          },
+          {
+            "sha256": "f8121ecea9120be632f879fd74fa67fd01f36b6ccb17e16194cde45635a0afe6",
+            "url": "https://ws.kinmen.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMzE3L2NrZmlsZS84MTNjZWJjMy0xYTExLTQ0NDgtYWQ4Mi01NTQwNWQ1YTc2MzguanBn&n=NDYuanBn"
+          },
+          {
+            "sha256": "3e20080eb110dbe096387614c79dc488f656b2778b22b8cf9a04302cd392e4ca",
+            "url": "https://ws.kinmen.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMzE3L2NrZmlsZS84Mjk4NDYxZi04ZTI4LTQxOGEtOTg3Ni0xNjk4MjI5MjQwN2MucG5n&n=MTUucG5n"
+          },
+          {
+            "sha256": "ad966109e00419c048288bd8de8d0a5dbc304e6211cf11a4f3b6568c8d2a8483",
+            "url": "https://ws.kinmen.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMzE3L2NrZmlsZS84NzRiYmNkNy0wYmI2LTQzMjItYmU5YS05MmFmZTc3NDFkYzAuanBn&n=NTQuanBn"
+          },
+          {
+            "sha256": "af8b9cb9a3dea0eecc3d6122086fbd2d1cdd3769794f66b3619648fa3e91e443",
+            "url": "https://ws.kinmen.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMzE3L2NrZmlsZS84ZTMwYjc0My0zNDg2LTRhMWUtOWI5MS1hOTAzMjQ3MzMxNjkucG5n&n=MTQucG5n"
+          },
+          {
+            "sha256": "13d7fa790b342c6aaf5d91728155a89cd052c000906d6bb6ffe6e62445f872ff",
+            "url": "https://ws.kinmen.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMzE3L2NrZmlsZS85NjQ5OTVlMC1lYTQyLTQ2NDEtYTQ5My1iNjA3YzYwNDFmMWIucG5n&n=ODEucG5n"
+          },
+          {
+            "sha256": "8e32291e0db6bdcc1de42a9acd7aa2998b421a6467bb44934bdeef1f2c3e9d09",
+            "url": "https://ws.kinmen.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMzE3L2NrZmlsZS8wM2RiMmY5YS1jODMyLTQ2OWUtYjRkNi01YjkyZGFiZTcwZDEucG5n&n=ODUucG5n"
+          },
+          {
+            "sha256": "38326d9dcd2322cb50f32c7f71229d7460b932ed9cdbfcabffaa02a87aa9efa7",
+            "url": "https://ws.kinmen.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMzE3L2NrZmlsZS8wMjRmZDkzZi1lYTQ4LTRkZjctODdhMS0yOTgyNzFhMDE3NDUucG5n&n=NTAucG5n"
+          },
+          {
+            "sha256": "423b8c1b1df1c1aa139c5a6728ffaa3338da1426af4905b2f8a36e7afb87555c",
+            "url": "https://ws.kinmen.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMzE3L2NrZmlsZS8wZjRmODFhYy05NTFlLTQyMTctODM1NC1iNDY3ZjFiOGE5OTcucG5n&n=ODQucG5n"
+          },
+          {
+            "sha256": "ac8e2385ce3942dc2ce5f7c307c41ac2c79f4cd0b5bafaeff7cdebc6d417d6c6",
+            "url": "https://ws.kinmen.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMzE3L2NrZmlsZS8xMjRjODA5Yi0yOTkyLTQ5ODAtYTdkNy1jNDQ2ZWIzYjUxYmIucG5n&n=MzQucG5n"
+          },
+          {
+            "sha256": "8faa5fb54923b7a58cf2daeafa145a3b494743e9751126b0b6a401acb97bee7c",
+            "url": "https://ws.kinmen.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMzE3L2NrZmlsZS8xMzQ5ODlmMi0xNjgzLTQ2MTktOWUyYi0xOWMwN2UyYmZiNWEucG5n&n=ODgucG5n"
+          },
+          {
+            "sha256": "7a67ae8858a326bf22867c0512b9847713acaccce3cfeb79f5696b9e7bf1d277",
+            "url": "https://ws.kinmen.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMzE3L2NrZmlsZS8xNzRkNGY5NC0zY2U2LTQ4YTMtYmUwOC1hNjVlYjkzOTMxN2UucG5n&n=MTIucG5n"
+          },
+          {
+            "sha256": "32a70559595e760d88cf51c9f7ad74e42d9401379c8bc3e17271ab8328854dbf",
+            "url": "https://ws.kinmen.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMzE3L2NrZmlsZS8xZDAyODVlOS1kOTVmLTRlZDQtOTgzYi03YjRhODUwZWVhMTIucG5n&n=MzUucG5n"
+          },
+          {
+            "sha256": "511254d15577bb1d9acf3ff1cb20d6b34dbdb864ab4c5dfc0cfba4e87a2cca04",
+            "url": "https://ws.kinmen.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMzE3L2NrZmlsZS8yNTg5ZjZmZi02YjM5LTQ2NjUtODg2MC03NDFjNmRhMGI2MDkucG5n&n=NzcucG5n"
+          },
+          {
+            "sha256": "42a5ccc8229bf27bca7115362a5cef6016d6270a931427d78e0ca5c14bc16d4c",
+            "url": "https://ws.kinmen.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMzE3L2NrZmlsZS8yNWQ1NWYyZC0wZjI1LTQ5NzEtYjYzZS0xZGM0ZjBjMDE0MzYuanBn&n=MjUuSlBH"
+          },
+          {
+            "sha256": "6eaacc0f7cbed61ddef3e855192afca9be16e4b3ea39f8aeea34eaf75497b1df",
+            "url": "https://ws.kinmen.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMzE3L2NrZmlsZS8yNWZjOGNjNy02ZjQ5LTQ2ODAtYTFmNi1lZGExNzllMzc1NTQucG5n&n=OS5wbmc%3d"
+          },
+          {
+            "sha256": "560529d4d0276be02db2fb1fc2eb53c938281b31047aa3fc9b3c49c655dcb2ff",
+            "url": "https://ws.kinmen.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMzE3L2NrZmlsZS8yNmJiNjc5NS0zOWYzLTRhZDQtYWRlMi03ZjI1Yzc2NzdhYTMuanBn&n=NTUuanBn"
+          },
+          {
+            "sha256": "d710e342afb2a88d602f4303144340db94d485f3aac4d78016a25617bb1a5556",
+            "url": "https://ws.kinmen.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMzE3L2NrZmlsZS8yOGQ5M2ViMS1mMGNiLTQxMjktOWY1Yi1hOGE4NjkwMWViZTQucG5n&n=OC5wbmc%3d"
+          },
+          {
+            "sha256": "576e7522d7dd641606befcb6190cd4c94cc83043680a52207fa1e22121b9157c",
+            "url": "https://ws.kinmen.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMzE3L2NrZmlsZS8yOWU3NGM1Ny00ZDc5LTQxNTctYjEyNi01Y2JlYmJhYWYxMWMucG5n&n=NDIucG5n"
+          },
+          {
+            "sha256": "9f39ad26523e29662c7c72b3c566cedfab7dc83de1a099d64f8043a0b9d82fd7",
+            "url": "https://ws.kinmen.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMzE3L2NrZmlsZS8zZDg3ZThhZC1jMWUxLTRjMzktOTIwNy1jMDI3NGIxMGM5NGEuanBn&n=MTkuanBn"
+          },
+          {
+            "sha256": "4c4b3b0403e8438f764bd5abb116e204cf4073db3256e271c3e4d81cbdfcaec7",
+            "url": "https://ws.kinmen.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMzE3L2NrZmlsZS8zZTdjYTU0ZC0yYzBiLTRmNzAtODFjYi1lNWRjZDI4MGNkZDgucG5n&n=NTIucG5n"
+          },
+          {
+            "sha256": "3bbd5cce6706efb94eba37745dca8c4ac44db8a3604aa0927990c04cfcdf6390",
+            "url": "https://ws.kinmen.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMzE3L2NrZmlsZS9hNWVmZDJhYS01ZDcwLTQ1N2ItYmQ0OS00ZWE1MGUwZWUzM2UucG5n&n=NzYucG5n"
+          },
+          {
+            "sha256": "9f6fc3ed5acf85919fd40a709ec625d157d19d3f5424d374dc8cc1c2220e248e",
+            "url": "https://ws.kinmen.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMzE3L2NrZmlsZS9hOGE5NTNiYi0xY2IwLTQ2YTItODIyMy1iYzAyOTZiNjcyZWYuanBn&n=MjIuanBn"
+          },
+          {
+            "sha256": "22a7a18bdd481ab73126e2303726409efd568d45dbfbd94b26a76f52d13c0981",
+            "url": "https://ws.kinmen.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMzE3L2NrZmlsZS9hOTgxMzAxNy02ZDc3LTQ4YzktODIyZC0xOGJlNzRmOGQxNTcucG5n&n=ODIucG5n"
+          },
+          {
+            "sha256": "5c9588cd254b1a766c3d02a3850b57623b159368564b16eefaa912b02b49db26",
+            "url": "https://ws.kinmen.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMzE3L2NrZmlsZS9hZDM4MjAzZC00NjE1LTRhNjQtYjg4MC1hZjQ3MjljMjYzODEucG5n&n=MTEucG5n"
+          },
+          {
+            "sha256": "6c8903ca6089e268d65959867e3b24d2d35d8f9fe4231118bd99850c1581ef6b",
+            "url": "https://ws.kinmen.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMzE3L2NrZmlsZS9iMTQ4MTlmZC04YzdlLTQxODMtYWIwNy1lOGVlZjAyNTE5OTkucG5n&n=5ZyWMi5wbmc%3d"
+          },
+          {
+            "sha256": "1fd03239e07f2d09df24b3e0cce41d0c4062848b1e6f079983dd5b31c7536fd6",
+            "url": "https://ws.kinmen.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMzE3L2NrZmlsZS9iMWYxOWQ1MC03YmVjLTQ5YjMtYTQ4OS1jMTQ1OWU0MGM4OWIucG5n&n=NzQucG5n"
+          },
+          {
+            "sha256": "0077d30b6cd85bda09eeb130edfd81120f96573147638ad48ec0fcfebdab9951",
+            "url": "https://ws.kinmen.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMzE3L2NrZmlsZS9iNWQxN2U1Ny1mNGQzLTQ3MDItYTM5NS1iMzFlYWE2NTBjMzEuanBn&n=MTcuanBn"
+          },
+          {
+            "sha256": "f5287f0a5b4d68cb965128359d1801ff7f7d01721a8e14f02b3dff539634650d",
+            "url": "https://ws.kinmen.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMzE3L2NrZmlsZS9iY2ViODZjZi0xNTg1LTRhY2EtODRjOS0xNDFiZGU2NTcxNTQucG5n&n=ODAucG5n"
+          },
+          {
+            "sha256": "fd3fc92a205d09d2707cac25843ec2cb8ae8a8c9cef499660cba6e41b74de455",
+            "url": "https://ws.kinmen.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMzE3L2NrZmlsZS9iZDM1ODIzMi05OGQ5LTQ2YmQtYjVhMy01OWU5N2FhZmIzOGQuanBn&n=NDQuanBn"
+          },
+          {
+            "sha256": "baf0b27a6bad52c4b93a55ee03f2c576954a1c6dbacd54ac58e1d58d49fc53d9",
+            "url": "https://ws.kinmen.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMzE3L2NrZmlsZS9iZGQ0ODQwNi1jZmVjLTRlZjItYjAzYi0zOTc1OWZlMmVlNGEucG5n&n=NzIucG5n"
+          },
+          {
+            "sha256": "7ec03b125ec4bdbd90ee8905f55b50a1fc6cf3a5b054091d85dc97bd0a3949f4",
+            "url": "https://ws.kinmen.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMzE3L2NrZmlsZS9jMTI2MDg2ZC01YjE0LTRkMmQtYThlYS0yZTc4MTFlYzBhMTEucG5n&n=ODcucG5n"
+          },
+          {
+            "sha256": "6b92f4ec3d88327b61aab6b60260d2e4d6470b53685fe34eab57ed56d80a88ba",
+            "url": "https://ws.kinmen.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMzE3L2NrZmlsZS9jN2Y0MjExNC03M2ZhLTQyYWEtYmQ5MC00NDk0ZDAxYjA1ZTAucG5n&n=NDgucG5n"
+          },
+          {
+            "sha256": "b5d0176a1b1840768a2ecec42104810ea300ef681c61fcc530466e129bb13ec0",
+            "url": "https://ws.kinmen.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMzE3L2NrZmlsZS9jOTVhMGY1YS00NmJmLTQ0MGItYTQwYy0wZDU5Y2YwNGEwYzcucG5n&n=NS5wbmc%3d"
+          },
+          {
+            "sha256": "ae1576fd93e8d21d29428ee9bd79481d0702d64c81e35d8bafdb896c0067a124",
+            "url": "https://ws.kinmen.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMzE3L2NrZmlsZS9jZWRhNTc2Ni02MTc2LTQ0N2EtYTk4NC0zNGVlZTU0YjEzYjcucG5n&n=Mi5wbmc%3d"
+          },
+          {
+            "sha256": "bd109b283fdb7f71b1b06ca02795125f14c308dab3ae5c6b34ac0fedd0661665",
+            "url": "https://ws.kinmen.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMzE3L2NrZmlsZS9kMWQ5ZGMwZi01YmM0LTQwZjYtOWY0MS1hNDY0NDcxMzgzYzUucG5n&n=ODYucG5n"
+          },
+          {
+            "sha256": "3bb871757019a7d17945d4c1fa4d091779a36d1d8d53320f01026706bfc6adfb",
+            "url": "https://ws.kinmen.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMzE3L2NrZmlsZS9kMmEzZDZmYS05MzA0LTRhOTQtOWUxNC0wOThiODljNjc0ZjUucG5n&n=MzcucG5n"
+          },
+          {
+            "sha256": "eaa2ca711eb64b212eb690d6f1ce92050e02c0fc190e2f2ca4886fef787084a8",
+            "url": "https://ws.kinmen.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMzE3L2NrZmlsZS9kNjAzYTMzOC1mMzMzLTRiODUtYWI4ZC1jZjZhNmZjNWUzNmYuanBn&n=MzIuanBn"
+          },
+          {
+            "sha256": "9ad07a1e1c590ff4473103a003e5df5bb4d31e4dee52f88de065913ac96474ab",
+            "url": "https://ws.kinmen.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMzE3L2NrZmlsZS9kYWIwMzEyNC0xNjU1LTRjODYtYTI0OC1iODhmNDc5NGFjZDMucG5n&n=My5wbmc%3d"
+          },
+          {
+            "sha256": "e5615a691213072345948f2b96ff25558d36fee0b4bd1fad037ee3ac4d0cb0b5",
+            "url": "https://ws.kinmen.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMzE3L2NrZmlsZS9kZGYxODNkYi1jMDk0LTQ1MWUtYmNhNi1jYWVmNDU3MzEyMTUucG5n&n=NDAucG5n"
+          },
+          {
+            "sha256": "9f69f8eb493a7de197c872fb9d5a421b8f506c458873519b74e49ec06383f79f",
+            "url": "https://ws.kinmen.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMzE3L2NrZmlsZS9kZmEwNTM1Yy02MTQ4LTQ4OWItOTJmZi1iZGNlODA0MjRlNDguanBn&n=MjYuSlBH"
+          },
+          {
+            "sha256": "3694807b45608d9ba00c121131e3c54d29706f2dc7175abd54ba4114da655a95",
+            "url": "https://ws.kinmen.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMzE3L2NrZmlsZS9mMmRiODQ3ZC0wZGQyLTRkOTMtOWQ5ZS05NzYwNjMxY2YzZjkuanBn&n=MjAuanBn"
+          },
+          {
+            "sha256": "56dacf8f7a90de2322970e2343de485cedb8ed13a4c425c75a0d19a42d240fa5",
+            "url": "https://ws.kinmen.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMzE3L2NrZmlsZS9mNGRjMTU2ZC0zNzY5LTQwMDYtOGI3My0xZWUwNWM2NzI0NTEucG5n&n=MzEucG5n"
+          },
+          {
+            "sha256": "a2e72ae2249ade8f1fddeebb84102c33752ab020878ed22cce6c6feaa6e3fd4b",
+            "url": "https://ws.kinmen.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMzE3L2NrZmlsZS9mNTY0OGI4Yi1kNzcyLTQwNjMtOWY4NS03OTNmM2Q4MjJkNGMucG5n&n=ODkucG5n"
+          }
+        ],
+        "sha256": "a80bae47c8980259ead8215d80294f9a700a37a2d84d6f99573bb0c74e844ac4"
+      },
+      "id": "kinmen-0",
+      "kind": "html",
+      "label": "County material guide",
+      "url": "https://kepb.kinmen.gov.tw/cp.aspx?n=72B1C2142CAF66CB",
+      "xpath": "//*[contains(@class,'user-edit')]"
+    },
+    {
+      "area": "lienchiang",
+      "attachments_xpath": "//p[contains(.,'垃圾分') and contains(.,'指引')]/following-sibling::span[1]/a[@class='file_pdf']/@href",
+      "baseline": {
+        "attachments": [
+          {
+            "sha256": "d14aec0fa261f0daa355a005e2eea88178d40e24e68364dc69ac428659094b50",
+            "url": "https://www.matsuerb.gov.tw/chhtml/adddownloadcount/3143?dptid=06&mcfilename=Mcfile1&type=D"
+          }
+        ],
+        "sha256": "7518aeac7837611e4300e4f8de77ba09a56a99bb6c4ada42f920681a42df3f59"
+      },
+      "id": "lienchiang-0",
+      "kind": "html",
+      "label": "Bureau downloads",
+      "url": "https://www.matsuerb.gov.tw/chhtml/download/21",
+      "xpath": "//p[contains(.,'垃圾分') and contains(.,'指引')]"
+    },
+    {
+      "area": "lienchiang",
+      "baseline": {
+        "attachments": [],
+        "sha256": "00d0ecb7ab43b9837ac3a28c597aa136a8c4658a5a49ff5b692b526411356551"
+      },
+      "id": "lienchiang-1",
+      "kind": "html",
+      "label": "Updated county guidance",
+      "url": "https://www.matsu-news.gov.tw/news/article/245380",
+      "xpath": "//*[contains(@class,'html-editor-content')]"
+    },
+    {
+      "area": "hsinchu-city",
+      "attachments_xpath": "//table[caption[contains(.,'檔案下載')]]//a[contains(@href,'id=')]/@href",
+      "baseline": {
+        "attachments": [
+          {
+            "sha256": "595a32b58d9791dac60dc1ae7bb90e76b563b4a05b58420b24f8a3de95680f33",
+            "url": "https://www.hccepb.gov.tw/service/file/FileDownload/20261203150138-1.10定稿v5"
+          }
+        ],
+        "sha256": "048759f2651cf2c80f533d056984cbc9c79836ac79f7b2cb2555c046e86f26f6"
+      },
+      "document_resolver": "hsinchu-file",
+      "id": "hsinchu-city-2",
+      "kind": "html",
+      "label": "2026 年 12 月 3 日新竹市垃圾強制分類表",
+      "url": "https://www.hccepb.gov.tw/service-03-detail.php?Fid=1306",
+      "xpath": "//table[caption[contains(.,'檔案下載')]]"
+    },
+    {
+      "area": "hsinchu-county",
+      "id": "hsinchu-county-line",
+      "kind": "external",
+      "label": "竹縣回收凍好查",
+      "reason": "The county publishes its illustrated 1,400+ item lookup inside LINE without an enumerable public export. Its public instructions and QR are checked separately.",
+      "url": "https://lin.ee/49IK6Oy"
+    }
+  ]
+}

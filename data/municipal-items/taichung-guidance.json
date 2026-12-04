@@ -1,0 +1,295 @@
+{
+  "為不可回收物品，請交付垃圾車收運。": {
+    "handoff": "general",
+    "instructions_en": "Give this item to the garbage truck."
+  },
+  "外袋的材料是聚脂纖維Polyester，內袋是可熱塑性橡膠TPU，屬複合材質，為不可回收物品，請交付垃圾車收運。": {
+    "handoff": "general"
+  },
+  "屬複合材質，為不可回收物品，請交付垃圾車收運。": {
+    "handoff": "general"
+  },
+  "具清脆聲音，屬複合材質，為不可回收物品，請交付垃圾車收運。": {
+    "handoff": "general"
+  },
+  "洗衣精補充包內有鋁塑複合材質，為不可回收物品，請交付垃圾車收運。": {
+    "handoff": "general"
+  },
+  "含尼龍複合材質(PE+尼龍複合材質)，為不可回收物品，請交付垃圾車收運。": {
+    "handoff": "general"
+  },
+  "1.為不可回收物品，請交付垃圾車收運。 2.一般自助餐等餐飲業使用之可重複清洗餐具，類似塑膠材質，但美耐皿餐具不能回收。因其以「三聚氰胺甲醛樹脂（melamine-formaldehyde resin）」製成。": {
+    "handoff": "general"
+  },
+  "保鮮膜,包裝束膜類,目前屬不可回收物品，請交付垃圾車收運。": {
+    "handoff": "general"
+  },
+  "為不可回收物品，皮製品(不論真假皮)，請交付垃圾車收運。": {
+    "handoff": "general"
+  },
+  "屬複合材質為不可回收物品，請交付垃圾車收運。": {
+    "handoff": "general"
+  },
+  "相片紙(屬複合材質含有顯影劑)為不可回收物品，請交付垃圾車收運。": {
+    "handoff": "general"
+  },
+  "捷運用的1日券磁卡(扣)、信用卡均為不可回收物品，請於剪卡後交付垃圾車收運。": {
+    "handoff": "general"
+  },
+  "為不可回收物品，多屬ABS材質，目前無回收去化管道，且非屬公告應回收項目，故可交由垃圾車收運.": {
+    "handoff": "general"
+  },
+  "為不可回收物品，請打包後交付垃圾車收運。": {
+    "handoff": "general"
+  },
+  "為不可回收物品，請於打包後交付垃圾車收運。(限家戶產出，醫療院所請依醫療廢棄物規定清除)": {
+    "handoff": "general"
+  },
+  "屬複合材質，為不可回收物品，請交付垃圾車收運。 (打火機非屬執行機關一般廢棄物應回收項目。打火機之內容物為高壓易燃之液化燃料，應用盡後再清除。)": {
+    "handoff": "general"
+  },
+  "屬熱感應紙印製，為不可回收物品，請交付垃圾車收運。": {
+    "handoff": "general"
+  },
+  "為一般垃圾，不回收，請交付垃圾車收運。": {
+    "handoff": "general"
+  },
+  "貼身衣物如內衣、內褲、襪子等，基於衛生問題因此不回收，請以一般垃圾丟棄即可。": {
+    "handoff": "general",
+    "instructions_en": "Discard underwear, socks and other intimate garments as ordinary waste."
+  },
+  "1.如CD、DVD、VCD等。 2.不含外殼。請收集後裝疊成一袋交付清潔隊資源回收車。外殼若為塑膠材質可另行回收。": {
+    "handoff": "recycling",
+    "instructions_en": "Remove the case, stack the discs in a bag and give them to the recycling truck. A plastic case can be recycled separately."
+  },
+  "可回收，請收集成一捆或數捆一袋交付清潔隊資源回收車。": {
+    "handoff": "recycling"
+  },
+  "可回收，打包帶的材質為PP塑膠類, 回收前,請先去除鐵扣，讓材質單一化，打包帶可和塑膠袋一起回收，將打包帶綁成一綑綑並裝袋回收，交付清潔隊資源回收車。": {
+    "handoff": "recycling"
+  },
+  "回收前請先去除內容物，鋪平或打結收集成一袋(不含鋁箔、紙等複合性材質包裝紙)，交付清潔隊資源回收車。": {
+    "handoff": "recycling"
+  },
+  "塑膠袋(不含鋁箔、紙等複合材質)，請於回收前先去除內容物，鋪平或打節收集成一袋，再交付清潔隊資源回收車。": {
+    "handoff": "recycling"
+  },
+  "可回收，回收前請先去除內容物，鋪平或打結收集成一袋(不含鋁箔、紙等複合性材質包裝紙)，請交付清潔隊資源回收車。": {
+    "handoff": "recycling"
+  },
+  "可回收，回收前請先去除內容物，鋪平或打結收集成一袋回收(不含鋁箔、紙等複合性材質包裝紙)，再交付清潔隊資源回收車。": {
+    "handoff": "recycling"
+  },
+  "可回收，塑膠袋(不含鋁箔、紙等複合材質)，請於回收前先去除內容物，鋪平或打結收集成一袋，再交付清潔隊資源回收車。": {
+    "handoff": "recycling"
+  },
+  "可回收，屬塑膠袋(不含鋁箔、紙等複合材質)，請於回收前先去除內容物，鋪平或打節收集成一袋，再交付本局資源回收車。": {
+    "handoff": "recycling"
+  },
+  "可回收，回收前請先去除內容物，鋪平或打結收集成一袋回收(不含鋁箔、紙等複合性材質包裝紙)，交付清潔隊資源回收車。": {
+    "handoff": "recycling"
+  },
+  "廢照明光源類為可回收物品，為避免破損造成污染及回收人員割傷，請妥善防破包裝後交付回收車收運。": {
+    "handoff": "recycling",
+    "instructions_en": "Wrap the lamp securely against breakage and hand it to the recycling truck."
+  },
+  "可回收，請以金屬類之資源回收物交付清潔隊資源回收車。": {
+    "handoff": "recycling"
+  },
+  "可回收，屬金屬類，請交付清潔隊資源回收車。": {
+    "handoff": "recycling"
+  },
+  "可回收，屬紙容器類，請於回收前先去除內容物經清洗堆疊後，再交付清潔隊資源回收車。": {
+    "handoff": "recycling"
+  },
+  "1.可回收，紙、塑膠(含保麗龍)、生物可分解等材質之飲料杯，均可回收。 2.回收前請先去除吸管、封膜及內容物後，堆疊起來再交付清潔隊資源回收車。": {
+    "handoff": "recycling"
+  },
+  "可回收，回收前請先去除內容物後，以水略加清洗瀝乾後交付清潔隊資源回收車。": {
+    "handoff": "recycling"
+  },
+  "可回收，回收前請先去除膠帶等其他材質，再交付清潔隊資源回收車。": {
+    "handoff": "recycling"
+  },
+  "可回收，保麗龍餐具(含杯碗盤盒)，請清除內容物，簡單沖洗及瀝除水分，隨塑膠容器類交付清潔隊資源回收車。": {
+    "handoff": "recycling"
+  },
+  "可回收，屬廢玻璃容器器類之資源回收物，請妥善貯存避免破損再交付清潔隊資源回收車。": {
+    "handoff": "recycling"
+  },
+  "可回收，屬塑膠容器類，回收前請先去除內容物，再交付清潔隊資源回收車。": {
+    "handoff": "recycling"
+  },
+  "1.塑膠瓶蓋可以回收，請收集一袋再交付清潔隊資源回收車。 2.鐵製瓶蓋也可以回收，但請將內層襯墊清除後再收集一袋，交付清潔隊資源回收車。 3.回收前請注意清除內容物、污漬。": {
+    "handoff": "recycling"
+  },
+  "可回收，回收前請先清除內容物，以水略為沖洗，再交付清潔隊資源回收車。": {
+    "handoff": "recycling"
+  },
+  "可回收，回收前請先清除內容物，以水略為沖洗，並予以壓扁減少體積，再交付清潔隊資源回收車。": {
+    "handoff": "recycling"
+  },
+  "可回收，請交付清潔隊資源回收車。": {
+    "handoff": "recycling",
+    "instructions_en": "Give the item to the municipal recycling truck."
+  },
+  "1.可回收，需使用完畢，不要有剩餘液體。 2.以三沖三洗方式，將環境用藥瓶罐沖洗乾淨，並將清洗液倒入噴灑器內，重複噴灑利用。 3.清除內容物後並打包成一袋，交付清潔隊資源回收車。": {
+    "handoff": "recycling"
+  },
+  "可回收，使用後應清除內容物，再交付清潔隊資源回收車。": {
+    "handoff": "recycling"
+  },
+  "可回收，請先去除釘書針，再交付清潔隊資源回收車。": {
+    "handoff": "recycling"
+  },
+  "可回收，請交付清潔隊資源回收車。另剪刀前端尖銳處請包裹廣告紙或報紙，並特別叮囑交付清潔隊資源回收車隨車人員，以免受傷。": {
+    "handoff": "recycling"
+  },
+  "可回收，回收前請先清除內容物，廢容器部分請交付清潔隊資源回收車。": {
+    "handoff": "recycling"
+  },
+  "可回收，屬廢紙類，請收集成袋，並交付清潔隊資源回收車。": {
+    "handoff": "recycling"
+  },
+  "先去除塑膠包覆封面、外封套、塑膠線圈、膠帶、釘書針後將之鋪平壓扁，並以易於搬運的方式捆綁，再交付清潔隊資源回收車。": {
+    "handoff": "recycling"
+  },
+  "可回收，回收前請先去除內容物、表面髒污，收集成一袋回收(不含鋁箔、紙等複合材質包裝紙)，交付清潔隊資源回收車。": {
+    "handoff": "recycling"
+  },
+  "容器為可回收物品，回收前請先清除內容物，再交由清潔隊資源回收車。": {
+    "handoff": "recycling"
+  },
+  "廢容器部分屬可回收，回收前請先清除內容物，再交付清潔隊資源回收車。": {
+    "handoff": "recycling"
+  },
+  "可回收，回收前請先清空內容物，以水略加清洗瀝乾後，交付清潔隊資源回收車。": {
+    "handoff": "recycling"
+  },
+  "可回收，回收前請先清除內容物，再交付清潔隊資源回收車。": {
+    "handoff": "recycling"
+  },
+  "可回收，請以報紙妥善包裹或用堅固的容器盛裝標示，並特別叮囑交付清潔隊資源回收車隨車人員，以免受傷。": {
+    "handoff": "recycling"
+  },
+  "可回收，測量人體溫度所使用的水銀體溫計，不含實驗室用品。請使用原包裝盒打包後，應特別叮囑及交付清潔隊資源回收車隨車人員。": {
+    "handoff": "recycling"
+  },
+  "1.可回收，民眾須事先與區清潔隊約定時間回收。 2.家戶巨大垃圾如位於二樓以上或地下樓層時，應於交付清除前自行搬運至地面樓層及收運車可達之地點。": {
+    "handoff": "bulky",
+    "instructions_en": "Book collection with the district cleaning team and move the item to an accessible ground-level pickup point."
+  },
+  "1.可回收，民眾須事先與區清潔隊約定時間回收。 2.家戶廢棄家具(如沙發、椅子、餐桌等)位於二樓以上或地下樓層時，應於交付清除前自行搬運至地面樓層及收運車可達之地點。": {
+    "handoff": "bulky",
+    "instructions_en": "Book a collection time with the district cleaning team and move the furniture to an accessible ground-level pickup point."
+  },
+  "1.可回收，民眾須事先與區清潔隊約定時間回收。 2.家戶巨大垃圾如位於二樓以上或地下樓層時，應於交付清除前自行搬運至地面樓層及收運車可達之地點，並應先予拆毀以縮減體積。 3.民眾如有廢棄或不再使用之自行車，可下載「自行車輛權利放棄切結書」，填寫後再與本局各區清潔隊聯繫回收。": {
+    "handoff": "bulky",
+    "instructions_en": "Contact the district cleaning team to arrange collection. For an unwanted bicycle, the city also supplies a relinquishment form."
+  },
+  "1.可回收，民眾須事先與區清潔隊約定時間回收。 2.家戶產生之巨大垃圾如位於二樓以上或地下樓層時，應於交付清除前自行搬運至地面樓層及收運車可達之地點。": {
+    "handoff": "bulky",
+    "instructions_en": "Book bulky collection with the district cleaning team and move the item to an accessible ground-level pickup point."
+  },
+  "1.蔬果類:料理後所剩的菜葉、根莖、水果、蜜餞 米食類:料理後所剩的米飯、米粉、五穀等米製品 麵食類:料理後所剩的麵條、麵糰等 豆製品:料理後所剩的豆腐、豆花、豆乾等 蛋肉類:料理後所剩的蛋類食品、雞鴨豬魚肉、肉類加工食品等 雜糧類:糕餅、餅乾、乾糧、麵包類、零食等 其他類:果醬、麵粉、製作失敗之納豆、味噌及其他不再食用的食品或熟食 2.請先行瀝乾，並以容器盛裝，再倒入熟廚餘回收桶，請勿將塑膠袋、塑膠繩、免洗筷、衛生紙及牙籤等一併放入。": {
+    "handoff": "food",
+    "instructions_en": "Drain cooked food scraps and empty them into the cooked-food bin. Remove bags, string, disposable chopsticks, tissues and toothpicks."
+  },
+  "為生廚餘類，請倒入生廚餘回收桶內。": {
+    "handoff": "food",
+    "instructions_en": "Empty these raw scraps into the raw-food-scrap bin."
+  },
+  "可回收，請先去除膠卷後，其塑膠外殼再交付清潔隊資源回收車。膠卷請以一般垃圾處理，交付垃圾車清運。": {
+    "instructions_en": "Remove the tape. Give the plastic cassette shell to the recycling truck and the tape to the garbage truck."
+  },
+  "屬複合材質為不可回收物品，如民眾將紙或塑膠片分開，紙可回收，塑膠片因膠粘殘紙屬為不可回收物品。": {
+    "instructions_en": "A mixed-material medicine bag cannot be recycled intact. If separated, recycle the paper and discard the plastic film with paper residue."
+  },
+  "1.為不可回收物品，燈帽在2.6公分以下者，如一般神明桌上使用的燈泡。 2.為避免破損造成危險，請以原包裝紙或報紙包裹後交付垃圾車收運。": {
+    "instructions_en": "Small incandescent bulbs with a cap below 2.6 cm are ordinary waste. Wrap the bulb in its original packaging or newspaper before handing it to the garbage truck."
+  },
+  "1.可回收，白熾燈泡限燈帽直徑為2.6公分以上。 2.因燈管中含有水銀蒸氣，吸入會危害人體健康，所以廢舊燈管應注意不要打破，回收前應套袋妥善包裹，再交由清潔隊資源回收車或送至原販賣點及直接送至回收商處。": {
+    "instructions_en": "Wrap lamps against breakage and give them to the recycling truck, the original retailer or a recycler. The city sets a minimum 2.6 cm cap diameter for incandescent bulbs."
+  },
+  "少量廢棄陶、瓷類食器及容器廢棄物回收前請裝成一袋，交由清潔隊資源回收車或回收點。": {
+    "instructions_en": "Bag small quantities of discarded ceramic or porcelain tableware and take them to the recycling truck or a collection point."
+  },
+  "1.可回收，屬不銹鋼材質之叉子。 2.如屬塑膠、植物纖維、生物可分解材質為不可回收物品。": {
+    "instructions_en": "Stainless steel forks are recyclable. Plastic, plant-fiber and biodegradable forks are excluded."
+  },
+  "1.可回收，請以容器(原商品容器、寶特瓶或塑膠空瓶)盛裝蓋緊，再交付清潔隊資源回收車，而事業單位或攤商所產生的廢食用油，也可交由清潔隊資源回收車或委託合法回收管道回收。 2.機油、潤滑油並非廢食用油，不可與廢食用油混合回收，二者應交由機車行、汽車修配廠或加油站回收。": {
+    "instructions_en": "Seal household waste cooking oil in a container and hand it to the recycling truck. Keep motor oil and lubricants separate and take them to their designated outlets."
+  },
+  "1、以可穿著為主 ( 若有髒污、破損、黃斑或起毛球者，為不堪用不回收 )，回收前請先清洗乾淨勿弄溼，並打包後裝袋，交由清潔隊資源回收車或洽相關回收團體回收。 2、民眾可將外觀完整乾淨、使用功能正常之二手物品分類打包後逕送二手物品展售中心，或至電子表單申請到府收運，於約定回收時間由二手物品回收專車前往收取。 電子表單網址：https://reurl.cc/rEZ38r": {
+    "instructions_en": "Clean, wearable clothing can go in a bag to the recycling truck or a clothing collection group. Reusable goods can also go to the municipal reuse center or its booked pickup."
+  },
+  "民眾可將外觀完整乾淨、使用功能正常之二手物品分類打包後逕送二手物品展售中心，或至電子表單申請到府收運，於約定回收時間由二手物品回收專車前往收取。 電子表單網址：https://reurl.cc/rEZ38r": {
+    "instructions_en": "Take clean items in good working order to the secondhand center or book its dedicated pickup using the form."
+  },
+  "空瓦斯鋼瓶屬於壓力容器，且用後仍可能殘留瓦斯，故不在清潔隊回收範圍內，宜交由瓦斯行逆向回收處理]，瓦斯鋼瓶回收請洽瓦斯行或內政部認證瓦斯檢驗場，沙鹿：04-26624238(今元由)、烏日:049-2528390(廣聯鋼瓶) 協助回收。(查詢網址:http://w2.lpgc.org.tw/list.asp?classid=22)": {
+    "instructions_en": "Take an empty gas cylinder to a gas supplier or a certified inspection station. The cleaning team excludes these cylinders."
+  },
+  "若包含複合材料或軟襯則不可回收，原子筆塑膠外殼請收集一束後再交付清潔隊資源回收車，回收前請先將筆芯去除。": {
+    "instructions_en": "Remove the refill, bundle the empty plastic pen barrels and give them to the recycling truck. Barrels with mixed materials or soft liners are excluded."
+  },
+  "屬複合材質為不可回收物品，請將筆殼分開屬塑膠部份回收，請收集一束後在交付清潔隊資源回收車。": {
+    "instructions_en": "The whole pen is marked nonrecyclable. Separate the plastic part of the barrel, bundle the barrels and give them to the recycling truck."
+  },
+  "可回收，可交付至量販店、超級市場、連鎖便利商店、交通場站便利商店業、連鎖清潔及化妝品零售店、無線通信器材零售店、攝影器材零售店等設有電池回收桶之集中回收點逆向回收，或是交由清潔隊資源回收車。": {
+    "instructions_en": "Take the battery to a designated retail collection box or hand it to the recycling truck."
+  },
+  "1.屬單一材質(如塑膠瓶罐、玻璃瓶罐)則可回收，請先去除內容物後，交付清潔隊資源回收車 2.屬複合材質者，為不可回收物品，請交付垃圾車收運。": {
+    "instructions_en": "After emptying, a single-material plastic or glass container can go to the recycling truck. A mixed-material container goes to the garbage truck."
+  },
+  "1.屬單一材質(如塑膠瓶罐、玻璃瓶罐)則可回收，請先去除內容物後，交付清潔隊資源回收車。 2.屬複合材質者，為不可回收物品，請交付垃圾車收運。": {
+    "instructions_en": "After emptying, a single-material plastic or glass container can go to the recycling truck. A mixed-material container goes to the garbage truck."
+  },
+  "因廢鋰電池於廢棄時可能仍有殘餘電力，請依「廢乾電池回收貯存清除處理方法及設施標準」辦理外，並請依下列注意事項辦理： (一)廢電池不得露天貯存，並避免存放於陽光照射及高溫區域。 (二)貯存區域及貯存包裝避免水份進入。 (三)廢電池留意是否有包裝狀態較新之電池（可能含電量較高）並注意絕緣貯存。 (四)廢二次鋰電池以1/1000鹽水放電7天以上再行貯存。 (五)回收廢二次鋰電池時，應於電極（正負極）上貼絕緣膠帶避免短路。": {
+    "instructions_en": "The city gives separate handling instructions for lithium batteries, including insulating the terminals. See the source for details."
+  },
+  "可回收，請交付回收商或清潔隊資源回收車。": {
+    "instructions_en": "Give the item to a recycler or to the municipal recycling truck."
+  },
+  "1.可交由經銷商逆向回收或請先電洽本局清潔隊各區隊約定收運時間。 2.家戶巨大垃圾如位於二樓以上或地下樓層時，應於交付清除前自行搬運至地面樓層及收運車可達之地點。請注意不要妨礙交通安全及污染環境。": {
+    "instructions_en": "Ask the retailer to take the appliance back, or call the district cleaning team to arrange collection. Bring bulky items to an accessible ground-level pickup point."
+  },
+  "可交由經銷商逆向回收或洽詢回收商回收。": {
+    "instructions_en": "Arrange take-back through a distributor or contact a recycler."
+  },
+  "1.腳踏車胎不限數量，均可交由清潔隊資源回收車。 2.倘若資源回收車無空間載運，則可與清潔隊預約以專車收運。": {
+    "instructions_en": "Bicycle tires can go to the recycling truck. If the truck lacks space, book a dedicated pickup with the cleaning team."
+  },
+  "1.機車胎5個以下，可交付清潔隊資源回收車。 2.機車胎5個以上或資源回收車無空間載運，則可與清潔隊預約以專車收運。": {
+    "instructions_en": "The city specifies recycling-truck or booked collection according to motorcycle tire quantity and available truck space. Check the stated thresholds with the crew."
+  },
+  "1.屬陶瓷磚瓦類，民眾須事先與所在地區清潔隊約定時間回收。 2.屬大宗裝潢修繕廢棄物則應委託合法清除機構清運處理。": {
+    "instructions_en": "Arrange collection of household tiles with the district cleaning team. Large amounts of renovation waste require a licensed contractor."
+  },
+  "1.屬純PP或PE材質可以回收。 2.混料屬複合材質（較硬的）無回收。": {
+    "instructions_en": "Pure PP or PE is recyclable. The city excludes hard mixed-plastic versions."
+  },
+  "1.蓮蓬頭材質為硬塑膠屬單一材質者可回收,可交付清潔隊資源回收車。 2.若為塑膠鍍金屬則屬複合材質為不可回收物品，另管線一般為含紗或部分金屬無法分離的複合材質亦為不可回收物品，請交付垃圾車收運。": {
+    "instructions_en": "A single-material rigid plastic showerhead goes to the recycling truck. Metal-plated plastic and a hose with inseparable fabric or metal components go to the garbage truck."
+  },
+  "內容物的蚊香屬一般垃圾，外部的鐵容器則需回收。": {
+    "instructions_en": "Discard the mosquito coil as ordinary waste and recycle the outer metal container separately."
+  },
+  "1.民眾可將外觀完整乾淨、使用功能正常之二手物品分類打包後逕送二手物品展售中心，或至電子表單申請到府收運，於約定回收時間由二手物品回收專車前往收取。 電子表單網址：https://reurl.cc/rEZ38r。 2.若旅行箱已破損不堪使用者，請以一般垃圾處理，交付垃圾車收運。": {
+    "instructions_en": "A clean, usable suitcase can go to the secondhand center or its booked pickup. A damaged, unusable suitcase goes to the garbage truck."
+  },
+  "滅火器可交由以下回收廠商回收，在安全無虞之狀況下，先行卸除氣體壓力，以免造成危險。 友信消防有限公司 地址：臺中市大里區中興路2段65巷27號1樓 電話：04-24817717 達億消防有限公司 地址：臺中市大里區慈善路138巷20號 電話：04-24817717 遠隆消防工程有限公司 地址：臺中市大里區四育街19號1樓 電話：04-24928119 宜興消防器材有限公司 地址：臺中市梧棲區永寧里永興路1段546巷66號 電話：04-26397766 飛鷹消防工業股份有限公司 地址：臺中市太平區新仁路1段44巷26號 電話：04-22793435 威基利消防工程有限公司 地址：臺中市潭子區潭富路1段64巷19號1樓 電話：04-25355545 頤龍實業有限公司 地址：臺中市西屯區大河街41號 電話：04-23126029 備註： 1.須付費委託處理。 2.是否到府回收及費用，請逕行洽詢。": {
+    "instructions_en": "Contact one of the listed fire-equipment recyclers about paid disposal and possible pickup."
+  },
+  "為不可回收物品，過期藥丸、藥水以一般垃圾處理，交付垃圾車收運；過期麻醉藥及癌症藥物請送回原開立醫院、藥局。": {
+    "instructions_en": "The city distinguishes expired household medicines from narcotic or cancer medicines, which go back to the original hospital or pharmacy."
+  },
+  "因應非洲豬瘟疫情防範，生豬肉、內臟及其製品請勿丟入廚餘桶。": {
+    "instructions_en": "The city excludes raw pork, offal and pork products from the food-scrap bin under its disease-prevention guidance."
+  },
+  "台中市暖暖包可回收(不含塑膠外包裝)，回收不拆解請交由清潔隊員。": {
+    "instructions_en": "Keep the hand warmer intact, remove the plastic wrapper, and hand the warmer directly to the cleaning crew."
+  },
+  "請交資源回收車隨車人員，或交給民間的廢手機回收點。": {
+    "instructions_en": "Hand the phone to the recycling crew or take it to a dedicated used-phone collection point."
+  }
+}

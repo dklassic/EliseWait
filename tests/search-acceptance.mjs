@@ -90,6 +90,14 @@ async function checkPickupDays() {
         require(fork.dataset.pickupKind === "condition" && !fork.querySelector("time"), "condition chosen implicitly");
         require(get("answer").querySelector("[data-condition=clean] time")?.dateTime === "2026-12-04"
             && get("answer").querySelector("[data-condition=soiled] time")?.dateTime === "2026-12-03", "condition-specific pickup days");
+        await inspect("taipei", "plastic-bag", "plastic bag", "2026-12-04", lang);
+        const currentConditions = [...get("answer").querySelectorAll("[data-condition]")].map(b => b.dataset.condition).sort();
+        require(currentConditions.join(",") === "clean,soiled", "clean bag evidence must not apply to an unspecified or soiled bag");
+        get("answer").querySelector("[data-condition=clean]").click();
+        await waitFor(() => get("answer").querySelector(".source-line a")?.hostname === "dep-recycle.gov.taipei", "clean bag municipal source");
+        await inspect("taipei", "pet-bottle", "PET bottle", "2026-12-04", lang);
+        require(get("answer").querySelector(".source-line a")?.hostname === "dep-recycle.gov.taipei"
+            && !get("answer").querySelector("[data-condition]"), "generic PET link must open the matching city headword");
         const {card: sofa} = await inspect("taipei", "sofa", "sofa", "2026-12-03", lang);
         const bulkyLink = () => get("answer").querySelector('a[href^="#bulky"]');
         require(sofa.dataset.pickupKind === "booking" && !sofa.querySelector("time") && new URLSearchParams(bulkyLink().hash.split("?")[1]).get("category") === "furniture", "sofa booking or furniture handoff");
@@ -169,7 +177,7 @@ async function audit() {
     for (const language of ["zh-Hant-TW", "en"]) {
         location.hash = "guide?area=taipei&date=2026-12-03&lang=" + language;
         const city = language === "en" ? "Taipei City" : "臺北市";
-        await waitFor(() => document.documentElement.lang === language && get("area-place").textContent === city, language);
+        await waitFor(() => document.documentElement.lang === language && get("area-place").textContent === city && !get("query").disabled, language);
         const report = {language, canonicalNames: 0, phoneticTop3: 0, withoutPhoneticsTop3: 0,
             phoneticQueries: phonetic.length, unrelatedQueries: unknown.length, falseSuggestions: 0, withoutPhoneticsFalseSuggestions: 0};
         for (const item of index.items) {

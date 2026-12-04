@@ -21,7 +21,7 @@ export function awaitingFirstDeployment(guide, thumbnailState, previouslyVerifie
   throw Error("The deployed guide is missing its New Taipei item catalog");
 }
 
-async function withChrome(run) {
+export async function withChrome(run) {
   const profile = await mkdtemp(join(tmpdir(), "new-taipei-weekly-browser-"));
   const chrome = process.env.CHROME_BIN || (process.platform === "darwin"
     ? "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" : "google-chrome");

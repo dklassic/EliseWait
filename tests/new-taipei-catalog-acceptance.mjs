@@ -59,10 +59,12 @@ try {
   location.hash = "#guide?area=new-taipei&item=" + multi.item + (multi.condition ? "&condition=" + multi.condition : "");
   await until(() => $("#answer").querySelectorAll("a[href*='/Upload/']").length === 3, "All three original photo links");
   location.hash = "#guide?area=taipei&lang=en&item=ntpc-led-desk-lamp";
-  await until(() => $("#answer a[href*='area=new-taipei']") && !$("#answer .badge"), "Out-of-area deep link");
+  await until(() => $("#answer .badge") && $("#answer a[href*='dep-recycle.gov.taipei']"), "Taipei's own LED desk-lamp rule");
   location.hash = "#guide?area=taipei&lang=en&query=LED檯燈";
   await until(() => $("#query").value === "LED檯燈" && !$("#answer h2"), "Taipei lookup");
-  assert(!$("#matches [data-item^='ntpc-']"), "Local item leaked into Taipei");
+  assert($("#matches [data-item='ntpc-led-desk-lamp']"), "Taipei LED lamp source match");
+  location.hash = "#guide?area=keelung&lang=en&item=ntpc-led-desk-lamp";
+  await until(() => $("#answer a[href*='area=new-taipei']") && !$("#answer .badge"), "Out-of-area deep link");
   await navigator.serviceWorker.ready;
   await until(() => navigator.serviceWorker.controller, "Service worker control");
   assert(await caches.match("/data/new-taipei-items.json"), "Text guide missing from installation cache");

@@ -1,0 +1,189 @@
+"""Build each municipality's offline search overlay from its own publisher records."""
+from collections import defaultdict
+from copy import deepcopy
+from datetime import date
+from hashlib import sha256
+import json
+from urllib.parse import quote, unquote, urlsplit
+
+from new_taipei_catalog import LANG, bilingual, item_aliases, search_key
+from municipal_catalog_photos import HOSTS, INLINE
+
+FIRST_REVIEW = "2026-12-04"
+STREAMS = {"recycling", "general", "food", "bulky", "other"}
+EN_HANDOFF = {"general": "Give the item to the garbage collection crew.",
+              "recycling": "Hand it to the recycling collection crew.",
+              "food": "Use the food-scrap collection service.",
+              "bulky": "Arrange bulky-waste collection."}
+
+
+def load(path, default=None):
+    return json.loads(path.read_bytes()) if path.exists() else default
+
+
+def records(value):
+    return value["records"] if isinstance(value, dict) else value
+
+
+def safe_source(link):
+    try:
+        u = urlsplit(link)
+        return u.scheme == "https" and bool(u.hostname) and not (u.username or u.password or u.port) and not any(c.isspace() for c in link)
+    except (TypeError, ValueError):
+        return False
+
+
+def photo_key(link):
+    # Publishers interchange percent encoding and literal Chinese filename characters.
+    u = urlsplit(link)
+    return u._replace(path=quote(unquote(u.path), safe="/-._~()!$&'+,;=@")).geturl()
+
+
+def validate_rows(rows):
+    if not isinstance(rows, list) or not rows:
+        raise ValueError("Municipal source returned no records")
+    keys = set()
+    for r in rows:
+        if not all(isinstance(r.get(k), str) and r[k].strip() for k in ("key", "name", "category", "instructions")):
+            raise ValueError(f"Incomplete publisher item: {r.get('key')}")
+        if r["key"] in keys or not safe_source(r["url"]) or not isinstance(r.get("photos"), list):
+            raise ValueError(f"Invalid or duplicate municipal item: {r['key']}")
+        keys.add(r["key"])
+        if r.get("classification", "other") not in STREAMS or r.get("handoff") not in (*EN_HANDOFF, None):
+            raise ValueError(f"Invalid municipal classification or service: {r['key']}")
+        for branch in r.get("district_rules", []):
+            if not branch["districts"] or not branch["instructions"].strip() or branch.get("handoff") not in (*EN_HANDOFF, None):
+                raise ValueError(f"Invalid township instructions: {r['key']}")
+
+
+def name_index(items):
+    priorities = [defaultdict(set) for _ in range(4)]
+    for item in items:
+        local = item["id"].startswith("ntpc-")
+        priorities[1 if local else 0][search_key(item["names"][LANG])].add(item["id"])
+        for name in item["aliases"][LANG]:
+            priorities[3 if local else 2][search_key(name)].add(item["id"])
+    return {k: ids for layer in reversed(priorities) for k, ids in layer.items()}
+
+
+def item_id(row, known_ids):
+    # A stable shared ID is safe only for an unambiguous full item name.
+    key = search_key(row["name"])
+    choices = known_ids.get(key, ())
+    if len(choices) == 1:
+        return next(iter(choices))
+    return "municipal-" + sha256(key.encode()).hexdigest()[:20]
+
+
+def reviewed_translation(row, translations):
+    entry = translations.get(row["key"])
+    if not entry:
+        return row
+    source = [row["name"], row["category"], row["instructions"]]
+    digest = sha256(json.dumps(source, ensure_ascii=False, separators=(",", ":")).encode()).hexdigest()
+    if entry["source_digest"] != digest:
+        return row
+    return {**entry, **row}
+
+
+def build_municipal_overlay(root, area, known, names, dates, inline_checks):
+    code = area["id"]
+    data = root / "data"
+    rows = records(load(data / "municipal-items" / (code + ".json")))
+    validate_rows(rows)
+    translations = load(data / "municipal-guide-sources/translations.json", {}).get(code, {})
+    photo_health = {photo_key(url): state for url, state in
+                    load(data / "weekly" / ("municipal-photos-" + code + ".json"), {}).items()}
+    items, rules = {}, []
+    variants = defaultdict(set)
+    for source_row in rows:
+        row = reviewed_translation(source_row, translations)
+        source = row["url"]
+        name = row["name"]
+        if row.get("item_id") and row["item_id"] not in known:
+            raise ValueError(f"Unknown reviewed dictionary binding for {code}: {row['item_id']}")
+        ids = [row.get("item_id") or item_id(row, names)]
+        if code == "taipei" and row["key"] == "desk-lamp":
+            # Taipei names the LED subtype on the same card as its Chinese headword.
+            ids = ["ntpc-desk-lamp", "ntpc-led-desk-lamp"]
+        for extra_id in row.get("also_ids", []):
+            if extra_id not in known or extra_id in ids:
+                raise ValueError(f"Invalid additional dictionary binding for {code}: {extra_id}")
+            ids.append(extra_id)
+        for ident in ids:
+            if ident not in items:
+                items[ident] = deepcopy(known[ident]) if ident in known else {
+                    "schema_version": 1, "id": ident, "names": bilingual(name, row.get("name_en") or name),
+                    "aliases": {LANG: [], "en": []}, "common_typos": {LANG: [], "en": []}}
+            item = items[ident]
+            item_aliases(item, LANG, [n for n in [name, *row.get("aliases", [])] if 0 < len(search_key(n)) <= 160])
+            if row.get("name_en") and len(search_key(row["name_en"])) <= 160:
+                item_aliases(item, "en", [row["name_en"]])
+            revised = dates.get(code, {}).get(row["key"], FIRST_REVIEW)
+            date.fromisoformat(revised)
+            variants[ident].add(row["key"])
+            common = {"item": ident, "covers_subareas": True, "listed": True, "effective_from": revised,
+                      "source_name": name, "source_url": source, "official_category": row["category"]}
+            if code == "taichung":
+                common["official_status"] = {"是": "可回收", "否": "不可回收"}[row["category"]]
+                del common["official_category"]
+            elif code == "taipei" and row.get("recycling_status"):
+                common["official_status"] = row["recycling_status"].split("(")[0].strip()
+            if row.get("category_en"):
+                common["official_category_en"] = row["category_en"]
+            if row.get("days"):
+                common["days"] = row["days"]
+            links = {link["url"]: link for link in row.get("source_links", []) if safe_source(link["url"]) and link.get("label")}
+            if links:
+                common["source_links"] = [{"url": u, "label": link["label"]} for u, link in links.items()]
+            photos = []
+            for raw in row["photos"]:
+                url = photo_key(raw)
+                if code not in HOSTS or not safe_source(url) or urlsplit(url).hostname != HOSTS[code]:
+                    raise ValueError(f"Unexpected photo for {code}: {raw}")
+                if photo_health.get(url, {}).get("status") == "ok":
+                    if code in INLINE:
+                        photo = {"url": url}
+                        if inline_checks.get(code, {}).get("inline") is True:
+                            photo["inline"] = True
+                        photos.append(photo)
+                    elif not photos:
+                        photos.append({"url": source, "source_page": True})
+            if row.get("illustrated") and not photos:
+                photos.append({"url": source, "source_page": True})
+            if photos:
+                common["photos"] = photos
+            def add(scope, district=None):
+                handoff = scope.get("handoff")
+                classification = scope.get("classification", row.get("classification", "other"))
+                action = {"bulky": "booking", **{k: "pickup" for k in ("general", "food", "recycling")}}.get(handoff, "consult")
+                advice = scope["instructions"]
+                channels = row.get("channels", "").strip()
+                if channels and channels.lower() not in ("無", "無none", "none", "無,none") and channels not in advice:
+                    advice += "\n其他回收管道：" + channels
+                english = scope.get("instructions_en") or EN_HANDOFF.get(handoff) or "Follow the local authority’s instructions for this item."
+                rule = {**common, "stream": "check" if classification == "other" else classification, "action_kind": action,
+                        "action_url": area["tracker_url"] if action == "pickup" else source,
+                        "instructions": bilingual(advice, english)}
+                if not scope.get("instructions_en") or advice != scope["instructions"] and not row.get("channels_en"):
+                    rule["source_language_note"] = True
+                if action == "pickup":
+                    rule["pickup_stream"] = handoff
+                if district:
+                    rule["district"] = district
+                rules.append((rule, row))
+            add(row, row.get("district"))
+            for branch in row.get("district_rules", []):
+                for district in branch["districts"]:
+                    add(branch, district)
+    # Different source entries for the same object remain selectable, including homonyms.
+    for rule, row in rules:
+        if row.get("condition"):
+            rule["condition"] = row["condition"]
+            rule["condition_names"] = bilingual(row["condition_name"], row["condition_en"])
+        elif len(variants[rule["item"]]) > 1:
+            rule["condition"] = "source-" + sha256(row["key"].encode()).hexdigest()[:16]
+            condition = row.get("condition_name") or row["name"]
+            rule["condition_names"] = bilingual(condition, row.get("condition_en") or row.get("name_en") or condition)
+    return {"area": code, "reviewed": max(r["effective_from"] for r, _ in rules),
+            "items": list(items.values()), "rules": [r for r, _ in rules], "source_count": len(rows)}

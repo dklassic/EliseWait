@@ -107,6 +107,8 @@ parity_test!(validate_component_handoffs_and_photo_metadata, {
     file.rule[0].action_kind = "components".into();
     file.rule[0].steps = vec![step];
     file.rule[0].photos = vec![CatalogPhoto {
+        inline: false,
+        source_page: false,
         url: "https://example.org/item.jpg".into(),
         thumbnail: Some("./media/new-taipei/abc123.jpg".into()),
     }];

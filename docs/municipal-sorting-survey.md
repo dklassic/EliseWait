@@ -19,7 +19,7 @@ Each row counts an item once. “Named” includes item-specific rules and items
 | [Tainan City](https://web.tainan.gov.tw/epb/cp.aspx?n=16262) | 73 | 74 | 99 | 2 | Compulsory sorting guide, food-waste notices and instructions for intact or tempered glass. |
 | [Kaohsiung City](https://recycle.ksepb.kcg.gov.tw/StaticPage/classify) | 65 | 79 | 102 | 4 | Item and material tables covering food scraps, electronics and packaging. |
 | [Keelung City](https://exlaw.klcg.gov.tw/LawContent.aspx?id=GL000659) | 20 | 141 | 85 | 2 | City collection ordinance specifying cooked food scraps and recyclable materials. |
-| [Hsinchu City](https://www.hccepb.gov.tw/service/file/FileDownload/20250505165001-1.pdf) | 142 | 80 | 24 | 1 | City sorting chart and replies to residents about mixed materials and suitcases. |
+| [Hsinchu City](https://www.hccepb.gov.tw/service-03-detail.php?Fid=1306) | 142 | 80 | 24 | 1 | City sorting chart and replies to residents about mixed materials and suitcases. |
 | [Chiayi City](https://www.gpes.cy.edu.tw/uploads/1569829153385ZTyBmXKM.pdf) | 68 | 86 | 92 | 9 | Municipal sorting handbook, item examples and separate clean and dirty straw rules. |
 | [Yilan County](https://opendata.e-land.gov.tw/dataset/117011-2016-12-20-1482211887) | 120 | 79 | 47 | 1 | County recyclable-material inventory, food-waste list and bulky collection references. |
 | [Hsinchu County](https://www.esco-reduction.com/%E8%AA%8D%E8%AD%98%E5%9B%9E%E6%94%B6/) | 106 | 83 | 57 | 5 | County-linked public recycling guide and published answers. |

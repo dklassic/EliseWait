@@ -1379,10 +1379,11 @@ app_updated = 2026-12-03
 app_checked = 2026-12-03
 
 [[source]]
-url = "https://www.hccepb.gov.tw/service/file/FileDownload/20250505165001-1.pdf"
+url = "https://www.hccepb.gov.tw/service-03-detail.php?Fid=1306"
 title = "新竹市垃圾強制分類表"
-app_updated = 2026-12-03
-app_checked = 2026-12-03
+publisher_published = 2026-12-03
+app_updated = 2026-12-04
+app_checked = 2026-12-04
 
 [[source]]
 url = "https://www.hsinchu.gov.tw/News_Content.aspx?n=2861&s=283058"

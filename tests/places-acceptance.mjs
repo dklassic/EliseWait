@@ -85,6 +85,15 @@ async function audit() {
     require(get("answer").querySelector(".source-line a").hostname === "kepb.kinmen.gov.tw",
         "Kinmen bottle verdict lost its local evidence");
     report.partialSchedule = kinmen.id;
+    location.hash = "guide?area=kinmen&lang=en&item=municipal-absent-in-kinmen";
+    await waitFor(() => get("answer").querySelector("h2")?.textContent === "No local entry for this item",
+        "unavailable municipal item opens local alternatives");
+    const localGuide = get("answer").querySelector('a[href^="https:"]');
+    const localSearch = get("answer").querySelector('a[href^="#guide"]');
+    require(localGuide?.href === (kinmen.item_lookup_url || kinmen.guide_url || kinmen.lookup_url || kinmen.authority_url || kinmen.tracker_url)
+        && !new URLSearchParams(localSearch?.hash.split("?")[1]).has("item"), "unavailable item linked to the wrong guide");
+    localSearch.click();
+    await waitFor(() => !get("query").disabled && !get("answer").querySelector("h2"), "local search opens without the unavailable item");
     location.hash = "guide?area=unknown-area&lang=en";
     await waitFor(() => get("location-form")?.getClientRects().length, "unknown municipality opens the location picker");
     require(!get("answer").getClientRects().length, "invalid area displayed another city’s answer");
@@ -93,7 +102,7 @@ async function audit() {
     const sharedPage = document.createElement("iframe");
     sharedPage.src = "/?shared#guide?area=taipei&lang=en&item=pet-bottle";
     document.body.append(sharedPage);
-    await waitFor(() => sharedPage.contentDocument?.querySelector("#answer .badge")?.textContent === "Recycling",
+    await waitFor(() => /Recycl(?:ing|able)/.test(sharedPage.contentDocument?.querySelector("#answer .badge")?.textContent || ""),
         "shared root link to open with the installed service worker");
     sharedPage.remove();
     const dataPage = document.createElement("iframe");

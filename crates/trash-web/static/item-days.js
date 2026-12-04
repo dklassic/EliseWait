@@ -32,7 +32,7 @@ export function itemPickupPlan(records, options) {
 }
 
 function handoffPlan(rule, { date, calendar, routes, district, village, nextRuleChange }) {
-  if (rule.action_kind === "consult" && rule.official_status) return { kind: "consult", publishedHandoff: true };
+  if (rule.action_kind === "consult" && (rule.official_status || rule.catalog && rule.official_category)) return { kind: "consult", publishedHandoff: true };
   if (rule.action_kind !== "pickup") return { kind: rule.action_kind };
 
   const service = pickupService(rule);

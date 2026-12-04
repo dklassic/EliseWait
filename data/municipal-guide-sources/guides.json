@@ -1,0 +1,1153 @@
+{
+  "chiayi-city": {
+    "coverage": "reviewed-guide",
+    "examples": [
+      {
+        "aliases": [
+          "大型魚缸",
+          "大面玻璃",
+          "門窗玻璃",
+          "強化玻璃"
+        ],
+        "category": "大型玻璃專車",
+        "classification": "other",
+        "instructions": "市府手冊在玻璃盤、門窗玻璃、魚缸及強化玻璃的問答中指出，大型玻璃製品請先聯絡清潔隊，由專車收運。",
+        "key": "example-f51e8321b6b896de",
+        "name": "大型玻璃製品",
+        "photos": [],
+        "url": "https://www.gpes.cy.edu.tw/uploads/1569829153385ZTyBmXKM.pdf"
+      },
+      {
+        "aliases": [
+          "金屬傘骨",
+          "鐵製訂書機",
+          "金屬剪刀",
+          "鐵製鉛筆盒"
+        ],
+        "category": "可回收金屬",
+        "classification": "recycling",
+        "handoff": "recycling",
+        "instructions": "市府手冊將鐵製訂書機、金屬剪刀、鐵製鉛筆盒及雨傘的金屬傘骨列為回收物，包妥後交回收車。",
+        "key": "example-816da09d2adf1d4c",
+        "name": "金屬傘骨、鐵製訂書機與金屬剪刀",
+        "photos": [],
+        "url": "https://www.gpes.cy.edu.tw/uploads/1569829153385ZTyBmXKM.pdf"
+      }
+    ],
+    "source_links": [
+      {
+        "label": "City handbook on a municipal school site",
+        "url": "https://www.gpes.cy.edu.tw/uploads/1569829153385ZTyBmXKM.pdf"
+      }
+    ],
+    "source_url": "https://www.gpes.cy.edu.tw/uploads/1569829153385ZTyBmXKM.pdf"
+  },
+  "chiayi-county": {
+    "coverage": "reviewed-guide",
+    "examples": [
+      {
+        "aliases": [
+          "鈕扣電池",
+          "LR44",
+          "SR1120",
+          "CR1632"
+        ],
+        "category": "乾電池",
+        "classification": "recycling",
+        "instructions": "縣環保局的乾電池宣導列出鹼性、氧化銀及鋰錳鈕扣電池。取出用完的電池另收，避免與金屬接觸造成短路。",
+        "key": "example-41ad997081beb4f8",
+        "name": "鈕扣電池（LR44、SR1120、CR1632）",
+        "photos": [],
+        "url": "https://cyepb.cyhg.gov.tw/cp.aspx?n=3992"
+      },
+      {
+        "aliases": [
+          "CR123",
+          "鎳氫電池",
+          "NiMH",
+          "鎳鎘電池",
+          "NiCd"
+        ],
+        "category": "乾電池",
+        "classification": "recycling",
+        "instructions": "宣導資料列出相機用一次筒型鋰電池 CR123，以及手電筒、相機等使用的鎳氫與鎳鎘電池。取出電池後另行回收。",
+        "key": "example-159f2b10ce26219b",
+        "name": "相機用 CR123 電池、可充電鎳氫與鎳鎘電池",
+        "photos": [],
+        "url": "https://cyepb.cyhg.gov.tw/cp.aspx?n=3992"
+      }
+    ],
+    "source_links": [
+      {
+        "label": "County publications",
+        "url": "https://cyepb.cyhg.gov.tw/cp.aspx?n=3992"
+      }
+    ],
+    "source_url": "https://cyepb.cyhg.gov.tw/cp.aspx?n=3992"
+  },
+  "hsinchu-city": {
+    "coverage": "reviewed-guide",
+    "examples": [
+      {
+        "aliases": [
+          "修正帶",
+          "立可帶",
+          "修正帶內帶",
+          "修正帶外殼"
+        ],
+        "category": "文具拆解",
+        "classification": "other",
+        "instructions": "取出內帶後，塑膠修正帶外殼可回收；用過的修正帶內帶交一般垃圾。",
+        "key": "example-4404224aabab5b9a",
+        "name": "修正帶外殼與內帶",
+        "photos": [],
+        "url": "https://www.hccepb.gov.tw/service-03-detail.php?Fid=1306"
+      },
+      {
+        "aliases": [
+          "滅火筒"
+        ],
+        "category": "消防器材",
+        "classification": "other",
+        "instructions": "新竹市家戶分類表列滅火器應洽消防局免費處理，聯絡電話 03-5229508 分機 5420 至 5429。",
+        "key": "example-9246939177a548fe",
+        "name": "滅火器",
+        "photos": [],
+        "url": "https://www.hccepb.gov.tw/service-03-detail.php?Fid=1306"
+      },
+      {
+        "aliases": [
+          "水銀溫度計"
+        ],
+        "category": "有害資源物",
+        "classification": "recycling",
+        "handoff": "recycling",
+        "instructions": "與其他回收物分開、妥善保存、另外裝袋，交付時主動提醒清潔隊員。",
+        "key": "example-3f800471f19f2e61",
+        "name": "水銀體溫計",
+        "photos": [],
+        "url": "https://www.hccepb.gov.tw/service-03-detail.php?Fid=1306"
+      },
+      {
+        "aliases": [
+          "紫外光燈管",
+          "UV燈管"
+        ],
+        "category": "廢照明光源",
+        "classification": "recycling",
+        "handoff": "recycling",
+        "instructions": "市府將家戶紫外線燈管列為廢照明光源。易破碎，與其他回收物分開保存、另外裝袋並提醒清潔隊員。",
+        "key": "example-260e96daa06a0e19",
+        "name": "紫外線燈管",
+        "photos": [],
+        "url": "https://www.hccepb.gov.tw/service-03-detail.php?Fid=1306"
+      },
+      {
+        "aliases": [
+          "路由器",
+          "WiFi分享器",
+          "掃描器",
+          "外接式硬碟",
+          "滑鼠墊",
+          "讀卡機",
+          "電視盒",
+          "色帶匣"
+        ],
+        "category": "可回收資訊物品",
+        "classification": "other",
+        "instructions": "新竹市 2026 年 12 月分類表明列 Wi-Fi 分享器、掃描器及外接式硬碟。滑鼠墊、讀卡機、電視盒及色帶匣列在不可回收欄。",
+        "key": "example-76a6ec6e231208f3",
+        "name": "Wi-Fi 分享器、掃描器與外接式硬碟",
+        "photos": [],
+        "url": "https://www.hccepb.gov.tw/service-03-detail.php?Fid=1306"
+      },
+      {
+        "aliases": [
+          "掃地機器人",
+          "磨豆機",
+          "電動刮鬍刀",
+          "電動剃鬚刀"
+        ],
+        "category": "小型家電",
+        "classification": "other",
+        "instructions": "分類表列這些家電可回收。15 公斤以下小件可交資源回收車，無法搬上車的大件電話預約清運。",
+        "key": "example-7421635689cb518e",
+        "name": "掃地機器人、磨豆機與電動刮鬍刀",
+        "photos": [],
+        "url": "https://www.hccepb.gov.tw/service-03-detail.php?Fid=1306"
+      },
+      {
+        "aliases": [
+          "市內電話機",
+          "家用電話",
+          "遙控器",
+          "影音光碟機"
+        ],
+        "category": "小型家電",
+        "classification": "other",
+        "instructions": "新竹市將這些物品列在小型家電可回收欄。15 公斤以下小件可交資源回收車；無法搬上車的大件先約清運。",
+        "key": "example-d46f79394aeda22a",
+        "name": "遙控器、家用電話與影音光碟機",
+        "photos": [],
+        "url": "https://www.hccepb.gov.tw/service-03-detail.php?Fid=1306"
+      },
+      {
+        "aliases": [
+          "電蚊拍",
+          "木製音箱",
+          "計算機",
+          "保溫瓶"
+        ],
+        "category": "家電回收排除項目",
+        "classification": "other",
+        "instructions": "新竹市在家電類不可回收欄列出電蚊拍、電玩、計算機、非插電熱水瓶及木製音箱。",
+        "key": "example-510807ec59899ea0",
+        "name": "電蚊拍、電玩及木製音箱",
+        "photos": [],
+        "url": "https://www.hccepb.gov.tw/service-03-detail.php?Fid=1306"
+      },
+      {
+        "aliases": [
+          "發霉食物",
+          "口香糖",
+          "禽畜毛髮"
+        ],
+        "category": "廚餘排除項目",
+        "classification": "general",
+        "instructions": "市府家戶廚餘表將發霉食物、嘔吐物、禽畜毛髮及口香糖殘渣列為一般垃圾。",
+        "key": "example-998af3c75b8fbe5f",
+        "name": "發霉食物與口香糖殘渣",
+        "photos": [],
+        "url": "https://www.hccepb.gov.tw/service-03-detail.php?Fid=1306"
+      },
+      {
+        "aliases": [
+          "廢食用油",
+          "回鍋油"
+        ],
+        "category": "少量與大量處理方式",
+        "classification": "other",
+        "instructions": "少量可併廚餘回收，大量應先冷卻，以寶特瓶或廣口瓶密封，交資源回收車。",
+        "key": "example-e26a9fa2a39e6eb7",
+        "name": "家庭用廢食用油",
+        "photos": [],
+        "url": "https://www.hccepb.gov.tw/service-03-detail.php?Fid=1306"
+      }
+    ],
+    "source_links": [
+      {
+        "label": "Bureau reply",
+        "url": "https://www.hccepb.gov.tw/service-05-detail.php?Qid=14803"
+      },
+      {
+        "label": "Item lookup",
+        "url": "https://hccepb.ihc-recycle.com.tw/introduction"
+      },
+      {
+        "label": "2026 年 12 月 3 日新竹市垃圾強制分類表",
+        "url": "https://www.hccepb.gov.tw/service-03-detail.php?Fid=1306"
+      }
+    ],
+    "source_url": "https://www.hccepb.gov.tw/service-03-detail.php?Fid=1306"
+  },
+  "hsinchu-county": {
+    "coverage": "reviewed-guide",
+    "examples": [
+      {
+        "aliases": [
+          "牙膏軟管",
+          "塑膠資料夾",
+          "塑膠籃架"
+        ],
+        "category": "塑膠製品",
+        "classification": "recycling",
+        "instructions": "縣府合作的分類指南將牙膏軟管、塑膠資料夾、保鮮盒及塑膠籃架列為可回收塑膠製品。",
+        "key": "example-83b2801f8f69a4bc",
+        "name": "牙膏軟管、塑膠資料夾與塑膠籃架",
+        "photos": [],
+        "url": "https://www.esco-reduction.com/%E8%AA%8D%E8%AD%98%E5%9B%9E%E6%94%B6/"
+      },
+      {
+        "aliases": [
+          "餅乾袋",
+          "塑膠封膜",
+          "膠帶"
+        ],
+        "category": "不可回收塑膠",
+        "classification": "other",
+        "instructions": "縣分類指南將餅乾包裝、膠帶、吸管、髒污塑膠袋及塑膠封膜列為不可回收。",
+        "key": "example-3ab4e1b6681b999a",
+        "name": "零食餅乾外包裝與膠帶",
+        "photos": [],
+        "url": "https://www.esco-reduction.com/%E8%AA%8D%E8%AD%98%E5%9B%9E%E6%94%B6/"
+      }
+    ],
+    "lookup_url": "https://lin.ee/49IK6Oy",
+    "source_links": [
+      {
+        "label": "竹縣回收凍好查（LINE）",
+        "url": "https://lin.ee/49IK6Oy"
+      },
+      {
+        "label": "County announcement",
+        "url": "https://www.hsinchu.gov.tw/News_Content.aspx?n=153&s=274211"
+      },
+      {
+        "label": "Public lookup instructions",
+        "url": "https://www.esco-reduction.com/%E5%9B%9E%E6%94%B6%E6%96%B9%E5%BC%8F/"
+      },
+      {
+        "label": "Material guide",
+        "url": "https://www.esco-reduction.com/%E8%AA%8D%E8%AD%98%E5%9B%9E%E6%94%B6/"
+      }
+    ],
+    "source_url": "https://www.hsinchu.gov.tw/News_Content.aspx?n=153&s=274211"
+  },
+  "hualien": {
+    "coverage": "reviewed-guide",
+    "examples": [
+      {
+        "aliases": [
+          "電動玩具",
+          "電子玩具"
+        ],
+        "category": "含電池物品",
+        "classification": "recycling",
+        "handoff": "recycling",
+        "instructions": "先將可取出的電池取出，電池與物品分開交給資源回收車清潔隊員。",
+        "key": "example-cd4911255662eeac",
+        "name": "含電池的玩具或電子產品",
+        "photos": [],
+        "url": "https://www.hlepb.gov.tw/cht/index.php?article_id=5129&code=list&flag=detail&ids=38"
+      },
+      {
+        "aliases": [
+          "噴霧罐",
+          "瓦斯罐"
+        ],
+        "category": "高壓容器",
+        "classification": "other",
+        "instructions": "確認內容物已完全用盡，再依所在鄉鎮市公告方式回收。",
+        "key": "example-83417d0a0c655136",
+        "name": "噴霧罐與瓦斯罐",
+        "photos": [],
+        "url": "https://www.hlepb.gov.tw/cht/index.php?article_id=5129&code=list&flag=detail&ids=38"
+      }
+    ],
+    "source_links": [
+      {
+        "label": "Bureau handling notice",
+        "url": "https://www.hlepb.gov.tw/cht/index.php?article_id=5129&code=list&flag=detail&ids=38"
+      },
+      {
+        "label": "County FAQ",
+        "url": "https://www.hlepb.gov.tw/cht/index.php?article_id=317&code=list&flag=detail&ids=142"
+      }
+    ],
+    "source_url": "https://www.hlepb.gov.tw/cht/index.php?article_id=5129&code=list&flag=detail&ids=38"
+  },
+  "kaohsiung": {
+    "coverage": "material-guide",
+    "examples": [
+      {
+        "aliases": [
+          "瓦斯鋼瓶",
+          "桶裝瓦斯"
+        ],
+        "category": "壓力鋼瓶",
+        "classification": "other",
+        "instructions": "使用後仍可能殘留氣體，交瓦斯行或洽內政部認證瓦斯檢驗場。",
+        "key": "example-dabc6bcb7aa45eca",
+        "name": "瓦斯桶",
+        "photos": [],
+        "url": "https://recycle.ksepb.kcg.gov.tw/Announcement/bulletin?PageType=1&SiteDirectory=recycle&id=644b2e74-cb2d-47b6-974f-830f04bf2143"
+      },
+      {
+        "category": "壓力容器",
+        "classification": "other",
+        "instructions": "交原販賣業者逆向回收。若業者拒收，可洽消防器材商家。",
+        "key": "example-9246939177a548fe",
+        "name": "滅火器",
+        "photos": [],
+        "url": "https://recycle.ksepb.kcg.gov.tw/Announcement/bulletin?PageType=1&SiteDirectory=recycle&id=644b2e74-cb2d-47b6-974f-830f04bf2143"
+      },
+      {
+        "aliases": [
+          "卡式瓦斯罐",
+          "殺蟲劑"
+        ],
+        "category": "高壓容器",
+        "classification": "recycling",
+        "handoff": "recycling",
+        "instructions": "確認內容物已用盡，再交清潔隊員回收。",
+        "key": "example-b39e9aa7e98cf0c0",
+        "name": "瓦斯罐、殺蟲劑罐",
+        "photos": [],
+        "url": "https://recycle.ksepb.kcg.gov.tw/Announcement/bulletin?PageType=1&SiteDirectory=recycle&id=644b2e74-cb2d-47b6-974f-830f04bf2143"
+      },
+      {
+        "aliases": [
+          "木櫃",
+          "鐵櫃",
+          "彈簧床"
+        ],
+        "category": "廢棄家具",
+        "classification": "bulky",
+        "handoff": "bulky",
+        "instructions": "先電話聯絡轄區清潔隊登記，約定時間和地點收運。",
+        "key": "example-73d9373af5a11c4a",
+        "name": "沙發、彈簧床、床組、桌椅與櫃子",
+        "photos": [],
+        "url": "https://recycle.ksepb.kcg.gov.tw/Announcement/bulletin?PageType=1&SiteDirectory=recycle&id=644b2e74-cb2d-47b6-974f-830f04bf2143"
+      },
+      {
+        "aliases": [
+          "磚瓦",
+          "石材碎片",
+          "陶瓷製品"
+        ],
+        "category": "易碎物",
+        "classification": "other",
+        "instructions": "少量以報紙、紙箱或紙板包好，直接交資源回收人員處理；數量龐大時，自行申請代運。",
+        "key": "example-83a3e1d92474d781",
+        "name": "陶瓷製品、磚瓦與石材碎片",
+        "photos": [],
+        "url": "https://recycle.ksepb.kcg.gov.tw/Announcement/bulletin?PageType=1&SiteDirectory=recycle&id=644b2e74-cb2d-47b6-974f-830f04bf2143"
+      },
+      {
+        "aliases": [
+          "有色塑膠袋",
+          "髒污保麗龍"
+        ],
+        "category": "清潔度與數量",
+        "classification": "other",
+        "instructions": "乾淨塑膠袋不分顏色可回收。保麗龍與塑膠袋先清洗；油污、青苔、泥土等無法清除時先詢問清潔隊員。大量保麗龍請與清潔隊另約收運。",
+        "key": "example-d83bb71dc8a64e1e",
+        "name": "保麗龍、塑膠袋",
+        "photos": [],
+        "url": "https://recycle.ksepb.kcg.gov.tw/Announcement/bulletin?PageType=1&SiteDirectory=recycle&id=644b2e74-cb2d-47b6-974f-830f04bf2143"
+      },
+      {
+        "aliases": [
+          "水銀溫度計",
+          "體溫計"
+        ],
+        "category": "含汞物品",
+        "classification": "recycling",
+        "handoff": "recycling",
+        "instructions": "放入堅固容器包好，標明內容物，親交資源回收車隨車人員。",
+        "key": "example-3f800471f19f2e61",
+        "name": "水銀體溫計",
+        "photos": [],
+        "url": "https://recycle.ksepb.kcg.gov.tw/Announcement/bulletin?PageType=1&SiteDirectory=recycle&id=644b2e74-cb2d-47b6-974f-830f04bf2143"
+      },
+      {
+        "aliases": [
+          "胰島素針",
+          "針筒",
+          "針頭"
+        ],
+        "category": "醫療廢棄物",
+        "classification": "other",
+        "instructions": "胰島素針具交回原醫療院所，減害計畫針具交指定藥局或衛生所。大量醫療廢棄物交清除機構，清潔隊不代收。",
+        "key": "example-d6ba964fb99c7f92",
+        "name": "針筒、針頭",
+        "photos": [],
+        "url": "https://recycle.ksepb.kcg.gov.tw/Announcement/bulletin?PageType=1&SiteDirectory=recycle&id=644b2e74-cb2d-47b6-974f-830f04bf2143"
+      },
+      {
+        "aliases": [
+          "回鍋油"
+        ],
+        "category": "家用食用油",
+        "classification": "recycling",
+        "handoff": "recycling",
+        "instructions": "待油冷卻，裝入瓶中再交清潔隊員回收。",
+        "key": "example-b236864b32affa8f",
+        "name": "廢食用油",
+        "photos": [],
+        "url": "https://recycle.ksepb.kcg.gov.tw/Announcement/bulletin?PageType=1&SiteDirectory=recycle&id=644b2e74-cb2d-47b6-974f-830f04bf2143"
+      },
+      {
+        "aliases": [
+          "機車安全帽",
+          "安全帽面罩",
+          "帽帶"
+        ],
+        "category": "複合材質",
+        "classification": "other",
+        "instructions": "完整安全帽交垃圾車。可拆開的單一材質塑膠帽殼、透明面罩、金屬鎖扣可交回收車；襯墊及帽帶丟一般垃圾。",
+        "key": "example-fcbe7863fb147205",
+        "name": "安全帽",
+        "photos": [],
+        "url": "https://recycle.ksepb.kcg.gov.tw/Announcement/bulletin?PageType=1&SiteDirectory=recycle&id=644b2e74-cb2d-47b6-974f-830f04bf2143"
+      },
+      {
+        "aliases": [
+          "花盆",
+          "陶瓷花盆",
+          "塑膠花盆"
+        ],
+        "category": "園藝廢棄物",
+        "classification": "other",
+        "instructions": "花材、樹葉及草本植物根莖葉依手冊作堆肥廚餘，塑膠花盆交回收車。陶瓷或石盆的處理與數量有關，量大或無法自行處理者請交回收車收運。",
+        "key": "example-1a2d64bd428a205f",
+        "name": "花草盆栽",
+        "photos": [],
+        "url": "https://recycle.ksepb.kcg.gov.tw/Announcement/bulletin?PageType=1&SiteDirectory=recycle&id=644b2e74-cb2d-47b6-974f-830f04bf2143"
+      },
+      {
+        "aliases": [
+          "FRP"
+        ],
+        "category": "特殊材質",
+        "classification": "other",
+        "instructions": "以報紙或紙箱包好，親交清潔隊員處理。大件委託合法廢棄物清除處理業者收運。",
+        "key": "example-95d97090f86252be",
+        "name": "玻璃纖維",
+        "photos": [],
+        "url": "https://recycle.ksepb.kcg.gov.tw/Announcement/bulletin?PageType=1&SiteDirectory=recycle&id=644b2e74-cb2d-47b6-974f-830f04bf2143"
+      },
+      {
+        "aliases": [
+          "玻璃桌面",
+          "玻璃門",
+          "門窗玻璃"
+        ],
+        "category": "玻璃桌面、玻璃門窗",
+        "classification": "other",
+        "instructions": "小片包好並標示「廢玻璃」，交回收車清潔隊員。大件先聯絡清潔隊另排時間收運。",
+        "key": "example-8ab1d58c79743bd4",
+        "name": "平板玻璃",
+        "photos": [],
+        "url": "https://recycle.ksepb.kcg.gov.tw/Announcement/bulletin?PageType=1&SiteDirectory=recycle&id=644b2e74-cb2d-47b6-974f-830f04bf2143"
+      },
+      {
+        "aliases": [
+          "強化玻璃",
+          "鏡子",
+          "隔熱玻璃",
+          "安全玻璃",
+          "防火玻璃"
+        ],
+        "category": "特殊玻璃",
+        "classification": "other",
+        "instructions": "電鍍或膠合的特殊玻璃無法回收。用報紙、紙箱或紙板包妥，親交資源回收車清潔隊員處理。",
+        "key": "example-a211587c1b497816",
+        "name": "鏡子、隔熱玻璃、安全玻璃、防火玻璃",
+        "photos": [],
+        "url": "https://recycle.ksepb.kcg.gov.tw/Announcement/bulletin?PageType=1&SiteDirectory=recycle&id=644b2e74-cb2d-47b6-974f-830f04bf2143"
+      },
+      {
+        "aliases": [
+          "過期農藥",
+          "農藥空瓶"
+        ],
+        "category": "農藥與容器",
+        "classification": "other",
+        "instructions": "剩餘或過期農藥洽原供應商或合法有害事業廢棄物清理機構。農藥空瓶三沖三洗，與一般容器分開，交資源回收車、農會或原供應商。",
+        "key": "example-346050ab90e04ca1",
+        "name": "未用完或過期農藥",
+        "photos": [],
+        "url": "https://recycle.ksepb.kcg.gov.tw/Announcement/bulletin?PageType=1&SiteDirectory=recycle&id=644b2e74-cb2d-47b6-974f-830f04bf2143"
+      },
+      {
+        "aliases": [
+          "實心胎",
+          "內胎",
+          "鋼圈"
+        ],
+        "category": "特殊車輛輪胎",
+        "classification": "other",
+        "instructions": "橡膠外胎的公告回收範圍排除實心胎。將內胎與鋼圈先分離，可交輪胎行、汽機踏車行、保修廠或資源回收車。",
+        "key": "example-8844f5ad69f1d32c",
+        "name": "實心輪胎與內胎",
+        "photos": [],
+        "url": "https://recycle.ksepb.kcg.gov.tw/Announcement/bulletin?PageType=1&SiteDirectory=recycle&id=644b2e74-cb2d-47b6-974f-830f04bf2143"
+      },
+      {
+        "aliases": [
+          "空油漆桶",
+          "水性漆",
+          "剩餘油漆"
+        ],
+        "category": "空桶與剩餘油漆",
+        "classification": "other",
+        "instructions": "空桶交回收車。少量水性漆以報紙或破布吸附後裝袋交垃圾車；剩下大量油漆時洽清除業者或原販賣業者。",
+        "key": "example-af9951e4057305eb",
+        "name": "油漆桶",
+        "photos": [],
+        "url": "https://recycle.ksepb.kcg.gov.tw/Announcement/bulletin?PageType=1&SiteDirectory=recycle&id=644b2e74-cb2d-47b6-974f-830f04bf2143"
+      },
+      {
+        "aliases": [
+          "石綿瓦"
+        ],
+        "category": "特殊廢棄物",
+        "classification": "other",
+        "instructions": "委託合法公民營廢棄物清除處理業者收運。",
+        "key": "example-fe8f35bf8cd28f0b",
+        "name": "石棉瓦",
+        "photos": [],
+        "url": "https://recycle.ksepb.kcg.gov.tw/Announcement/bulletin?PageType=1&SiteDirectory=recycle&id=644b2e74-cb2d-47b6-974f-830f04bf2143"
+      }
+    ],
+    "source_links": [
+      {
+        "label": "Handbook download",
+        "url": "https://recycle.ksepb.kcg.gov.tw/Announcement/bulletin?PageType=1&SiteDirectory=recycle&id=644b2e74-cb2d-47b6-974f-830f04bf2143"
+      },
+      {
+        "label": "HTML guide",
+        "url": "https://recycle.ksepb.kcg.gov.tw/StaticPage/table"
+      }
+    ],
+    "source_url": "https://recycle.ksepb.kcg.gov.tw/Announcement/bulletin?PageType=1&SiteDirectory=recycle&id=644b2e74-cb2d-47b6-974f-830f04bf2143"
+  },
+  "keelung": {
+    "coverage": "reviewed-guide",
+    "examples": [
+      {
+        "aliases": [
+          "鏡子",
+          "門窗玻璃",
+          "安全玻璃",
+          "防火玻璃",
+          "衛浴設備"
+        ],
+        "category": "禁止交付回收",
+        "classification": "other",
+        "instructions": "依基隆市一般廢棄物分類辦法第九條，門窗玻璃、強化（安全）玻璃、防火玻璃、衛浴設備及鏡子不得交付回收。",
+        "key": "example-ec282cf1a1611d24",
+        "name": "鏡子、門窗玻璃與強化玻璃",
+        "photos": [],
+        "url": "https://exlaw.klcg.gov.tw/LawContent.aspx?id=GL000659"
+      },
+      {
+        "aliases": [
+          "襪子",
+          "鞋子",
+          "內衣褲"
+        ],
+        "category": "舊衣回收排除項目",
+        "classification": "other",
+        "instructions": "第九條將枕頭、棉被、床單、襪子、鞋子及貼身衣物排除於舊衣回收。",
+        "key": "example-4a2f6df3b15e9a19",
+        "name": "枕頭、棉被與床單",
+        "photos": [],
+        "url": "https://exlaw.klcg.gov.tw/LawContent.aspx?id=GL000659"
+      },
+      {
+        "aliases": [
+          "淋膜紙餐具",
+          "紙杯",
+          "紙碗",
+          "紙盤"
+        ],
+        "category": "紙餐具",
+        "classification": "recycling",
+        "instructions": "清理食物殘渣後，將紙餐具分類、堆疊，與普通廢紙分開回收。",
+        "key": "example-54a70eec46cb1775",
+        "name": "有淋膜的紙碗、紙盤、紙杯",
+        "photos": [],
+        "url": "https://www.klepb.klcg.gov.tw/tw/klepb1/3879-261422.html"
+      }
+    ],
+    "source_links": [
+      {
+        "label": "City ordinance, arts. 5–9",
+        "url": "https://exlaw.klcg.gov.tw/LawContent.aspx?id=GL000659"
+      },
+      {
+        "label": "Paper tableware",
+        "url": "https://www.klepb.klcg.gov.tw/tw/klepb1/3879-261422.html"
+      }
+    ],
+    "source_url": "https://exlaw.klcg.gov.tw/LawContent.aspx?id=GL000659"
+  },
+  "kinmen": {
+    "coverage": "material-guide",
+    "examples": [],
+    "source_links": [
+      {
+        "label": "County material guide",
+        "url": "https://kepb.kinmen.gov.tw/cp.aspx?n=72B1C2142CAF66CB"
+      }
+    ],
+    "source_url": "https://kepb.kinmen.gov.tw/cp.aspx?n=72B1C2142CAF66CB"
+  },
+  "lienchiang": {
+    "coverage": "reviewed-guide",
+    "examples": [
+      {
+        "aliases": [
+          "蛋殼",
+          "貝殼",
+          "蟹殼",
+          "蝦殼",
+          "動物骨頭",
+          "骨頭"
+        ],
+        "category": "新版垃圾分類指引",
+        "classification": "general",
+        "handoff": "general",
+        "instructions": "連江縣於 2026 年 10 月 19 日公告修正原指引。蛋殼、貝殼、蟹殼、蝦殼及動物骨頭改為一般垃圾，直接交垃圾車。",
+        "key": "example-3b6245ec38cd0cbd",
+        "name": "蛋殼、貝殼、蟹殼、蝦殼與動物骨頭",
+        "photos": [],
+        "url": "https://www.matsu-news.gov.tw/news/article/245380"
+      }
+    ],
+    "source_links": [
+      {
+        "label": "Bureau downloads",
+        "url": "https://www.matsuerb.gov.tw/chhtml/download/21"
+      },
+      {
+        "label": "Updated county guidance",
+        "url": "https://www.matsu-news.gov.tw/news/article/245380"
+      }
+    ],
+    "source_url": "https://www.matsuerb.gov.tw/chhtml/download/21"
+  },
+  "miaoli": {
+    "coverage": "reviewed-guide",
+    "examples": [
+      {
+        "aliases": [
+          "金庫",
+          "保險櫃"
+        ],
+        "category": "頭份市清潔隊不收項目",
+        "classification": "other",
+        "district": "頭份市",
+        "instructions": "頭份市分類表說明，保險箱內含水泥夾層，清潔隊不回收。",
+        "key": "example-e6d9ee15660e16f8",
+        "name": "保險箱",
+        "photos": [],
+        "url": "https://www.toufen.gov.tw/News_Content.aspx?n=4927&s=746642"
+      },
+      {
+        "aliases": [
+          "感熱收據",
+          "電子發票",
+          "熱感紙"
+        ],
+        "category": "頭份市不可回收紙類",
+        "classification": "general",
+        "district": "頭份市",
+        "handoff": "general",
+        "instructions": "頭份市將電子發票、感熱傳真紙及自動繳費用的感熱紙列為一般垃圾，打包交垃圾車。",
+        "key": "example-c612fd9a7c79bfe4",
+        "name": "感熱紙收據、電子發票與自動繳費單",
+        "photos": [],
+        "url": "https://www.toufen.gov.tw/News_Content.aspx?n=4927&s=746642"
+      },
+      {
+        "aliases": [
+          "機車安全帽"
+        ],
+        "category": "頭份市複合材質",
+        "classification": "other",
+        "district": "頭份市",
+        "instructions": "可拆卸的金屬零件拆下後回收；拆解後的安全帽本體交一般垃圾車。",
+        "key": "example-fcbe7863fb147205",
+        "name": "安全帽",
+        "photos": [],
+        "url": "https://www.toufen.gov.tw/News_Content.aspx?n=4927&s=746642"
+      },
+      {
+        "aliases": [
+          "牙線棒",
+          "牙線"
+        ],
+        "category": "頭份市小型衛生用品",
+        "classification": "general",
+        "district": "頭份市",
+        "handoff": "general",
+        "instructions": "頭份市分類表列牙線與牙線棒因體積小無法回收，交垃圾車。",
+        "key": "example-b11d60cd29fa3396",
+        "name": "牙線、牙線棒",
+        "photos": [],
+        "url": "https://www.toufen.gov.tw/News_Content.aspx?n=4927&s=746642"
+      }
+    ],
+    "source_links": [
+      {
+        "label": "County posters",
+        "url": "https://happy-resources.mlepb-aetc.tw/page/about/index.aspx?kind=1348&lang=TW"
+      },
+      {
+        "label": "Toufen guide",
+        "url": "https://www.toufen.gov.tw/News_Content.aspx?n=4927&s=746642"
+      }
+    ],
+    "source_url": "https://happy-resources.mlepb-aetc.tw/page/about/index.aspx?kind=1348&lang=TW"
+  },
+  "nantou": {
+    "coverage": "reviewed-guide",
+    "examples": [
+      {
+        "aliases": [
+          "機油",
+          "潤滑油"
+        ],
+        "category": "車輛保養",
+        "classification": "other",
+        "instructions": "可交鄰近機車行、汽車保修廠，或詢問合格的登記回收商。",
+        "key": "example-29dc870f643e9352",
+        "name": "廢潤滑油",
+        "photos": [],
+        "url": "https://www.ntepb.gov.tw/sub/faq/Details.aspx?Parser=27,19,325,,,,954,111"
+      },
+      {
+        "aliases": [
+          "輪胎"
+        ],
+        "category": "車輛零件",
+        "classification": "recycling",
+        "handoff": "recycling",
+        "instructions": "換新時可交輪胎行或汽機車保修廠，也可在當地資源回收日交資源回收車。",
+        "key": "example-5870fb7642a6b7dd",
+        "name": "更換下來的充氣輪胎",
+        "photos": [],
+        "url": "https://www.ntepb.gov.tw/sub/faq/Details.aspx?Parser=27,19,325,,,,954,111"
+      },
+      {
+        "aliases": [
+          "立扇",
+          "落地扇"
+        ],
+        "category": "廢電子電器",
+        "classification": "recycling",
+        "handoff": "bulky",
+        "instructions": "先電話與清潔隊約定時間、地點，按約放妥，清潔隊免費收運。",
+        "key": "example-31923efb500b5d1b",
+        "name": "電風扇",
+        "photos": [],
+        "url": "https://www.ntepb.gov.tw/sub/faq/Details.aspx?Parser=27,19,325,,,,954,111"
+      },
+      {
+        "aliases": [
+          "日光燈碎片",
+          "破掉的燈管"
+        ],
+        "category": "照明光源",
+        "classification": "recycling",
+        "handoff": "recycling",
+        "instructions": "碎片及螢光粉一併以可緊閉的容器密封後回收；完整燈管可放回新品紙套或硬盒，與玻璃分開。",
+        "key": "example-e1d8978cc8f551e3",
+        "name": "破損的燈管、燈泡",
+        "photos": [],
+        "url": "https://www.ntepb.gov.tw/sub/faq/Details.aspx?Parser=27,19,325,,,,954,111"
+      }
+    ],
+    "source_links": [
+      {
+        "label": "Sorting notice",
+        "url": "https://www.ntepb.gov.tw/sub/news/Details.aspx?Parser=9,19,333,320,,,15730"
+      },
+      {
+        "label": "County FAQ",
+        "url": "https://www.ntepb.gov.tw/sub/faq/Details.aspx?Parser=27,19,325,,,,954,111"
+      }
+    ],
+    "source_url": "https://www.ntepb.gov.tw/sub/news/Details.aspx?Parser=9,19,333,320,,,15730"
+  },
+  "penghu": {
+    "coverage": "reviewed-guide",
+    "examples": [
+      {
+        "aliases": [
+          "動物大骨",
+          "蚵殼",
+          "牡蠣殼",
+          "螃蟹殼",
+          "蝦殼",
+          "蛤蜊殼"
+        ],
+        "category": "廚餘排除項目",
+        "classification": "general",
+        "handoff": "general",
+        "instructions": "澎湖縣 2026 年 10 月公告將動物大骨及這些甲殼、貝殼列入一般垃圾，交垃圾車。",
+        "key": "example-26f18b9a15c288ba",
+        "name": "大骨、蚵殼、螃蟹殼、蝦殼與蛤蜊殼",
+        "photos": [],
+        "url": "https://www.penghu.gov.tw/phepb/home.jsp?act=view&dataserno=11510220004&id=52"
+      },
+      {
+        "aliases": [
+          "蛋殼",
+          "咖啡渣",
+          "菜葉",
+          "果皮"
+        ],
+        "category": "生熟廚餘",
+        "classification": "food",
+        "handoff": "food",
+        "instructions": "依縣府 2026 年 10 月公告，澎湖廚餘回收不分生熟。瀝乾水分並除去塑膠袋、餐具後交廚餘收運。",
+        "key": "example-10e976d4edf54c98",
+        "name": "蛋殼、咖啡渣、果皮與菜葉",
+        "photos": [],
+        "url": "https://www.penghu.gov.tw/phepb/home.jsp?act=view&dataserno=11510220004&id=52"
+      }
+    ],
+    "source_links": [
+      {
+        "label": "Food-waste chart",
+        "url": "https://www.phepb.gov.tw/home.jsp?act=view&dataserno=202506250001&id=18"
+      },
+      {
+        "label": "October notice",
+        "url": "https://www.penghu.gov.tw/phepb/home.jsp?act=view&dataserno=11510220004&id=52"
+      }
+    ],
+    "source_url": "https://www.phepb.gov.tw/home.jsp?act=view&dataserno=202506250001&id=18"
+  },
+  "pingtung": {
+    "coverage": "material-guide",
+    "examples": [],
+    "source_links": [
+      {
+        "label": "County recycling table",
+        "url": "https://recycledpt.com/index.php/about-recycle"
+      }
+    ],
+    "source_url": "https://recycledpt.com/index.php/about-recycle"
+  },
+  "tainan": {
+    "coverage": "reviewed-guide",
+    "examples": [
+      {
+        "aliases": [
+          "陶瓷花盆",
+          "瓦盆",
+          "瓷盆"
+        ],
+        "category": "花盆",
+        "classification": "other",
+        "instructions": "依分類問答第六題，用報紙包妥後交資源回收車，交車是為方便後續處理。",
+        "key": "example-4ec696d5cd27cec7",
+        "name": "瓦盆、瓷盆",
+        "photos": [],
+        "url": "https://web.tainan.gov.tw/epb/cp.aspx?n=16262"
+      },
+      {
+        "aliases": [
+          "破掉的燈管",
+          "破損燈泡"
+        ],
+        "category": "照明光源",
+        "classification": "recycling",
+        "handoff": "recycling",
+        "instructions": "分類問答第七題提醒，破損燈管以厚紙及塑膠袋包妥，可交資源回收車、照明光源販賣店家或列管回收商。",
+        "key": "example-eff2f0bad85611d8",
+        "name": "破損日光燈管、燈泡",
+        "photos": [],
+        "url": "https://web.tainan.gov.tw/epb/cp.aspx?n=16262"
+      },
+      {
+        "aliases": [
+          "雨傘",
+          "傘骨"
+        ],
+        "category": "複合材質",
+        "classification": "recycling",
+        "instructions": "依分類問答第十五題，將可拆卸的塑膠及鐵件分開回收。",
+        "key": "example-964c1f11b09d320c",
+        "name": "鋼骨雨傘",
+        "photos": [],
+        "url": "https://web.tainan.gov.tw/epb/cp.aspx?n=16262"
+      },
+      {
+        "aliases": [
+          "機車安全帽"
+        ],
+        "category": "複合材質",
+        "classification": "other",
+        "instructions": "依分類問答第十五題，拆分後塑膠可回收，非塑膠部分依一般垃圾處理。",
+        "key": "example-fcbe7863fb147205",
+        "name": "安全帽",
+        "photos": [],
+        "url": "https://web.tainan.gov.tw/epb/cp.aspx?n=16262"
+      },
+      {
+        "aliases": [
+          "帆布鞋"
+        ],
+        "category": "衣物與配件",
+        "classification": "other",
+        "instructions": "市府分類問答第十五題列布鞋為不回收項目。",
+        "key": "example-da395425522fff59",
+        "name": "布鞋",
+        "photos": [],
+        "url": "https://web.tainan.gov.tw/epb/cp.aspx?n=16262"
+      },
+      {
+        "aliases": [
+          "保麗龍緩衝材"
+        ],
+        "category": "包裝緩衝材料",
+        "classification": "recycling",
+        "handoff": "recycling",
+        "instructions": "移除膠帶、鐵釘、木材及其他包材，交資源回收車。",
+        "key": "example-e4d5fd06a81d7dcb",
+        "name": "保麗龍包裝材",
+        "photos": [],
+        "url": "https://web.tainan.gov.tw/epb/cp.aspx?n=16262"
+      },
+      {
+        "aliases": [
+          "農藥廢容器"
+        ],
+        "category": "農藥容器",
+        "classification": "recycling",
+        "handoff": "recycling",
+        "instructions": "空容器三沖三洗，洗液倒入噴灑器，空瓶單獨打包交資源回收車。",
+        "key": "example-ff904fd294539100",
+        "name": "農藥空瓶",
+        "photos": [],
+        "url": "https://web.tainan.gov.tw/epb/cp.aspx?n=16262"
+      },
+      {
+        "aliases": [
+          "智慧回收機",
+          "PP 手搖杯",
+          "投瓶機"
+        ],
+        "category": "回收機限定",
+        "classification": "other",
+        "instructions": "投進本頁所列設備前，撕掉膠膜、去瓶蓋並保持外觀完整，瓶身不可壓扁，以利機器辨識。",
+        "key": "example-90c0a855e1a42160",
+        "name": "智慧回收機的寶特瓶、鋁罐、PP 手搖杯與玻璃瓶罐",
+        "photos": [],
+        "url": "https://recycle.tnepb.gov.tw/mode02.aspx?boss=20250416152033702"
+      }
+    ],
+    "source_links": [
+      {
+        "label": "Bureau downloads",
+        "url": "https://web.tainan.gov.tw/epb/cp.aspx?n=16262"
+      },
+      {
+        "label": "Items accepted by recycling machines",
+        "url": "https://recycle.tnepb.gov.tw/mode02.aspx?boss=20250416152033702"
+      }
+    ],
+    "source_url": "https://web.tainan.gov.tw/epb/cp.aspx?n=16262"
+  },
+  "taitung": {
+    "coverage": "reviewed-guide",
+    "examples": [
+      {
+        "aliases": [
+          "髒塑膠袋",
+          "髒保麗龍"
+        ],
+        "category": "臺東市回收限制",
+        "classification": "other",
+        "district": "臺東市",
+        "instructions": "臺東市公所列沾湯汁、油漬、血水或殘渣的塑膠袋，以及髒污或無法清潔的保麗龍為不回收。",
+        "key": "example-68774b34a95604da",
+        "name": "髒污塑膠袋與無法清潔的保麗龍",
+        "photos": [],
+        "url": "https://www.taitungcity.gov.tw/article/%E5%B8%B8%E8%A6%8B%E5%95%8F%E9%A1%8C%E5%8F%8A%E7%AD%94%E8%A6%86"
+      },
+      {
+        "aliases": [
+          "塑膠花盆"
+        ],
+        "category": "臺東市回收限制",
+        "classification": "other",
+        "district": "臺東市",
+        "instructions": "臺東市公所將摻石灰的塑膠花盆列入不回收項目。",
+        "key": "example-6200380a96cc3003",
+        "name": "摻石灰的塑膠花盆",
+        "photos": [],
+        "url": "https://www.taitungcity.gov.tw/article/%E5%B8%B8%E8%A6%8B%E5%95%8F%E9%A1%8C%E5%8F%8A%E7%AD%94%E8%A6%86"
+      }
+    ],
+    "source_links": [
+      {
+        "label": "County bulky-waste FAQ",
+        "url": "https://ttepb.taitung.gov.tw/News_Content.aspx?n=15185&s=107174"
+      },
+      {
+        "label": "Taitung City FAQ",
+        "url": "https://www.taitungcity.gov.tw/article/%E5%B8%B8%E8%A6%8B%E5%95%8F%E9%A1%8C%E5%8F%8A%E7%AD%94%E8%A6%86"
+      }
+    ],
+    "source_url": "https://ttepb.taitung.gov.tw/News_Content.aspx?n=15185&s=107174"
+  },
+  "yilan": {
+    "coverage": "grouped-feed",
+    "examples": [],
+    "source_links": [
+      {
+        "label": "Dataset record",
+        "url": "https://opendata.e-land.gov.tw/dataset/117011-2016-12-20-1482211887"
+      },
+      {
+        "label": "JSON",
+        "url": "https://opendata.ilepb.gov.tw/ILEPB04001?media=file"
+      }
+    ],
+    "source_url": "https://opendata.e-land.gov.tw/dataset/117011-2016-12-20-1482211887"
+  },
+  "yunlin": {
+    "coverage": "reviewed-guide",
+    "examples": [
+      {
+        "aliases": [
+          "碳粉匣",
+          "影印機"
+        ],
+        "category": "逆向回收",
+        "classification": "other",
+        "instructions": "縣府分類標準將影印機與碳粉匣列為以生產廠商或經銷商逆向回收為主。",
+        "key": "example-e0b3d27aacea843a",
+        "name": "影印機與用完的碳粉匣",
+        "photos": [],
+        "url": "https://www.ylepb.gov.tw/form/index-1.asp?Parser=3,3,24,,,,4233,1156,,,2"
+      },
+      {
+        "aliases": [
+          "滅火器",
+          "瓦斯桶",
+          "氣體鋼瓶"
+        ],
+        "category": "清潔隊不收的回收物",
+        "classification": "other",
+        "instructions": "依縣府分類標準，滅火器及各類氣體鋼瓶交原販賣業者，瓦斯桶可交瓦斯行。",
+        "key": "example-f8eec00a07b9f255",
+        "name": "氣體鋼瓶與滅火器",
+        "photos": [],
+        "url": "https://www.ylepb.gov.tw/form/index-1.asp?Parser=3,3,24,,,,4233,1156,,,2"
+      },
+      {
+        "aliases": [
+          "修剪樹枝",
+          "小樹枝"
+        ],
+        "category": "生廚餘",
+        "classification": "food",
+        "instructions": "縣府分類標準將長度 15 公分以下且直徑 1 公分以下的樹枝列入生廚餘，排出前仍須依所在地鄉鎮的分類與收運方式。",
+        "key": "example-2bf8c4a521c7c873",
+        "name": "小樹枝（長度及直徑限制）",
+        "photos": [],
+        "url": "https://www.ylepb.gov.tw/form/index-1.asp?Parser=3,3,24,,,,4233,1156,,,2"
+      }
+    ],
+    "source_links": [
+      {
+        "label": "County sorting standard",
+        "url": "https://www.ylepb.gov.tw/form/index-1.asp?Parser=3,3,24,,,,4233,1156,,,2"
+      },
+      {
+        "label": "Taixi rules",
+        "url": "https://taihsi.yunlin.gov.tw/News_Content.aspx?n=25170&s=534415"
+      }
+    ],
+    "source_url": "https://www.ylepb.gov.tw/form/index-1.asp?Parser=3,3,24,,,,4233,1156,,,2"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "筆": {
+    "aliases": [
+      "原子筆"
+    ]
+  },
+  "原子筆塑膠外殼": {
+    "item_id": "ballpoint-pen-barrel",
+    "aliases": [
+      "塑膠筆殼"
+    ]
+  },
+  "瓦斯鋼瓶(瓦斯桶)": {
+    "item_id": "ntpc-household-lpg-cylinder",
+    "aliases": [
+      "瓦斯鋼瓶",
+      "瓦斯桶"
+    ]
+  },
+  "潤滑油": {
+    "item_id": "ntpc-used-lubricating-or-motor-oil",
+    "aliases": [
+      "廢機油",
+      "廢潤滑油"
+    ]
+  },
+  "旅行箱": {
+    "item_id": "suitcase",
+    "aliases": [
+      "行李箱"
+    ]
+  }
+}

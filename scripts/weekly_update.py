@@ -15,7 +15,7 @@ from weekly_io import ROOT, json_bytes, stamp, write
 TARGET = ROOT / "target"
 CARGO = ["cargo", "run", "--quiet", "--locked", "-p", "trash-data", "--"]
 # Only release data travels from the read-only refresh job into the PR job.
-PROPOSAL = ["data/snapshots", "data/weekly", "data/service-updates", "data/stop-locations",
+PROPOSAL = ["data/municipal-items", "data/snapshots", "data/weekly", "data/service-updates", "data/stop-locations",
             "data/stop-windows/penghu-county", "data/reviewed-stops/kaohsiung.json",
             "data/search/cns-readings.bin",
             "data/search/regional-characters.tsv", "data/location/source.toml",
@@ -45,6 +45,8 @@ def steps():
         ("Booking services and public notices", script("weekly_services")),
         ("New Taipei recycling items and photos", script("weekly_recycling")),
         ("New Taipei deployed photo cards", ["node", "scripts/weekly_recycling_browser.mjs"]),
+        ("Municipal item directories, guide editions and original photos", script("weekly_municipal_items")),
+        ("Municipal inline photo display", ["node", "scripts/weekly_municipal_photo_browser.mjs"]),
         ("Catalogues and review dates", script("weekly_catalog")),
     ]
 

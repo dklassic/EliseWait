@@ -112,6 +112,8 @@ pub struct Rule {
     pub official_category_en: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub source_name: Option<String>,
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub source_language_note: bool,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub photos: Vec<CatalogPhoto>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
@@ -137,6 +139,10 @@ pub struct HandoffStep {
 #[serde(deny_unknown_fields)]
 pub struct CatalogPhoto {
     pub url: String,
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub inline: bool,
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub source_page: bool,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub thumbnail: Option<String>,
 }
@@ -219,6 +225,10 @@ impl RuleFile {
             }
             if rule.photos.iter().any(|p| {
                 !p.url.starts_with("https://")
+                    || (p.inline
+                        && (p.source_page
+                            || !(p.url.starts_with("https://recycle.tyoem.gov.tw/")
+                                || p.url.starts_with("https://recycle.epb.taichung.gov.tw/"))))
                     || p.thumbnail.as_deref().is_some_and(|path| {
                         path.strip_prefix("./media/new-taipei/")
                             .and_then(|name| name.strip_suffix(".jpg"))

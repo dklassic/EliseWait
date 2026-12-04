@@ -71,8 +71,10 @@ fn main() -> Result<()> {
             refresh::write(path, &bytes)?;
             println!("Built {} items at {}", index.items().len(), path.display());
         }
-        "validate-city-items" if args.len() == 3 => {
-            validate_city_items(Path::new(&args[1]), Path::new(&args[2]))?;
+        "validate-city-items" if args.len() >= 3 => {
+            for path in &args[2..] {
+                validate_city_items(Path::new(&args[1]), Path::new(path))?;
+            }
         }
         "refresh" => {
             let (id, tail, default_report) = match &args[1..] {

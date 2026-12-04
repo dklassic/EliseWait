@@ -1,0 +1,32 @@
+{
+  "area": "keelung",
+  "coverage": "reviewed-guide",
+  "source_links": [
+    {
+      "label": "City ordinance, arts. 5–9",
+      "url": "https://exlaw.klcg.gov.tw/LawContent.aspx?id=GL000659"
+    },
+    {
+      "label": "Paper tableware",
+      "url": "https://www.klepb.klcg.gov.tw/tw/klepb1/3879-261422.html"
+    }
+  ],
+  "source_url": "https://exlaw.klcg.gov.tw/LawContent.aspx?id=GL000659",
+  "records": [
+    {"aliases":["鏡子","門窗玻璃","安全玻璃","防火玻璃","衛浴設備"],"category":"禁止交付回收","classification":"other","instructions":"依基隆市一般廢棄物分類辦法第九條，門窗玻璃、強化（安全）玻璃、防火玻璃、衛浴設備及鏡子不得交付回收。","key":"example-ec282cf1a1611d24","name":"鏡子、門窗玻璃與強化玻璃","photos":[],"url":"https://exlaw.klcg.gov.tw/LawContent.aspx?id=GL000659"},
+    {"aliases":["襪子","鞋子","內衣褲"],"category":"舊衣回收排除項目","classification":"other","instructions":"第九條將枕頭、棉被、床單、襪子、鞋子及貼身衣物排除於舊衣回收。","key":"example-4a2f6df3b15e9a19","name":"枕頭、棉被與床單","photos":[],"url":"https://exlaw.klcg.gov.tw/LawContent.aspx?id=GL000659"},
+    {"aliases":["淋膜紙餐具","紙杯","紙碗","紙盤"],"category":"紙餐具","classification":"recycling","instructions":"清理食物殘渣後，將紙餐具分類、堆疊，與普通廢紙分開回收。","key":"example-54a70eec46cb1775","name":"有淋膜的紙碗、紙盤、紙杯","photos":[],"url":"https://www.klepb.klcg.gov.tw/tw/klepb1/3879-261422.html"},
+    {"aliases":["紙餐盒","Paper lunch box"],"category":"紙杯、紙碗或紙餐盒","classification":"other","instructions":"清掉殘渣，將紙餐具分類、堆疊，再與普通廢紙分開交回收。","instructions_en":"Clean paper tableware, sort and stack it, then give it to recycling separately from plain paper.","key":"reviewed-paper-container","name":"紙杯、紙碗或紙餐盒","name_en":"A paper cup, bowl or food box","photos":[],"url":"https://www.klepb.klcg.gov.tw/tw/klepb1/3879-261422.html"},
+    {"aliases":["包裝保麗龍","Foam packaging block"],"category":"塑膠袋或保麗龍包材","classification":"other","instructions":"乾淨塑膠袋、包裝用保麗龍可交回收車。保麗龍先去除膠帶與髒污。","instructions_en":"Give clean plastic bags and clean packing foam to the recycling crew. Remove tape from packing foam and clear away dirt first.","key":"reviewed-plastic","name":"塑膠袋或保麗龍包材","name_en":"A plastic bag or foam packaging","photos":[],"url":"https://exlaw.klcg.gov.tw/LawContent.aspx?id=GL000659"},
+    {"aliases":["塑膠購物袋","Plastic shopping bag"],"category":"乾淨塑膠袋","classification":"other","instructions":"清空單一材質且無油污的袋子，集中交回收車。","instructions_en":"Empty clean single-material bags and gather them for the recycling truck.","key":"reviewed-clean-bag","name":"乾淨塑膠袋（乾淨單一材質）","name_en":"Clean plastic bag (Clean, single material)","photos":[],"url":"https://exlaw.klcg.gov.tw/LawContent.aspx?id=GL000659"},
+    {"aliases":["塑膠購物袋","Plastic shopping bag"],"category":"沾油或髒污的塑膠袋","classification":"other","instructions":"曾盛裝油脂、湯汁而仍髒污的袋子放入一般垃圾。","instructions_en":"Use general garbage for bags still contaminated with grease, liquid or food.","key":"reviewed-dirty-bag","name":"沾油或髒污的塑膠袋（髒污或殘留油漬）","name_en":"Soiled plastic bag (Dirty or greasy)","photos":[],"url":"https://exlaw.klcg.gov.tw/LawContent.aspx?id=GL000659"},
+    {"aliases":["床單","Bed sheet","襪子","Socks","鞋子","Shoes","胸罩","Bra","枕頭","Pillow"],"category":"寢具、襪子及鞋子","classification":"other","instructions":"床單、襪子、鞋子及貼身內衣褲列於不得交付舊衣回收的項目。以一般垃圾清運。","instructions_en":"Keelung excludes sheets, socks, shoes and underwear from textile recycling. Put them with general garbage.","key":"reviewed-excluded-textiles","name":"寢具、襪子及鞋子","name_en":"Bedding, socks and shoes","photos":[],"url":"https://exlaw.klcg.gov.tw/LawContent.aspx?id=GL000659"},
+    {"aliases":["肉類剩料","Meat scraps"],"category":"生肉或內臟","classification":"other","instructions":"生肉與內臟列為一般垃圾，包好交垃圾車。","instructions_en":"The guide excludes raw meat and organs from food waste. Bag them for the garbage truck.","key":"reviewed-meat-raw","name":"生肉或內臟（生肉）","name_en":"Raw meat or organs (Uncooked)","photos":[],"url":"https://exlaw.klcg.gov.tw/LawContent.aspx?id=GL000659"},
+    {"aliases":["肉類剩料","Meat scraps"],"category":"煮熟的剩肉","classification":"other","instructions":"取出骨頭，將熟肉瀝乾交熟廚餘收集。","instructions_en":"Remove bones and drain the cooked meat for cooked-food collection.","key":"reviewed-meat-cooked","name":"煮熟的剩肉（已煮熟）","name_en":"Cooked leftover meat (Cooked)","photos":[],"url":"https://exlaw.klcg.gov.tw/LawContent.aspx?id=GL000659"},
+    {"aliases":["鋁罐","Aluminum drink can","鐵罐頭罐","Steel food can"],"category":"金屬容器及金屬用品","classification":"other","instructions":"清空容器並去除異材質附件，將金屬罐及可回收金屬用品交回收。","instructions_en":"Empty containers, separate non-metal fittings and hand the cans and accepted metal articles to recycling.","key":"reviewed-metal-articles","name":"金屬容器及金屬用品","name_en":"Metal containers and utensils","photos":[],"url":"https://exlaw.klcg.gov.tw/LawContent.aspx?id=GL000659"},
+    {"aliases":["光碟片","Compact disc","手機","Mobile phone","手機充電器","Phone charger"],"category":"電腦設備、手機及配件","classification":"other","instructions":"清除個人資料後，將指引收受的設備與配件分開交回收。","instructions_en":"Erase personal data and hand the accepted equipment and accessories to recycling separately.","key":"reviewed-information-equipment","name":"電腦設備、手機及配件","name_en":"Computers, phones and accessories","photos":[],"url":"https://exlaw.klcg.gov.tw/LawContent.aspx?id=GL000659"},
+    {"aliases":["電冰箱","Refrigerator","洗衣機","Washing machine","冷氣機","Air conditioner","電視機","Television"],"category":"大型家電","classification":"other","instructions":"更換家電時可請販售業者回收，或先聯絡清潔隊安排交付方式，再搬出。","instructions_en":"Arrange take-back with the appliance retailer or ask the cleaning team for collection arrangements before moving it outside.","key":"reviewed-home-appliances","name":"大型家電","name_en":"Large household appliances","photos":[],"url":"https://exlaw.klcg.gov.tw/LawContent.aspx?id=GL000659"},
+    {"aliases":["電風扇","Electric fan"],"category":"小型家電","classification":"other","instructions":"這些家用電器按小家電回收，交資源回收車或指定回收點。","instructions_en":"Hand the appliances to the recycling crew or a designated appliance collection point.","key":"reviewed-small-electrics","name":"小型家電","name_en":"Small electrical appliances","photos":[],"url":"https://exlaw.klcg.gov.tw/LawContent.aspx?id=GL000659"},
+    {"aliases":["廢食用油","Used cooking oil"],"category":"廢食用油","classification":"other","instructions":"將油裝入容器並鎖緊瓶蓋，單獨交資源回收。","instructions_en":"Seal the oil in a container and hand it over separately for recycling.","key":"reviewed-waste-oil","name":"廢食用油","name_en":"Used cooking oil","photos":[],"url":"https://exlaw.klcg.gov.tw/LawContent.aspx?id=GL000659"}
+  ]
+}

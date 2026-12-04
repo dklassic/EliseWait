@@ -319,6 +319,24 @@ function checkServiceDate() {
   if (!disposePicker && !document.hidden && ["home", "guide", "schedule"].includes(state.view) && today() !== renderedToday)
     showDatedView();
 }
+// Only the pickup service and its local weekdays determine whether a published
+// revision interrupts a projected date. New wording or a new citation can keep the same schedule.
+function pickupSchedule(rule) {
+  const service = pickupService(rule);
+  return service && JSON.stringify([service, rule.district || "", rule.village || "", [...(rule.days || [])].sort()]);
+}
+
+function exactCatalogPickup(item, candidates) {
+  if (!candidates.some(row => row.condition?.startsWith("source-")) ||
+      !candidates.every(row => !row.condition || row.catalog && row.condition.startsWith("source-")))
+    return;
+  const [first] = candidates;
+  const schedule = pickupSchedule(first);
+  if (!schedule || !candidates.every(row => row.stream === first.stream && pickupSchedule(row) === schedule)) return;
+  const exact = candidates.filter(row => row.catalog && row.source_name === item.names[zh]);
+  if (exact.length === 1) return exact[0];
+}
+
 function guidePickupLookup(file) {
   const byItem = new Map();
   for (const row of file?.rule || []) {
@@ -329,22 +347,32 @@ function guidePickupLookup(file) {
   return (item, condition = state.item === item.id ? state.condition : "") => {
     const key = item.id + "|" + condition;
     if (cache.has(key)) return cache.get(key);
-    const rows = byItem.get(item.id);
-    const records = rows
-      ? JSON.parse(resolve_rules(JSON.stringify({ ...file, rule: rows }), state.area,
-        item.id, state.date, state.district, state.village, condition))
-      : [];
-    const nextRuleChange = rows?.filter((row) =>
-      (!row.district || !state.district || row.district === state.district) &&
+    const rows = byItem.get(item.id) || [];
+    const input = rows.length && JSON.stringify({ ...file, rule: rows });
+    const resolve = date => {
+      const candidates = input ? JSON.parse(resolve_rules(input, state.area,
+        item.id, date, state.district, state.village, condition)) : [];
+      const preferred = !condition && exactCatalogPickup(item, candidates);
+      return { candidates, records: preferred ? [preferred] : candidates, condition: preferred?.condition || condition };
+    };
+    const resolved = resolve(state.date);
+    const { candidates, records } = resolved;
+    const schedule = records.length === 1 && pickupSchedule(records[0]);
+    const futureDates = rows.filter(row => (!row.district || !state.district || row.district === state.district) &&
       (!row.village || !state.village || row.village === state.village) &&
       (!row.condition || !condition || row.condition === condition))
-      .map((row) => row.effective_from)
-      .filter((date) => date && date > state.date).sort()[0];
+      .map(row => row.effective_from).filter(date => date > state.date);
+    const nextRuleChange = [...new Set(futureDates)].sort().find(date => {
+      if (!schedule) return true;
+      const future = resolve(date);
+      return future.records.length !== 1 || (future.records[0].condition && !future.condition) ||
+        pickupSchedule(future.records[0]) !== schedule;
+    });
     const plan = itemPickupPlan(records, {
       date: state.date, calendar: guide.calendars[state.area], routes: guide.daily_routes?.[state.area],
-      district: state.district, village: state.village, condition, nextRuleChange,
+      district: state.district, village: state.village, condition: resolved.condition, nextRuleChange,
     });
-    const result = { records, plan };
+    const result = { candidates, records, plan };
     cache.set(key, result);
     return result;
   };
@@ -421,6 +449,7 @@ function renderGuide() {
   $("submit").textContent = t("查詢", "Search");
   const catalog = selectedCatalog(city());
   if (!catalog) {
+    $("query").disabled = true;
     $("matches").textContent = t("載入地方分類資料中…", "Loading the municipal item guide…");
     for (const pane of ["answer", "browse", "sort-steps"]) $(pane).replaceChildren();
     return;
@@ -432,12 +461,22 @@ function renderGuide() {
   }
   const incomplete = cityCatalogs.get(state.area)?.failed
     ? `<p role="status">${t("地方目錄暫時無法載入，目前顯示共用詞庫。", "The municipal catalog is unavailable. Showing shared items.")} <button class="light-link" data-retry-catalog="1">${t("重試", "Retry")}</button></p>` : "";
-  if (state.item.startsWith("ntpc-") && state.area !== "new-taipei") {
+  if (state.item.startsWith("ntpc-") && !itemMap.has(state.item) && state.area !== "new-taipei") {
     const link = route("guide", {area: "new-taipei", item: state.item, query: state.query, date: state.date});
     $("answer").innerHTML = `<article class="detail"><h2 tabindex="-1">${t("這筆指引適用於新北市", "This entry covers New Taipei City")}</h2>
       <p>${t("此縣市尚無這個物品的專屬指引。", "Item-specific guidance is unavailable for the selected municipality.")}</p>
       <a href="${esc(link)}">${t("查看新北市指引", "View the New Taipei entry")}</a> · <a href="${url(helpLink())}">${t("查詢當地分類", "Check the local guide")}</a></article>`;
     for (const pane of ["matches", "browse", "sort-steps"]) $(pane).replaceChildren();
+    return;
+  }
+  if (state.item.startsWith("municipal-") && !itemMap.has(state.item)) {
+    const guideUrl = city().item_lookup_url || helpLink();
+    const localSearch = route("guide", { ...context(), query: state.query, item: "", condition: "", step: "" });
+    $("answer").innerHTML = `<article class="detail"><h2 tabindex="-1">${t("此地沒有這筆物品指引", "No local entry for this item")}</h2>
+      <p>${esc(areaName(city()))}</p><a href="${esc(localSearch)}">${t("搜尋此地物品", "Search this area's items")}</a>
+      · <a href="${url(guideUrl)}">${t("查閱當地官方分類指引", "Open the local sorting guide")}</a></article>`;
+    $("matches").innerHTML = incomplete;
+    for (const pane of ["browse", "sort-steps"]) $(pane).replaceChildren();
     return;
   }
   const file = activeGuide.file;
@@ -464,7 +503,7 @@ function renderGuide() {
       const hints = [hit.suggestion && !allSuggestions && t("近似詞", "Possible match"),
         matchedPronunciation(item, hit.term)];
       // A full publisher name can identify which variant the resident already chose.
-      const exactRows = pickup(item).records.filter(row => row.catalog && row.condition &&
+      const exactRows = pickup(item).candidates.filter(row => row.catalog && row.condition &&
         [row.source_name, row.condition_names?.en].some(label => label?.normalize("NFKC").toLowerCase() === typedName));
       const condition = exactRows.length === 1 ? exactRows[0].condition : undefined;
       return listItem(item, pickup, hints.filter(Boolean).join(" · "), condition);
@@ -477,7 +516,10 @@ function renderGuide() {
       ? `<details class="match-chooser"${showAll ? " open" : ""}><summary>${t("其他搜尋結果", "Search matches")}</summary>${grid}${more}</details>`
       : `<div class="section-line"><h2>${resultTitle}</h2><button class="light-link" data-clear="1">${t("清除", "Clear")}</button></div>${grid}${more}${showSteps ? "" : start}`;
   }
-  $("matches").innerHTML = incomplete + matches;
+  const lookup = city().item_lookup_url;
+  const official = lookup && !selected && !state.step
+    ? `<p><a class="light-link" href="${url(lookup)}">${t("竹縣回收凍好查（LINE）", "Hsinchu County item lookup on LINE")} ↗</a></p>` : "";
+  $("matches").innerHTML = incomplete + matches + official;
   renderAnswer(pickup);
   $("sort-steps").innerHTML = showSteps
     ? sortingGuide(city(), guide.sorting_guides[state.area], stepUrl, helpLink(), guide.sorting_help,
@@ -576,11 +618,14 @@ function referencePhotos(item, rule) {
   const name = state.lang === "en" && item.names.en !== sourceName ? `${item.names.en} (${sourceName})` : sourceName;
   return `<section class="reference-photos" aria-label="${t("市府參考照片", "City reference photos")}">${rule.photos.map((photo, index) => {
     const number = rule.photos.length > 1 ? " " + (index + 1) : "";
-    const label = t("查看市府參考照片", "Open city reference photo") + number;
+    const label = (photo.source_page ? t("查看官方圖文指引", "View the illustrated municipal guide")
+      : t("查看市府參考照片", "Open city reference photo")) + number;
     const alt = t(`${name}的市府參考照片`, `City reference photo of ${name}`) + number;
-    const thumbnail = photo.thumbnail ? `<img src="${esc(photo.thumbnail)}" loading="lazy" decoding="async" alt="${esc(alt)}">` : "";
+    const inline = photo.thumbnail || (photo.inline && photo.url);
+    const thumbnail = inline ? `<img src="${esc(inline)}" loading="lazy" decoding="async" alt="${esc(alt)}">` : "";
     return `<figure>${thumbnail}<figcaption><a href="${url(photo.url)}" aria-label="${esc(label + " · " + name)}">${esc(label)} ↗</a></figcaption></figure>`;
-  }).join("")}<small>${t("照片由新北市政府環境保護局提供", "Photos from the New Taipei City Environmental Protection Department")}</small></section>`;
+  }).join("")}<small>${esc(state.area === "new-taipei" ? t("照片由新北市政府環境保護局提供", "Photos from the New Taipei City Environmental Protection Department")
+    : t(city().name_zh + "環保局圖文資料", "Reference images from " + city().name_en + " environmental authorities"))}</small></section>`;
 }
 
 function renderAnswer(pickup) {
@@ -665,6 +710,8 @@ function renderAnswer(pickup) {
     }
     verdict = `<p><span class="badge">${ruleVerdict(r)}</span></p><p class="disposal-instruction">${wasteText(local(r.instructions))}</p>`;
     content = `<p class="verdict-basis">${reason}</p>`;
+    if (state.lang === "en" && r.source_language_note)
+      content += `<p class="source-instructions" lang="zh-Hant-TW">${wasteText(r.instructions[zh])}</p>`;
     if (r.source_name && r.source_name !== item.names[zh]) content += `<p>${t("市府品名", "City entry")} · <span lang="zh-Hant-TW">${esc(r.source_name)}</span></p>`;
     if (plan.steps) content += handoffSteps(item, plan.steps, r.days);
     const localGuide = helpLink();
@@ -679,7 +726,7 @@ function renderAnswer(pickup) {
     content += choice ? renderTags("guide", choice.tags?.filter(tag => !matched.includes(tag) && !shared.includes(tag))) : renderTags("rule", r.tags);
     if ((national || r.action_kind === "consult") && localGuide !== r.source_url && !sourceLinks.some(link => link.url === localGuide))
       content += `<p><a href="${url(localGuide)}">${esc(areaName(city()))} · ${t("當地分類指引", "Local sorting guide")}</a></p>`;
-    if (r.stream === "check" && !r.official_status) {
+    if (r.stream === "check" && !r.official_status && !r.official_category) {
       const help = guide.sorting_help;
       content += `<p><a href="tel:${esc(help.phone.replaceAll("-", ""))}">${wasteText(t("資源回收諮詢專線", "Recycling helpline"))} · ${esc(help.phone)}</a> <a class="meta" href="${url(help.source_url)}">${t("專線來源", "Helpline source")}</a></p>`;
     }
@@ -711,7 +758,7 @@ function renderAnswer(pickup) {
   const editUrl = guide.repository
     ? "https://github.com/" + guide.repository + "/edit/HEAD/" + sourcePath
     : "./" + sourcePath;
-  if (!item.id.startsWith("ntpc-"))
+  if (!item.id.startsWith("ntpc-") && !item.id.startsWith("municipal-"))
     content += `<a class="meta" href="${esc(editUrl)}">${guide.repository ? t("改善這筆資料", "Edit this item") : t("查看詞條原始資料", "View dictionary entry")}</a>`;
   $("answer").innerHTML =
     `<article class="detail"><div class="row"><span class="smallcap">${icon("pin")} ${esc(areaName(city()))}</span><button data-close="1" aria-label="${t("關閉詳情", "Close details")}">×</button></div><h2 tabindex="-1">${wasteText(local(item.names))}</h2><small>${wasteText(item.names[t("en", zh)])}</small>${content}</article>`;

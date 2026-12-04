@@ -13,7 +13,7 @@ import time
 import tempfile
 from urllib.error import HTTPError, URLError
 from urllib.parse import quote, urlsplit
-from urllib.request import HTTPRedirectHandler, Request, build_opener
+from urllib.request import HTTPRedirectHandler, HTTPSHandler, Request, build_opener
 from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -112,12 +112,12 @@ def retry_delay(error):
     return 1 if isinstance(cause, (TimeoutError, ConnectionError, IncompleteRead)) else None
 
 
-def download(url, hosts, limit=32 << 20):
+def download(url, hosts, limit=32 << 20, *, ssl_context=None):
     class PublisherRedirect(HTTPRedirectHandler):
         def redirect_request(self, request, fp, code, msg, headers, newurl):
             return super().redirect_request(request, fp, code, msg, headers, checked_url(newurl, hosts))
 
-    opener = build_opener(PublisherRedirect())
+    opener = build_opener(PublisherRedirect(), HTTPSHandler(context=ssl_context))
     request = Request(checked_url(url, hosts), headers={"User-Agent": "EliseWait-weekly-data/1.0",
                                                         "Accept": "*/*"})
     for attempt in range(2):

@@ -1,0 +1,35 @@
+{
+  "行李箱": {
+    "item_id": "suitcase",
+    "aliases": [
+      "旅行箱"
+    ]
+  },
+  "廢食用油（回鍋油、過期食用油）": {
+    "item_id": "cooking-oil",
+    "aliases": [
+      "廢食用油",
+      "回鍋油",
+      "過期食用油"
+    ]
+  },
+  "蓮蓬頭": {
+    "also_ids": [
+      "plastic-showerhead"
+    ]
+  },
+  "廢機油、廢潤滑油": {
+    "item_id": "ntpc-used-lubricating-or-motor-oil",
+    "aliases": [
+      "廢機油",
+      "廢潤滑油"
+    ]
+  },
+  "省電燈泡、螺旋日光燈管": {
+    "item_id": "compact-fluorescent",
+    "aliases": [
+      "省電燈泡",
+      "螺旋日光燈管"
+    ]
+  }
+}

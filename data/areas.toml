@@ -352,7 +352,7 @@ clothing_bins_source = "hsinchu-city-clothing-bins"
 clothing_bins_url = "https://hccepb.ihc-recycle.com.tw/clothing_drop_boxes"
 name_en = "Hsinchu City"
 name_zh = "新竹市"
-guide_url = "https://www.hccepb.gov.tw/service/file/FileDownload/20250505165001-1.pdf"
+guide_url = "https://www.hccepb.gov.tw/service-03-detail.php?Fid=1306"
 tracker_url = "https://7966.hccg.gov.tw/WEB/index.html"
 evidence_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=ROUTELINK&p=2"
 rules = true

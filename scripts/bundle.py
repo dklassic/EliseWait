@@ -18,6 +18,7 @@ from cleanbus_routes import route_pages
 from bundle_validation import bilingual_text, https_link, validate_calendar
 from source_records import source_records, taiwan_date
 from new_taipei_catalog import build_overlay
+from municipal_item_catalog import build_municipal_overlay, load, name_index, safe_source
 from street_shapes import bundle_shapes
 from ministry_stop_cards import attach_cards, load_card_edition
 from ministry_route_weekdays import attach_weekdays, load_weekday_tables
@@ -552,6 +553,28 @@ item_source["license"] = sources["reuse"]["new_taipei_editorial"]["license"]
 item_source["license_url"] = sources["reuse"]["new_taipei_editorial"]["terms"]
 subprocess.run(["cargo", "run", "--quiet", "--locked", "-p", "trash-data", "--", "validate-city-items",
                 stage / "data/search.json", stage / ntpc_area["item_catalog"]], check=True)
+known_items = {item["id"]: item for item in [*base_items, *municipal_items["items"]]}
+known_names = name_index(known_items.values())
+municipal_dates = load(Path("data/weekly/municipal-item-dates.json"), {})
+inline_checks = load(Path("data/weekly/municipal-photo-display.json"), {})
+area_by_id = {area["id"]: area for area in areas}
+catalog_paths = []
+for code, area in sorted(area_by_id.items()):
+    if code == "new-taipei":
+        continue
+    source_data = load(Path("data/municipal-items") / (code + ".json"))
+    if isinstance(source_data, dict) and source_data.get("lookup_url"):
+        if not safe_source(source_data["lookup_url"]):
+            raise ValueError(f"Invalid official item lookup for {code}")
+        area["item_lookup_url"] = source_data["lookup_url"]
+    overlay = build_municipal_overlay(Path("."), area, known_items, known_names, municipal_dates, inline_checks)
+    area["item_catalog"] = f"data/{area['id']}-items.json"
+    path = stage / area["item_catalog"]
+    write(path, overlay)
+    catalog_paths.append(path)
+if catalog_paths:
+    subprocess.run(["cargo", "run", "--quiet", "--locked", "-p", "trash-data", "--", "validate-city-items",
+                    stage / "data/search.json", *catalog_paths], check=True)
 write(stage / "data/guide.json", {
     "areas": areas,
     "source_records": records,

@@ -1,0 +1,302 @@
+{
+  "為複合材質，無法回收，請交付清潔隊垃圾車。": {
+    "handoff": "general",
+    "instructions_en": "This mixed material cannot be recycled. Give it to the garbage truck."
+  },
+  "請交付清潔隊垃圾車。": {
+    "handoff": "general",
+    "instructions_en": "Give this item to the garbage truck."
+  },
+  "不可回收，請交付清潔隊垃圾車。": {
+    "handoff": "general",
+    "instructions_en": "This item cannot be recycled. Give it to the garbage truck."
+  },
+  "手推車輪胎為實心胎，非可再利用材質，不可回收，請交付清潔隊垃圾車。": {
+    "handoff": "general"
+  },
+  "請交給清潔隊垃圾車。": {
+    "handoff": "general",
+    "instructions_en": "Give this item to the garbage truck."
+  },
+  "壞掉的雞蛋，請交給清潔隊垃圾車。": {
+    "handoff": "general"
+  },
+  "花卉及花卉下腳料，請交給清潔隊垃圾車。": {
+    "handoff": "general"
+  },
+  "地瓜藤、葡萄藤、玉米心、甘蔗其外皮…等，請交給清潔隊垃圾車。": {
+    "handoff": "general"
+  },
+  "請交給清潔隊垃圾車。 因屬長纖維，較容易使機器故障。": {
+    "handoff": "general"
+  },
+  "1.直接丟棄可能引發危險，應待其完全冷卻後再處理。 2.請交給清潔隊垃圾車。": {
+    "handoff": "general",
+    "instructions_en": "Let the incense ash and remnants cool completely before handing them to the garbage truck."
+  },
+  "1.焚燒後的紙錢灰燼，應待完全熄滅並淋濕後，再打包丟入垃圾車。 2.請交給清潔隊垃圾車。": {
+    "handoff": "general",
+    "instructions_en": "Let the ashes go cold, wet them, then bag them for the garbage truck."
+  },
+  "請先行將竹籤彎折，並以廢紙妥善包好後，交付清潔隊垃圾車。": {
+    "handoff": "general",
+    "instructions_en": "Bend the skewer and wrap it in waste paper before handing it to the garbage truck."
+  },
+  "1.請泡水後再丟棄，以確保安全。 2.若有大量火柴，建議先用厚紙板等包覆，避免刺傷清潔人員。 3.請交給清潔隊垃圾車。": {
+    "handoff": "general",
+    "instructions_en": "Soak matches before disposal. Wrap large quantities in thick cardboard and give them to the garbage truck."
+  },
+  "複合材質無法回收再利用，請交給清潔隊垃圾車。": {
+    "handoff": "general"
+  },
+  "請確實熄滅後集中交給清潔隊垃圾車。": {
+    "handoff": "general"
+  },
+  "熱感應紙類無法回收再利用，請交給清潔隊垃圾車。": {
+    "handoff": "general"
+  },
+  "如手搖飲料杯封膜等，請從杯身移除後，交付清潔隊垃圾車。": {
+    "handoff": "general"
+  },
+  "請交付清潔隊資源回收車。": {
+    "handoff": "recycling",
+    "instructions_en": "Give this item to the recycling truck."
+  },
+  "1.未破損：請放入原產品包裝、塑膠殼合上，或用夾鏈袋、密閉容器完整封存。 2.已破損：請用硬紙板或空針筒小心收集水銀，放入加蓋的密閉容器中，並以膠帶完全密封。 3.請於包裝上標示內容物，單獨告知並交付清潔隊資源回收車。": {
+    "handoff": "recycling",
+    "instructions_en": "Seal an intact thermometer in protective packaging. Follow the county’s separate instructions for damaged thermometers. Label the sealed package and tell the recycling crew what it contains."
+  },
+  "請用報紙包覆並寫上警語，交付清潔隊資源回收車。": {
+    "handoff": "recycling",
+    "instructions_en": "Wrap the sharp item in newspaper, add a warning and hand it to the recycling crew."
+  },
+  "為廢紙類，請交付清潔隊資源回收車。": {
+    "handoff": "recycling"
+  },
+  "請先以清水沖洗後倒出清洗液，如此重複清洗3次（清洗液可再噴灑於農地），晾乾後拴緊瓶蓋，單獨打包交付清潔隊資源回收車。": {
+    "handoff": "recycling",
+    "instructions_en": "Triple-rinse the container, let it dry and cap it, then bag it separately for the recycling truck. Follow the county’s directions for the rinse water."
+  },
+  "為防止廢酸液溢出，請保持廢鉛蓄電池頂部朝上、以防水包裝包覆，並於包裝上註明，交付清潔隊資源回收車。": {
+    "handoff": "recycling",
+    "instructions_en": "Keep the battery upright. Use waterproof packaging, label the contents and hand it to the recycling truck."
+  },
+  "1.乾電池、筒型鹼錳電池、鈕釦型電池、鋰電池、錳鋅電池、鎳氫電池、鎳鎘電池、鹼性電池、充電電池及行動電源等。 2.為避免壓縮時產生爆炸，請單獨打包並註明內容物後，交付清潔隊資源回收車。": {
+    "handoff": "recycling",
+    "instructions_en": "Package and label the batteries separately and hand them to the recycling crew."
+  },
+  "PLA聚乳酸、植物纖維、生質塑膠製成之餐具、飲料杯等容器，請交付清潔隊資源回收車。": {
+    "handoff": "recycling"
+  },
+  "包括PET、PS發泡、PS未發泡、PVC、PE、PP等材質，請交付清潔隊資源回收車。": {
+    "handoff": "recycling"
+  },
+  "廢紙容器類，請簡易清潔與壓扁後，交付清潔隊資源回收車。 *注意事項：紙容器與紙類分開回收。": {
+    "handoff": "recycling",
+    "instructions_en": "Clean and flatten paper containers for the recycling truck. Keep them separate from ordinary paper."
+  },
+  "請簡易清潔後交付清潔隊資源回收車。": {
+    "handoff": "recycling",
+    "instructions_en": "Rinse the container before handing it to the recycling truck."
+  },
+  "請取出電池後，交付清潔隊資源回收車。": {
+    "handoff": "recycling",
+    "instructions_en": "Remove the battery before handing the remote to the recycling truck."
+  },
+  "不可將高壓容器丟棄垃圾車受擠壓會產生爆炸。請妥善分類交付資源回收車。": {
+    "handoff": "recycling",
+    "instructions_en": "Hand the pressurized container to the recycling crew. Keep it out of the garbage truck compactor."
+  },
+  "可簡單擦拭後交付清潔隊資源回收車。": {
+    "handoff": "recycling"
+  },
+  "廢紙容器類，請簡易清潔與壓扁後，請交付清潔隊資源回收車。 *注意事項：紙容器與紙類分開回收。": {
+    "handoff": "recycling"
+  },
+  "請交給清潔隊資源回收車。": {
+    "handoff": "recycling"
+  },
+  "請去除膠帶、木材、鐵釘及非保麗龍材質包材，交付清潔隊資源回收車。": {
+    "handoff": "recycling"
+  },
+  "請洽當地清潔隊約定收運時間地點。": {
+    "handoff": "bulky",
+    "instructions_en": "Contact the local cleaning team to arrange a collection time and place."
+  },
+  "請電洽清潔隊約定收運時間地點。": {
+    "handoff": "bulky",
+    "instructions_en": "Call the local cleaning team to arrange a collection time and place."
+  },
+  "1.烹飪後的蔬菜。 2.請交給清潔隊垃圾車藍色熟廚餘桶。": {
+    "handoff": "food",
+    "instructions_en": "Put these cooked vegetables in the blue cooked-food bin on the garbage truck."
+  },
+  "請交給清潔隊垃圾車藍色熟廚餘桶。": {
+    "handoff": "food",
+    "instructions_en": "Use the blue cooked-food bin on the garbage truck."
+  },
+  "烤焦的肉、海鮮、筍類請交給清潔隊垃圾車藍色熟廚餘桶。": {
+    "handoff": "food"
+  },
+  "1.果醬等各式調味料(不包含外包裝)。 2.請交給清潔隊垃圾車藍色熟廚餘桶。": {
+    "handoff": "food"
+  },
+  "1.奶粉等各式粉末狀可食用品，如：鬆餅粉、麵粉、太白粉、蕃薯粉、麵包粉、糖、抹茶粉、可可亞粉等(不包含外包裝)。 2.請交給清潔隊垃圾車藍色熟廚餘桶。": {
+    "handoff": "food"
+  },
+  "1.各式餅乾、糖果、巧克力、堅果等(不包含外包裝、口香糖)。 2.請交給清潔隊垃圾車藍色熟廚餘桶。": {
+    "handoff": "food"
+  },
+  "1.豆乾、豆腐、豆花、豆渣及各類豆類產品如咖啡豆等(不包含外包裝)。 2.請交給清潔隊垃圾車藍色熟廚餘桶。": {
+    "handoff": "food"
+  },
+  "1.麵條、麵包及各式麵粉製品如：土司、蛋糕等(不包含外包裝)。 2..請交給清潔隊垃圾車藍色熟廚餘桶。": {
+    "handoff": "food"
+  },
+  "1.各類米糧、白飯、麥片及各類米製品如白米、五穀米、糙米、薏仁、稀飯、八寶粥等(不包含塑膠袋(膜)及餐具等)。 2.請交給清潔隊垃圾車藍色熟廚餘桶。": {
+    "handoff": "food"
+  },
+  "請交給清潔隊垃圾車綠色生廚餘桶(堆肥用)。": {
+    "handoff": "food",
+    "instructions_en": "Use the green raw-food-scrap bin on the garbage truck for composting."
+  },
+  "1.不包含：茶包袋、袋飾及棉線等外包裝。 2.請交給清潔隊垃圾車綠色生廚餘桶(堆肥用)。": {
+    "handoff": "food",
+    "instructions_en": "Remove bags, strings and other packaging. Use the green raw-food-scrap bin on the garbage truck for composting."
+  },
+  "1.葉菜類、根莖菜類、花果菜類。不包含藤類及木質類：葡萄藤、玉米心；長纖維類：玉米(或葉)、粽葉、筍類外殼、裝飾品等外包裝。 2.請交給清潔隊垃圾車綠色生廚餘桶(堆肥用)。": {
+    "handoff": "food"
+  },
+  "1.整顆水果、果皮。不包含：整顆榴槤、椰子等或其外殼，裝飾品等外包裝。 2.請交給清潔隊垃圾車綠色生廚餘桶(堆肥用)。": {
+    "handoff": "food"
+  },
+  "1.田尾鄉列為生廚餘，惟外層包裝為一般垃圾，請分開後再丟棄。 2.其餘鄉鎮市民眾請交給清潔隊垃圾車。": {
+    "instructions_en": "Tianwei classifies the tea as raw food scraps and the wrapper as ordinary waste. Other townships use the garbage truck."
+  },
+  "1.本項田尾鄉列為生廚餘。 2.其餘鄉鎮市請交給清潔隊垃圾車。": {
+    "instructions_en": "Tianwei classifies eggshells as raw food scraps. Other townships use the garbage truck."
+  },
+  "1.本項埔心鄉列為資源回收物，請交付清潔隊資源回收車。 2.其餘鄉鎮市請交給清潔隊垃圾車。": {
+    "instructions_en": "Puxin collects this item on the recycling truck. Other townships use the garbage truck."
+  },
+  "1.本項田尾鄉列為資源回收物，請交付清潔隊資源回收車。 2.餘者請交給清潔隊垃圾車。": {
+    "instructions_en": "Tianwei collects this item on the recycling truck. Other townships use the garbage truck."
+  },
+  "1.本項田尾鄉列為資源回收物，請交付清潔隊資源回收車。 2.其餘鄉鎮市民眾請交給清潔隊垃圾車。": {
+    "instructions_en": "Tianwei collects this item on the recycling truck. Other townships use the garbage truck."
+  },
+  "1.複合材質無法回收再利用，請交給清潔隊垃圾車。 2.近年較多廠商將手機保護殼回收再製，可詢問原販售業者是否協助回收。": {
+    "instructions_en": "The county directs this mixed material to the garbage truck. You can also ask the original retailer whether it accepts cases for recycling."
+  },
+  "1.依「一般廢棄物清除處理方式」公告，若為民眾家戶產生之廢潤滑油，應交由機車行、汽車維修廠、加油站等設置之「廢潤滑油回收站」進行回收，可參考「廢潤滑油回收站點資訊.ods」。 2.若為事業單位產生之廢潤滑油，需依法自行委託合法清除機構清理。": {
+    "instructions_en": "Take household used lubricating oil to designated collection points at motorcycle shops, vehicle repair shops or service stations. Businesses must use a licensed contractor."
+  },
+  "1.若瓶身有「退瓶費」標示，請優先交付超商或大賣場逆向回收管道。 2.若瓶身無「退瓶費」標示，請單獨包裝後，交付清潔隊資源回收車。": {
+    "instructions_en": "Return bottles bearing a deposit mark through supermarkets or convenience stores first. For an unmarked bottle, wrap it separately and hand it to the recycling truck."
+  },
+  "帳單信封請先將薄塑膠膜拆下丟一般垃圾，再交付清潔隊資源回收車。": {
+    "instructions_en": "Remove any thin plastic window and discard it as ordinary waste. Hand the paper envelope to the recycling truck."
+  },
+  "請將紗網拆除後，紗網交付清潔隊垃圾車，窗框交付清潔隊資源回收車。": {
+    "instructions_en": "Remove the screen and give it to the garbage truck. Give the frame to the recycling truck."
+  },
+  "請優先洽詢原購買廠商協助逆向回收，或洽詢當地清潔隊詢問收運方式。": {
+    "instructions_en": "Ask the original vendor about take-back first, or contact the local cleaning team about collection."
+  },
+  "請洽詢清潔隊收運方式。": {
+    "instructions_en": "Contact the local cleaning team to confirm how it accepts this item."
+  },
+  "1.汰舊換新：購買新機時，交由販售業者回收舊機。 2.僅汰換舊機：至「我要回收」官網查詢回收商並電洽，或電洽清潔隊詢問。": {
+    "instructions_en": "When buying a replacement, ask the retailer to take back the old appliance. Otherwise use the official recycler lookup or call the cleaning team."
+  },
+  "1.汰舊換新：購買新機時，交由販售業者回收舊機。 2.僅汰換舊機：至「我要回收」官網查詢回收商並電洽，或電洽清潔隊詢問（僅收非營業用之家用冰箱）。": {
+    "instructions_en": "Ask the retailer about take-back when buying a replacement. Otherwise consult the official recycler lookup or the cleaning team and confirm its household-appliance limit."
+  },
+  "請交付清潔隊資源回收車，或可詢問交付電信業者。": {
+    "instructions_en": "Give the box to the recycling truck or ask the telecommunications provider about take-back."
+  },
+  "1.本項線西鄉、秀水鄉列為一般垃圾，請交付清潔隊垃圾車。 2.請交付清潔隊資源回收車。": {
+    "instructions_en": "Xianxi and Xiushui list electric blankets as ordinary garbage. The county also lists the recycling truck."
+  },
+  "1.鹿港鎮、田中鎮、芬園鄉、大村鄉、竹塘鄉請交付給清潔隊垃圾車。 2.埤頭鄉：蓮蓬頭請交付給清潔隊回收車、管線請交付給清潔隊垃圾車。 3.其餘鄉鎮市民眾請交付清潔隊資源回收車。": {
+    "instructions_en": "Lukang, Tianzhong, Fenyuan, Dacun and Zhutang use the garbage truck. In Pitou, recycle the head and give the hose to the garbage truck. Other townships use the recycling truck."
+  },
+  "1.員林市：乾淨請交付回收車、不乾淨請交付垃圾車。 2.芬園鄉：請交付清潔隊垃圾車。 3.其餘鄉鎮市民眾請交付清潔隊資源回收車": {
+    "instructions_en": "In Yuanlin, clean bottles go to recycling and dirty ones to garbage. Fenyuan uses garbage. Other townships use the recycling truck."
+  },
+  "如有回收標章，請交付清潔隊資源回收車。": {
+    "instructions_en": "Give the packaging to the recycling truck if it carries a recycling mark."
+  },
+  "如有標示回收標章，請交付清潔隊資源回收車。": {
+    "instructions_en": "Give it to the recycling truck if it carries a recycling mark."
+  },
+  "僅限乾淨、無味、無髒污、殘膠方可回收，請交付清潔隊資源回收車。": {
+    "instructions_en": "Only clean, odor-free foam without dirt or adhesive residue qualifies for the recycling truck."
+  },
+  "1.若少量，請將廢油傾倒在不要的布（衣物）或報紙上，充分吸附後，交付清潔隊垃圾車。 2.若有大量需處理，田尾鄉、溪州鄉、埔心鄉、北斗鎮、福興鄉、花壇鄉、芬園鄉、二水鄉、社頭鄉、溪湖鎮、大城鄉、員林市、埔鹽鄉，請將油品保持原瓶密封，或單獨包裝，避免洩漏。交付清潔隊資源回收車。 3.其餘鄉鎮市請逆向回收或交付機車行、汽車維修廠或加油站設置的回收點。 4.外包裝則依材質，交付清潔隊資源回收車或垃圾車。": {
+    "instructions_en": "The route depends on quantity and township. Follow the county’s instructions for small amounts, larger amounts and empty packaging."
+  },
+  "1.請優先搜尋二手再利用帆布之管道。 2.溪州鄉請交付清潔隊資源回收車，其餘鄉鎮市民眾請交付清潔隊垃圾車，若量較大請洽各鄉鎮市清潔隊。": {
+    "instructions_en": "Look for canvas reuse first. Xizhou uses the recycling truck and other townships the garbage truck. Ask the local team about large amounts."
+  },
+  "1.本項溪州鄉、線西鄉、花壇鄉、二水鄉、社頭鄉、芳苑鄉、溪湖鎮、員林市、伸港鄉列為一般垃圾，請交付清潔隊垃圾車，其餘鄉鎮市民眾請交付清潔隊資源回收車。 2.若可自行拆卸塑膠部分，塑膠請交付清潔隊垃圾車，金屬請交付清潔隊資源回收車。": {
+    "instructions_en": "The whole wiper’s route varies by township. If you can separate it, give the plastic to the garbage truck and the metal to the recycling truck."
+  },
+  "1.「不包含貼身內衣褲、棉被枕頭、鞋子、帽子、包包、抹布及髒汙破損之衣物」。 2.完整洗淨、晾乾後的乾淨衣物，請以袋子包裝好，優先投入舊衣回收箱。 3.若無舊衣回收箱，可交付清潔隊資源回收車。": {
+    "instructions_en": "Wash, dry and bag usable clothing. Use a clothing bin first, or the recycling truck if no bin is available. The county lists exclusions."
+  },
+  "1.食品加工、餐飲烹煮後產生之各類動、植物性油脂，請用容器（有蓋的寶特瓶）裝妥、密封，瓶外註明廢食用油。 2.秀水鄉請交付垃圾車隨車人員，溪州鄉、永靖鄉請交付垃圾車熟廚餘，其餘鄉鎮市民眾請交付清潔隊資源回收車。": {
+    "instructions_en": "Seal used cooking oil in a labeled, capped container. Hand it to garbage-truck staff in Xiushui, to cooked-food collection in Xizhou and Yongjing, and to the recycling truck in other townships."
+  },
+  "1.請以報紙或厚紙板將鏡面妥善包裹。 2.田尾鄉、二林鎮、北斗鎮、二水鄉、埔鹽鄉，請交付清潔隊資源回收車，其餘鄉鎮市民眾請交付清潔隊垃圾車。": {
+    "instructions_en": "Wrap the mirror in newspaper or thick cardboard. The collecting truck depends on the township."
+  },
+  "1.汽車輪胎與機具輪胎為事業廢棄物，請自行委託合法的清除處理業者清運處理。 2.由家戶產生之廢機車輪胎，請洽詢清潔隊收運方式。": {
+    "instructions_en": "Ask the cleaning team how it collects household motorcycle tires. Commercial vehicle and machinery tires require a licensed contractor."
+  },
+  "1.請優先交由生產或販賣業者逆向回收。 2.花壇鄉、永靖鄉、秀水鄉、田中鎮、彰化市、芬園鄉不收運，其餘鄉鎮市民眾請電洽清潔隊詢問，清潔隊僅限收家戶產生之滅火器。": {
+    "instructions_en": "Ask the producer or seller about take-back first. Six named townships decline collection. Elsewhere, contact the cleaning team about household extinguishers."
+  },
+  "1.車牌無「-」，請優先至「我要回收」官網查詢合格之回收商並電洽。 2.員林市、福興鄉、鹿港鎮、花壇鄉、永靖鄉、秀水鄉、田中鎮、彰化市、竹塘鄉不收運，其餘鄉鎮市民眾請電洽清潔隊詢問。": {
+    "instructions_en": "Use the official recycler lookup first for a vehicle with a plate without a hyphen. Nine named townships decline collection. Elsewhere, contact the cleaning team."
+  },
+  "1.請優先於「車輛回收服務一站通」官網申請廢車回收報廢。 2.至「我要回收」官網查詢回收商並電洽。 3.員林市、福興鄉、鹿港鎮、花壇鄉、永靖鄉、秀水鄉、田中鎮、彰化市、竹塘鄉不收運，其餘鄉鎮市民眾請電洽清潔隊詢問。": {
+    "instructions_en": "Use the official vehicle scrapping service or the authorized recycler lookup. Nine named townships decline collection. Elsewhere, contact the cleaning team."
+  },
+  "1.本項大城鄉列為一般垃圾，請交付清潔隊垃圾車，其餘鄉鎮市民眾請交付清潔隊資源回收車。 2.若可自行拆卸傘布，傘布請交付清潔隊垃圾車，金屬傘架交付清潔隊資源回收車。": {
+    "instructions_en": "Dacheng uses the garbage truck for an intact umbrella. Other townships use the recycling truck. If separated, the fabric goes to garbage and the metal frame to recycling."
+  },
+  "1.本項田尾鄉、埔鹽鄉列為資源回收物，請交付清潔隊資源回收車。 2.其餘鄉鎮市民眾請交給清潔隊垃圾車。 *注意事項：請裁切至100公分以下。": {
+    "instructions_en": "Cut the hose into lengths under 100 cm. Tianwei and Puyan use the recycling truck. Other townships use the garbage truck."
+  },
+  "1.本項員林市、北斗鎮、溪湖鎮、溪州鄉、埔心鄉列為資源回收物，請交付清潔隊資源回收車。 2.打火機雖為一般垃圾，但受垃圾車擠壓容易產生爆炸風險，要丟棄時請確認是否排空或打包交付清潔隊員": {
+    "instructions_en": "Five named townships accept lighters on the recycling truck. Follow the county’s instructions on emptying or packaging and hand them directly to the crew."
+  },
+  "本項目為試辦回收項目(鼓勵性質)，僅有布面原料可回收，請洽各鄉鎮市清潔隊詢問排出規定。": {
+    "instructions_en": "This is a trial for fabric-covered items. Contact the local cleaning team about acceptance."
+  },
+  "包含馬桶、洗臉盆、陶瓷馬克杯、陶瓷類餐具等。 注意事項：如家戶產出，請洽當地清潔隊詢問排出方式。": {
+    "instructions_en": "For household ceramics, including toilets, basins, mugs or tableware, ask the local cleaning team how to hand them over."
+  },
+  "1.本項田尾鄉、埔心鄉、北斗鎮等4鄉鎮市列為資源回收物，請交付清潔隊資源回收車。 2.建議可逆向回收，交由生產或販賣業者。 3.若無逆向回收管道，其餘鄉鎮市請交給清潔隊垃圾車。": {
+    "instructions_en": "The source names Tianwei, Puxin and Beidou for truck recycling but calls them four townships. It also suggests manufacturer or seller take-back. Confirm locally if your township is unclear."
+  },
+  "1.本項員林市、和美鎮、北斗鎮、二林鎮、埔心鄉、田尾鄉、芳苑鄉、埤頭鄉等8鄉鎮市列為資源回收物，請交付清潔隊資源回收車。 2.其餘鄉鎮市民眾，請交給清潔隊垃圾車。": {
+    "instructions_en": "Yuanlin, Hemei, Beidou, Erlin, Puxin, Tianwei, Fangyuan and Pitou use the recycling truck. The other 18 townships use the garbage truck."
+  },
+  "1.彰化市：燈帽直徑2.6 公分以上之白熾燈泡請交付清潔隊資源回收車；燈帽直徑2.6 公分以下之白熾燈泡請交付清潔隊垃圾車。 2.鹿港鎮、福興鄉、芬園鄉、大村鄉、埔鹽鄉、二林鎮請交給清潔隊垃圾車。 3.其餘鄉鎮市民眾請交給資源回收車。": {
+    "instructions_en": "Changhua City distinguishes incandescent bulbs by cap diameter. The source gives overlapping thresholds at exactly 2.6 cm. The collecting truck also varies by township."
+  },
+  "1.本項田尾鄉列為資源回收物，請交付清潔隊資源回收車。 2.本項埔心鄉不論材質，請交給清潔隊垃圾車。 3.其餘鄉鎮市請洽詢清潔隊。": {
+    "instructions_en": "Tianwei uses the recycling truck, Puxin uses the garbage truck regardless of material, and other townships direct residents to their cleaning team."
+  },
+  "1.罐頭外包裝(鐵鋁罐、玻璃罐)請交付資源回收車。 2.罐頭內容物，請交給清潔隊垃圾車藍色熟廚餘桶。": {
+    "instructions_en": "Hand the metal or glass container to the recycling truck. Its food contents go in the blue cooked-food bin on the garbage truck."
+  },
+  "為預防非洲豬瘟或其他病毒，從豬瘟疫區國家輸入的月餅為一般垃圾。": {
+    "instructions_en": "Mooncakes imported from an African swine fever affected country are ordinary waste under the county’s guidance."
+  },
+  "1.煮熟雞、鴨、魚、牛、羊、豬等(含內臟)，不包含外包裝及動物海鮮類：骨頭、魚刺…等。 2.預防非洲豬瘟，「未烹煮肉類(含內臟)等」請丟垃圾車(將依中央防疫應變中心滾動調整)。 3.請交給清潔隊垃圾車藍色熟廚餘桶。": {
+    "instructions_en": "The county distinguishes cooked meat from uncooked meat and offal. Follow the listed disease-prevention guidance and exclude packaging and bones."
+  }
+}

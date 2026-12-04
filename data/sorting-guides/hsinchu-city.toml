@@ -1,13 +1,13 @@
 area = "hsinchu-city"
-reviewed = 2026-12-03
+reviewed = 2026-12-04
 verdicts_from = 2026-12-03
-complete_conditions = ["glass-aquarium"]
+complete_conditions = ["glass-aquarium", "raincoat"]
 
 [[choice]]
 id = "paper"
 tags = ["paper"]
 label = { zh-Hant-TW = "紙張、紙容器或衛生紙", en = "Paper, a lined carton or used tissue" }
-source_url = "https://www.hccepb.gov.tw/service/file/FileDownload/20250505165001-1.pdf"
+source_url = "https://www.hccepb.gov.tw/service-03-detail.php?Fid=1306"
 
 [[choice]]
 id = "plain-paper"
@@ -15,7 +15,7 @@ tags = ["paper", "plain-paper", "printed-material"]
 parent = "paper"
 label = { zh-Hant-TW = "乾淨報紙、辦公用紙或紙箱", en = "Clean newspaper, office paper or a box" }
 guidance = { zh-Hant-TW = "取下膠帶、塑膠封面與其他非紙配件，將乾淨紙張或壓平紙箱交回收車。", en = "Remove tape, plastic covers and non-paper parts. Give the clean paper or flattened box to the recycling crew." }
-source_url = "https://www.hccepb.gov.tw/service/file/FileDownload/20250505165001-1.pdf"
+source_url = "https://www.hccepb.gov.tw/service-03-detail.php?Fid=1306"
 action = "trucks"
 stream = "recycling"
 match_tags = ["plain-paper"]
@@ -27,7 +27,7 @@ tags = ["paper", "paper-tableware", "food-packaging"]
 parent = "paper"
 label = { zh-Hant-TW = "紙餐具或飲料紙盒", en = "Disposable paper tableware or a drink carton" }
 guidance = { zh-Hant-TW = "去除吸管與剩食，擦拭或沖洗後，將紙容器交回收車。", en = "Remove the straw and food. Wipe or rinse off remaining food, then give the paper container to the recycling crew." }
-source_url = "https://www.hccepb.gov.tw/service/file/FileDownload/20250505165001-1.pdf"
+source_url = "https://www.hccepb.gov.tw/service-03-detail.php?Fid=1306"
 action = "trucks"
 stream = "recycling"
 match_tags = ["paper-tableware", "drink-cartons"]
@@ -38,7 +38,7 @@ tags = ["paper", "treated-paper", "hygiene-products"]
 parent = "paper"
 label = { zh-Hant-TW = "油污紙、用過的衛生紙或護貝紙", en = "Oily sheets, used tissues or laminated paper" }
 guidance = { zh-Hant-TW = "這些物品按一般垃圾裝袋交垃圾車，避免油污或護膜混入廢紙。", en = "Bag these items with household garbage. Keep the waste-paper bundle clean and free of coatings and food." }
-source_url = "https://www.hccepb.gov.tw/service/file/FileDownload/20250505165001-1.pdf"
+source_url = "https://www.hccepb.gov.tw/service-03-detail.php?Fid=1306"
 action = "trucks"
 stream = "general"
 listed_items = ["diaper", "tissue", "carbon-paper", "photographic-print", "waxed-paper", "adhesive-sticker", "paper-lined-sticker-backing", "thermal-fax-paper", "thermal-receipt", "gum-wrapper", "oil-blotting-paper"]
@@ -48,7 +48,7 @@ match_tags = ["treated-paper"]
 id = "plastic"
 tags = ["plastic"]
 label = { zh-Hant-TW = "塑膠袋或硬質塑膠用品", en = "Plastic bags or rigid household plastic" }
-source_url = "https://www.hccepb.gov.tw/service/file/FileDownload/20250505165001-1.pdf"
+source_url = "https://www.hccepb.gov.tw/service-03-detail.php?Fid=1306"
 
 [[choice]]
 id = "plastic-bag"
@@ -56,7 +56,7 @@ tags = ["plastic", "bags", "flexible-packaging"]
 parent = "plastic"
 label = { zh-Hant-TW = "乾淨、無鋁箔內層的塑膠袋", en = "A bag without food, grease or a foil lining" }
 guidance = { zh-Hant-TW = "倒乾水分，乾淨塑膠袋打結後集中交回收車。沾油、殘渣或內層複合鋁箔的袋子勿混入。", en = "Empty out water, tie each clean bag and gather the bags together for recycling. Exclude bags with grease, food residue or a laminated foil layer." }
-source_url = "https://www.hccepb.gov.tw/service/file/FileDownload/20250505165001-1.pdf"
+source_url = "https://www.hccepb.gov.tw/service-03-detail.php?Fid=1306"
 action = "trucks"
 
 [[choice]]
@@ -65,7 +65,7 @@ tags = ["rigid-plastic-goods"]
 parent = "plastic"
 label = { zh-Hant-TW = "硬質塑膠籃、收納盒或複合地墊", en = "A rigid basket, storage box or mixed-material mat" }
 guidance = { zh-Hant-TW = "單一材質塑膠籃、臉盆、收納箱可交回收車。巧拼地墊、保鮮膜與拖鞋不可混入塑膠回收。", en = "Give single-material plastic baskets, basins and storage boxes to the recycling truck. The city excludes interlocking foam mats, cling film and flip-flops from plastic recycling." }
-source_url = "https://www.hccepb.gov.tw/service/file/FileDownload/20250505165001-1.pdf"
+source_url = "https://www.hccepb.gov.tw/service-03-detail.php?Fid=1306"
 action = "trucks"
 stream = "recycling"
 listed_items = ["plastic-storage-box", "washbasin", "plastic-clothes-hanger", "plastic-film-canister", "plastic-laundry-basket", "plastic-bucket", "plastic-food-box"]
@@ -75,7 +75,7 @@ id = "food"
 tags = ["food"]
 label = { zh-Hant-TW = "剩食、蛋殼或骨頭", en = "Leftovers, eggshells or bones" }
 guidance = { zh-Hant-TW = "剩飯、蔬果先瀝乾。咖啡渣、茶葉渣與蛋殼也可倒進廚餘桶；大型硬骨及包裝請另行處理。", en = "Drain leftover rice, vegetables or fruit. Coffee grounds, loose tea leaves and eggshells also go in the food-waste bucket. Keep large hard bones and packaging out." }
-source_url = "https://www.hccepb.gov.tw/service/file/FileDownload/20250505165001-1.pdf"
+source_url = "https://www.hccepb.gov.tw/service-03-detail.php?Fid=1306"
 action = "trucks"
 stream = "food"
 listed_items = ["watermelon-rind", "pomelo-peel", "banana-peel", "vegetable-leaves", "coffee-grounds", "tea-leaves", "cooked-rice", "meat-scraps", "eggshell", "peanut-shell"]
@@ -87,7 +87,7 @@ id = "foam"
 tags = ["foam", "packaging"]
 label = { zh-Hant-TW = "防震保麗龍包材", en = "Protective foam packaging" }
 guidance = { zh-Hant-TW = "撕除膠帶與附著物，沖洗泥土或食物殘渣後，將少量乾淨的家戶保麗龍包材交回收車。", en = "Remove tape and other attachments. Rinse away dirt or food, then give a small household quantity of clean foam packaging to the recycling truck." }
-source_url = "https://www.hccepb.gov.tw/service/file/FileDownload/20250505165001-1.pdf"
+source_url = "https://www.hccepb.gov.tw/service-03-detail.php?Fid=1306"
 action = "trucks"
 stream = "recycling"
 listed_items = ["fruit-foam-net", "packing-foam", "foam-food-tray"]
@@ -107,7 +107,7 @@ action_kind = "booking"
 id = "kitchen-scraps"
 tags = ["food", "food-scrap"]
 label = { zh-Hant-TW = "備料剩餘、殼骨與廚房廢料", en = "Kitchen trimmings, shells and cooking waste" }
-source_url = "https://www.hccepb.gov.tw/service/file/FileDownload/20250505165001-1.pdf"
+source_url = "https://www.hccepb.gov.tw/service-03-detail.php?Fid=1306"
 
 [[choice]]
 id = "food-rejects"
@@ -115,7 +115,7 @@ tags = ["food", "food-scrap", "shells", "plant-fiber", "brewing"]
 parent = "kitchen-scraps"
 label = { zh-Hant-TW = "硬殼、柔韌菜葉與食物包材", en = "Hard shells, fibrous husks and food wrappers" }
 guidance = { zh-Hant-TW = "市府廚餘表排除硬果殼、貝殼與柔韌外葉。纖維包材與大塊硬骨也不可投入廚餘桶。", en = "Bag hard fruit shells, shellfish shells and fibrous husks for general garbage. Remove packaging from food scraps." }
-source_url = "https://www.hccepb.gov.tw/service/file/FileDownload/20250505165001-1.pdf"
+source_url = "https://www.hccepb.gov.tw/service-03-detail.php?Fid=1306"
 stream = "general"
 listed_items = ["coconut-shell", "durian-rind", "oyster-shell", "clam-shell", "corn-husk", "dumpling-leaf", "bamboo-shoot-husk"]
 items = ["tea-bag", "mango-stone", "crab-shell", "pineapple-crown"]
@@ -125,7 +125,7 @@ id = "plastic-packaging"
 tags = ["plastic", "bags", "flexible-packaging", "packaging", "container", "bottle"]
 parent = "plastic"
 label = { zh-Hant-TW = "塑膠瓶罐、軟管、提袋與緩衝包材", en = "Plastic bottles, tubes, bags and protective wrap" }
-source_url = "https://www.hccepb.gov.tw/service/file/FileDownload/20250505165001-1.pdf"
+source_url = "https://www.hccepb.gov.tw/service-03-detail.php?Fid=1306"
 
 [[choice]]
 id = "clean-bag"
@@ -133,7 +133,7 @@ tags = ["plastic", "bags", "flexible-packaging"]
 parent = "plastic-packaging"
 label = { zh-Hant-TW = "乾淨塑膠袋", en = "Clean plastic bag" }
 guidance = { zh-Hant-TW = "清空單一材質且無油污的袋子，集中交回收車。", en = "Empty clean single-material bags and gather them for the recycling truck." }
-source_url = "https://www.hccepb.gov.tw/service/file/FileDownload/20250505165001-1.pdf"
+source_url = "https://www.hccepb.gov.tw/service-03-detail.php?Fid=1306"
 stream = "recycling"
 listed_items = ["plastic-bag"]
 condition = "clean"
@@ -145,7 +145,7 @@ tags = ["plastic", "bags", "flexible-packaging"]
 parent = "plastic-packaging"
 label = { zh-Hant-TW = "沾油或髒污的塑膠袋", en = "Soiled plastic bag" }
 guidance = { zh-Hant-TW = "曾盛裝油脂、湯汁而仍髒污的袋子放入一般垃圾。", en = "Use general garbage for bags still contaminated with grease, liquid or food." }
-source_url = "https://www.hccepb.gov.tw/service/file/FileDownload/20250505165001-1.pdf"
+source_url = "https://www.hccepb.gov.tw/service-03-detail.php?Fid=1306"
 stream = "general"
 listed_items = ["plastic-bag"]
 condition = "dirty"
@@ -156,7 +156,7 @@ id = "plastic-materials"
 tags = ["plastic"]
 parent = "plastic"
 label = { zh-Hant-TW = "塑膠用品、壓克力與複合材質", en = "Plastic articles, acrylic and mixed materials" }
-source_url = "https://www.hccepb.gov.tw/service/file/FileDownload/20250505165001-1.pdf"
+source_url = "https://www.hccepb.gov.tw/service-03-detail.php?Fid=1306"
 
 [[choice]]
 id = "excluded-plastics"
@@ -164,16 +164,16 @@ tags = ["plastic", "packaging", "stationery", "hygiene-products"]
 parent = "plastic-materials"
 label = { zh-Hant-TW = "不可回收的複合及小型塑膠品", en = "Excluded mixed and small plastic items" }
 guidance = { zh-Hant-TW = "指引排除這些材質或物品。將其放入一般垃圾，交垃圾車。", en = "The guide excludes these materials or articles from plastics recycling. Bag them for the garbage truck." }
-source_url = "https://www.hccepb.gov.tw/service/file/FileDownload/20250505165001-1.pdf"
+source_url = "https://www.hccepb.gov.tw/service-03-detail.php?Fid=1306"
 stream = "general"
-listed_items = ["foam-puzzle-mat", "plastic-cling-film", "disposable-chopsticks", "dental-floss", "toothpick", "rubber-band", "plastic-flowerpot", "plastic-cup-sealing-film", "plastic-straw", "packing-tape", "raincoat", "rain-boots"]
-items = ["floss-pick", "ballpoint-pen-barrel", "ballpoint-pen-refill"]
+listed_items = ["foam-puzzle-mat", "plastic-cling-film", "disposable-chopsticks", "dental-floss", "toothpick", "rubber-band", "plastic-flowerpot", "plastic-cup-sealing-film", "plastic-straw", "packing-tape", "rain-boots"]
+items = ["floss-pick"]
 
 [[choice]]
 id = "metal-and-bikes"
 tags = ["metal", "household-equipment"]
 label = { zh-Hant-TW = "金屬用品與自行車", en = "Metal goods and bicycles" }
-source_url = "https://www.hccepb.gov.tw/service/file/FileDownload/20250505165001-1.pdf"
+source_url = "https://www.hccepb.gov.tw/service-03-detail.php?Fid=1306"
 
 [[choice]]
 id = "metal-articles"
@@ -181,7 +181,7 @@ tags = ["metal", "metal-wares"]
 parent = "metal-and-bikes"
 label = { zh-Hant-TW = "金屬容器及金屬用品", en = "Metal containers and utensils" }
 guidance = { zh-Hant-TW = "清空容器並去除異材質附件，將金屬罐及可回收金屬用品交回收。", en = "Empty containers, separate non-metal fittings and hand the cans and accepted metal articles to recycling." }
-source_url = "https://www.hccepb.gov.tw/service/file/FileDownload/20250505165001-1.pdf"
+source_url = "https://www.hccepb.gov.tw/service-03-detail.php?Fid=1306"
 stream = "recycling"
 listed_items = ["milk-powder-tin", "steel-food-can", "cast-iron-pan", "aluminum-can", "aluminum-pot", "aluminum-basin", "metal-key", "umbrella-frame", "steel-biscuit-tin", "metal-fork", "metal-spoon", "metal-hanger", "metal-scissors"]
 match_tags = ["metal-cans", "metal-wares"]
@@ -190,15 +190,15 @@ match_tags = ["metal-cans", "metal-wares"]
 id = "electrical-equipment"
 tags = ["electronics", "appliance", "lighting"]
 label = { zh-Hant-TW = "電子用品、燈具與家電", en = "Electronics, lamps and appliances" }
-source_url = "https://www.hccepb.gov.tw/service/file/FileDownload/20250505165001-1.pdf"
+source_url = "https://www.hccepb.gov.tw/service-03-detail.php?Fid=1306"
 
 [[choice]]
 id = "small-electrics"
 tags = ["electronics", "appliance", "small-appliances"]
 parent = "electrical-equipment"
 label = { zh-Hant-TW = "小型家電", en = "Small electrical appliances" }
-guidance = { zh-Hant-TW = "這些家用電器按小家電回收，交資源回收車或指定回收點。", en = "Hand the appliances to the recycling crew or a designated appliance collection point." }
-source_url = "https://www.hccepb.gov.tw/service/file/FileDownload/20250505165001-1.pdf"
+guidance = { zh-Hant-TW = "家戶小件（15 公斤以下）可交資源回收車。無法搬上車的大件，先洽清潔隊（03-5388406）預約清運。", en = "Give small household units weighing up to 15 kg to the recycling crew. For units too large to lift onto the truck, book collection with the cleaning team at 03-5388406." }
+source_url = "https://www.hccepb.gov.tw/service-03-detail.php?Fid=1306"
 stream = "recycling"
 listed_items = ["electric-fan", "hot-water-dispenser", "hair-dryer", "coffee-maker", "microwave-oven", "induction-cooker", "dvd-player", "rice-cooker", "dish-dryer", "bug-zapper", "air-purifier", "dehumidifier", "vacuum-cleaner", "electric-shaver", "electric-iron", "landline-telephone"]
 items = ["blender", "toaster"]
@@ -209,7 +209,7 @@ tags = ["plastic", "container", "bottle"]
 parent = "plastic-packaging"
 label = { zh-Hant-TW = "塑膠飲料或日用品容器", en = "Plastic drink and household containers" }
 guidance = { zh-Hant-TW = "清空並沖洗塑膠容器，再交資源回收車。", en = "Empty and rinse the plastic container and give it to the recycling truck." }
-source_url = "https://www.hccepb.gov.tw/service/file/FileDownload/20250505165001-1.pdf"
+source_url = "https://www.hccepb.gov.tw/service-03-detail.php?Fid=1306"
 stream = "recycling"
 match_tags = ["plastic-bottles", "plastic-trays"]
 
@@ -219,7 +219,7 @@ tags = ["personal-care", "container"]
 parent = "plastic-packaging"
 label = { zh-Hant-TW = "空牙膏管", en = "Empty toothpaste tube" }
 guidance = { zh-Hant-TW = "擠空殘餘內容物，將牙膏軟管併可回收塑膠交付。", en = "Squeeze out remaining toothpaste. The city lists the tube among recyclable plastic articles." }
-source_url = "https://www.hccepb.gov.tw/service/file/FileDownload/20250505165001-1.pdf"
+source_url = "https://www.hccepb.gov.tw/service-03-detail.php?Fid=1306"
 stream = "recycling"
 listed_items = ["toothpaste-tube"]
 
@@ -229,7 +229,7 @@ tags = ["electronics", "communication-equipment"]
 parent = "electrical-equipment"
 label = { zh-Hant-TW = "電腦設備、手機及配件", en = "Computers, phones and accessories" }
 guidance = { zh-Hant-TW = "清除個人資料後，將指引收受的設備與配件分開交回收。", en = "Erase personal data and hand the accepted equipment and accessories to recycling separately." }
-source_url = "https://www.hccepb.gov.tw/service/file/FileDownload/20250505165001-1.pdf"
+source_url = "https://www.hccepb.gov.tw/service-03-detail.php?Fid=1306"
 stream = "recycling"
 listed_items = ["laptop", "computer-monitor", "computer-motherboard", "hard-drive", "printer", "toner-cartridge", "compact-disc", "keyboard", "mouse", "mobile-phone", "phone-charger", "computer-case", "computer-power-supply"]
 items = ["desktop-computer", "charging-cable"]
@@ -240,7 +240,7 @@ tags = ["lighting", "batteries", "energy-storage"]
 parent = "electrical-equipment"
 label = { zh-Hant-TW = "電池及照明光源", en = "Batteries and lighting" }
 guidance = { zh-Hant-TW = "將電池與燈具分開，保護燈管避免破裂，單獨交資源回收。", en = "Separate batteries from lamps. Protect lamps against breakage and hand them to the recycling crew separately." }
-source_url = "https://www.hccepb.gov.tw/service/file/FileDownload/20250505165001-1.pdf"
+source_url = "https://www.hccepb.gov.tw/service-03-detail.php?Fid=1306"
 stream = "recycling"
 listed_items = ["alkaline-battery", "rechargeable-battery", "button-battery", "fluorescent-tube", "compact-fluorescent"]
 
@@ -249,8 +249,8 @@ id = "home-appliances"
 tags = ["appliance", "large-appliances"]
 parent = "electrical-equipment"
 label = { zh-Hant-TW = "大型家電", en = "Large household appliances" }
-guidance = { zh-Hant-TW = "更換家電時可請販售業者回收，或先聯絡清潔隊安排交付方式，再搬出。", en = "Arrange take-back with the appliance retailer or ask the cleaning team for collection arrangements before moving it outside." }
-source_url = "https://www.hccepb.gov.tw/service/file/FileDownload/20250505165001-1.pdf"
+guidance = { zh-Hant-TW = "家戶大件家電無法搬上車者，請先電洽清潔隊（03-5388406）預約清運。", en = "If you cannot lift a large household appliance onto the truck, book collection with the cleaning team at 03-5388406." }
+source_url = "https://www.hccepb.gov.tw/service-03-detail.php?Fid=1306"
 stream = "recycling"
 listed_items = ["refrigerator", "washing-machine", "air-conditioner", "television"]
 action_kind = "booking"
@@ -259,7 +259,7 @@ action_kind = "booking"
 id = "glass-items"
 tags = ["container", "bottle", "glass"]
 label = { zh-Hant-TW = "玻璃瓶罐與魚缸", en = "Glass bottles, jars and aquariums" }
-source_url = "https://www.hccepb.gov.tw/service/file/FileDownload/20250505165001-1.pdf"
+source_url = "https://www.hccepb.gov.tw/service-03-detail.php?Fid=1306"
 
 [[choice]]
 id = "glass-bottles"
@@ -267,7 +267,7 @@ tags = ["glass", "glass-packaging", "container"]
 parent = "glass-items"
 label = { zh-Hant-TW = "食品及保養品的玻璃瓶罐", en = "Food and cosmetic glass containers" }
 guidance = { zh-Hant-TW = "清空後分開包裝交付，提醒清潔隊員內有玻璃。", en = "Empty and package glass separately for handoff. Tell the crew it contains glass." }
-source_url = "https://www.hccepb.gov.tw/service/file/FileDownload/20250505165001-1.pdf"
+source_url = "https://www.hccepb.gov.tw/service-03-detail.php?Fid=1306"
 stream = "recycling"
 listed_items = ["glass-bottle", "glass-jar", "glass-food-container", "glass-oil-bottle"]
 match_tags = ["food-glass-bottles"]
@@ -279,7 +279,7 @@ tags = ["oil"]
 parent = "kitchen-scraps"
 label = { zh-Hant-TW = "少量家用廢油", en = "Small quantity of used oil" }
 guidance = { zh-Hant-TW = "市府允許少量家戶食用油隨廚餘回收。", en = "The city accepts small quantities of household cooking oil with food waste." }
-source_url = "https://www.hccepb.gov.tw/service/file/FileDownload/20250505165001-1.pdf"
+source_url = "https://www.hccepb.gov.tw/service-03-detail.php?Fid=1306"
 stream = "food"
 listed_items = ["cooking-oil"]
 condition = "small-quantity"
@@ -291,7 +291,7 @@ tags = ["oil"]
 parent = "kitchen-scraps"
 label = { zh-Hant-TW = "大量家用廢油", en = "Larger quantity of used oil" }
 guidance = { zh-Hant-TW = "先冷卻，再裝入寶特瓶或廣口瓶，蓋緊交資源回收車。", en = "Cool the oil, seal it in a bottle and give it to the recycling truck." }
-source_url = "https://www.hccepb.gov.tw/service/file/FileDownload/20250505165001-1.pdf"
+source_url = "https://www.hccepb.gov.tw/service-03-detail.php?Fid=1306"
 stream = "recycling"
 listed_items = ["cooking-oil"]
 condition = "large-quantity"
@@ -301,7 +301,7 @@ condition_names = { zh-Hant-TW = "大量", en = "Larger quantity" }
 id = "textile-items"
 tags = ["textile", "clothing", "footwear", "household-textiles"]
 label = { zh-Hant-TW = "衣物、鞋子與家用織品", en = "Clothing, shoes and household textiles" }
-source_url = "https://www.hccepb.gov.tw/service/file/FileDownload/20250505165001-1.pdf"
+source_url = "https://www.hccepb.gov.tw/service-03-detail.php?Fid=1306"
 
 [[choice]]
 id = "wearable"
@@ -309,7 +309,7 @@ tags = ["textile", "clothing"]
 parent = "textile-items"
 label = { zh-Hant-TW = "可穿用的舊衣", en = "Wearable clothes" }
 guidance = { zh-Hant-TW = "洗淨晾乾後，將仍可穿用的衣服交舊衣回收。", en = "Wash and dry wearable clothes and give them to used-clothing collection." }
-source_url = "https://www.hccepb.gov.tw/service/file/FileDownload/20250505165001-1.pdf"
+source_url = "https://www.hccepb.gov.tw/service-03-detail.php?Fid=1306"
 stream = "recycling"
 match_tags = ["wearable-clothes"]
 condition = "wearable"
@@ -321,7 +321,7 @@ tags = ["textile", "clothing", "bedding", "home-furnishing", "household-textiles
 parent = "textile-items"
 label = { zh-Hant-TW = "舊衣回收排除的寢具、貼身衣物及布偶", en = "Excluded bedding, underwear and soft toys" }
 guidance = { zh-Hant-TW = "床單、貼身衣物、鞋襪、毛巾及填充布偶不屬於可回收舊衣，丟棄時交一般垃圾。", en = "The city excludes sheets, underwear, shoes, socks, towels and stuffed toys from used-clothing recycling. Bag discarded items with general garbage." }
-source_url = "https://www.hccepb.gov.tw/service/file/FileDownload/20250505165001-1.pdf"
+source_url = "https://www.hccepb.gov.tw/service-03-detail.php?Fid=1306"
 stream = "general"
 listed_items = ["socks", "shoes", "bra", "towel", "bedsheet", "stuffed-toy", "pillow", "curtain", "clothing-gloves"]
 
@@ -331,7 +331,7 @@ tags = ["plastic"]
 parent = "plastic-materials"
 label = { zh-Hant-TW = "貼膜或上色壓克力", en = "Decorated or coloured acrylic" }
 guidance = { zh-Hant-TW = "有貼膜、漆層或花紋的複合壓克力板列為不可回收。", en = "Acrylic sheets with added film, patterns or colour coatings are excluded from the city’s recycling stream." }
-source_url = "https://www.hccepb.gov.tw/service/file/FileDownload/20250505165001-1.pdf"
+source_url = "https://www.hccepb.gov.tw/service-03-detail.php?Fid=1306"
 stream = "general"
 listed_items = ["acrylic-sheet"]
 condition = "decorated"
@@ -343,7 +343,7 @@ tags = ["plastic"]
 parent = "plastic-materials"
 label = { zh-Hant-TW = "純透明壓克力板", en = "Plain clear acrylic sheet" }
 guidance = { zh-Hant-TW = "透明且不含其他材質的純壓克力板可回收。", en = "The city accepts transparent acrylic sheets made solely of acrylic." }
-source_url = "https://www.hccepb.gov.tw/service/file/FileDownload/20250505165001-1.pdf"
+source_url = "https://www.hccepb.gov.tw/service-03-detail.php?Fid=1306"
 stream = "recycling"
 listed_items = ["acrylic-sheet"]
 condition = "plain"
@@ -379,7 +379,7 @@ tags = ["food", "bones"]
 parent = "kitchen-scraps"
 label = { zh-Hant-TW = "無法破碎的大骨", en = "Large bones that cannot be crushed" }
 guidance = { zh-Hant-TW = "市府將無法破碎的大骨排除於可回收肉類以外，請裝一般垃圾袋。", en = "The city excludes large uncrushable bones from its food-waste collection. Bag them as general garbage." }
-source_url = "https://www.hccepb.gov.tw/service/file/FileDownload/20250505165001-1.pdf"
+source_url = "https://www.hccepb.gov.tw/service-03-detail.php?Fid=1306"
 stream = "general"
 listed_items = ["animal-bones"]
 condition = "large-hard"
@@ -391,7 +391,7 @@ tags = ["food", "bones"]
 parent = "kitchen-scraps"
 label = { zh-Hant-TW = "小軟骨", en = "Soft cartilage" }
 guidance = { zh-Hant-TW = "市府只排除無法破碎的大骨。與肉相連、可破碎的軟骨可與剩肉一同瀝乾交廚餘。", en = "The city accepts meat scraps and excludes large uncrushable bones. Drain soft, crushable cartilage with the meat scraps." }
-source_url = "https://www.hccepb.gov.tw/service/file/FileDownload/20250505165001-1.pdf"
+source_url = "https://www.hccepb.gov.tw/service-03-detail.php?Fid=1306"
 stream = "food"
 items = ["animal-bones"]
 condition = "soft"
@@ -403,7 +403,7 @@ tags = ["glass", "container"]
 parent = "glass-items"
 label = { zh-Hant-TW = "一般玻璃瓶罐與盛裝容器", en = "Ordinary container glass" }
 guidance = { zh-Hant-TW = "倒空瓶罐、清除殘蠟或食物，拆除塑膠與金屬配件。普通玻璃容器包妥交資源回收車。", en = "Empty the container, remove wax or food and take off non-glass fittings. Wrap ordinary container glass for recycling." }
-source_url = "https://www.hccepb.gov.tw/service/file/FileDownload/20250505165001-1.pdf"
+source_url = "https://www.hccepb.gov.tw/service-03-detail.php?Fid=1306"
 stream = "recycling"
 items = ["glass-candle-jar", "glass-baby-bottle"]
 
@@ -413,7 +413,7 @@ tags = ["flexible-packaging"]
 parent = "plastic-packaging"
 label = { zh-Hant-TW = "含鋁或多層複合塑膠袋", en = "Foil-lined or laminated pouches" }
 guidance = { zh-Hant-TW = "這類軟袋由不可分離的鋁箔或多層材料製成，屬一般垃圾。", en = "The guide excludes bags laminated with inseparable foil or other materials. Discard them with household garbage." }
-source_url = "https://www.hccepb.gov.tw/service/file/FileDownload/20250505165001-1.pdf"
+source_url = "https://www.hccepb.gov.tw/service-03-detail.php?Fid=1306"
 stream = "general"
 items = ["detergent-refill-pouch"]
 
@@ -422,17 +422,17 @@ id = "bike"
 tags = ["household-equipment"]
 parent = "metal-and-bikes"
 label = { zh-Hant-TW = "廢自行車", en = "Discarded bicycle" }
-guidance = { zh-Hant-TW = "市府回收項目含廢腳踏車，請交資源回收或先與清潔隊約定大型物件交付方式。", en = "The city lists discarded bicycles for recycling. Check arrangements with the crew before taking a large bicycle out." }
-source_url = "https://www.hccepb.gov.tw/service/file/FileDownload/20250505165001-1.pdf"
+guidance = { zh-Hant-TW = "先致電市清潔隊（03-5388406）申請。勘查符合規定後，依約將自行車搬至清運車輛可抵達的地點。", en = "Call the city cleaning team (03-5388406) to apply. After inspection, bring the bicycle to the agreed location accessible to the collection vehicle." }
+source_url = "https://www.hccepb.gov.tw/service-03-detail.php?Fid=1306"
 stream = "recycling"
 listed_items = ["bicycle"]
-action_kind = "consult"
+action_kind = "booking"
 
 [[choice]]
 id = "luggage-types"
 tags = ["luggage"]
 label = { zh-Hant-TW = "行李箱與旅行袋", en = "Suitcases and travel bags" }
-source_url = "https://www.hccepb.gov.tw/service/file/FileDownload/20250505165001-1.pdf"
+source_url = "https://www.hccepb.gov.tw/service-03-detail.php?Fid=1306"
 
 [[choice]]
 id = "suitcase-with-handle"
@@ -440,7 +440,7 @@ tags = ["luggage"]
 parent = "luggage-types"
 label = { zh-Hant-TW = "附金屬拉桿行李箱", en = "Suitcase with a metal pull handle" }
 guidance = { zh-Hant-TW = "市府將含金屬拉桿行李箱列為可拆解物，整件交回收車由人員處理。", en = "The city lists metal-handled suitcases for dismantling. Hand the case to the recycling crew." }
-source_url = "https://www.hccepb.gov.tw/service/file/FileDownload/20250505165001-1.pdf"
+source_url = "https://www.hccepb.gov.tw/service-03-detail.php?Fid=1306"
 stream = "recycling"
 listed_items = ["suitcase"]
 condition = "metal-handle"
@@ -452,7 +452,7 @@ tags = ["plastic", "components"]
 parent = "plastic-materials"
 label = { zh-Hant-TW = "複合材質塑膠用品", en = "Mixed-material plastic articles" }
 guidance = { zh-Hant-TW = "軟管若有不可拆的編織補強、蓮蓬頭若有金屬鍍層，或手機套為矽膠複合材質，歸一般垃圾。", en = "Put inseparable composites such as reinforced hoses or plated shower heads in general garbage. The city accepts single-material plastic articles." }
-source_url = "https://www.hccepb.gov.tw/service/file/FileDownload/20250505165001-1.pdf"
+source_url = "https://www.hccepb.gov.tw/service-03-detail.php?Fid=1306"
 stream = "general"
 items = ["phone-case", "plastic-hose", "plastic-showerhead"]
 condition = "mixed"
@@ -464,7 +464,7 @@ tags = ["plastic", "components"]
 parent = "plastic-materials"
 label = { zh-Hant-TW = "單一材質塑膠用品", en = "Single-material plastic articles" }
 guidance = { zh-Hant-TW = "去除異材質附件。符合市府單一塑膠材質原則的塑膠軟管、本體或硬殼交資源回收。", en = "Remove other fittings. Recycle hose, a plastic fitting or a hard case when it consists entirely of a single accepted plastic." }
-source_url = "https://www.hccepb.gov.tw/service/file/FileDownload/20250505165001-1.pdf"
+source_url = "https://www.hccepb.gov.tw/service-03-detail.php?Fid=1306"
 stream = "recycling"
 items = ["phone-case", "plastic-hose", "plastic-showerhead"]
 condition = "single-material"
@@ -531,7 +531,7 @@ tags = ["cable", "electrical-accessory"]
 parent = "electrical-equipment"
 label = { zh-Hant-TW = "完整含銅電源線", en = "Electrical cable with copper intact" }
 guidance = { zh-Hant-TW = "市府金屬類收完整含銅電纜。拆下延長線可分離的電源線，連同銅芯完整交回收。", en = "The city accepts intact copper-containing electrical cable. Give the detachable cord, with its copper core, to recycling." }
-source_url = "https://www.hccepb.gov.tw/service/file/FileDownload/20250505165001-1.pdf"
+source_url = "https://www.hccepb.gov.tw/service-03-detail.php?Fid=1306"
 stream = "recycling"
 items = ["power-strip"]
 condition = "separated"
@@ -560,3 +560,47 @@ stream = "recycling"
 listed_items = ["suitcase"]
 condition = "other-soft"
 condition_names = { zh-Hant-TW = "其他可拆解部件的軟殼箱", en = "Other soft cases with recoverable parts" }
+
+[[choice]]
+id = "raincoat-light"
+parent = "plastic-packaging"
+tags = ["clothing"]
+label = { zh-Hant-TW = "乾淨輕便雨衣", en = "Clean lightweight rain poncho" }
+guidance = { zh-Hant-TW = "乾淨輕便雨衣屬廢塑膠袋回收。清空、瀝乾後集中交回收車。", en = "The city lists clean lightweight rain ponchos with clean plastic bags. Drain and collect them together for recycling." }
+source_url = "https://www.hccepb.gov.tw/service-03-detail.php?Fid=1306"
+stream = "recycling"
+listed_items = ["raincoat"]
+condition = "lightweight"
+condition_names = { zh-Hant-TW = "乾淨輕便型", en = "Clean and lightweight" }
+
+[[choice]]
+id = "raincoat-other"
+parent = "plastic-packaging"
+tags = ["clothing"]
+label = { zh-Hant-TW = "一般或未洗淨的雨衣", en = "Ordinary or soiled raincoat" }
+guidance = { zh-Hant-TW = "指引將一般雨衣列為不可回收，只有乾淨輕便雨衣可交塑膠袋回收。一般或無法洗淨的雨衣交一般垃圾。", en = "Use general garbage for an ordinary raincoat or a poncho that cannot be cleaned. The recycling list accepts clean lightweight ponchos." }
+source_url = "https://www.hccepb.gov.tw/service-03-detail.php?Fid=1306"
+stream = "general"
+listed_items = ["raincoat"]
+condition = "other"
+condition_names = { zh-Hant-TW = "一般或無法洗淨", en = "Ordinary or cannot be cleaned" }
+
+[[choice]]
+id = "ballpoint-barrel"
+parent = "plastic-materials"
+tags = ["plastic"]
+label = { zh-Hant-TW = "拆掉筆芯的塑膠原子筆外殼", en = "Plastic ballpoint pen barrel with the refill removed" }
+guidance = { zh-Hant-TW = "先取出筆芯，塑膠筆桿可回收。修正帶外殼也要先拆掉內帶再回收。", en = "Remove the refill and recycle the plastic pen barrel. A correction-tape housing can also be recycled after removing the tape." }
+source_url = "https://www.hccepb.gov.tw/service-03-detail.php?Fid=1306"
+stream = "recycling"
+listed_items = ["ballpoint-pen-barrel"]
+
+[[choice]]
+id = "ballpoint-refill"
+parent = "plastic-materials"
+tags = ["plastic"]
+label = { zh-Hant-TW = "原子筆筆芯與修正帶內帶", en = "Ballpoint pen refill or spent correction tape" }
+guidance = { zh-Hant-TW = "原子筆筆芯與修正帶內帶交一般垃圾，外殼分開回收。", en = "Place the refill and spent tape in general garbage and recycle their plastic housings separately." }
+source_url = "https://www.hccepb.gov.tw/service-03-detail.php?Fid=1306"
+stream = "general"
+listed_items = ["ballpoint-pen-refill"]

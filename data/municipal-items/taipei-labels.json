@@ -1,0 +1,447 @@
+{
+  "(戶外((Outdoor), 防水( waterproof), 防潮( moisture-proof), 折疊( foldable), 萬用)野餐墊( multifunctional) picnic mats), 海灘墊( beach mats), 露營野餐墊( camping picnic mats)": {
+    "name": "野餐墊（戶外、防水、防潮、折疊、萬用）、海灘墊、露營野餐墊",
+    "name_en": "Picnic, beach and camping mats"
+  },
+  "(捲式((Roll-up), 真空( vacuum), 立體( 3D), 免抽氣( no vacuum), 防水( waterproof), 旅行)壓縮袋( travel) compression bags), 防塵袋( dustproof bags), 收納袋( storage bags)": {
+    "name": "壓縮袋（捲式、真空、立體、免抽氣、防水、旅行）、防塵袋、收納袋",
+    "name_en": "Compression, dustproof and storage bags"
+  },
+  "(棒球、棒壘、壘球)手套[Baseball, baseball/softball, softball) glove]": {
+    "name": "棒球、棒壘、壘球手套",
+    "name_en": "Baseball and softball gloves"
+  },
+  "(無線((Wireless), 有線( wired), 手提)吸塵機(器)( handheld) vacuum cleaners), 濕拖吸塵器( wet and dry vacuums)": {
+    "name": "無線、有線或手提吸塵器、濕拖吸塵器",
+    "name_en": "Cordless, corded, handheld and wet vacuum cleaners"
+  },
+  "(眼霜((Eye cream)、 眼膠( eye gel)、 護手霜( hand cream)、 護足霜( foot cream)等)塑膠瓶罐(plastic bottles and jars)": {
+    "name": "眼霜、眼膠、護手霜、護足霜等塑膠瓶罐",
+    "name_en": "Plastic jars and bottles for eye cream, hand cream or foot cream"
+  },
+  "(鋁製((Aluminum)、 鋁合金( aluminum alloy))棒球棒( baseball bats)、 鋁棒( aluminum rods)": {
+    "name": "鋁製、鋁合金棒球棒、鋁棒",
+    "name_en": "Aluminum and aluminum-alloy baseball bats and rods"
+  },
+  "EPE珍珠棉(布)((EPE polyfoam sheets (cloth))、舒服多、舒美袋(布)": {
+    "name": "EPE珍珠棉（布）、舒服多、舒美袋（布）",
+    "name_en": "Expanded polyethylene foam sheets, fabric and bags"
+  },
+  "GoPro": {
+    "name_en": "GoPro action camera"
+  },
+  "UVA螺旋燈泡(UVA spiral light bulbs)": {
+    "duplicate_ids": {
+      "202412131737360.jpg": "ddcddcbe"
+    }
+  },
+  "乾淨塑膠袋(Clean plastic bags), 乾淨黑色塑膠袋( clean black plastic bags)": {
+    "condition": "clean",
+    "condition_en": "Clean, single-material plastic",
+    "condition_name": "乾淨的單一材質塑膠袋"
+  },
+  "保險箱(有水泥夾層)": {
+    "name_en": "Safe with a concrete lining"
+  },
+  "保鮮膜(Plastic wrap)": {
+    "duplicate_ids": {
+      "202407141715540.jpg": "1128c335"
+    }
+  },
+  "修正液(Correction fluid bottles)瓶": {
+    "duplicate_ids": {
+      "202407251140130.jpg": "5b9c9b01"
+    }
+  },
+  "免洗筷(Disposable chopsticks),吸管(Straws),菸蒂(cigarette butts),用過的衛生紙(used tissue),各種筆類(pens of all types),口香糖(bubble gum),塑膠湯匙(plastic spoons),飲料杯封膜(sealing film),被污染的紙類(contaminated paper),橡皮筋(Rubber bands),八角(star anise),當歸(female ginseng),枸杞(wolfberries),茶葉包(tea bags),咖啡包(coffee bags),水晶球(crystal balls)": {
+    "name_en": "Disposable cutlery, used tissue, contaminated paper, pens, gum, drink seals and other listed household waste"
+  },
+  "兒童彩球(Children’s colorful balls)、 (彩色)塑膠球( (colored) plastic balls)": {
+    "name": "兒童彩球、彩色塑膠球",
+    "name_en": "Children's play balls and colored plastic balls"
+  },
+  "冷凍櫃(Freezers )(直立式(upright)、 臥式( chest)、 變頻)( inverter))、 冰櫃( ice boxes)": {
+    "name": "冷凍櫃（直立式、臥式、變頻）、冰櫃",
+    "name_en": "Chest, upright and inverter freezers"
+  },
+  "刮鬍刀(Shaving razors), (拋棄式)手動刮鬍刀[ (disposable) manual razors]": {
+    "name": "刮鬍刀、拋棄式手動刮鬍刀",
+    "name_en": "Manual and disposable shaving razors"
+  },
+  "動物(鳥禽(Animal (birds)、 貓( cats)、 魚( fish))飼料(feed)(含罐裝)(including canned))": {
+    "name": "動物飼料（鳥禽、貓、魚，含罐裝）",
+    "name_en": "Animal feed for birds, cats and fish, including canned food"
+  },
+  "化妝油((Makeup oil)、 面霜乳液( facial cream lotion)、 乳霜( cream)、 凝膠( gel)、 剃鬍水( shaving water)、 剃鬍膏( shaving cream)、 止汗制臭劑( antiperspirant deodorant)、 粉底液( foundation liquid)、 粉底霜(foundation cream) )塑膠瓶罐(plastic bottles and jars)": {
+    "name": "化妝油、面霜乳液、乳霜、凝膠、剃鬍水、剃鬍膏、止汗制臭劑、粉底液、粉底霜的塑膠瓶罐",
+    "name_en": "Plastic cosmetic, shaving, deodorant and foundation containers"
+  },
+  "可樂鋁罐(Coca-Cola aluminum cans), 汽水鋁罐( soda aluminum cans)": {
+    "key": "11bad0d7cf78c02700a0",
+    "name_en": "Aluminum cola and soda cans"
+  },
+  "各式家用病毒(Various home-use virus), 驗孕(棒)( pregnancy (sticks)), 排卵( ovulation), 快篩(試紙( rapid test ), 試劑(test strips)),自我快速檢測套組( reagents) self-test kits)": {
+    "name": "各式家用病毒、驗孕、排卵快篩（試紙、試劑）及自我快速檢測套組",
+    "name_en": "Home virus, pregnancy and ovulation tests, strips and self-test kits"
+  },
+  "咖啡鐵罐(Coffee tins)": {
+    "key": "927c107ae1621b118498",
+    "name_en": "Steel coffee cans"
+  },
+  "啤酒鋁罐(Beer aluminum cans), 易拉罐( pull-tab cans), 易開罐( easy-open cans)": {
+    "key": "a74139ac81589b19bbe5",
+    "name_en": "Aluminum beer cans and pull-tab cans"
+  },
+  "圍裙(Aprons)": {
+    "duplicate_ids": {
+      "202407151122490.jpg": "19b2e1cc"
+    }
+  },
+  "塑膠光面廢紙(Plastic glossy waste paper)": {
+    "duplicate_ids": {
+      "202407151129170.jpg": "54abbd76"
+    }
+  },
+  "塑膠刀子": {
+    "name_en": "Plastic knife"
+  },
+  "塑膠文件夾(L夾(Plastic file folders (L folders)、 U型夾)( U-type folders))、 資料夾( folders)、 檔案夾( document folders)、 透明夾( transparent folders)、 易見夾( easy-view folders)": {
+    "name": "塑膠文件夾（L夾、U型夾）、資料夾、檔案夾、透明夾、易見夾",
+    "name_en": "Plastic document folders including L- and U-shaped sleeves"
+  },
+  "塑膠水管(General plastic - plastic water pipes), 塑膠軟管( plastic soft tubes)": {
+    "name_en": "Plastic water pipes and flexible plastic tubing"
+  },
+  "塑膠瓶蓋拉環(Plastic bottle pull rings)、 (醬)油瓶蓋拉環( (sauce) bottle pull rings)": {
+    "name": "塑膠瓶蓋拉環、醬油瓶蓋拉環",
+    "name_en": "Plastic bottle-cap pull rings, including soy sauce caps"
+  },
+  "塑膠繩(Plastic ropes)": {
+    "duplicate_ids": {
+      "202407142037330.jpg": "9f29b175"
+    }
+  },
+  "大型多功能事務機(含以下複合式功能，例如：彩色影印機(Large MFP (color copiers)、 高速複合機( high-speed multifunction peripheral)、 雷射影印機( laser copiers)、 影印機( copiers)、 掃描機( scanners)、 傳真機( fax machines)、 列印機)( printers))": {
+    "name": "大型多功能事務機（彩色影印機、高速複合機、雷射影印機、影印機、掃描機、傳真機、列印機）",
+    "name_en": "Large multifunction printers, copiers, scanners and fax machines"
+  },
+  "寶特瓶(Plastic containers - PET bottles)": {
+    "name_en": "PET bottles"
+  },
+  "小家電(small home appliances),Appliance waste- USB隨身手持電風扇(USB portable handheld fans)或USB摺疊電風扇(USB foldable fans)": {
+    "aliases": [
+      "USB手持風扇",
+      "USB手持扇",
+      "充電式手持電風扇",
+      "USB折疊風扇"
+    ],
+    "instructions_en": "Give the fan to the recycling crew. Remove and recycle the battery separately if possible. If the internal lithium battery cannot be removed, hand the whole fan to the recycling crew separately.",
+    "key": "usb-handheld-fan",
+    "name": "USB隨身手持電風扇或USB摺疊電風扇",
+    "name_en": "USB handheld or folding fan",
+    "source_digest": "8e7df7f40a547a359a8c4fb844519825ae56fa1629d2e2a8cc48ad5914c6c1c6"
+  },
+  "小家電(small home appliances),按摩(Massagers)、 筋膜槍( fascia guns)": {
+    "key": "966eea58589626a83149",
+    "name": "按摩、筋膜槍",
+    "name_en": "Massagers and massage guns"
+  },
+  "小家電(small home appliances),按摩眼罩(Massage eye),眼部按摩器(eye massagers)": {
+    "key": "095172ffb7d8856cf926",
+    "name": "按摩眼罩、眼部按摩器",
+    "name_en": "Massage eye masks and eye massagers"
+  },
+  "小家電(small home appliances),按摩頸枕(Massage neck pillows)": {
+    "key": "7f04a40d6fb100e49295",
+    "name": "按摩頸枕",
+    "name_en": "Massage neck pillow"
+  },
+  "小家電(small home appliances),溫熱按摩枕(Warm massage pillows)": {
+    "key": "bd6d03649e749314a47b",
+    "name": "溫熱按摩枕",
+    "name_en": "Heated massage pillow"
+  },
+  "小家電(small home appliances),行動電話(Mobile phones), 呼叫 器( pagers), 電熱水瓶( electric kettles), 電磁爐( induction cookers), 脫水機( dehydration machines), 電鍋( rice cookers), 飲水機( water dispensers), 微波爐( microwaves)": {
+    "name_en": "Small appliances and electronics, including phones, kettles, induction cookers, spin dryers, rice cookers and microwaves"
+  },
+  "小家電(small home appliances)、腿部按摩機(Leg massagers)、 腳底按摩機( foot massagers)": {
+    "key": "8a7c63833ff4909df8f6",
+    "name": "腿部按摩機、腳底按摩機",
+    "name_en": "Leg and foot massagers"
+  },
+  "廢鉛蓄電池(Waste lead-acid batteries)": {
+    "name": "廢鉛蓄電池",
+    "name_en": "Spent lead-acid batteries"
+  },
+  "廣告（選舉）旗幟Election flags,廣告（選舉）背心Election vests,枕頭Pillows,衣服半成品,棉被Comforters,scrap fabrics,襪子Socks,鞋類,毛線Yarn,皮帶,腰帶Belts,地毯Carpets,抹布Rags,窗簾Curtains,各式皮包,手套Gloves,坐墊seats,踏墊Foot mats,桌布Tablecloths,圍裙Aprons,絨毛玩具Plush toys,布偶Stuffed toys,內衣褲Underwear,毛巾Towels,浴巾Bath towels,布袋,布條Cloth strips,床單Bed sheets": {
+    "name": "廣告（選舉）旗幟與背心、枕頭、衣服半成品、棉被、襪子、鞋類、毛線、皮帶、腰帶、地毯、抹布、窗簾、各式皮包、手套、坐墊、踏墊、桌布、圍裙、絨毛玩具、布偶、內衣褲、毛巾、浴巾、布袋、布條、床單",
+    "name_en": "Campaign banners and vests, bedding, clothing scraps, shoes, belts, textiles, bags and soft toys"
+  },
+  "懶骨頭Bean bags (抱枕)(pillows)": {
+    "name": "懶骨頭（抱枕）",
+    "name_en": "Bean bags and pillows"
+  },
+  "手持電風扇（Handheld fans）或摺疊電風扇(foldable fans)": {
+    "aliases": [
+      "乾電池手持風扇",
+      "乾電池手持扇",
+      "乾電池摺疊風扇"
+    ],
+    "instructions_en": "Remove and recycle the dry cells separately. Put the remaining fan body in a designated garbage bag and give it to the garbage truck.",
+    "key": "dry-cell-handheld-fan",
+    "name": "乾電池式手持電風扇或摺疊電風扇",
+    "name_en": "Dry-cell handheld or folding fan",
+    "source_digest": "f799e12aeae4d07cfe7dabb4922a9e5147a97358e2e408e270b4c74e9840ddf8"
+  },
+  "抽油煙機(Range hoods)": {
+    "duplicate_ids": {
+      "202407151153550.jpg": "324a1dac"
+    }
+  },
+  "插電及免插電免治馬桶蓋及座墊(Electric and non-electric bidet toilet seats and cushions)為可回收物品，請交給資源回收車。": {
+    "name": "插電及免插電免治馬桶蓋及座墊",
+    "name_en": "Electric and non-electric bidet toilet seats and seat covers"
+  },
+  "未烹煮之豬肉": {
+    "name_en": "Uncooked pork"
+  },
+  "果皮(fruit peels),食材外殼( food shells),果核( fruit pits),花材(flower materials),樹葉(tree leaves),茶渣(tea grounds),咖啡渣(coffee grounds),肉類(Meat), 內臟( internal organs), 蔬菜( vegetables), 水果( fruits), 冷凍食品( frozen foods), 過期食品( expired foods), 調味料( seasonings)": {
+    "name_en": "Food scraps, fruit peels, pits, leaves, tea and coffee grounds, meat, offal, produce, expired food and seasonings"
+  },
+  "桶裝瓦斯鋼瓶(Gas cylinders)、 不鏽鋼瓦斯鋼瓶( stainless steel gas cylinders)、 瓦斯桶( gas tanks)、 瓦斯瓶": {
+    "instructions_en": "Return the cylinder to the producer or retailer.",
+    "source_digest": "4fd234dd798b82edf55ec0ab362571deb35e546d41cb4cfdce91cea4efef21be"
+  },
+  "棉被": {
+    "name_en": "Quilt"
+  },
+  "棉被(Comforters)": {
+    "duplicate_ids": {
+      "202407151128150.jpg": "8530a6b2"
+    }
+  },
+  "椰子殼(Coconut shells)、榴槤殼(durian shells)": {
+    "instructions_en": "Bag coconut and durian shells separately and give the bag to the recycling crew. The shells need crushing. Keep them out of the food-waste and garbage containers.",
+    "source_digest": "26c461708072670c6bd0c620a1c1e05882239a25bf14342df0068e2c7d93f3c3"
+  },
+  "檯燈(LED desk lamps)": {
+    "aliases": [
+      "台燈",
+      "LED檯燈",
+      "LED台燈",
+      "桌燈",
+      "書桌燈"
+    ],
+    "instructions_en": "Give the lamp to the recycling crew on Tuesday, Thursday or Saturday.",
+    "key": "desk-lamp",
+    "name": "檯燈",
+    "name_en": "LED desk lamp",
+    "source_digest": "93bfb54cfbc95e4b5948a5fdd30b7990ce256de9893552733112650d995c890a"
+  },
+  "水銀電池(Mercury batteries), 鹼性電池( alkaline batteries), 鋰電池( lithium batteries), 鎳鎘電池( nickel-cadmium batteries), 鎳氫電池( nickel-hydrogen batteries), 充電電池( rechargeable batteries), 鈕扣型電池( button cell batteries)": {
+    "name_en": "Mercury, alkaline, lithium, nickel-cadmium, nickel-metal hydride, rechargeable and button batteries"
+  },
+  "泡棉(Foam)": {
+    "duplicate_ids": {
+      "202407201524020.jpg": "eb2219e9"
+    }
+  },
+  "泡棉珍珠板": {
+    "name_en": "Foam board"
+  },
+  "洗髮精塑膠瓶(Shampoo plastic bottles), 沐浴乳塑膠瓶( body wash plastic bottles), 洗手乳塑膠瓶( hand wash plastic bottles), 潤髮乳塑膠瓶( conditioner plastic bottles)": {
+    "key": "97333e6ab3c71857ab85",
+    "name_en": "Plastic shampoo, body wash, hand soap and conditioner bottles"
+  },
+  "浴巾(Bath towels)": {
+    "duplicate_ids": {
+      "202407151126050.jpg": "07d61413"
+    }
+  },
+  "漂白水容器(Plastic containers - bleach containers)": {
+    "name_en": "Plastic bleach containers"
+  },
+  "潤髮乳瓶(Plastic containers - conditioner bottles)": {
+    "name_en": "Plastic conditioner bottles"
+  },
+  "牙膏(洗面乳(Toothpaste (face wash), 乳液沐浴乳( lotion), 洗髮精( body wash), 卸妝乳)軟管( shampoo), 塑膠軟管( makeup remover) soft tubes), PE軟管( plastic soft tubes), ( PE soft tubes)": {
+    "name": "牙膏、洗面乳、乳液沐浴乳、洗髮精、卸妝乳軟管、塑膠軟管、PE軟管",
+    "name_en": "Plastic squeeze tubes for toothpaste, lotion, shampoo, cleanser and cosmetics"
+  },
+  "牛奶塑膠瓶,塑膠牛奶瓶(Plastic milk bottles)": {
+    "key": "10cec731a1aa1f25c3de",
+    "name_en": "Plastic milk bottles"
+  },
+  "特殊藥物(Special medications)(針劑 (injections)、 抗癌藥( cancer drugs)、 抗腫瘤( anti-tumor drugs)、 抗生素( antibiotics)、 荷爾蒙藥( hormone drugs)、 管制藥( controlled drugs)": {
+    "name": "特殊藥物（針劑、抗癌藥、抗腫瘤藥、抗生素、荷爾蒙藥、管制藥）",
+    "name_en": "Special medicines, including injections, cancer drugs, antibiotics, hormones and controlled medicines"
+  },
+  "特種車輛使用之實心輪胎Solid tires for special vehicles, 飛機胎airplane tires, 內胎 inner tubes": {
+    "name": "特種車輛使用之實心輪胎、飛機胎、內胎",
+    "name_en": "Solid tires for special vehicles, aircraft tires and inner tubes"
+  },
+  "玻璃水晶燈(Glass crystal chandeliers)": {
+    "duplicate_ids": {
+      "202412201625400.jpg": "feaafa30"
+    }
+  },
+  "瑜珈墊(Yoga mats)、 瑜珈按摩滾輪( yoga massage rollers)": {
+    "duplicate_ids": {
+      "202412081538110.jpg": "a3dfa623"
+    }
+  },
+  "環境衛生用藥( environmental hygiene products), 農藥( pesticides), 肥料(( fertilizers),)之金屬製容器(Metal and plastic containers ), 塑膠製容器( plastic containers )": {
+    "name": "環境衛生用藥、農藥、肥料之金屬製或塑膠製容器",
+    "name_en": "Metal or plastic containers for environmental pest-control products, pesticides or fertilizer"
+  },
+  "生理食鹽水瓶(Saline bottles)、 生理緩衝液瓶( physiological buffer bottles)、 (注射液)點滴瓶( (injection) drip bottles)": {
+    "name": "生理食鹽水瓶、生理緩衝液瓶、注射液點滴瓶",
+    "name_en": "Saline, buffer solution and IV infusion bottles"
+  },
+  "砂紙(Sandpaper)": {
+    "duplicate_ids": {
+      "202407211139400.jpg": "c00b7606"
+    }
+  },
+  "硬殼類(hard seafood shells)(貝殼(seashells)、牡蠣殼( oyster shells)、蛤殼、蛤蜊殼(Clam shells)、龍蝦殼(lobster shells)、螃蟹殼(crab shells)。": {
+    "instructions_en": "The directory lists both hard-shell composting and general garbage for this entry. Check with the district cleaning team for the current instructions.",
+    "name": "硬殼類（貝殼、牡蠣殼、蛤殼、蛤蜊殼、龍蝦殼、螃蟹殼）",
+    "name_en": "Hard seafood shells, including shells from oysters, clams, lobsters and crabs",
+    "source_digest": "aa3312f6ca013afe9353212ae39dfefba4a88444bc98e2e66190d70462e64fbd"
+  },
+  "礦泉水瓶(Mineral water bottles)": {
+    "key": "3921161a802aa8602365",
+    "name_en": "Mineral water bottles"
+  },
+  "米包裝袋": {
+    "name_en": "Rice packaging bags"
+  },
+  "紙容器 paper containers": {
+    "name": "紙容器",
+    "name_en": "Paper containers"
+  },
+  "紙尿片(Diapers)": {
+    "duplicate_ids": {
+      "202407221400310.jpg": "f543710c"
+    }
+  },
+  "紙餐盤(Paper plates), 紙餐具( paper tableware": {
+    "name": "紙餐盤、紙餐具",
+    "name_en": "Paper plates and paper tableware"
+  },
+  "罐頭鐵罐(Canned food iron cans)": {
+    "key": "5d6ec5c0664091353f98",
+    "name_en": "Steel food cans"
+  },
+  "耳罩(Ear protectors)": {
+    "duplicate_ids": {
+      "202411271503040.jpg": "85dc3af0"
+    }
+  },
+  "腳踏墊(Foot mats)": {
+    "duplicate_ids": {
+      "202407151326060.jpg": "1a90238f"
+    }
+  },
+  "茶飲塑膠瓶(Plastic tea drink bottles), 汽水塑膠瓶( soda plastic bottles), 可樂塑膠瓶( cola plastic bottles)": {
+    "key": "cdca029acb1d48de511b",
+    "name_en": "Plastic bottles for tea, soda and cola"
+  },
+  "螢光燈炮(Fluorescent light bulbs), 照明光源( lighting sources": {
+    "name": "螢光燈炮、照明光源",
+    "name_en": "Fluorescent light bulbs"
+  },
+  "蠟筆、粉蠟筆": {
+    "name_en": "Crayons and oil pastels"
+  },
+  "蠟紙(Wax paper)": {
+    "duplicate_ids": {
+      "202407211132220.jpg": "3898d97d"
+    }
+  },
+  "血糖機": {
+    "name_en": "Blood glucose meter"
+  },
+  "衛生棉(Sanitary napkins)": {
+    "duplicate_ids": {
+      "202407211106300.jpg": "7a2e4e44"
+    }
+  },
+  "裝填調製食品（含調味品）,(Packaging for processed foods (including seasonings)), 化妝品(cosmetics),飲料(beverages),清潔劑( cleaning agents),酒( alcohol),醋(vinegar),塗料(paints),包裝飲用水(bottled water)": {
+    "name": "裝填調製食品、調味品、化妝品、飲料、清潔劑、酒、醋、塗料、飲用水的玻璃容器",
+    "name_en": "Glass containers for food, seasonings, cosmetics, drinks, cleaners, vinegar and paint"
+  },
+  "複寫紙(Carbon paper)": {
+    "duplicate_ids": {
+      "202407221359010.jpg": "63ccb4e2"
+    }
+  },
+  "酒精自動感應噴霧機( Alcohol automatic sensing sprayers)、酒精消毒噴霧器(alcohol disinfectant sprayers)、智能酒精自動感應噴霧機(smart alcohol automatic sensing sprayers)、壁掛式酒精消毒機(wall-mounted alcohol disinfectant machines)": {
+    "duplicate_ids": {
+      "202410291108440.jpg": "ff14ad5b"
+    },
+    "name_en": "Automatic alcohol sanitizer dispensers, including wall-mounted sprayers"
+  },
+  "酒精自動感應噴霧機(Alcohol automatic sensing sprayers), 酒精消毒噴霧器( alcohol disinfectant sprayers), 智能酒精自動感應噴霧機( smart alcohol automatic sensing sprayers), 壁掛式酒精消毒機( wall-mounted alcohol disinfectant machines)": {
+    "name_en": "Automatic alcohol sanitizer dispensers, including wall-mounted sprayers"
+  },
+  "金屬門簾伸縮桿(Metal curtain rods)(伸縮桿 (extendable rods)、 浴簾桿( shower curtain rods)、 曬衣桿( drying rods)、 窗簾桿)( curtain rods))": {
+    "name": "金屬門簾伸縮桿（伸縮桿、浴簾桿、曬衣桿、窗簾桿）",
+    "name_en": "Metal extendable curtain, shower and clothes-drying rods"
+  },
+  "鈕扣型電池(Button-type batteries)": {
+    "duplicate_ids": {
+      "202410291111550.jpg": "99574c09"
+    }
+  },
+  "鋁容器(Aluminum containers),裝填調製食品鋁罐(aluminum containers for processed foods),塗料鋁罐(paint aluminum cans),鋁罐(aluminum cans),酒鋁罐(aluminum cans for alcohol),醋鋁罐(vinegar aluminum cans),飲料鋁罐(beverage aluminum cans)": {
+    "name_en": "Aluminum containers and cans for food, drinks, paint, alcohol or vinegar"
+  },
+  "鐵製用品(Iron products), 鐵窗( iron windows), 鐵板( iron plates), 鐵棍( iron rods), 鐵籠( iron cages), 鐵箱( iron boxes), 鐵製鉛筆盒( iron pencil cases), 鐵門( iron doors), 鐵鍋( iron pots), 鐵絲( iron wires), 鐵條( iron bars), 鐵塊( iron blocks)": {
+    "name_en": "Iron products, including window frames, sheet metal, rods, cages, boxes, cookware, wire and bars"
+  },
+  "鑰匙(Keys)": {
+    "duplicate_ids": {
+      "202407230928320.png": "580b82d4"
+    }
+  },
+  "陶瓷保溫瓶(Ceramic thermos bottles),、陶瓷保溫杯( ceramic thermos cups)": {
+    "instructions_en": "These ceramics cannot be incinerated. Wrap them securely and give them to the recycling truck crew for separate handling.",
+    "source_digest": "9116792b9d44370611ac3d86a9e764a58fd1d3957c6f83ffc0921ed534ef61e7"
+  },
+  "陶瓷花瓶(Ceramic vases)、 陶瓷花盆( ceramic flower pots)、 陶瓷盆栽( ceramic planters)、陶瓷碗盤Ceramic dinnerware (cups, bowls, plates)": {
+    "name": "陶瓷花瓶、陶瓷花盆、陶瓷盆栽、陶瓷碗盤",
+    "name_en": "Ceramic vases, plant pots, bowls and plates"
+  },
+  "雪平鍋(鋁鍋),Sauté pans (aluminum pans)": {
+    "name": "雪平鍋（鋁鍋）",
+    "name_en": "Yukihira aluminum saucepan"
+  },
+  "電動機車(掛牌)(Electric motorcycles (with plates))": {
+    "instructions_en": "Arrange collection of the registered vehicle with a qualified vehicle recycler. The city lists 0800-085717 for recycling information.",
+    "source_digest": "12156dc39a8da676da8f649633a953c97cfacded283918aad676a9f1f8f3af32"
+  },
+  "電腦介面卡(網路卡(Computer interface cards (network cards), 顯示卡( graphic cards), 音效卡( sound cards), 記憶體)( memory cards))": {
+    "name": "電腦介面卡（網路卡、顯示卡、音效卡、記憶體）",
+    "name_en": "Computer network, graphics and sound cards and memory"
+  },
+  "食用油塑膠瓶(Plastic bottles for edible oils), 沙拉油瓶( salad oil bottles)": {
+    "key": "0ef01774335232a706ed",
+    "name_en": "Plastic cooking oil and salad oil bottles"
+  },
+  "飯匙、飯杓、不沾飯匙": {
+    "name_en": "Rice paddles, rice spoons and nonstick rice paddles"
+  },
+  "飼料袋(Feed bags)": {
+    "duplicate_ids": {
+      "202407081707520.jpg": "8c019482"
+    }
+  },
+  "養樂多瓶(Yakult bottles)": {
+    "key": "f2e6dc973098cdb3c853",
+    "name_en": "Yakult bottles"
+  },
+  "髒塑膠袋": {
+    "name_en": "Dirty plastic bags"
+  }
+}
