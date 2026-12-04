@@ -310,6 +310,21 @@ for area in areas:
             raise ValueError("Street route references must come from reviewed shape publications")
         attach_cards(area, route_directory["areas"][area["id"]], snapshot["records"], card_edition["routes"])
         for service in area.get("official_status_routes", []):
+            if area["id"] == "yilan":
+                if area["tracker_url"] != "https://clean.ilepb.gov.tw/garbageMap/":
+                    raise ValueError("Invalid Yilan public route picker")
+                service["url"] = area["tracker_url"]
+                date.fromisoformat(service["reviewed"])
+                visits = service.pop("reviewed_visits")
+                reviewed = [r["id"] for r in snapshot["records"] if r["id"] in visits
+                            and r.get("district") == service["district"] and r["route_id"] == service["route"]
+                            and r["route"] == service["label"] and r.get("days", {}).get("garbage") == r.get("service_days")
+                            and r.get("service_days") and not r.get("note") and service["source_url"] in (
+                                r.get("source_url"), r.get("days_correction", {}).get("garbage", {}).get("source_url"))]
+                if not visits or len(visits) != len(set(visits)) or set(visits) != set(reviewed):
+                    raise ValueError("Yilan public route picker differs from its reviewed visits")
+                service["visits"] = reviewed
+                continue
             link = urlsplit(service["url"])
             route_path, _, query = link.fragment.partition("?")
             params = parse_qs(query)

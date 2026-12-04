@@ -19,6 +19,8 @@ struct Update {
     visit: Option<Visit>,
     stream: String,
     days: Vec<u8>,
+    #[serde(default)]
+    require_service_days: bool,
     original_days: Option<Vec<u8>>,
     source_url: String,
     published: Option<LocalDate>,
@@ -94,6 +96,13 @@ pub fn apply(records: &mut [Value], path: &Path) -> Result<()> {
                 "review moved or renumbered stop {}",
                 change.id
             );
+            if change.require_service_days {
+                ensure!(
+                    row["service_days"] == json!(change.days) && row.get("note").is_none(),
+                    "review changed service weekdays for {}",
+                    change.id
+                );
+            }
             if let Some(visit) = change.visit {
                 ensure!(
                     row["route_id"] == visit.route

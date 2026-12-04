@@ -51,7 +51,7 @@ def source_uses(data, catalog):
         citations(area.get("assigned_trips", area.get("assigned_trip")), area["id"], "calendars")
         citations(area.get("chiayi_trip"), area["id"], "calendars")
         for service in area.get("official_status_routes", []):
-            add(service["url"], area["id"], "directory")
+            add(service.get("url", area["tracker_url"]), area["id"], "directory")
             add(service["source_url"], area["id"], "calendars")
         if review := area.get("chiayi_street_review"):
             citations(json.loads((data / "vehicle-reviews" / (review + ".json")).read_text()), area["id"], "calendars")
