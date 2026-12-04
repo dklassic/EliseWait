@@ -53,6 +53,18 @@ class MinistryDiagramTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"Directory and route diagram differ"):
             cards.reviewed(diagram(entry(dbid="222"),[good]),"臺北市",r)
 
+    def test_conflicting_day_and_night_route_names_withhold_stop_times(self):
+        night = entry(label="第五清運區(夜間)")
+        day = entry(label="第五清運區(日間)")
+        result = cards.reviewed(diagram(day,[(1,"新民診所","06:35","100")]), "臺北市", night)
+        self.assertEqual(result["unavailable"], "conflicting_route_name")
+        self.assertEqual(result["diagram_label"], day[3])
+        self.assertEqual(result["stops"], [])
+        result["checked"] = "2026-12-04"
+        record = [*night, ["local-route"]]
+        cards.attach_cards({"name_zh":"臺北市"}, [record], [], {night[4]:result})
+        self.assertEqual(record[5:], [None, [], "2026-12-04", "conflicting_route_name"])
+
     def test_repeated_numbers_preserve_distinct_cards_and_only_exact_unique_crosswalks(self):
         source = entry()
         public = [[1,"興華一路243號對面","07:00","7652655465"], [1,"潭興路二段332巷30弄2-1號","07:00","7752655158"],

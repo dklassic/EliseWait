@@ -131,8 +131,9 @@ def reviewed(raw, area, record):
     diagram.feed(raw.decode("utf-8-sig"))
     diagram.close()
     same = lambda a, b: clean(a).replace("台", "臺") == clean(b).replace("台", "臺")
+    printed_label = diagram.meta.get("清運路線名稱")
     if (diagram.links != {dbid} or diagram.meta.get("清運路線序號") != code
-            or not same(diagram.meta.get("清運路線名稱", ""), label)
+            or printed_label is None
             or not same(diagram.meta.get("縣市別", ""), area)
             or not same(diagram.meta.get("鄉鎮市區", ""), district)):
         raise ValueError(f"Directory and route diagram differ for {dbid}")
@@ -140,6 +141,9 @@ def reviewed(raw, area, record):
         raise ValueError(f"Missing Ministry stop list in {dbid}")
     result = {"area":area, "district":district, "code":code, "label":label,
               "source":f"{ROUTE}?ddsPageID=LINEPIC&dbid={dbid}", "sha256":sha256(raw).hexdigest(), "stops":[]}
+    if not same(printed_label, label):
+        result.update(unavailable="conflicting_route_name", diagram_label=printed_label)
+        return result
     printed_method = diagram.meta.get("清運方式")
     if printed_method and not same(printed_method, method):
         result["diagram_method"] = printed_method
@@ -258,6 +262,8 @@ def attach_cards(area, entries, visits, reviews, tables=None):
                 or any(n not in repeated for n, count in numbers.items() if count > 1)
                 or len({c[3] for c in cards}) != len(cards)):
             raise ValueError("Duplicate published stop in " + dbid)
+        if release and release.get("unavailable") == "conflicting_route_name":
+            entry[5] = None
         entry.append(cards)
         if table:
             entry.extend([table["checked"], None, {"pages":len(table["pages"]), "total_pages":table["total_pages"]}])
@@ -338,7 +344,7 @@ def load_card_edition(data_dir, directory):
                     or stage["source"] != f"{ROUTE}?ddsPageID=LINEPIC&dbid={dbid}"
                     or not re.fullmatch(r"[0-9a-f]{64}", stage["sha256"]) or date.fromisoformat(stage["checked"]).isoformat() != stage["checked"]):
                 raise ValueError(f"Diagram stage differs from directory for {dbid}")
-            if stage.get("unavailable") not in (None, "no_published_stops", "no_resident_stops", "restricted_service", "ambiguous_stop_identity"):
+            if stage.get("unavailable") not in (None, "no_published_stops", "no_resident_stops", "restricted_service", "ambiguous_stop_identity", "conflicting_route_name"):
                 raise ValueError("Unknown diagram outcome for " + dbid)
             if bool(stage.get("unavailable")) == bool(stage["stops"]) or "details" in stage:
                 raise ValueError("Contradictory Ministry diagram outcome for " + dbid)

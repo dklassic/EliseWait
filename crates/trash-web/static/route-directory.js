@@ -10,6 +10,7 @@ const methods = {
   "單一定點清運": "Single collection site",
 };
 const emptyReasons = {
+  conflicting_route_name: ["目錄與路線圖所列班次名稱不一致，請比對官方班表。", "The directory and diagram give different run names. Check the official timetable."],
   no_published_stops: ["路線圖未列站點。", "The diagram lists no stops."],
   no_resident_stops: ["路線圖未列家戶收運站點。", "The diagram lists no household pickup stops."],
   restricted_service: ["此路線為特定對象收運。", "This route serves a restricted group."],

@@ -276,6 +276,10 @@
       [10,"野銀望海民宿(進入野銀部落)","18:50","7350586997"],
       [11,"野銀伊娜民宿(離開野銀部落)","19:10","7250587004"],
       [12,"蘭嶼貯存場","19:25","7150587016"]]},
+    "6611478060":{"area":"臺東縣","district":"卑南鄉","code":"V95420011","label":"KEH-5210經太平村、利嘉村、東興村清運","source":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEPIC&dbid=6611478060","sha256":"b3d3db262010a683fa0c5021e73643fbeef198409c927ecbfb8d972dadecb631","checked":"2026-12-04","stops":[
+      [1,"KEH-5210經太平村清運","13:00","7450587385"],
+      [2,"KEH-5210經利嘉村清運","13:10","7350587397"],
+      [3,"KEH-5210經東興村清運","13:20","7250587404"]]},
     "6611478165":{"area":"臺東縣","district":"關山鎮","code":"V95620002","label":"德高里(德高社區)","source":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEPIC&dbid=6611478165","sha256":"5ad503bcde2b2e05e328e1960016e96183f9ef386f25f7934024931991cc944b","checked":"2026-12-04","stops":[
       [2,"省道台9線以北→德高香丁觀光果園","06:20","7550587878"],
       [3,"東5線以北→福德亭→省道台9線以南","07:10","7450587880"],
@@ -427,6 +431,16 @@
       [3,"森永村","18:40","7850590344"],
       [4,"復興路","19:00","7750590356"],
       [5,"安朔村","19:40","7650590368"]]},
+    "6971477834":{"area":"臺東縣","district":"台東市","code":"V95020013","label":"KEM-8325","source":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEPIC&dbid=6971477834","sha256":"dfcbd9eb6415a48c2d2db09f5785f459f751dfdc439bd6ff563ed45d9df5d04a","checked":"2026-12-04","stops":[
+      [1,"大學路1段32巷","16:40","7350586092"],
+      [2,"雲南路326巷","17:05","7250586109"],
+      [3,"建和二街7巷","17:50","7150586111"],
+      [4,"雲南路322巷","18:15","7050586123"],
+      [5,"豐榮路145巷61弄(豐榮國小門口)","19:00","7950586135"],
+      [6,"大忠路","19:20","7850586147"],
+      [7,"長沙街206巷","19:45","7750586159"],
+      [8,"咸陽街10巷","20:15","7650586161"],
+      [9,"臨潼街20巷","20:55","7550586173"]]},
     "6971477939":{"area":"臺東縣","district":"綠島鄉","code":"V95110002","label":"南寮村大馬路.柴口大路.公館村大路","source":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEPIC&dbid=6971477939","sha256":"b5c37d663248a180dd1fb8940c36275eb2dad761a07119936efa1034b5bf1bbe","checked":"2026-12-04","stops":[
       [1,"南寮村大路至柴口村","13:30","7250586709"],
       [2,"柴口村大路至公館村大路","13:30","7150586711"]]},
@@ -444,6 +458,8 @@
       [2,"萬安村","18:05","7450588385"],
       [3,"富興村","18:18","7350588397"],
       [4,"振興村","18:30","7250588404"]]},
+    "6971478339":{"area":"臺東縣","district":"東河鄉","code":"V95910009","label":"臺23線幽谷北段:花固,美蘭,北溪,德高老,順那-東河鄉東23線幽谷南段:後寮,七塊厝,烏心石","source":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEPIC&dbid=6971478339","sha256":"ebf7f100659aca435e9f17a01e69f251aaf88a36e0d5972eee4ff76f69f00a46","checked":"2026-12-04","stops":[
+      [1,"東河鄉臺23線幽谷北段 北源村 花固 美蘭 北溪 德高老 順那","17:30","7050588628"]]},
     "6971478434":{"area":"臺東縣","district":"長濱鄉","code":"V96210006","label":"機關學校寧埔國小、長濱國小及長濱國中","source":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEPIC&dbid=6971478434","sha256":"6b749257f191a1fb75980fa1b6f61d10bc905bdad1aef171ac6efba24a0ffd95","unavailable":"restricted_service","checked":"2026-12-04","stops":[]},
     "6971478539":{"area":"臺東縣","district":"達仁鄉","code":"V96620008","label":"路線一紙類","source":"https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEPIC&dbid=6971478539","sha256":"aa809b3d2c7c9ce59865cc68ee201ec2482e1d2f6079150bfa1df64d91e2661b","checked":"2026-12-04","stops":[
       [1,"土坂村(紙類)","17:30","7250590306"],

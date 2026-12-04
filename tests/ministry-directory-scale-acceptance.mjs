@@ -31,7 +31,7 @@ async function run() {
   check(list.children.length === 80 && more.hidden && list.lastElementChild.value === 80, "Incomplete published route sequence");
   search("empty route");
   const statuses = [...document.querySelectorAll("[data-diagram-status]")];
-  check(statuses.length === 4 && new Set(statuses.map(s => s.textContent)).size === 4 &&
+  check(statuses.length === 5 && new Set(statuses.map(s => s.textContent)).size === 5 &&
     statuses.every(s => s.nextElementSibling?.href.includes("ddsPageID=LINEPIC")), "Empty diagram reasons or source links missing");
   search("新竹縣竹北市台光路５０號");
   await wait(() => q("[data-ministry-visit]"));
