@@ -46,6 +46,36 @@ pub fn apply(rows: &mut [Value], index: &str) -> Result<()> {
     apply_register(rows, index, false)
 }
 
+// The two named Guohua St crossings have NLSC junction coordinates, independent
+// of the street-side house numbers used to qualify municipal GPS observations.
+pub fn apply_chiayi(rows: &mut [Value]) -> Result<()> {
+    apply(rows, CHIAYI)?;
+    let trip: Value = serde_json::from_str(include_str!(
+        "../../../data/vehicle-reviews/chiayi-guohua.json"
+    ))?;
+    let stops = trip["stops"]
+        .as_array()
+        .context("missing Chiayi reviewed stops")?;
+    for row in rows {
+        if row["route_id"] != trip["route_id"] || row["source_url"] != trip["source_url"] {
+            continue;
+        }
+        if let Some(site) = stops.iter().find(|s| {
+            s["point"].is_array()
+                && ["id", "sequence", "addr", "time"]
+                    .iter()
+                    .all(|k| row[k] == s[k])
+        }) {
+            row["lat"] = site["point"][0].clone();
+            row["lon"] = site["point"][1].clone();
+            row["district"] = trip["district"].clone();
+            row["point_basis"] = "road_intersection".into();
+            row["point_source_url"] = trip["sources"][0].clone();
+        }
+    }
+    Ok(())
+}
+
 pub fn apply_in_published_districts(rows: &mut [Value], index: &str) -> Result<()> {
     apply_register(rows, index, true)
 }

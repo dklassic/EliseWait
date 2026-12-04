@@ -36,6 +36,7 @@ test("every Chiayi reference pin is inside its source district and joins to its 
   const used = new Set();
   const offsetVisits = [];
   for (const row of records) {
+    if (row.point_basis === "road_intersection") continue;
     const point = points[row.addr];
     if (!point) {
       assert.equal(row.lat, null, row.id);

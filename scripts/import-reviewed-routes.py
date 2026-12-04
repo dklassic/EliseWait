@@ -136,6 +136,7 @@ def build_snapshot(source, policy, folder, stamp):
     if source["id"] == "chiayi-city-reviewed-stop-schedule":
         from chiayi_timetables import apply as apply_chiayi
         city_register = json.loads((ROOT / "data/stop-locations/chiayi-city.json").read_text())
+        chiayi_street = json.loads((ROOT / "data/vehicle-reviews/chiayi-guohua.json").read_text())
     if source["id"] == "taoyuan-reviewed-stop-schedule":
         from taoyuan_route_maps import apply_points
         taoyuan_points = json.loads((ROOT / "data/stop-locations/taoyuan.json").read_text())
@@ -179,7 +180,7 @@ def build_snapshot(source, policy, folder, stamp):
             complete = complete and before == len(rows)
         if city_register is not None:
             before = {row["sequence"] for row in rows}
-            rows = apply_chiayi(rows, code, city_register)
+            rows = apply_chiayi(rows, code, city_register, chiayi_street)
             complete = complete and before == {row["sequence"] for row in rows}
         if taoyuan_points is not None:
             apply_points(rows, code, taoyuan_points)

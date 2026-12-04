@@ -48,7 +48,7 @@ export function publishedStreetGeometry(entry, asset) {
   return geometry;
 }
 
-function mapRoute(element, stops, selected, ordered, hasMapOverlay) {
+function mapRoute(element, stops, selected, ordered, hasMapOverlay, linkTimetable) {
   const mapped = stops.filter(hasPoint);
   if (!globalThis.L || (!mapped.length && !hasMapOverlay)) {
     element.hidden = true;
@@ -60,7 +60,7 @@ function mapRoute(element, stops, selected, ordered, hasMapOverlay) {
   }).addTo(map);
   const bounds = L.latLngBounds([]);
   let timetableLine, streetLine;
-  if (mapped.length && ordered && selected.route_complete !== false) {
+  if (mapped.length && linkTimetable) {
     timetableLine = L.polyline(mappedStopSegments(stops), {color: "#426b59", weight: 2, dashArray: "5 6", interactive: false}).addTo(map);
   }
   let selectedMarker;
@@ -71,7 +71,7 @@ function mapRoute(element, stops, selected, ordered, hasMapOverlay) {
     const marker = L.circleMarker(point, {radius: target ? 9 : 4, color: target ? "#83340d" : "#24584a",
       fillColor: target ? "#ffbd83" : "#cbe1cc", fillOpacity: 1, weight: 2})
       .addTo(map).bindTooltip(esc((ordered ? row.sequence + " · " : "") + row.addr +
-        (row.house_reference ? " · " + houseReferenceNote(row) : row.point_basis === "house_number" ? t("（門牌參考位置）", " (house-number location)") : "")));
+        (row.house_reference ? " · " + houseReferenceNote(row) : row.point_basis === "road_intersection" ? t("（路口參考位置）", " (published intersection)") : row.point_basis === "house_number" ? t("（門牌參考位置）", " (house-number location)") : "")));
     if (target) selectedMarker = marker;
   }
   selectedMarker?.bringToFront();
@@ -96,7 +96,7 @@ function mapRoute(element, stops, selected, ordered, hasMapOverlay) {
       map.invalidateSize();
       map.fitBounds(bounds.extend(streetLine.getBounds()), {padding:[18, 18], maxZoom:16, animate:false});
     },
-    vehicle(fix, reports) {
+    vehicle(fix, reports, keepCrossingVisible) {
       if (drawn !== reports) {
         drawn = reports;
         olderReports.clearLayers();
@@ -116,6 +116,9 @@ function mapRoute(element, stops, selected, ordered, hasMapOverlay) {
         element.hidden = false;
         map.invalidateSize();
         map.setView(point, 16, {animate:false});
+      }
+      if (keepCrossingVisible && selectedMarker && !map.getBounds().contains(point)) {
+        map.fitBounds(L.latLngBounds([point, selectedMarker.getLatLng()]), {padding:[18,18], maxZoom:16, animate:false});
       }
       if (!vehicleMarker) vehicleMarker = L.marker(point, {icon: L.divIcon({
         className: "tracker-marker tracker-vehicle", iconSize: [30, 30], html: icon("truck"),
@@ -213,13 +216,15 @@ export function showStopPreview(container, guide, area, selection) {
     const junction = junctionStreets(row, area.id);
     const street = scheduled && !notice && publishedStreetShape(snapshot, area, row, stream, date);
     const selectedLegend = row.house_reference ? t("橘色為參考門牌。", "Orange marks the reference house.") + " " + houseReferenceNote(row) :
+      row.point_basis === "road_intersection" ? t("橘色為班表所列路口的參考位置，候車請依班表所列路側。", "Orange marks the published intersection. Follow the timetable for the pickup side of the street.") :
       row.point_basis === "house_number" ? t("橘色為門牌參考位置，候車請依班表所列路側。", "Orange marks the approximate house-number location. Follow the timetable address for the pickup side of the street.") :
       hasPoint(row) ? t("橘色為選取站點。", "Orange marks your stop.") :
         t("所選站點的座標待確認。", "The selected stop’s coordinates are unverified.");
     const pointLegend = [selectedLegend, shownStops.some(r => r !== row && r.house_reference)
       ? t("其他門牌圖釘請依站名所列路側候車。", "For other house-number pins, use the pickup side in the stop name.") : ""].filter(Boolean).join(" ");
+    const linkTimetable = ordered && row.route_complete !== false && row.route_id !== area.chiayi_street_trip?.route_id;
     const mapLegend = [esc(pointLegend),
-      ordered && row.route_complete !== false && shownStops.some((r, i) => i > 0 && hasPoint(r) && hasPoint(shownStops[i - 1]))
+      linkTimetable && shownStops.some((r, i) => i > 0 && hasPoint(r) && hasPoint(shownStops[i - 1]))
         ? t("虛線示意班表站序。", "Dashed lines show scheduled stop order.") : "",
     ].filter(Boolean).join(" ");
     const routeHeading = shownStops.some(r => r.visit_kind === "segment") ? t("已公布的路線順序", "Published route sequence") :
@@ -242,8 +247,10 @@ export function showStopPreview(container, guide, area, selection) {
       `<strong>${esc(schedule)}</strong>${scheduled && row.time_basis !== "departure" ? relativeClock(timedVisit.time, timedVisit.end_time, "schedule") : ""}${available ? `<small>${available}</small>` : ""}`}</div>`;
     const options = choices.map(key => `<a class="button" href="${esc(pickupUrl(area.id, row, date, key, days))}" ${key === stream ? 'aria-current="true"' : ""}>${wasteLabel(key)}</a>`).join("");
     const sources = new Map([[snapshot.catalog, snapshot.title || t("站點班表", "Stop timetable")]]);
-    if (chiayi) sources.set(chiayi.stop.source_url, t("市府路段門牌資料", "City house numbers on this street"));
-    if (row.point_source_url) sources.set(row.point_source_url, row.point_basis === "operator_stop"
+    if (chiayi?.street) sources.set(chiayi.trip.sources[1], t("國華街門牌位置", "House numbers along Guohua Street"));
+    else if (chiayi) sources.set(chiayi.stop.source_url, t("市府路段門牌資料", "City house numbers on this street"));
+    if (row.point_source_url) sources.set(row.point_source_url, row.point_basis === "road_intersection"
+      ? t("國土測繪中心路口坐標", "National Land Surveying and Mapping Center intersection coordinates") : row.point_basis === "operator_stop"
       ? t("市府清運點地圖", "City pickup point map") : t("政府門牌坐標", "Official house-number coordinates"));
     if (row.departure_source_url) sources.set(row.departure_source_url, t("鄉公所駛離時間公告", "Township departure notice"));
     if (row.window_source_url) sources.set(row.window_source_url, t("清潔隊收運時段", "Local collection team’s pickup window"));
@@ -288,7 +295,7 @@ export function showStopPreview(container, guide, area, selection) {
       }
     };
     const live = panel.querySelector("[data-preview-live]");
-    stopMap = mapRoute(panel.querySelector(".pickup-map"), shownStops, row, ordered, !!(chiayi || street || junction));
+    stopMap = mapRoute(panel.querySelector(".pickup-map"), shownStops, row, ordered, !!(chiayi || street || junction), linkTimetable);
     if (junction) cancelJunction = bindJunctionLookup(panel, area, row, junction, (point, label) => stopMap.junction?.(point, label));
     if (street && stopMap.street) {
       const owner = stopMap;
@@ -346,7 +353,7 @@ export function showStopPreview(container, guide, area, selection) {
         reportsPanel.querySelector("ol").innerHTML = reports.length < 2 ? "" : reports.map(fix =>
           `<li><time>${esc(localTime(fix.when))}</time> · ${esc(fix.address || [fix.lat.toFixed(5), fix.lon.toFixed(5)].join(", "))}</li>`).join("");
       }
-      stopMap.vehicle?.(vehicle, reports);
+      stopMap.vehicle?.(vehicle, reports, chiayi?.street);
       const current = vehicle && progress ? orderedRows.get(progress.stopId) : null;
       if (observedRow !== current) {
         observedRow?.querySelector("[data-observed-stop]")?.remove();
@@ -361,7 +368,12 @@ export function showStopPreview(container, guide, area, selection) {
       const cityTime = estimate ? `<div class="pickup-time city-estimate"><span>${t("市府預估抵達", "City arrival estimate")}</span><strong>${esc(windowOf(estimate.start, estimate.end))}</strong>${relativeClock(estimate.start, estimate.end, "city")}<small>${t("擷取時間", "Retrieved")} ${esc(localTime(estimate.received))} · <a href="${url(guide.live[area.arrivals_source]?.catalog)}">${t("市府預估資料", "City estimate source")}</a></small><small>${t("市府資料未附預估發布時間或班次日期。", "The city omits the prediction issue time and service date.")}</small></div>` : "";
       const gpsTime = vehicle ? `<p>${icon("truck")} ${esc(vehicle.id)} · ${t("觀測時間", "GPS observation")} ${esc(localTime(vehicle.when))} · <a href="${url(guide.live[area.live_source || area.fallback_live_source]?.catalog)}">${t("市府車輛位置", "City GPS source")}</a></p>` : "";
       const predicted = prediction ? `<div class="pickup-time app-estimate"><span>${t("本站預估抵達", "App-estimated arrival")}</span><strong>${esc(windowOf(prediction.start, prediction.end))}</strong>${relativeClock(prediction.start, prediction.end, "prediction")}<small>${t("依據車輛定位時間", "Based on GPS observation at")} ${esc(localTime(prediction.observed))}</small></div>` : "";
-      const position = previousStop ? `<p>${t(`市府先前曾回報這輛車位於「${esc(previousStop)}」附近。`,
+      const crossing = {street:t("最近定位在國華街。", "The last GPS report was on Guohua Street."),
+        north:t("最近定位在所選路口以北。", "The last GPS report was north of your crossing."),
+        south:t("最近定位在所選路口以南。", "The last GPS report was south of your crossing."),
+        near:t("最近定位在所選路口附近。", "The last GPS report was near your crossing.")}[info?.crossingPosition];
+      const position = crossing ? `<p>${crossing}${info.southbound ? " " + t("最近兩次定位顯示垃圾車沿國華街向南移動。",
+        "The two latest GPS reports show the truck moving south along Guohua Street.") : ""}</p>` : previousStop ? `<p>${t(`市府先前曾回報這輛車位於「${esc(previousStop)}」附近。`,
         `The city previously reported this truck near ${esc(previousStop)}.`)}</p>` : nearStreet ? `<p>${t(`垃圾車最近回報的位置在 ${esc(nearStreet)} 附近。`,
         `The garbage truck was last reported near ${esc(nearStreet)}.`)}</p>` : Number.isFinite(addressDistance) ? `<p>${t(
         `此班表所列車輛最近一次定位距門牌位置約 ${addressDistance} 公尺。`,

@@ -35,7 +35,7 @@ FIXED = {
 NIGHT_SITES = {1: "垂楊路（文化公園旁）", 2: "文化路（土地銀行旁）"}
 
 
-def apply(rows, code, register):
+def apply(rows, code, register, street=None):
     result = []
     fixed = FIXED.get(code, {})
     reviewed = set()
@@ -52,6 +52,12 @@ def apply(rows, code, register):
         point = register["points"].get(address)
         if point:
             row.update(point, point_basis="house_number", point_source_url=register["catalog"])
+        if street and code == street["route_id"] and row["source_url"] == street["source_url"]:
+            site = next((s for s in street["stops"] if s.get("point") and all(row[k] == s[k]
+                         for k in ("id", "sequence", "addr", "time"))), None)
+            if site:
+                row.update(district=street["district"], lat=site["point"][0], lon=site["point"][1],
+                           point_basis="road_intersection", point_source_url=street["sources"][0])
         if code == "II10036":
             if row["route"] != "PM11043路線":
                 raise ValueError("Review the Huzinei operating assignment")

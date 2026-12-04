@@ -318,6 +318,20 @@ for area in areas:
                                  and r.get("days_correction", {}).get("garbage", {}).get("source_url") == service["source_url"]]
             if not service["visits"]:
                 raise ValueError("Keelung status page has no matching verified visits")
+        if review := area.pop("chiayi_street_review", None):
+            run = json.loads((Path("data/vehicle-reviews") / (review + ".json")).read_text())
+            stops = {row["id"]: row for row in snapshot["records"]}
+            for site in run["stops"]:
+                row = stops.get(site["id"], {})
+                if (row.get("route_id") != run["route_id"] or row["route"] != run["route_label"]
+                        or row["source_url"] != run["source_url"] or any(row[k] != site[k] for k in ("addr", "time", "sequence"))
+                        or not set(run["weekdays"]) <= set(row["days"]["garbage"])
+                        or ("point" in site and (site["point"] != [row["lat"], row["lon"]]
+                            or row.get("point_basis") != "road_intersection" or row.get("point_source_url") != run["sources"][0]))):
+                    raise ValueError("Chiayi street observation review differs from the released Friday visit")
+            # The Ministry assignment is on the timetable page and can change independently of the printed stops.
+            if snapshot["resources"].get(run["route_id"], {}).get("sha256") == run["schedule_resource_sha256"]:
+                area["chiayi_street_trip"] = run
         if pickers := area.get("official_stop_pickers"):
             stops = {row["id"]: row for row in snapshot["records"]}
             seen_picker_visits = set()

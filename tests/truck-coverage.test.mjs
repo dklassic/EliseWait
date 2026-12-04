@@ -67,7 +67,12 @@ test("source windows, qualified route patterns, fleet samples and independent ob
   const fieldLane = chiayi.field_evidence.find(item=>item.kind==="field_gps_near_named_lane");
   assert.equal(fieldLane.visits.length,1);
   assert.equal(fieldLane.candidate_house_numbers,15);
-  if (chiayi.fleet.browser_status !== "verified") assert.equal(chiayi.capabilities.stop_gps.visits,0);
+  const motion = chiayi.field_evidence.find(item=>item.kind==="field_street_motion");
+  assert.equal(motion.accepted_distinct_device_fixes,3);
+  assert.equal(motion.independently_timestamped_pickup_events,0);
+  assert.equal(chiayi.capabilities.ordered_progress.visits,0);
+  assert.equal(chiayi.capabilities.stop_gps.visits, chiayi.fleet.browser_status==="verified" ? 3 : 0);
+  assert.equal(chiayi.reviewed_bindings.find(b=>b.route===motion.route).visits,2);
   assert.equal(areas.get("kinmen").review.rights_evidence,"https://data.gov.tw/suggests/83475");
 });
 test("removing or expiring approvals removes eligible visits while historical field evidence stays dated", async () => {

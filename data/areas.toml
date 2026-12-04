@@ -377,6 +377,7 @@ schedule_districts = ["東區", "西區"]
 bins = false
 live = true
 live_source = "chiayi-city-truck-positions"
+chiayi_street_review = "chiayi-guohua"
 
 [area.chiayi_trip]
 route_id = "II20027"

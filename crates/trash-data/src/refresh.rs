@@ -115,7 +115,7 @@ fn locate(s: &Source, rows: &mut [Value]) -> Result<()> {
         "taichung_schedule" => crate::taichung_stops::apply_house_numbers(rows),
         "hsinchu_city_schedule" => crate::house_numbers::apply(rows, crate::house_numbers::HSINCHU),
         "ministry_reviewed_schedule" if s.id == "chiayi-city-reviewed-stop-schedule" => {
-            crate::house_numbers::apply(rows, crate::house_numbers::CHIAYI)
+            crate::house_numbers::apply_chiayi(rows)
         }
         "ministry_reviewed_schedule" if s.id == "pingtung-reviewed-stop-schedule" => {
             crate::house_numbers::apply_in_published_districts(rows, crate::house_numbers::PINGTUNG)

@@ -24,7 +24,7 @@ import { distance, eligible, houseReferenceNote, loadPlaceSnapshot, mappedStopSe
 import { bindRouteDirectory } from "./route-directory.js";
 import { pickupServices } from "./pickup-services.js";
 import { canReadNewTaipeiRoute, sameReviewedNewTaipeiRun } from "./new-taipei-live.js";
-import { chiayiVisit } from "./chiayi-live.js";
+import { chiayiTrips, chiayiVisit } from "./chiayi-live.js";
 import { scopedCityEstimate } from "./gushan-live.js";
 import { tainanAssignments } from "./tainan-live.js";
 import { districtsForArea } from "./location-boundaries.js";
@@ -402,6 +402,7 @@ function stopEvidence(row) {
 }
 function walkLink(r, city) {
   const label = r.house_reference ? t("依班表地點查詢步行路線 ↗", "Walking directions to the printed location ↗") :
+    r.point_basis === "road_intersection" ? t("步行至路口 ↗", "Walk to the intersection ↗") :
     r.point_basis === "house_number" ? t("步行至門牌位置 ↗", "Walk to house number ↗") : t("步行路線 ↗", "Walk here ↗");
   return `<a class="button" href="${url(walkingDirections(r, city))}">${label}</a>`;
 }
@@ -419,6 +420,7 @@ function mapPopup(p, row, kind) {
     el.innerHTML = `<span class="badge">${label}</span><h3>${wasteText(row.addr)}</h3>
        <p>${isStop ? `${esc(row.time)}${row.end_time ? "–" + esc(row.end_time) : ""} · ${wasteText(row.route)} ${esc(row.run || "")}` : esc(row.operator)}</p>
        ${row.point_basis === "house_number" ? `<p>${esc(houseReferenceNote(row) || t("此點為市府門牌參考位置，候車請依班表所列路側。", "This pin shows the approximate house-number location. Follow the timetable address for the pickup side of the street."))} <a href="${url(row.point_source_url)}">${t("門牌資料", "Address source")}</a></p>` : ""}
+       ${row.point_basis === "road_intersection" ? `<p>${t("此點為班表所列路口的參考位置。", "This pin marks the intersection named in the timetable.")} <a href="${url(row.point_source_url)}">${t("路口資料", "Intersection source")}</a></p>` : ""}
        ${stopEvidence(row)}
        ${row.note ? `<p>${wasteText(row.note)}</p>` : ""}
        <div class="actions">${isStop ? stopActions(p, row, readSavedStops().get(p.area.id)?.has(row.id)) : ""}${walkLink(row, p.area.name_zh)}</div><small data-popup-feedback role="status"></small>`;
@@ -545,15 +547,15 @@ function drawMarkers(rows) {
 function updateList(fit = true) {
   const p = active;
   if (!p?.snap || !$("listing")) return;
-  if (p.mode === "stops" && (p.area.arrival_routes || p.area.route_relay || p.area.id === "tainan" || p.area.chiayi_trip)) {
+  if (p.mode === "stops" && (p.area.arrival_routes || p.area.route_relay || p.area.id === "tainan" || chiayiTrips(p.area).length)) {
     const relay = p.area.route_relay;
     const routes = [...(p.area.arrival_routes || []), ...(relay?.routes || []).filter(id => canReadNewTaipeiRoute(relay, id))];
     const material = !p.stream || p.stream === "general" ? "garbage" : p.stream;
     const trips = tainanAssignments(p.area, p.date);
-    const chiayi = p.area.chiayi_trip && gps.permitted(p.feed) ? p.area.chiayi_trip : null;
+    const chiayi = gps.permitted(p.feed) ? chiayiTrips(p.area) : [];
     const estimateScopes = (p.area.city_estimate_scopes || []).filter(scope => scope.stream === material);
     const ids = [...routes, ...trips.map(trip => trip.route_id), ...estimateScopes.map(scope => scope.route)];
-    if (chiayi) ids.push(chiayi.route_id);
+    ids.push(...chiayi.map(trip => trip.route_id));
     const candidates = new Map(ids.map(id => [id, []]));
     for (const row of p.snap.records) {
       if (!p.district || row.district === p.district) candidates.get(row.route_id)?.push(row);
@@ -575,8 +577,8 @@ function updateList(fit = true) {
       if (visit) entries.push(visit);
     }
     if (material === "garbage") {
-      if (chiayi) {
-        const visits = candidates.get(chiayi.route_id).filter(row => serves(row) && chiayiVisit(p.area, row, p.date, "general"));
+      for (const trip of chiayi) {
+        const visits = candidates.get(trip.route_id).filter(row => serves(row) && chiayiVisit(p.area, row, p.date, "general"));
         const visit = nearestScheduledWindow(visits, p.date);
         if (visit) entries.push(visit);
       }

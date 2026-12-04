@@ -773,6 +773,78 @@
         "newest_observed_at": "2026-12-04T14:49:54+08:00",
         "source": "https://cleaner.web.cycepb.gov.tw/Car.ashx?SAVE=Y",
         "reference": "https://elise-wait.chosenconcept.workers.dev/api/trucks/chiayi-city"
+      },
+      {
+        "kind": "field_street_motion",
+        "date": "2026-12-04",
+        "route": "II20016",
+        "stream": "garbage",
+        "plate": "KEB-3776",
+        "service": "31",
+        "visits": [
+          "moenv-II20016-13-0f319815b1ef",
+          "moenv-II20016-14-91c15ffb7130"
+        ],
+        "source": "https://cleaner.web.cycepb.gov.tw/Car.ashx?SAVE=Y",
+        "assignment_source": "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6091479527",
+        "position_sources": [
+          "https://data.gov.tw/dataset/167920",
+          "https://data.gov.tw/dataset/179401"
+        ],
+        "samples": [
+          {
+            "received": "2026-12-04T09:29:19+00:00",
+            "response_sha256": "deef74009b34b6233fa46ee05e6f92fe4ac5739d455e2122a6ce76d8a7961a03",
+            "fleet_size": 41,
+            "matching_service_or_plate": 1,
+            "when": "17:24:42",
+            "caption": "嘉義市西區 縣159 林森西路",
+            "lat": 23.483805,
+            "lon": 120.447827
+          },
+          {
+            "received": "2026-12-04T09:34:23+00:00",
+            "response_sha256": "9c3d331170cdeee7d3e8d6003647c0d4b08e65c1326243bc856ab0564d08e3c9",
+            "fleet_size": 41,
+            "matching_service_or_plate": 1,
+            "when": "17:29:42",
+            "caption": "嘉義市西區 國華街",
+            "lat": 23.481528,
+            "lon": 120.448243
+          },
+          {
+            "received": "2026-12-04T09:39:27+00:00",
+            "response_sha256": "918e41bac8b20d01235a884264fd9afdb1accf0e26761ce5f5d72054e7f9b10a",
+            "fleet_size": 41,
+            "matching_service_or_plate": 1,
+            "when": "17:34:42",
+            "caption": "嘉義市西區 國華街",
+            "lat": 23.478777,
+            "lon": 120.448595
+          },
+          {
+            "received": "2026-12-04T09:44:31+00:00",
+            "response_sha256": "2d314605b8ed43e10892319454599c3581c50e9433fb89624aed477b23e57605",
+            "fleet_size": 41,
+            "matching_service_or_plate": 1,
+            "when": "17:39:42",
+            "caption": "嘉義市東區 國華街/蘭井街",
+            "lat": 23.476967,
+            "lon": 120.44885
+          },
+          {
+            "received": "2026-12-04T09:50:30+00:00",
+            "response_sha256": "e56711a69b81007facebecc81f8499d0a6e26e7f5bb44ab2f456705427b085e8",
+            "fleet_size": 41,
+            "matching_service_or_plate": 1,
+            "when": "17:49:42",
+            "caption": "嘉義市西區 國華街",
+            "lat": 23.473052,
+            "lon": 120.449515
+          }
+        ],
+        "accepted_distinct_device_fixes": 3,
+        "independently_timestamped_pickup_events": 0
       }
     ],
     "taoyuan": [
@@ -967,6 +1039,15 @@
           "moenv-II20027-1-b78f44597f76"
         ],
         "reference": "tests/chiayi-preview-acceptance.mjs"
+      },
+      {
+        "kind": "recorded_gps_with_replayed_clock",
+        "route": "II20016",
+        "visits": [
+          "moenv-II20016-13-0f319815b1ef",
+          "moenv-II20016-14-91c15ffb7130"
+        ],
+        "reference": "tests/chiayi-corridor-acceptance.mjs"
       }
     ]
   }

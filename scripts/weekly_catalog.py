@@ -83,8 +83,12 @@ def review_deadlines(data, today):
         for picker in area.get("official_stop_pickers", []):
             map_deadline(area["id"], picker["route"], picker["review_through"], "official stop picker", area["tracker_url"])
         trips = area.get("assigned_trips", []) + [area.get("assigned_trip", {}), area.get("chiayi_trip", {})]
+        if review := area.get("chiayi_street_review"):
+            trips.append(read_json(data / "vehicle-reviews" / (review + ".json")))
         for trip in trips:
             expires = trip.get("review_until")
+            if isinstance(expires, str):
+                expires = date.fromisoformat(expires)
             if expires and expires <= horizon:
                 name = trip.get("route_id") or trip.get("route") or trip.get("plate") or str(len(results))
                 results[f"{area['id']}-assignment-{name}"] = {

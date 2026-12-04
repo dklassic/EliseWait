@@ -58,12 +58,14 @@ async function releasedScopes(guide, area, stops, dates, models) {
       if (row.district) scope.districts.add(row.district);
     }
   }
-  if (area.id === "chiayi-city" && area.chiayi_trip && approved(guide, area.live_source)) {
-    const {chiayiVisit} = await import("../crates/trash-web/static/chiayi-live.js");
-    const selected = routes.get(area.chiayi_trip.route_id) || [];
-    for (const date of dates) {
-      const matched = selected.filter(row => allowed(row,date,"garbage") && chiayiVisit(area,row,date,"general"));
-      add("stop_gps",area.chiayi_trip.route_id,"garbage",matched,date);
+  if (area.id === "chiayi-city" && approved(guide, area.live_source)) {
+    const {chiayiTrips, chiayiVisit} = await import("../crates/trash-web/static/chiayi-live.js");
+    for (const trip of chiayiTrips(area)) {
+      const selected = routes.get(trip.route_id) || [];
+      for (const date of dates) {
+        const matched = selected.filter(row => allowed(row,date,"garbage") && chiayiVisit(area,row,date,"general"));
+        add("stop_gps",trip.route_id,"garbage",matched,date);
+      }
     }
   }
   if (area.id === "taichung" && approved(guide, area.live_source)) {
@@ -174,6 +176,12 @@ function reviewedBindings(area, models, samples) {
     reviews.push({mode:"field_verified_stops", route:trip.route_id, stream:"garbage",
       visits:trip.stops.length, reviewed_on:trip.reviewed, valid_through:trip.review_until,
       sources:[...new Set(trip.stops.map(stop=>stop.source_url).filter(Boolean))]});
+  }
+  if (area.chiayi_street_trip) {
+    const trip = area.chiayi_street_trip;
+    reviews.push({mode:"field_verified_street_motion",route:trip.route_id,stream:"garbage",
+      visits:trip.stops.filter(stop=>stop.point).length,weekdays:trip.weekdays,reviewed_on:trip.reviewed,
+      valid_through:trip.review_until,sources:[trip.source_url,...trip.sources]});
   }
   if (area.id === "taichung") {
     const sample = samples.find(s => s.kind === "field_stop_gps");

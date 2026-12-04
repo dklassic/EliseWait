@@ -53,6 +53,8 @@ def source_uses(data, catalog):
         for service in area.get("official_status_routes", []):
             add(service["url"], area["id"], "directory")
             add(service["source_url"], area["id"], "calendars")
+        if review := area.get("chiayi_street_review"):
+            citations(json.loads((data / "vehicle-reviews" / (review + ".json")).read_text()), area["id"], "calendars")
         for operator in area.get("operator_services", []):
             add(operator["url"], area["id"], "directory")
             add(operator.get("source_url"), area["id"], "directory")
