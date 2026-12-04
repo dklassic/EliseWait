@@ -849,6 +849,19 @@ reviewed_visits = [
 ]
 
 [[area.official_status_routes]]
+route = "24-2"
+label = "24-2中山區新西街"
+url = "https://green-cycle.klcg.gov.tw/#/routesScheduleStopsList?routeName=24-2%E4%B8%AD%E5%B1%B1%E5%8D%80%E6%96%B0%E8%A5%BF%E8%A1%97&routeId=65fab3f3d8d36e9688b82f84"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6111441219"
+reviewed = "2026-12-04"
+city_timetable_sha256 = "3cf6a47c66707ff2ed15618835c09045f54dcf827920dd3bab4ce0c8f4f29e48"
+reviewed_visits = [
+  "65f15b315e1fc1c5020f63ea", "65f15b315e1fc1c5020f63eb", "65f15b315e1fc1c5020f63ec", "65f15b315e1fc1c5020f63ed",
+  "65f15b315e1fc1c5020f63ee", "65f15b315e1fc1c5020f63ef", "65f15b315e1fc1c5020f63f0", "65f15b315e1fc1c5020f63f1",
+  "65f15b315e1fc1c5020f63f2", "65f15b315e1fc1c5020f63f3", "65f15b315e1fc1c5020f63f4", "65f15b315e1fc1c5020f63f5",
+]
+
+[[area.official_status_routes]]
 route = "24-3"
 label = "24-3中山區中山三路"
 url = "https://green-cycle.klcg.gov.tw/#/routesScheduleStopsList?routeName=24-3%E4%B8%AD%E5%B1%B1%E5%8D%80%E4%B8%AD%E5%B1%B1%E4%B8%89%E8%B7%AF&routeId=65fab3f3d8d36e9688b82f85"
@@ -1119,6 +1132,18 @@ reviewed_visits = [
   "65f15b315e1fc1c5020f66a3", "65f15b315e1fc1c5020f66a4", "65f15b315e1fc1c5020f66a5", "65f15b315e1fc1c5020f66a6",
   "65f15b315e1fc1c5020f66a7", "65f15b315e1fc1c5020f66a8", "65f15b315e1fc1c5020f66a9", "65f15b315e1fc1c5020f66aa",
   "65f15b315e1fc1c5020f66ab",
+]
+
+[[area.official_status_routes]]
+route = "38-2"
+label = "38-2中正區中船路"
+url = "https://green-cycle.klcg.gov.tw/#/routesScheduleStopsList?routeName=38-2%E4%B8%AD%E6%AD%A3%E5%8D%80%E4%B8%AD%E8%88%B9%E8%B7%AF&routeId=65fab3f3d8d36e9688b82fa4"
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6731441152"
+reviewed = "2026-12-04"
+city_timetable_sha256 = "2826118e5d57e624142be1a217480d82553758cd58b9b9573b23da592c94b279"
+reviewed_visits = [
+  "65f15b315e1fc1c5020f66ac", "65f15b315e1fc1c5020f66ad", "65f15b315e1fc1c5020f66ae", "65f15b315e1fc1c5020f66af",
+  "65f15b315e1fc1c5020f66b0", "65f15b315e1fc1c5020f66b1", "65f15b315e1fc1c5020f66b2",
 ]
 
 [[area.official_status_routes]]

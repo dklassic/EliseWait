@@ -13,8 +13,8 @@ const fri = "2026-12-04";
 const show = (row, date=fri, stream="general", now=date) => keelungRouteStatus(area, row, stream, date, now);
 
 test("Published garbage pickups open the exact published city route and name the selected address and window", () => {
-  assert.equal(area.official_status_routes.length, 51);
-  assert.equal(new Set(area.official_status_routes.flatMap(r => r.visits)).size, 830);
+  assert.equal(area.official_status_routes.length, 53);
+  assert.equal(new Set(area.official_status_routes.flatMap(r => r.visits)).size, 849);
   const districts = new Set();
   const serviceDates = ["2026-12-06", "2026-12-07", "2026-12-08", "2026-12-09", "2026-12-10", fri, "2026-12-05"];
   for (const service of area.official_status_routes) {
@@ -59,4 +59,17 @@ test("dated weekday restrictions and a conflicting district keep unqualified cit
   const discrepancy = rows.filter(r => r.route_id === "42-1");
   assert.ok(discrepancy.length > 0 && discrepancy.every(r => r.district === "信義區"));
   assert.ok(discrepancy.every(r => show(r) === ""));
+});
+
+test("both separately numbered evening trips expose the precise new route and its individual window", () => {
+  for (const [route, count, address, start] of [["24-2", 12, "新西街56號", "17:00"], ["38-2", 7, "中船路20號", "19:45"]]) {
+    const trip = area.official_status_routes.find(r => r.route === route);
+    assert.equal(trip.visits.length, count);
+    const first = rows.find(r => r.route_id === route && r.sequence === 1);
+    assert.equal(first.addr, address);
+    assert.equal(first.time, start);
+    assert.ok(show(first).includes(trip.url.replace("&", "&amp;")));
+    assert.equal(show(first, fri, "recycling"), "");
+    assert.equal(show(first, "2026-12-09"), "");
+  }
 });

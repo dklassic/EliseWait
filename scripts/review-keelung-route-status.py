@@ -54,6 +54,33 @@ def timetable(capture, label):
     return points
 
 
+def second_trip_offset(code, table, diagram, stops, printed):
+    # The Ministry sometimes prints *two* separately named trips as a single numbered table.
+    first, sep, trip = code.partition('-')
+    if not sep or trip != '2' or len(stops) < 2 or len(stops) != len(printed):
+        return 0
+    previous = first + '-1'
+    if not re.search(r'(?<![0-9-])' + re.escape(previous) + r'(?![0-9-])', table['label']):
+        return 0
+    rows, points = table['rows'], diagram.get('stops', [])
+    offset = len(rows) - len(stops)
+    if offset < 1 or len(points) != len(rows):
+        return 0
+    for idx, (row, point) in enumerate(zip(rows, points), start=1):
+        if row[:3] != point[:3] or row[0] != idx:
+            return 0
+        if idx <= offset:
+            if not re.match(re.escape(previous) + r'(?![0-9-])', row[1]):
+                return 0
+        else:
+            ordinal = idx - offset
+            stop = stops[ordinal - 1]
+            if (stop['sequence'] != ordinal or row[1] != code + stop['addr'] or row[2] != stop['time']
+                    or printed[ordinal - 1] != (stop['addr'], stop['time'], stop.get('end_time'))):
+                return 0
+    return offset
+
+
 def matches(code, district, stops, printed, csv_by_id, tables, diagrams):
     unique = Counter(printed)
     local_keys = Counter((s['addr'], s['time'], s.get('end_time')) for s in stops)
@@ -73,6 +100,8 @@ def matches(code, district, stops, printed, csv_by_id, tables, diagrams):
         plotted = {r[0]: r for r in diagram.get('stops', [])}
         if len(rows) != len(table['rows']) or len(plotted) != len(diagram.get('stops', [])):
             continue
+        offset = second_trip_offset(code, table, diagram, stops, printed)
+        matched = []
         for s in stops:
             seq = s['sequence']
             key = (s['addr'], s['time'], s.get('end_time'))
@@ -84,11 +113,17 @@ def matches(code, district, stops, printed, csv_by_id, tables, diagrams):
                     or (raw['清運點'], raw['預估到達時間'], raw['預估離開時間']) != key
                     or not 1 <= seq <= len(printed) or printed[seq - 1] != key or unique[key] != 1 or local_keys[key] != 1):
                 continue
-            m, d = rows.get(seq), plotted.get(seq)
+            source_seq = seq + offset
+            m, d = rows.get(source_seq), plotted.get(source_seq)
             if (m and d and m[:3] == d[:3] and m[2] == s['time'] and m[1] in (s['addr'], code + s['addr'])
                     and m[3] and m[3] == sorted(set(m[3])) and all(1 <= day <= 7 for day in m[3])):
-                qualified[dbid].append({'id':s['id'], 'sequence':seq, 'addr':s['addr'], 'time':s['time'],
-                                        'end_time':s['end_time'], 'days':m[3]})
+                visit = {'id':s['id'], 'sequence':seq, 'addr':s['addr'], 'time':s['time'],
+                         'end_time':s['end_time'], 'days':m[3]}
+                if offset:
+                    visit['ministry_sequence'] = source_seq
+                matched.append(visit)
+        if matched and (not offset or len(matched) == len(stops)):
+            qualified[dbid] = matched
     return qualified
 
 

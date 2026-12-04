@@ -6547,6 +6547,13 @@ app_updated = 2026-12-04
 app_checked = 2026-12-04
 
 [[source]]
+url = "https://green-cycle.klcg.gov.tw/#/routesScheduleStopsList?routeName=24-2%E4%B8%AD%E5%B1%B1%E5%8D%80%E6%96%B0%E8%A5%BF%E8%A1%97&routeId=65fab3f3d8d36e9688b82f84"
+title = "24-2中山區新西街 · 基隆垃圾車來了清運狀態"
+publisher = "基隆市環境保護局"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
 url = "https://green-cycle.klcg.gov.tw/#/routesScheduleStopsList?routeName=24-3%E4%B8%AD%E5%B1%B1%E5%8D%80%E4%B8%AD%E5%B1%B1%E4%B8%89%E8%B7%AF&routeId=65fab3f3d8d36e9688b82f85"
 title = "24-3中山區中山三路 · 基隆垃圾車來了清運狀態"
 publisher = "基隆市環境保護局"
@@ -6788,6 +6795,13 @@ app_checked = 2026-12-04
 url = "https://hwms.moenv.gov.tw/dispPageBox/route/routeCP.aspx?ddsPageID=LINEINFO&dbid=6731441152"
 title = "C20220004 · 全國垃圾車清運路線查詢網班表"
 publisher = "環境部環境管理署、基隆市環境保護局"
+app_updated = 2026-12-04
+app_checked = 2026-12-04
+
+[[source]]
+url = "https://green-cycle.klcg.gov.tw/#/routesScheduleStopsList?routeName=38-2%E4%B8%AD%E6%AD%A3%E5%8D%80%E4%B8%AD%E8%88%B9%E8%B7%AF&routeId=65fab3f3d8d36e9688b82fa4"
+title = "38-2中正區中船路 · 基隆垃圾車來了清運狀態"
+publisher = "基隆市環境保護局"
 app_updated = 2026-12-04
 app_checked = 2026-12-04
 
