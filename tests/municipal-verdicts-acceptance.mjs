@@ -190,6 +190,16 @@ async function auditInterface() {
   const answer = document.querySelector("#answer");
   await auditIndividualItems(until);
   await auditGlassGroup(until, answer);
+  const walnut = items.find(item => item.names.en === "Walnut kernels");
+  location.hash = "#guide?area=taoyuan&lang=en&date=2026-12-05&item=" + walnut.id;
+  await until(() => answer.querySelector(".municipal-suggestion")?.textContent.includes("Suggested sorting · Food scraps"),
+    "agreed sorting suggestion for walnut kernels");
+  assert.equal(answer.querySelector(".badge").textContent, "Local sorting rule unconfirmed");
+  const pineapple = items.find(item => item.names.en === "Pineapple end");
+  location.hash = "#guide?area=taipei&lang=en&date=2026-12-05&item=" + pineapple.id;
+  await until(() => answer.querySelector("h2")?.textContent === pineapple.names.en &&
+    !answer.querySelector(".municipal-suggestion"), "suppressed suggestion for conflicting pineapple end rules");
+  assert.equal(answer.querySelector(".badge").textContent, "Local sorting rule unconfirmed");
   const tin = items.find(item => item.names["zh-Hant-TW"] === "八寶粥鐵罐");
   location.hash = "#guide?area=taichung&lang=zh-Hant-TW&date=2026-12-04&item=" + tin.id;
   await until(() => answer.querySelector('[data-tags="matched"]')?.textContent.includes("金屬包裝罐")
@@ -209,13 +219,20 @@ async function auditInterface() {
   assert.equal(params.get("date"), "2026-12-03");
   link.click();
   await until(() => answer.querySelector("#subdivision-form"), "district picker");
-  assert.ok(!answer.querySelector(".municipal-comparison"), "specific local rules already available");
+  assert.ok(answer.querySelector(".municipal-comparison"), "comparison alongside district choices");
   const form = answer.querySelector("form");
   const select = form.elements.location;
   assert.equal([...select.options].find(o => o.value === "員林市").text, "Yuanlin City");
   select.value = "員林市";
   form.requestSubmit();
   await until(() => answer.querySelector(".badge")?.textContent === "Recycling", "Yuanlin verdict");
+  assert.ok(!answer.querySelector(".municipal-suggestion"), "Yuanlin already has a local rule");
+  const localComparison = answer.querySelector(".municipal-comparison");
+  localComparison.querySelector("summary").click();
+  await until(() => localComparison.querySelector("li strong"), "comparison alongside Yuanlin's local verdict");
+  const otherAreas = [...localComparison.querySelectorAll("li strong")].map(label => label.textContent);
+  assert.ok(otherAreas.includes("Taipei City"));
+  assert.ok(!otherAreas.includes("Changhua County"));
   location.hash = "#guide?area=changhua&lang=en&item=suitcase&district=Changhua+City&date=2026-12-03";
   await until(() => answer.querySelector(".badge")?.textContent === "General waste", "Changhua verdict");
   location.hash = "#guide?area=keelung&district=仁愛區&lang=zh-Hant-TW&item=guava&date=2026-12-03";

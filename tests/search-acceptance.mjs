@@ -187,6 +187,19 @@ async function checkSourceDirectory() {
 
 async function audit() {
     await waitFor(() => get("query") && !get("query").disabled, "the built search index");
+    location.hash = "guide?area=new-taipei&date=2026-12-05&lang=zh-Hant-TW";
+    await waitFor(() => get("area-place").textContent === "新北市" && !get("query").disabled, "New Taipei catalog");
+    for (const [query, id, label] of [
+        ["免洗叉子", "municipal-a4be583036b0cbc380e8", "塑膠叉子"],
+        ["免洗刀子", "municipal-e6c692fa188d07523414", "塑膠刀子"],
+    ]) {
+        require(input(query)[0] === id, "first individual result for " + query);
+        get("matches").querySelector(`[data-item="${id}"]`).click();
+        await waitFor(() => get("answer").querySelector("h2")?.textContent === label &&
+            get("answer").querySelector(".disposal-instruction")?.textContent.includes("回收車") &&
+            get("answer").querySelector('a[href*="recycle.ntpc.gov.tw/Article/Index/category16"]'),
+            "published New Taipei handoff for " + query);
+    }
     const index = await (await fetch("/data/search.json")).json();
     const forms = new Set(index.items.flatMap(item => [
         ...Object.values(item.names), ...Object.values(item.aliases).flat(),

@@ -57,3 +57,29 @@ export function municipalRules(guide, area, catalogRules = [], itemId) {
     covers_subareas: authored?.covers_subareas || false, rule: rules };
   return { file, choices };
 }
+
+// Each group contains one municipality's resolved branches for the item and date.
+// A missing catalog leaves agreement unknown. Generic fallbacks cast no vote.
+export function unanimousDisposal(groups) {
+  let agreed, stream, officialStatus;
+  let count = 0;
+  for (const rows of groups) {
+    if (!rows) return;
+    const local = rows.filter(row => row.catalog || row.catalog_evidence || row.item_evidence ||
+      (row.guide_choice !== "local-confirmation" && !row.guide_choice?.startsWith("national-")));
+    if (!local.length) continue;
+    for (const row of local) {
+      if (row.stream === "check" || row.action_kind === "components") return;
+      const status = row.catalog_evidence?.official_status || row.official_status;
+      if (status && officialStatus && status !== officialStatus) return;
+      if (status) officialStatus = status;
+      const outcome = JSON.stringify([row.stream, row.action_kind, row.pickup_stream || row.stream,
+        Boolean(row.restricts_pickup || row.catalog_evidence?.restricts_pickup)]);
+      if (agreed && agreed !== outcome) return;
+      agreed = outcome;
+      stream = row.stream;
+    }
+    count++;
+  }
+  if (count >= 2) return { stream, count };
+}
