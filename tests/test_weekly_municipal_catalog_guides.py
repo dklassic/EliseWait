@@ -30,6 +30,12 @@ class SupplementTests(unittest.TestCase):
         miaoli = next(r for r in self.snapshot("miaoli")["records"] if "保險箱" == r["name"])
         self.assertEqual("頭份市", miaoli["district"])
 
+    def test_conditions_do_not_become_searchable_objects(self):
+        rows = {r["key"] for r in guides.reviewed_rows("miaoli")}
+        self.assertNotIn("reviewed-toufen-small-cat-litter", rows)
+        self.assertNotIn("reviewed-toufen-other-cat-litter", rows)
+        self.assertIn("reviewed-toufen-suitcase", rows)
+
     def test_yilan_serials_mixed_food_and_small_appliance_exclusions(self):
         rows = {r["key"]: r for r in self.snapshot("yilan")["records"]}
         self.assertTrue(set(f"feed-{i}" for i in range(1, 42)).issubset(rows))

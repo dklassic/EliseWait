@@ -1,6 +1,6 @@
 # Sources for materials in the national guide. A local item ruling or local guide choice takes priority.
 area = "national"
-reviewed = 2026-12-03
+reviewed = 2026-12-05
 verdicts_from = 2026-12-03
 
 [[choice]]
@@ -102,6 +102,7 @@ source_url = "https://hwms.moenv.gov.tw/dispPageBox/pubweb/pubwebCP.aspx?dbid=48
 
 [[choice]]
 id = "national-residual-plastic"
+listed_items = ["municipal-0776922ebbc9ac0ba65b"]
 match_tags = ["foil-lined-bags", "plastic-sheet-film"]
 tags = ["plastic", "film", "flexible-packaging", "packaging", "stationery", "hygiene-products"]
 stream = "general"
@@ -127,7 +128,7 @@ tags = ["electronics", "electrical-accessory", "communication-equipment"]
 match_tags = ["mobile-handsets"]
 stream = "recycling"
 action_kind = "consult"
-items = ["mobile-phone", "phone-charger", "charging-cable"]
+items = ["mobile-phone", "phone-charger", "charging-cable", "municipal-88390835a949a3d5d13e"]
 label = { zh-Hant-TW = "手機及充電配件", en = "Mobile phones and charger accessories" }
 guidance = { zh-Hant-TW = "手機請先清除個人資料並取出 SIM 卡；整機、充電器與充電線可交回收。", en = "Erase personal data and remove the SIM card from a phone. Hand the device, charger or charging cable to electronics recycling." }
 source_url = "https://hwms.moenv.gov.tw/dispPageBox/pubweb/pubwebCP.aspx?dbid=4852921145&ddsPageID=RESOURCEANDRESOURCES"
@@ -817,7 +818,8 @@ action_kind = "pickup"
 id = "national-pesticide-containers"
 tags = ["pesticide-containers", "container"]
 match_tags = ["pesticide-containers"]
-label = { zh-Hant-TW = "農藥與環境用藥空容器", en = "Empty pesticide containers" }
+listed_items = ["municipal-18842220829f2df6ffa9", "municipal-84403108820e97858ef2", "municipal-41b649d3f0bb46bd4530", "municipal-97a3d1ee846f10e44a9b", "municipal-f0c0c7242fcf6b3548f2"]
+label = { zh-Hant-TW = "農藥、肥料與環境用藥空容器", en = "Empty pesticide and fertilizer containers" }
 guidance = { zh-Hant-TW = "可水洗的空容器至少清洗三次，洗液依產品標示回用。空罐另裝一袋，交農會回收點或清潔隊資源回收車。壓力罐或仍有藥劑時，先向回收點說明。", en = "For an empty, washable container, rinse at least three times and reuse the rinsate as directed on the product label. Bag the containers separately for a farmers’ association collection point or the recycling crew. Identify pressurized containers or remaining pesticide to the receiver first." }
 source_url = "https://hwms.moenv.gov.tw/dispPageBox/pubweb/pubwebCP.aspx?dbid=4852921145&ddsPageID=RESOURCEANDRESOURCES"
 stream = "recycling"
@@ -845,6 +847,7 @@ action_kind = "pickup"
 
 [[choice]]
 id = "national-special-medicines"
+listed_items = ["municipal-44760046b9a439080278", "municipal-994c873c0bf751bc993d", "municipal-b4daa4cc227af4f4eb3e", "municipal-d1b33097957415f310d1", "municipal-d7684338b2c4bf53c838"]
 tags = ["medicine"]
 items = ["ntpc-special-medicines-including-injectables-chemotherapy-antibiotics-hormones-or-controlled-drugs"]
 label = { zh-Hant-TW = "特殊藥品回收", en = "Special medicine returns" }
@@ -872,3 +875,73 @@ items = ["municipal-a316feb982a58d04a67e"]
 label = { zh-Hant-TW = "玻璃纖維強化塑膠（玻璃鋼）", en = "Fiberglass-reinforced plastic (FRP)" }
 guidance = { zh-Hant-TW = "環境部將玻璃纖維強化塑膠排除於一般回收。家戶小型製品洽清潔隊確認一般垃圾交付方式；建築拆除料應另行處理。", en = "The ministry excludes fiberglass-reinforced plastic from ordinary recycling. Ask the crew how to hand over a small household article as residual waste. Construction debris requires separate handling." }
 source_url = "https://hwms.moenv.gov.tw/dispPageBox/pubweb/pubwebCP.aspx?dbid=4852921145&ddsPageID=RESOURCEANDRESOURCES"
+
+[[choice]]
+id = "national-tire-exclusions"
+tags = ["vehicle-equipment"]
+listed_items = ["municipal-d05c7ace1d7c71800fd7", "ntpc-bicycle-inner-tube", "municipal-50b2ca900505aa002073"]
+label = { zh-Hant-TW = "內胎或實心輪胎", en = "Inner tubes and solid tires" }
+guidance = { zh-Hant-TW = "環境部的廢輪胎回收項目只收充氣輪胎的橡膠外胎。要丟內胎或實心輪胎，請告知清潔隊種類與尺寸，另行確認交付地點。", en = "The national tire collection program accepts the outer rubber casing of pneumatic tires. For an inner tube or a solid tire, give your cleaning team its type and size and ask where to take it." }
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/pubweb/pubwebCP.aspx?dbid=4852921145&ddsPageID=RESOURCEANDRESOURCES"
+stream = "check"
+action_kind = "consult"
+
+[[choice]]
+id = "national-leftover-paint"
+tags = ["chemical-products"]
+label = { zh-Hant-TW = "剩餘油漆", en = "Leftover paint" }
+guidance = { zh-Hant-TW = "家戶少量殘漆先吸乾、固化，再依當地清潔隊規定交一般垃圾。空桶另交回收。勿將液態油漆倒入排水溝。營建、裝修及工廠產生的廢漆，應洽合格清除機構。", en = "For a small amount left from painting at home, absorb the paint and let it solidify. Check local instructions for handing the dry material over with general garbage. Recycle the empty can separately. Keep liquid paint out of drains. Contact a licensed waste contractor about paint from a business or building project." }
+source_url = "https://enews.moenv.gov.tw/moenv-news/zh-tw/News/14018"
+stream = "check"
+action_kind = "consult"
+items = ["municipal-c82e0c15fe0eec4d62fe"]
+
+[[choice]]
+id = "national-empty-paint-can"
+tags = ["chemical-products"]
+label = { zh-Hant-TW = "油漆空桶", en = "Empty paint can" }
+guidance = { zh-Hant-TW = "空油漆桶與漆料分開，依當地規定交清潔隊回收。桶內仍有殘漆時，先依所在地環保局公布的家戶廢漆方式處理；勿用水將油漆沖入排水溝。", en = "Separate the empty paint can for recycling through the local cleaning team. If it still holds paint, follow local household paint instructions before handing over the can. Keep paint and wash water out of drains." }
+source_url = "https://enews.moenv.gov.tw/moenv-news/zh-tw/News/14018"
+stream = "recycling"
+action_kind = "consult"
+items = ["ntpc-paint-can"]
+
+[[choice]]
+id = "national-expired-pesticide"
+tags = ["chemical-products"]
+label = { zh-Hant-TW = "過期農藥藥劑", en = "Expired agricultural pesticide" }
+guidance = { zh-Hant-TW = "農藥過期而瓶內仍有藥劑時，先詢問原供應商能否協助回收，或聯絡合格的有害事業廢棄物清理機構安排清運。告知藥品名稱、數量及有效日期。空瓶回收點只收已用完的容器。", en = "If agricultural pesticide has expired and product remains, ask the original supplier whether they can take it back or arrange collection with a licensed hazardous-waste contractor. Give the product name, amount and expiry date. Empty-container collection is for used-up bottles." }
+source_url = "https://www.reca.gov.tw/smmdbapi/CirculationDownload/1/2bedfacb-8161-4def-92c9-3d096e7dff9a/%E8%BE%B2%E8%97%A5%E5%BB%A2%E5%AE%B9%E5%99%A8%E5%9B%9E%E6%94%B6-%E4%B8%80%E8%88%AC%E6%B0%91%E7%9C%BE.pdf#page=4"
+stream = "check"
+action_kind = "consult"
+items = ["municipal-c4cd1670320c26552a02", "municipal-346050ab90e04ca14de6"]
+
+[[choice]]
+id = "national-ceramic-tiles"
+tags = ["building-material"]
+label = { zh-Hant-TW = "陶瓷磁磚及拆下的碎磚", en = "Ceramic tiles and tile fragments" }
+guidance = { zh-Hant-TW = "環境部將磁磚排除於玻璃回收。請將磁磚與玻璃瓶分開；聯絡所在地清潔隊時說明是家中零星碎片或裝修拆除料，並提供數量，以確認收運方式。", en = "Keep ceramic tiles and tile fragments out of glass recycling. Tell the local cleaning team how much you have and whether it is a few household pieces or debris from renovation, so they can identify the receiving service." }
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/pubweb/pubwebCP.aspx?dbid=4852921145&ddsPageID=RESOURCEANDRESOURCES"
+stream = "check"
+action_kind = "consult"
+listed_items = ["municipal-763611cfa7eeb465b417"]
+
+[[choice]]
+id = "national-aluminum-frames"
+tags = ["building-material", "metal"]
+label = { zh-Hant-TW = "鋁門窗外框", en = "Detached aluminum door and window frames" }
+guidance = { zh-Hant-TW = "環境部將鋁門窗外框列為廢鋁。已拆下的鋁框應與玻璃及非鋁配件分開交金屬回收；先向清潔隊確認尺寸與交付地點。", en = "The ministry accepts aluminum door and window frames as scrap aluminum. Keep the detached frame separate from glass and non-aluminum fittings and confirm the handoff location and size with the cleaning team." }
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/pubweb/pubwebCP.aspx?dbid=4852921145&ddsPageID=RESOURCEANDRESOURCES"
+stream = "recycling"
+action_kind = "consult"
+listed_items = ["municipal-3e7021f2ddc061298ff3", "municipal-f046f92f88aa1c8f9c37", "municipal-8b0435b5fce8ddd39605", "municipal-906906666fc0e495bd5b"]
+
+[[choice]]
+id = "national-assembled-aluminum-frames"
+tags = ["building-material", "metal"]
+label = { zh-Hant-TW = "整組鋁門或鋁窗", en = "An assembled aluminum door or window" }
+guidance = { zh-Hant-TW = "鋁製外框可作廢鋁回收。若整組門窗還有玻璃、紗網或其他配件，請勿當作一整件廢鋁交付。先告知清潔隊尺寸、配件及是否來自裝修，確認整組交付方式。", en = "The aluminum frame qualifies for scrap-metal recycling. If the door or window still has panes, mesh or fittings, keep the unit intact and tell the local cleaning team its size, attached parts and whether it comes from renovation. Ask where to hand over the assembled unit." }
+source_url = "https://hwms.moenv.gov.tw/dispPageBox/pubweb/pubwebCP.aspx?dbid=4852921145&ddsPageID=RESOURCEANDRESOURCES"
+stream = "check"
+action_kind = "consult"
+items = ["municipal-84475c8e2366a782ebf0", "municipal-1677e5e91020f89f5860"]

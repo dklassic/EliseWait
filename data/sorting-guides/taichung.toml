@@ -1,5 +1,5 @@
 area = "taichung"
-reviewed = 2026-12-03
+reviewed = 2026-12-05
 verdicts_from = 2026-12-03
 
 [[choice]]
@@ -602,3 +602,63 @@ guidance = { zh-Hant-TW = "將內部磁帶交垃圾車。已拆下的塑膠外�
 source_url = "https://recycle.epb.taichung.gov.tw/recying/resource.asp?Page=1"
 stream = "general"
 listed_items = ["ntpc-audio-cassette-tape-ribbon", "ntpc-vhs-tape-ribbon"]
+
+[[choice]]
+id = "household-paint"
+tags = ["chemical-products"]
+label = { zh-Hant-TW = "少量家用剩餘油漆", en = "Small amounts of leftover household paint" }
+guidance = { zh-Hant-TW = "少量家用殘漆用廢布或報紙吸乾。將吸完漆的布或紙包好、裝袋防漏後交一般垃圾車，空桶另交資源回收車。", en = "For a small amount of household paint, use old cloth or newspaper to absorb it. Wrap the material, bag it against leaks and give it to the garbage truck. Hand the empty can separately to the recycling truck." }
+source_url = "https://www.taichung.gov.tw/8868/8872/9962/2707114"
+stream = "general"
+action_kind = "pickup"
+listed_items = ["municipal-c82e0c15fe0eec4d62fe"]
+catalog_group = false
+condition = "household-paint"
+condition_names = { zh-Hant-TW = "家中自行粉刷，剩餘少量", en = "Small amount from painting at home" }
+
+[[choice]]
+id = "contractor-paint"
+tags = ["chemical-products"]
+label = { zh-Hant-TW = "大量家用殘漆或工程廢漆", en = "A larger household quantity or paint from professional work" }
+guidance = { zh-Hant-TW = "油漆、裝修工程產生的廢漆，請委託合法廢棄物清除機構安排清運。家戶剩餘較多時，請先告知環保局漆種與數量，確認交付方式。", en = "Arrange collection of paint waste from professional painting or renovation work with a licensed waste contractor. For a larger household quantity, tell the environmental bureau the paint type and amount and ask how to hand it over." }
+source_url = "https://www.taichung.gov.tw/8868/8872/9962/2707114"
+stream = "check"
+action_kind = "consult"
+listed_items = ["municipal-c82e0c15fe0eec4d62fe"]
+catalog_group = false
+condition = "other-paint"
+condition_names = { zh-Hant-TW = "家中剩餘較多，或由業者施工產生", en = "A larger household quantity, or paint from professional work" }
+
+[[choice]]
+id = "empty-paint-can"
+tags = ["chemical-products"]
+label = { zh-Hant-TW = "油漆空桶", en = "Empty paint can" }
+guidance = { zh-Hant-TW = "家用油漆桶或罐清空後，將空桶和剩餘漆料分開。空桶直接交市府資源回收車。", en = "Once a household paint can is empty, separate it from the residual paint. Give the empty can directly to the municipal recycling truck." }
+source_url = "https://www.taichung.gov.tw/8868/8872/9962/2707114"
+stream = "recycling"
+action_kind = "pickup"
+listed_items = ["ntpc-paint-can"]
+catalog_group = false
+
+[[choice]]
+id = "empty-agricultural-pesticide-bottles"
+tags = ["pesticide-containers", "container"]
+label = { zh-Hant-TW = "農藥空瓶罐", en = "Empty agricultural pesticide bottles and cans" }
+guidance = { zh-Hant-TW = "農藥用完後，瓶罐用水清洗三次，洗液倒回噴灑器依標示使用。鎖緊瓶蓋，與其他回收物分開，送到農會、農藥行的回收點或清潔隊固定回收點。市府網頁列有各區站點與電話。", en = "Once the pesticide is used up, rinse the container three times and return the rinse water to the sprayer for use as labelled. Cap it and keep it separate. Take it to a collection point at a farmers’ association, pesticide dealer or district cleaning team. The city lists the addresses and phone numbers." }
+source_url = "https://recycle.epb.taichung.gov.tw/recying/recying_14.asp"
+stream = "recycling"
+action_kind = "dropoff"
+listed_items = ["municipal-67de885eeaecb4b26d23", "municipal-ff904fd2945391004b57", "municipal-200130483953b167ebd4", "municipal-dc80f19647f5c563fe77"]
+catalog_group = false
+items = ["municipal-08a3d15e3b71f092a8b8", "ntpc-plastic-pesticide-container"]
+
+[[choice]]
+id = "cloth-sack"
+parent = "clothes-and-luggage"
+tags = ["textile"]
+label = { zh-Hant-TW = "廢棄布袋", en = "Discarded cloth sack" }
+guidance = { zh-Hant-TW = "臺中市將布袋列在舊衣回收排除項目。家戶丟棄的麻布袋請放入一般垃圾，交垃圾車。", en = "Put a discarded household burlap sack in general garbage for the garbage truck. Taichung excludes cloth sacks from used-clothing collection." }
+source_url = "https://recycle.epb.taichung.gov.tw/recying/recying_11.asp"
+action = "trucks"
+stream = "general"
+items = ["municipal-b524164d63aa70b5d44e"]

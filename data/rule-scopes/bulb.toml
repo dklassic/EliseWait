@@ -1,0 +1,70 @@
+[facts]
+municipal-249d0d8356c8dde2dbdf = ["family:bulb", "part:whole"]
+
+[[scope]]
+area = "hsinchu-city"
+source_item = "municipal-70e523dc70ae32aad127"
+source_name = "電池及照明光源"
+digests = ["b9e98190e7510e53e75e5affe81582994c4594876805aee5a1c5556f5f4bc056"]
+requires = ["family:bulb", "part:whole"]
+items = ["municipal-249d0d8356c8dde2dbdf"]
+
+[scope.determination]
+quote = "單獨交資源回收"
+stream = "recycling"
+action_kind = "pickup"
+pickup_stream = "recycling"
+condition = "compact-fluorescent"
+condition_names = { zh-Hant-TW = "省電螢光燈泡", en = "Compact fluorescent bulb" }
+instructions = { zh-Hant-TW = "將省電螢光燈泡單獨包妥，避免破裂，再交回收人員。", en = "Protect the compact fluorescent bulb against breakage and hand it separately to the recycling crew." }
+
+[[scope]]
+area = "yilan"
+source_item = "municipal-70e523dc70ae32aad127"
+source_name = "電池及照明光源"
+digests = ["4960729a9ca9bdda437f977aaa9a4b3f1dfb981c68c3c893545f63714489e98f"]
+requires = ["family:bulb", "part:whole"]
+items = ["municipal-249d0d8356c8dde2dbdf"]
+
+[scope.determination]
+quote = "單獨交資源回收"
+stream = "recycling"
+action_kind = "pickup"
+pickup_stream = "recycling"
+condition = "compact-fluorescent"
+condition_names = { zh-Hant-TW = "省電螢光燈泡", en = "Compact fluorescent bulb" }
+instructions = { zh-Hant-TW = "將省電螢光燈泡單獨包妥，避免破裂，再交回收人員。", en = "Protect the compact fluorescent bulb against breakage and hand it separately to the recycling crew." }
+
+[[scope]]
+area = "hsinchu-county"
+source_item = "municipal-70e523dc70ae32aad127"
+source_name = "電池及照明光源"
+digests = ["00228cdde1505d0d7e9dcaeefddcb74cd2f65e2ecc383b79c5d3afd31415fda6"]
+requires = ["family:bulb", "part:whole"]
+items = ["municipal-249d0d8356c8dde2dbdf"]
+
+[scope.determination]
+quote = "單獨交資源回收"
+stream = "recycling"
+action_kind = "pickup"
+pickup_stream = "recycling"
+condition = "compact-fluorescent"
+condition_names = { zh-Hant-TW = "省電螢光燈泡", en = "Compact fluorescent bulb" }
+instructions = { zh-Hant-TW = "將省電螢光燈泡單獨包妥，避免破裂，再交回收人員。", en = "Protect the compact fluorescent bulb against breakage and hand it separately to the recycling crew." }
+
+[[scope]]
+area = "penghu"
+source_item = "municipal-70e523dc70ae32aad127"
+source_name = "廢電池與照明光源"
+digests = ["5d8a4ff2e6e333e79f5b0a4016a6de55339f126effc49f68fc52798b7b9abcdd"]
+requires = ["family:bulb", "part:whole"]
+items = ["municipal-249d0d8356c8dde2dbdf"]
+
+[scope.determination]
+quote = "電池與照明光源單獨分出"
+stream = "recycling"
+action_kind = "pickup"
+pickup_stream = "recycling"
+condition = "compact-fluorescent"
+condition_names = { zh-Hant-TW = "省電螢光燈泡", en = "Compact fluorescent bulb" }
+instructions = { zh-Hant-TW = "將省電螢光燈泡單獨包妥，避免破裂，再交回收人員。", en = "Protect the compact fluorescent bulb against breakage and hand it separately to the recycling crew." }

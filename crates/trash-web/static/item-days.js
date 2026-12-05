@@ -32,6 +32,8 @@ export function itemPickupPlan(records, options) {
 }
 
 function handoffPlan(rule, { date, calendar, routes, district, village, nextRuleChange }) {
+  if (rule.action_kind === "consult" && rule.catalog_relation === "evidence-only" && !rule.guide_choice)
+    return { kind: "consult", evidenceOnly: true };
   if (rule.action_kind === "consult" && (rule.official_status || rule.catalog && rule.official_category)) return { kind: "consult", publishedHandoff: true };
   if (rule.action_kind !== "pickup") return { kind: rule.action_kind };
 
@@ -128,7 +130,8 @@ function weekdayList(days) {
 export function itemPickupSummary(plan) {
   const messages = {
     components: t("各部分請分別交付", "Follow the handoff instructions for each part."),
-    consult: plan.publishedHandoff ? t("請依市府指引安排交付", "Follow the city’s handoff instructions.")
+    consult: plan.evidenceOnly ? t("若交付方式仍不清楚，請洽當地清潔隊。", "If the handoff is unclear, contact the local cleaning team.")
+      : plan.publishedHandoff ? t("請依市府指引安排交付", "Follow the city’s handoff instructions.")
       : t("請洽當地清潔隊確認交付方式", "Confirm the handoff with the local cleaning team."),
     dropoff: t("請依指引送交指定回收管道", "Use the designated drop-off or take-back service."),
     booking: t("須預約，由清潔隊確認清運日", "Book ahead. The crew confirms the pickup date."),

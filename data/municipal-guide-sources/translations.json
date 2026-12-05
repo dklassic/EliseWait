@@ -612,9 +612,10 @@
   },
   "tainan": {
     "example-4ec696d5cd27cec7": {
-      "instructions_en": "Wrap the pot in newspaper and hand it to the recycling truck. The truck takes these items for further treatment.",
-      "name_en": "Earthenware and porcelain pots",
-      "source_digest": "f8de14d02b41d7bd1b79d949a741cdb352b12081752821f132d9d27a0d1af4a2"
+      "category_en": "Flowerpots",
+      "instructions_en": "Wrap the earthenware or porcelain flowerpot in newspaper. Give it to the recycling truck for separate treatment. The city classifies these flowerpots as non-recyclable.",
+      "name_en": "Earthenware and porcelain flowerpots",
+      "source_digest": "03404efc4d49c20fff97e5e3b8debb666c8d9ff5d716d937a8cee21c3a3d41c6"
     },
     "example-90c0a855e1a42160": {
       "instructions_en": "For the machines listed on the city’s page, remove sealing film and caps. Keep containers intact and leave bottles uncrushed so the machine can recognize them.",

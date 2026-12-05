@@ -1,4 +1,5 @@
 [facts]
+municipal-6a0be289fccc99ceea8a = ["family:drink-cup", "part:whole"]
 paper-cup = ["family:drink-cup", "material:paper", "part:whole"]
 plastic-drink-cup = ["family:drink-cup", "material:plastic", "part:whole"]
 
@@ -8,3 +9,20 @@ source_item = "municipal-6a0be289fccc99ceea8a"
 source_name = "飲料杯"
 digests = ["aa81fca54d197f699d7c7a3ea6a4a5566f175450ac97a1f959e2c31012fd31ae"]
 requires = ["family:drink-cup", "part:whole", "material:paper"]
+
+[[scope]]
+area = "changhua"
+source_item = "municipal-c45e7aa2b213f6e6969a"
+source_name = "紙容器、紙杯、飲料杯"
+digests = ["65cb0249b2d85db858dda8d1b5eae546d59f1c5c535f9d315d0d1a0757713a72"]
+requires = ["family:drink-cup", "part:whole"]
+items = ["municipal-6a0be289fccc99ceea8a"]
+
+[scope.determination]
+quote = "廢紙容器類"
+stream = "recycling"
+action_kind = "pickup"
+pickup_stream = "recycling"
+condition = "paper-container"
+condition_names = { zh-Hant-TW = "紙製飲料杯", en = "Paper drink cup" }
+instructions = { zh-Hant-TW = "將紙杯簡單清潔、壓扁，與廢紙分開交資源回收車。", en = "Rinse and flatten the paper cup. Keep it separate from wastepaper and hand it to the recycling truck." }

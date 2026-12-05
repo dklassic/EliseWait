@@ -1,5 +1,5 @@
 [facts]
-municipal-7d25095141706c1910e7 = ["family:metal-can", "material:metal"]
+municipal-7d25095141706c1910e7 = ["family:metal-can", "material:metal", "part:whole"]
 ntpc-steel-can = ["family:metal-can", "material:iron", "material:metal"]
 
 [[scope]]
@@ -136,3 +136,19 @@ source_name = "金屬容器及金屬用品"
 digests = ["97d8277c749a243d28ebd05dbd2b3ced064f60c943eb2fa0d3c67ddebc58f1f5"]
 requires = ["family:metal-can", "material:metal"]
 items = ["municipal-7d25095141706c1910e7"]
+
+[[scope]]
+area = "tainan"
+source_item = "municipal-a579a9b516f4f65968e2"
+source_name = "塑膠瓶、玻璃瓶或金屬罐"
+digests = ["59a61e3f866b7ef103f53c9cf99aba2660e46cd41674ba2d858543be24e7e0e9"]
+requires = ["family:metal-can", "part:whole"]
+items = ["municipal-7d25095141706c1910e7"]
+
+[scope.determination]
+quote = "寶特瓶、玻璃容器與鐵鋁罐分出交回收車"
+stream = "recycling"
+action_kind = "pickup"
+pickup_stream = "recycling"
+condition = "iron-or-aluminum-packaging"
+condition_names = { zh-Hant-TW = "鐵製或鋁製包裝罐", en = "Iron or aluminum packaging can" }

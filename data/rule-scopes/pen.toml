@@ -1,0 +1,18 @@
+[facts]
+municipal-026b934b12a5db3bb7f7 = ["family:pen", "part:whole"]
+
+[[scope]]
+area = "tainan"
+source_item = "municipal-04c615446a59468e3b8b"
+source_name = "膠膜、筆、牙籤與橡膠製品"
+digests = ["8bc7714a5f491bf1f8984799a459903e62d0d38beedd3f57a15ea3e78abd16d1"]
+requires = ["family:pen", "part:whole"]
+items = ["municipal-026b934b12a5db3bb7f7"]
+
+[scope.determination]
+quote = "原子筆與牙籤列於不可回收項目"
+stream = "general"
+action_kind = "pickup"
+pickup_stream = "general"
+condition = "ballpoint"
+condition_names = { zh-Hant-TW = "原子筆", en = "Ballpoint pen" }

@@ -1,5 +1,5 @@
 area = "nantou"
-reviewed = 2026-12-03
+reviewed = 2026-12-05
 verdicts_from = 2026-12-03
 
 [[choice]]
@@ -324,3 +324,29 @@ guidance = { zh-Hant-TW = "縣府分類納入裝填食物的塑膠托盤、杯�
 source_url = "https://www.ntepb.gov.tw/df_ufiles/sub6/11350102-2%E5%8D%97%E6%8A%95%E7%B8%A3%E8%B3%87%E6%BA%90%E5%9B%9E%E6%94%B6%E6%88%90%E6%9E%9C%E7%B5%B1%E8%A8%88%E7%B7%A8%E8%A3%BD%E8%AA%AA%E6%98%8E.pdf#page=2"
 stream = "recycling"
 match_tags = ["plastic-trays"]
+
+[[choice]]
+id = "household-paint"
+tags = ["chemical-products"]
+label = { zh-Hant-TW = "少量家用剩餘油漆", en = "Small amounts of leftover household paint" }
+guidance = { zh-Hant-TW = "家中自行粉刷剩下的少量油漆，由所在地鄉鎮市公所清潔車按一般垃圾收運。交付前向當地清潔隊確認包裝方式。", en = "For a small amount of paint left from painting at home, Nantou directs residents to their township garbage crew. Ask the crew how they want it packaged before handing it over." }
+source_url = "https://www.ntepb.gov.tw/quickask/Details.aspx?Parser=99,6,51,,,,154"
+stream = "general"
+action_kind = "pickup"
+listed_items = ["municipal-c82e0c15fe0eec4d62fe"]
+catalog_group = false
+condition = "household-paint"
+condition_names = { zh-Hant-TW = "家中自行粉刷，剩餘少量", en = "Small amount from painting at home" }
+
+[[choice]]
+id = "contractor-paint"
+tags = ["chemical-products"]
+label = { zh-Hant-TW = "大量家用殘漆或工程廢漆", en = "A larger household quantity or paint from professional work" }
+guidance = { zh-Hant-TW = "油漆、裝修工程產生的廢漆，請委託合法廢棄物清除機構安排清運。家戶剩餘較多時，請先洽南投縣環保局廢管科（049-2243720）確認收運方式。", en = "Arrange collection of paint waste from professional painting or renovation work with a licensed waste contractor. For a larger household quantity, ask the Nantou waste management section at 049-2243720 how to arrange collection." }
+source_url = "https://www.ntepb.gov.tw/quickask/Details.aspx?Parser=99,6,51,,,,154"
+stream = "check"
+action_kind = "consult"
+listed_items = ["municipal-c82e0c15fe0eec4d62fe"]
+catalog_group = false
+condition = "other-paint"
+condition_names = { zh-Hant-TW = "家中剩餘較多，或由業者施工產生", en = "A larger household quantity, or paint from professional work" }

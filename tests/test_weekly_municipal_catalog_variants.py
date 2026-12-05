@@ -42,6 +42,18 @@ class MunicipalVariantTests(unittest.TestCase):
         self.assertEqual(rule["source_url"], rows[0]["url"])
         self.assertEqual({l["url"] for l in rule["source_links"]}, {link["url"], rows[1]["url"]})
 
+    def test_separate_parts_keep_their_own_receiving_trucks(self):
+        steps = [
+            {"label": {"zh-Hant-TW": "紗網", "en": "Screen"}, "action_kind": "pickup", "pickup_stream": "general"},
+            {"label": {"zh-Hant-TW": "鋁框", "en": "Frame"}, "action_kind": "pickup", "pickup_stream": "recycling"},
+        ]
+        source = self.row("frame", handoff=None, steps=steps)
+        rule, = self.build([source])["rules"]
+        self.assertEqual((rule["action_kind"], rule["steps"]), ("components", steps))
+        self.assertNotIn("pickup_stream", rule)
+        with self.assertRaisesRegex(ValueError, "Mixed single and component handoffs"):
+            self.build([{**source, "handoff": "recycling"}])
+
     def test_distinct_advice_or_scope_retains_distinguishable_choices(self):
         rows = [self.row("a"), self.row("b", handoff="general", instructions="交給垃圾車。",
                                        instructions_en="Give it to the garbage truck."),
@@ -110,6 +122,36 @@ class MunicipalVariantTests(unittest.TestCase):
         self.assertEqual(len(hood), 2)
         for lang in ["zh-Hant-TW", "en"]:
             self.assertEqual(len({r["condition_names"][lang] for r in hood}), 2)
+
+    def test_reviewed_english_tracks_the_publisher_text_and_township_branch(self):
+        root = Path(__file__).resolve().parents[1]
+        with tempfile.TemporaryDirectory() as tmp:
+            data = Path(tmp) / "data/municipal-items"
+            data.mkdir(parents=True)
+            for area, name in [("taichung", "磚頭"), ("changhua", "其他鞋類(非布鞋)")]:
+                published = root / "data/municipal-items"
+                row = next(r for r in json.loads((published / f"{area}.json").read_bytes())["records"]
+                           if r["name"] == name)
+                source = data / f"{area}.json"
+                source.write_text(json.dumps([row]))
+                translations = f"{area}-instructions-en.json"
+                (data / translations).write_bytes((published / translations).read_bytes())
+                city = {**AREA, "id": area}
+                rules = build_municipal_overlay(Path(tmp), city, {}, {}, {}, {})["rules"]
+                self.assertFalse(any(r.get("source_language_note") for r in rules))
+                if area == "taichung":
+                    instructions = rules[0]["instructions"]["en"]
+                    self.assertIn("small amounts", instructions)
+                    self.assertIn("obtain approval", instructions)
+                    row["instructions"] += "公告已更新。"
+                    source.write_text(json.dumps([row]))
+                    changed, = build_municipal_overlay(Path(tmp), city, {}, {}, {}, {})["rules"]
+                    self.assertTrue(changed["source_language_note"])
+                    self.assertNotEqual(changed["instructions"]["en"], instructions)
+                else:
+                    by_town = {r.get("district"): r["instructions"]["en"] for r in rules}
+                    self.assertIn("regardless of their material", by_town["埔心鄉"])
+                    self.assertIn("ask the local cleaning team", by_town["二水鄉"])
 
 
 if __name__ == "__main__":

@@ -1,0 +1,36 @@
+[facts]
+municipal-8fa4088e982d0fc9e513 = ["family:potted-plant", "part:whole"]
+
+[[scope]]
+area = "kaohsiung"
+source_item = "municipal-1a2d64bd428a205f5f32"
+source_name = "花草盆栽"
+digests = ["65891a54d42dae2aaaae1c6785d7c1659c3e5543ac365995eae390b4d0d2f7f7"]
+requires = ["family:potted-plant", "part:whole"]
+items = ["municipal-8fa4088e982d0fc9e513"]
+
+[scope.determination]
+quote = "花材、樹葉及草本植物根莖葉依手冊作堆肥廚餘"
+stream = "food"
+action_kind = "pickup"
+pickup_stream = "food"
+condition = "herbaceous-parts"
+condition_names = { zh-Hant-TW = "草本植株的根、莖、葉或花材", en = "Herbaceous roots, stems, leaves or flowers" }
+instructions = { zh-Hant-TW = "將草本植物的根、莖、葉及花材與花盆分開，植株按堆肥廚餘處理。", en = "Separate herbaceous roots, stems, leaves and flowers from the pot and sort the plant material as compostable food scraps." }
+
+[[scope]]
+area = "kaohsiung"
+source_item = "municipal-1a2d64bd428a205f5f32"
+source_name = "花草盆栽"
+digests = ["65891a54d42dae2aaaae1c6785d7c1659c3e5543ac365995eae390b4d0d2f7f7"]
+requires = ["family:potted-plant", "part:whole"]
+items = ["municipal-8fa4088e982d0fc9e513"]
+
+[scope.determination]
+quote = "塑膠花盆交回收車"
+stream = "recycling"
+action_kind = "pickup"
+pickup_stream = "recycling"
+condition = "empty-plastic-pot"
+condition_names = { zh-Hant-TW = "取出植株後的塑膠花盆", en = "Empty plastic pot after removing the plant" }
+instructions = { zh-Hant-TW = "取出植株後，塑膠花盆交回收車。", en = "Remove the plant and give the empty plastic pot to the recycling truck." }

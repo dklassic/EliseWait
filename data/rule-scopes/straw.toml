@@ -1,4 +1,5 @@
 [facts]
+ntpc-drinking-straw = ["family:straw", "part:whole"]
 ntpc-silicone-straw = ["family:straw", "material:silicone", "part:whole"]
 plastic-straw = ["family:straw", "material:plastic", "part:whole"]
 
@@ -15,3 +16,35 @@ source_item = "ntpc-drinking-straw"
 source_name = "吸管"
 digests = ["39ecf21d4cef9dce7681e9f5d2c05efb0c1284ab7723a53981c0de0ffd41e04f"]
 requires = ["family:straw", "part:whole", "material:silicone"]
+
+[[scope]]
+area = "chiayi-county"
+source_item = "municipal-5ef7306a3644168b6b83"
+source_name = "衛生紙、紙尿布或使用過的吸管"
+digests = ["6d8dff3c59f3be142dbc2541fba313444d97006ce39d24a4eb71060ed729b5ff"]
+requires = ["family:straw", "part:whole"]
+items = ["ntpc-drinking-straw"]
+
+[scope.determination]
+quote = "屬一般垃圾，請交垃圾車"
+stream = "general"
+action_kind = "pickup"
+pickup_stream = "general"
+condition = "used-plastic"
+condition_names = { zh-Hant-TW = "用過的塑膠吸管", en = "Used plastic drinking straw" }
+
+[[scope]]
+area = "lienchiang"
+source_item = "municipal-14640f2700afcea02ca6"
+source_name = "塑膠膜、吸管、膠帶與雨衣"
+digests = ["a885fc549a0915d0535198c400e3f804608ad8522e3bd1562e667188a6f177a8"]
+requires = ["family:straw", "part:whole"]
+items = ["ntpc-drinking-straw"]
+
+[scope.determination]
+quote = "吸管、膠帶、雨衣及塑膠花盆列一般垃圾"
+stream = "general"
+action_kind = "pickup"
+pickup_stream = "general"
+condition = "plastic"
+condition_names = { zh-Hant-TW = "塑膠吸管", en = "Plastic drinking straw" }

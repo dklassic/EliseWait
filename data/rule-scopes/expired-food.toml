@@ -1,0 +1,18 @@
+[facts]
+municipal-b09f1902439b4730302e = ["family:expired-food", "part:contents"]
+
+[[scope]]
+area = "new-taipei"
+source_item = "ntpc-expired-food-or-leftovers-excluding-raw-meat-and-offal"
+source_name = "過期食品、剩菜剩飯(不含未烹煮之生肉、生內臟)"
+digests = ["1c67b936dae1eb8e303c27bc2016b3c3a1e1f3e5db9b95dfe0122a8a80f2dfc0"]
+requires = ["family:expired-food", "part:contents"]
+items = ["municipal-b09f1902439b4730302e"]
+
+[scope.determination]
+quote = "請瀝乾水分後交付循線垃圾車廚餘桶"
+stream = "food"
+action_kind = "pickup"
+pickup_stream = "food"
+condition = "excludes-raw-meat-offal"
+condition_names = { zh-Hant-TW = "非未煮的肉或內臟", en = "Excludes raw meat and raw offal" }

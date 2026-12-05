@@ -1,0 +1,17 @@
+[facts]
+municipal-77c1a25949b01e0f098d = ["family:scrap-copper", "material:copper"]
+municipal-b280e259af1903d13231 = ["family:scrap-copper", "material:copper"]
+
+[[scope]]
+area = "kinmen"
+source_item = "municipal-eb251134174a529340ce"
+source_name = "青銅(裸電線、廢銅)"
+digests = ["0916837165179f33073b851770c795f377c8c146829887465cfc4b56e9372d93"]
+requires = ["family:scrap-copper", "material:copper"]
+items = ["municipal-77c1a25949b01e0f098d", "municipal-b280e259af1903d13231"]
+
+[scope.determination]
+quote = "其他回收項目"
+stream = "recycling"
+action_kind = "consult"
+instructions = { zh-Hant-TW = "金門將裸銅線與廢銅列為其他回收項目，向清潔隊確認交付地點。", en = "Kinmen includes bare copper wire and scrap copper in its additional recycling list. Ask the local cleaning team where to take them." }

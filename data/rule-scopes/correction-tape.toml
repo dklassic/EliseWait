@@ -1,0 +1,16 @@
+[facts]
+ntpc-correction-tape-dispenser-casing = ["family:correction-tape", "material:plastic", "part:casing"]
+
+[[scope]]
+area = "hsinchu-city"
+source_item = "municipal-4404224aabab5b9a43d0"
+source_name = "修正帶外殼與內帶"
+digests = ["84908634292a7111cc86ca9ffc73a9ec1df55f6515a55e8ef6b858ac38eaee02"]
+requires = ["family:correction-tape", "part:casing", "material:plastic"]
+items = ["ntpc-correction-tape-dispenser-casing"]
+
+[scope.determination]
+quote = "塑膠修正帶外殼可回收"
+stream = "recycling"
+action_kind = "consult"
+instructions = { zh-Hant-TW = "取出內帶後，塑膠外殼可回收。", en = "Remove the used tape. The plastic casing can be recycled." }

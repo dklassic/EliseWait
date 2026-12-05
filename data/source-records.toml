@@ -1059,8 +1059,8 @@ app_checked = 2026-12-03
 [[source]]
 url = "https://www.matsuerb.gov.tw/upload/pdf-20250610140208.pdf#page=6"
 title = "連江縣 · 大型廢棄物服務資訊（www.matsuerb.gov.tw）"
-app_updated = 2026-12-03
-app_checked = 2026-12-03
+app_updated = 2026-12-05
+app_checked = 2026-12-05
 
 [[source]]
 url = "https://www.mlcg.gov.tw/News_Content.aspx?n=2568&s=114978"
@@ -3792,8 +3792,8 @@ app_checked = 2026-12-03
 [[source]]
 url = "https://hwms.moenv.gov.tw/dispPageBox/pubweb/pubwebCP.aspx?dbid=4852921145&ddsPageID=RESOURCEANDRESOURCES"
 title = "一般廢棄物回收項目排出方式"
-app_updated = 2026-12-03
-app_checked = 2026-12-03
+app_updated = 2026-12-05
+app_checked = 2026-12-05
 
 [[source]]
 url = "https://oaout.moenv.gov.tw/Law/LawContent.aspx?id=GL006478"
@@ -3874,8 +3874,8 @@ app_checked = 2026-12-03
 url = "https://www.phepb.gov.tw/home.jsp?act=view&dataserno=202506250001&id=18"
 title = "澎湖縣環境保護局｜澎湖縣廚餘分類類別及對應處理方式"
 publisher_published = 2025-06-25
-app_updated = 2026-12-03
-app_checked = 2026-12-03
+app_updated = 2026-12-05
+app_checked = 2026-12-05
 
 [[source]]
 url = "https://www.matsuerb.gov.tw/upload/pdf-20250610140208.pdf#page=2"
@@ -3898,8 +3898,8 @@ app_checked = 2026-12-05
 [[source]]
 url = "https://www.matsuerb.gov.tw/upload/pdf-20250610140208.pdf#page=5"
 title = "連江縣環境資源局垃圾分類指引｜第5頁"
-app_updated = 2026-12-03
-app_checked = 2026-12-03
+app_updated = 2026-12-05
+app_checked = 2026-12-05
 
 [[source]]
 url = "https://ppg.ly.gov.tw/ppg/SittingAttachment/download/2025052394/PPGB60500_4500_99999_1140623_0009.pdf#page=2"
@@ -6954,8 +6954,8 @@ app_checked = 2026-12-04
 [[source]]
 url = "https://webws.miaoli.gov.tw/Download.ashx?n=6IuX5qCX57ij6aCt5Lu95biC6LOH5rqQ5Zue5pS25YiG6aGe5oyH5byVLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDU1L3JlbGZpbGUvMTA0NzUvNzQ2NjQyL2Q5Mjg0YjU2LWJmNDAtNDYxZS04ZmM2LTM4ZjRjOTY1YzE1OC5wZGY%3D#page=5"
 title = "苗栗縣頭份市資源回收分類指引（玻璃類，第 5 頁）"
-app_updated = 2026-12-04
-app_checked = 2026-12-04
+app_updated = 2026-12-05
+app_checked = 2026-12-05
 
 [[source]]
 url = "https://recycle.moenv.gov.tw/Services/QA/9999"
@@ -6966,5 +6966,104 @@ app_checked = 2026-12-04
 [[source]]
 url = "https://www.fda.gov.tw/tc/newsContent.aspx?cid=4&id=t624044"
 title = "食藥署：廢棄藥品處理"
-app_updated = 2026-12-04
-app_checked = 2026-12-04
+app_updated = 2026-12-05
+app_checked = 2026-12-05
+
+[[source]]
+url = "https://www.hlepb.gov.tw/cht/index.php?article_id=5129&code=list&flag=detail&ids=38"
+title = "春節將近 落實垃圾分三類 防範危險物品起火風險"
+publisher = "花蓮縣環境保護局"
+publisher_updated = 2026-01-30
+app_updated = 2026-12-05
+app_checked = 2026-12-05
+
+[[source]]
+url = "https://www.penghu.gov.tw/Cmakun/home.jsp?id=16"
+title = "服務項目－資源回收項目一覽表"
+publisher = "馬公市清潔隊"
+publisher_updated = 2018-08-28
+app_updated = 2026-12-05
+app_checked = 2026-12-05
+
+[[source]]
+url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=19#ctl00_content_holder_Repeater1_ctl08_pic"
+title = "臺北市資源回收分類指引：畫板、畫架"
+publisher = "臺北市政府環境保護局"
+app_updated = 2026-12-05
+app_checked = 2026-12-05
+
+[[source]]
+url = "https://enews.moenv.gov.tw/moenv-news/zh-tw/News/14018"
+title = "守護河川零容忍！嚴禁油漆染料倒入水溝"
+publisher = "環境部"
+publisher_updated = 2026-08-28
+app_updated = 2026-12-05
+app_checked = 2026-12-05
+
+[[source]]
+url = "https://www.reca.gov.tw/smmdbapi/CirculationDownload/1/2bedfacb-8161-4def-92c9-3d096e7dff9a/%E8%BE%B2%E8%97%A5%E5%BB%A2%E5%AE%B9%E5%99%A8%E5%9B%9E%E6%94%B6-%E4%B8%80%E8%88%AC%E6%B0%91%E7%9C%BE.pdf#page=4"
+title = "農藥廢容器回收：過期的農藥怎麼辦？"
+publisher = "行政院環境保護署"
+app_updated = 2026-12-05
+app_checked = 2026-12-05
+
+[[source]]
+url = "https://www.dep.gov.taipei/News_Content.aspx?n=ACEFA960B5A4ACD7&s=D592DA69D718FD3F"
+title = "家戶欲丟棄廢棄機油及液態油漆，該如何處理？"
+publisher = "臺北市政府環境保護局"
+publisher_updated = 2026-11-26
+app_updated = 2026-12-05
+app_checked = 2026-12-05
+
+[[source]]
+url = "https://www.ntpc.gov.tw/ch/home.jsp?dataserno=202601120033&id=28"
+title = "新北環保局說明居家修繕殘漆與裝修業廢棄物的處理方式"
+publisher = "新北市政府環境保護局"
+publisher_updated = 2026-01-12
+app_updated = 2026-12-05
+app_checked = 2026-12-05
+
+[[source]]
+url = "https://www.taichung.gov.tw/8868/8872/9962/2707114"
+title = "廢油漆處理有妙招 中市環保局教你輕鬆做"
+publisher = "臺中市政府環境保護局"
+publisher_updated = 2024-07-27
+app_updated = 2026-12-05
+app_checked = 2026-12-05
+
+[[source]]
+url = "https://www.hccepb.gov.tw/service-05-detail.php?Qid=11174"
+title = "家用油漆如何清除"
+publisher = "新竹市環境保護局"
+publisher_updated = 2021-01-06
+app_updated = 2026-12-05
+app_checked = 2026-12-05
+
+[[source]]
+url = "https://www.ntepb.gov.tw/quickask/Details.aspx?Parser=99,6,51,,,,154"
+title = "油漆回收：家戶少量及工程廢漆"
+publisher = "南投縣政府環境保護局"
+publisher_updated = 2015-06-02
+app_updated = 2026-12-05
+app_checked = 2026-12-05
+
+[[source]]
+url = "https://recycle.epb.taichung.gov.tw/recying/recying_14.asp"
+title = "環境衛生用藥容器及農藥廢容器回收"
+publisher = "臺中市政府環境保護局"
+app_updated = 2026-12-05
+app_checked = 2026-12-05
+
+[[source]]
+url = "https://recycle.tyoem.gov.tw/A_Activity_Page.aspx?id=70"
+title = "農藥容器不亂丟 三沖三洗做環保"
+publisher = "桃園市政府環境管理處"
+app_updated = 2026-12-05
+app_checked = 2026-12-05
+
+[[source]]
+url = "https://webws.miaoli.gov.tw/Download.ashx?n=6IuX5qCX57ij6aCt5Lu95biC6LOH5rqQ5Zue5pS25YiG6aGe5oyH5byVLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDU1L3JlbGZpbGUvMTA0NzUvNzQ2NjQyL2Q5Mjg0YjU2LWJmNDAtNDYxZS04ZmM2LTM4ZjRjOTY1YzE1OC5wZGY%3D#page=6"
+title = "頭份市資源回收分類指引－廢家電"
+publisher = "頭份市公所"
+app_updated = 2026-12-05
+app_checked = 2026-12-05

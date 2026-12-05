@@ -198,7 +198,25 @@
     "instructions_en": "Remove any thin plastic window and discard it as ordinary waste. Hand the paper envelope to the recycling truck."
   },
   "請將紗網拆除後，紗網交付清潔隊垃圾車，窗框交付清潔隊資源回收車。": {
-    "instructions_en": "Remove the screen and give it to the garbage truck. Give the frame to the recycling truck."
+    "instructions_en": "Remove the screen and give it to the garbage truck. Give the frame to the recycling truck.",
+    "steps": [
+      {
+        "label": {
+          "zh-Hant-TW": "拆下的紗網",
+          "en": "Removed screen"
+        },
+        "action_kind": "pickup",
+        "pickup_stream": "general"
+      },
+      {
+        "label": {
+          "zh-Hant-TW": "鋁框",
+          "en": "Aluminum frame"
+        },
+        "action_kind": "pickup",
+        "pickup_stream": "recycling"
+      }
+    ]
   },
   "請優先洽詢原購買廠商協助逆向回收，或洽詢當地清潔隊詢問收運方式。": {
     "instructions_en": "Ask the original vendor about take-back first, or contact the local cleaning team about collection."

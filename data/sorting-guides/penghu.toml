@@ -1,5 +1,5 @@
 area = "penghu"
-reviewed = 2026-12-03
+reviewed = 2026-12-05
 verdicts_from = 2026-12-03
 
 [[choice]]
@@ -131,18 +131,28 @@ guidance = { zh-Hant-TW = "澎湖收米麵、豆製品與可食用粉末，不�
 source_url = "https://www.phepb.gov.tw/home.jsp?act=view&dataserno=202506250001&id=18"
 stream = "food"
 listed_items = ["noodles"]
-items = ["tofu", "milk-powder"]
+items = ["tofu", "milk-powder", "municipal-18909061f8aadc5d2d9c", "municipal-1c5fedeb3cbb2e0876c9", "municipal-4a9fd6fedd322c3ba5ea", "municipal-bab141eca02874cbcd7f", "municipal-f2f00186aff58ef0fd8f"]
 
 [[choice]]
 id = "foam"
 tags = ["foam", "packaging"]
 parent = "packaging"
-label = { zh-Hant-TW = "保麗龍與紙張", en = "Polystyrene foam and paper" }
-guidance = { zh-Hant-TW = "縣府分類表將乾淨的保麗龍、容器及廢紙列入回收物，依材料分開交付。", en = "The county chart lists clean foam, containers and wastepaper as recyclable. Separate by material for handover." }
+label = { zh-Hant-TW = "保麗龍包材與餐墊", en = "Polystyrene foam packaging and food trays" }
+guidance = { zh-Hant-TW = "把食物及其他包材移開，將乾淨的保麗龍包材或保麗龍餐墊分出，交保麗龍類回收。", en = "Remove food and other packaging. Set clean polystyrene packing foam or foam food trays aside for foam recycling." }
 source_url = "https://www.npu.edu.tw/df_ufiles/087/114%E5%AD%B8%E5%B9%B4%E5%BA%A6%E6%96%B0%E7%94%9F%E5%85%A5%E5%AD%B8%E8%BC%94%E5%B0%8E%E6%89%8B%E5%86%8A%E3%80%90%E6%A0%B8%E5%AE%9A%E7%89%88%E3%80%91.pdf#page=131"
 stream = "recycling"
 items = ["packing-foam", "foam-food-tray"]
-match_tags = ["plain-paper", "eps-foodware", "eps-packing"]
+match_tags = ["eps-foodware", "eps-packing"]
+
+[[choice]]
+id = "plain-paper"
+parent = "household"
+tags = ["paper", "plain-paper"]
+label = { zh-Hant-TW = "乾淨的紙張與書報", en = "Clean paper, books and newspapers" }
+guidance = { zh-Hant-TW = "將乾淨的紙張、書報整理好交紙類回收。把裝食物或飲料的紙容器分開，交紙容器類。", en = "Collect clean paper, books and newspapers together for paper recycling. Set paper food and drink containers aside for the separate paper-container category." }
+source_url = "https://www.npu.edu.tw/df_ufiles/087/114%E5%AD%B8%E5%B9%B4%E5%BA%A6%E6%96%B0%E7%94%9F%E5%85%A5%E5%AD%B8%E8%BC%94%E5%B0%8E%E6%89%8B%E5%86%8A%E3%80%90%E6%A0%B8%E5%AE%9A%E7%89%88%E3%80%91.pdf#page=131"
+stream = "recycling"
+match_tags = ["plain-paper"]
 
 [[choice]]
 id = "clothes"
@@ -251,3 +261,60 @@ match_tags = ["meat", "uncooked-meat"]
 action_kind = "consult"
 condition = "raw"
 condition_names = { zh-Hant-TW = "生肉或內臟", en = "Raw meat or offal" }
+
+[[choice]]
+id = "magong-cooking-oil"
+parent = "household"
+tags = ["food", "oil"]
+label = { zh-Hant-TW = "馬公市的家戶廢食用油", en = "Used household cooking oil in Magong" }
+guidance = { zh-Hant-TW = "馬公市清潔隊將廢食用油列為回收項目。與廚餘分開收集，交付地點及時間可洽市清潔隊資源回收專線 06-921-2173 轉 11。", en = "Magong lists used cooking oil for recycling. Collect it separately from food scraps. Call the city recycling service at 06-921-2173 ext. 11 for the handoff place and time." }
+source_url = "https://www.penghu.gov.tw/Cmakun/home.jsp?id=16"
+stream = "recycling"
+action_kind = "consult"
+district = "馬公市"
+published_handoff = true
+catalog_group = false
+listed_items = ["cooking-oil"]
+
+[[choice]]
+id = "magong-small-appliances"
+parent = "household"
+tags = ["small-appliances", "electronics"]
+match_tags = ["small-appliances"]
+label = { zh-Hant-TW = "馬公市的家用小電器", en = "Household small appliances in Magong" }
+guidance = { zh-Hant-TW = "馬公市收各種小家電，並明列除濕機、電風扇、收錄音機、錄放影機、電鍋、烤箱及微波爐。整機交電器回收；請向市清潔隊資源回收專線 06-921-2173 轉 11 確認收受地點與時間。", en = "Magong accepts household small appliances for electronics recycling, including dehumidifiers, fans, cassette recorders, VCRs, rice cookers, ovens and microwaves. Call the city recycling service at 06-921-2173 ext. 11 for the handoff place and time." }
+source_url = "https://www.penghu.gov.tw/Cmakun/home.jsp?id=16"
+stream = "recycling"
+action_kind = "consult"
+published_handoff = true
+district = "馬公市"
+catalog_group = false
+listed_items = ["dehumidifier", "electric-fan", "ntpc-radio-cassette-recorder", "municipal-dec6c1fb2b7576ed4eee", "rice-cooker", "microwave-oven"]
+
+[[choice]]
+id = "magong-computer-parts"
+parent = "household"
+tags = ["computers", "electronics"]
+label = { zh-Hant-TW = "馬公市的電腦與資訊設備", en = "Computers and computer equipment in Magong" }
+guidance = { zh-Hant-TW = "馬公市將筆記型及桌上型電腦、螢幕、主機板、軟硬碟、電源器、機殼和印表機列為可回收資訊物品。可向市清潔隊資源回收專線 06-921-2173 轉 11 確認交付地點及時間。", en = "Magong lists computers, monitors, motherboards, floppy disks, hard drives, power supplies, cases and printers for electronics recycling. Confirm the handoff place and time with the city recycling service at 06-921-2173 ext. 11." }
+source_url = "https://www.penghu.gov.tw/Cmakun/home.jsp?id=16"
+stream = "recycling"
+action_kind = "consult"
+published_handoff = true
+district = "馬公市"
+catalog_group = false
+listed_items = ["laptop", "desktop-computer", "computer-monitor", "computer-motherboard", "ntpc-floppy-disk", "hard-drive", "computer-power-supply", "computer-case", "printer"]
+
+[[choice]]
+id = "magong-excluded-textiles"
+parent = "household"
+tags = ["textile", "home-furnishing"]
+label = { zh-Hant-TW = "馬公市舊衣回收排除的家用織品", en = "Household textiles excluded from Magong clothing collection" }
+guidance = { zh-Hant-TW = "馬公市的舊衣回收收可再穿的衣物。地毯、浴巾、棉被及窗簾請勿投入。交付前可致電市清潔隊 06-921-2173 轉 11，說明品項及大小，確認收運方式。", en = "Keep carpets, bath towels, quilts and curtains out of Magong’s used-clothing collection. Call the city recycling service at 06-921-2173 ext. 11 with the item and its size to confirm how to hand it over." }
+source_url = "https://www.penghu.gov.tw/Cmakun/home.jsp?id=16"
+stream = "check"
+action_kind = "consult"
+published_handoff = true
+district = "馬公市"
+catalog_group = false
+listed_items = ["ntpc-carpet", "ntpc-bath-towel", "ntpc-quilt", "municipal-a6cbc0b6a79b65306ebe", "curtain"]

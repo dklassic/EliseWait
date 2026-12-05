@@ -1,5 +1,7 @@
 # Municipal sorting survey
 
+The [5 December full-catalog survey and improvement plan](municipal-sorting-coverage-plan.md) covers all 1,814 individually searchable items in the deployed app. The review below records the earlier 246-entry dictionary.
+
 Reviewed on 3 December 2026. The offline dictionary contains 246 household items in all 22 cities and counties. Each lookup gives the source, the reason for the verdict and any condition or township that changes the answer. Each municipality also has a guide for items people cannot find by name. Items and guide sections share bilingual tags. For example, the soft-fruit tag connects a guava to a municipality’s rule for edible fruit, while a mango stone carries the separate fruit-parts tag. [Item dictionary](../data/items) · [Municipal guides](../data/sorting-guides)
 
 New Taipei now adds a municipal catalog to the shared dictionary. On 4 December 2026 the city published 970 rows. Their rules cover 218 existing nationwide item IDs and 772 additional city-specific IDs. The table below records the earlier review of the shared dictionary. [New Taipei catalog coverage](new-taipei-recycling-catalog-plan.md#implemented-coverage-on-4-december-2026)

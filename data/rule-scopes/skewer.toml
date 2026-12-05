@@ -1,0 +1,16 @@
+[facts]
+ntpc-bamboo-skewer = ["family:skewer", "part:whole"]
+
+[[scope]]
+area = "tainan"
+source_item = "municipal-f79b19ec225afde4a721"
+source_name = "海鮮殼、竹籤與免洗筷"
+digests = ["80dc238e7aa297025626553d76381e0662a0cf5adbc2c605c0e492fb3be423f2"]
+requires = ["family:skewer", "part:whole"]
+items = ["ntpc-bamboo-skewer"]
+
+[scope.determination]
+quote = "列一般垃圾"
+stream = "general"
+action_kind = "pickup"
+pickup_stream = "general"

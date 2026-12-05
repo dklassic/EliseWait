@@ -1,0 +1,10 @@
+[facts]
+municipal-67bff62eb955de53cf62 = ["family:peeler", "part:whole"]
+
+[[scope]]
+area = "changhua"
+source_item = "ntpc-grater-or-vegetable-peeler"
+source_name = "刨刀"
+digests = ["6ab14c2658518bc47335f454a554a71f1a3b504559d80a0a7b7b6f7257c0468b"]
+requires = ["family:peeler", "part:whole"]
+items = ["municipal-67bff62eb955de53cf62"]

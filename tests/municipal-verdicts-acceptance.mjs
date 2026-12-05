@@ -82,6 +82,43 @@ function auditCatalog() {
   return coverage;
 }
 
+function auditNewLocalInstructions() {
+  const local = (area, item, district, condition) => municipality(area).resolve(item, district, condition, "2026-12-05");
+  const one = (area, item, district, condition) => {
+    const rules = local(area, item, district, condition);
+    assert.equal(rules.length, 1, [area, item, district, condition, JSON.stringify(rules)].join(" "));
+    return rules[0];
+  };
+  for (const area of ["chiayi-county", "hualien"]) {
+    const id = "ntpc-insecticide-aerosol-can";
+    const empty = one(area, id, undefined, "empty");
+    assert.equal(empty.stream, "recycling");
+    assert.equal(empty.action_kind, area === "hualien" ? "consult" : "pickup");
+    const full = one(area, id, undefined, "contents-remaining");
+    assert.equal(full.stream, "check");
+    assert.equal(full.action_kind, "consult");
+  }
+  const toufen = "頭份市", other = "苗栗市";
+  for (const [id, fate] of [["ethernet-cable", "general"], ["ntpc-mouse-pad", "general"], ["power-strip", "recycling"]]) {
+    assert.equal(one("miaoli", id, toufen).stream, fate);
+    assert.ok(!local("miaoli", id, other).some(rule => rule.guide_choice?.startsWith("toufen-")));
+  }
+  const litter = one("miaoli", "ntpc-cat-litter", toufen, "small-quantity");
+  assert.deepEqual([litter.stream, litter.pickup_stream, litter.action_kind], ["general", "recycling", "pickup"]);
+  assert.equal(one("miaoli", "ntpc-cat-litter", toufen, "larger-quantity").action_kind, "consult");
+  assert.equal(one("miaoli", "ntpc-paint-can", toufen, "empty").stream, "recycling");
+  assert.equal(one("miaoli", "ntpc-paint-can", toufen, "small-water-based").stream, "general");
+  assert.equal(one("miaoli", "ntpc-paint-can", toufen, "other-paint").action_kind, "consult");
+  assert.equal(one("penghu", "cooking-oil", "馬公市").guide_choice, "magong-cooking-oil");
+  assert.equal(one("penghu", "cooking-oil", "七美鄉").guide_choice, "national-oil");
+  assert.equal(one("penghu", "book").guide_choice, "plain-paper");
+  assert.equal(one("penghu", "packing-foam").guide_choice, "foam");
+  assert.equal(one("lienchiang", "ntpc-whiteboard").stream, "general");
+  assert.equal(one("lienchiang", "ntpc-correction-fluid-bottle").stream, "general");
+  assert.equal(one("miaoli", "municipal-d7684338b2c4bf53c838", toufen).action_kind, "dropoff");
+  assert.equal(one("hualien", "municipal-d7684338b2c4bf53c838").guide_choice, "national-special-medicines");
+}
+
 function auditExceptions() {
   const taichung = municipality("taichung");
   for (const area of guide.areas) {
@@ -310,6 +347,7 @@ try {
   await Promise.all(guide.areas.map(loadMunicipality));
   const coverage = auditCatalog();
   auditExceptions();
+  auditNewLocalInstructions();
   await auditInterface();
   await fetch("/__result", { method: "POST", body: JSON.stringify({ pairs: guide.areas.length * (items.length + guide.source_groups.length), coverage }) });
 } catch (e) {

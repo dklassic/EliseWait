@@ -144,6 +144,38 @@ class SharedItemsTests(unittest.TestCase):
                              for a in areas if a["id"] != "new-taipei"]
         items, links = build_shared_items(ROOT, base, overlays)
         shared = {i["id"]: i for i in items}
+        # Only qualified physical objects inherit a material stream. The same
+        # words occur on durable meal boxes, whole windows and mixed utensils.
+        known_forms = {
+            "formed-plastic-packaging": [
+                "municipal-0f7a91fa360523ea2024", "municipal-28337056045727a18021",
+                "municipal-37c312714aedbba46b39", "municipal-d183f9e8e2161107f2dd",
+            ],
+            "plain-paper": ["municipal-1307d9b76e1ea00c48ef", "municipal-9dc8b0a0433cf6367994"],
+            "metal-wares": ["municipal-9f13633c250a1df08f8d", "municipal-c5a54bb410718beed15e"],
+            "metal-stock": ["municipal-3e7021f2ddc061298ff3", "municipal-f046f92f88aa1c8f9c37"],
+            "small-appliances": ["ntpc-electric-facial-cleanser", "ntpc-electric-food-mixer",
+                                 "ntpc-handheld-usb-fan", "ntpc-massage-gun", "ntpc-neck-massage-pillow",
+                                 "ntpc-submersible-aquarium-pump"],
+        }
+        for tag, ids in known_forms.items():
+            for ident in ids:
+                self.assertIn(tag, shared[ident]["tags"], ident)
+        for tag, ident in [
+            ("formed-plastic-packaging", "ntpc-microwaveable-or-freezer-safe-plastic-meal-box"),
+            ("plain-paper", "ntpc-laminated-paper"), ("metal-wares", "municipal-4ae2bb8b552c7b2859ea"),
+            ("metal-stock", "municipal-1677e5e91020f89f5860"), ("wearable-clothes", "ntpc-pajamas"),
+            ("small-appliances", "municipal-b07933d8043a2bd18cec"),
+        ]:
+            self.assertNotIn(tag, shared[ident]["tags"], ident)
+        flyer = shared["municipal-9dc8b0a0433cf6367994"]
+        self.assertIn("Uncoated paper", flyer["names"]["en"])
+        self.assertIn("廣告傳單", flyer["aliases"][LANG])
+        taipei = next(area for area in overlays if area["area"] == "taipei")
+        for area, handoff in [(ntpc, "專用垃圾袋"), (taipei, "小家電請交由資源回收車")]:
+            named = next(r for r in area["rules"] if r["item"] == "ntpc-handheld-usb-fan")
+            self.assertIn(handoff, named["instructions"][LANG])
+            self.assertIn("電池", named["instructions"][LANG])
         self.assertEqual(shared["mattress"]["names"]["en"], "Mattress")
         self.assertEqual(links["municipal-c6a5d050f13ec65b4da5"], "mattress")
         self.assertEqual(links["ntpc-trousers"], "trousers")

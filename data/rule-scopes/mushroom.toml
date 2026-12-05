@@ -1,0 +1,20 @@
+[facts]
+municipal-2d7fe74d093b5907ce0a = ["family:mushroom", "part:whole"]
+municipal-a6e05d188abeae7ee266 = ["family:mushroom", "part:whole"]
+municipal-deb9acd8cdce75ecb8cb = ["family:mushroom", "part:whole"]
+
+[[scope]]
+area = "changhua"
+source_item = "municipal-bb96b258a6aae883df29"
+source_name = "香菇、金針菇、木耳等菌菇類"
+digests = ["99d746f23aec76d8327a269bcad24064033dfad4a0e8e9f22d03cc682c9a951a"]
+requires = ["family:mushroom", "part:whole"]
+items = ["municipal-2d7fe74d093b5907ce0a", "municipal-a6e05d188abeae7ee266", "municipal-deb9acd8cdce75ecb8cb"]
+
+[scope.determination]
+quote = "烹飪後的蔬菜"
+stream = "food"
+action_kind = "pickup"
+pickup_stream = "food"
+condition = "cooked"
+condition_names = { zh-Hant-TW = "已煮熟", en = "Cooked" }

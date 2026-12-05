@@ -1,5 +1,5 @@
 area = "lienchiang"
-reviewed = 2026-12-03
+reviewed = 2026-12-05
 verdicts_from = 2026-12-03
 
 [[choice]]
@@ -434,3 +434,109 @@ items = ["suitcase"]
 action_kind = "consult"
 condition = "other-material"
 condition_names = { zh-Hant-TW = "全金屬、布面或其他材質", en = "Metal, fabric or other material" }
+
+[[choice]]
+id = "stationery-and-tapes"
+tags = ["stationery", "plastic", "leisure-equipment"]
+label = { zh-Hant-TW = "修正液瓶、護貝膠膜、板擦或錄音錄影帶", en = "Correction-fluid bottles, laminating pouches, board erasers and tapes" }
+guidance = { zh-Hant-TW = "連江縣把修正液瓶、護貝膠膜、板擦及整卷錄音帶、錄影帶列為不可回收。這些物品放一般垃圾，交垃圾車；修正液瓶請先確認已用完。", en = "Put empty correction-fluid bottles, laminating pouches, board erasers and whole audio or video cassettes in general garbage for the garbage truck. The county lists these among the exclusions from plastic recycling." }
+source_url = "https://www.matsuerb.gov.tw/upload/pdf-20250610140208.pdf#page=2"
+stream = "general"
+catalog_group = false
+listed_items = ["ntpc-correction-fluid-bottle", "ntpc-laminating-pouch", "ntpc-chalkboard-eraser", "municipal-be5dc844d347e45d5eea", "municipal-1758475dfac6ee7ff2cc"]
+
+[[choice]]
+id = "whiteboards-and-stationery"
+tags = ["stationery", "household-equipment"]
+label = { zh-Hant-TW = "白板、筆、橡皮擦或電話卡", en = "Whiteboards, pens, erasers and telephone cards" }
+guidance = { zh-Hant-TW = "連江縣指引將白板、各種筆、橡皮擦及電話卡列為不可回收，作一般垃圾交付。", en = "Use general garbage for a whiteboard, pen, eraser or telephone card. The county lists these items among the exclusions from recycling." }
+source_url = "https://www.matsuerb.gov.tw/upload/pdf-20250610140208.pdf#page=4"
+stream = "general"
+catalog_group = false
+listed_items = ["ntpc-whiteboard", "municipal-026b934b12a5db3bb7f7", "municipal-5cbd622e7b3e914d8ede", "municipal-4e840ad99d76ae6a0000", "ntpc-eraser", "municipal-f8470112557c61089302"]
+
+[[choice]]
+id = "play-balls"
+tags = ["leisure-equipment"]
+label = { zh-Hant-TW = "各類球", en = "Sports and play balls" }
+guidance = { zh-Hant-TW = "縣表將各類球列為不可回收，家用球類放一般垃圾交垃圾車。", en = "Put household sports and play balls in general garbage for the garbage truck. The county excludes balls from recycling." }
+source_url = "https://www.matsuerb.gov.tw/upload/pdf-20250610140208.pdf#page=4"
+stream = "general"
+items = ["municipal-0f29b0f26eb21e3cec88", "municipal-19e5a6b8e56551f126ae", "municipal-3f0c41ae78b74653aea4", "municipal-4682086ef70a59bdec3a", "municipal-f0a5da5076ed16aefbc8", "ntpc-baseball", "ntpc-children-s-play-ball"]
+
+[[choice]]
+id = "aluminum-door-window-frames"
+tags = ["metal", "building-material"]
+label = { zh-Hant-TW = "鋁製門窗外框", en = "Aluminum door and window frames" }
+guidance = { zh-Hant-TW = "連江縣把鋁門窗外框列入廢鋁製品。已拆下的鋁框請和玻璃、紗網分開，交鋁製品回收。若是整組門窗，交付前先向清潔隊說明。", en = "Lienchiang lists aluminum door and window frames under scrap aluminum. Set the detached aluminum frame aside for metal recycling and keep panes and mesh separate. If the unit is still assembled, tell the cleaning team before handoff." }
+source_url = "https://www.matsuerb.gov.tw/upload/pdf-20250610140208.pdf#page=1"
+stream = "recycling"
+action_kind = "consult"
+catalog_group = false
+listed_items = ["municipal-3e7021f2ddc061298ff3", "municipal-8b0435b5fce8ddd39605", "municipal-906906666fc0e495bd5b", "municipal-f046f92f88aa1c8f9c37"]
+
+[[choice]]
+id = "nonclothing-textiles"
+tags = ["textile", "clothing"]
+label = { zh-Hant-TW = "不屬舊衣回收的家用織品與競選用品", en = "Household textiles and campaign items excluded from clothing collection" }
+guidance = { zh-Hant-TW = "窗簾、桌布、圍裙、毛線、廣告或選舉旗幟與背心列為一般垃圾。請勿投入連江縣的舊衣回收。", en = "Use general garbage for curtains, tablecloths, aprons, yarn, campaign flags and campaign vests. Keep these out of the county’s used-clothing collection." }
+source_url = "https://www.matsuerb.gov.tw/upload/pdf-20250610140208.pdf#page=4"
+stream = "general"
+action_kind = "pickup"
+catalog_group = false
+listed_items = ["curtain", "municipal-a6cbc0b6a79b65306ebe", "ntpc-tablecloth", "ntpc-apron", "ntpc-campaign-flag", "ntpc-campaign-vest", "ntpc-yarn"]
+
+[[choice]]
+id = "single-use-cutlery"
+tags = ["food-utensil", "plastic", "personal-care"]
+label = { zh-Hant-TW = "用過的塑膠刀叉、牙線與牙籤", en = "Used plastic cutlery, dental floss and toothpicks" }
+guidance = { zh-Hant-TW = "塑膠叉子、刀子、牙線與牙籤在連江縣屬一般垃圾。先從可回收的餐盒、碗盤取出，再交垃圾車。", en = "Take plastic forks, knives, floss and toothpicks out of recyclable meal containers. Put these items in general garbage for the garbage truck." }
+source_url = "https://www.matsuerb.gov.tw/upload/pdf-20250610140208.pdf#page=3"
+stream = "general"
+action_kind = "pickup"
+catalog_group = false
+listed_items = ["municipal-a4be583036b0cbc380e8", "municipal-e6c692fa188d07523414", "dental-floss", "toothpick"]
+
+[[choice]]
+id = "excluded-plastic-pieces"
+tags = ["plastic", "leisure-equipment"]
+label = { zh-Hant-TW = "塑膠杯蓋、湯匙、印台與底片", en = "Plastic cup lids, spoons, stamp pads and photographic film" }
+guidance = { zh-Hant-TW = "連江縣將塑膠杯蓋、塑膠湯匙、塑膠印台和攝影底片列為一般垃圾。把塑膠杯蓋與可回收的飲料杯分開。", en = "Put plastic cup lids, plastic spoons, plastic stamp pads and photographic film in general garbage. Remove the plastic lid before handing over a recyclable drink cup." }
+source_url = "https://www.matsuerb.gov.tw/upload/pdf-20250610140208.pdf#page=2"
+stream = "general"
+action_kind = "pickup"
+catalog_group = false
+listed_items = ["municipal-d2b99a688569e13c27ec", "municipal-a50d4d6cdd1a4d97b012", "municipal-44f4ca31a031ebaf2856", "ntpc-photographic-film-or-film-roll"]
+
+[[choice]]
+id = "household-electronics"
+tags = ["electronics", "small-appliances"]
+label = { zh-Hant-TW = "電玩、錄放影機或收錄音機", en = "Game consoles, VCRs and cassette recorders" }
+guidance = { zh-Hant-TW = "連江縣將電玩、錄放影機及收錄音機列入廢小家電，資源回收日交回收車。", en = "Hand a game console, VCR or cassette recorder to the recycling truck on a recycling collection day. The county lists them with small appliances." }
+source_url = "https://www.matsuerb.gov.tw/upload/pdf-20250610140208.pdf#page=3"
+stream = "recycling"
+action_kind = "pickup"
+catalog_group = false
+listed_items = ["municipal-1c1184975aabb7a3b652", "municipal-dec6c1fb2b7576ed4eee", "ntpc-radio-cassette-recorder"]
+
+[[choice]]
+id = "pager"
+tags = ["electronics", "communication-equipment"]
+label = { zh-Hant-TW = "呼叫器", en = "Pager" }
+guidance = { zh-Hant-TW = "連江縣將呼叫器與行動電話列為可回收。保持整機完整，交電子用品回收。", en = "Keep the pager intact and hand it in with electronics for recycling. The county lists pagers alongside mobile phones." }
+source_url = "https://www.matsuerb.gov.tw/upload/pdf-20250610140208.pdf#page=3"
+stream = "recycling"
+action_kind = "consult"
+catalog_group = false
+listed_items = ["ntpc-pager"]
+
+[[choice]]
+id = "wooden-toys"
+tags = ["wood"]
+label = { zh-Hant-TW = "木製玩具", en = "Wooden toys" }
+guidance = { zh-Hant-TW = "連江縣把木製玩具列入一般垃圾，與可回收的電子電器分開交垃圾車。", en = "Put household wooden toys in general garbage for the garbage truck." }
+source_url = "https://www.matsuerb.gov.tw/upload/pdf-20250610140208.pdf#page=4"
+stream = "general"
+action_kind = "pickup"
+catalog_group = false
+listed_items = ["municipal-7cea26a959aa94e1f1fc"]

@@ -221,6 +221,9 @@ def build_municipal_overlay(root, area, known, names, dates, inline_checks):
     rows = records(load(data / "municipal-items" / (code + ".json")))
     validate_rows(rows)
     translations = load(data / "municipal-guide-sources/translations.json", {}).get(code, {})
+    # Township branches and directory entries can share the same publisher wording.
+    # A changed instruction stops matching until its English translation is reviewed.
+    instruction_translations = load(data / "municipal-items" / (code + "-instructions-en.json"), {})
     photo_health = {photo_key(url): state for url, state in
                     load(data / "weekly" / ("municipal-photos-" + code + ".json"), {}).items()}
     items = {}
@@ -259,7 +262,7 @@ def build_municipal_overlay(root, area, known, names, dates, inline_checks):
             if code == "taichung":
                 common["official_status"] = {"是": "可回收", "否": "不可回收"}[row["category"]]
                 del common["official_category"]
-            elif code == "taipei" and row.get("recycling_status"):
+            elif row.get("recycling_status"):
                 common["official_status"] = row["recycling_status"].split("(")[0].strip()
             if row.get("category_en"):
                 common["official_category_en"] = row["category_en"]
@@ -289,15 +292,20 @@ def build_municipal_overlay(root, area, known, names, dates, inline_checks):
                 handoff = scope.get("handoff")
                 classification = source_classification(code, row, scope)
                 action = {"bulky": "booking", **{k: "pickup" for k in ("general", "food", "recycling")}}.get(handoff, "consult")
+                if scope.get("steps"):
+                    if handoff:
+                        raise ValueError(f"Mixed single and component handoffs for {code}/{row['name']}")
+                    action = "components"
                 advice = scope["instructions"]
                 channels = row.get("channels", "").strip()
                 if channels and channels.lower() not in ("無", "無none", "none", "無,none") and channels not in advice:
                     advice += "\n其他回收管道：" + channels
-                english = scope.get("instructions_en") or EN_HANDOFF.get(handoff) or "Follow the local authority’s instructions for this item."
+                translated = scope.get("instructions_en") or instruction_translations.get(scope["instructions"])
+                english = translated or EN_HANDOFF.get(handoff) or "Follow the local authority’s instructions for this item."
                 rule = {**common, "stream": "check" if classification == "other" else classification, "action_kind": action,
                         "action_url": area["tracker_url"] if action == "pickup" else source,
                         "instructions": bilingual(advice, english)}
-                if not scope.get("instructions_en") or advice != scope["instructions"] and not row.get("channels_en"):
+                if not translated or advice != scope["instructions"] and not row.get("channels_en"):
                     rule["source_language_note"] = True
                 if action == "consult" and (qualified_handoff(scope["instructions"])
                                             or (scope is row and row.get("district_rules"))):
@@ -307,6 +315,8 @@ def build_municipal_overlay(root, area, known, names, dates, inline_checks):
                     rule["restricts_pickup"] = True
                 if action == "pickup":
                     rule["pickup_stream"] = handoff
+                if action == "components":
+                    rule["steps"] = scope["steps"]
                 if district:
                     rule["district"] = district
                 variant_rules.append(rule)

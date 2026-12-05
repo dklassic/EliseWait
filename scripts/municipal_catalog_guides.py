@@ -188,7 +188,9 @@ def reviewed_rows(area):
     rows = []
     shared = json.loads((DATA / "shared-item-identities.json").read_text())["items"]
     for choice in choices:
-        if not choice.get("listed_items") or not choice.get("guidance"):
+        # A condition or handoff can name existing items without defining a new
+        # searchable group (for example, an aerosol can that is still full).
+        if not choice.get("catalog_group", True) or not choice.get("listed_items") or not choice.get("guidance"):
             continue
         label = choice["label"]
         note = choice["guidance"]

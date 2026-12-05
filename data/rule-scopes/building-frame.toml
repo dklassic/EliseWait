@@ -1,0 +1,39 @@
+[facts]
+municipal-8b0435b5fce8ddd39605 = ["family:building-frame", "material:aluminum", "part:frame"]
+municipal-906906666fc0e495bd5b = ["family:building-frame", "material:aluminum", "part:frame"]
+
+[[scope]]
+area = "taipei"
+source_item = "municipal-cfd08245bc85ea9619e0"
+source_name = "鋁製用品、鋁鍋、鋁盆、鋁門窗外框、鋁合金鋼圈、廢金屬"
+digests = ["0ddb16843b19a8d0b3fb5a87de83242a3d46a9e03e0afe7572368feaf6bfb45b"]
+requires = ["family:building-frame", "part:frame", "material:aluminum"]
+items = ["municipal-8b0435b5fce8ddd39605", "municipal-906906666fc0e495bd5b"]
+
+[[scope]]
+area = "yilan"
+source_item = "municipal-06dd7349163ead2de718"
+source_name = "鋁容器及其他鋁製品（可以回收的）"
+digests = ["5358432586bef9f112a9fae1791621d467eed7e1c0bc0e8158d706bf49add8cf"]
+requires = ["family:building-frame", "part:frame", "material:aluminum"]
+items = ["municipal-8b0435b5fce8ddd39605", "municipal-906906666fc0e495bd5b"]
+
+[scope.determination]
+quote = "鋁門窗外框"
+stream = "recycling"
+action_kind = "consult"
+instructions = { zh-Hant-TW = "宜蘭將鋁製門窗外框列為可回收的鋁製品。", en = "Yilan accepts aluminum door and window frames as recyclable aluminum." }
+
+[[scope]]
+area = "pingtung"
+source_item = "municipal-9823f39c16eef8663cb4"
+source_name = "廢鋁類（可回收）"
+digests = ["c5aac464885b829effcd67bdf58c1c84c9ef2e70a27d51d97031fd2878bca192"]
+requires = ["family:building-frame", "part:frame", "material:aluminum"]
+items = ["municipal-8b0435b5fce8ddd39605", "municipal-906906666fc0e495bd5b"]
+
+[scope.determination]
+quote = "非鋁類的附著物需分離後回收"
+stream = "recycling"
+action_kind = "consult"
+instructions = { zh-Hant-TW = "將非鋁材質的附著物與鋁製框架分開，再回收鋁框。", en = "Separate non-aluminum fittings from the frame before recycling the aluminum." }

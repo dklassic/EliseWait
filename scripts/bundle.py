@@ -197,6 +197,15 @@ sorting_help = area_registry["sorting_help"]
 if not re.fullmatch(r"0[0-9]{2,3}(?:-[0-9]+)+", sorting_help["phone"]) or not https_link(sorting_help["source_url"]):
     raise ValueError("Invalid national recycling helpline")
 area_ids = {entry["id"] for entry in areas}
+contact_snapshot = load(Path("data/service-updates/national-cleaning-contacts.json"))
+# These are district office base numbers independently matched against the
+# ministry's general cleaning-team directory. Booking-only extensions are omitted.
+cleaning_teams = defaultdict(lambda: defaultdict(list))
+for entry in contact_snapshot["confirmed"]:
+    area, district, phone = entry.split("/")
+    if area not in area_ids or not district or not re.fullmatch(r"0[0-9]{8,9}", phone):
+        raise ValueError(f"Invalid confirmed district cleaning-team contact: {entry}")
+    cleaning_teams[area][district].append(phone)
 snapshot_dir = Path("data/snapshots")
 catalog = json.loads((snapshot_dir / "catalog.json").read_text())
 snapshot_ids = {s["id"] for s in catalog["sources"]}
@@ -550,7 +559,7 @@ dirty = bool(subprocess.check_output(["git", "status", "--porcelain", "--untrack
 national_guide = read("data/national-sorting.toml")
 def public_choices(guide):
     # Compiled bindings carry item membership, including overrides and exceptions.
-    return [{key: value for key, value in choice.items() if key not in ("listed_items", "items")}
+    return [{key: value for key, value in choice.items() if key not in ("listed_items", "items", "catalog_group")}
             for choice in guide["choice"]]
 
 
@@ -588,6 +597,14 @@ for overlay in overlays:
 subprocess.run([*cargo, "validate-city-items", catalog_index, *catalog_paths], check=True)
 catalog_index.unlink()
 listed = [item for item in shared if item["id"] not in groups]
+item_variants = read("data/item-variants.toml")["variants"]
+individual_ids = {item["id"] for item in listed}
+for item, variants in item_variants.items():
+    # Choices open a concrete item directly. A target can never lead back
+    # through another type chooser or through a publisher's group heading.
+    if (item not in individual_ids or not variants or len(variants) != len(set(variants))
+            or not set(variants) <= individual_ids or set(variants).intersection(item_variants)):
+        raise ValueError(f"Invalid individual item variants for {item}")
 write(search_path, {**index, "items": listed})
 index_hash = hashlib.sha256(search_path.read_bytes()).hexdigest()
 bindings = load(bindings_path)
@@ -611,10 +628,12 @@ write(stage / "data/guide.json", {
     "areas": areas,
     "item_redirects": history["redirects"],
     "item_members": groups,
+    "item_variants": item_variants,
     "source_groups": [item for item in shared if item["id"] in groups],
     "authored_item_ids": sorted(p.stem for p in Path("data/items").glob("*.toml")),
     "source_records": records,
     "sorting_help": sorting_help,
+    "cleaning_teams": cleaning_teams,
     "clothing_bins": area_registry["clothing_bins"],
     "resident_vehicle_map": area_registry["resident_vehicle_map"],
     "ministry_route_directory": {"source": route_directory["source"], "published": route_directory["published"],

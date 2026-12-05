@@ -1,0 +1,35 @@
+[facts]
+municipal-7fda54965b1a48036a57 = ["family:firework", "part:whole"]
+municipal-b24da4cd9de6dd7740dc = ["family:firework", "part:whole"]
+
+[[scope]]
+area = "taipei"
+source_item = "ntpc-firecrackers-or-sparklers"
+source_name = "鞭炮、炮竹、仙女棒"
+digests = ["68294f88ec45497fdbe128a0215624c38762f856386d2524b36248f2c8acff4b"]
+requires = ["family:firework", "part:whole"]
+items = ["municipal-7fda54965b1a48036a57", "municipal-b24da4cd9de6dd7740dc"]
+
+[scope.determination]
+quote = "交付資源回收車"
+stream = "general"
+action_kind = "pickup"
+pickup_stream = "recycling"
+condition = "spent-extinguished"
+condition_names = { zh-Hant-TW = "已使用且完全熄滅", en = "Used and fully extinguished" }
+
+[[scope]]
+area = "new-taipei"
+source_item = "ntpc-firecrackers-or-sparklers"
+source_name = "鞭炮、炮竹、仙女棒"
+digests = ["b5961840cd1e6596f372f2e93566627705adda35cc8cb131aa4689c1374bef5a"]
+requires = ["family:firework", "part:whole"]
+items = ["municipal-7fda54965b1a48036a57", "municipal-b24da4cd9de6dd7740dc"]
+
+[scope.determination]
+quote = "請確認熄滅"
+stream = "general"
+action_kind = "pickup"
+pickup_stream = "general"
+condition = "spent-extinguished"
+condition_names = { zh-Hant-TW = "已使用且完全熄滅", en = "Used and fully extinguished" }

@@ -1,0 +1,16 @@
+[facts]
+municipal-ab36506c0262f7b2b058 = ["condition:grease-soaked", "family:soiled-paper", "material:paper"]
+
+[[scope]]
+area = "lienchiang"
+source_item = "municipal-7a9e8eb8ec02d83ed401"
+source_name = "衛生紙、尿布或沾油的紙"
+digests = ["4f6714d14fe698cb79c0db88125e32180188d0b3488cff08a4be9f57abe94639"]
+requires = ["family:soiled-paper", "material:paper", "condition:grease-soaked"]
+items = ["municipal-ab36506c0262f7b2b058"]
+
+[scope.determination]
+quote = "吸了油脂的紙張放一般垃圾，交垃圾車"
+stream = "general"
+action_kind = "pickup"
+pickup_stream = "general"

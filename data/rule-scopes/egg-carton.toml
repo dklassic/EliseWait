@@ -1,0 +1,19 @@
+[facts]
+municipal-1307d9b76e1ea00c48ef = ["family:egg-carton", "material:molded-pulp"]
+
+[[scope]]
+area = "pingtung"
+source_item = "municipal-dd5f2b44ef524a887542"
+source_name = "廢紙類（可回收）"
+digests = ["9205f872da08235b2697f35d72b750f815be389435e69a53e1969aad9056eb65"]
+requires = ["family:egg-carton", "material:molded-pulp"]
+items = ["municipal-1307d9b76e1ea00c48ef"]
+
+[scope.determination]
+quote = "其他純紙漿成品"
+stream = "recycling"
+action_kind = "pickup"
+pickup_stream = "recycling"
+condition = "clean-pure-pulp"
+condition_names = { zh-Hant-TW = "乾淨、無複合材質的紙漿蛋盒", en = "Clean, pure paper pulp" }
+instructions = { zh-Hant-TW = "移除非紙配件，將乾淨的純紙漿蛋盒與廢紙綑好，交資源回收車。", en = "Remove non-paper fittings. Bundle the clean, pure molded-pulp egg carton with paper and give it to the recycling truck." }

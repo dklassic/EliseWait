@@ -118,6 +118,7 @@ struct Choice {
     source_url: Option<String>,
     action: Option<String>,
     action_district: Option<String>,
+    catalog_group: Option<bool>,
     #[serde(flatten)]
     classification: Classification,
 }
@@ -136,6 +137,10 @@ fn validate_choices(guide: &SortingGuide, catalog: &TagCatalog) -> Result<()> {
         .collect();
     for choice in &guide.choice {
         let id = choice.id.as_str();
+        ensure!(
+            choice.catalog_group.is_none() || !choice.classification.listed_items.is_empty(),
+            "catalog_group needs named items on {id}"
+        );
         catalog
             .check(&choice.classification.tags)
             .with_context(|| format!("topic tags for {id}"))?;

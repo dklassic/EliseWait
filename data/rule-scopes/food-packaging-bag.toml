@@ -1,0 +1,34 @@
+[facts]
+municipal-57fed55f94d609238109 = ["family:food-packaging-bag", "part:whole"]
+
+[[scope]]
+area = "hsinchu-city"
+source_item = "municipal-8fabfb97364896c268c4"
+source_name = "乾淨塑膠袋（乾淨單一材質）"
+digests = ["eba4aa3db048829fd2fbf48cfc8be6d2e7bfa47e4d6982ec3cb36ae4baa15da8"]
+requires = ["family:food-packaging-bag", "part:whole"]
+items = ["municipal-57fed55f94d609238109"]
+
+[scope.determination]
+quote = "集中交回收車"
+stream = "recycling"
+action_kind = "pickup"
+pickup_stream = "recycling"
+condition = "clean-single-plastic"
+condition_names = { zh-Hant-TW = "乾淨且單一材質的塑膠袋", en = "Clean, single-material plastic bag" }
+
+[[scope]]
+area = "hsinchu-city"
+source_item = "municipal-16e8c9c5457514f157df"
+source_name = "沾油或髒污的塑膠袋（髒污或殘留油漬）"
+digests = ["9d60a34bd934a4e67109983428d514f991cd40d80726561b29dc501a399aaf74"]
+requires = ["family:food-packaging-bag", "part:whole"]
+items = ["municipal-57fed55f94d609238109"]
+
+[scope.determination]
+quote = "仍髒污的袋子放入一般垃圾"
+stream = "general"
+action_kind = "pickup"
+pickup_stream = "general"
+condition = "soiled-plastic"
+condition_names = { zh-Hant-TW = "仍有油污或湯汁的塑膠袋", en = "Plastic bag still soiled with oil or food liquid" }

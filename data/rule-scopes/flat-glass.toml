@@ -1,4 +1,6 @@
 [facts]
+municipal-4ad9dd8397cecc152d6c = ["family:flat-glass", "part:whole"]
+ntpc-door-or-window-glass = ["family:flat-glass", "part:whole"]
 municipal-48d6febe87821f6a5218 = ["condition:shattered", "family:flat-glass", "part:whole"]
 
 [[scope]]
@@ -13,3 +15,18 @@ quote = "小片包好並標示「廢玻璃」，交回收車清潔隊員"
 stream = "recycling"
 action_kind = "pickup"
 pickup_stream = "recycling"
+
+[[scope]]
+area = "chiayi-city"
+source_item = "municipal-486626179557b36edfbf"
+source_name = "門窗玻璃、玻璃桌板或魚缸"
+digests = ["d1a248c2b227a9f82c16e5425820bd44490ee7c31d04be8f04d06f18bcb067f7"]
+requires = ["family:flat-glass", "part:whole"]
+items = ["municipal-4ad9dd8397cecc152d6c", "ntpc-door-or-window-glass"]
+
+[scope.determination]
+quote = "大型或強化玻璃請先聯絡市清潔隊，由專車收運"
+stream = "check"
+action_kind = "consult"
+condition = "large-or-tempered"
+condition_names = { zh-Hant-TW = "大型或強化玻璃", en = "Large or tempered glass" }

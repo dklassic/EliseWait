@@ -1,0 +1,18 @@
+[facts]
+municipal-0776922ebbc9ac0ba65b = ["construction:multilayer", "family:snack-wrapper"]
+
+[[scope]]
+area = "pingtung"
+source_item = "municipal-a1269fe83aa287e8f59a"
+source_name = "薄膜、吸管與複合零食袋"
+digests = ["0ac3b4e831caa7825c9a0a6141f112585a4a12077aa0b116372a5502d9575c26"]
+requires = ["family:snack-wrapper", "construction:multilayer"]
+items = ["municipal-0776922ebbc9ac0ba65b"]
+
+[scope.determination]
+quote = "鋁箔複合零食袋屬縣表排除項目，交一般垃圾"
+stream = "general"
+action_kind = "pickup"
+pickup_stream = "general"
+condition = "foil-lined"
+condition_names = { zh-Hant-TW = "內層含鋁箔", en = "Foil-lined" }

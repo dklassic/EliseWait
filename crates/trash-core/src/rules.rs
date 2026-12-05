@@ -367,11 +367,16 @@ impl RuleFile {
                     condition: record.condition.as_deref().or(query.condition),
                     ..query
                 };
-                let tag = self.material_rule(scope);
+                // A link to the cleaning team supplies neither a verdict nor handling
+                // instructions. Compare municipal evidence only with substantive rules.
+                let is_guidance =
+                    |r: &&Rule| r.guide_choice.as_deref() != Some("local-confirmation");
+                let tag = self.material_rule(scope).filter(is_guidance);
                 let local = record
                     .catalog
                     .then(|| self.baseline(scope, |r| !r.catalog && !r.comparison_only))
-                    .flatten();
+                    .flatten()
+                    .filter(is_guidance);
                 if let Some(prior) = local.filter(|r| r.is_named()) {
                     let against_prior = record.relation(Some(prior));
                     if matches!(
@@ -393,12 +398,7 @@ impl RuleFile {
                         return result;
                     }
                 }
-                // A generic tag fallback must not mask an applicable item-specific
-                // instruction when the city's grouped entry supplies only evidence.
-                let baseline = tag
-                    .filter(|r| r.guide_choice.as_deref() != Some("local-confirmation"))
-                    .or(local)
-                    .or(tag);
+                let baseline = tag.or(local);
                 let relation = record.relation(baseline);
                 if let Some(base) = baseline.filter(|_| {
                     matches!(
@@ -496,6 +496,12 @@ impl Rule {
         let classified = self.stream != "check";
         let handoff = self.action_kind != "consult";
         let excludes_recycling = self.official_status.as_deref() == Some("不可回收");
+        // A named guide choice can itself direct the resident to a contractor
+        // or a cleaning team. With no material rule to supplement, its cited
+        // source and instructions are the primary local answer.
+        if baseline.is_none() && !self.catalog {
+            return LocalOnly;
+        }
         if !(classified || handoff || self.published_handoff || excludes_recycling) {
             return EvidenceOnly;
         }

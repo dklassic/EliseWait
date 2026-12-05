@@ -1,0 +1,38 @@
+[facts]
+municipal-539be8a7f7198feb6fa1 = ["family:tableware", "part:whole"]
+municipal-41bb76350c7ec2d811b5 = ["family:tableware", "part:whole"]
+municipal-589383ffc2dbb38c8e20 = ["family:tableware", "part:whole"]
+municipal-77850ae87af9f6aa3e05 = ["family:tableware", "part:whole"]
+municipal-95f9e8e79208082d83e6 = ["family:tableware", "part:whole"]
+
+[[scope]]
+area = "taichung"
+source_item = "municipal-79e84481010b48a197c7"
+source_name = "餐具(杯碗盤碟)"
+digests = ["3894ce4268d13501651f5f69c69dfcfb343d5416476ecebbd7a75127f463b7a5"]
+requires = ["family:tableware", "part:whole"]
+items = ["municipal-41bb76350c7ec2d811b5", "municipal-589383ffc2dbb38c8e20", "municipal-77850ae87af9f6aa3e05", "municipal-95f9e8e79208082d83e6"]
+
+[scope.determination]
+quote = "外觀完整乾淨、使用功能正常"
+stream = "recycling"
+action_kind = "consult"
+condition = "clean-intact-usable"
+condition_names = { zh-Hant-TW = "乾淨完整且可繼續使用", en = "Clean, intact and usable" }
+
+[[scope]]
+area = "taichung"
+source_item = "ntpc-paper-container"
+source_name = "紙容器"
+digests = ["05c184df626867294ec08edc9b895cd891174cd7023c38547858276a5b7cebd4"]
+requires = ["family:tableware", "part:whole"]
+items = ["municipal-41bb76350c7ec2d811b5", "municipal-539be8a7f7198feb6fa1", "municipal-589383ffc2dbb38c8e20", "municipal-77850ae87af9f6aa3e05", "municipal-95f9e8e79208082d83e6"]
+
+[scope.determination]
+quote = "應予分開回收"
+stream = "recycling"
+action_kind = "pickup"
+pickup_stream = "recycling"
+condition = "paper-container"
+condition_names = { zh-Hant-TW = "紙製食品容器", en = "Paper food or drink container" }
+instructions = { zh-Hant-TW = "紙製食品容器請清空、略沖洗，和一般廢紙分開交回收車。", en = "Empty and rinse a paper food or drink container. Give it to the recycling truck separately from ordinary paper." }

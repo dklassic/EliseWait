@@ -29,3 +29,11 @@ stream = "check"
 action_kind = "consult"
 official_status = "不可回收"
 instructions = { zh-Hant-TW = "塑膠類分類表將打包帶列為不可回收。", en = "The plastic-products table excludes packing straps from recycling." }
+
+[[scope]]
+area = "taichung"
+source_item = "ntpc-pet-or-polypropylene-packing-strap"
+source_name = "PET塑鋼帶"
+digests = ["26ca98a022a4cc54993c6fcfb7367905258d310ae5da379dd555937c26679034"]
+requires = ["family:packing-strap", "material:pet"]
+items = ["municipal-5ba12adddaca79a9cbb0"]

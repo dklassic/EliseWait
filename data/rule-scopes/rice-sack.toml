@@ -1,0 +1,19 @@
+[facts]
+municipal-d468ba08bcb81ce7e5e3 = ["family:rice-sack", "part:whole"]
+
+[[scope]]
+area = "taichung"
+source_item = "ntpc-rice-sack-or-burlap-bag"
+source_name = "米袋"
+digests = ["1b72c4a3664fac573048edc00cb5d823a4e09db50e830417e8fc670086649f45"]
+requires = ["family:rice-sack", "part:whole"]
+items = ["municipal-d468ba08bcb81ce7e5e3"]
+
+[scope.determination]
+quote = "含尼龍複合材質(PE+尼龍複合材質)"
+stream = "general"
+action_kind = "pickup"
+pickup_stream = "general"
+condition = "pe-nylon"
+condition_names = { zh-Hant-TW = "PE 與尼龍複合材質", en = "Polyethylene and nylon laminate" }
+instructions = { zh-Hant-TW = "這項分類適用於 PE 與尼龍複合材質的米袋，交垃圾車。", en = "Give a polyethylene-and-nylon rice sack to the garbage truck." }

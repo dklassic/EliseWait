@@ -1,5 +1,5 @@
 area = "new-taipei"
-reviewed = 2026-12-03
+reviewed = 2026-12-05
 verdicts_from = 2026-12-03
 
 [[choice]]
@@ -255,3 +255,29 @@ stream = "recycling"
 match_tags = ["glass-tableware"]
 action_kind = "pickup"
 parent = "glass"
+
+[[choice]]
+id = "household-paint"
+tags = ["chemical-products"]
+label = { zh-Hant-TW = "少量家用剩餘油漆", en = "Small amounts of leftover household paint" }
+guidance = { zh-Hant-TW = "家中粉刷剩餘的油漆用舊報紙或廢布吸附，完全乾燥後裝入新北市專用垃圾袋交循線垃圾車。油漆及清洗廢水勿倒入排水溝或馬桶。", en = "Absorb household paint residue with old newspaper or cloth. Once it is completely dry, use a designated New Taipei garbage bag and give it to the garbage truck. Keep paint and wash water out of storm drains and toilets." }
+source_url = "https://www.ntpc.gov.tw/ch/home.jsp?dataserno=202601120033&id=28"
+stream = "general"
+action_kind = "pickup"
+listed_items = ["municipal-c82e0c15fe0eec4d62fe"]
+catalog_group = false
+condition = "household-paint"
+condition_names = { zh-Hant-TW = "家中自行粉刷，剩餘少量", en = "Small amount from painting at home" }
+
+[[choice]]
+id = "contractor-paint"
+tags = ["chemical-products"]
+label = { zh-Hant-TW = "大量家用殘漆或工程廢漆", en = "A larger household quantity or paint from professional work" }
+guidance = { zh-Hant-TW = "油漆、裝修工程產生的廢漆，請委託合法廢棄物清除機構安排清運。家戶剩餘較多時，先告知環保局或原供應商漆種與數量，確認交付方式。", en = "Arrange collection of paint waste from professional painting or renovation work with a licensed waste contractor. For a larger household quantity, tell the environmental bureau or original supplier the paint type and amount and ask how to hand it over." }
+source_url = "https://www.ntpc.gov.tw/ch/home.jsp?dataserno=202601120033&id=28"
+stream = "check"
+action_kind = "consult"
+listed_items = ["municipal-c82e0c15fe0eec4d62fe"]
+catalog_group = false
+condition = "other-paint"
+condition_names = { zh-Hant-TW = "家中剩餘較多，或由業者施工產生", en = "A larger household quantity, or paint from professional work" }

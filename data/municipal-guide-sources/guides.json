@@ -926,10 +926,12 @@
         ],
         "category": "花盆",
         "classification": "other",
-        "instructions": "依分類問答第六題，用報紙包妥後交資源回收車，交車是為方便後續處理。",
+        "handoff": "recycling",
+        "instructions": "瓦製或瓷製花盆請用報紙包好，交資源回收車作後續處理。這兩種花盆不屬於資源回收物。",
         "key": "example-4ec696d5cd27cec7",
         "name": "瓦盆、瓷盆",
         "photos": [],
+        "recycling_status": "不可回收",
         "url": "https://web.tainan.gov.tw/epb/cp.aspx?n=16262"
       },
       {

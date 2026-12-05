@@ -29,7 +29,7 @@ import { renderSavedStops } from "./saved-stops.js";
 import { renderReminderList } from "./reminder-list.js";
 import { refreshSavedStopButtons } from "./home-nearby.js";
 import { setSourceRecords, showSourceDirectory, sourceDates } from "./provenance.js";
-import { matchedItemTags, municipalRules } from "./guide-rules.js";
+import { availableItemVariants, matchedItemTags, municipalRules } from "./guide-rules.js";
 import { clothingBinLink, isClothingBinQuery, sortingGuide, tagLinks, wearableClothingRule } from "./sorting-guide.js";
 import { renderSchedule } from "./schedule.js";
 import { showBulky } from "./bulky.js";
@@ -406,9 +406,41 @@ function guidePickupLookup(file) {
     return result;
   };
 }
+function typeChoices(item, records, pickup) {
+  return availableItemVariants(guide.item_variants?.[item.id], records,
+    id => pickup(itemMap.get(id), "").records);
+}
+function chooseTypeLabel() {
+  return t("選擇材質或種類", "Choose the material or type");
+}
+const cleaningTeamDirectory = "https://data.moenv.gov.tw/dataset/detail/WR_S_04";
+
+function recyclingHelpline() {
+  const help = guide.sorting_help;
+  return `<p><a href="tel:${esc(help.phone.replaceAll("-", ""))}">${wasteText(t("資源回收諮詢專線", "Recycling helpline"))} · ${esc(help.phone)}</a>
+    <a class="meta" href="${url(help.source_url)}">${t("專線來源", "Helpline source")}</a></p>`;
+}
+function sortingContact() {
+  const teams = guide.cleaning_teams?.[state.area];
+  const phones = teams?.[state.district] || [];
+  let contact;
+  if (phones.length) {
+    const district = t(state.district, districtsForArea(state.area)[state.district] || state.district);
+    const numbers = phones.map(phone =>
+      `<a href="tel:+886${esc(phone.slice(1))}">${esc(phone)}</a>`).join(" / ");
+    contact = `<p>${esc(district)}${t("清潔隊", " cleaning team")} · ${numbers}</p>`;
+  } else {
+    contact = teams && !state.district
+      ? `<p><a href="${esc(route("guide", {...context(), location: "choose"}))}">${t("選擇鄉鎮市區以查詢清潔隊電話", "Choose a district or township for the local cleaning team’s number")}</a></p>` : "";
+    contact += recyclingHelpline();
+  }
+  return `<div class="sorting-contact">${contact}<details class="item-sources"><summary>${t("聯絡資料來源", "Contact sources")}</summary>
+    <p><a href="${url(cleaningTeamDirectory)}">${t("全國各縣市清潔隊通訊錄", "Cleaning team directory")}</a>${sourceDates(cleaningTeamDirectory)}</p></details></div>`;
+}
 function listItem(item, pickup, condition) {
   const result = pickup(item, condition);
-  const label = itemDisposalLabel(result);
+  const label = typeChoices(item, result.records, pickup).length
+    ? icon("guide") + " " + chooseTypeLabel() : itemDisposalLabel(result);
   return `<button class="item" data-item="${esc(item.id)}"${condition ? ` data-item-condition="${esc(condition)}"` : ""}>
     <strong>${esc(local(item.names))}</strong> <small>${label}</small></button>`;
 }
@@ -594,6 +626,10 @@ function renderBrowse(pickup, start, stepUrl) {
       <ul>${related.map(choice => `<li><a data-sort-step="${esc(choice.id)}" href="${esc(stepUrl(choice.id))}">${wasteText(local(choice.label))}</a></li>`).join("")}</ul></details>` : "");
 }
 function ruleVerdict(rule) {
+  // An exclusion can be filed under "plastics" or "used clothing". A
+  // directory heading alone cannot tell residents to use that stream.
+  if (rule.catalog_relation === "evidence-only" && !rule.guide_choice && !rule.official_status)
+    return wasteLabel(rule.stream);
   if (!rule.official_status && !rule.official_category) return wasteLabel(rule.stream);
   const statuses = { "可回收": "Recyclable", "不可回收": "Non-recyclable" };
   const status = t(rule.official_status, statuses[rule.official_status] || rule.official_status);
@@ -702,6 +738,7 @@ function renderAnswer(pickup) {
   }
   const { records, plan } = pickup(item);
   const r = records.length === 1 ? records[0] : null;
+  const askOnly = r?.guide_choice === "local-confirmation" && !r.catalog_evidence && !r.item_evidence;
   const bulkyType = guide.bulky_item_types?.[state.area]?.[item.id];
   const bulkyUrl = guide.bulky_areas.includes(state.area)
     ? esc(route("bulky", { district: state.district, category: bulkyType }))
@@ -755,6 +792,10 @@ function renderAnswer(pickup) {
             `<a class="button" href="${url(source)}">${t("官方依據", "Official guidance")} ↗</a>${sourceDates(source)}`,
         )
         .join(" ");
+  } else if (askOnly) {
+    content = `<p><span class="badge">${t("當地分類待確認", "Local sorting rule unconfirmed")}</span></p>
+      <p class="disposal-instruction">${wasteText(local(r.instructions))}</p>${sortingContact()}
+      <p><a href="${url(r.source_url)}">${esc(areaName(city()))} · ${t("當地分類指引", "Local sorting guide")}</a></p>`;
   } else if (r) {
     const source = r.catalog_evidence || r;
     const choice = activeGuide.choices.get(r.guide_choice);
@@ -763,6 +804,7 @@ function renderAnswer(pickup) {
     const basis = source.scope_source_item ? t("依市府品項適用範圍判定", "Covered by the municipal entry for this type of item")
       : confirm ? t("請向當地清潔隊確認", "Confirm with the local cleaning team")
       : national ? t("依全國指引或回收方案", "From nationwide guidance")
+      : !choice && r.catalog_relation === "evidence-only" ? t("地方品項說明", "From the municipal item guidance")
       : !choice ? t("當地品項規則", "Local item rule")
       : r.listed ? t("地方資料明列", "Listed by the local authority")
       : t("依當地分類指引判定", "Inferred from the local guide");
@@ -815,10 +857,7 @@ function renderAnswer(pickup) {
     content += choice ? renderTags("guide", choice.tags?.filter(tag => !matched.includes(tag) && !shared.includes(tag))) : renderTags("rule", r.tags);
     if ((national || r.action_kind === "consult") && localGuide !== r.source_url && !sourceLinks.some(link => link.url === localGuide))
       content += `<p><a href="${url(localGuide)}">${esc(areaName(city()))} · ${t("當地分類指引", "Local sorting guide")}</a></p>`;
-    if (r.stream === "check" && !r.official_status && !r.official_category) {
-      const help = guide.sorting_help;
-      content += `<p><a href="tel:${esc(help.phone.replaceAll("-", ""))}">${wasteText(t("資源回收諮詢專線", "Recycling helpline"))} · ${esc(help.phone)}</a> <a class="meta" href="${url(help.source_url)}">${t("專線來源", "Helpline source")}</a></p>`;
-    }
+    if (r.stream === "check" && !r.official_status && !r.official_category) content += recyclingHelpline();
     if (plan.notice) content += `<p class="notice">${wasteText(local(plan.notice.note))} <a href="${url(plan.notice.source)}">${t("官方調整公告", "Official schedule notice")} ↗</a>${sourceDates(plan.notice.source)}</p>`;
     if (plan.serviceScope) content += `<p>${wasteText(local(plan.serviceScope))}</p>`;
     content += `<div class="actions">`;
@@ -841,16 +880,22 @@ function renderAnswer(pickup) {
     if (bulkyType && bulkyUrl)
       content += `<p><a class="button" href="${bulkyUrl}">${t("查看當地大型物品處理方式", "Check local bulky-item options")}</a></p>`;
   }
-  content = verdict ? verdict + pickupLine + content : content + pickupLine;
+  if (!askOnly) content = verdict ? verdict + pickupLine + content : content + pickupLine;
   const members = guide.item_members?.[item.id];
-  if (members?.length) {
-    const links = members.map(id => {
+  const choices = members || typeChoices(item, records, pickup);
+  if (choices.length) {
+    const links = choices.map(id => {
       const name = local(itemMap.get(id).names);
+      const label = !members && id === "plastic-drink-cup"
+        ? t("外帶塑膠飲料杯", "Plastic takeaway drink cup") : name;
       const href = route("guide", {...context(), item: id, query: name, condition: "", step: "", tag: "", category: ""});
-      return `<li><a href="${esc(href)}">${wasteText(name)}</a></li>`;
+      return `<li><a href="${esc(href)}">${wasteText(label)}</a></li>`;
     });
-    if (r?.guide_choice === "local-confirmation" && !r.catalog_evidence) content = "";
-    content = `<nav class="group-members" aria-label="${t("選擇個別物品", "Choose an individual item")}"><strong>${t("選擇個別物品", "Choose an individual item")}</strong><ul>${links.join("")}</ul></nav>` + content;
+    const label = members ? t("選擇個別物品", "Choose an individual item") : chooseTypeLabel();
+    if (!members)
+      content = `<details><summary>${t("其他材質或無法辨識？", "Another material or unsure?")}</summary>${content}</details>`;
+    else if (r?.guide_choice === "local-confirmation" && !r.catalog_evidence) content = "";
+    content = `<nav class="${members ? "group-members" : "item-variants"}" aria-label="${label}"><strong>${label}</strong><ul>${links.join("")}</ul></nav>` + content;
   }
   const photoAreaIds = guide.item_photo_areas[item.id] || [];
   const photoAreas = guide.areas.filter(area => photoAreaIds.includes(area.id) &&
@@ -918,7 +963,7 @@ function renderCredits() {
     <section id="source-directory"></section>
     <article class="credit"><h3>${t("清潔隊聯絡電話", "Local cleaning team phone numbers")}</h3>
       <p>${t("環境部資源循環署", "Resource Circulation Administration, Ministry of Environment")} · 2026-11</p>
-      <a href="https://data.moenv.gov.tw/dataset/detail/WR_S_04">${t("全國各縣市清潔隊資料", "Nationwide cleaning team directory")}</a> · <a href="https://data.gov.tw/license">OGDL 1.0</a></article>
+      <a href="${url(cleaningTeamDirectory)}">${t("全國各縣市清潔隊資料", "Nationwide cleaning team directory")}</a> · <a href="https://data.gov.tw/license">OGDL 1.0</a></article>
       <article class="credit"><h3>${t("注音資料", "Zhuyin readings")}</h3>數位發展部，CNS11643中文標準交換碼全字庫網站 · <a href="https://www.cns11643.gov.tw/">CNS11643 · 2026-10/11</a> · <a href="https://www.cns11643.gov.tw/pageView.jsp?ID=59&SN=&lang=en">OGDL 1.0</a></article>
       <article class="credit"><h3>${t("台語與客語讀音", "Taiwanese and Hakka readings")}</h3>
       <p>${t("教育部", "Ministry of Education")} · <a href="https://sutian.moe.edu.tw/zh-hant/siongkuantsuguan/">臺灣台語常用詞辭典</a> · <a href="https://hakkadict.moe.edu.tw/resource_download/">臺灣客語辭典</a> · <a href="https://creativecommons.org/licenses/by-nd/3.0/tw/">CC BY-ND 3.0 TW</a></p>

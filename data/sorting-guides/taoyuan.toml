@@ -1,5 +1,5 @@
 area = "taoyuan"
-reviewed = 2026-12-03
+reviewed = 2026-12-05
 verdicts_from = 2026-12-03
 
 [[choice]]
@@ -435,3 +435,15 @@ stream = "recycling"
 match_tags = ["glass-tableware"]
 action_kind = "pickup"
 parent = "metal-and-glass"
+
+[[choice]]
+id = "empty-agricultural-pesticide-bottles"
+tags = ["pesticide-containers", "container"]
+label = { zh-Hant-TW = "用完的農藥瓶罐", en = "Used-up agricultural pesticide bottles and cans" }
+guidance = { zh-Hant-TW = "空農藥瓶罐清洗三次，洗液倒回噴灑桶依標示使用，瀝乾後分類集中。優先洽農藥經銷商回收，也可與清潔隊預約收運。請勿交循線資源回收車。", en = "Triple-rinse used-up pesticide bottles, return the rinse water to the sprayer for use as labelled, then drain and sort the containers. Ask the pesticide dealer about take-back first, or book collection with the cleaning team. The regular recycling truck does not accept them." }
+source_url = "https://recycle.tyoem.gov.tw/A_Activity_Page.aspx?id=70"
+stream = "recycling"
+action_kind = "dropoff"
+listed_items = ["municipal-67de885eeaecb4b26d23", "municipal-ff904fd2945391004b57", "municipal-200130483953b167ebd4", "municipal-dc80f19647f5c563fe77"]
+catalog_group = false
+items = ["municipal-08a3d15e3b71f092a8b8", "ntpc-plastic-pesticide-container"]

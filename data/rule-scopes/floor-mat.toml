@@ -1,5 +1,5 @@
 [facts]
-municipal-3203b563df261159e6f7 = ["family:floor-mat", "material:mixed"]
+municipal-3203b563df261159e6f7 = ["construction:composite", "family:floor-mat", "material:mixed"]
 
 [[scope]]
 area = "changhua"
@@ -7,3 +7,20 @@ source_item = "municipal-13732b5111d0fa7db2b5"
 source_name = "地墊、防滑墊"
 digests = ["21250343ec394e3d8ae6af643b79424d794b16a0b918c1843b3121d40faef700"]
 requires = ["family:floor-mat", "material:mixed"]
+
+[[scope]]
+area = "hsinchu-city"
+source_item = "municipal-e623a3a6b56034e285f3"
+source_name = "硬質塑膠籃、收納盒或複合地墊"
+digests = ["da8efc7d731b9aca0721f9e2835c7b43f548cb39863765b729e88ac775c37f45"]
+requires = ["family:floor-mat", "construction:composite"]
+items = ["municipal-3203b563df261159e6f7"]
+
+[scope.determination]
+quote = "巧拼地墊、保鮮膜與拖鞋不可混入塑膠回收"
+stream = "general"
+action_kind = "pickup"
+pickup_stream = "general"
+condition = "interlocking-plastic"
+condition_names = { zh-Hant-TW = "塑膠巧拼地墊", en = "Interlocking plastic mat" }
+instructions = { zh-Hant-TW = "塑膠巧拼地墊屬一般垃圾，交垃圾車。", en = "Give an interlocking plastic mat to the garbage truck." }

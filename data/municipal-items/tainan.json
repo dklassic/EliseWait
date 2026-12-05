@@ -13,7 +13,7 @@
   ],
   "source_url": "https://web.tainan.gov.tw/epb/cp.aspx?n=16262",
   "records": [
-    {"aliases":["陶瓷花盆","瓦盆","瓷盆"],"category":"花盆","classification":"other","instructions":"依分類問答第六題，用報紙包妥後交資源回收車，交車是為方便後續處理。","key":"example-4ec696d5cd27cec7","name":"瓦盆、瓷盆","photos":[],"url":"https://web.tainan.gov.tw/epb/cp.aspx?n=16262"},
+    {"aliases":["陶瓷花盆","瓦盆","瓷盆"],"category":"花盆","classification":"other","handoff":"recycling","instructions":"瓦製或瓷製花盆請用報紙包好，交資源回收車作後續處理。這兩種花盆不屬於資源回收物。","key":"example-4ec696d5cd27cec7","name":"瓦盆、瓷盆","photos":[],"recycling_status":"不可回收","url":"https://web.tainan.gov.tw/epb/cp.aspx?n=16262"},
     {"aliases":["破掉的燈管","破損燈泡"],"category":"照明光源","classification":"recycling","handoff":"recycling","instructions":"分類問答第七題提醒，破損燈管以厚紙及塑膠袋包妥，可交資源回收車、照明光源販賣店家或列管回收商。","key":"example-eff2f0bad85611d8","name":"破損日光燈管、燈泡","photos":[],"url":"https://web.tainan.gov.tw/epb/cp.aspx?n=16262"},
     {"aliases":["雨傘","傘骨"],"category":"複合材質","classification":"recycling","instructions":"依分類問答第十五題，將可拆卸的塑膠及鐵件分開回收。","key":"example-964c1f11b09d320c","name":"鋼骨雨傘","photos":[],"url":"https://web.tainan.gov.tw/epb/cp.aspx?n=16262"},
     {"aliases":["機車安全帽"],"category":"複合材質","classification":"other","instructions":"依分類問答第十五題，拆分後塑膠可回收，非塑膠部分依一般垃圾處理。","key":"example-fcbe7863fb147205","name":"安全帽","photos":[],"url":"https://web.tainan.gov.tw/epb/cp.aspx?n=16262"},

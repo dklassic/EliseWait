@@ -1,5 +1,5 @@
 area = "taipei"
-reviewed = 2026-12-03
+reviewed = 2026-12-05
 verdicts_from = 2026-12-03
 
 [[choice]]
@@ -59,7 +59,7 @@ source_url = "https://www.dep.gov.taipei/News_Content.aspx?n=D2AB82D610F8791F&s=
 action = "trucks"
 stream = "food"
 listed_items = ["corn-cob", "corn-husk", "bamboo-shoot-husk", "crab-shell", "clam-shell", "orange-peel", "pomelo-peel", "watermelon-rind", "tea-leaves", "coffee-grounds", "meat-scraps", "cooked-rice", "noodles", "vegetable-leaves"]
-items = ["banana-peel", "oyster-shell", "mango-stone", "tofu"]
+items = ["banana-peel", "oyster-shell", "mango-stone", "tofu", "municipal-8001bba0fc55bbe2a14a", "municipal-ab066991296acae2b39c", "municipal-c86bc88f26043273549f"]
 match_tags = ["cooked-leftovers", "cooked-meat", "raw-leaves", "raw-vegetables", "soft-fruit", "soft-produce-scraps", "uncooked-meat"]
 
 [[choice]]
@@ -211,3 +211,43 @@ stream = "general"
 pickup_stream = "recycling"
 action = "trucks"
 match_tags = ["ceramic-housewares"]
+
+[[choice]]
+id = "drawing-board-bag"
+catalog_group = false
+tags = ["stationery", "leisure-equipment"]
+condition = "fits-designated-bag"
+condition_names = { zh-Hant-TW = "可放入專用垃圾袋", en = "Fits a designated garbage bag" }
+label = { zh-Hant-TW = "可裝袋的畫板或畫架", en = "Drawing board or easel that fits in a bag" }
+guidance = { zh-Hant-TW = "將小型畫板或畫架裝入臺北市專用垃圾袋，交給垃圾車。", en = "Put the small drawing board or easel in a Taipei designated garbage bag and give it to the garbage truck." }
+source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=19#ctl00_content_holder_Repeater1_ctl08_pic"
+stream = "general"
+action = "trucks"
+listed_items = ["municipal-3229a379ec30ddfa8ca2", "municipal-5b8636971b876fd2b9f0"]
+
+[[choice]]
+id = "drawing-board-bulky"
+catalog_group = false
+tags = ["stationery", "leisure-equipment"]
+condition = "bulky"
+condition_names = { zh-Hant-TW = "大型，需另約清運", en = "Bulky and needs separate collection" }
+label = { zh-Hant-TW = "大型畫板或畫架", en = "Bulky drawing board or easel" }
+guidance = { zh-Hant-TW = "先向清潔隊預約大型畫板或畫架的巨大垃圾清運時間。", en = "Book bulky-waste pickup with the cleaning team before putting out a large drawing board or easel." }
+source_url = "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=19#ctl00_content_holder_Repeater1_ctl08_pic"
+stream = "bulky"
+action = "bulky"
+action_kind = "booking"
+listed_items = ["municipal-3229a379ec30ddfa8ca2", "municipal-5b8636971b876fd2b9f0"]
+
+[[choice]]
+id = "household-paint"
+tags = ["chemical-products"]
+label = { zh-Hant-TW = "少量家用剩餘油漆", en = "Small amounts of leftover household paint" }
+guidance = { zh-Hant-TW = "家中少量液態油漆以報紙吸收、包妥，放進臺北市專用垃圾袋交垃圾車。空油漆罐另交資源回收車。", en = "Absorb a small household paint residue with newspaper. Wrap it securely, put it in a designated Taipei garbage bag and give it to the garbage truck. Hand empty paint cans separately to the recycling truck." }
+source_url = "https://www.dep.gov.taipei/News_Content.aspx?n=ACEFA960B5A4ACD7&s=D592DA69D718FD3F"
+stream = "general"
+action_kind = "pickup"
+listed_items = ["municipal-c82e0c15fe0eec4d62fe"]
+catalog_group = false
+condition = "household-paint"
+condition_names = { zh-Hant-TW = "家中自行粉刷，剩餘少量", en = "Small amount from painting at home" }

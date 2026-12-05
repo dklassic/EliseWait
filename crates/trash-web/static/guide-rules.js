@@ -1,3 +1,13 @@
+// Only offer choices when the broad item's answer is still unresolved.
+// Resolve each target in the same municipality, locality and date as the card.
+export function availableItemVariants(variants, records, resolveVariant) {
+  if (!variants || records.length !== 1 || records[0].guide_choice !== "local-confirmation" ||
+      records[0].catalog_evidence || records[0].item_evidence) return [];
+  return variants.filter(id => resolveVariant(id).some(row =>
+    row.guide_choice !== "local-confirmation" && (row.stream !== "check" ||
+      row.action_kind !== "consult" || row.published_handoff || row.official_status === "不可回收")));
+}
+
 export function matchedItemTags(item, rule, choice) {
   if (!rule?.guide_choice || rule.listed) return [];
   return (choice?.match_tags || []).filter(tag => item.tags?.includes(tag));
@@ -28,6 +38,7 @@ export function municipalRules(guide, area, catalogRules = [], itemId) {
       guide_choice: choice.id, district: choice.district, covers_subareas: true,
       stream: choice.stream, pickup_stream: choice.pickup_stream, instructions: choice.guidance, source_url: choice.source_url,
       action_kind: action, action_url: action === "pickup" ? area.tracker_url : choice.source_url,
+      published_handoff: choice.published_handoff,
       condition: choice.condition, condition_names: choice.condition_names,
     };
     const rows = [];

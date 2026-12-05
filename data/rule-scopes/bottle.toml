@@ -1,0 +1,34 @@
+[facts]
+municipal-28ae3708132f7ef9a358 = ["family:bottle", "material:plastic", "part:whole"]
+
+[[scope]]
+area = "tainan"
+source_item = "municipal-a579a9b516f4f65968e2"
+source_name = "塑膠瓶、玻璃瓶或金屬罐"
+digests = ["59a61e3f866b7ef103f53c9cf99aba2660e46cd41674ba2d858543be24e7e0e9"]
+requires = ["family:bottle", "part:whole"]
+items = ["municipal-28ae3708132f7ef9a358"]
+
+[scope.determination]
+quote = "寶特瓶、玻璃容器與鐵鋁罐分出交回收車"
+stream = "recycling"
+action_kind = "pickup"
+pickup_stream = "recycling"
+condition = "pet-packaging"
+condition_names = { zh-Hant-TW = "寶特瓶", en = "PET packaging bottle" }
+
+[[scope]]
+area = "lienchiang"
+source_item = "municipal-fac246fc78fee67da31b"
+source_name = "塑膠容器與硬塑膠日用品"
+digests = ["f8969cb4d5f2b07cb5575eaa594287a44ff1fe6cc7f8d0ae9dc4f8f7ee9881f0"]
+requires = ["family:bottle", "material:plastic"]
+items = ["municipal-28ae3708132f7ef9a358"]
+
+[scope.determination]
+quote = "容器先清空、洗淨瀝乾"
+stream = "recycling"
+action_kind = "consult"
+condition = "drink-milk-oil-or-cleaner"
+condition_names = { zh-Hant-TW = "飲料、鮮奶、食用油或清潔用品的包裝瓶", en = "Beverage, milk, cooking-oil or cleaning-product bottle" }
+instructions = { zh-Hant-TW = "這些塑膠包裝瓶先清空、沖洗、瀝乾，再交回收。", en = "Empty, rinse and drain these plastic packaging bottles before recycling." }

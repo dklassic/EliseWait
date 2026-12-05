@@ -1,4 +1,5 @@
 use trash_core::rules::{LocalDate, Rule, RuleFile, RuleQuery};
+use trash_core::Localized;
 
 macro_rules! parity_test {
     ($name:ident,$body:block) => {
@@ -577,15 +578,41 @@ parity_test!(
             rule.action_kind = "consult".into();
             rule.guide_choice = Some("local-confirmation".into());
         }
-        assert_eq!(
-            file.resolve_guidance(q).unwrap()[0].catalog_relation,
-            Some(CatalogRelation::EvidenceOnly)
-        );
+        let answer = file.resolve_guidance(q).unwrap().pop().unwrap();
+        assert_eq!(answer.catalog_relation, Some(CatalogRelation::EvidenceOnly));
+        assert_eq!(answer.rule.instructions.en, file.rule[2].instructions.en);
+        assert_eq!(answer.rule.source_url, file.rule[2].source_url);
+        assert_eq!(answer.rule.stream, "check");
+        assert_eq!(answer.rule.action_kind, "consult");
+        assert!(answer.rule.guide_choice.is_none());
         file.rule[2].published_handoff = true;
         assert_eq!(
             file.resolve_guidance(q).unwrap()[0].catalog_relation,
             Some(CatalogRelation::LocalOnly)
         );
+        let choice = &mut file.rule[2];
+        choice.catalog = false;
+        choice.listed = true;
+        choice.published_handoff = false;
+        choice.guide_choice = Some("contractor-paint".into());
+        choice.condition = Some("other-paint".into());
+        choice.condition_names = Some(Localized {
+            zh: "工程廢漆".into(),
+            en: "Paint from a contractor".into(),
+        });
+        choice.instructions = Localized {
+            zh: "請委託合法清除機構安排清運。".into(),
+            en: "Arrange collection with a licensed waste contractor.".into(),
+        };
+        let selected = RuleQuery {
+            condition: Some("other-paint"),
+            ..q
+        };
+        let answer = file.resolve_guidance(selected).unwrap().pop().unwrap();
+        assert_eq!(answer.catalog_relation, Some(CatalogRelation::LocalOnly));
+        assert_eq!(answer.rule.source_url, file.rule[2].source_url);
+        assert_eq!(answer.rule.instructions.en, file.rule[2].instructions.en);
+        assert!(answer.catalog_evidence.is_none());
     }
 );
 

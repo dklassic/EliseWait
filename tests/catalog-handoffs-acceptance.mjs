@@ -82,6 +82,34 @@ try {
   await checkConditionHandoffs("taichung", "municipal-f657acfdcc1aa02bd790", [
     ["clean", "資源回收", "recycling"], ["dirty", "一般垃圾", "general"],
   ]);
+  for (const [lang, name, wrapping, status] of [
+    ["zh-Hant-TW", "瓷製花盆", "用報紙包好", "不可回收"],
+    ["en", "Porcelain flowerpot", "flowerpot in newspaper", "Non-recyclable"],
+  ]) {
+    location.hash = "#guide?" + new URLSearchParams({area: "tainan", item: "municipal-3179759b8baf05139517", lang, date: "2026-12-05"});
+    await wait(() => answer().querySelector("h2")?.textContent === name, name);
+    require(answer().querySelector(".disposal-instruction").textContent.includes(wrapping), name + " needs local wrapping instructions first");
+    require(answer().querySelector(".badge").textContent.includes(status), name + " has the wrong material classification");
+    checkRecyclingHandoff(name);
+  }
+  location.hash = "#guide?area=yilan&lang=en&date=2026-12-05&item=ntpc-whiteboard";
+  await wait(() => answer().querySelector(".disposal-instruction")?.textContent.includes("whiteboards"), "Yilan's whiteboard exclusion");
+  require(answer().querySelector(".verdict-basis").textContent.includes("municipal item guidance"), "Missing local attribution");
+  require(answer().querySelector(".item-sources a").href.includes("opendata.ilepb.gov.tw"), "Wrong source for Yilan's evidence");
+  require(!pickupStreams(answer()).length, "An exclusion alone offered a truck for the whiteboard");
+  await checkConditionHandoffs("taichung", "municipal-c82e0c15fe0eec4d62fe", [
+    ["household-paint", "一般垃圾", "general"], ["other-paint", "洽清潔隊確認分類", null],
+  ]);
+  for (const [area, item, text, source] of [
+    ["taichung", "municipal-ff904fd2945391004b57", "district cleaning team", "recycle.epb.taichung.gov.tw"],
+    ["taoyuan", "municipal-ff904fd2945391004b57", "regular recycling truck does not accept", "recycle.tyoem.gov.tw"],
+    ["kinmen", "municipal-346050ab90e04ca14de6", "licensed hazardous-waste contractor", "www.reca.gov.tw"],
+  ]) {
+    location.hash = "#guide?" + new URLSearchParams({area, item, lang: "en", date: "2026-12-05"});
+    await wait(() => answer().querySelector(".disposal-instruction")?.textContent.includes(text), area + " chemical handoff");
+    require([...answer().querySelectorAll("a")].some(a => a.hostname === source), area + " lost its source");
+    require(!pickupStreams(answer()).length, area + " offered street collection for a special handoff");
+  }
   await fetch("/__result", {method: "POST", body: JSON.stringify({ok:true})});
 } catch (error) {
   await fetch("/__result", {method: "POST", body: JSON.stringify({error:String(error.stack || error)})});

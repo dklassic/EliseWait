@@ -1,4 +1,5 @@
 [facts]
+ntpc-pajamas = ["family:used-clothing", "part:whole"]
 municipal-00ac1416cff6af718906 = ["condition:clean", "family:used-clothing", "part:whole"]
 
 [[scope]]
@@ -33,3 +34,19 @@ source_item = "municipal-633ff88a51ebfd08da4a"
 source_name = "舊衣"
 digests = ["36fb0f28aa54db06748645adbcac79a4ce2e3793ea0a36d1ba719f70dd7e9b33"]
 requires = ["family:used-clothing", "part:whole", "condition:clean"]
+
+[[scope]]
+area = "taichung"
+source_item = "municipal-633ff88a51ebfd08da4a"
+source_name = "舊服飾"
+digests = ["76a48956ae7aa4574c6b31366b8268a4cf500253cd78496aa2f2925b17c119f0"]
+requires = ["family:used-clothing", "part:whole"]
+items = ["ntpc-pajamas"]
+
+[scope.determination]
+quote = "貼身衣物(睡衣.內衣褲.泳裝等)"
+stream = "general"
+action_kind = "pickup"
+pickup_stream = "general"
+official_status = "不可回收"
+instructions = { zh-Hant-TW = "臺中市將睡衣列為不可回收的貼身衣物。家戶丟棄的睡衣請作一般垃圾，交垃圾車。", en = "Put discarded pajamas in general garbage for the garbage truck. Taichung excludes sleepwear from used-clothing recycling." }

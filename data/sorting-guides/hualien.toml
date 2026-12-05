@@ -1,5 +1,5 @@
 area = "hualien"
-reviewed = 2026-12-03
+reviewed = 2026-12-05
 verdicts_from = 2026-12-03
 complete_conditions = ["meat-scraps"]
 
@@ -251,3 +251,44 @@ items = ["meat-scraps"]
 action_kind = "consult"
 condition = "cooked-pork"
 condition_names = { zh-Hant-TW = "熟豬肉或豬肉製品", en = "Cooked pork or pork products" }
+
+[[choice]]
+id = "empty-aerosol-cans"
+condition = "empty"
+condition_names = { zh-Hant-TW = "已用完且無壓力", en = "Empty and free of pressure" }
+match_tags = ["disposable-pressure-cans"]
+tags = ["pressure-container", "chemical-products"]
+label = { zh-Hant-TW = "噴霧罐（含髮膠、殺蟲劑噴罐）", en = "Aerosol cans, including hairspray and insecticide" }
+guidance = { zh-Hant-TW = "先確認噴霧罐內容物已完全用完，分開存放，依所在鄉鎮市公告的方式交付回收。勿直接放入垃圾袋；若罐內仍有內容物，請洽當地清潔隊。", en = "Set the can aside for recycling once it is completely empty. Follow your township’s collection instructions and keep it out of garbage bags. Ask the township cleaning team about a can that still contains product." }
+source_url = "https://www.hlepb.gov.tw/cht/index.php?article_id=5129&code=list&flag=detail&ids=38"
+stream = "recycling"
+action_kind = "consult"
+catalog_group = false
+listed_items = ["municipal-500d2a858f3ba0bf9c6d"]
+items = ["ntpc-insecticide-aerosol-can", "ntpc-cockroach-spray-can", "ntpc-aerosol-hairspray-can"]
+
+[[choice]]
+id = "battery-toy"
+tags = ["electronics", "energy-storage"]
+parent = "electrical"
+label = { zh-Hant-TW = "可取出電池的電動玩具", en = "Battery-powered toy with removable batteries" }
+guidance = { zh-Hant-TW = "玩具的電池可取出時，取出電池，將電池與玩具分開交給資源回收車的清潔隊員。若電池固定在機身內，交付前先向清潔隊說明。", en = "Take out removable batteries. Hand the batteries and the toy separately to the recycling crew. If the battery is built in, tell the crew before handing over the toy." }
+source_url = "https://www.hlepb.gov.tw/cht/index.php?article_id=5129&code=list&flag=detail&ids=38"
+stream = "recycling"
+catalog_group = false
+listed_items = ["municipal-66173acc1ff21384e3cf"]
+
+[[choice]]
+id = "partly-full-aerosol-cans"
+tags = ["pressure-container", "chemical-products"]
+label = { zh-Hant-TW = "罐內仍有內容物或壓力", en = "Aerosol can with product or pressure remaining" }
+guidance = { zh-Hant-TW = "花蓮縣的空罐回收方式只適用已用完的罐子。請保持罐身完整，告知所在地清潔隊罐內還有什麼，再依指示交付。", en = "Hualien County’s empty-can instructions apply once the contents have been used up. Keep the can intact, tell your township cleaning team what is still inside and ask how to hand it over." }
+source_url = "https://www.hlepb.gov.tw/cht/index.php?article_id=5129&code=list&flag=detail&ids=38"
+stream = "check"
+action_kind = "consult"
+condition = "contents-remaining"
+condition_names = { zh-Hant-TW = "有殘留或不確定", en = "Contents remain or unsure" }
+catalog_group = false
+listed_items = ["municipal-500d2a858f3ba0bf9c6d"]
+items = ["ntpc-insecticide-aerosol-can", "ntpc-cockroach-spray-can", "ntpc-aerosol-hairspray-can"]
+match_tags = ["disposable-pressure-cans"]

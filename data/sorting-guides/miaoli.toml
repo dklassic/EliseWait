@@ -1,5 +1,5 @@
 area = "miaoli"
-reviewed = 2026-12-03
+reviewed = 2026-12-05
 verdicts_from = 2026-12-03
 
 [[choice]]
@@ -291,3 +291,167 @@ stream = "recycling"
 match_tags = ["glass-tableware", "glass-mirrors", "flat-glass", "tempered-glass"]
 district = "頭份市"
 parent = "glass-and-metal"
+
+[[choice]]
+id = "toufen-network-cables-and-pads"
+parent = "electronics-and-media"
+tags = ["cable", "electronics", "household-equipment"]
+label = { zh-Hant-TW = "頭份市的網路線、滑鼠墊與軟碟片", en = "Ethernet cables, mouse pads and floppy disks in Toufen" }
+guidance = { zh-Hant-TW = "頭份市將網路線、滑鼠墊與電腦軟碟片列為一般垃圾，打包後交垃圾車。延長線另交資源回收。", en = "In Toufen, bag Ethernet cables, mouse pads and floppy disks with general waste for the garbage truck. Extension cords have a separate recycling handoff." }
+source_url = "https://webws.miaoli.gov.tw/Download.ashx?n=6IuX5qCX57ij6aCt5Lu95biC6LOH5rqQ5Zue5pS25YiG6aGe5oyH5byVLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDU1L3JlbGZpbGUvMTA0NzUvNzQ2NjQyL2Q5Mjg0YjU2LWJmNDAtNDYxZS04ZmM2LTM4ZjRjOTY1YzE1OC5wZGY%3D#page=5"
+stream = "general"
+district = "頭份市"
+catalog_group = false
+listed_items = ["ethernet-cable", "ntpc-mouse-pad", "ntpc-floppy-disk"]
+
+[[choice]]
+id = "toufen-extension-cords"
+parent = "electronics-and-media"
+tags = ["cable", "electronics"]
+label = { zh-Hant-TW = "頭份市的延長線", en = "Extension cords in Toufen" }
+guidance = { zh-Hant-TW = "在頭份市，延長線可交給資源回收車，或送資訊商品販賣業者逆向回收。", en = "In Toufen, hand an extension cord to the recycling truck or take it to an electronics retailer that collects used equipment." }
+source_url = "https://webws.miaoli.gov.tw/Download.ashx?n=6IuX5qCX57ij6aCt5Lu95biC6LOH5rqQ5Zue5pS25YiG6aGe5oyH5byVLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDU1L3JlbGZpbGUvMTA0NzUvNzQ2NjQyL2Q5Mjg0YjU2LWJmNDAtNDYxZS04ZmM2LTM4ZjRjOTY1YzE1OC5wZGY%3D#page=5"
+stream = "recycling"
+district = "頭份市"
+catalog_group = false
+listed_items = ["power-strip"]
+
+[[choice]]
+id = "toufen-cat-litter"
+tags = ["pet-supplies"]
+label = { zh-Hant-TW = "頭份市的貓砂", en = "Cat litter in Toufen" }
+source_url = "https://webws.miaoli.gov.tw/Download.ashx?n=6IuX5qCX57ij6aCt5Lu95biC6LOH5rqQ5Zue5pS25YiG6aGe5oyH5byVLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDU1L3JlbGZpbGUvMTA0NzUvNzQ2NjQyL2Q5Mjg0YjU2LWJmNDAtNDYxZS04ZmM2LTM4ZjRjOTY1YzE1OC5wZGY%3D#page=7"
+
+[[choice]]
+id = "toufen-small-cat-litter"
+parent = "toufen-cat-litter"
+tags = ["pet-supplies"]
+label = { zh-Hant-TW = "少量家戶貓砂", en = "A small amount of household cat litter" }
+guidance = { zh-Hant-TW = "頭份市將貓砂列為掩埋處理。少量家戶貓砂請直接交給資源回收車人員，說明是貓砂。", en = "Toufen sends cat litter for landfill disposal. Hand a small household quantity directly to the recycling-truck crew and identify it as cat litter." }
+source_url = "https://webws.miaoli.gov.tw/Download.ashx?n=6IuX5qCX57ij6aCt5Lu95biC6LOH5rqQ5Zue5pS25YiG6aGe5oyH5byVLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDU1L3JlbGZpbGUvMTA0NzUvNzQ2NjQyL2Q5Mjg0YjU2LWJmNDAtNDYxZS04ZmM2LTM4ZjRjOTY1YzE1OC5wZGY%3D#page=7"
+stream = "general"
+pickup_stream = "recycling"
+district = "頭份市"
+condition = "small-quantity"
+condition_names = { zh-Hant-TW = "少量", en = "Small quantity" }
+catalog_group = false
+listed_items = ["ntpc-cat-litter"]
+
+[[choice]]
+id = "toufen-other-cat-litter"
+parent = "toufen-cat-litter"
+tags = ["pet-supplies"]
+label = { zh-Hant-TW = "大量或不確定數量", en = "Larger or uncertain quantity" }
+guidance = { zh-Hant-TW = "頭份的資源回收車交付方式只適用少量貓砂。數量較多或不確定時，先告知頭份市清潔隊貓砂的數量，確認掩埋交付方式。", en = "Toufen specifies recycling-truck handoff for small amounts of cat litter. For a larger or uncertain amount, tell the city cleaning team how much you have and confirm the handoff for landfill disposal." }
+source_url = "https://webws.miaoli.gov.tw/Download.ashx?n=6IuX5qCX57ij6aCt5Lu95biC6LOH5rqQ5Zue5pS25YiG6aGe5oyH5byVLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDU1L3JlbGZpbGUvMTA0NzUvNzQ2NjQyL2Q5Mjg0YjU2LWJmNDAtNDYxZS04ZmM2LTM4ZjRjOTY1YzE1OC5wZGY%3D#page=7"
+stream = "general"
+action_kind = "consult"
+district = "頭份市"
+condition = "larger-quantity"
+condition_names = { zh-Hant-TW = "大量或不確定", en = "Larger or uncertain quantity" }
+catalog_group = false
+listed_items = ["ntpc-cat-litter"]
+
+[[choice]]
+id = "toufen-small-water-based-paint"
+tags = ["chemical-products"]
+label = { zh-Hant-TW = "頭份市少量水性漆", en = "Small amounts of water-based paint in Toufen" }
+guidance = { zh-Hant-TW = "頭份市指引說明，少量水性漆可用報紙或破布吸附，再裝入塑膠袋交垃圾車。", en = "For a small amount of water-based paint, absorb it with newspaper or a rag, seal it in a plastic bag and give it to the Toufen garbage truck." }
+source_url = "https://webws.miaoli.gov.tw/Download.ashx?n=6IuX5qCX57ij6aCt5Lu95biC6LOH5rqQ5Zue5pS25YiG6aGe5oyH5byVLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDU1L3JlbGZpbGUvMTA0NzUvNzQ2NjQyL2Q5Mjg0YjU2LWJmNDAtNDYxZS04ZmM2LTM4ZjRjOTY1YzE1OC5wZGY%3D#page=7"
+stream = "general"
+action_kind = "pickup"
+district = "頭份市"
+catalog_group = false
+listed_items = ["municipal-c82e0c15fe0eec4d62fe", "ntpc-paint-can"]
+condition = "small-water-based"
+condition_names = { zh-Hant-TW = "剩少量水性漆", en = "Small amount of water-based paint" }
+
+[[choice]]
+id = "toufen-large-paint"
+tags = ["chemical-products"]
+label = { zh-Hant-TW = "頭份市大量剩漆", en = "Large amounts of leftover paint in Toufen" }
+guidance = { zh-Hant-TW = "若剩餘大量油漆，頭份市指引要求交由清除業者處理，或洽原販賣業者詢問回收。", en = "For a large amount of leftover paint, contact a waste contractor or ask the seller to arrange a return." }
+source_url = "https://webws.miaoli.gov.tw/Download.ashx?n=6IuX5qCX57ij6aCt5Lu95biC6LOH5rqQ5Zue5pS25YiG6aGe5oyH5byVLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDU1L3JlbGZpbGUvMTA0NzUvNzQ2NjQyL2Q5Mjg0YjU2LWJmNDAtNDYxZS04ZmM2LTM4ZjRjOTY1YzE1OC5wZGY%3D#page=7"
+stream = "check"
+action_kind = "consult"
+district = "頭份市"
+catalog_group = false
+listed_items = ["municipal-c82e0c15fe0eec4d62fe", "ntpc-paint-can"]
+condition = "large-quantity"
+condition_names = { zh-Hant-TW = "剩餘大量油漆", en = "Large amount of leftover paint" }
+
+[[choice]]
+id = "toufen-other-paint"
+tags = ["chemical-products"]
+label = { zh-Hant-TW = "頭份市少量其他或不明漆料", en = "Other or unidentified paint in Toufen" }
+guidance = { zh-Hant-TW = "頭份的少量漆料吸附方式限水性漆。若是少量油性漆或不確定種類，請保留原容器與標籤，向清潔隊說明種類與數量，確認交付方式。", en = "Toufen’s absorb-and-bag instructions apply to small amounts of water-based paint. For a small amount of oil-based or unidentified paint, keep the container and label and tell the cleaning team the type and quantity to confirm handoff." }
+source_url = "https://webws.miaoli.gov.tw/Download.ashx?n=6IuX5qCX57ij6aCt5Lu95biC6LOH5rqQ5Zue5pS25YiG6aGe5oyH5byVLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDU1L3JlbGZpbGUvMTA0NzUvNzQ2NjQyL2Q5Mjg0YjU2LWJmNDAtNDYxZS04ZmM2LTM4ZjRjOTY1YzE1OC5wZGY%3D#page=7"
+stream = "check"
+action_kind = "consult"
+district = "頭份市"
+catalog_group = false
+listed_items = ["municipal-c82e0c15fe0eec4d62fe", "ntpc-paint-can"]
+condition = "other-paint"
+condition_names = { zh-Hant-TW = "少量其他漆料或種類不明", en = "Small amount of other or unidentified paint" }
+
+[[choice]]
+id = "toufen-empty-paint-can"
+tags = ["chemical-products", "container"]
+label = { zh-Hant-TW = "頭份市油漆空桶", en = "An empty paint can in Toufen" }
+guidance = { zh-Hant-TW = "油漆桶內容物清空後，可直接交頭份市資源回收車。", en = "Once all the paint is out, hand the empty can to the Toufen recycling truck." }
+source_url = "https://webws.miaoli.gov.tw/Download.ashx?n=6IuX5qCX57ij6aCt5Lu95biC6LOH5rqQ5Zue5pS25YiG6aGe5oyH5byVLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDU1L3JlbGZpbGUvMTA0NzUvNzQ2NjQyL2Q5Mjg0YjU2LWJmNDAtNDYxZS04ZmM2LTM4ZjRjOTY1YzE1OC5wZGY%3D#page=7"
+stream = "recycling"
+action_kind = "pickup"
+district = "頭份市"
+catalog_group = false
+listed_items = ["ntpc-paint-can"]
+condition = "empty"
+condition_names = { zh-Hant-TW = "已清空的油漆桶", en = "Completely empty can" }
+
+[[choice]]
+id = "toufen-special-medicines"
+tags = ["medicine"]
+label = { zh-Hant-TW = "頭份市特殊藥品", en = "Returning special medicines in Toufen" }
+guidance = { zh-Hant-TW = "將抗腫瘤藥品、抗生素、荷爾蒙藥品或管制藥品，帶回原開立的醫療院所或藥局交由專業人員回收。", en = "Take anticancer, antibiotic, hormonal or controlled medicines back to the medical institution or pharmacy that originally supplied them." }
+source_url = "https://webws.miaoli.gov.tw/Download.ashx?n=6IuX5qCX57ij6aCt5Lu95biC6LOH5rqQ5Zue5pS25YiG6aGe5oyH5byVLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDU1L3JlbGZpbGUvMTA0NzUvNzQ2NjQyL2Q5Mjg0YjU2LWJmNDAtNDYxZS04ZmM2LTM4ZjRjOTY1YzE1OC5wZGY%3D#page=7"
+stream = "check"
+action_kind = "dropoff"
+district = "頭份市"
+catalog_group = false
+listed_items = ["municipal-44760046b9a439080278", "municipal-b4daa4cc227af4f4eb3e", "municipal-d1b33097957415f310d1", "municipal-d7684338b2c4bf53c838"]
+
+[[choice]]
+id = "toufen-portable-appliances"
+tags = ["small-appliances", "electronics", "appliance"]
+label = { zh-Hant-TW = "頭份市小家電，每人每次限兩件", en = "Small appliances in Toufen, two per person per handoff" }
+guidance = { zh-Hant-TW = "吸塵器、吹風機、捕蚊燈、電磁爐等家用小電器可交頭份市資源回收車。車上空間有限，每人每次最多交兩件。", en = "Give these household appliances to the Toufen recycling truck. Space is limited to two per person each time. The city lists appliances including hair dryers, bug zappers, induction cookers and toasters." }
+source_url = "https://webws.miaoli.gov.tw/Download.ashx?n=6IuX5qCX57ij6aCt5Lu95biC6LOH5rqQ5Zue5pS25YiG6aGe5oyH5byVLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDU1L3JlbGZpbGUvMTA0NzUvNzQ2NjQyL2Q5Mjg0YjU2LWJmNDAtNDYxZS04ZmM2LTM4ZjRjOTY1YzE1OC5wZGY%3D#page=6"
+stream = "recycling"
+action_kind = "pickup"
+district = "頭份市"
+catalog_group = false
+listed_items = ["vacuum-cleaner", "hair-dryer", "coffee-maker", "blender", "air-purifier", "bug-zapper", "toaster", "dehumidifier", "microwave-oven", "ntpc-electric-hot-pot", "induction-cooker", "hot-water-dispenser", "dvd-player", "rice-cooker", "ntpc-radio-cassette-recorder"]
+
+[[choice]]
+id = "toufen-computer-equipment"
+tags = ["electronics", "computers", "cable"]
+label = { zh-Hant-TW = "頭份市電腦設備與周邊", en = "Computer equipment and peripherals in Toufen" }
+guidance = { zh-Hant-TW = "頭份市收電腦機殼、硬碟、電源供應器、電腦喇叭、鍵盤、電腦線等設備。交資源回收車，或送資訊商品販賣業者逆向回收。網路線另作一般垃圾。", en = "For computer equipment including cases, drives, power supplies, speakers, keyboards and computer cables, use the recycling truck or an electronics retailer’s take-back service. Toufen lists Ethernet cables separately as general waste." }
+source_url = "https://webws.miaoli.gov.tw/Download.ashx?n=6IuX5qCX57ij6aCt5Lu95biC6LOH5rqQ5Zue5pS25YiG6aGe5oyH5byVLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDU1L3JlbGZpbGUvMTA0NzUvNzQ2NjQyL2Q5Mjg0YjU2LWJmNDAtNDYxZS04ZmM2LTM4ZjRjOTY1YzE1OC5wZGY%3D#page=5"
+stream = "recycling"
+action_kind = "pickup"
+district = "頭份市"
+catalog_group = false
+listed_items = ["computer-case", "computer-power-supply", "hard-drive", "municipal-1c63bd1604be842b35c5", "ntpc-computer-speakers", "keyboard", "ntpc-computer-cable"]
+
+[[choice]]
+id = "toufen-empty-pesticide-containers"
+tags = ["container", "pesticide-containers"]
+label = { zh-Hant-TW = "頭份市空農藥、環境用藥及肥料容器", en = "Empty pesticide and fertilizer containers in Toufen" }
+guidance = { zh-Hant-TW = "適用於可水洗且已用完的農藥、肥料或環境用藥容器。依標示清洗三次，旋緊瓶蓋，單獨裝袋交頭份市資源回收車。若仍有藥劑或為壓力罐，先告知清潔隊並確認交付方式。", en = "For an empty, washable pesticide, pest-control or fertilizer container, rinse three times following the product label, tighten the cap and bag it separately for the Toufen recycling truck. For a pressurized container or leftover product, tell the team what you have before handoff." }
+source_url = "https://webws.miaoli.gov.tw/Download.ashx?n=6IuX5qCX57ij6aCt5Lu95biC6LOH5rqQ5Zue5pS25YiG6aGe5oyH5byVLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDU1L3JlbGZpbGUvMTA0NzUvNzQ2NjQyL2Q5Mjg0YjU2LWJmNDAtNDYxZS04ZmM2LTM4ZjRjOTY1YzE1OC5wZGY%3D#page=5"
+stream = "recycling"
+action_kind = "pickup"
+district = "頭份市"
+catalog_group = false
+listed_items = ["municipal-18842220829f2df6ffa9", "municipal-84403108820e97858ef2", "municipal-41b649d3f0bb46bd4530", "municipal-97a3d1ee846f10e44a9b", "municipal-f0c0c7242fcf6b3548f2", "municipal-200130483953b167ebd4", "municipal-ff904fd2945391004b57"]

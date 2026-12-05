@@ -1,5 +1,5 @@
 area = "hsinchu-city"
-reviewed = 2026-12-04
+reviewed = 2026-12-05
 verdicts_from = 2026-12-03
 complete_conditions = ["glass-aquarium", "raincoat", "municipal-91afae6725247ba58b82", "municipal-3da19765e6461c981bd2"]
 
@@ -614,3 +614,27 @@ guidance = { zh-Hant-TW = "原子筆筆芯與修正帶內帶交一般垃圾，�
 source_url = "https://www.hccepb.gov.tw/service-03-detail.php?Fid=1306"
 stream = "general"
 listed_items = ["ballpoint-pen-refill"]
+
+[[choice]]
+id = "household-paint"
+tags = ["chemical-products"]
+label = { zh-Hant-TW = "少量家用剩餘油漆", en = "Small amounts of leftover household paint" }
+guidance = { zh-Hant-TW = "家中少量殘漆可分次用廢布或報紙吸附。將吸附漆料的布或報紙交一般垃圾，空桶另交新竹市資源回收車。", en = "Use old cloth or newspaper to absorb small amounts of household paint. Give the paint-soaked material to the general garbage crew and hand the empty can separately to the Hsinchu City recycling truck." }
+source_url = "https://www.hccepb.gov.tw/service-05-detail.php?Qid=11174"
+stream = "general"
+action_kind = "pickup"
+listed_items = ["municipal-c82e0c15fe0eec4d62fe"]
+catalog_group = false
+condition = "household-paint"
+condition_names = { zh-Hant-TW = "家中自行粉刷，剩餘少量", en = "Small amount from painting at home" }
+
+[[choice]]
+id = "empty-paint-can"
+tags = ["chemical-products"]
+label = { zh-Hant-TW = "油漆空桶", en = "Empty paint can" }
+guidance = { zh-Hant-TW = "家用油漆桶或罐清空後，將空桶和剩餘漆料分開。空桶直接交市府資源回收車。", en = "Once a household paint can is empty, separate it from the residual paint. Give the empty can directly to the municipal recycling truck." }
+source_url = "https://www.hccepb.gov.tw/service-05-detail.php?Qid=11174"
+stream = "recycling"
+action_kind = "pickup"
+listed_items = ["ntpc-paint-can"]
+catalog_group = false

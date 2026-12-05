@@ -12,6 +12,8 @@ pub struct Classification {
     pub stream: Option<String>,
     pub pickup_stream: Option<String>,
     pub action_kind: Option<String>,
+    #[serde(default)]
+    pub published_handoff: bool,
     pub district: Option<String>,
     pub condition: Option<String>,
     pub condition_names: Option<Localized<String>>,
@@ -71,6 +73,10 @@ impl Classification {
         ensure!(
             !populated || (leaf && self.stream.is_some()),
             "item assignments need a final guide choice with a stream"
+        );
+        ensure!(
+            !self.published_handoff || (leaf && self.stream.is_some()),
+            "a published handoff needs a final guide choice with a stream"
         );
         Ok(())
     }

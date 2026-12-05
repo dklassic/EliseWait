@@ -1,0 +1,30 @@
+[facts]
+municipal-220f6617ef66729d484e = ["family:disposable-chopsticks", "part:whole"]
+
+[[scope]]
+area = "tainan"
+source_item = "municipal-f79b19ec225afde4a721"
+source_name = "海鮮殼、竹籤與免洗筷"
+digests = ["80dc238e7aa297025626553d76381e0662a0cf5adbc2c605c0e492fb3be423f2"]
+requires = ["family:disposable-chopsticks", "part:whole"]
+items = ["municipal-220f6617ef66729d484e"]
+
+[scope.determination]
+quote = "列一般垃圾"
+stream = "general"
+action_kind = "pickup"
+pickup_stream = "general"
+
+[[scope]]
+area = "penghu"
+source_item = "municipal-34aa390be426e6d9bb25"
+source_name = "衛生紙、免洗筷或布偶"
+digests = ["dd21e6b5a757017dbabe160f8a2f39067fb6c71ae0800e38725f39c2e055b9b9"]
+requires = ["family:disposable-chopsticks", "part:whole"]
+items = ["municipal-220f6617ef66729d484e"]
+
+[scope.determination]
+quote = "交一般垃圾車"
+stream = "general"
+action_kind = "pickup"
+pickup_stream = "general"
