@@ -1,6 +1,7 @@
 schema_version = 1
 id = "foam-puzzle-mat"
-tags = ["foam", "home-furnishing", "household-goods", "plastic"]
+tags = ["home-furnishing", "household-goods"]
+materials = ["foam", "plastic"]
 
 [names]
 en = "Interlocking foam floor mat"

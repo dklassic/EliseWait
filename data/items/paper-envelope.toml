@@ -1,6 +1,7 @@
 schema_version = 1
 id = "paper-envelope"
-tags = ["packaging", "paper", "plain-paper", "stationery"]
+tags = ["packaging", "plain-paper", "stationery"]
+materials = ["paper"]
 
 [names]
 en = "Paper envelope"

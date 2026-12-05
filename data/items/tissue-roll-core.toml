@@ -1,6 +1,7 @@
 schema_version = 1
 id = "tissue-roll-core"
-tags = ["paper", "plain-paper"]
+tags = ["plain-paper"]
+materials = ["paper"]
 
 [names]
 en = "Cardboard tissue roll core"

@@ -1,6 +1,3 @@
-[facts]
-municipal-62768f2cf4bc05ceb601 = ["family:furniture", "part:whole", "size:large"]
-
 [[scope]]
 area = "new-taipei"
 source_item = "ntpc-furniture"

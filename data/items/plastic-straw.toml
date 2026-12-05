@@ -1,6 +1,7 @@
 schema_version = 1
 id = "plastic-straw"
-tags = ["food-utensil", "plastic", "tableware"]
+tags = ["food-utensil", "tableware"]
+materials = ["plastic"]
 
 [names]
 en = "Plastic straw"

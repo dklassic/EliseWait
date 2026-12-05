@@ -1,6 +1,7 @@
 schema_version = 1
 id = "paper-calendar"
-tags = ["paper", "plain-paper", "printed-material", "stationery"]
+tags = ["plain-paper", "printed-material", "stationery"]
+materials = ["paper"]
 
 [names]
 en = "Paper calendar"

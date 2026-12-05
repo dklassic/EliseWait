@@ -1,6 +1,3 @@
-[facts]
-municipal-cf86dfb12b8579ee2060 = ["condition:clean", "family:newspaper", "material:paper", "part:whole"]
-
 [[scope]]
 area = "changhua"
 source_item = "municipal-790e4a7f5fb95f20fc53"

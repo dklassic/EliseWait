@@ -1,6 +1,7 @@
 schema_version = 1
 id = "plastic-cup-sealing-film"
-tags = ["film", "flexible-packaging", "food-packaging", "packaging", "plastic", "plastic-sheet-film"]
+tags = ["film", "flexible-packaging", "food-packaging", "packaging", "plastic-sheet-film"]
+materials = ["plastic"]
 
 [names]
 en = "Drink cup sealing film"

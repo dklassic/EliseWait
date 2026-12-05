@@ -1,6 +1,7 @@
 schema_version = 1
 id = "plain-paper-gift-box"
-tags = ["container", "packaging", "paper", "plain-paper"]
+tags = ["container", "packaging", "plain-paper"]
+materials = ["paper"]
 
 [names]
 en = "Uncoated paper gift box"

@@ -18,9 +18,9 @@ def reconcile_identities(items, base_ids, redirects, previous):
 
     # A withdrawn listing can lose its local instructions while its item keeps
     # its national identity. Save names and characteristics, never disposal rules.
-    fields = ("names", "aliases", "tags")
+    fields = ("names", "aliases", "tags", "materials")
     current = {
-        ident: {key: deepcopy(item[key]) for key in fields}
+        ident: {key: deepcopy(item[key]) for key in fields if key in item}
         for ident, item in active.items() if ident not in base_ids
     }
     retained = sorted(prior.keys() - active.keys() - links.keys())

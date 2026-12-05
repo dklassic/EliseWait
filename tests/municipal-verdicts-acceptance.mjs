@@ -254,6 +254,9 @@ async function auditIndividualItems(until) {
   const listed = browse();
   assert.ok(listed.every(id => !guide.item_members[id]), "source group in browse results");
   assert.equal(listed.length, items.length);
+  const pineapple = items.find(item => item.names.en === "Pineapple end");
+  assert.ok(listed.indexOf("newspaper") < listed.indexOf(pineapple.id),
+    "Taipei's direct newspaper instructions should precede an item awaiting local confirmation");
   for (const item of items) {
     const headword = item.names["zh-Hant-TW"].replace(/[（(][^（）()]*[）)]/gu, "");
     assert.ok(!headword.includes("、"), "enumerated item label: " + headword);

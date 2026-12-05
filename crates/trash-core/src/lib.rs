@@ -24,6 +24,8 @@ pub struct Item {
     pub id: String,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub tags: Vec<String>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub materials: Vec<String>,
     pub names: Localized<String>,
     pub aliases: Localized<Vec<String>>,
     pub common_typos: Localized<Vec<String>>,

@@ -329,7 +329,8 @@ label = { zh-Hant-TW = "陶瓷與橡膠日用品", en = "Ceramics and household 
 guidance = { zh-Hant-TW = "縣表不收陶瓷與一般橡膠製品。橡皮筋、橡膠雨靴依材質交一般垃圾。尖銳瓷片需保護包裝。", en = "The county excludes ceramics and household rubber. Wrap ceramic shards and discard them with general garbage. Ordinary rubber bands and rubber boots fall under the rubber rule." }
 source_url = "https://www.matsuerb.gov.tw/upload/pdf-20250610140208.pdf#page=4"
 stream = "general"
-match_tags = ["ceramic", "rubber"]
+match_materials = ["ceramic", "rubber"]
+material_excludes_tags = ["building-material"]
 
 [[choice]]
 id = "rubber-boots"

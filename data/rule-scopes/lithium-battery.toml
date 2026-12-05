@@ -1,6 +1,3 @@
-[facts]
-ntpc-rechargeable-lithium-battery = ["construction:rechargeable", "family:lithium-battery", "part:whole"]
-
 [[scope]]
 area = "kaohsiung"
 source_item = "ntpc-dry-cell-battery"

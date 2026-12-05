@@ -4,6 +4,7 @@ import {sourceDates} from "./provenance.js";
 
 const tagLabels = {
   item: ["物品標籤", "Item tags"],
+  material: ["材質", "Materials"],
   rule: ["規則主題", "Rule topics"],
   guide: ["指引主題", "Guide topics"],
   matched: ["判定依據的標籤", "Tags used for this verdict"],
@@ -58,7 +59,7 @@ export function sortingGuide(area, choices, stepUrl, localGuide, help, returnUrl
       ${back ? `<a class="sort-back" data-sort-step href="${esc(back)}">${t("上一步", "Back")}</a>` : ""}</div>
     <h2 tabindex="-1" id="sort-question">${current ? wasteText(local(current.label)) : t("這是什麼類型的物品？", "What kind of item is it?")}</h2>
     ${current?.guidance ? `<p class="sort-guidance">${wasteText(local(current.guidance))}</p>` : ""}
-    ${current ? renderTags("selector", current.match_tags) + renderTags("guide", current.tags?.filter(tag => !current.match_tags?.includes(tag))) : ""}
+    ${current ? renderTags("selector", [...(current.match_tags || []), ...(current.match_materials || [])]) + renderTags("guide", current.tags?.filter(tag => !current.match_tags?.includes(tag) && !current.match_materials?.includes(tag))) : ""}
     ${children.length ? `<ul class="sort-choices">${children.map(choice => `<li><a data-sort-step="${esc(choice.id)}" href="${esc(stepUrl(choice.id))}">${wasteText(local(choice.label))}</a></li>`).join("")}</ul>` : ""}
     ${nextPage ? `<a class="button primary" href="${nextPage}">${action === "bulky" ? wasteText(t("預約大型廢棄物", "Arrange bulky pickup")) : t("查收運站點", "Find a collection stop")}</a>` : ""}
     ${wearableClothingRule(current, current?.match_tags) ? clothingBinLink() : ""}

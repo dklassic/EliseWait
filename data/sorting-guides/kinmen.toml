@@ -187,7 +187,8 @@ guidance = { zh-Hant-TW = "縣表不收保鮮膜、膠帶、雨鞋、橡膠製�
 source_url = "https://kepb.kinmen.gov.tw/cp.aspx?n=72B1C2142CAF66CB"
 stream = "general"
 listed_items = ["plastic-cling-film", "packing-tape", "rain-boots", "acrylic-sheet"]
-match_tags = ["rubber", "acrylic-sheet-stock"]
+match_tags = ["acrylic-sheet-stock"]
+match_materials = ["rubber"]
 
 [[choice]]
 id = "light-poncho"
@@ -283,7 +284,9 @@ guidance = { zh-Hant-TW = "魚缸、陶瓷及安全玻璃不可和一般玻璃�
 source_url = "https://kepb.kinmen.gov.tw/cp.aspx?n=72B1C2142CAF66CB"
 stream = "general"
 listed_items = ["glass-aquarium"]
-match_tags = ["ceramic", "glass-mirrors", "flat-glass", "tempered-glass"]
+match_tags = ["glass-mirrors", "flat-glass", "tempered-glass"]
+match_materials = ["ceramic"]
+material_excludes_tags = ["building-material"]
 action_kind = "consult"
 items = ["municipal-91afae6725247ba58b82", "municipal-995b6f5d1cdd2daa8a91", "municipal-3da19765e6461c981bd2", "municipal-62eba843ced7e42c0597", "municipal-06c120ff1518a4d0e731", "ntpc-door-or-window-glass", "municipal-e9bab15f9749144dccbc"]
 

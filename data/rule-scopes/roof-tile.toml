@@ -1,7 +1,3 @@
-[facts]
-municipal-73b0388a922e4c373b9f = ["condition:broken", "family:roof-tile"]
-municipal-7b8e09b6d8748625d8fa = ["family:roof-tile", "material:ceramic", "part:whole"]
-
 [[scope]]
 area = "new-taipei"
 source_item = "ntpc-ceramic-tile-brick-or-roof-tile"

@@ -1,6 +1,7 @@
 schema_version = 1
 id = "ceramic-shards"
-tags = ["ceramic", "household-goods"]
+tags = ["household-goods"]
+materials = ["ceramic"]
 
 [names]
 en = "Broken ceramic"

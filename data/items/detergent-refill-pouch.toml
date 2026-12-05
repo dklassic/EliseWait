@@ -1,6 +1,7 @@
 schema_version = 1
 id = "detergent-refill-pouch"
-tags = ["film", "flexible-packaging", "household-cleaning", "packaging", "plastic"]
+tags = ["film", "flexible-packaging", "household-cleaning", "packaging"]
+materials = ["plastic"]
 
 [names]
 en = "Laundry detergent refill pouch"

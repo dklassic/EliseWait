@@ -1,6 +1,7 @@
 schema_version = 1
 id = "thermal-receipt"
-tags = ["paper", "treated-paper"]
+tags = ["treated-paper"]
+materials = ["paper"]
 
 [names]
 en = "Thermal paper receipt"

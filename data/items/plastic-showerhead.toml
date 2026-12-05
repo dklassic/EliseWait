@@ -1,6 +1,7 @@
 schema_version = 1
 id = "plastic-showerhead"
-tags = ["components", "household-equipment", "household-goods", "plastic"]
+tags = ["components", "household-equipment", "household-goods"]
+materials = ["plastic"]
 
 [names]
 en = "Plastic showerhead"

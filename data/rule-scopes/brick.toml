@@ -1,6 +1,3 @@
-[facts]
-municipal-019d1086955bd763a6b2 = ["condition:broken", "family:brick", "part:whole"]
-
 [[scope]]
 area = "new-taipei"
 source_item = "ntpc-brick"

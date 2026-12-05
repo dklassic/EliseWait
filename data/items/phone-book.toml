@@ -1,6 +1,7 @@
 schema_version = 1
 id = "phone-book"
-tags = ["paper", "plain-paper", "printed-material"]
+tags = ["plain-paper", "printed-material"]
+materials = ["paper"]
 
 [names]
 en = "Telephone directory"

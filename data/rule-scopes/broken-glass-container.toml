@@ -1,7 +1,3 @@
-[facts]
-municipal-7343c8ab685bd3c7b5bc = ["condition:broken", "construction:jar", "family:broken-glass-container"]
-municipal-b3958b7d7d3f504141b0 = ["condition:broken", "construction:bottle", "family:broken-glass-container"]
-
 [[scope]]
 area = "chiayi-city"
 source_kind = "guide"

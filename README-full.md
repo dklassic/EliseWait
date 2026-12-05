@@ -67,6 +67,10 @@ New Taipei contributes names from its 970 published recycling entries. Its bilin
 
 The browser requests vehicle GPS only while the truck page is visible and online. A last observed position carries its municipal timestamp. Stale fixes are labeled in the list and excluded from the current-position map. The browser keeps observations in memory. New Taipei and Chiayi City each share one on-demand municipal download across viewers per five-minute interval. The server can recover that publication if it restarts during the interval. The other three supported city feeds load directly from their publishers. The Rust server supplies geographic searches and schedules. [Municipal access survey](docs/municipal-feed-access.md) · [Browser GPS policy and source permissions](data/sources.toml) · [API and optional PostGIS setup](crates/trash-api/README.md)
 
+The item browser groups physical forms under a bilingual object name. For example, search for **Cutting board** or **砧板**, select a material, then open the matching board for the selected municipality. Each form keeps its searchable name, bookmark and source evidence. A handle or lining can make a form appear in a material search. Its composition alone cannot establish a disposal rule for the whole object.
+
+Catalog editors group stable form IDs in [item objects](data/item-objects.toml), record verified whole-object and component properties in [item properties](data/item-properties.toml), and maintain bilingual material names in the [vocabulary](data/item-tags.toml). A form with unknown composition can still have a direct local instruction. Municipal rule scopes reference the properties they require, and cross-municipality suggestions compare guidance for the selected form.
+
 Taipei, Taoyuan, Taichung and Changhua supply complete public directories. Other sources include material tables, downloadable guides and local notices. Changhua can ask for a township before choosing the receiving truck. [Directory coverage and sources](docs/municipal-item-directories.md)
 
 ## Maintain the data

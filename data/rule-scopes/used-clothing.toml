@@ -1,7 +1,3 @@
-[facts]
-ntpc-pajamas = ["family:used-clothing", "part:whole"]
-municipal-00ac1416cff6af718906 = ["condition:clean", "family:used-clothing", "part:whole"]
-
 [[scope]]
 area = "changhua"
 source_item = "municipal-633ff88a51ebfd08da4a"

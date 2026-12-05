@@ -1,6 +1,3 @@
-[facts]
-municipal-6aa07b6858b9f8007d73 = ["family:joss-burner", "material:stainless-steel", "part:whole"]
-
 [[scope]]
 area = "new-taipei"
 source_item = "ntpc-joss-paper-burner"

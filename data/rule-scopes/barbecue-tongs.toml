@@ -1,6 +1,3 @@
-[facts]
-municipal-9f13633c250a1df08f8d = ["family:barbecue-tongs", "material:iron"]
-
 [[scope]]
 area = "changhua"
 source_item = "municipal-4ae2bb8b552c7b2859ea"

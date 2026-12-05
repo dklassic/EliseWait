@@ -1,7 +1,3 @@
-[facts]
-municipal-08a3d15e3b71f092a8b8 = ["family:pesticide-container", "material:metal", "part:whole"]
-ntpc-plastic-pesticide-container = ["family:pesticide-container", "material:plastic", "part:whole"]
-
 [[scope]]
 area = "kinmen"
 source_item = "municipal-200130483953b167ebd4"

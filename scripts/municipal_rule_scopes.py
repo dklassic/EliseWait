@@ -4,6 +4,7 @@ from hashlib import sha256
 import re
 import tomllib
 
+from item_model import physical_forms
 from municipal_item_catalog import load, records
 from new_taipei_catalog import review_digest
 from shared_items import digest_row
@@ -32,17 +33,25 @@ def check_consistency(facts, name):
 
 
 def read_scopes(data, item_ids, area_ids, source_ids):
+    forms = physical_forms(data)
     facts = {}
+    for ident, properties in forms.items():
+        if ident not in item_ids:
+            raise ValueError(f"Unknown physical form {ident}")
+        physical = set()
+        for dimension, values in properties.items():
+            if dimension == "components":
+                continue  # A handle or lining cannot establish the material of the whole object.
+            if not isinstance(values, list) or not values:
+                raise ValueError(f"Invalid {dimension} on {ident}")
+            physical.update(facets([f"{dimension}:{v}" for v in values], allow_absence=True))
+        check_consistency(physical, ident)
+        facts[ident] = physical
     scopes = []
     for path in sorted((data / "rule-scopes").glob("*.toml")):
         review = tomllib.loads(path.read_text())
-        if review.keys() - {"facts", "scope"}:
+        if review.keys() - {"scope"}:
             raise ValueError(f"Unknown rule scope fields in {path.name}")
-        for ident, values in review.get("facts", {}).items():
-            physical = facets(values, allow_absence=True)
-            if ident not in item_ids or not physical:
-                raise ValueError(f"Unknown or empty item facts for {ident} in {path.name}")
-            facts.setdefault(ident, set()).update(physical)
         for scope in review.get("scope", []):
             fields = {"area", "source_item", "source_name", "digests", "requires"}
             if not fields <= scope.keys() or scope.keys() - fields - {"excludes", "determination", "source_kind", "items"}:
@@ -64,8 +73,6 @@ def read_scopes(data, item_ids, area_ids, source_ids):
             if "determination" in scope:
                 validate_determination(scope["determination"])
             scopes.append(scope)
-    for ident, physical in facts.items():
-        check_consistency(physical, ident)
     for scope in scopes:
         if "items" in scope:
             members = scope["items"]

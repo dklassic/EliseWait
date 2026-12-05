@@ -1,6 +1,7 @@
 schema_version = 1
 id = "stainless-steel-flask"
-tags = ["bottle", "container", "drink-container", "household-goods", "metal", "metal-wares"]
+tags = ["bottle", "container", "drink-container", "household-goods", "metal-wares"]
+materials = ["metal"]
 
 [names]
 en = "Stainless steel vacuum flask"

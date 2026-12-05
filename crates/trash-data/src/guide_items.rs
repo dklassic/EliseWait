@@ -9,6 +9,10 @@ pub struct Classification {
     pub tags: Vec<String>,
     #[serde(default)]
     pub match_tags: Vec<String>,
+    #[serde(default)]
+    pub match_materials: Vec<String>,
+    #[serde(default)]
+    pub material_excludes_tags: Vec<String>,
     pub stream: Option<String>,
     pub pickup_stream: Option<String>,
     pub action_kind: Option<String>,
@@ -40,8 +44,10 @@ pub type Bindings = BTreeMap<String, Vec<Binding>>;
 
 impl Classification {
     pub fn validate(&self, leaf: bool) -> Result<()> {
-        let populated =
-            !self.listed_items.is_empty() || !self.items.is_empty() || !self.match_tags.is_empty();
+        let populated = !self.listed_items.is_empty()
+            || !self.items.is_empty()
+            || !self.match_tags.is_empty()
+            || !self.match_materials.is_empty();
         ensure!(
             self.condition.is_some() == self.condition_names.is_some()
                 && self
@@ -121,9 +127,18 @@ impl<'a> Matches<'a> {
         include_named: bool,
     ) -> Result<()> {
         let mut members = BTreeMap::new();
-        if !rule.match_tags.is_empty() {
+        if !rule.match_tags.is_empty() || !rule.match_materials.is_empty() {
             for item in index.items() {
-                if rule.match_tags.iter().any(|tag| item.tags.contains(tag)) {
+                if rule.match_tags.iter().any(|tag| item.tags.contains(tag))
+                    || !rule
+                        .material_excludes_tags
+                        .iter()
+                        .any(|tag| item.tags.contains(tag))
+                        && rule
+                            .match_materials
+                            .iter()
+                            .any(|material| item.materials.contains(material))
+                {
                     members.insert(item.id.as_str(), 0);
                 }
             }
@@ -137,7 +152,8 @@ impl<'a> Matches<'a> {
                     rule.tags
                         .iter()
                         .chain(&rule.match_tags)
-                        .any(|tag| item.tags.contains(tag)),
+                        .chain(&rule.match_materials)
+                        .any(|topic| item.tags.contains(topic) || item.materials.contains(topic)),
                     "no shared item or guide tag explains the inference for {member} on {id}"
                 );
                 members.insert(member.as_str(), 1);

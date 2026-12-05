@@ -1,7 +1,3 @@
-[facts]
-municipal-095f597a124b1465ba03 = ["condition:clean", "construction:corrugated", "family:cardboard-box"]
-municipal-776385509cd96266e93f = ["condition:clean", "family:cardboard-box", "part:whole"]
-
 [[scope]]
 area = "chiayi-city"
 source_kind = "guide"

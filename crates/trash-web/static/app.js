@@ -1,3 +1,4 @@
+import { indexObjects, formMaterials, materialFilter } from "./item-objects.js";
 import { wasteText, wasteLabel } from "./waste-types.js";
 import init, { Dictionary, resolve_rules } from "./pkg/trash_web.js";
 import {
@@ -40,6 +41,8 @@ import { showStopPreview } from "./stop-preview.js";
 let guide,
   sharedMap,
   membersByName,
+  objectByForm,
+  objectsByName,
   dictionary,
   items,
   itemMap,
@@ -49,7 +52,7 @@ const change = (view, values = {}) => {
   location.hash = route(view, values);
 };
 const routeFields = [
-  "query", "item", "step", "category", "tag", "condition", "date", "stream", "days", "district", "village", "stop", "line", "seq", "at", "addr",
+  "query", "item", "object", "material", "step", "category", "tag", "condition", "date", "stream", "days", "district", "village", "stop", "line", "seq", "at", "addr",
 ];
 function context() {
   if (state.view === "home") return { district: state.district, pickups: readRoute().params.get("pickups") };
@@ -102,6 +105,8 @@ function renderHeader() {
 function searchChanged() {
   state.query = $("query").value.trim();
   state.item = "";
+  state.object = "";
+  state.material = "";
   state.condition = "";
   state.category = "";
   state.tag = "";
@@ -229,6 +234,13 @@ function applyRoute(event) {
   state.view = ["sources", "bulky", "reminders", "saved-stops", "install"].includes(path) || Object.hasOwn(views, path) ? path : "home";
   if (["home", "reminders", "saved-stops", "install"].includes(state.view) && !state.area) state.area = savedArea() || "taipei";
   for (const key of routeFields) state[key] = params.get(key) || "";
+  if (!state.material && Object.hasOwn(guide.materials, state.tag)) {
+    state.material = state.tag;
+    state.tag = "";
+    params.set("material", state.material);
+    params.delete("tag");
+    history.replaceState(null, "", "#" + path + "?" + params);
+  }
   const redirect = guide.item_redirects?.[state.item];
   if (typeof redirect === "string") {
     state.item = redirect;
@@ -437,12 +449,12 @@ function sortingContact() {
   return `<div class="sorting-contact">${contact}<details class="item-sources"><summary>${t("聯絡資料來源", "Contact sources")}</summary>
     <p><a href="${url(cleaningTeamDirectory)}">${t("全國各縣市清潔隊通訊錄", "Cleaning team directory")}</a>${sourceDates(cleaningTeamDirectory)}</p></details></div>`;
 }
-function listItem(item, pickup, condition) {
+function listItem(item, pickup, condition, names = item.names) {
   const result = pickup(item, condition);
   const label = typeChoices(item, result.records, pickup).length
     ? icon("guide") + " " + chooseTypeLabel() : itemDisposalLabel(result);
   return `<button class="item" data-item="${esc(item.id)}"${condition ? ` data-item-condition="${esc(condition)}"` : ""}>
-    <strong>${esc(local(item.names))}</strong> <small>${label}</small></button>`;
+    <strong>${esc(local(names))}</strong> ${local(names) !== local(item.names) ? `<small>${esc(local(item.names))}</small> ` : ""}<small>${label}</small></button>`;
 }
 function helpLink() {
   return (
@@ -475,20 +487,69 @@ function selectedCatalog(area) {
   return entry.failed ? noLocalCatalog : entry.catalog;
 }
 function browseTagUrl(tag) {
-  return route("guide", { ...context(), tag, query: "", item: "", condition: "", step: "" });
+  return route("guide", { ...context(), object: "", tag, query: "", item: "", condition: "", step: "" });
 }
 function renderTags(kind, slugs) {
-  return tagLinks(kind, slugs, guide.tags, browseTagUrl);
+  return tagLinks(kind, slugs, guide.tags, key => Object.hasOwn(guide.materials, key)
+    ? route("guide", {...context(), item: "", object: "", query: "", step: "", condition: "", material: key})
+    : browseTagUrl(key));
 }
 function groupNameKey(name) {
   return name.normalize("NFKC").toLowerCase().replace(/\s+/gu, "");
 }
-function searchItems(query, limit) {
+function instructionRank(records) {
+  let rank = 2;
+  for (const row of records) {
+    if (row.stream === "check" && row.action_kind === "consult" && !row.published_handoff &&
+        !row.official_status && !row.catalog_evidence?.published_handoff && !row.catalog_evidence?.official_status) continue;
+    if (specificItemRule(row) && row.catalog_relation !== "evidence-only") return 0;
+    rank = 1;
+  }
+  return rank;
+}
+
+function searchItems(query, pickup) {
+  const limit = 100;
   if (!query) return [];
   const members = membersByName.get(groupNameKey(query));
   if (members) return [...members].slice(0, limit).map(id => ({id, suggestion: false}));
-  return JSON.parse(dictionary.find(query, limit));
+  const hits = JSON.parse(dictionary.find(query, limit));
+  // Preserve match strength and spelling suggestions while promoting local guidance within a tier.
+  return hits.map(hit => ({
+    hit, rank: hit.suggestion ? 0 : instructionRank(pickup(itemMap.get(hit.id)).records),
+  })).sort((a, b) => a.hit.match_rank - b.hit.match_rank || a.rank - b.rank).map(entry => entry.hit);
 }
+function objectUrl(id) {
+  return route("guide", {...context(), object: id, item: "", step: "", condition: "", query: "", material: ""});
+}
+
+function objectLink(id) {
+  const object = guide.objects[id];
+  return `<a class="light-link" data-object="${esc(id)}" href="${esc(objectUrl(id))}">${esc(local(object.names))} · ${t("查看材質與種類", "View materials and types")}</a>`;
+}
+
+function renderObject(object, pickup) {
+  const forms = object.forms.map(id => itemMap.get(id));
+  const materialIds = new Map(forms.map(item => [item.id, formMaterials(item, guide.form_properties, guide.material_parents)]));
+  const available = new Set([...materialIds.values()].flat());
+  const labels = {...guide.materials};
+  if (available.size && [...materialIds.values()].some(values => !values.length)) {
+    available.add("unspecified");
+    labels.unspecified = {en: "Material unspecified", "zh-Hant-TW": "未註明材質"};
+  }
+  const matches = forms.filter(item => {
+    const values = materialIds.get(item.id);
+    return !state.material || (state.material === "unspecified" ? !values.length : values.includes(state.material));
+  });
+  matches.sort((a, b) => instructionRank(pickup(a).records) - instructionRank(pickup(b).records)
+    || local(a.names).localeCompare(local(b.names), state.lang));
+  const filter = available.size || state.material ? materialFilter("object-material", state.material, available, labels, state.lang) : "";
+  $("answer").innerHTML = `<article class="detail"><div class="row"><span class="smallcap">${esc(areaName(city()))}</span>
+    <button data-close="1" aria-label="${t("關閉詳情", "Close details")}">×</button></div><h2 tabindex="-1">${esc(local(object.names))}</h2>
+    ${filter}${matches.length ? `<div class="item-grid">${matches.map(item => listItem(item, pickup)).join("")}</div>`
+      : `<p>${t("此材質沒有對應的品項。", "No form is listed for this material.")}</p>`}</article>`;
+}
+
 function renderGuide() {
   const focusStep = document.activeElement?.closest("[data-sort-step]");
   const focusTag = document.activeElement?.closest("[data-tag], #browse-tag");
@@ -524,11 +585,20 @@ function renderGuide() {
   }
   const file = activeGuide.file;
   const pickup = guidePickupLookup(file);
-  const hits = searchItems(state.query, showAll ? 100 : 10);
+  if (state.object && !state.item && !state.step) {
+    $("matches").innerHTML = incomplete;
+    for (const pane of ["browse", "sort-steps"]) $(pane).replaceChildren();
+    const object = Object.hasOwn(guide.objects, state.object) && guide.objects[state.object];
+    if (object) renderObject(object, pickup);
+    else $("answer").innerHTML = `<p>${t("查無此物品", "No matching item")}</p>`;
+    return;
+  }
+  const hits = searchItems(state.query, pickup);
   const results = showAll ? hits : hits.slice(0, 9);
   const selected = itemMap.get(state.item);
   const clothesSearch = !selected && isClothingBinQuery(state.query);
-  const noMatch = Boolean(state.query && !results.length && !selected && !clothesSearch);
+  const objectHits = objectsByName.get(groupNameKey(state.query)) || [];
+  const noMatch = Boolean(state.query && !objectHits.length && !results.length && !selected && !clothesSearch);
   const noLocalRule = selected && !pickup(selected).records.length;
   const allSuggestions = results.length > 0 && results.every(hit => hit.suggestion);
   const withoutLocalResult = results.length > 0 && results.every(hit => !pickup(itemMap.get(hit.id)).records.length);
@@ -550,7 +620,7 @@ function renderGuide() {
       return listItem(item, pickup, condition);
     }).join("");
     const shortcut = clothesSearch ? clothingBinLink() : "";
-    const grid = shortcut + (cards ? `<div class="item-grid">${cards}</div>` : "");
+    const grid = shortcut + objectHits.map(id => `<p>${objectLink(id)}</p>`).join("") + (cards ? `<div class="item-grid">${cards}</div>` : "");
     const more = hits.length > results.length
       ? `<button class="light-link" data-more="1">${t("更多結果", "More matches")}</button>` : "";
     matches = selected && cards
@@ -578,29 +648,34 @@ function renderGuide() {
 function renderBrowse(pickup, start, stepUrl) {
   const category = state.category === "all" ? "" : state.category;
   const availableTags = new Set();
-  const streamCounts = new Map(Object.keys(streams).map(key => [key, 0]));
+  const availableMaterials = new Set();
+  const streamCounts = new Map(Object.keys(streams).map(key => [key, new Set()]));
   const matches = [];
-  let tagCount = 0;
+  const matchingObjects = new Set();
   for (const item of items) {
     const records = pickup(item).records;
     const itemStreams = new Set(records.map(row => row.stream));
-    const tags = new Set(item.tags || []);
+    const tags = new Set([...(item.tags || []), ...(item.materials || [])]);
     for (const row of records) {
       if (!row.guide_choice) for (const tag of row.tags || []) tags.add(tag);
     }
     const inCategory = !category || itemStreams.has(category);
-    if (inCategory) for (const tag of tags) availableTags.add(tag);
+    const materials = formMaterials(item, guide.form_properties, guide.material_parents);
+    if (inCategory && (!state.tag || tags.has(state.tag))) for (const material of materials) availableMaterials.add(material);
+    if (state.material && !materials.includes(state.material)) continue;
+    if (inCategory) for (const tag of tags) if (!Object.hasOwn(guide.materials, tag)) availableTags.add(tag);
     if (state.tag && !tags.has(state.tag)) continue;
-    tagCount++;
-    for (const stream of itemStreams) streamCounts.set(stream, streamCounts.get(stream) + 1);
-    if (inCategory) matches.push(item);
+    const object = objectByForm.get(item.id);
+    matchingObjects.add(object);
+    for (const stream of itemStreams) streamCounts.get(stream).add(object);
+    if (inCategory && (state.category || state.tag || state.material)) matches.push({item, rank: instructionRank(records.filter(row => !category || row.stream === category))});
   }
   const related = [];
   for (const choice of guide.sorting_guides[state.area]) {
     if (state.district && choice.district && choice.district !== state.district) continue;
     if (category && choice.stream !== category) continue;
-    const topics = [...(choice.tags || []), ...(choice.match_tags || [])];
-    for (const topic of topics) availableTags.add(topic);
+    const topics = [...(choice.tags || []), ...(choice.match_tags || []), ...(choice.match_materials || [])];
+    for (const topic of topics) if (!Object.hasOwn(guide.materials, topic)) availableTags.add(topic);
     if (state.tag && topics.includes(state.tag)) related.push(choice);
   }
   if (state.tag) availableTags.add(state.tag);
@@ -610,17 +685,36 @@ function renderBrowse(pickup, start, stepUrl) {
     <select id="browse-tag"><option value="">${t("所有標籤", "All tags")}</option>${state.tag && !sortedTags.includes(state.tag) ? `<option selected value="${esc(state.tag)}">${t("無此標籤", "Unknown tag")}</option>` : ""}
     ${sortedTags.map(tag => `<option value="${esc(tag)}"${tag === state.tag ? " selected" : ""}>${esc(local(guide.tags[tag]))}</option>`).join("")}</select>
     ${state.tag ? `<a class="light-link" data-tag="" href="${esc(browseTagUrl(""))}">${t("清除標籤", "Clear tag")}</a>` : ""}</div>` : "";
-  const categories = [...streamCounts].filter(([key, count]) => count || key === category);
+  const categories = [...streamCounts].map(([key, ids]) => [key, ids.size]).filter(([key, count]) => count || key === category);
   const otherHandoffs = activeCatalog?.rules?.some(rule => rule.stream === "check" && rule.official_status)
     ? t("其他交付方式或待確認物品", "Other handoffs or items to confirm") : undefined;
-  matches.sort((a, b) => local(a.names).localeCompare(local(b.names), state.lang));
+  matches.sort((a, b) => a.rank - b.rank || local(a.item.names).localeCompare(local(b.item.names), state.lang));
+  const byObject = new Map();
+  const bestRank = new Map();
+  for (const {item, rank} of matches) {
+    const object = objectByForm.get(item.id);
+    if (!byObject.has(object)) {
+      byObject.set(object, []);
+      bestRank.set(object, rank);
+    }
+    byObject.get(object).push(item);
+  }
+  const sortedObjects = [...byObject].sort(([a], [b]) => bestRank.get(a) - bestRank.get(b)
+    || local(guide.objects[a].names).localeCompare(local(guide.objects[b].names), state.lang));
+  const cards = sortedObjects.map(([id, forms]) => {
+    const object = guide.objects[id];
+    if (object.forms.length === 1) return listItem(forms[0], pickup, undefined, object.names);
+    return `<details class="object-group"><summary>${esc(local(object.names))} <small>${t(`${forms.length} 種`, `${forms.length} ${forms.length === 1 ? "form" : "forms"}`)}</small></summary>
+      ${objectLink(id)}<div class="item-grid">${forms.map(item => listItem(item, pickup)).join("")}</div></details>`;
+  });
+  const materialSelect = materialFilter("browse-material", state.material, availableMaterials, guide.materials, state.lang);
   $("browse").innerHTML =
-    `<div class="section-line"><h2>${t("依分類瀏覽", "Browse by category")}</h2><button class="light-link" data-category="all">${t("全部物品", "All items")} (${tagCount})</button></div>` +
-    `<div class="browse-actions">${start}<a href="${url(helpLink())}">${t("縣市官方分類查詢", "Municipal sorting directory")} ↗</a></div>` + tagFilter + (categories.length
+    `<div class="section-line"><h2>${t("依分類瀏覽", "Browse by category")}</h2><button class="light-link" data-category="all">${t("全部物品", "All items")} (${matchingObjects.size})</button></div>` +
+    `<div class="browse-actions">${start}<a href="${url(helpLink())}">${t("縣市官方分類查詢", "Municipal sorting directory")} ↗</a></div>` + materialSelect + tagFilter + (categories.length
       ? `<div class="cards">${categories.map(([key, count]) => `<button class="tile" data-category="${key}" aria-pressed="${state.category === key}"><span class="tile-top"><strong>${wasteLabel(key, key === "check" ? otherHandoffs : undefined)}${state.tag ? ` (${count})` : ""}</strong>${icon("next")}</span></button>`).join("")}</div>`
       : "") +
-    (state.category || state.tag
-      ? `<h3 id="browse-results" tabindex="-1">${t(`符合的物品（${matches.length}）`, `Matching items (${matches.length})`)}</h3><div class="item-grid">${matches.map(item => listItem(item, pickup)).join("")}</div>`
+    (state.category || state.tag || state.material
+      ? `<h3 id="browse-results" tabindex="-1">${t(`符合的物品（${byObject.size}）`, `Matching items (${byObject.size})`)}</h3><div class="item-grid">${cards.join("")}</div>`
       : "") +
     (related.length ? `<details class="tag-related"><summary>${t("相關地方指引", "Related local guide entries")} (${related.length})</summary>
       <ul>${related.map(choice => `<li><a data-sort-step="${esc(choice.id)}" href="${esc(stepUrl(choice.id))}">${wasteText(local(choice.label))}</a></li>`).join("")}</ul></details>` : "");
@@ -860,7 +954,7 @@ function renderAnswer(pickup) {
     if (sourceLinks.length) content += `<ul class="source-links">${sourceLinks.map(link =>
       `<li><a href="${url(link.url)}">${esc(link.label)} ↗</a></li>`).join("")}</ul>`;
     const matched = matchedItemTags(item, r, choice);
-    const shared = choice && !r.listed && !matched.length ? (choice.tags || []).filter(tag => item.tags?.includes(tag)) : [];
+    const shared = choice && !r.listed && !matched.length ? (choice.tags || []).filter(tag => (item.tags?.includes(tag) || item.materials?.includes(tag))) : [];
     content += renderTags("matched", matched) + renderTags("shared", shared);
     content += choice ? renderTags("guide", choice.tags?.filter(tag => !matched.includes(tag) && !shared.includes(tag))) : renderTags("rule", r.tags);
     if ((national || r.action_kind === "consult") && localGuide !== r.source_url && !sourceLinks.some(link => link.url === localGuide))
@@ -915,6 +1009,12 @@ function renderAnswer(pickup) {
   const comparisonAreas = guide.areas.filter(area => area.id !== state.area && namedAreas.includes(area.id));
   if (comparisonAreas.length)
     content += `<details class="item-sources municipal-comparison"><summary>${t("其他縣市如何分類這項物品", "How other municipalities sort this item")}</summary><div aria-live="polite">${t("載入中…", "Loading…")}</div></details>`;
+  const objectId = objectByForm.get(item.id);
+  if (objectId && guide.objects[objectId].forms.length > 1) content += `<p>${objectLink(objectId)}</p>`;
+  const parts = guide.form_properties[item.id]?.components || {};
+  content += renderTags("material", item.materials);
+  for (const [part, materialIds] of Object.entries(parts))
+    content += `<p>${esc(local(guide.component_labels[part]))} · ${materialIds.map(id => esc(local(guide.materials[id]))).join(" / ")}</p>`;
   content += renderTags("item", item.tags);
   const sourcePath = "data/items/" + encodeURIComponent(item.id) + ".toml";
   const editUrl = guide.repository
@@ -1015,9 +1115,21 @@ async function boot() {
     json("./data/search.json"),
   ]);
   guide = data;
+  guide.tags = {...guide.tags, ...guide.materials};
   setSourceRecords(data.source_records);
   items = index.items;
   sharedMap = new Map([...items, ...guide.source_groups].map(item => [item.id, item]));
+  objectByForm = indexObjects(guide.objects);
+  objectsByName = new Map();
+  for (const [id, object] of Object.entries(guide.objects)) {
+    if (object.forms.length === 1 && Object.entries(object.names).every(([lang, name]) => sharedMap.get(object.forms[0]).names[lang] === name)) continue;
+    const chooserNames = sharedMap.get(object.chooser)?.names || {};
+    for (const name of new Set([...Object.values(object.names), ...Object.values(chooserNames)])) {
+      const key = groupNameKey(name);
+      if (!objectsByName.has(key)) objectsByName.set(key, []);
+      objectsByName.get(key).push(id);
+    }
+  }
   membersByName = new Map();
   for (const [group, members] of Object.entries(guide.item_members)) {
     for (const name of Object.values(sharedMap.get(group).names)) {
@@ -1068,7 +1180,11 @@ async function boot() {
     const value = new FormData(form).get("location")?.trim();
     if (value) change("guide", { ...context(), [form.dataset.key]: value });
   };
+  $("answer").onchange = (event) => {
+    if (event.target.id === "object-material") change("guide", {...context(), material: event.target.value});
+  };
   $("browse").onchange = (event) => {
+    if (event.target.id === "browse-material") change("guide", {...context(), material: event.target.value});
     if (event.target.id === "browse-tag") location.hash = browseTagUrl(event.target.value);
   };
   $("guide").onclick = (e) => {
@@ -1089,7 +1205,7 @@ async function boot() {
       change("guide", { ...context(), item: d.item, condition: d.itemCondition || "", step: "" });
     }
     if (d.condition) change("guide", { ...context(), condition: d.condition });
-    if (d.close) change("guide", { ...context(), item: "", condition: "", step: "" });
+    if (d.close) change("guide", { ...context(), item: "", object: state.item ? state.object : "", condition: "", step: "" });
     if (d.more) {
       const shown = $("matches").querySelectorAll("[data-item]").length;
       showAll = true;

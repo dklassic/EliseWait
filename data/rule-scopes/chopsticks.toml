@@ -1,8 +1,3 @@
-[facts]
-disposable-chopsticks = ["construction:disposable", "family:chopsticks", "material:bamboo", "part:whole"]
-municipal-220f6617ef66729d484e = ["construction:disposable", "family:chopsticks"]
-municipal-7ce8b871408ac857d9e6 = ["family:chopsticks", "material:wood"]
-
 [[scope]]
 area = "taichung"
 source_item = "municipal-399893f69b9b91c914e0"

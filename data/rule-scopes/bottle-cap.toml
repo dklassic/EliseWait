@@ -1,6 +1,3 @@
-[facts]
-bottle-cap = ["family:bottle-cap", "material:plastic", "part:whole"]
-
 [[scope]]
 area = "taichung"
 source_item = "municipal-78711a00459ebc18360f"

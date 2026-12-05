@@ -1,6 +1,7 @@
 schema_version = 1
 id = "plastic-laundry-basket"
-tags = ["container", "household-cleaning", "household-goods", "plastic", "plastic-housewares", "rigid-plastic-goods"]
+tags = ["container", "household-cleaning", "household-goods", "plastic-housewares", "rigid-plastic-goods"]
+materials = ["plastic"]
 
 [names]
 en = "Plastic laundry basket"

@@ -1,6 +1,7 @@
 schema_version = 1
 id = "business-card"
-tags = ["paper", "plain-paper", "printed-material", "stationery"]
+tags = ["plain-paper", "printed-material", "stationery"]
+materials = ["paper"]
 
 [names]
 en = "Paper business card"

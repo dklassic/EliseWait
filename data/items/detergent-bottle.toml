@@ -1,6 +1,7 @@
 schema_version = 1
 id = "detergent-bottle"
-tags = ["bottle", "container", "household-cleaning", "packaging", "plastic", "plastic-bottles", "rigid-packaging"]
+tags = ["bottle", "container", "household-cleaning", "packaging", "plastic-bottles", "rigid-packaging"]
+materials = ["plastic"]
 
 [names]
 en = "Laundry detergent bottle"

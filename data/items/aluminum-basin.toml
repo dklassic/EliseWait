@@ -1,6 +1,7 @@
 schema_version = 1
 id = "aluminum-basin"
-tags = ["container", "household-goods", "metal", "metal-wares"]
+tags = ["container", "household-goods", "metal-wares"]
+materials = ["metal"]
 
 [names]
 en = "Aluminum basin"

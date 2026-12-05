@@ -1,6 +1,7 @@
 schema_version = 1
 id = "curtain"
-tags = ["home-furnishing", "household-goods", "household-textiles", "textile"]
+tags = ["home-furnishing", "household-goods", "household-textiles"]
+materials = ["textile"]
 
 [names]
 en = "Fabric curtain"

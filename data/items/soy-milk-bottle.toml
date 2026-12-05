@@ -1,6 +1,7 @@
 schema_version = 1
 id = "soy-milk-bottle"
-tags = ["bottle", "container", "drink-container", "food-packaging", "packaging", "plastic", "plastic-bottles", "rigid-packaging"]
+tags = ["bottle", "container", "drink-container", "food-packaging", "packaging", "plastic-bottles", "rigid-packaging"]
+materials = ["plastic"]
 
 [names]
 en = "Plastic soy milk bottle"

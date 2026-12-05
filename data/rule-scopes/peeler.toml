@@ -1,6 +1,3 @@
-[facts]
-municipal-67bff62eb955de53cf62 = ["family:peeler", "part:whole"]
-
 [[scope]]
 area = "changhua"
 source_item = "ntpc-grater-or-vegetable-peeler"

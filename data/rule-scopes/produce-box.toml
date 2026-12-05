@@ -1,6 +1,3 @@
-[facts]
-municipal-0f7a91fa360523ea2024 = ["family:produce-box", "material:plastic", "part:whole"]
-
 [[scope]]
 area = "pingtung"
 source_item = "municipal-a27b9b758fbae0306a17"

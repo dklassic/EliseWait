@@ -1,6 +1,3 @@
-[facts]
-municipal-45ab2d15ae7cdf191956 = ["family:gas-stove", "material:stainless-steel", "part:whole"]
-
 [[scope]]
 area = "new-taipei"
 source_item = "ntpc-gas-stove"

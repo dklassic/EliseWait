@@ -1,6 +1,3 @@
-[facts]
-municipal-3d4c47bc7cbc6f4a7ed1 = ["family:tire", "part:outer"]
-
 [[scope]]
 area = "taipei"
 source_item = "municipal-1e046651c5063ab4c348"

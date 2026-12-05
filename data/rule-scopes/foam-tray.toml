@@ -1,6 +1,3 @@
-[facts]
-municipal-c7f7349e7f6ddebad6aa = ["condition:clean", "family:foam-tray", "material:expanded-polystyrene"]
-
 [[scope]]
 area = "changhua"
 source_item = "municipal-c4e399091f3cd732a088"

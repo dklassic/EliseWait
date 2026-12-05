@@ -1,6 +1,7 @@
 schema_version = 1
 id = "snack-wrapper"
-tags = ["film", "flexible-packaging", "foil-lined-bags", "food-packaging", "packaging", "plastic"]
+tags = ["film", "flexible-packaging", "foil-lined-bags", "food-packaging", "packaging"]
+materials = ["plastic"]
 
 [names]
 en = "Foil-lined snack wrapper"

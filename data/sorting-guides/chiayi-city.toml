@@ -340,7 +340,8 @@ guidance = { zh-Hant-TW = "市府分類問答將瓷器、美耐皿列為一般�
 source_url = "https://www.gpes.cy.edu.tw/uploads/1569829153385ZTyBmXKM.pdf"
 stream = "general"
 listed_items = ["melamine-tableware"]
-match_tags = ["ceramic"]
+match_materials = ["ceramic"]
+material_excludes_tags = ["building-material"]
 
 [[choice]]
 id = "light-rainwear"

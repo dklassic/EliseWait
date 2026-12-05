@@ -1,6 +1,7 @@
 schema_version = 1
 id = "umbrella-frame"
-tags = ["components", "household-goods", "metal", "metal-part"]
+tags = ["components", "household-goods", "metal-part"]
+materials = ["metal"]
 
 [names]
 en = "Metal umbrella frame"

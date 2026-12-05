@@ -125,7 +125,7 @@ fn shared_bindings(reg: &Registry, shared: &SearchIndex) -> Result<authored::Gui
     }
     let mut imported = BTreeSet::new();
     for item in shared.items() {
-        tags.check(&item.tags).with_context(|| item.id.clone())?;
+        tags.check_item(item).with_context(|| item.id.clone())?;
         if curated.item(&item.id).is_none() {
             imported.insert(item.id.clone());
         }

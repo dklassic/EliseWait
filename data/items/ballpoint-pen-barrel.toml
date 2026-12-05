@@ -1,6 +1,7 @@
 schema_version = 1
 id = "ballpoint-pen-barrel"
-tags = ["components", "household-goods", "plastic", "rigid-plastic-goods", "stationery"]
+tags = ["components", "household-goods", "rigid-plastic-goods", "stationery"]
+materials = ["plastic"]
 
 [names]
 en = "Plastic ballpoint pen barrel"

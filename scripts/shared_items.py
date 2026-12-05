@@ -46,14 +46,20 @@ def combine_names(target, source, include_aliases):
         item_aliases(target, lang, [n for n in terms if 0 < len(search_key(n)) <= 160])
 
 
-def item_tags(item, categories, review):
-    # Category matches only describe the object. The city’s stream, exclusions
-    # and truck, shop or booking instructions are never inputs to the tagger.
-    reviewed = review.get("tags", {}).get(item["names"][LANG])
-    if reviewed:
-        return reviewed
-    broad = {t for c in categories for t in review.get("category_tags", {}).get(c, [])}
-    return sorted(broad) or ["directory-item"]
+def item_characteristics(item, categories, review):
+    # A reviewed headword overrides the category for both dimensions, including an explicitly empty one.
+    name = item["names"][LANG]
+    if name in review.get("tags", {}) or name in review.get("materials", {}):
+        tags = review.get("tags", {}).get(name, [])
+        materials = review.get("materials", {}).get(name, [])
+    else:
+        tags = sorted({t for c in categories for t in review.get("category_tags", {}).get(c, [])})
+        # A category can classify the handoff, packaging or contents. Only assign
+        # a material when a reviewed item or physical form identifies it.
+        materials = []
+    item["tags"] = tags if tags or materials else ["directory-item"]
+    if materials:
+        item["materials"] = materials
 
 
 def project_examples(overlay, source_rows, items, member_review, redirects, covered, english, split_sources, specific):
@@ -203,6 +209,8 @@ def build_shared_items(root, base_items, overlays, splits=None):
             raise ValueError(f"Unrelated split member ID already in use: {ident}")
         # A later city edition can independently list a previously split object.
         child["tags"] = sorted(set(child.get("tags", [])) | set(entry["tags"]))
+        if entry.get("materials"):
+            child["materials"] = sorted(set(child.get("materials", [])) | set(entry["materials"]))
         old_names = child["names"]
         child["names"] = dict(entry["names"])
         for lang in (LANG, "en"):
@@ -317,8 +325,8 @@ def build_shared_items(root, base_items, overlays, splits=None):
                                                 if search_key(alias) not in excluded]
 
     for ident, obj in items.items():
-        if not obj.get("tags"):
-            obj["tags"] = item_tags(obj, categories[ident], tag_review)
+        if not obj.get("tags") and not obj.get("materials"):
+            item_characteristics(obj, categories[ident], tag_review)
     for area in areas:
         # Local group search entries remain available for old URLs and the
         # source directory. Global entries always use the same spelling/tags.

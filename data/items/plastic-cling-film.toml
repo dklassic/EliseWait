@@ -1,6 +1,7 @@
 schema_version = 1
 id = "plastic-cling-film"
-tags = ["film", "flexible-packaging", "food-packaging", "packaging", "plastic", "plastic-sheet-film"]
+tags = ["film", "flexible-packaging", "food-packaging", "packaging", "plastic-sheet-film"]
+materials = ["plastic"]
 
 [names]
 en = "Plastic cling film"

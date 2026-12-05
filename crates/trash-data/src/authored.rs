@@ -29,13 +29,42 @@ fn tomls(dir: &Path) -> Result<Vec<PathBuf>> {
 #[serde(deny_unknown_fields)]
 pub struct TagCatalog {
     tags: BTreeMap<String, Localized<String>>,
+    materials: BTreeMap<String, Localized<String>>,
+    component_labels: BTreeMap<String, Localized<String>>,
+    material_parents: BTreeMap<String, String>,
 }
 
 impl TagCatalog {
     pub fn load() -> Result<Self> {
         let catalog: Self = read(Path::new("data/item-tags.toml"))?;
         ensure!(!catalog.tags.is_empty(), "empty item tag vocabulary");
-        for (tag, label) in &catalog.tags {
+        ensure!(
+            catalog
+                .materials
+                .keys()
+                .all(|key| !catalog.tags.contains_key(key)),
+            "overlapping material and tag IDs"
+        );
+        for key in catalog.material_parents.keys() {
+            let mut parents = BTreeSet::new();
+            let mut current = key;
+            loop {
+                ensure!(
+                    catalog.materials.contains_key(current) && parents.insert(current),
+                    "invalid material hierarchy at {key}"
+                );
+                let Some(parent) = catalog.material_parents.get(current) else {
+                    break;
+                };
+                current = parent;
+            }
+        }
+        for (tag, label) in catalog
+            .tags
+            .iter()
+            .chain(&catalog.materials)
+            .chain(&catalog.component_labels)
+        {
             ensure!(
                 slug(tag) && !label.en.trim().is_empty() && !label.zh.trim().is_empty(),
                 "invalid tag or missing translation for {tag}"
@@ -44,11 +73,33 @@ impl TagCatalog {
         Ok(catalog)
     }
 
+    pub fn check_item(&self, item: &Item) -> Result<()> {
+        ensure!(
+            item.tags.iter().all(|id| self.tags.contains_key(id)),
+            "unknown item tag"
+        );
+        ensure!(
+            item.materials
+                .iter()
+                .all(|id| self.materials.contains_key(id)),
+            "unknown item material"
+        );
+        // A form can be known only by its name or the material of one component.
+        if item.tags.is_empty() && item.materials.is_empty() {
+            return Ok(());
+        }
+        let topics: Vec<_> = item.tags.iter().chain(&item.materials).cloned().collect();
+        self.check(&topics)
+    }
+
     pub fn check(&self, tags: &[String]) -> Result<()> {
         ensure!(!tags.is_empty(), "expected at least one tag");
         let mut seen = BTreeSet::new();
         for tag in tags {
-            ensure!(self.tags.contains_key(tag), "unknown tag {tag}");
+            ensure!(
+                self.tags.contains_key(tag) || self.materials.contains_key(tag),
+                "unknown topic {tag}"
+            );
             ensure!(seen.insert(tag), "duplicate tag {tag}");
         }
         Ok(())
@@ -65,7 +116,7 @@ pub fn index(catalog: &TagCatalog) -> Result<SearchIndex> {
             p.display()
         );
         catalog
-            .check(&item.tags)
+            .check_item(&item)
             .with_context(|| p.display().to_string())?;
         items.push(item);
     }
@@ -149,6 +200,29 @@ fn validate_choices(guide: &SortingGuide, catalog: &TagCatalog) -> Result<()> {
                 .check(&choice.classification.match_tags)
                 .with_context(|| format!("matching tags for {id}"))?;
         }
+        ensure!(
+            choice
+                .classification
+                .match_materials
+                .iter()
+                .all(|id| catalog.materials.contains_key(id))
+                && choice
+                    .classification
+                    .match_tags
+                    .iter()
+                    .all(|id| catalog.tags.contains_key(id)),
+            "invalid material or tag predicate on {id}"
+        );
+        ensure!(
+            choice
+                .classification
+                .material_excludes_tags
+                .iter()
+                .all(|id| catalog.tags.contains_key(id))
+                && (choice.classification.material_excludes_tags.is_empty()
+                    || !choice.classification.match_materials.is_empty()),
+            "invalid exclusion on material predicate {id}"
+        );
         choice
             .classification
             .validate(choice.guidance.is_some() && !parents.contains(id))
@@ -298,7 +372,9 @@ pub fn validate_rules(
                 .check(&rule.tags)
                 .with_context(|| format!("tags for {} in {}", rule.item, set.area))?;
             ensure!(
-                rule.tags.iter().all(|tag| item.tags.contains(tag)),
+                rule.tags
+                    .iter()
+                    .all(|tag| item.tags.contains(tag) || item.materials.contains(tag)),
                 "rule tags must describe {} in {}",
                 rule.item,
                 set.area

@@ -623,7 +623,8 @@ source_url = "https://oaout.moenv.gov.tw/Law/LawContent.aspx?id=GL006478"
 
 [[choice]]
 id = "national-composite"
-match_tags = ["silicone"]
+match_materials = ["silicone"]
+material_excludes_tags = ["building-material", "vehicle-equipment", "footwear"]
 tags = ["plastic", "components"]
 stream = "general"
 action_kind = "consult"

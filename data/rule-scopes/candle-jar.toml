@@ -1,6 +1,3 @@
-[facts]
-municipal-9fc29e56802f5130136e = ["condition:empty", "family:candle-jar", "material:glass"]
-
 [[scope]]
 area = "new-taipei"
 source_item = "glass-candle-jar"

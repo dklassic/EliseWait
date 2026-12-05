@@ -329,7 +329,9 @@ condition_names = { zh-Hant-TW = "單一可回收塑膠", en = "One listed resin
 
 [[choice]]
 id = "mixed-material"
-match_tags = ["foil-lined-bags", "silicone"]
+match_tags = ["foil-lined-bags"]
+match_materials = ["silicone"]
+material_excludes_tags = ["building-material", "vehicle-equipment", "footwear"]
 tags = ["plastic", "flexible-packaging", "components", "clothing"]
 parent = "other-plastic"
 label = { zh-Hant-TW = "多層複合、橡膠及塗層用品", en = "Multilayer, rubber or coated articles" }

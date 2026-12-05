@@ -25,7 +25,7 @@ impl Dictionary {
         enabled: bool,
     ) -> Result<String, JsError> {
         let rows: Vec<_> = self.0.search_with_phonetics(query, limit.min(100), enabled).into_iter().map(|hit| {
-            serde_json::json!({"id": hit.item_id, "suggestion": hit.kind.is_suggestion(), "term": hit.matched_term})
+            serde_json::json!({"id": hit.item_id, "match_rank": hit.kind as u8, "suggestion": hit.kind.is_suggestion(), "term": hit.matched_term})
         }).collect();
         Ok(serde_json::to_string(&rows)?)
     }

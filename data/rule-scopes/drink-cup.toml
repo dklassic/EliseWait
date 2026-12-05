@@ -1,8 +1,3 @@
-[facts]
-municipal-6a0be289fccc99ceea8a = ["family:drink-cup", "part:whole"]
-paper-cup = ["family:drink-cup", "material:paper", "part:whole"]
-plastic-drink-cup = ["family:drink-cup", "material:plastic", "part:whole"]
-
 [[scope]]
 area = "taichung"
 source_item = "municipal-6a0be289fccc99ceea8a"

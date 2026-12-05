@@ -231,7 +231,9 @@ guidance = { zh-Hant-TW = "魚缸、安全玻璃與陶瓷屬不可回收物。�
 source_url = "https://recycle.ksepb.kcg.gov.tw/Announcement/bulletin?PageType=1&SiteDirectory=recycle&id=644b2e74-cb2d-47b6-974f-830f04bf2143"
 stream = "general"
 listed_items = ["glass-aquarium"]
-match_tags = ["ceramic", "glass-mirrors", "tempered-glass"]
+match_tags = ["glass-mirrors", "tempered-glass"]
+match_materials = ["ceramic"]
+material_excludes_tags = ["building-material"]
 action_kind = "consult"
 items = ["municipal-91afae6725247ba58b82", "municipal-995b6f5d1cdd2daa8a91", "municipal-3da19765e6461c981bd2", "municipal-db35f8b0e9a1afc363c4", "municipal-06c120ff1518a4d0e731", "municipal-e9bab15f9749144dccbc"]
 
@@ -277,7 +279,7 @@ guidance = { zh-Hant-TW = "市回收表排除雨衣、雨鞋、保鮮膜、膠�
 source_url = "https://recycle.ksepb.kcg.gov.tw/StaticPage/table?SiteDirectory=recycle"
 stream = "general"
 listed_items = ["raincoat", "rain-boots", "plastic-cling-film", "packing-tape"]
-match_tags = ["rubber"]
+match_materials = ["rubber"]
 items = ["plastic-cup-sealing-film"]
 
 [[choice]]

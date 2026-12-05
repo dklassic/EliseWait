@@ -1,6 +1,3 @@
-[facts]
-ntpc-baseball-or-softball-glove = ["construction:ball-glove", "family:glove", "part:whole"]
-
 [[scope]]
 area = "taichung"
 source_item = "ntpc-gloves"

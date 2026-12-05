@@ -1,6 +1,7 @@
 schema_version = 1
 id = "disposable-paper-plate"
-tags = ["container", "food-packaging", "packaging", "paper", "paper-tableware", "tableware"]
+tags = ["container", "food-packaging", "packaging", "paper-tableware", "tableware"]
+materials = ["paper"]
 
 [names]
 en = "Disposable paper plate"

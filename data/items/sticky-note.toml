@@ -1,6 +1,7 @@
 schema_version = 1
 id = "sticky-note"
-tags = ["adhesive", "paper", "plain-paper", "stationery"]
+tags = ["adhesive", "plain-paper", "stationery"]
+materials = ["paper"]
 
 [names]
 en = "Paper sticky note"

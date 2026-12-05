@@ -1,10 +1,5 @@
 # Physical facts attach to stable identities. The unqualified headword has
 # no intrinsic material; its publisher's metal category describes that row.
-[facts]
-ntpc-handcart = ["family:handcart", "part:whole"]
-municipal-850aa6f0a0838b843bca = ["family:handcart", "part:whole", "material:metal", "material:iron"]
-ntpc-handcart-tire = ["family:handcart", "part:tire"]
-
 [[scope]]
 area = "new-taipei"
 source_item = "ntpc-handcart"

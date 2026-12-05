@@ -1,6 +1,3 @@
-[facts]
-municipal-fcdc944429160da9b661 = ["condition:broken", "family:fluorescent-bulb"]
-
 [[scope]]
 area = "kinmen"
 source_item = "municipal-aa4dc3218ddab53d7086"

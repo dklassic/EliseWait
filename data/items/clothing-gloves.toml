@@ -1,6 +1,7 @@
 schema_version = 1
 id = "clothing-gloves"
-tags = ["clothing", "textile"]
+tags = ["clothing"]
+materials = ["textile"]
 
 [names]
 en = "Cloth gloves"

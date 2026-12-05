@@ -1,0 +1,2056 @@
+# An object collects forms for navigation. Each form retains its own names and municipal evidence.
+
+[objects.acrylic-stock]
+names = { en = "Acrylic stock", zh-Hant-TW = "壓克力板" }
+forms = [
+  "municipal-2f382602c8dfa755a691", # Clear pure acrylic (Clear and single-material)
+  "municipal-795b8ed84320cff5fe8c", # Coated acrylic
+  "municipal-d3b99086db6bf56ad82c", # Acrylic
+]
+
+[objects.aquarium-tank]
+names = { en = "Aquarium tank", zh-Hant-TW = "魚缸" }
+forms = [
+  "glass-aquarium", # Glass aquarium
+  "municipal-91afae6725247ba58b82", # Aquarium made of ordinary glass (Ordinary non-tempered glass)
+  "municipal-995b6f5d1cdd2daa8a91", # Tempered-glass aquarium (Tempered-glass aquarium)
+]
+
+[objects.baby-feeding-bottle]
+names = { en = "Baby feeding bottle", zh-Hant-TW = "奶瓶" }
+forms = [
+  "glass-baby-bottle", # Glass baby bottle
+  "ntpc-plastic-baby-feeding-bottle", # Plastic baby feeding bottle
+]
+
+[objects.barbecue-grate-or-rack]
+names = { en = "Barbecue grate or rack", zh-Hant-TW = "烤肉架與烤網" }
+forms = [
+  "barbecue-grate", # Metal barbecue grate
+  "municipal-c5a54bb410718beed15e", # Steel barbecue rack
+]
+
+[objects.barbecue-tongs]
+names = { en = "Barbecue tongs", zh-Hant-TW = "烤肉夾" }
+forms = [
+  "municipal-4ae2bb8b552c7b2859ea", # Barbecue tongs
+  "municipal-9f13633c250a1df08f8d", # Steel barbecue tongs
+]
+
+[objects.metal-can]
+names = { en = "Metal can", zh-Hant-TW = "金屬罐" }
+forms = [
+  "municipal-7d25095141706c1910e7", # Metal can
+  "ntpc-steel-can", # Steel can
+]
+
+[objects.baseball-bat]
+names = { en = "Baseball bat", zh-Hant-TW = "棒球棒" }
+forms = [
+  "ntpc-aluminum-baseball-bat", # Aluminum baseball bat
+  "ntpc-wooden-baseball-bat", # Wooden baseball bat
+]
+
+[objects.basket]
+names = { en = "Basket", zh-Hant-TW = "籃子" }
+forms = [
+  "municipal-44c078181b2138fcdff6", # Plastic vegetable baskets
+  "municipal-6d330748267d28c5989f", # Rigid plastic basket
+  "municipal-90974f725cfa3974c946", # Metal vegetable baskets
+  "ntpc-bamboo-basket", # Bamboo basket
+  "ntpc-plastic-basket", # Plastic basket
+  "plastic-laundry-basket", # Plastic laundry basket
+]
+
+[objects.bathroom-brush]
+names = { en = "Bathroom brush", zh-Hant-TW = "浴廁刷" }
+forms = [
+  "municipal-846e685258d9f324d7ba", # Metal-handled bathroom brush
+  "municipal-bed1011b091d428828e2", # Plastic-handled bathroom brush
+]
+
+[objects.bathtub]
+names = { en = "Bathtub", zh-Hant-TW = "浴缸" }
+forms = [
+  "ntpc-bathtub", # Bathtub
+  "ntpc-folding-bathtub", # Folding bathtub
+  "ntpc-plastic-baby-bathtub", # Plastic baby bathtub
+  "ntpc-wooden-soaking-tub", # Wooden soaking tub
+]
+
+[objects.bed-frame]
+names = { en = "Bed frame", zh-Hant-TW = "床架" }
+forms = [
+  "ntpc-metal-bed-frame", # Metal bed frame
+  "ntpc-wooden-bed-frame", # Wooden bed frame
+]
+
+[objects.beverage-bottle]
+names = { en = "Beverage bottle", zh-Hant-TW = "飲料瓶" }
+forms = [
+  "municipal-26df01338337b0e50c9a", # Plastic beverage bottle
+  "municipal-96b84de774474b8aff08", # Glass beverage bottles
+  "municipal-bb4d1080e0cd5fdccddd", # Plastic drink bottles
+  "pet-bottle", # PET bottle
+]
+
+[objects.beverage-can]
+names = { en = "Beverage can", zh-Hant-TW = "飲料罐" }
+forms = [
+  "aluminum-can", # Aluminum drink can
+  "municipal-1abbc36654e7c4343f0a", # Steel beverage cans
+  "municipal-bd56ab3939997a23bde0", # Aluminum soda can
+  "municipal-dd14e2dd0f7b741f69b8", # Steel coffee cans
+  "municipal-df7126b44849edd52634", # Aluminum beer can
+]
+
+[objects.bleach-bottle]
+names = { en = "Bleach bottle", zh-Hant-TW = "漂白水容器" }
+forms = [
+  "bleach-bottle", # Plastic bleach bottle
+  "municipal-3b88fd73073a33145e32", # Polyethylene bleach containers
+]
+
+[objects.bottle]
+names = { en = "Bottle", zh-Hant-TW = "瓶子" }
+forms = [
+  "glass-bottle", # Glass bottle
+  "municipal-28ae3708132f7ef9a358", # Plastic bottle
+  "municipal-633c5f28a866618d7543", # Intact glass bottle
+  "municipal-b3958b7d7d3f504141b0", # Broken glass bottle
+]
+
+[objects.bottle-cap]
+names = { en = "Bottle cap", zh-Hant-TW = "瓶蓋" }
+forms = [
+  "bottle-cap", # Plastic bottle cap
+  "municipal-78711a00459ebc18360f", # bottle cap
+]
+
+[objects.broom]
+names = { en = "Broom", zh-Hant-TW = "掃把" }
+forms = [
+  "municipal-0c0df4f8ce753478073a", # Wooden-handled broom
+  "municipal-81277225383324ef9522", # Plastic-handled broom
+  "municipal-9199841473acfbf541e2", # Bamboo-handled broom
+  "municipal-ce13c4c851e8cdf8f5e8", # Broom
+  "municipal-ff02eee07c799a087ec0", # Metal-handled broom
+]
+
+[objects.bubble-wrap]
+names = { en = "Bubble wrap", zh-Hant-TW = "氣泡布" }
+forms = [
+  "bubble-wrap", # Bubble wrap
+  "municipal-60de0a2755016f048e68", # Clear plastic packaging bubble wrap
+]
+
+[objects.bucket]
+names = { en = "Bucket", zh-Hant-TW = "桶子" }
+forms = [
+  "municipal-64a56f7fd04a857dae63", # Paper popcorn bucket
+  "municipal-dc7c4645546aea2811bb", # Paper fried chicken bucket
+  "plastic-bucket", # Plastic bucket
+]
+
+[objects.cabinet]
+names = { en = "Cabinet", zh-Hant-TW = "櫃子" }
+forms = [
+  "cabinet", # Large cabinet
+  "municipal-852bd9ebe929eab4ad9f", # Plastic file cabinet
+  "municipal-8fe7fa38b454ca569a7c", # Fitted cabinet
+  "municipal-a3a00c05aeefe1b58f6e", # Cabinets
+  "municipal-eee70009b7e63f940692", # Wall cabinet
+  "ntpc-steel-cabinet", # Steel cabinet
+]
+
+[objects.cage]
+names = { en = "Cage", zh-Hant-TW = "籠子" }
+forms = [
+  "ntpc-metal-pet-cage", # Metal pet cage
+  "ntpc-plastic-pet-cage", # Plastic pet cage
+  "municipal-5048de66801acd8369d2", # Steel cage
+]
+
+[objects.cake-box]
+names = { en = "Cake box", zh-Hant-TW = "糕點盒" }
+forms = [
+  "municipal-29aa54c63b2d96b0ecdc", # Paper pastry box
+  "municipal-2ef2797debc6c8e0b52b", # Cake box
+  "municipal-2fc4a781f0a4f2a729cc", # Clean clear cake box
+  "municipal-b00dac8f6adfb3fb35b4", # Clean foam cake box
+  "ntpc-polystyrene-cake-box", # Polystyrene cake box
+]
+
+[objects.calendar]
+names = { en = "Calendar", zh-Hant-TW = "月曆" }
+forms = [
+  "municipal-9f7d66de5379fe498666", # Calendar
+  "paper-calendar", # Paper calendar
+]
+
+[objects.chair]
+names = { en = "Chair", zh-Hant-TW = "椅子" }
+forms = [
+  "municipal-1266cc545f272ac38254", # Steel chair
+  "municipal-40522e723077710156c8", # Marble chair
+  "municipal-4b4104aaf06a27dc9ac1", # Dining chair
+  "municipal-6ceb5e77e6f01c563bb2", # Rattan chair
+  "municipal-732f1981d79d9607f029", # Camping chair
+  "municipal-73d3fc2877384e374068", # Folding chair
+  "municipal-c0d833f895202123807f", # Folding floor chair
+  "municipal-c164b6ac60683a2d3fb8", # Lounge chair
+  "municipal-cc51b3ffcaa91ecaa540", # Wooden chair
+  "municipal-e57f49ca9c8120c9001b", # Chair
+  "municipal-f0ef0cfa4df379e94981", # Study chair
+  "ntpc-bath-or-commode-chair", # Bath chair
+  "ntpc-plastic-chair", # Plastic chair
+  "ntpc-rocking-chair", # Rocking chair
+  "office-chair", # Office chair
+]
+
+[objects.chopsticks]
+names = { en = "Chopsticks", zh-Hant-TW = "筷子" }
+forms = [
+  "disposable-chopsticks", # Disposable bamboo chopsticks
+  "municipal-220f6617ef66729d484e", # Disposable chopsticks
+  "municipal-399893f69b9b91c914e0", # chopsticks
+  "municipal-7ce8b871408ac857d9e6", # Wooden chopstick
+  "municipal-a3e75b79ae6bed1feddd", # Steel chopsticks
+  "municipal-e38e3e0b986b685a4129", # Bamboo chopstick
+  "ntpc-polypropylene-chopsticks", # Polypropylene chopsticks
+]
+
+[objects.clothes-hanger]
+names = { en = "Clothes hanger", zh-Hant-TW = "衣架" }
+forms = [
+  "metal-hanger", # Metal clothes hanger
+  "plastic-clothes-hanger", # Plastic clothes hanger
+]
+
+[objects.clothes-peg]
+names = { en = "Clothes peg", zh-Hant-TW = "曬衣夾" }
+forms = [
+  "ntpc-clothes-peg", # Clothes peg
+  "ntpc-metal-clothes-pegs", # Metal clothes peg
+]
+
+[objects.coffee-capsule]
+names = { en = "Coffee capsule", zh-Hant-TW = "咖啡膠囊" }
+forms = [
+  "ntpc-aluminum-coffee-capsule", # Aluminum coffee capsule
+  "ntpc-plastic-coffee-capsule", # Plastic coffee capsule
+]
+
+[objects.coffee-filter]
+names = { en = "Coffee filter", zh-Hant-TW = "咖啡濾器" }
+forms = [
+  "ntpc-clean-coffee-filter-paper", # Clean coffee filter paper
+  "ntpc-stainless-steel-coffee-filter", # Stainless steel coffee filter
+]
+
+[objects.wrapping-film]
+names = { en = "Wrapping film", zh-Hant-TW = "包裝薄膜" }
+forms = [
+  "municipal-003a3842e76117fd4c2c", # Plastic sealing film
+  "municipal-18ed449f73441b5a0caa", # Discarded plastic film (black or clear)
+  "municipal-b3e5eb3b8b340a37297e", # Stretch wrap for packaging
+  "ntpc-plastic-film", # Plastic film
+  "plastic-cling-film", # Plastic cling film
+]
+
+[objects.plastic-packaging-container]
+names = { en = "Plastic packaging container", zh-Hant-TW = "塑膠容器" }
+forms = [
+  "municipal-1615dbc1c3b0a9463534", # No. 2 HDPE plastic containers
+  "municipal-19968acd16c8f2b9f6eb", # No. 1 PET plastic containers
+  "municipal-36d9b9bab7fe0b5a9e2a", # No. 4 LDPE plastic containers
+  "municipal-7f349812dc28551d06ce", # No. 7 other plastic containers
+  "municipal-a10368b7c0aa2c9139ef", # No. 6 PS plastic containers
+  "municipal-df1b50a2b511ffd5366a", # No. 3 PVC plastic containers
+  "municipal-f0f45faac2fcad42cd43", # No. 5 PP plastic containers
+]
+
+[objects.cooking-oil-bottle]
+names = { en = "Cooking oil bottle", zh-Hant-TW = "食用油瓶" }
+forms = [
+  "glass-oil-bottle", # Glass cooking oil bottle
+  "plastic-oil-bottle", # Plastic cooking oil bottle
+]
+
+[objects.cooking-pot]
+names = { en = "Cooking pot", zh-Hant-TW = "鍋子" }
+forms = [
+  "aluminum-pot", # Aluminum pot
+  "copper-pot", # Copper pot
+  "glass-cooking-pot", # Glass cooking pot
+  "ntpc-aluminum-yukihira-saucepan", # Aluminum yukihira saucepan
+  "ntpc-earthenware-or-clay-pot", # Earthenware pot
+  "ntpc-iron-cooking-pot", # Iron cooking pot
+  "stainless-steel-pot", # Stainless-steel pot
+]
+
+[objects.cup-lid]
+names = { en = "Cup lid", zh-Hant-TW = "杯蓋" }
+forms = [
+  "municipal-d2b99a688569e13c27ec", # Plastic cup lid
+  "ntpc-silicone-cup-lid", # Silicone cup lid
+]
+
+[objects.cup-sleeve]
+names = { en = "Cup sleeve", zh-Hant-TW = "杯套" }
+forms = [
+  "municipal-5d4f0d7dc8e9f0c81179", # Drink cup sleeves
+  "ntpc-paper-drink-cup-sleeve", # Paper drink cup sleeve
+]
+
+[objects.curtain]
+names = { en = "Curtain", zh-Hant-TW = "簾子" }
+forms = [
+  "curtain", # Fabric curtain
+  "municipal-48080bb4ea95ce1fed46", # Door curtain
+  "municipal-a6cbc0b6a79b65306ebe", # Window curtain
+  "ntpc-shower-curtain", # Shower curtain
+]
+
+[objects.cutting-board]
+names = { en = "Cutting board", zh-Hant-TW = "砧板" }
+forms = [
+  "municipal-0629b50b56bde0916888", # Wooden cutting board
+  "municipal-0b4ea1a771a2b983b5ae", # Rubber cutting board
+  "ntpc-plastic-cutting-board", # Plastic cutting board
+]
+
+[objects.door]
+names = { en = "Door", zh-Hant-TW = "門" }
+forms = [
+  "municipal-84475c8e2366a782ebf0", # Aluminum door
+  "municipal-a79901f156b2a266e243", # Steel door
+  "municipal-ade36496063983bfd134", # Room doors
+  "ntpc-door-panel", # Door panel
+]
+
+[objects.drink-carton]
+names = { en = "Drink carton", zh-Hant-TW = "飲料紙盒" }
+forms = [
+  "drink-carton", # Drink carton
+  "ntpc-paper-drink-carton", # Paper drink carton
+]
+
+[objects.drinking-cup]
+chooser = "municipal-95f9e8e79208082d83e6"
+names = { en = "Drinking cup", zh-Hant-TW = "杯子" }
+forms = [
+  "municipal-138b0fadd4573c2622a9", # Lined paper cup
+  "municipal-2e9f8423442d41af512e", # Ceramic insulated cup
+  "municipal-51e25edb9bb7259f1b2b", # Glass drinking cup
+  "municipal-6a0be289fccc99ceea8a", # Drink cup
+  "municipal-95f9e8e79208082d83e6", # Cup
+  "municipal-bb6930934eae2810ab40", # Steel cup
+  "municipal-ceaba3e47c215d18bf75", # Polypropylene takeaway drink cup
+  "municipal-d49a4990b4b0299a3bc1", # Plastic ceremonial stem cup
+  "municipal-dda2452ee048547124ee", # Clear plastic beverage cup
+  "ntpc-ceramic-coffee-mug", # Ceramic coffee mug
+  "ntpc-collapsible-silicone-cup", # Collapsible silicone cup
+  "ntpc-plastic-drinking-cup", # Plastic drinking cup
+  "ntpc-polystyrene-cup", # Polystyrene cup
+  "paper-cup", # Paper cup
+  "plastic-drink-cup", # Plastic drink cup
+]
+
+[objects.drinking-straw]
+names = { en = "Drinking straw", zh-Hant-TW = "吸管" }
+forms = [
+  "municipal-0dcd65bbd804cd71edae", # Clean single-material plastic straw
+  "ntpc-drinking-straw", # Drinking straw
+  "ntpc-silicone-straw", # Silicone straw
+  "ntpc-sugarcane-fiber-straw", # Sugarcane-fiber straw
+  "plastic-straw", # Plastic straw
+]
+
+[objects.drum]
+names = { en = "Drum", zh-Hant-TW = "桶槽" }
+forms = [
+  "municipal-878c31690d0189c04656", # iron drum
+  "ntpc-empty-cooking-oil-drum", # Empty cooking oil drum
+  "ntpc-plastic-drum-for-chemicals-food-or-firefighting-foam-concentrate", # Plastic drum
+]
+
+[objects.dry-cabinet]
+names = { en = "Dry cabinet", zh-Hant-TW = "防潮箱" }
+forms = [
+  "ntpc-plastic-dry-box", # Plastic dry box
+  "ntpc-steel-dry-cabinet", # Steel dry cabinet
+]
+
+[objects.drying-pole]
+names = { en = "Drying pole", zh-Hant-TW = "曬衣桿" }
+forms = [
+  "ntpc-bamboo-drying-pole", # Bamboo drying pole
+  "ntpc-metal-clothes-drying-pole", # Metal clothes drying pole
+]
+
+[objects.drying-rack]
+names = { en = "Drying rack", zh-Hant-TW = "曬衣架" }
+forms = [
+  "ntpc-clothes-drying-rack", # Clothes drying rack
+  "ntpc-metal-clothes-drying-rack-or-rod", # Metal clothes drying rack
+]
+
+[objects.eating-bowl]
+chooser = "municipal-41bb76350c7ec2d811b5"
+names = { en = "Eating bowl", zh-Hant-TW = "碗" }
+forms = [
+  "municipal-19bd80d983f119cc5626", # foldable bowls
+  "municipal-21e916a0c52960c20d88", # Expanded polystyrene food bowl
+  "municipal-22a76193244ceb16b9ab", # Plastic bowl
+  "municipal-41bb76350c7ec2d811b5", # Bowl
+  "municipal-4cb8975663394f11a346", # Steel bowl
+  "municipal-6b065f06048fb61e7dea", # Pink disposable plastic bowl
+  "municipal-b355c7f38a50aa13d21a", # Ceramic bowl
+  "municipal-e1e584bb5c853047ac82", # Instant noodle bowl
+  "municipal-e491ed069b80d50998e9", # Glass bowl
+  "ntpc-paper-instant-noodle-bowl", # Paper instant noodle bowl
+  "ntpc-polystyrene-instant-noodle-bowl", # Polystyrene instant noodle bowl
+  "paper-bowl", # Paper bowl
+]
+
+[objects.eating-plate]
+chooser = "municipal-589383ffc2dbb38c8e20"
+names = { en = "Eating plate", zh-Hant-TW = "盤子" }
+forms = [
+  "disposable-paper-plate", # Disposable paper plate
+  "municipal-382a8076271ecbab29aa", # Melamine plate
+  "municipal-413b964c8201d2df360c", # Clean paper cake plate
+  "municipal-5637d9350c621633adb9", # Expanded polystyrene food plate
+  "municipal-589383ffc2dbb38c8e20", # Plate
+  "municipal-88f8d61fd021e7de26c1", # Ceramic plate
+  "municipal-b30de5ffe9478dfb1ec0", # Pink disposable plastic plate
+  "municipal-c7f7349e7f6ddebad6aa", # Clean foam plate
+  "municipal-cc979bd3ffec5b604001", # Glass plate
+  "ntpc-plastic-plate", # Plastic plate
+]
+
+[objects.egg-carton]
+names = { en = "Egg carton", zh-Hant-TW = "蛋盒" }
+forms = [
+  "municipal-1307d9b76e1ea00c48ef", # Molded pulp egg carton
+  "plastic-egg-carton", # Plastic egg carton
+]
+
+[objects.electrical-wire]
+names = { en = "Electrical wire", zh-Hant-TW = "電線" }
+forms = [
+  "municipal-95c50e2aaf92c2f77916", # Scrap electrical wire
+  "municipal-b280e259af1903d13231", # Bare copper wire
+  "municipal-feaca929998567663872", # Electrical wire
+  "ntpc-copper-core-electrical-wire", # Copper-core electrical wire
+  "ntpc-copper-electrical-wire", # Copper electrical wire
+]
+
+[objects.face-mask]
+names = { en = "Face mask", zh-Hant-TW = "口罩" }
+forms = [
+  "municipal-b12432de8ba7f7b689ec", # Disposable face mask
+  "municipal-c7543b3f83fa3eb86d0f", # Cloth face mask
+]
+
+[objects.fax-paper]
+names = { en = "Fax paper", zh-Hant-TW = "傳真紙" }
+forms = [
+  "municipal-042db41820d75a637815", # Plain fax paper
+  "thermal-fax-paper", # Thermal fax paper
+]
+
+[objects.fertilizer-container]
+names = { en = "Fertilizer container", zh-Hant-TW = "肥料容器" }
+forms = [
+  "municipal-18842220829f2df6ffa9", # Plastic fertilizer container
+  "municipal-84403108820e97858ef2", # Metal fertilizer container
+]
+
+[objects.flat-glazing]
+names = { en = "Flat glazing", zh-Hant-TW = "平板玻璃" }
+forms = [
+  "municipal-258bcd8f10041803a8bb", # Fire-resistant glass
+  "municipal-48d6febe87821f6a5218", # Shattered flat glass
+  "municipal-4e30101888aafddc8d38", # Tempered glass
+  "municipal-8ab1d58c79743bd4748f", # Flat glass
+  "municipal-97e10097f25fe05849dd", # Safety glass
+  "ntpc-heat-insulating-glass", # Heat-insulating glass
+]
+
+[objects.floor-brush]
+names = { en = "Floor brush", zh-Hant-TW = "地板刷" }
+forms = [
+  "municipal-9c4894523e801335b791", # Metal-handled floor brush
+  "municipal-dbfb2106b2fb27eeec1f", # Plastic-handled floor brush
+]
+
+[objects.flooring]
+names = { en = "Flooring", zh-Hant-TW = "地板材" }
+forms = [
+  "municipal-3bbf3a0e340f4bc78a21", # Stone plastic composite flooring
+  "municipal-54edade387cebea131f3", # Plastic flooring
+  "municipal-d13fc322c1798ab307a0", # Peel-and-stick flooring
+  "municipal-d8cc0ed8bb3ee87f3753", # Wood-look decking tile
+]
+
+[objects.flowerpot]
+names = { en = "Flowerpot", zh-Hant-TW = "花盆" }
+forms = [
+  "municipal-3179759b8baf05139517", # Porcelain flowerpot
+  "municipal-6200380a96cc3003b3bb", # Plastic flowerpots containing lime
+  "municipal-b4afd5ddca3fa9312087", # Green flowerpot
+  "municipal-e63f5ca74518581bf81b", # Earthenware flowerpot
+  "municipal-f5fdf87f282cc7b158e8", # Ceramic flowerpot
+  "plastic-flowerpot", # Plastic flowerpot
+]
+
+[objects.food-storage-bag]
+names = { en = "Food storage bag", zh-Hant-TW = "食物保鮮袋" }
+forms = [
+  "ntpc-pockeat-reusable-food-bag", # Pockeat reusable food bag
+  "ntpc-reusable-silicone-food-storage-bag", # Reusable silicone food storage bag
+]
+
+[objects.food-storage-container]
+names = { en = "Food storage container", zh-Hant-TW = "食物保鮮盒" }
+forms = [
+  "glass-food-container", # Glass food container
+  "ntpc-ceramic-food-storage-box", # Ceramic food storage box
+  "ntpc-silicone-food-container", # Silicone food container
+  "plastic-food-box", # Plastic food storage box
+  "steel-food-container", # Stainless-steel food container
+]
+
+[objects.food-tin-or-box]
+names = { en = "Food tin or box", zh-Hant-TW = "食品罐盒" }
+forms = [
+  "municipal-4cb5074681aec71fd331", # Metal food can
+  "municipal-513ebb7dca9018b43e4e", # Metal mooncake box
+  "municipal-f1bb8a64c991ca159371", # Plastic biscuit box
+  "municipal-f1d8afdae7474e3ca2ad", # Paper mooncake box
+  "steel-biscuit-tin", # Steel biscuit tin
+  "steel-food-can", # Steel food can
+]
+
+[objects.food-tray]
+names = { en = "Food tray", zh-Hant-TW = "食品托盤" }
+forms = [
+  "foam-food-tray", # Foam food tray
+  "municipal-3d52b130ba17049a2224", # Aluminum foil tray
+  "municipal-fd61872802c38fba9090", # Plastic food tray
+  "rigid-plastic-food-tray", # Rigid plastic food tray
+]
+
+[objects.fork]
+names = { en = "Fork", zh-Hant-TW = "叉子" }
+forms = [
+  "metal-fork", # Metal fork
+  "municipal-a4be583036b0cbc380e8", # Plastic forks
+  "municipal-c2d259d7c66746ff3b9d", # fork
+]
+
+[objects.frying-pan]
+names = { en = "Frying pan", zh-Hant-TW = "平底鍋" }
+forms = [
+  "cast-iron-pan", # Cast-iron pan
+  "nonstick-frying-pan", # Nonstick frying pan
+  "ntpc-frying-pan", # Frying pan
+]
+
+[objects.garment-bag]
+names = { en = "Garment bag", zh-Hant-TW = "衣物收納袋" }
+forms = [
+  "municipal-d5d5132ee0f7b65b7d37", # Dust cover bag
+  "municipal-dc6ae78020c53cbe4d3e", # Garment storage bag
+  "municipal-e9653be03f07da5c9e09", # Plastic dry-cleaning garment bag
+  "municipal-efb88b8fb7d6fe728492", # new clothes plastic packaging bag
+]
+
+[objects.gas-stove]
+names = { en = "Gas stove", zh-Hant-TW = "瓦斯爐" }
+forms = [
+  "municipal-45ab2d15ae7cdf191956", # Stainless steel gas stoves
+  "ntpc-gas-stove", # Gas stove
+]
+
+[objects.gift-box]
+names = { en = "Gift box", zh-Hant-TW = "禮盒" }
+forms = [
+  "municipal-5b9df0e86ef08be843c5", # Gift box that comes apart without glue
+  "municipal-9f736b10b51088c54f9d", # Paper confectionery gift box
+  "plain-paper-gift-box", # Uncoated paper gift box
+]
+
+[objects.glass-cleaning-brush]
+names = { en = "Glass-cleaning brush", zh-Hant-TW = "玻璃刷" }
+forms = [
+  "municipal-6502ebe9dc8d7740041e", # Metal-handled glass brush
+  "municipal-75e2bb10de4807c590de", # Plastic-handled glass brush
+]
+
+[objects.gloves]
+names = { en = "Gloves", zh-Hant-TW = "手套" }
+forms = [
+  "clothing-gloves", # Cloth gloves
+  "ntpc-gloves", # Gloves
+]
+
+[objects.handcart]
+names = { en = "Handcart", zh-Hant-TW = "手推車" }
+forms = [
+  "municipal-850aa6f0a0838b843bca", # Steel handcarts
+  "ntpc-handcart", # Handcart
+]
+
+[objects.hook]
+names = { en = "Hook", zh-Hant-TW = "掛鉤" }
+forms = [
+  "municipal-0cd0baf89cdb2872b9bc", # Iron hook
+  "plastic-hook", # Plastic hook
+]
+
+[objects.household-container]
+names = { en = "Household container", zh-Hant-TW = "容器" }
+forms = [
+  "municipal-67621ffc2f1e2d168a98", # Discarded glass container
+  "municipal-80533e3eb7ae91db6b2f", # Steel containers
+  "municipal-8ec6bd37b36622fcd229", # Aluminum containers
+  "municipal-98ad16cd240425e2aa17", # Biobased container
+  "municipal-c4d6a97527fe870b13ce", # Aluminum container
+  "municipal-d6f08ea67380173b0dff", # Glass packaging container
+  "municipal-e2db97202f5891de05dd", # Plastic container
+  "ntpc-ceramic-container", # Ceramic container
+  "ntpc-clear-plastic-tub-or-jar", # Clear plastic container
+  "ntpc-glass-container", # Glass container
+  "ntpc-paper-container", # Paper container
+]
+
+[objects.household-hose]
+names = { en = "Household hose", zh-Hant-TW = "軟管" }
+forms = [
+  "municipal-9f46a0a1d0ae17f1b9e4", # Household water hose
+  "ntpc-rubber-hose", # Rubber hose
+  "plastic-hose", # Plastic hose
+]
+
+[objects.hula-hoop]
+names = { en = "Hula hoop", zh-Hant-TW = "呼拉圈" }
+forms = [
+  "municipal-02d65e602ed48bcd26e6", # Wooden hula hoop
+  "municipal-8a7765fe7452c982fd5a", # Plastic hula hoop
+]
+
+[objects.ink-pad-housing]
+names = { en = "Ink pad housing", zh-Hant-TW = "印台" }
+forms = [
+  "municipal-44f4ca31a031ebaf2856", # Plastic stamp pad case
+  "ntpc-metal-ink-pad", # Metal ink pad
+]
+
+[objects.insulated-flask]
+names = { en = "Insulated flask", zh-Hant-TW = "保溫瓶" }
+forms = [
+  "municipal-350232db098098e8c21a", # Ceramic insulated bottle
+  "municipal-7387bc1ef91bd94ebe44", # Non-electric vacuum flask
+  "stainless-steel-flask", # Stainless steel vacuum flask
+]
+
+[objects.jacket]
+names = { en = "Jacket", zh-Hant-TW = "外套" }
+forms = [
+  "jacket", # Jacket
+  "municipal-1f1b5353aa2acac9f41f", # Leather jacket
+]
+
+[objects.jar]
+names = { en = "Jar", zh-Hant-TW = "廣口罐" }
+forms = [
+  "glass-candle-jar", # Glass candle jar
+  "glass-jar", # Glass jar
+  "municipal-9fc29e56802f5130136e", # Empty glass candle jars
+  "ntpc-plastic-candy-jar", # Plastic candy jar
+  "municipal-7343c8ab685bd3c7b5bc", # Broken glass jar
+]
+
+[objects.joss-paper-burner]
+names = { en = "Joss paper burner", zh-Hant-TW = "金爐" }
+forms = [
+  "municipal-6aa07b6858b9f8007d73", # Stainless steel joss paper burner
+  "ntpc-joss-paper-burner", # Joss paper burner
+]
+
+[objects.ladder]
+names = { en = "Ladder", zh-Hant-TW = "梯子" }
+forms = [
+  "ntpc-aluminum-ladder", # Aluminum ladder
+  "ntpc-wooden-ladder", # Wooden ladder
+]
+
+[objects.liquor-bottle]
+names = { en = "Liquor bottle", zh-Hant-TW = "酒瓶" }
+forms = [
+  "municipal-25f04b6fa409a1858fb0", # Glass liquor bottle
+  "municipal-2b02a77982605d3a9767", # Ceramic liquor bottle
+  "municipal-6adb7ffc50cd510884c1", # Rice wine bottle
+  "municipal-c0c2c6145a1cd0893c4c", # Intact rice wine bottle
+]
+
+[objects.packaging-net]
+names = { en = "Packaging net", zh-Hant-TW = "網袋與保護網" }
+forms = [
+  "fruit-foam-net", # Foam fruit net
+  "municipal-16b46428cc2523b905d5", # Protective fruit netting
+  "municipal-ed1ecb2d6f000148a1af", # Produce mesh bag
+  "ntpc-plastic-mesh-bag-or-sleeve", # Plastic mesh bag
+]
+
+[objects.lotion-or-skin-care-tube]
+names = { en = "Lotion or skin-care tube", zh-Hant-TW = "保養品軟管" }
+forms = [
+  "municipal-efc81ce8ead75daf477f", # Lotion squeeze tube
+  "ntpc-aluminum-tube-for-hand-or-foot-cream", # Aluminum skin cream tube
+]
+
+[objects.marker-barrel]
+names = { en = "Marker barrel", zh-Hant-TW = "麥克筆筆桿" }
+forms = [
+  "municipal-768771b46a0d2367178f", # Plastic marker barrel
+  "municipal-85e77beae98f2f462613", # Plastic dry-erase marker barrel
+  "ntpc-metal-marker-barrel", # Metal marker barrel
+]
+
+[objects.mat]
+names = { en = "Mat", zh-Hant-TW = "墊子" }
+forms = [
+  "foam-puzzle-mat", # Interlocking foam floor mat
+  "municipal-13732b5111d0fa7db2b5", # Floor mat
+  "municipal-3203b563df261159e6f7", # Mixed-material floor mat
+  "municipal-330e8c4900f803aed7a2", # Absorbent mats
+  "municipal-3ee842b0abf2cb096433", # Yoga mat
+  "municipal-419f942ed213a8be99f4", # Pet mat
+  "municipal-4c0826645485aee790a4", # Bamboo mat
+  "municipal-6b8086be72b65e99898e", # Interlocking polyurethane foam mat
+  "municipal-86a741ee4e9e67f39f19", # Flexible plastic mat
+  "municipal-8f77619e9cd97919cd9c", # Woven straw mat
+  "municipal-bd9bf5945adff41a5446", # Diatomaceous earth bath mat
+  "municipal-e9bab15f9749144dccbc", # Glass mat
+  "ntpc-desk-mat", # Desk mat
+  "ntpc-floor-mat", # Floor mat
+  "ntpc-non-slip-mat", # Non-slip mat
+  "ntpc-picnic-or-beach-mat", # Picnic mat
+]
+
+[objects.mattress]
+names = { en = "Mattress", zh-Hant-TW = "床墊" }
+forms = [
+  "mattress", # Mattress
+  "municipal-1ca222ab9fdec3a85e06", # Spring mattress (With metal springs)
+  "municipal-f167c802fc6d67ec97d5", # Springless or latex mattress (Springless or latex)
+]
+
+[objects.meal-box]
+chooser = "municipal-539be8a7f7198feb6fa1"
+names = { en = "Meal box", zh-Hant-TW = "餐盒" }
+forms = [
+  "municipal-1bcf28bdffa07f596809", # Lined paper food box
+  "municipal-37c312714aedbba46b39", # Plastic cold noodle box
+  "municipal-539be8a7f7198feb6fa1", # Meal box
+  "municipal-8619ed8e5c497b2867f4", # Paper hamburger box
+  "municipal-d183f9e8e2161107f2dd", # Plastic takeaway meal box
+  "ntpc-microwaveable-or-freezer-safe-plastic-meal-box", # Plastic meal box
+  "paper-lunch-box", # Paper lunch box
+  "wooden-lunch-box", # Wood-veneer lunch box
+  "municipal-28337056045727a18021", # Plastic salad box
+]
+
+[objects.milk-container]
+names = { en = "Milk container", zh-Hant-TW = "鮮乳容器" }
+forms = [
+  "milk-carton", # Paper milk carton
+  "municipal-0aed2ee0a359cc4b447c", # Glass milk bottle
+  "municipal-4e39e3aa713201a3beb1", # Foil-lined dairy carton
+  "plastic-milk-bottle", # Plastic milk bottle
+]
+
+[objects.mop]
+names = { en = "Mop", zh-Hant-TW = "拖把" }
+forms = [
+  "municipal-743872a04abe2d9b1da8", # Wooden-handled mop
+  "municipal-bbd560aa5e752a651e4b", # Bamboo-handled mop
+  "municipal-cad2c882543810e04883", # Metal-handled mop
+  "municipal-d5191d1da4b1f017f9e4", # Plastic-handled mop
+  "municipal-e6496838fd1eac32030a", # Mop
+]
+
+[objects.packaging-bag]
+names = { en = "Packaging bag", zh-Hant-TW = "包裝袋" }
+forms = [
+  "municipal-16e8c9c5457514f157df", # Soiled plastic bags
+  "municipal-218531cdf3dbe64f63be", # Clean plastic bag
+  "municipal-4bcee17fa749a71e193b", # Used plastic bags
+  "municipal-57fed55f94d609238109", # Food packaging bag
+  "municipal-8fabfb97364896c268c4", # Clean plastic bag (Clean, single material)
+  "municipal-c1caa1f6c49536144d84", # Greasy plastic bag
+  "municipal-d60909c8ca416ff67aff", # Soiled or multilayer bags (Soiled or mixed-material)
+  "municipal-e9d9636eb58e98fc005e", # Food packaging bags
+  "municipal-f657acfdcc1aa02bd790", # Single-material plastic bags
+  "ntpc-biodegradable-plastic-bag", # Biodegradable plastic bag
+  "ntpc-clean-clear-packaging-bag", # Clean clear packaging bag
+  "ntpc-laminated-plastic-bag-with-foil-or-paper", # Laminated plastic bag
+  "ntpc-toilet-paper-retail-carry-bag", # Toilet paper retail carry bag
+]
+
+[objects.packaging-box]
+names = { en = "Packaging box", zh-Hant-TW = "包裝箱盒" }
+forms = [
+  "cardboard-box", # Cardboard box
+  "municipal-095f597a124b1465ba03", # Clean corrugated cardboard box
+  "municipal-0f7a91fa360523ea2024", # Plastic produce packaging box
+  "municipal-1278fd6a51519b3c3716", # Clear plastic packaging box
+  "municipal-18645e22ba95b4ae95ce", # Foam fish box
+  "municipal-562424e2ed03cf42913a", # Foam frozen-dessert box
+  "municipal-776385509cd96266e93f", # Clean cardboard box
+  "municipal-9dc384ae3cd5ddadd9eb", # Rigid plastic packaging box
+  "municipal-f4a2dd7761dc15f8c971", # Foam fruit box
+  "municipal-1c7ea3c92f3530e267a9", # Paper box with food scraps
+]
+
+[objects.packaging-cushioning]
+names = { en = "Packaging cushioning", zh-Hant-TW = "包裝緩衝材" }
+forms = [
+  "municipal-2e34028322a2e4c70039", # Foam packaging block
+  "municipal-58fe6953de4906a80db4", # Honeycomb packaging paper
+  "municipal-725e639384cf7ea59e9f", # Clean EPS packaging
+  "municipal-94054b599f5f88ece681", # Foam packaging
+  "ntpc-expanded-polyethylene-cushioning-foam", # Expanded polyethylene cushioning foam
+  "ntpc-loose-fill-packing-material", # Loose-fill packing material
+  "ntpc-molded-pulp-packaging", # Molded pulp packaging
+  "packing-foam", # Foam packaging block
+  "municipal-40a144faf5ea6aa88212", # Soiled foam packaging
+  "ntpc-expanded-polyethylene-foam-sheet-or-sleeve", # Expanded polyethylene foam wrap
+]
+
+[objects.paper-sheet-stock]
+names = { en = "Paper sheet stock", zh-Hant-TW = "紙張與合成紙" }
+forms = [
+  "laminated-paper", # Plastic-laminated paper
+  "municipal-07deab1442fe4cfd3b2f", # Ordinary wastepaper
+  "municipal-78b2f54805bbb1800fb3", # Paper
+  "municipal-d00865baf5773ea96dfe", # PP Synthetic Paper
+  "ntpc-laminated-paper", # Laminated paper
+  "ntpc-recycled-paper", # Recycled paper
+  "ntpc-writing-paper", # Writing paper
+  "waxed-paper", # Waxed paper
+  "municipal-11c591b4ad3dba2821fd", # Clean office paper
+  "municipal-171f835efbee3e091f27", # Treated wastepaper
+  "municipal-a8702029b7cbf9fb51da", # Clean paper
+  "municipal-ab36506c0262f7b2b058", # Oil-soiled paper
+  "municipal-ce4c9af1d7451ce653a9", # Soiled paper
+  "office-paper", # Office paper
+  "ntpc-shredded-paper", # Shredded paper
+  "municipal-bb0155b7921b40a57758", # Notebook paper
+  "ntpc-note-paper", # Note paper
+  "ntpc-continuous-computer-paper", # Continuous computer paper
+]
+
+[objects.pencil-case]
+names = { en = "Pencil case", zh-Hant-TW = "鉛筆盒" }
+forms = [
+  "municipal-e9ec1e0746ef97a3345f", # Plastic pencil box
+  "ntpc-metal-pencil-case", # Metal pencil case
+  "ntpc-soft-fabric-pencil-case", # Soft fabric pencil case
+]
+
+[objects.personal-care-bottle]
+names = { en = "Personal care bottle", zh-Hant-TW = "個人清潔與保養品容器" }
+forms = [
+  "body-wash-bottle", # Body wash bottle
+  "municipal-1c895f16a691b1d9ac6c", # Cosmetic container
+  "municipal-1da0a7ea37b4862059f6", # Plastic facial cleanser bottle
+  "municipal-28833fe40eaaae8247ff", # Plastic hand soap bottle
+  "municipal-822d55c68135c6988f54", # Glass skin-care bottle
+  "municipal-96d715d598be7b1d78e4", # Refillable glass bathroom bottle
+  "municipal-a660314011a96252c929", # Plastic facial toner bottle
+  "municipal-ca4a491e11fd0ea8ca5e", # Plastic perm solution bottle
+  "municipal-edd8d1c6d9455ca9a52d", # Plastic hair dye bottle
+  "ntpc-conditioner-bottle", # Conditioner bottle
+  "ntpc-lotion-bottle", # Lotion bottle
+  "ntpc-sunscreen-bottle", # Sunscreen bottle
+  "perfume-glass-bottle", # Glass perfume bottle
+  "shampoo-bottle", # Shampoo bottle
+]
+
+[objects.household-pest-control-container]
+names = { en = "Household pest-control container", zh-Hant-TW = "環境用藥容器" }
+forms = [
+  "municipal-41b649d3f0bb46bd4530", # Metal pest-control product container
+  "municipal-97a3d1ee846f10e44a9b", # Plastic pest-control product container
+  "municipal-f0c0c7242fcf6b3548f2", # Special pest-control product container
+]
+
+[objects.pesticide-container]
+names = { en = "Pesticide container", zh-Hant-TW = "農藥容器" }
+forms = [
+  "municipal-08a3d15e3b71f092a8b8", # Metal pesticide container
+  "municipal-200130483953b167ebd4", # Empty pesticide containers
+  "municipal-67de885eeaecb4b26d23", # Pesticide bottle
+  "municipal-dc80f19647f5c563fe77", # Pesticide container
+  "municipal-ff904fd2945391004b57", # Empty pesticide bottles
+  "ntpc-plastic-pesticide-container", # Plastic pesticide container
+]
+
+[objects.pesticide-pouch]
+names = { en = "Pesticide pouch", zh-Hant-TW = "農藥袋" }
+forms = [
+  "municipal-97ba600cfd2fa99559c7", # Plastic pesticide pouch
+  "municipal-e2b553c8dc82999d4585", # Foil pesticide pouch
+]
+
+[objects.phone-case]
+names = { en = "Phone case", zh-Hant-TW = "手機殼" }
+forms = [
+  "ntpc-silicone-phone-case", # Silicone phone case
+  "phone-case", # Phone case
+]
+
+[objects.playing-cards]
+names = { en = "Playing cards", zh-Hant-TW = "撲克牌" }
+forms = [
+  "municipal-7ad6df7b5f3f4a02ccd4", # Paper playing cards
+  "municipal-f52befbfa41b8987ca9c", # Plastic playing cards
+]
+
+[objects.pudding-cup]
+names = { en = "Pudding cup", zh-Hant-TW = "布丁杯" }
+forms = [
+  "municipal-330ea7f0a22127af39df", # No. 5 polypropylene pudding cup
+  "pudding-cup", # Plastic pudding cup
+]
+
+[objects.rain-boot]
+names = { en = "Rain boot", zh-Hant-TW = "雨靴" }
+forms = [
+  "municipal-6c9e264c62367d422149", # Single-material plastic rain boot
+  "rain-boots", # Rain boots
+]
+
+[objects.raincoat-or-poncho]
+names = { en = "Raincoat or poncho", zh-Hant-TW = "雨衣" }
+forms = [
+  "municipal-b4a55afbc2508f618367", # Heavy reusable raincoat (Heavy or reusable raincoat)
+  "municipal-bbed2fdb0779e193dde7", # Ordinary or soiled raincoat (Ordinary or cannot be cleaned)
+  "municipal-d2e53e8781b355ebb791", # Single-material plastic raincoat
+  "ntpc-lightweight-rain-poncho", # Lightweight rain poncho
+  "raincoat", # Raincoat
+]
+
+[objects.reusable-bag]
+names = { en = "Reusable bag", zh-Hant-TW = "收納袋與提袋" }
+forms = [
+  "municipal-3724979e2abc8bc2e59e", # Cloth bag
+  "municipal-63214468e6d2ecbf7b53", # Storage bag
+  "municipal-89ccde56a662a2e01779", # Bag
+  "municipal-b524164d63aa70b5d44e", # Burlap sack
+  "municipal-b78470e9d6e58df1ae97", # Canvas bag
+  "municipal-c327026e236f4e0167b7", # Fabric bag
+]
+
+[objects.rice-sack]
+names = { en = "Rice sack", zh-Hant-TW = "米袋" }
+forms = [
+  "municipal-d468ba08bcb81ce7e5e3", # Rice packaging bags
+  "municipal-f3035278ec12aa88eb06", # Cloth rice sack
+  "municipal-f941296f9e2236055842", # Multilayer rice sack
+  "ntpc-woven-polypropylene-rice-sack", # Woven polypropylene rice sack
+]
+
+[objects.rigid-sheet-stock]
+names = { en = "Rigid sheet stock", zh-Hant-TW = "板材" }
+forms = [
+  "acrylic-sheet", # Acrylic sheet
+  "municipal-4ebf342d09f950c42ef6", # Polystyrene foam board
+  "municipal-6075dc387322a68a516e", # Plain clear acrylic sheet (Plain and transparent)
+  "municipal-7bb36ff810b0e606d57a", # Flexible hollow polypropylene sheets
+  "municipal-8d2dfdc7d4dccf978aa5", # Plastic foam display board
+  "municipal-bde5dc69be99ca1ba216", # Corrugated plastic sheet
+  "municipal-e5a3e94e0b35d83b4414", # Plastic sheet
+  "municipal-e5b58228ab95f4da2a97", # Sheet iron
+  "municipal-f83f4687a0810eda0ec1", # Paperboard sheet
+  "ntpc-foam-board", # Foam board
+]
+
+[objects.roll-core]
+names = { en = "Roll core", zh-Hant-TW = "捲筒芯" }
+forms = [
+  "municipal-5db5dfbb7cea8043373c", # Plastic spool core
+  "ntpc-cardboard-cling-film-roll-core", # Cardboard cling film roll core
+  "tissue-roll-core", # Cardboard tissue roll core
+]
+
+[objects.roof-covering]
+names = { en = "Roof covering", zh-Hant-TW = "屋頂建材" }
+forms = [
+  "municipal-5837b1192a0926fa24b8", # Roof tile
+  "municipal-73b0388a922e4c373b9f", # Broken roof tile
+  "municipal-7b8e09b6d8748625d8fa", # Ceramic roof tile
+  "ntpc-asbestos-roofing-tile", # Asbestos roofing tile
+  "ntpc-corrugated-roofing-sheet-excluding-asbestos", # Corrugated roofing sheet excluding asbestos
+  "ntpc-sheet-metal-roofing", # Sheet metal roofing
+]
+
+[objects.rope]
+names = { en = "Rope", zh-Hant-TW = "繩子" }
+forms = [
+  "municipal-a03d43e33cf44c533a2b", # Composite plastic rope
+  "ntpc-nylon-rope", # Nylon rope
+  "ntpc-plastic-rope", # Plastic rope
+  "ntpc-scout-rope", # Scout rope
+]
+
+[objects.safe]
+names = { en = "Safe", zh-Hant-TW = "保險箱" }
+forms = [
+  "municipal-afab215d8133b884c1fc", # Steel safes
+  "municipal-e6d9ee15660e16f89af5", # Safe
+  "ntpc-safe-with-concrete-lining", # Safe with concrete lining
+]
+
+[objects.sauce-bottle]
+names = { en = "Sauce bottle", zh-Hant-TW = "醬料瓶" }
+forms = [
+  "glass-sauce-bottle", # Glass sauce bottle
+  "municipal-25c96a52f397b47cfce4", # Plastic squeeze bottle for sauces
+]
+
+[objects.saucer]
+chooser = "municipal-77850ae87af9f6aa3e05"
+names = { en = "Saucer", zh-Hant-TW = "杯碟" }
+forms = [
+  "municipal-77850ae87af9f6aa3e05", # Saucer
+  "municipal-d95901f34eb3531fb0cf", # Ceramic saucer
+]
+
+[objects.scales]
+names = { en = "Scales", zh-Hant-TW = "秤" }
+forms = [
+  "municipal-80f03a0e67fcc0454799", # Metal bathroom scale without glass
+  "ntpc-electronic-scale", # Electronic scale
+]
+
+[objects.shoes]
+names = { en = "Shoes", zh-Hant-TW = "鞋子" }
+forms = [
+  "municipal-102c8bd0f5c7c12532f4", # Sneakers
+  "municipal-1e4fccfb43731957317d", # Sandals
+  "municipal-6053e0a7e287f5755bc5", # Slippers
+  "municipal-da395425522fff59dce9", # Fabric shoes
+  "municipal-dfc75dfa4f7eab19c535", # Leather shoes
+  "municipal-f1ea3728d427dc15fbef", # High-heeled shoes
+  "ntpc-silicone-shoes", # Silicone shoes
+  "shoes", # Shoes
+]
+
+[objects.shopping-or-gift-bag]
+names = { en = "Shopping or gift bag", zh-Hant-TW = "購物袋與禮品袋" }
+forms = [
+  "municipal-6642f7f2b591b03be64b", # Glossy waterproof shopping bags
+  "municipal-7f19866c73b36a418fa9", # Nonwoven shopping bag
+  "municipal-aaf4fa327bee18d4d55a", # Paper gift bag
+  "paper-bag", # Uncoated paper bag
+  "plastic-bag", # Plastic shopping bag
+]
+
+[objects.umbrella]
+names = { en = "Umbrella", zh-Hant-TW = "雨傘" }
+forms = [
+  "municipal-964c1f11b09d320c0310", # Steel-framed umbrella
+  "ntpc-umbrella", # Umbrella
+]
+
+[objects.showerhead]
+names = { en = "Showerhead", zh-Hant-TW = "蓮蓬頭" }
+forms = [
+  "municipal-7ab908076685be792a5d", # Showerhead
+  "plastic-showerhead", # Plastic showerhead
+]
+
+[objects.sink]
+names = { en = "Sink", zh-Hant-TW = "水槽" }
+forms = [
+  "municipal-5bbd1c074714ecca09b2", # Freestanding metal laundry sink
+  "ntpc-fixed-ceramic-bathroom-sink", # Fixed ceramic bathroom sink
+]
+
+[objects.snack-wrapper]
+names = { en = "Snack wrapper", zh-Hant-TW = "零食包裝" }
+forms = [
+  "municipal-0776922ebbc9ac0ba65b", # Multilayer snack wrapper
+  "municipal-3c0044eb2d2c961caa28", # Snack packaging
+  "municipal-ced2bef21c734a832bf1", # Foil-lined snack packaging
+  "municipal-f018a9cd89c9eec8e415", # Instant noodle wrapper
+  "ntpc-candy-wrapper", # Candy wrapper
+  "snack-wrapper", # Foil-lined snack wrapper
+]
+
+[objects.soy-milk-bottle]
+names = { en = "Soy milk bottle", zh-Hant-TW = "豆漿瓶" }
+forms = [
+  "municipal-5d6fd8747505e80b4804", # No. 5 polypropylene soy milk bottle
+  "soy-milk-bottle", # Plastic soy milk bottle
+]
+
+[objects.spoon]
+names = { en = "Spoon", zh-Hant-TW = "湯匙" }
+forms = [
+  "metal-spoon", # Metal spoon
+  "municipal-a50d4d6cdd1a4d97b012", # Plastic spoon
+  "municipal-b555f29a9ee637989c10", # Ceramic spoon
+  "municipal-dc34f6d7a7c651c2fe3f", # Wooden spoon
+  "municipal-eadb7dfe9b2b5b1c3b72", # Disposable spoon
+]
+
+[objects.stapler]
+names = { en = "Stapler", zh-Hant-TW = "釘書機" }
+forms = [
+  "municipal-23bef434b6664115efc7", # Stapler
+  "municipal-d6fb17818a5e39278db3", # Steel stapler
+  "ntpc-metal-stapler", # Metal stapler
+]
+
+[objects.stool]
+names = { en = "Stool", zh-Hant-TW = "凳子" }
+forms = [
+  "municipal-bfe1f6001bf9d84855e2", # Bar stool
+  "municipal-f24bf0b48d12920db7cc", # Plastic stool
+  "ntpc-artist-s-stool", # Artist's stool
+]
+
+[objects.storage-box]
+names = { en = "Storage box", zh-Hant-TW = "收納箱" }
+forms = [
+  "municipal-fec7836ea99cf32dff33", # Steel boxes
+  "ntpc-folding-fabric-storage-box", # Folding fabric storage box
+  "ntpc-folding-silicone-storage-container", # Folding silicone storage container
+  "ntpc-metal-box", # Metal box
+  "ntpc-plastic-box", # Plastic box
+  "ntpc-wooden-crate", # Wooden crate
+  "plastic-storage-box", # Plastic storage box
+]
+
+[objects.storage-shelving]
+names = { en = "Storage shelving", zh-Hant-TW = "置物架" }
+forms = [
+  "municipal-46d70a9b3b5d09eb565f", # Chrome-plated shelving
+  "municipal-4da97cf3ec1583101ba7", # Steel rack
+  "municipal-f9a0dec1852f62d301b5", # Household metal shelving
+  "municipal-fa40f03d88d695cf6a83", # Plastic basket rack
+  "ntpc-plastic-shoe-or-slipper-rack", # Plastic shoe rack
+]
+
+[objects.strapping]
+names = { en = "Strapping", zh-Hant-TW = "打包帶" }
+forms = [
+  "municipal-287ea1b96da9a89aa6f3", # Packing strap
+  "municipal-30f57f186b3e3aff56fe", # Rough yellow packing strap
+  "municipal-5ba12adddaca79a9cbb0", # PET packing strap
+  "municipal-7374f81f19dbf0e33bdd", # Polypropylene packing strap
+  "municipal-d31f54ec44faff6a1158", # Yellow PP packing strap
+  "municipal-eb75a8d20da01193093b", # Smooth packing strap
+]
+
+[objects.suitcase]
+names = { en = "Suitcase", zh-Hant-TW = "行李箱" }
+forms = [
+  "municipal-296d63d8416f8ea43e99", # Suitcase with a metal pull handle (With metal pull handle)
+  "municipal-379df8c64435f253660c", # Fabric suitcases
+  "municipal-3815713895f05878c526", # Fabric suitcase with a plastic pull handle
+  "municipal-3de2a54d10b5f358ab55", # One suitcase (One suitcase)
+  "municipal-3ffbdf96e0b5036cb4f9", # Plastic suitcases
+  "municipal-51003283e26d1f82b30d", # Mixed-material suitcase
+  "municipal-b58b089710fb019b58a8", # Mixed-material plastic luggage (Mixed-material plastic case)
+  "municipal-c4817959d445aebfb3dc", # Hard-shell suitcase (Hard shell)
+  "municipal-e405877c1777777b9e81", # Waste suitcases (3 pieces or more)
+  "municipal-f7e57d0fe1a97e3608ea", # Discarded suitcases (2 or fewer)
+  "ntpc-hard-shell-suitcase-of-25-l-19-inches-or-larger", # Hard-shell suitcase of 25 L (19 inches) or larger
+  "ntpc-soft-sided-fabric-suitcase", # Soft-sided fabric suitcase
+  "suitcase", # Suitcase
+]
+
+[objects.table]
+names = { en = "Table", zh-Hant-TW = "桌子" }
+forms = [
+  "municipal-306de547695f668d45ba", # Table
+  "municipal-506dcb88a04755d07d3e", # Plastic table
+  "municipal-7abd01707e1e79b8b36e", # Steel table
+  "municipal-84728a18fea9e4665fc0", # Stone table
+  "municipal-869877004dd28e740409", # Marble table
+  "ntpc-computer-desk", # Computer desk
+  "ntpc-drafting-table", # Drafting table
+  "table", # Large table
+]
+
+[objects.table-knife]
+names = { en = "Table knife", zh-Hant-TW = "餐刀" }
+forms = [
+  "municipal-4f272cc0a3fe427a0fa9", # Disposable knife
+  "municipal-e6c692fa188d07523414", # Plastic knife
+]
+
+[objects.tableware-assortment]
+names = { en = "Tableware assortment", zh-Hant-TW = "餐具" }
+forms = [
+  "melamine-tableware", # Melamine tableware
+  "municipal-08752c546258e74baa95", # Porcelain tableware
+  "municipal-52623f7e87abf64b27e4", # Polystyrene tableware
+  "municipal-92c10524d5e9ef40cd39", # Stainless steel cutlery
+  "municipal-93add00a9f00c0c46632", # Lined paper foodware
+  "ntpc-biodegradable-or-pla-disposable-tableware", # Biodegradable plastic utensil
+  "ntpc-collapsible-silicone-tableware", # Collapsible silicone tableware
+  "ntpc-disposable-plastic-tableware", # Disposable plastic tableware
+  "ntpc-paper-tableware", # Paper tableware
+]
+
+[objects.tea-canister]
+names = { en = "Tea canister", zh-Hant-TW = "茶葉罐" }
+forms = [
+  "ntpc-metal-tea-tin", # Metal tea tin
+  "paper-tea-canister", # Paperboard tea canister
+]
+
+[objects.tennis-or-badminton-racket]
+names = { en = "Tennis or badminton racket", zh-Hant-TW = "球拍" }
+forms = [
+  "ntpc-carbon-fiber-racket", # Carbon fiber racket
+  "ntpc-metal-badminton-racket", # Metal badminton racket
+  "ntpc-metal-tennis-racket", # Metal tennis racket
+]
+
+[objects.tile]
+names = { en = "Tile", zh-Hant-TW = "磁磚" }
+forms = [
+  "municipal-5b9e91ef10145a05d415", # porcelain tile
+  "municipal-763611cfa7eeb465b417", # Ceramic tile
+]
+
+[objects.toy]
+names = { en = "Toy", zh-Hant-TW = "玩具" }
+forms = [
+  "municipal-5deea6b330148dfdfc2e", # Toy cars
+  "municipal-7cea26a959aa94e1f1fc", # Wooden toy
+  "municipal-b8ea2f24b1b228b9c940", # Doll
+  "ntpc-fabric-doll", # Fabric doll
+  "ntpc-plastic-children-s-toy", # Plastic children's toy
+]
+
+[objects.trousers]
+names = { en = "Trousers", zh-Hant-TW = "長褲" }
+forms = [
+  "municipal-276aedf3b4e15a488ab1", # Leather trousers
+  "municipal-7d51de85224beb0b0a95", # Clean wearable trousers
+  "trousers", # Trousers
+]
+
+[objects.umbrella-frame]
+names = { en = "Umbrella frame", zh-Hant-TW = "傘骨" }
+forms = [
+  "municipal-aebd7ec716fac64ba498", # Umbrella skeleton
+  "umbrella-frame", # Metal umbrella frame
+]
+
+[objects.vase]
+names = { en = "Vase", zh-Hant-TW = "花瓶" }
+forms = [
+  "municipal-9e5fc4d3c84c6352688f", # Ceramic vase
+  "municipal-e9396280b8174c0b3a6c", # vase
+]
+
+[objects.waist-belt]
+names = { en = "Waist belt", zh-Hant-TW = "腰帶" }
+forms = [
+  "ntpc-leather-belt", # Leather belt
+  "ntpc-waist-belt", # Waist belt
+]
+
+[objects.washbasin]
+names = { en = "Washbasin", zh-Hant-TW = "臉盆" }
+forms = [
+  "aluminum-basin", # Aluminum basin
+  "municipal-0e51e77c4943fd66f758", # Steel basin
+  "municipal-5de723fc0d0f665f4a57", # Plastic basins
+  "municipal-a0a460afa63c7902a3c8", # Freestanding metal washbasin
+  "washbasin", # Plastic washbasin
+]
+
+[objects.washboard]
+names = { en = "Washboard", zh-Hant-TW = "洗衣板" }
+forms = [
+  "ntpc-plastic-washboard", # Plastic washboard
+  "ntpc-wooden-washboard", # Wooden washboard
+]
+
+[objects.water-pipe]
+names = { en = "Water pipe", zh-Hant-TW = "水管" }
+forms = [
+  "municipal-85e2fedd5b98f27f8fe2", # Rigid PVC pipe
+  "municipal-941c9c2d84e21fb93d6c", # Plastic water pipe
+  "municipal-e852d76eb8a3d2d12efd", # Gray plastic pipes
+  "ntpc-polyethylene-water-pipe", # Polyethylene water pipe
+  "ntpc-pvc-water-pipe", # PVC water pipe
+]
+
+[objects.window-frame]
+names = { en = "Window frame", zh-Hant-TW = "窗框" }
+forms = [
+  "municipal-163e83fffb9b50c0a664", # Steel window
+  "municipal-1677e5e91020f89f5860", # Aluminum window
+  "municipal-3e7021f2ddc061298ff3", # Aluminum window frame without glass
+  "municipal-8b0435b5fce8ddd39605", # Aluminum window frame
+]
+
+[objects.window-pane]
+names = { en = "Window pane", zh-Hant-TW = "窗玻璃" }
+forms = [
+  "ntpc-door-or-window-glass", # Glazing glass
+  "ntpc-tempered-glass-window", # Tempered glass window
+]
+
+[objects.windshield-wiper]
+names = { en = "Windshield wiper", zh-Hant-TW = "雨刷" }
+forms = [
+  "municipal-e3653cfb94534ddb6ec8", # Windshield wiper
+  "ntpc-silicone-windshield-wiper", # Silicone windshield wiper
+]
+
+[objects.wrapping-paper]
+names = { en = "Wrapping paper", zh-Hant-TW = "包裝紙" }
+forms = [
+  "municipal-69bab8d1857060297b76", # Plastic wrapping paper
+  "municipal-6be928e9ce831efe8bb8", # Wrapping paper
+  "municipal-e000f6fd4dba76d7bf30", # Decorative wrapping paper
+]
+
+[objects.beverage-can-lid]
+names = { en = "Beverage can lid", zh-Hant-TW = "飲料罐蓋" }
+forms = [
+  "aluminum-drink-can-lid", # Aluminum drink can lid
+]
+
+[objects.pen-barrel]
+names = { en = "Pen barrel", zh-Hant-TW = "筆桿" }
+forms = [
+  "ballpoint-pen-barrel", # Plastic ballpoint pen barrel
+  "municipal-09e386991fce2a14d676", # Plastic mechanical pencil barrel
+  "municipal-748e473becc5f9f245b8", # Plastic coloring pen barrel
+  "municipal-ddea1abe5baf51f0a2e0", # Plastic highlighter barrel
+]
+
+[objects.business-card]
+names = { en = "Business card", zh-Hant-TW = "名片" }
+forms = [
+  "business-card", # Paper business card
+]
+
+[objects.cigarette-pack]
+names = { en = "Cigarette pack", zh-Hant-TW = "香菸盒" }
+forms = [
+  "cigarette-pack", # Cardboard cigarette pack
+]
+
+[objects.key]
+names = { en = "Key", zh-Hant-TW = "鑰匙" }
+forms = [
+  "metal-key", # Metal key
+]
+
+[objects.scissors]
+names = { en = "Scissors", zh-Hant-TW = "剪刀" }
+forms = [
+  "metal-scissors", # Metal scissors
+]
+
+[objects.kitchen-tongs]
+names = { en = "Kitchen tongs", zh-Hant-TW = "食物夾" }
+forms = [
+  "metal-tongs", # Metal kitchen tongs
+]
+
+[objects.wheel-rim]
+names = { en = "Wheel rim", zh-Hant-TW = "輪圈" }
+forms = [
+  "municipal-027f3b26b0015404378c", # Steel rings
+  "municipal-7fac5c1133dab8353c90", # Aluminum-alloy wheel rim
+]
+
+[objects.bar-stock]
+names = { en = "Bar stock", zh-Hant-TW = "棒材" }
+forms = [
+  "municipal-058a65293ef77139cbee", # Iron bar
+  "ntpc-iron-rod", # Iron rod
+]
+
+[objects.tray]
+names = { en = "Tray", zh-Hant-TW = "托盤" }
+forms = [
+  "municipal-111c62306c0e1b427cf1", # Plastic tray
+  "municipal-1482e2cfd893d0f7c84d", # Plastic water tray
+  "municipal-5faf05f7dc96bb1a77f2", # Plastic red offering tray
+]
+
+[objects.hammer-head]
+names = { en = "Hammer head", zh-Hant-TW = "鎚頭" }
+forms = [
+  "municipal-1254484918e97ceaf527", # Iron hammer head
+]
+
+[objects.french-fry-carton]
+names = { en = "French fry carton", zh-Hant-TW = "薯條盒" }
+forms = [
+  "municipal-2355bd14917b7907c11e", # Paper french fry carton
+]
+
+[objects.lamp-housing]
+names = { en = "Lamp housing", zh-Hant-TW = "燈具外殼" }
+forms = [
+  "municipal-2b5ee8fe9ff3fe5c1cff", # Plastic lamp casings
+]
+
+[objects.ecg-printout]
+names = { en = "ECG printout", zh-Hant-TW = "心電圖紀錄紙" }
+forms = [
+  "municipal-2b657916f5da0567bdab", # Thermal ECG paper
+]
+
+[objects.drinking-yogurt-bottle]
+names = { en = "Drinking yogurt bottle", zh-Hant-TW = "優酪乳瓶" }
+forms = [
+  "municipal-2d47ea178442033a01c8", # Plastic drinking yogurt bottle
+]
+
+[objects.produce-bag]
+names = { en = "Produce bag", zh-Hant-TW = "蔬果袋" }
+forms = [
+  "municipal-2d523a5f4ac110edae3c", # Plastic produce packaging bag
+  "municipal-372e711dedd20f834693", # Plastic fruit bags
+]
+
+[objects.painting-canvas]
+names = { en = "Painting canvas", zh-Hant-TW = "畫布" }
+forms = [
+  "municipal-334a8b26826d8f67676a", # Oil painting canvas
+  "municipal-c7ef0d94ba0aad6b6555", # Chinese painting canvas
+]
+
+[objects.spent-firework-wrapping]
+names = { en = "Spent firework wrapping", zh-Hant-TW = "燃放後的煙火包裝" }
+forms = [
+  "municipal-3a76571a28a6e3c06246", # Spent firework paper scrap
+  "municipal-497ae552e47d0cdd760f", # Spent firework paper tube
+]
+
+[objects.aquarium-panel]
+names = { en = "Aquarium panel", zh-Hant-TW = "魚缸面板" }
+forms = [
+  "municipal-3da19765e6461c981bd2", # Aquarium glass
+]
+
+[objects.curtain-rod]
+names = { en = "Curtain rod", zh-Hant-TW = "簾桿" }
+forms = [
+  "municipal-3ddddff459d944f85fca", # Metal shower curtain rod
+  "municipal-5e939dd18c79b2dc6086", # Metal curtain rod
+]
+
+[objects.block-stock]
+names = { en = "Block stock", zh-Hant-TW = "塊材" }
+forms = [
+  "municipal-449b4e8d10a18192abe3", # Iron block
+]
+
+[objects.tabletop]
+names = { en = "Tabletop", zh-Hant-TW = "桌板" }
+forms = [
+  "municipal-4ad9dd8397cecc152d6c", # Glass tabletop
+]
+
+[objects.eye-cream-container]
+names = { en = "Eye cream container", zh-Hant-TW = "眼霜容器" }
+forms = [
+  "municipal-54f4da8ea5fc79282a99", # Plastic eye cream container
+  "municipal-8aff8bcbaf6f339f9be6", # Plastic eye gel container
+]
+
+[objects.board-stock]
+names = { en = "Board stock", zh-Hant-TW = "板材" }
+forms = [
+  "municipal-5bd56b437a1f1f3a49f2", # Wooden board
+  "municipal-112bbccde6f1df833003", # Steel plate
+]
+
+[objects.wire]
+names = { en = "Wire", zh-Hant-TW = "金屬線" }
+forms = [
+  "municipal-66ea51113202939e75c4", # Iron wire
+]
+
+[objects.bowl-lid]
+names = { en = "Bowl lid", zh-Hant-TW = "碗蓋" }
+forms = [
+  "municipal-6901855a895a1cb9860f", # Plastic bowl lid
+]
+
+[objects.cookware]
+names = { en = "Cookware", zh-Hant-TW = "鍋具" }
+forms = [
+  "municipal-6d83313b7c067e4a52d9", # Metal cookware
+]
+
+[objects.sprinkler]
+names = { en = "Sprinkler", zh-Hant-TW = "灑水器" }
+forms = [
+  "municipal-8539549829111ded5950", # Plastic sprinkler
+]
+
+[objects.door-frame]
+names = { en = "Door frame", zh-Hant-TW = "門框" }
+forms = [
+  "municipal-906906666fc0e495bd5b", # Aluminum door frame
+  "municipal-f046f92f88aa1c8f9c37", # Aluminum door frame without glass
+]
+
+[objects.candlestick]
+names = { en = "Candlestick", zh-Hant-TW = "燭臺" }
+forms = [
+  "municipal-918401d0ff9fe4898432", # Glass candlestick
+]
+
+[objects.advertising-flyer]
+names = { en = "Advertising flyer", zh-Hant-TW = "傳單" }
+forms = [
+  "municipal-9dc8b0a0433cf6367994", # Uncoated paper advertising flyer
+  "paper-flyer", # Paper flyer
+]
+
+[objects.ladle]
+names = { en = "Ladle", zh-Hant-TW = "湯勺" }
+forms = [
+  "municipal-abf2d9e96c72952c6b0b", # Stainless steel ladle with wooden handle
+]
+
+[objects.tarp]
+names = { en = "Tarp", zh-Hant-TW = "防水布" }
+forms = [
+  "municipal-aecddf9bcd15c6d0a24f", # Plastic tarps
+  "municipal-9b2058268309dc9477ac", # Canvas sheet
+]
+
+[objects.packaging-insert]
+names = { en = "Packaging insert", zh-Hant-TW = "包裝襯墊" }
+forms = [
+  "municipal-f2b75d0ea07ee889df73", # Plastic packaging insert
+  "municipal-b47cfce6d52b09093337", # Plastic inner packaging tray
+]
+
+[objects.card]
+names = { en = "Card", zh-Hant-TW = "卡片" }
+forms = [
+  "municipal-b5c64da8307cc6e068d5", # Plain paper card
+]
+
+[objects.spray-bottle]
+names = { en = "Spray bottle", zh-Hant-TW = "噴霧瓶" }
+forms = [
+  "municipal-b96b088aa4e8f8d27a3b", # Various metal spray bottles
+]
+
+[objects.chain]
+names = { en = "Chain", zh-Hant-TW = "鏈條" }
+forms = [
+  "municipal-b9b7f2f1f18795d88025", # Iron chain
+]
+
+[objects.nail]
+names = { en = "Nail", zh-Hant-TW = "釘子" }
+forms = [
+  "municipal-baaa9fb7b550ce0584cd", # Iron nail
+]
+
+[objects.bell]
+names = { en = "Bell", zh-Hant-TW = "鐘" }
+forms = [
+  "municipal-bc9a7421d2494c669859", # Iron bell
+]
+
+[objects.computer-case-panel]
+names = { en = "Computer case panel", zh-Hant-TW = "電腦機殼側板" }
+forms = [
+  "municipal-c306d03a99ca0abe5a60", # Tempered glass computer case panel
+]
+
+[objects.cabinet-connector]
+names = { en = "Cabinet connector", zh-Hant-TW = "組合櫃卡扣" }
+forms = [
+  "municipal-c8119f2128c7f3b49d9d", # Plastic modular cabinet connector clip
+]
+
+[objects.cake-base]
+names = { en = "Cake base", zh-Hant-TW = "蛋糕底座" }
+forms = [
+  "municipal-d021da197311646abf6d", # Foam cake base
+]
+
+[objects.railing]
+names = { en = "Railing", zh-Hant-TW = "欄杆" }
+forms = [
+  "municipal-d836d65df8041c622d88", # Steel railing
+]
+
+[objects.cream-container]
+names = { en = "Cream container", zh-Hant-TW = "乳霜容器" }
+forms = [
+  "municipal-da97c669392974456897", # Plastic foot cream container
+  "municipal-e2dbcec6d105d4dd9982", # Plastic hand cream container
+]
+
+[objects.step-board]
+names = { en = "Step board", zh-Hant-TW = "踏板" }
+forms = [
+  "municipal-df8cef26e903527b1be0", # Wooden step board
+]
+
+[objects.envelope]
+names = { en = "Envelope", zh-Hant-TW = "信封" }
+forms = [
+  "municipal-e854bb68e1fe2d141c68", # Clean paper envelope
+  "paper-envelope", # Paper envelope
+]
+
+[objects.oyster-cage]
+names = { en = "Oyster cage", zh-Hant-TW = "蚵籠" }
+forms = [
+  "municipal-f14f3e787dc503597b6c", # Plastic oyster cage
+]
+
+[objects.cabinet-shelf]
+names = { en = "Cabinet shelf", zh-Hant-TW = "櫃子隔板" }
+forms = [
+  "municipal-f350a705329fc337f0db", # Plastic modular cabinet shelf
+]
+
+[objects.massage-roller]
+names = { en = "Massage roller", zh-Hant-TW = "按摩滾輪" }
+forms = [
+  "municipal-f38165c598005a42db9a", # Yoga foam roller
+]
+
+[objects.handbag]
+names = { en = "Handbag", zh-Hant-TW = "手提包" }
+forms = [
+  "municipal-f542c8f985f5ca9b7004", # Leather handbag
+]
+
+[objects.notebook]
+names = { en = "Notebook", zh-Hant-TW = "筆記本" }
+forms = [
+  "notebook", # Paper notebook
+]
+
+[objects.foil-sheet]
+names = { en = "Foil sheet", zh-Hant-TW = "箔片" }
+forms = [
+  "ntpc-aluminum-foil", # Aluminum foil
+]
+
+[objects.paint-masking-sheet]
+names = { en = "Paint masking sheet", zh-Hant-TW = "遮漆片材" }
+forms = [
+  "ntpc-automotive-paint-masking-paper", # Automotive paint masking paper
+]
+
+[objects.skewer]
+names = { en = "Skewer", zh-Hant-TW = "串籤" }
+forms = [
+  "ntpc-bamboo-skewer", # Bamboo skewer
+]
+
+[objects.jigsaw-puzzle]
+names = { en = "Jigsaw puzzle", zh-Hant-TW = "拼圖" }
+forms = [
+  "ntpc-cardboard-jigsaw-puzzle", # Cardboard jigsaw puzzle
+]
+
+[objects.document-sleeve]
+names = { en = "Document sleeve", zh-Hant-TW = "文件袋" }
+forms = [
+  "ntpc-clear-plastic-document-sleeve", # Clear plastic document sleeve
+]
+
+[objects.cat-scratcher]
+names = { en = "Cat scratcher", zh-Hant-TW = "貓抓板" }
+forms = [
+  "ntpc-corrugated-cardboard-cat-scratcher", # Corrugated cardboard cat scratcher
+]
+
+[objects.thread]
+names = { en = "Thread", zh-Hant-TW = "線" }
+forms = [
+  "ntpc-cotton-thread", # Cotton thread
+]
+
+[objects.banner]
+names = { en = "Banner", zh-Hant-TW = "布條與旗幟" }
+forms = [
+  "ntpc-fabric-banner", # Fabric banner
+  "ntpc-campaign-flag", # Campaign flag
+]
+
+[objects.kerosene-lamp]
+names = { en = "Kerosene lamp", zh-Hant-TW = "煤油燈" }
+forms = [
+  "ntpc-glass-kerosene-lamp", # Glass kerosene lamp
+]
+
+[objects.pot-lid]
+names = { en = "Pot lid", zh-Hant-TW = "鍋蓋" }
+forms = [
+  "ntpc-glass-pot-lid", # Glass pot lid
+]
+
+[objects.tabletop-protector]
+names = { en = "Tabletop protector", zh-Hant-TW = "桌墊" }
+forms = [
+  "ntpc-glass-tabletop-protector", # Glass tabletop protector
+]
+
+[objects.heat-resistant-brush]
+names = { en = "Heat-resistant brush", zh-Hant-TW = "耐熱刷" }
+forms = [
+  "ntpc-heat-resistant-silicone-brush", # Heat-resistant silicone brush
+]
+
+[objects.tube-light-fixture]
+names = { en = "Tube light fixture", zh-Hant-TW = "燈管座" }
+forms = [
+  "ntpc-metal-fluorescent-tube-fixture", # Metal fluorescent tube fixture
+]
+
+[objects.mosquito-coil-tin]
+names = { en = "Mosquito coil tin", zh-Hant-TW = "蚊香罐" }
+forms = [
+  "ntpc-metal-mosquito-coil-tin", # Metal mosquito coil tin
+]
+
+[objects.musical-instrument]
+names = { en = "Musical instrument", zh-Hant-TW = "樂器" }
+forms = [
+  "ntpc-metal-musical-instrument", # Metal musical instrument
+]
+
+[objects.shopping-trolley]
+names = { en = "Shopping trolley", zh-Hant-TW = "購物推車" }
+forms = [
+  "ntpc-metal-shopping-trolley", # Metal shopping trolley
+]
+
+[objects.steamer-basket]
+names = { en = "Steamer basket", zh-Hant-TW = "蒸籠" }
+forms = [
+  "ntpc-metal-steamer-basket", # Metal steamer basket
+]
+
+[objects.storage-grid]
+names = { en = "Storage grid", zh-Hant-TW = "置物網" }
+forms = [
+  "ntpc-metal-storage-grid", # Metal storage grid
+]
+
+[objects.stovetop-kettle]
+names = { en = "Stovetop kettle", zh-Hant-TW = "煮水壺" }
+forms = [
+  "ntpc-metal-stovetop-kettle", # Metal stovetop kettle
+]
+
+[objects.airsoft-bb]
+names = { en = "Airsoft BB", zh-Hant-TW = "軟氣槍彈" }
+forms = [
+  "ntpc-plastic-airsoft-bbs", # Plastic airsoft BBs
+]
+
+[objects.baby-feeding-table]
+names = { en = "Baby feeding table", zh-Hant-TW = "嬰兒餐桌" }
+forms = [
+  "ntpc-plastic-baby-feeding-table", # Plastic baby feeding table
+]
+
+[objects.bottle-seal-pull-ring]
+names = { en = "Bottle seal pull ring", zh-Hant-TW = "瓶蓋拉環" }
+forms = [
+  "ntpc-plastic-bottle-seal-pull-ring", # Plastic bottle seal pull ring
+]
+
+[objects.building-brick-toy]
+names = { en = "Building brick toy", zh-Hant-TW = "積木" }
+forms = [
+  "ntpc-plastic-building-bricks-or-lego", # Plastic building brick
+]
+
+[objects.capsule-toy-shell]
+names = { en = "Capsule toy shell", zh-Hant-TW = "扭蛋殼" }
+forms = [
+  "ntpc-plastic-capsule-toy-shell", # Plastic capsule toy shell
+]
+
+[objects.personal-care-container]
+names = { en = "Personal care container", zh-Hant-TW = "個人護理用品容器" }
+forms = [
+  "ntpc-plastic-container-for-cosmetics-shaving-products-or-deodorant", # Plastic personal care container
+]
+
+[objects.dental-floss-dispenser]
+names = { en = "Dental floss dispenser", zh-Hant-TW = "牙線盒" }
+forms = [
+  "ntpc-plastic-dental-floss-dispenser", # Plastic dental floss dispenser
+]
+
+[objects.document-folder]
+names = { en = "Document folder", zh-Hant-TW = "文件夾" }
+forms = [
+  "ntpc-plastic-document-folder", # Plastic document folder
+]
+
+[objects.dustpan]
+names = { en = "Dustpan", zh-Hant-TW = "畚箕" }
+forms = [
+  "ntpc-plastic-dustpan", # Plastic dustpan
+]
+
+[objects.laundry-ball-casing]
+names = { en = "Laundry ball casing", zh-Hant-TW = "洗衣球外殼" }
+forms = [
+  "ntpc-plastic-laundry-ball-casing", # Plastic laundry ball casing
+]
+
+[objects.playground-slide]
+names = { en = "Playground slide", zh-Hant-TW = "溜滑梯" }
+forms = [
+  "ntpc-plastic-playground-slide", # Plastic playground slide
+]
+
+[objects.set-square]
+names = { en = "Set square", zh-Hant-TW = "三角板" }
+forms = [
+  "ntpc-plastic-set-square", # Plastic set square
+]
+
+[objects.drink-can-sleeve]
+names = { en = "Drink can sleeve", zh-Hant-TW = "飲料罐收縮膜" }
+forms = [
+  "ntpc-plastic-shrink-sleeve-from-a-drink-can", # Plastic shrink sleeve from a drink can
+]
+
+[objects.trim-strip]
+names = { en = "Trim strip", zh-Hant-TW = "壓條" }
+forms = [
+  "ntpc-plastic-trim-strip-including-specified-pvc", # Plastic trim strip including specified PVC
+]
+
+[objects.soap-dish]
+names = { en = "Soap dish", zh-Hant-TW = "肥皂盒" }
+forms = [
+  "ntpc-plastic-soap-dish", # Plastic soap dish
+]
+
+[objects.lantern]
+names = { en = "Lantern", zh-Hant-TW = "提燈" }
+forms = [
+  "ntpc-polypropylene-synthetic-paper-lantern", # Polypropylene synthetic-paper lantern
+]
+
+[objects.teapot]
+names = { en = "Teapot", zh-Hant-TW = "茶壺" }
+forms = [
+  "ntpc-porcelain-teapot", # Porcelain teapot
+]
+
+[objects.chocolate-mold]
+names = { en = "Chocolate mold", zh-Hant-TW = "巧克力模具" }
+forms = [
+  "ntpc-silicone-chocolate-mold", # Silicone chocolate mold
+]
+
+[objects.keyboard-cover]
+names = { en = "Keyboard cover", zh-Hant-TW = "鍵盤保護膜" }
+forms = [
+  "ntpc-silicone-desktop-keyboard-cover", # Silicone desktop keyboard cover
+]
+
+[objects.earplugs]
+names = { en = "Earplugs", zh-Hant-TW = "耳塞" }
+forms = [
+  "ntpc-silicone-earplugs", # Silicone earplugs
+]
+
+[objects.ice-mold]
+names = { en = "Ice mold", zh-Hant-TW = "製冰模具" }
+forms = [
+  "ntpc-silicone-ice-mold", # Silicone ice mold
+]
+
+[objects.luggage-tag]
+names = { en = "Luggage tag", zh-Hant-TW = "行李吊牌" }
+forms = [
+  "ntpc-silicone-luggage-tag", # Silicone luggage tag
+]
+
+[objects.mixing-spatula]
+names = { en = "Mixing spatula", zh-Hant-TW = "攪拌刮刀" }
+forms = [
+  "ntpc-silicone-mixing-spatula", # Silicone mixing spatula
+]
+
+[objects.turner]
+names = { en = "Turner", zh-Hant-TW = "鍋鏟" }
+forms = [
+  "ntpc-silicone-turner", # Silicone turner
+]
+
+[objects.watch-strap]
+names = { en = "Watch strap", zh-Hant-TW = "錶帶" }
+forms = [
+  "ntpc-silicone-watch-strap", # Silicone watch strap
+]
+
+[objects.wristband]
+names = { en = "Wristband", zh-Hant-TW = "手環" }
+forms = [
+  "ntpc-silicone-wristband", # Silicone wristband
+]
+
+[objects.gas-hose]
+names = { en = "Gas hose", zh-Hant-TW = "瓦斯管" }
+forms = [
+  "ntpc-stainless-steel-clad-gas-hose", # Stainless steel clad gas hose
+]
+
+[objects.pallet]
+names = { en = "Pallet", zh-Hant-TW = "棧板" }
+forms = [
+  "ntpc-wooden-pallet", # Wooden pallet
+]
+
+[objects.speaker-cabinet]
+names = { en = "Speaker cabinet", zh-Hant-TW = "音箱外殼" }
+forms = [
+  "ntpc-wooden-speaker-cabinet", # Wooden speaker cabinet
+]
+
+[objects.blister-packaging]
+names = { en = "Blister packaging", zh-Hant-TW = "商品泡殼" }
+forms = [
+  "plastic-blister-shell", # Rigid plastic blister packaging
+]
+
+[objects.film-canister]
+names = { en = "Film canister", zh-Hant-TW = "底片盒" }
+forms = [
+  "plastic-film-canister", # Plastic film canister
+]
+
+[objects.toolbox]
+names = { en = "Toolbox", zh-Hant-TW = "工具箱" }
+forms = [
+  "plastic-toolbox", # Hard plastic toolbox
+]
+
+[objects.probiotic-drink-bottle]
+names = { en = "Probiotic drink bottle", zh-Hant-TW = "乳酸菌飲料瓶" }
+forms = [
+  "probiotic-drink-bottle", # Plastic probiotic drink bottle
+]
+
+[objects.skimmer]
+names = { en = "Skimmer", zh-Hant-TW = "漏勺" }
+forms = [
+  "steel-skimmer", # Stainless-steel skimmer
+]
+
+[objects.sticky-note]
+names = { en = "Sticky note", zh-Hant-TW = "便利貼" }
+forms = [
+  "sticky-note", # Paper sticky note
+]
+
+[objects.receipt]
+names = { en = "Receipt", zh-Hant-TW = "收據" }
+forms = [
+  "thermal-receipt", # Thermal paper receipt
+  "municipal-a9bd7c58f8813b289d51", # Thermal payment slip
+]
+
+[objects.toothpick]
+names = { en = "Toothpick", zh-Hant-TW = "牙籤" }
+forms = [
+  "toothpick", # Wooden toothpick
+]
+
+[objects.light-bulb]
+chooser = "municipal-249d0d8356c8dde2dbdf"
+names = { en = "Light bulb", zh-Hant-TW = "燈泡" }
+forms = [
+  "municipal-249d0d8356c8dde2dbdf", # Light bulb
+  "municipal-c35946c77cc7cba7e208", # LED bulb
+  "compact-fluorescent", # Compact fluorescent bulb
+  "municipal-d168364f7b10ec05a1a6", # Tungsten filament light bulb
+  "ntpc-mercury-vapor-bulb", # Mercury vapor bulb
+  "ntpc-infrared-bulb", # Infrared bulb
+  "municipal-fcdc944429160da9b661", # Broken fluorescent bulb
+]
+
+[objects.furniture]
+names = { en = "Furniture", zh-Hant-TW = "家具" }
+forms = [
+  "municipal-17280e2d475afaf79f75", # Reusable furniture
+  "municipal-62768f2cf4bc05ceb601", # Bulky furniture
+  "municipal-f15a977851f7c16d539c", # Large metal furniture
+  "ntpc-furniture", # Furniture
+]
+
+[objects.sealant]
+names = { en = "Sealant", zh-Hant-TW = "填縫膠" }
+forms = [
+  "municipal-2a6355efe2d5c28f63a8", # Silicone sealant
+]
+
+[objects.sealant-cartridge]
+names = { en = "Sealant cartridge", zh-Hant-TW = "填縫膠容器" }
+forms = [
+  "ntpc-empty-silicone-sealant-cartridge", # Empty silicone sealant cartridge
+]
+
+[objects.invoice]
+names = { en = "Invoice", zh-Hant-TW = "發票" }
+forms = [
+  "municipal-75c3b4935d5d3f81dbbb", # Electronic invoices (paper form)
+]
+
+[objects.filling-bead]
+names = { en = "Filling bead", zh-Hant-TW = "填充粒" }
+forms = [
+  "ntpc-expanded-polystyrene-beads-or-beanbag-filling", # Expanded polystyrene filling bead
+]
+
+[objects.paperboard-stock]
+names = { en = "Paperboard", zh-Hant-TW = "紙板" }
+forms = [
+  "municipal-47a517d097d1bdd082f0", # Clean plain paperboard
+  "municipal-9081cb30904936ed5121", # Plain paperboard
+  "municipal-5a3c369e7f8f8ee4abe6", # Corrugated paper
+]
+
+[objects.newspaper]
+names = { en = "Newspaper", zh-Hant-TW = "報紙" }
+forms = [
+  "municipal-cf86dfb12b8579ee2060", # Clean newspaper
+  "newspaper", # Newspaper
+]
