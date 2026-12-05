@@ -1435,12 +1435,3 @@ section[hidden] {
 
 .home-service[data-waste-type] strong { color: var(--waste-ink); }
 .home-service[data-waste-type] .symbol { color: var(--waste-ink); background: var(--waste-surface); }
-
-.object-group {
-  border-bottom: 1px solid var(--line);
-  padding: .5rem 0;
-}
-.object-group summary { cursor: pointer; font-weight: 650; }
-.object-group summary small { font-weight: 400; }
-.object-group[open] { grid-column: 1 / -1; }
-.object-group[open] > a { display: inline-block; margin: .5rem 0; }

@@ -10,8 +10,7 @@ export function availableItemVariants(variants, records, resolveVariant) {
 
 export function matchedItemTags(item, rule, choice) {
   if (!rule?.guide_choice || rule.listed) return [];
-  return [...(choice?.match_tags || []).filter(tag => item.tags?.includes(tag)),
-    ...(choice?.match_materials || []).filter(id => item.materials?.includes(id))];
+  return (choice?.match_tags || []).filter(tag => item.tags?.includes(tag));
 }
 
 // Each item refers back to the same source and wording as the municipal guide.

@@ -1,3 +1,6 @@
+[facts]
+municipal-60de0a2755016f048e68 = ["construction:transparent-packaging", "family:bubble-wrap", "material:plastic"]
+
 [[scope]]
 area = "changhua"
 source_item = "bubble-wrap"

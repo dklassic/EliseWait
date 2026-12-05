@@ -97,10 +97,10 @@ class SharedItemsTests(unittest.TestCase):
             root = Path(folder)
             write_json(root, "snapshots/new-taipei-recycling-items.json", {"records": [
                 {"name": name, "classification": "廢紙", "instructions": "僅新北的指示"}]})
-            (root / "data/shared-item-tags.toml").write_text('[category_tags]\n"廢紙" = []\n')
+            (root / "data/shared-item-tags.toml").write_text('[category_tags]\n"廢紙" = ["paper"]\n')
             area = {"area": "new-taipei", "coverage": {"pending": [name]}, "items": [], "rules": []}
             items, _ = build_shared_items(root, [], [area])
-            self.assertEqual([(i["id"], i["tags"], i.get("materials", [])) for i in items], [(provisional, ["directory-item"], [])])
+            self.assertEqual([(i["id"], i["tags"]) for i in items], [(provisional, ["paper"])])
             self.assertEqual(area["rules"], [])
             first = identity("reviewed", "審訂物品", "Reviewed object")
             secondary = identity("conditional", "另一適用物品", "Other applicable object")
@@ -182,11 +182,8 @@ class SharedItemsTests(unittest.TestCase):
         self.assertIn("ntpc-led-desk-lamp", shared)
         self.assertIn("ntpc-desk-lamp", shared)
         self.assertIn("坐墊", shared["ntpc-seat-pad"]["aliases"][LANG])
-        vocabulary = tomllib.loads((ROOT / "data/item-tags.toml").read_text())
-        for i in items:
-            self.assertTrue(i["tags"] or i.get("materials"), i["id"])
-            self.assertLessEqual(set(i["tags"]), vocabulary["tags"].keys())
-            self.assertLessEqual(set(i.get("materials", [])), vocabulary["materials"].keys())
+        tags = tomllib.loads((ROOT / "data/item-tags.toml").read_text())["tags"]
+        self.assertTrue(all(i["tags"] and set(i["tags"]) <= tags.keys() for i in items))
         self.assertTrue(all("chemical-products" not in i["tags"] for i in items if "塑膠水管" in i["names"][LANG]))
         tainan = next(a for a in overlays if a["area"] == "tainan")
         group = next(i for i in tainan["local_groups"] if "智慧回收機" in i["names"][LANG])

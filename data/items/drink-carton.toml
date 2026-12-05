@@ -1,7 +1,6 @@
 schema_version = 1
 id = "drink-carton"
-tags = ["container", "drink-cartons", "drink-container", "food-packaging", "packaging"]
-materials = ["paper"]
+tags = ["container", "drink-cartons", "drink-container", "food-packaging", "packaging", "paper"]
 
 [names]
 en = "Drink carton"

@@ -1,3 +1,7 @@
+[facts]
+municipal-3ffbdf96e0b5036cb4f9 = ["family:suitcase", "material:plastic", "part:whole"]
+municipal-51003283e26d1f82b30d = ["construction:composite", "family:suitcase", "part:whole"]
+
 [[scope]]
 area = "hsinchu-city"
 source_kind = "guide"

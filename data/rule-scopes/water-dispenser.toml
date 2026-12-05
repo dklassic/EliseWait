@@ -1,3 +1,6 @@
+[facts]
+municipal-da780027e1c8ef4e30d6 = ["family:water-dispenser", "size:large"]
+
 [[scope]]
 area = "kaohsiung"
 source_item = "municipal-dd437972a2da1c8051a7"

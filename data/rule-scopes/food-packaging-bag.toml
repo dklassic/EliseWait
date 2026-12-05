@@ -1,3 +1,6 @@
+[facts]
+municipal-57fed55f94d609238109 = ["family:food-packaging-bag", "part:whole"]
+
 [[scope]]
 area = "hsinchu-city"
 source_item = "municipal-8fabfb97364896c268c4"

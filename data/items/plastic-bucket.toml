@@ -1,7 +1,6 @@
 schema_version = 1
 id = "plastic-bucket"
-tags = ["container", "household-goods", "rigid-plastic-goods"]
-materials = ["plastic"]
+tags = ["container", "household-goods", "plastic", "rigid-plastic-goods"]
 
 [names]
 en = "Plastic bucket"

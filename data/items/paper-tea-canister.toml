@@ -1,7 +1,6 @@
 schema_version = 1
 id = "paper-tea-canister"
-tags = ["container", "food-packaging", "packaging", "plain-paper"]
-materials = ["paper"]
+tags = ["container", "food-packaging", "packaging", "paper", "plain-paper"]
 
 [names]
 en = "Paperboard tea canister"

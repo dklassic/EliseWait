@@ -1,7 +1,6 @@
 schema_version = 1
 id = "plastic-blister-shell"
-tags = ["formed-plastic-packaging", "packaging", "plastic-sheet-packaging", "rigid-packaging"]
-materials = ["plastic"]
+tags = ["formed-plastic-packaging", "packaging", "plastic", "plastic-sheet-packaging", "rigid-packaging"]
 
 [names]
 en = "Rigid plastic blister packaging"

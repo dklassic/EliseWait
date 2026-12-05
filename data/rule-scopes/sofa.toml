@@ -1,3 +1,6 @@
+[facts]
+ntpc-power-reclining-sofa = ["construction:powered", "family:sofa"]
+
 [[scope]]
 area = "taitung"
 source_kind = "guide"

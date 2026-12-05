@@ -1,3 +1,7 @@
+[facts]
+municipal-77c1a25949b01e0f098d = ["family:scrap-copper", "material:copper"]
+municipal-b280e259af1903d13231 = ["family:scrap-copper", "material:copper"]
+
 [[scope]]
 area = "kinmen"
 source_item = "municipal-eb251134174a529340ce"

@@ -1,3 +1,6 @@
+[facts]
+municipal-8ed6b676907afeddc511 = ["family:beef-bone", "part:whole", "size:large"]
+
 [[scope]]
 area = "changhua"
 source_item = "municipal-eb0e0834c7f5690a02ea"

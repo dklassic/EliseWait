@@ -1,3 +1,6 @@
+[facts]
+municipal-1266cc545f272ac38254 = ["family:chair", "material:iron", "part:whole"]
+
 [[scope]]
 area = "taipei"
 source_item = "ntpc-steel-table-or-chair"

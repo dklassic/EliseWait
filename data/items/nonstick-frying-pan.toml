@@ -1,7 +1,6 @@
 schema_version = 1
 id = "nonstick-frying-pan"
-tags = ["cookware", "food-preparation", "household-goods", "metal-wares"]
-materials = ["metal"]
+tags = ["cookware", "food-preparation", "household-goods", "metal", "metal-wares"]
 
 [names]
 en = "Nonstick frying pan"

@@ -1,3 +1,6 @@
+[facts]
+municipal-4cb5074681aec71fd331 = ["family:food-can", "material:metal", "part:whole"]
+
 [[scope]]
 area = "chiayi-county"
 source_item = "municipal-711e885acdc739dab18b"

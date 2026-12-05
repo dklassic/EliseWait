@@ -18,7 +18,6 @@ from cleanbus_routes import route_pages
 from tainan_stop_pages import tainan_stop_pages
 from bundle_validation import bilingual_text, https_link, validate_calendar
 from source_records import source_records, taiwan_date
-from item_model import object_index, physical_forms
 from compile_item_catalog import compile_catalog
 from municipal_item_catalog import load
 from street_shapes import bundle_shapes
@@ -598,9 +597,14 @@ for overlay in overlays:
 subprocess.run([*cargo, "validate-city-items", catalog_index, *catalog_paths], check=True)
 catalog_index.unlink()
 listed = [item for item in shared if item["id"] not in groups]
-objects = object_index(Path("data"), listed)
-item_variants = {obj["chooser"]: [form for form in obj["forms"] if form != obj["chooser"]]
-                 for obj in objects.values() if "chooser" in obj}
+item_variants = read("data/item-variants.toml")["variants"]
+individual_ids = {item["id"] for item in listed}
+for item, variants in item_variants.items():
+    # Choices open a concrete item directly. A target can never lead back
+    # through another type chooser or through a publisher's group heading.
+    if (item not in individual_ids or not variants or len(variants) != len(set(variants))
+            or not set(variants) <= individual_ids or set(variants).intersection(item_variants)):
+        raise ValueError(f"Invalid individual item variants for {item}")
 write(search_path, {**index, "items": listed})
 index_hash = hashlib.sha256(search_path.read_bytes()).hexdigest()
 bindings = load(bindings_path)
@@ -618,7 +622,6 @@ for overlay in overlays:
             named.update(binding.get("listed", []))
     for item in sorted(named):
         named_areas[item].append(area)
-topics = read("data/item-tags.toml")
 write(stage / "data/guide.json", {
     "named_item_areas": named_areas,
     "item_photo_areas": photo_areas,
@@ -626,8 +629,6 @@ write(stage / "data/guide.json", {
     "item_redirects": history["redirects"],
     "item_members": groups,
     "item_variants": item_variants,
-    "objects": objects,
-    "form_properties": physical_forms(Path("data")),
     "source_groups": [item for item in shared if item["id"] in groups],
     "authored_item_ids": sorted(p.stem for p in Path("data/items").glob("*.toml")),
     "source_records": records,
@@ -638,10 +639,7 @@ write(stage / "data/guide.json", {
     "ministry_route_directory": {"source": route_directory["source"], "published": route_directory["published"],
                                 "terms": sources["reuse"][directory_source["reuse"]]["terms"], "stop_cards_reviewed": card_edition["reviewed"]},
     "cleanbus": cleanbus,
-    "tags": topics["tags"],
-    "materials": topics["materials"],
-    "component_labels": topics["component_labels"],
-    "material_parents": topics["material_parents"],
+    "tags": read("data/item-tags.toml")["tags"],
     "sorting_guides": sorting_guides,
     "national_verdicts_from": national_guide["verdicts_from"],
     "guide_dates": {area: {k: guide[k] for k in ("reviewed", "verdicts_from")} for area, guide in guide_files.items()},

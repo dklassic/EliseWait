@@ -1,3 +1,6 @@
+[facts]
+municipal-3b88fd73073a33145e32 = ["family:bleach-container", "material:polyethylene", "part:whole"]
+
 [[scope]]
 area = "new-taipei"
 source_item = "bleach-bottle"

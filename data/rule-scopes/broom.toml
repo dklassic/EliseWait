@@ -1,3 +1,6 @@
+[facts]
+municipal-81277225383324ef9522 = ["construction:plastic-handle", "family:broom", "part:whole"]
+
 [[scope]]
 area = "changhua"
 source_item = "municipal-ce13c4c851e8cdf8f5e8"

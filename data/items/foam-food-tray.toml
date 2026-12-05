@@ -1,7 +1,6 @@
 schema_version = 1
 id = "foam-food-tray"
-tags = ["container", "eps-foodware", "food-packaging", "packaging", "rigid-packaging"]
-materials = ["foam", "plastic"]
+tags = ["container", "eps-foodware", "foam", "food-packaging", "packaging", "plastic", "rigid-packaging"]
 
 [names]
 en = "Foam food tray"

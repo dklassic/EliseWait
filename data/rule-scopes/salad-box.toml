@@ -1,3 +1,6 @@
+[facts]
+municipal-28337056045727a18021 = ["family:salad-box", "material:plastic", "part:whole"]
+
 [[scope]]
 area = "kinmen"
 source_kind = "guide"

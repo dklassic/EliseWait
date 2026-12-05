@@ -1,7 +1,6 @@
 schema_version = 1
 id = "toothpick"
-tags = ["food-utensil", "hygiene-products", "personal-care"]
-materials = ["wood"]
+tags = ["food-utensil", "hygiene-products", "personal-care", "wood"]
 
 [names]
 en = "Wooden toothpick"

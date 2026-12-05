@@ -1,7 +1,6 @@
 schema_version = 1
 id = "plastic-clothes-hanger"
-tags = ["household-goods", "rigid-plastic-goods"]
-materials = ["plastic"]
+tags = ["household-goods", "plastic", "rigid-plastic-goods"]
 
 [names]
 en = "Plastic clothes hanger"

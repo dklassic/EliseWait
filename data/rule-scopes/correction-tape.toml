@@ -1,3 +1,6 @@
+[facts]
+ntpc-correction-tape-dispenser-casing = ["family:correction-tape", "material:plastic", "part:casing"]
+
 [[scope]]
 area = "hsinchu-city"
 source_item = "municipal-4404224aabab5b9a43d0"

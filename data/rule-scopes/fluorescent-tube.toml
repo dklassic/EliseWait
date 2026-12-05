@@ -1,3 +1,6 @@
+[facts]
+municipal-7e12ef0ac86b2c38cc36 = ["condition:broken", "family:fluorescent-tube"]
+
 [[scope]]
 area = "kinmen"
 source_item = "municipal-aa4dc3218ddab53d7086"

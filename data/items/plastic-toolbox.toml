@@ -1,7 +1,6 @@
 schema_version = 1
 id = "plastic-toolbox"
-tags = ["container", "household-equipment", "household-goods", "rigid-plastic-goods"]
-materials = ["plastic"]
+tags = ["container", "household-equipment", "household-goods", "plastic", "rigid-plastic-goods"]
 
 [names]
 en = "Hard plastic toolbox"

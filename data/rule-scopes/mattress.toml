@@ -1,3 +1,6 @@
+[facts]
+municipal-1ca222ab9fdec3a85e06 = ["construction:spring", "family:mattress"]
+
 [[scope]]
 area = "taitung"
 source_item = "municipal-ac281a8a0c3830628565"

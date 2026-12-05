@@ -1,7 +1,6 @@
 schema_version = 1
 id = "paper-lined-sticker-backing"
-tags = ["stationery", "treated-paper"]
-materials = ["paper"]
+tags = ["paper", "stationery", "treated-paper"]
 
 [names]
 en = "Sticker backing paper"

@@ -1,3 +1,8 @@
+[facts]
+municipal-4ad9dd8397cecc152d6c = ["family:flat-glass", "part:whole"]
+ntpc-door-or-window-glass = ["family:flat-glass", "part:whole"]
+municipal-48d6febe87821f6a5218 = ["condition:shattered", "family:flat-glass", "part:whole"]
+
 [[scope]]
 area = "kaohsiung"
 source_item = "municipal-8ab1d58c79743bd4748f"

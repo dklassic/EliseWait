@@ -1,3 +1,6 @@
+[facts]
+ntpc-paper-instant-noodle-bowl = ["family:noodle-bowl", "material:paper", "part:whole"]
+
 [[scope]]
 area = "yilan"
 source_item = "municipal-c4f12a002ebc20b9549c"

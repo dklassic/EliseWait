@@ -1,7 +1,6 @@
 schema_version = 1
 id = "fruit-foam-net"
-tags = ["flexible-packaging", "food-packaging", "packaging"]
-materials = ["foam", "plastic"]
+tags = ["flexible-packaging", "foam", "food-packaging", "packaging", "plastic"]
 
 [names]
 en = "Foam fruit net"

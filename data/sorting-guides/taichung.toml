@@ -66,14 +66,12 @@ match_tags = ["food-glass-bottles", "glass-packaging", "glass-tableware", "glass
 id = "ceramics"
 tags = ["ceramic"]
 parent = "glass"
-label = { zh-Hant-TW = "家戶陶瓷容器、衛浴設備與磚瓦", en = "Household ceramics, bathroom fixtures and tiles" }
-guidance = { zh-Hant-TW = "家戶陶瓷食器、容器、陶瓷衛浴設備與磚瓦，請先分類裝袋。少量可交資源回收車，大量請先和清潔隊預約。", en = "Sort and bag household ceramic dishes, containers, ceramic fixtures, bricks and tiles. Hand small quantities to the recycling truck. For larger loads, arrange collection with the cleaning team." }
+label = { zh-Hant-TW = "少量陶瓷碗盤或磁磚", en = "A few ceramic plates, bowls or tiles" }
+guidance = { zh-Hant-TW = "少量家戶陶瓷碗盤、磁磚先分類裝袋，直接交回收車。大量請先與清潔隊約定時間。", en = "Sort and bag a small household quantity and hand it to the recycling truck. Arrange a time with the cleaning team for a large quantity." }
 source_url = "https://recycle.epb.taichung.gov.tw/recying/recying_11.asp"
 action = "trucks"
 stream = "recycling"
-match_materials = ["ceramic"]
-material_excludes_tags = ["building-material"]
-listed_items = ["municipal-763611cfa7eeb465b417", "municipal-7b8e09b6d8748625d8fa", "ntpc-fixed-ceramic-bathroom-sink"]
+match_tags = ["ceramic"]
 
 [[choice]]
 id = "plastic"

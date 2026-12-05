@@ -1,7 +1,6 @@
 schema_version = 1
 id = "perfume-glass-bottle"
-tags = ["bottle", "container", "glass-packaging", "packaging", "personal-care", "rigid-packaging"]
-materials = ["glass"]
+tags = ["bottle", "container", "glass", "glass-packaging", "packaging", "personal-care", "rigid-packaging"]
 
 [names]
 en = "Glass perfume bottle"

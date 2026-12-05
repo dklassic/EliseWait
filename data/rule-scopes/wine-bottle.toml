@@ -1,3 +1,6 @@
+[facts]
+municipal-25f04b6fa409a1858fb0 = ["family:wine-bottle", "material:glass"]
+
 [[scope]]
 area = "kaohsiung"
 source_item = "ntpc-glass-container"

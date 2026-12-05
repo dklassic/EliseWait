@@ -1,7 +1,6 @@
 schema_version = 1
 id = "bedsheet"
-tags = ["bedding", "home-furnishing", "household-goods", "household-textiles"]
-materials = ["textile"]
+tags = ["bedding", "home-furnishing", "household-goods", "household-textiles", "textile"]
 
 [names]
 en = "Bed sheet"

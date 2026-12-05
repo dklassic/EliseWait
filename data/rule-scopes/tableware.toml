@@ -1,3 +1,10 @@
+[facts]
+municipal-539be8a7f7198feb6fa1 = ["family:tableware", "part:whole"]
+municipal-41bb76350c7ec2d811b5 = ["family:tableware", "part:whole"]
+municipal-589383ffc2dbb38c8e20 = ["family:tableware", "part:whole"]
+municipal-77850ae87af9f6aa3e05 = ["family:tableware", "part:whole"]
+municipal-95f9e8e79208082d83e6 = ["family:tableware", "part:whole"]
+
 [[scope]]
 area = "taichung"
 source_item = "municipal-79e84481010b48a197c7"

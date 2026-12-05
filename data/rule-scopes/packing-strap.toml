@@ -1,3 +1,7 @@
+[facts]
+municipal-30f57f186b3e3aff56fe = ["construction:rough-yellow", "family:packing-strap"]
+municipal-5ba12adddaca79a9cbb0 = ["family:packing-strap", "material:pet"]
+
 [[scope]]
 area = "kaohsiung"
 source_item = "municipal-053d8b2d8986d3070978"

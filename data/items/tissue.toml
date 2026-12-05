@@ -1,7 +1,6 @@
 schema_version = 1
 id = "tissue"
-tags = ["hygiene-products", "personal-care"]
-materials = ["paper"]
+tags = ["hygiene-products", "paper", "personal-care"]
 
 [names]
 en = "Used tissue"

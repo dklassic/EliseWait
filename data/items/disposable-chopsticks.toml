@@ -1,7 +1,6 @@
 schema_version = 1
 id = "disposable-chopsticks"
-tags = ["food-utensil", "tableware"]
-materials = ["wood"]
+tags = ["food-utensil", "tableware", "wood"]
 
 [names]
 en = "Disposable bamboo chopsticks"

@@ -1,3 +1,6 @@
+[facts]
+disposable-paper-plate = ["construction:plate", "family:paper-tableware", "material:paper", "part:whole"]
+
 [[scope]]
 area = "kaohsiung"
 source_item = "municipal-003525d61723e2c48f72"

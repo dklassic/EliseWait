@@ -1,7 +1,6 @@
 schema_version = 1
 id = "melamine-tableware"
-tags = ["tableware"]
-materials = ["plastic"]
+tags = ["plastic", "tableware"]
 
 [names]
 en = "Melamine tableware"

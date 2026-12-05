@@ -1,3 +1,6 @@
+[facts]
+municipal-b09f1902439b4730302e = ["family:expired-food", "part:contents"]
+
 [[scope]]
 area = "new-taipei"
 source_item = "ntpc-expired-food-or-leftovers-excluding-raw-meat-and-offal"

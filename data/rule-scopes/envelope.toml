@@ -1,3 +1,6 @@
+[facts]
+municipal-e854bb68e1fe2d141c68 = ["condition:clean", "family:envelope", "material:paper", "part:whole"]
+
 [[scope]]
 area = "lienchiang"
 source_item = "municipal-79806f300b9c98af0bd7"

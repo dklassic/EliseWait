@@ -23,16 +23,13 @@ class RuleScopesTests(unittest.TestCase):
         self.row = {"name": "推車", "key": "42", "instructions": "請洽清潔隊"}
         self.write_rows([self.row])
         self.fingerprint = digest_row(self.row)
-        self.properties = self.data / "item-properties.toml"
-        self.properties.write_text("""
-[forms]
-steel = {family=["cart"], material=["metal"], part=["whole"], without=["material:wood"]}
-tire = {family=["cart"], material=["rubber"], part=["tire"]}
-wood = {family=["cart"], material=["wood"], part=["whole"]}
-unknown = {family=["cart"], part=["whole"]}
-pot = {family=["pot"], material=["metal"], part=["whole"]}
-""")
         self.review = f'''
+[facts]
+steel = ["family:cart", "material:metal", "part:whole", "without:material:wood"]
+tire = ["family:cart", "part:tire", "material:rubber"]
+wood = ["family:cart", "part:whole", "material:wood"]
+unknown = ["family:cart", "part:whole"]
+pot = ["family:pot", "part:whole", "material:metal"]
 [[scope]]
 area = "taoyuan"
 source_item = "cart"
@@ -211,7 +208,7 @@ match_tags = ["metal"]
         self.assertEqual(len(issues), 1)
         self.assertIn("No new binding", issues[0])
         self.assertEqual(area["rules"], [self.rule, direct])
-        self.properties.write_text(self.properties.read_text().replace('without=["material:wood"]', 'without=["material:metal"]'))
+        self.review = self.review.replace('"without:material:wood"', '"without:material:metal"')
         with self.assertRaisesRegex(ValueError, "Contradictory physical facts"):
             self.project([self.rule])
 

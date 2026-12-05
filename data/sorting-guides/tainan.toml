@@ -302,7 +302,7 @@ guidance = { zh-Hant-TW = "市表將杯口封膜、保鮮膜、膠帶、原子�
 source_url = "https://w3fs.tainan.gov.tw/Download.ashx?n=6LOH5rqQ5Zue5pS25a6j5bCOLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvMTE3L3JlbGZpbGUvMTI0ODMvMTI3ODg2L2NkN2FlZWMzLTQxY2ItNDA5ZC05YjgxLWZmZWE3YzNjYzUwOC5wZGY%3D"
 stream = "general"
 listed_items = ["plastic-cup-sealing-film", "plastic-cling-film", "packing-tape", "toothpick"]
-match_materials = ["rubber"]
+match_tags = ["rubber"]
 items = ["ballpoint-pen-barrel"]
 
 [[choice]]

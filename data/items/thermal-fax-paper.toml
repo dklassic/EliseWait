@@ -1,7 +1,6 @@
 schema_version = 1
 id = "thermal-fax-paper"
-tags = ["stationery", "treated-paper"]
-materials = ["paper"]
+tags = ["paper", "stationery", "treated-paper"]
 
 [names]
 en = "Thermal fax paper"

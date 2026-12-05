@@ -1,3 +1,6 @@
+[facts]
+municipal-8fa4088e982d0fc9e513 = ["family:potted-plant", "part:whole"]
+
 [[scope]]
 area = "kaohsiung"
 source_item = "municipal-1a2d64bd428a205f5f32"

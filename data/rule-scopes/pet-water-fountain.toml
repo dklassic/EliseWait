@@ -1,3 +1,6 @@
+[facts]
+municipal-a04d9c3cdf23e7e7c522 = ["construction:plug-in", "family:pet-water-fountain", "part:whole"]
+
 [[scope]]
 area = "new-taipei"
 source_item = "ntpc-electric-pet-water-fountain"

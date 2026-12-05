@@ -51,38 +51,6 @@ try {
   location.hash = "#guide?area=taipei&lang=en&date=2020-01-01&item=" + bulb;
   await until(() => $("#answer h2")?.textContent === "Light bulb" && !$("#answer .item-variants") &&
     $("#answer").textContent.includes("Local item rule unavailable"), "No type handoff before effective dates");
-  const [guide, index] = await Promise.all(["guide", "search"].map(name =>
-    fetch("./data/" + name + ".json").then(response => response.json())));
-  const memberships = Object.values(guide.objects).flatMap(object => object.forms);
-  const formIds = new Set(memberships);
-  if (formIds.size !== memberships.length || formIds.size !== index.items.length
-      || index.items.some(item => !formIds.has(item.id) || item.tags.some(tag => Object.hasOwn(guide.materials, tag))))
-    throw Error("Every form needs one object and independent material and tag IDs");
-  const umbrella = index.items.find(item => item.id === "municipal-964c1f11b09d320c0310");
-  if (umbrella.materials?.length || !guide.form_properties[umbrella.id].components.frame.includes("steel"))
-    throw Error("The steel frame should be searchable without classifying the whole umbrella as metal");
-  location.hash = "#guide?area=taipei&lang=en&date=2026-12-05&query=Cutting%20board";
-  await until(() => $('#matches [data-object="cutting-board"]'), "Cutting board object search");
-  $('#matches [data-object="cutting-board"]').click();
-  await until(() => $("#object-material") && document.querySelectorAll("#answer [data-item]").length === 3,
-    "Wood, rubber and plastic boards grouped together");
-  $("#object-material").value = "plastic";
-  $("#object-material").dispatchEvent(new Event("change", {bubbles: true}));
-  await until(() => document.querySelectorAll("#answer [data-item]").length === 1
-    && $('#answer [data-item="ntpc-plastic-cutting-board"]'), "Filter to plastic cutting board");
-  $('#answer [data-item="ntpc-plastic-cutting-board"]').click();
-  await until(() => $("#answer h2")?.textContent === "Plastic cutting board"
-    && $("#answer .disposal-instruction")?.textContent.toLowerCase().includes("recycling"),
-    "Plastic form opens its own Taipei recycling rule");
-  history.back();
-  await until(() => $("#object-material")?.value === "plastic", "Back preserves the selected material");
-  $("#object-material").value = "wood";
-  $("#object-material").dispatchEvent(new Event("change", {bubbles: true}));
-  await until(() => $('#answer [data-item="municipal-0629b50b56bde0916888"]'), "Wood board filter");
-  $('#answer [data-item="municipal-0629b50b56bde0916888"]').click();
-  await until(() => $("#answer h2")?.textContent === "Wooden cutting board"
-    && $("#answer .disposal-instruction")?.textContent.toLowerCase().includes("garbage"),
-    "Wood form opens its own Taipei general waste rule");
   await fetch("/__result", {method: "POST", body: "{}"});
 } catch (error) {
   await fetch("/__result", {method: "POST", body: JSON.stringify({error: String(error.stack || error)})});

@@ -1,7 +1,6 @@
 schema_version = 1
 id = "laminated-paper"
-tags = ["treated-paper"]
-materials = ["paper"]
+tags = ["paper", "treated-paper"]
 
 [names]
 en = "Plastic-laminated paper"

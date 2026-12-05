@@ -1,7 +1,6 @@
 schema_version = 1
 id = "wooden-lunch-box"
-tags = ["container", "food-packaging", "packaging", "tableware"]
-materials = ["wood"]
+tags = ["container", "food-packaging", "packaging", "tableware", "wood"]
 
 [names]
 en = "Wood-veneer lunch box"

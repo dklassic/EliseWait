@@ -1,3 +1,6 @@
+[facts]
+municipal-a8702029b7cbf9fb51da = ["condition:clean", "family:paper-sheet", "material:paper", "part:whole"]
+
 [[scope]]
 area = "pingtung"
 source_item = "municipal-dd5f2b44ef524a887542"

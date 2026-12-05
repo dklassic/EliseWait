@@ -1,3 +1,10 @@
+[facts]
+municipal-16e8c9c5457514f157df = ["condition:dirty", "family:plastic-bag", "material:plastic"]
+municipal-218531cdf3dbe64f63be = ["condition:clean", "family:plastic-bag", "material:plastic", "part:whole"]
+municipal-8fabfb97364896c268c4 = ["condition:clean", "construction:single-material", "family:plastic-bag", "material:plastic", "part:whole"]
+municipal-f657acfdcc1aa02bd790 = ["construction:single-material", "family:plastic-bag", "material:plastic", "part:whole"]
+ntpc-laminated-plastic-bag-with-foil-or-paper = ["construction:laminated", "family:plastic-bag"]
+
 [[scope]]
 area = "lienchiang"
 source_item = "municipal-7476146dc56cc87d530c"

@@ -1,7 +1,6 @@
 schema_version = 1
 id = "stuffed-toy"
-tags = ["household-goods"]
-materials = ["textile"]
+tags = ["household-goods", "textile"]
 
 [names]
 en = "Stuffed toy"

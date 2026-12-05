@@ -15,14 +15,13 @@ def item(ident, name):
 class SharedItemHistoryTests(unittest.TestCase):
     def test_withdrawal_keeps_bookmark_without_carrying_over_city_directions(self):
         base, added = item("shared", "共用物品"), item("municipal-example", "新增品項")
-        added["materials"] = ["wood"]
         active, first, _ = reconcile_identities([base, added], {"shared"}, {}, {})
         self.assertEqual([r["id"] for r in active], ["municipal-example", "shared"])
         active, second, changes = reconcile_identities([base], {"shared"}, {}, first)
         self.assertEqual(active[0], added)
         self.assertEqual(first, second)
         self.assertEqual(changes["retained_after_withdrawal"], [added["id"]])
-        self.assertEqual(set(second["items"][added["id"]]), {"names", "aliases", "tags", "materials"})
+        self.assertEqual(set(second["items"][added["id"]]), {"names", "aliases", "tags"})
 
     def test_reviewed_merge_and_subsequent_refresh_preserve_old_links(self):
         old, current = item("old-lamp", "舊燈名"), item("desk-lamp", "檯燈")

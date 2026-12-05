@@ -1,7 +1,6 @@
 schema_version = 1
 id = "paper-flyer"
-tags = ["plain-paper", "printed-material"]
-materials = ["paper"]
+tags = ["paper", "plain-paper", "printed-material"]
 
 [names]
 en = "Paper flyer"

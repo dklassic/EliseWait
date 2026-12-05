@@ -1,7 +1,6 @@
 schema_version = 1
 id = "bottle-cap"
-tags = ["components", "packaging"]
-materials = ["plastic"]
+tags = ["components", "packaging", "plastic"]
 
 [names]
 en = "Plastic bottle cap"

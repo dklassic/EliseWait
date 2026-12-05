@@ -1,7 +1,6 @@
 schema_version = 1
 id = "plastic-bag"
-tags = ["bags", "film", "flexible-packaging", "packaging"]
-materials = ["plastic"]
+tags = ["bags", "film", "flexible-packaging", "packaging", "plastic"]
 
 [names]
 en = "Plastic shopping bag"

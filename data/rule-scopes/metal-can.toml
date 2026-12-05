@@ -1,3 +1,7 @@
+[facts]
+municipal-7d25095141706c1910e7 = ["family:metal-can", "material:metal", "part:whole"]
+ntpc-steel-can = ["family:metal-can", "material:iron", "material:metal"]
+
 [[scope]]
 area = "chiayi-city"
 source_kind = "guide"

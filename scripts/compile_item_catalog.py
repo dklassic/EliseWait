@@ -4,7 +4,6 @@ from pathlib import Path
 import sys
 import tomllib
 
-from item_model import attach_materials
 from item_identity_history import reconcile_identities
 from municipal_item_catalog import build_municipal_overlay, load, name_index, safe_source
 from municipal_rule_scopes import apply_rule_scopes
@@ -102,7 +101,6 @@ def compile_catalog(root, areas, *, publisher_rows=None, scope_issues=None):
     apply_rule_scopes(data, shared, overlays, source_rules, {a["id"]: a["tracker_url"] for a in areas}, scope_issues)
     groups = separate_group_aliases(shared, splits, history["redirects"])
     apply_regional_readings(data, shared, history["redirects"])
-    attach_materials(data, [*shared, *(i for overlay in overlays for i in overlay["local_groups"])])
     index = {"schema_version": 1, "items": shared, "zhuyin": tomllib.loads((data / "search/zhuyin.toml").read_text())}
     for overlay in overlays:
         del overlay["items"]

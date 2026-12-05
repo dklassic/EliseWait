@@ -1,0 +1,49 @@
+# A resident selects the physical type. These links carry no disposal rule.
+# Each target is a more specific, individually searchable object.
+[variants]
+# Cup
+municipal-95f9e8e79208082d83e6 = [
+  "paper-cup",
+  "municipal-51e25edb9bb7259f1b2b", # glass drinking cup
+  "ntpc-ceramic-coffee-mug",
+  "ntpc-plastic-drinking-cup",
+  "plastic-drink-cup",
+  "ntpc-polystyrene-cup",
+  "municipal-bb6930934eae2810ab40", # steel cup
+  "ntpc-collapsible-silicone-cup",
+]
+# Bowl
+municipal-41bb76350c7ec2d811b5 = [
+  "paper-bowl",
+  "municipal-e491ed069b80d50998e9", # glass bowl
+  "municipal-b355c7f38a50aa13d21a", # ceramic bowl
+  "municipal-22a76193244ceb16b9ab", # plastic bowl
+  "municipal-4cb8975663394f11a346", # steel bowl
+  "municipal-21e916a0c52960c20d88", # foam food bowl
+]
+# Plate
+municipal-589383ffc2dbb38c8e20 = [
+  "disposable-paper-plate",
+  "municipal-cc979bd3ffec5b604001", # glass plate
+  "municipal-88f8d61fd021e7de26c1", # ceramic plate
+  "ntpc-plastic-plate",
+  "municipal-382a8076271ecbab29aa", # melamine plate
+  "municipal-5637d9350c621633adb9", # foam food plate
+]
+# Saucer
+municipal-77850ae87af9f6aa3e05 = ["municipal-d95901f34eb3531fb0cf"] # ceramic saucer
+# Meal box
+municipal-539be8a7f7198feb6fa1 = [
+  "paper-lunch-box",
+  "municipal-d183f9e8e2161107f2dd", # plastic takeaway meal box
+  "wooden-lunch-box",
+]
+# Light bulb
+municipal-249d0d8356c8dde2dbdf = [
+  "municipal-c35946c77cc7cba7e208", # LED bulb
+  "compact-fluorescent",
+  "municipal-d168364f7b10ec05a1a6", # tungsten filament bulb
+  "ntpc-mercury-vapor-bulb",
+  "ntpc-infrared-bulb",
+  "municipal-fcdc944429160da9b661", # broken fluorescent bulb
+]

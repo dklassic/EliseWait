@@ -1,7 +1,6 @@
 schema_version = 1
 id = "glass-oil-bottle"
-tags = ["bottle", "container", "food-glass-bottles", "food-packaging", "glass-packaging", "packaging", "rigid-packaging"]
-materials = ["glass"]
+tags = ["bottle", "container", "food-glass-bottles", "food-packaging", "glass", "glass-packaging", "packaging", "rigid-packaging"]
 
 [names]
 en = "Glass cooking oil bottle"

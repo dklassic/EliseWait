@@ -1,3 +1,6 @@
+[facts]
+municipal-249d0d8356c8dde2dbdf = ["family:bulb", "part:whole"]
+
 [[scope]]
 area = "hsinchu-city"
 source_item = "municipal-70e523dc70ae32aad127"

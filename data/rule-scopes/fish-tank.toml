@@ -1,3 +1,7 @@
+[facts]
+municipal-91afae6725247ba58b82 = ["construction:ordinary-glass", "family:fish-tank", "material:glass"]
+municipal-995b6f5d1cdd2daa8a91 = ["construction:tempered", "family:fish-tank", "material:glass"]
+
 [[scope]]
 area = "taoyuan"
 source_kind = "guide"

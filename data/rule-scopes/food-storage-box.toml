@@ -1,3 +1,6 @@
+[facts]
+plastic-food-box = ["family:food-storage-box", "material:plastic", "part:whole"]
+
 [[scope]]
 area = "kaohsiung"
 source_item = "municipal-053d8b2d8986d3070978"

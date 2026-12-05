@@ -1,3 +1,6 @@
+[facts]
+umbrella-frame = ["family:umbrella", "material:metal", "part:frame"]
+
 [[scope]]
 area = "taichung"
 source_item = "municipal-aebd7ec716fac64ba498"

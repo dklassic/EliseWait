@@ -1,3 +1,8 @@
+[facts]
+municipal-40a144faf5ea6aa88212 = ["condition:dirty", "family:eps-packaging", "material:expanded-polystyrene", "part:whole"]
+municipal-725e639384cf7ea59e9f = ["condition:clean", "family:eps-packaging", "material:expanded-polystyrene", "part:whole"]
+packing-foam = ["family:eps-packaging", "material:expanded-polystyrene", "part:whole"]
+
 [[scope]]
 area = "taitung"
 source_item = "municipal-af95345b7d6868c38d4a"

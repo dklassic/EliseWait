@@ -1,3 +1,7 @@
+[facts]
+municipal-d6fb17818a5e39278db3 = ["family:stapler", "material:iron", "material:metal"]
+ntpc-metal-stapler = ["family:stapler", "material:metal"]
+
 [[scope]]
 area = "changhua"
 source_item = "municipal-23bef434b6664115efc7"

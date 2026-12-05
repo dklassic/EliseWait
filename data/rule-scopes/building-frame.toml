@@ -1,3 +1,7 @@
+[facts]
+municipal-8b0435b5fce8ddd39605 = ["family:building-frame", "material:aluminum", "part:frame"]
+municipal-906906666fc0e495bd5b = ["family:building-frame", "material:aluminum", "part:frame"]
+
 [[scope]]
 area = "taipei"
 source_item = "municipal-cfd08245bc85ea9619e0"

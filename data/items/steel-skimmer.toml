@@ -1,7 +1,6 @@
 schema_version = 1
 id = "steel-skimmer"
-tags = ["food-preparation", "food-utensil", "household-goods", "metal-wares"]
-materials = ["metal"]
+tags = ["food-preparation", "food-utensil", "household-goods", "metal", "metal-wares"]
 
 [names]
 en = "Stainless-steel skimmer"

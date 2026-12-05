@@ -1,3 +1,6 @@
+[facts]
+municipal-28ae3708132f7ef9a358 = ["family:bottle", "material:plastic", "part:whole"]
+
 [[scope]]
 area = "tainan"
 source_item = "municipal-a579a9b516f4f65968e2"

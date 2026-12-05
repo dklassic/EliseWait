@@ -1,3 +1,6 @@
+[facts]
+municipal-e2db97202f5891de05dd = ["family:container", "material:plastic", "part:whole"]
+
 [[scope]]
 area = "chiayi-city"
 source_item = "municipal-adc624e058777cbd6ec1"

@@ -1,3 +1,7 @@
+[facts]
+municipal-a4be583036b0cbc380e8 = ["family:fork", "material:plastic", "part:whole"]
+municipal-c2d259d7c66746ff3b9d = ["family:fork"]
+
 [[scope]]
 area = "taichung"
 source_item = "municipal-c2d259d7c66746ff3b9d"

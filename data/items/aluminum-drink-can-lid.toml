@@ -1,7 +1,6 @@
 schema_version = 1
 id = "aluminum-drink-can-lid"
-tags = ["components", "metal-part", "packaging"]
-materials = ["metal"]
+tags = ["components", "metal", "metal-part", "packaging"]
 
 [names]
 en = "Aluminum drink can lid"

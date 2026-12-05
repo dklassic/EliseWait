@@ -148,11 +148,11 @@ zh-Hant-TW = "玻璃包裝瓶罐"
 en = "Household glassware"
 zh-Hant-TW = "玻璃器皿"
 
-[materials.glass]
+[tags.glass]
 en = "Glass"
 zh-Hant-TW = "玻璃"
 
-[materials.ceramic]
+[tags.ceramic]
 en = "Ceramic"
 zh-Hant-TW = "陶瓷"
 
@@ -160,7 +160,7 @@ zh-Hant-TW = "陶瓷"
 en = "Rigid plastic household goods"
 zh-Hant-TW = "硬質塑膠用品"
 
-[materials.foam]
+[tags.foam]
 en = "Foam"
 zh-Hant-TW = "發泡材料"
 
@@ -168,15 +168,15 @@ zh-Hant-TW = "發泡材料"
 en = "Thin films"
 zh-Hant-TW = "薄膜"
 
-[materials.plastic]
+[tags.plastic]
 en = "Plastic"
 zh-Hant-TW = "塑膠"
 
-[materials.wood]
+[tags.wood]
 en = "Wood and bamboo"
 zh-Hant-TW = "木與竹"
 
-[materials.rubber]
+[tags.rubber]
 en = "Rubber"
 zh-Hant-TW = "橡膠"
 
@@ -184,11 +184,11 @@ zh-Hant-TW = "橡膠"
 en = "Metal parts"
 zh-Hant-TW = "金屬零件"
 
-[materials.metal]
+[tags.metal]
 en = "Metal"
 zh-Hant-TW = "金屬"
 
-[materials.paper]
+[tags.paper]
 en = "Paper and cardboard"
 zh-Hant-TW = "紙與紙板"
 
@@ -292,7 +292,7 @@ zh-Hant-TW = "寢具"
 en = "Household textiles"
 zh-Hant-TW = "家用織品"
 
-[materials.textile]
+[tags.textile]
 en = "Textiles"
 zh-Hant-TW = "紡織品"
 
@@ -428,7 +428,7 @@ zh-Hant-TW = "含鋁箔內層的複合包裝袋"
 en = "Plastic bubble cushioning"
 zh-Hant-TW = "氣泡緩衝膜"
 
-[materials.silicone]
+[tags.silicone]
 en = "Silicone"
 zh-Hant-TW = "矽膠"
 
@@ -572,194 +572,3 @@ zh-Hant-TW = "廢潤滑油"
 [tags.medicine]
 en = "Medicines"
 zh-Hant-TW = "藥品"
-
-[materials.acrylic]
-en = "Acrylic"
-zh-Hant-TW = "壓克力"
-
-[materials.aluminum]
-en = "Aluminum"
-zh-Hant-TW = "鋁"
-
-[materials.asbestos-containing]
-en = "Asbestos containing"
-zh-Hant-TW = "含石綿"
-
-[materials.bamboo]
-en = "Bamboo"
-zh-Hant-TW = "竹"
-
-[materials.biobased]
-en = "Biobased"
-zh-Hant-TW = "生質材料"
-
-[materials.bioplastic]
-en = "Bioplastic"
-zh-Hant-TW = "生質塑膠"
-
-[materials.burlap]
-en = "Burlap"
-zh-Hant-TW = "粗麻布"
-
-[materials.carbon-fiber]
-en = "Carbon fiber"
-zh-Hant-TW = "碳纖維"
-
-[materials.cardboard]
-en = "Cardboard"
-zh-Hant-TW = "紙板"
-
-[materials.concrete]
-en = "Concrete"
-zh-Hant-TW = "混凝土"
-
-[materials.copper]
-en = "Copper"
-zh-Hant-TW = "銅"
-
-[materials.diatomaceous-earth]
-en = "Diatomaceous earth"
-zh-Hant-TW = "矽藻土"
-
-[materials.earthenware]
-en = "Earthenware"
-zh-Hant-TW = "陶"
-
-[materials.expanded-polystyrene]
-en = "Expanded polystyrene"
-zh-Hant-TW = "發泡聚苯乙烯"
-
-[materials.foil]
-en = "Foil"
-zh-Hant-TW = "金屬箔"
-
-[materials.hdpe]
-en = "HDPE"
-zh-Hant-TW = "高密度聚乙烯"
-
-[materials.iron]
-en = "Iron"
-zh-Hant-TW = "鐵"
-
-[materials.ldpe]
-en = "LDPE"
-zh-Hant-TW = "低密度聚乙烯"
-
-[materials.leather]
-en = "Leather"
-zh-Hant-TW = "皮革"
-
-[materials.melamine]
-en = "Melamine"
-zh-Hant-TW = "美耐皿"
-
-[materials.mixed]
-en = "Mixed"
-zh-Hant-TW = "混合材質"
-
-[materials.molded-pulp]
-en = "Molded pulp"
-zh-Hant-TW = "紙漿模塑"
-
-[materials.nonwoven-fabric]
-en = "Nonwoven fabric"
-zh-Hant-TW = "不織布"
-
-[materials.nylon]
-en = "Nylon"
-zh-Hant-TW = "尼龍"
-
-[materials.other-resin]
-en = "Other resin"
-zh-Hant-TW = "其他樹脂"
-
-[materials.paperboard]
-en = "Paperboard"
-zh-Hant-TW = "厚紙板"
-
-[materials.pet]
-en = "PET"
-zh-Hant-TW = "聚對苯二甲酸乙二酯（PET）"
-
-[materials.plant-fibre]
-en = "Plant fibre"
-zh-Hant-TW = "植物纖維"
-
-[materials.polyethylene]
-en = "Polyethylene"
-zh-Hant-TW = "聚乙烯"
-
-[materials.polypropylene]
-en = "Polypropylene"
-zh-Hant-TW = "聚丙烯"
-
-[materials.polystyrene]
-en = "Polystyrene"
-zh-Hant-TW = "聚苯乙烯"
-
-[materials.porcelain]
-en = "Porcelain"
-zh-Hant-TW = "瓷"
-
-[materials.pulp]
-en = "Pulp"
-zh-Hant-TW = "紙漿"
-
-[materials.pvc]
-en = "PVC"
-zh-Hant-TW = "聚氯乙烯（PVC）"
-
-[materials.rattan]
-en = "Rattan"
-zh-Hant-TW = "藤"
-
-[materials.stainless-steel]
-en = "Stainless steel"
-zh-Hant-TW = "不鏽鋼"
-
-[materials.steel]
-en = "Steel"
-zh-Hant-TW = "鋼"
-
-[materials.stone]
-en = "Stone"
-zh-Hant-TW = "石材"
-
-[materials.straw]
-en = "Straw"
-zh-Hant-TW = "稻草"
-
-[materials.fiberglass]
-en = "Fiberglass"
-zh-Hant-TW = "玻璃纖維"
-
-# Broader materials used for discovery. A municipal predicate still requires its own reviewed match.
-[material_parents]
-aluminum = "metal"
-copper = "metal"
-iron = "metal"
-steel = "metal"
-stainless-steel = "steel"
-earthenware = "ceramic"
-porcelain = "ceramic"
-cardboard = "paper"
-paperboard = "paper"
-molded-pulp = "pulp"
-hdpe = "polyethylene"
-ldpe = "polyethylene"
-polyethylene = "plastic"
-polypropylene = "plastic"
-polystyrene = "plastic"
-expanded-polystyrene = "polystyrene"
-pet = "plastic"
-pvc = "plastic"
-acrylic = "plastic"
-melamine = "plastic"
-nonwoven-fabric = "textile"
-burlap = "textile"
-
-[component_labels]
-handle = { en = "Handle", zh-Hant-TW = "握柄" }
-lining = { en = "Lining", zh-Hant-TW = "內襯" }
-frame = { en = "Frame", zh-Hant-TW = "骨架" }
-springs = { en = "Springs", zh-Hant-TW = "彈簧" }

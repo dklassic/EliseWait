@@ -1,3 +1,6 @@
+[facts]
+municipal-1307d9b76e1ea00c48ef = ["family:egg-carton", "material:molded-pulp"]
+
 [[scope]]
 area = "pingtung"
 source_item = "municipal-dd5f2b44ef524a887542"

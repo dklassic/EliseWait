@@ -1,3 +1,6 @@
+[facts]
+plastic-milk-bottle = ["family:milk-bottle", "material:plastic", "part:whole"]
+
 [[scope]]
 area = "kaohsiung"
 source_item = "municipal-053d8b2d8986d3070978"

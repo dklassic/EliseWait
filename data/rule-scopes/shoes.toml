@@ -1,3 +1,6 @@
+[facts]
+ntpc-silicone-shoes = ["family:shoes", "material:silicone", "part:whole"]
+
 [[scope]]
 area = "chiayi-city"
 source_kind = "guide"

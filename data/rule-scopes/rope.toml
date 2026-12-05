@@ -1,3 +1,6 @@
+[facts]
+municipal-a03d43e33cf44c533a2b = ["construction:composite", "family:rope", "material:plastic", "part:whole"]
+
 [[scope]]
 area = "kaohsiung"
 source_item = "municipal-053d8b2d8986d3070978"
