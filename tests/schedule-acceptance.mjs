@@ -196,7 +196,8 @@ async function audit() {
                 const target = link.getBoundingClientRect();
                 const label = link.querySelector(".nav-short").getBoundingClientRect();
                 return target.top === nav.firstElementChild.getBoundingClientRect().top && target.height >= 44 &&
-                    target.width >= 44 && label.width > 0 && label.left >= target.left && label.right <= target.right;
+                    target.width >= 44 && target.left >= bar.left && target.right <= bar.right &&
+                    label.width > 0 && label.left >= target.left && label.right <= target.right;
             }), "bottom navigation targets or labels do not fit at " + width + " in " + language);
         }
     }
