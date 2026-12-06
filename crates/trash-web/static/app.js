@@ -66,12 +66,12 @@ function context() {
 }
 const city = () => guide.areas.find((a) => a.id === state.area);
 const views = {
-  home: ["首頁", "Home", "home"],
-  guide: ["分類查詢", "Disposal guide", "guide"],
-  schedule: ["收運日程", "Agenda", "calendar"],
-  trucks: ["垃圾車", "Truck tracker", "truck"],
-  bins: ["公共垃圾桶", "Public bins", "bin"],
-  "clothing-bins": ["舊衣回收箱", "Clothing bins", "clothing"],
+  home: ["首頁", "Home", "home", "首頁", "Home"],
+  guide: ["分類查詢", "Disposal guide", "guide", "分類", "Guide"],
+  schedule: ["收運日程", "Agenda", "calendar", "日程", "Agenda"],
+  trucks: ["垃圾車", "Truck tracker", "truck", "垃圾車", "Trucks"],
+  bins: ["公共垃圾桶", "Public bins", "bin", "垃圾桶", "Bins"],
+  "clothing-bins": ["舊衣回收箱", "Clothing bins", "clothing", "舊衣", "Clothing"],
 };
 function updateLocationLink() {
   const {params} = readRoute();
@@ -94,8 +94,8 @@ function renderHeader() {
   $("brand").href = route("home", {district: state.district});
   $("navigation").innerHTML = Object.entries(views)
     .map(
-      ([v, [z, e, i]]) =>
-        `<a class="${v === state.view ? "active" : ""}" ${v === state.view ? 'aria-current="page"' : ""} href="${esc(route(v, {district: state.district}))}">${icon(i)} ${t(z, e)}</a>`,
+      ([v, [z, e, i, shortZh, shortEn]]) =>
+        `<a class="${v === state.view ? "active" : ""}" ${v === state.view ? 'aria-current="page"' : ""} href="${esc(route(v, {district: state.district}))}" aria-label="${t(z, e)}">${icon(i)}<span class="nav-full">${t(z, e)}</span><span class="nav-short">${t(shortZh, shortEn)}</span></a>`,
     )
     .join("");
 }

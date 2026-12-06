@@ -174,6 +174,37 @@ async function audit() {
         const links = [...doc.querySelectorAll(".agenda-month-jumps a")].map(a => a.getBoundingClientRect());
         check(links.length >= 2 && links.every(r => r.left >= 0 && r.right <= width), "month jumps outside narrow viewport");
     }
+    const doc = frame.contentDocument;
+    const win = frame.contentWindow;
+    const nav = doc.getElementById("navigation");
+    for (const language of ["en", "zh-Hant-TW"]) {
+        if (doc.documentElement.lang !== language) doc.getElementById("language").click();
+        await until(() => doc.documentElement.lang === language, "navigation language");
+        for (const width of [320, 390, 560, 561]) {
+            frame.style.width = width + "px";
+            await new Promise(requestAnimationFrame);
+            if (width === 561) {
+                check(win.getComputedStyle(nav).position !== "fixed" && nav.querySelector(".nav-full").offsetWidth > 0,
+                    "full navigation should return above the phone breakpoint");
+                continue;
+            }
+            win.scrollTo(0, doc.documentElement.scrollHeight);
+            const bar = nav.getBoundingClientRect();
+            check(bar.bottom === win.innerHeight && doc.querySelector("footer").getBoundingClientRect().bottom <= bar.top + 1,
+                "bottom navigation covers the footer at " + width);
+            check(nav.children.length === 6 && [...nav.children].every(link => {
+                const target = link.getBoundingClientRect();
+                const label = link.querySelector(".nav-short").getBoundingClientRect();
+                return target.top === nav.firstElementChild.getBoundingClientRect().top && target.height >= 44 &&
+                    target.width >= 44 && label.width > 0 && label.left >= target.left && label.right <= target.right;
+            }), "bottom navigation targets or labels do not fit at " + width + " in " + language);
+        }
+    }
+    frame.style.width = "320px";
+    doc.getElementById("area").click();
+    await until(() => nav.hidden, "location picker");
+    check(nav.getClientRects().length === 0 && win.getComputedStyle(doc.body).paddingBottom === "0px",
+        "location picker kept the bottom navigation or its reserved space");
     return {days: days.length, widths};
 }
 try {
