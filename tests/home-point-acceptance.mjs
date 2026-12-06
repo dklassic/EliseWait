@@ -96,12 +96,15 @@ async function checkFullList() {
     more().click();
     const all = readVisits(Infinity);
     check(all.includes("remote-past-49") && all.includes("latest"), "paging missed matching pickups");
+    window.dispatchEvent(new StorageEvent("storage", {key: "tw-guide-stops"}));
+    await until(() => result("ready"), "the full timetable to refresh its saved stops");
+    check(readVisits(Infinity).length === all.length && !more(), "refreshing saved stops should preserve expanded pages");
 
     select("nearby-sort", "distance");
     const nearest = readVisits(Infinity);
     check(nearest.length === 50 && nearest.slice(0, 6).join(",") === "latest,still-open,previous-night,inside-default,z-nearer-at-nine,a-farther-at-nine",
         "distance sort should use the full list and the unrounded distances from home");
-    showPast.click();
+    get("nearby-show-past").click();
     check(readVisits(Infinity).join(",") === "latest,inside-default,z-nearer-at-nine,a-farther-at-nine,past-radius,overnight-window,current-minute" && !more(),
         "hiding past pickups should include the current pickup minute and any open window in distance order");
     select("nearby-distance", 50);
@@ -115,7 +118,7 @@ async function checkFullList() {
     for (const tick of minuteTicks.splice(0)) tick();
     await until(() => !readVisits(Infinity).includes("current-minute"), "expired pickups to clear at the minute boundary");
     check(!readVisits(Infinity).includes("overnight-window"), "expired collection window stayed visible");
-    showPast.click();
+    get("nearby-show-past").click();
     select("nearby-distance", 50);
     return {all, filtered: readVisits(50)};
 }
@@ -234,15 +237,10 @@ async function audit() {
     await openEditor();
     input("24.9937, 121.3010");
     await save();
-    await until(() => result("ready") && get("home-nearby-results").querySelector("[data-nearby-coverage] a[href^='#trucks']"), "expanded results with the local address timetable");
+    await until(() => result("unavailable") && get("home-nearby-results").querySelector("[data-nearby-coverage] a[href^='#trucks']"), "the local address timetable for Taoyuan");
     check(new URLSearchParams(get("area").hash.split("?")[1]).get("area") === "taoyuan" && stored().area === "taoyuan",
         "saving a house failed to update the dashboard municipality");
-    const expandedNext = get("nearby-next")?.querySelector("[data-stop-id]");
-    check(visible(expandedNext) && Number(expandedNext.dataset.distance) > 50,
-        "the expanded search should feature an available pickup when none is within 50 metres");
-    const expandedVisits = readVisits(Infinity);
-    check(expandedVisits.filter(id => id === expandedNext.dataset.stopId).length === 1,
-        "the featured fallback stop should appear only once");
+    check(readVisits(Infinity).length === 0, "the Taoyuan home should omit distant Taipei pickups");
     await openEditor();
     searchAddress("圖書館");
     const matches = () => [...get("home-point-results").querySelectorAll("button")];

@@ -27,7 +27,7 @@ import { districtNames } from "./collection-days.js";
 import { renderHome } from "./home.js";
 import { renderSavedStops } from "./saved-stops.js";
 import { renderReminderList } from "./reminder-list.js";
-import { refreshSavedStopButtons } from "./home-nearby.js";
+import { renderHomeNearby } from "./home-nearby.js";
 import { setSourceRecords, showSourceDirectory, sourceDates } from "./provenance.js";
 import { availableItemVariants, matchedItemTags, municipalRules, unanimousDisposal } from "./guide-rules.js";
 import { clothingBinLink, isClothingBinQuery, sortingGuide, tagLinks, wearableClothingRule } from "./sorting-guide.js";
@@ -1119,7 +1119,7 @@ async function boot() {
       $("saved-stops-page").dispatchEvent(new Event("refresh"));
     if (state.view !== "home" || disposePicker) return;
     if (event.key === "tw-guide-stops" && $("nearby-back")) {
-      refreshSavedStopButtons($("home-nearby-results"));
+      renderHomeNearby($("home-nearby-results"), guide, city(), state.date, savedHomePoint(state.area), true);
     } else if (event.key === "tw-guide-home-point" || event.key === "tw-guide-stops" || event.key === null) {
       showDatedView();
     }

@@ -147,6 +147,38 @@ test("a border point admits the neighbouring snapshot without fetching distant c
   assert.equal(visits[0].area, neighbour);
 });
 
+test("an unlimited home search loads distant local feeds and only the saved feed beyond the municipal limit", () => {
+  const neighbour = {id: "adjacent", schedule_source: "border"};
+  const far = {id: "far", schedule_source: "distant", facilities_source: "distant-facilities"};
+  const box = metres => [[north(metres), home.lon, 26, 123]];
+  const guide = {areas: [city, neighbour, far], nearby_bounds: {
+    stops: box(1000), border: box(400), distant: box(400.001), "distant-facilities": box(400.001),
+  }};
+  const sources = saved => nearbySources(guide, city, home, Infinity, saved).map(source => source.id);
+  assert.deepEqual(sources(), ["stops", "border"]);
+  assert.deepEqual(sources(new Map([[far.id, new Set(["favorite"])]])), ["stops", "border", "distant"]);
+});
+
+test("foreign stops and timed facilities use a 400 m limit while local and saved stops can be farther away", () => {
+  const neighbour = {id: "adjacent"};
+  const facility = (id, metres) => row(id, metres, "09:00", {kind: "timed_facility", operator: "Depot"});
+  const guide = {calendars: {adjacent: {facility_hours: {effective_from: "2026-01-01", rule: [
+    {operators: ["Depot"], streams: ["garbage"], period: [{days: [2], windows: ["09:00–10:00"]}]},
+  ]}}}};
+  const feeds = [
+    feed([row("local", 2000, "08:00")]),
+    feed([row("border", 400, "08:00"), row("just-over", 400.001, "08:00"), row("favorite", 2000, "08:00")], "stop", neighbour),
+    feed([facility("border-depot", 400), facility("distant-depot", 400.001)], "facility", neighbour),
+  ];
+  const scope = {homeAreaId: city.id, savedStops: new Map([
+    [city.id, new Set(["just-over"])], [neighbour.id, new Set(["favorite"])],
+  ])};
+  const visits = (point, radius) => nearbyVisits(guide, feeds, date, point, radius, scope).visits.map(v => v.row.id).sort();
+  assert.deepEqual(visits(home, Infinity), ["border", "border-depot", "favorite", "local"]);
+  assert.deepEqual(visits(home, 50), ["favorite"]);
+  assert.deepEqual(visits(null, Infinity), ["favorite", "local"]);
+});
+
 function calendarFor(id) {
   const path = new URL("../data/calendars/" + id + ".toml", import.meta.url);
   return JSON.parse(execFileSync("python3", ["-c",

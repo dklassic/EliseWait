@@ -1,5 +1,5 @@
 const NativeDate = Date;
-const instant = NativeDate.parse("2026-12-08T12:00:00+08:00");
+let instant = NativeDate.parse("2026-12-08T12:00:00+08:00");
 window.Date = class extends NativeDate {
     constructor(...args) { super(...(args.length ? args : [instant])); }
     static now() { return instant; }
@@ -89,15 +89,26 @@ async function audit() {
     const taipei = () => market("22:00");
     check(visible(newTaipei()) && newTaipei().getAttribute("aria-pressed") === "true" &&
         visible(taipei()) && taipei().getAttribute("aria-pressed") === "false", "The timetable should reflect each municipality’s saved state");
-    const times = () => [...timetable.querySelectorAll("li[data-time]")].map(row => row.dataset.time).join(",");
-    const order = times();
+    check(!timetable.querySelector('[data-stop-id="outside"]'), "Unlimited distance should still exclude an unsaved neighboring stop beyond 400 m");
+    const times = () => [...timetable.querySelectorAll("li[data-time]")].map(row => row.dataset.time);
+    const expectedTimes = times().filter(time => time !== "20:00").join(",");
     newTaipei().click();
-    check(newTaipei()?.getAttribute("aria-pressed") === "false", "Unsaving a stop should update its button in place");
+    await until(() => !newTaipei() && visible(taipei()), "the out-of-range stop to disappear after unsaving");
     taipei().click();
-    check(taipei()?.getAttribute("aria-pressed") === "true" && newTaipei()?.getAttribute("aria-pressed") === "false",
-        "Saving the Taipei stop should leave the New Taipei stop unsaved");
+    check(taipei()?.getAttribute("aria-pressed") === "true" && !newTaipei(),
+        "Saving the Taipei stop should leave the out-of-range New Taipei stop hidden");
     check(get("nearby-distance").value === "Infinity" && get("nearby-sort").value === "distance" &&
-        !get("nearby-show-past").checked && times() === order, "Toggling stops should preserve the filtered timetable");
+        !get("nearby-show-past").checked && times().join(",") === expectedTimes, "Toggling stops should preserve the controls and order of eligible pickups");
+    for (const saved of [true, false]) {
+        const entries = JSON.parse(localStorage.getItem("tw-guide-stops"));
+        if (saved) entries["new-taipei|outside"] = true;
+        else delete entries["new-taipei|outside"];
+        localStorage.setItem("tw-guide-stops", JSON.stringify(entries));
+        window.dispatchEvent(new StorageEvent("storage", {key: "tw-guide-stops"}));
+        await until(() => timetable.dataset.nearbyStatus === "ready" &&
+            Boolean(timetable.querySelector('[data-stop-id="outside"]')) === saved,
+            "the full timetable to reflect a favorite changed from another tab");
+    }
 
     const changed = (await readPreview()).filter(row => row.querySelector('[data-save][aria-pressed="true"]'));
     check(changed.map(row => row.dataset.time).join(",") === "21:00,22:00", "The home preview should show the newly saved Taipei market and omit the unsaved New Taipei market");
@@ -111,7 +122,31 @@ async function audit() {
     check(!JSON.parse(localStorage.getItem("tw-guide-stops"))["taipei|finished"], "removal was not persisted");
     await toggleStops("taipei", ["library", "monday-only", "market"], true);
     const ordinary = (await readPreview()).map(row => row.dataset.stopId);
-    return {noPin, pinned, ordinary};
+    return {noPin, pinned, ordinary, offDay: await offDayPreview()};
+}
+
+async function offDayPreview() {
+    await toggleStops("new-taipei", ["market"], false);
+    instant = NativeDate.parse("2026-12-09T12:00:00+08:00"); // Taipei has no regular Wednesday pickup.
+    location.hash = "home?area=taipei&lang=en&district=信義區";
+    const ready = () => get("home-date")?.dateTime === "2026-12-09" && get("home-nearby-results")?.dataset.nearbyStatus === "ready";
+    await until(ready, "Wednesday's home preview");
+    const offDayRows = () => [...get("home-nearby-results").querySelectorAll("li[data-stop-id]")];
+    const offDay = offDayRows().map(row => row.dataset.stopId);
+    const localDay = get("home-today");
+    check(localDay.dataset.status === "off" && !localDay.querySelector("[data-stream]"),
+        "New Taipei's scheduled garbage pickups should leave Taipei marked off");
+    check(localDay === localDay.parentElement.firstElementChild, "The local off-day notice should precede pickups in New Taipei");
+    check(localDay.querySelector("h2").textContent.includes("Xinyi District, Taipei City") &&
+        get("home-nearby-heading").textContent.includes("New Taipei"),
+        "The off-day notice and featured pickup should identify their respective localities");
+    check(offDayRows().every(row => row.textContent.includes("New Taipei")), "Both Wednesday pickups should identify New Taipei");
+    const favorite = get("nearby-next")?.querySelector('button[data-save="market"]');
+    check(visible(favorite), "The out-of-range saved stop should be featured even on Taipei's day off");
+    favorite.click();
+    await until(() => ready() && offDayRows().map(row => row.dataset.stopId).join(",") === "border",
+        "the neighboring stop at 400 m to remain after the farther stop is unsaved");
+    return offDay;
 }
 
 try {

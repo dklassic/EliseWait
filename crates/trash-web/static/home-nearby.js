@@ -7,10 +7,15 @@ import { sourceDates, sourceTitle } from "./provenance.js";
 import { bindReminders, rememberReminderFocus, reminderControl, visitReminder } from "./pickup-reminders.js";
 
 const INITIAL_RADIUS = 50;
+const OTHER_MUNICIPALITY_RADIUS = 400;
 const PREVIEW_SIZE = 4;
 const materialKeys = ["garbage", "food", "recycling"];
 const timePattern = /^(?:[01]\d|2[0-4]):[0-5]\d$/;
-const pending = new WeakMap();
+const activeSearch = new WeakMap();
+
+function searchRadiusFor(areaId, homeAreaId, radius) {
+  return homeAreaId && areaId !== homeAreaId ? Math.min(radius, OTHER_MUNICIPALITY_RADIUS) : radius;
+}
 
 // The rectangle is only a download filter. Test each actual point on the sphere below.
 function overlaps(boxes, point, radius) {
@@ -27,9 +32,12 @@ export function nearbySources(guide, homeArea, point, radius = INITIAL_RADIUS, s
   return guide.areas.flatMap(area => [
     {area, kind: "stop", id: area.schedule_source},
     {area, kind: "facility", id: area.facilities_source},
-  ]).filter(source => source.id && ((!point && source.area.id === homeArea.id) ||
-    (source.kind === "stop" && savedStops?.has(source.area.id)) ||
-    (point && overlaps(guide.nearby_bounds?.[source.id], point, radius))));
+  ]).filter(({area, kind, id}) => {
+    if (!id) return false;
+    if (kind === "stop" && savedStops?.has(area.id)) return true;
+    if (!point) return area.id === homeArea.id;
+    return overlaps(guide.nearby_bounds?.[id], point, searchRadiusFor(area.id, homeArea.id, radius));
+  });
 }
 
 function facilityPeriods(row, calendar, day, date) {
@@ -58,11 +66,12 @@ function stopPeriods(row, date, yesterday) {
   return periods;
 }
 
-export function nearbyVisits(guide, feeds, date, point, radius = INITIAL_RADIUS, {savedStops, homeAreaId, district} = {}) {
+export function nearbyVisits(guide, feeds, date, point, radius = INITIAL_RADIUS, {savedStops, homeAreaId = point?.area, district} = {}) {
   const visits = [], notices = new Map(), evidence = new Set();
   let uncertain = false;
   const day = weekday(date), yesterday = offsetDate(date, -1);
   for (const {area, kind, snapshot} of feeds) {
+    const areaRadius = searchRadiusFor(area.id, homeAreaId, radius);
     const calendar = guide.calendars?.[area.id];
     const reported = guide.daily_routes?.[area.id]?.reported_streams;
     const savedIds = kind === "stop" ? savedStops?.get(area.id) : undefined;
@@ -73,7 +82,7 @@ export function nearbyVisits(guide, feeds, date, point, radius = INITIAL_RADIUS,
       if (!mapped && (kind !== "stop" || (point && !saved))) continue;
       const meters = point ? distance(point.lat, point.lon, row.lat, row.lon) : Infinity;
       if (!saved) {
-        if (point && meters > radius + 1e-8) continue;
+        if (point && meters > areaRadius + 1e-8) continue;
         if (!point && (area.id !== homeAreaId || (district && row.district && district !== row.district))) continue;
       }
       const localCalendar = districtCalendar(calendar, row.district);
@@ -157,7 +166,7 @@ export function selectUpcoming(visits, nowMinutes) {
   return {next, radius, others};
 }
 
-export function refreshSavedStopButtons(container) {
+function refreshSavedStopButtons(container) {
   const saved = readSavedStops();
   for (const button of container.querySelectorAll("button[data-save]")) {
     const pressed = saved.get(button.dataset.area)?.has(button.dataset.save) ?? false;
@@ -201,11 +210,12 @@ function sourceLinks(sources) {
 }
 
 export async function renderHomeNearby(container, guide, homeArea, date, point, full = false) {
-  const token = {};
-  pending.set(container, token);
-  const active = () => container.isConnected && !container.closest("[hidden]") && pending.get(container) === token;
+  const search = {limit: activeSearch.get(container)?.limit ?? 50};
+  activeSearch.set(container, search);
+  const active = () => container.isConnected && !container.closest("[hidden]") && activeSearch.get(container) === search;
   container.dataset.nearbyStatus = "loading";
-  container.textContent = t("查詢收運班次…", "Finding pickups…");
+  const previousFilters = container.querySelector(".nearby-filters");
+  if (!previousFilters) container.textContent = t("查詢收運班次…", "Finding pickups…");
   const feeds = [], requested = new Set();
   const localSources = [homeArea.schedule_source, homeArea.facilities_source].filter(Boolean);
   const covered = localSources.some(id => {
@@ -216,7 +226,7 @@ export async function renderHomeNearby(container, guide, homeArea, date, point, 
     return guide.nearby_bounds?.[id]?.length !== 0;
   });
   let result, failed = false;
-  const savedStops = full ? undefined : readSavedStops();
+  const savedStops = readSavedStops();
   const scope = {savedStops, homeAreaId: homeArea.id, district: state.district};
   let searchRadius = point && !full ? INITIAL_RADIUS : Infinity;
   // Reuse each downloaded timetable. Expand to another municipality only when
@@ -253,7 +263,6 @@ export async function renderHomeNearby(container, guide, homeArea, date, point, 
     }
     return weeks.get(key);
   }
-  let limit = 50;
   let nextExpiry = Infinity;
   const allStops = point ? route("home", {district: state.district, pickups: "all"}) : route("trucks", {district: state.district, date});
   const official = '<a href="' + url(homeArea.tracker_url) + '">' + t("官方清運查詢", "Official collection lookup") + '</a>';
@@ -283,6 +292,11 @@ export async function renderHomeNearby(container, guide, homeArea, date, point, 
   const radiusFilter = container.querySelector("#nearby-distance");
   const sortBy = container.querySelector("#nearby-sort");
   const showPast = container.querySelector("#nearby-show-past");
+  if (previousFilters) {
+    radiusFilter.value = previousFilters.querySelector("#nearby-distance").value;
+    sortBy.value = previousFilters.querySelector("#nearby-sort").value;
+    showPast.checked = previousFilters.querySelector("#nearby-show-past").checked;
+  }
   const walkButton = container.querySelector("#nearby-walk");
   let geoError = "";
   function draw() {
@@ -305,11 +319,15 @@ export async function renderHomeNearby(container, guide, homeArea, date, point, 
       const rows = result.visits.filter(v => v.meters <= max + 1e-8 && (showPast.checked || lastPickupMinute(v) >= now));
       if (sortBy.value === "distance") rows.sort((a, b) => a.meters - b.meters);
       nextExpiry = showPast.checked ? Infinity : rows.reduce((first, v) => Math.min(first, lastPickupMinute(v) + 1), Infinity);
-      shown = rows.slice(0, limit);
-      output.innerHTML = list(shown) + (rows.length > limit ? '<button data-more>' + t("顯示更多", "Show more") + '</button>' : "");
-      output.querySelector("[data-more]")?.addEventListener("click", () => { limit += 50; draw(); });
+      shown = rows.slice(0, search.limit);
+      output.innerHTML = list(shown) + (rows.length > search.limit ? '<button data-more>' + t("顯示更多", "Show more") + '</button>' : "");
+      output.querySelector("[data-more]")?.addEventListener("click", () => { search.limit += 50; draw(); });
     } else {
       const {next, others, radius} = selectUpcoming(result.visits, now);
+      const heading = container.parentElement.querySelector("#home-nearby-heading");
+      heading.textContent = next && next.area.id !== homeArea.id
+        ? t(`${areaName(next.area)}的收運站點`, `Pickup stop in ${areaName(next.area)}`)
+        : t("下一個收運站點", "Next pickup stop");
       shown = next ? [next, ...others] : others;
       const featured = next, alternatives = others;
       const expanded = output.querySelector(".nearby-alternatives")?.open;
@@ -340,10 +358,17 @@ export async function renderHomeNearby(container, guide, homeArea, date, point, 
   output.addEventListener("click", event => {
     const button = event.target.closest("button[data-save]");
     if (!button) return;
-    setStopSaved(button.dataset.area, button.dataset.save, button.getAttribute("aria-pressed") !== "true");
+    const saving = button.getAttribute("aria-pressed") !== "true";
+    const {area, save: stopId} = button.dataset;
+    setStopSaved(area, stopId, saving);
+    const meters = Number(button.closest("[data-stop-id]").dataset.distance ?? Infinity);
+    if (!saving && point && meters > searchRadiusFor(area, homeArea.id, Infinity) + 1e-8) {
+      renderHomeNearby(container, guide, homeArea, date, point, full);
+      return;
+    }
     refreshSavedStopButtons(output);
   });
-  container.querySelector(".nearby-filters")?.addEventListener("change", () => { limit = 50; draw(); });
+  container.querySelector(".nearby-filters")?.addEventListener("change", () => { search.limit = 50; draw(); });
   walkButton?.addEventListener("click", () => {
     const unavailable = () => {
       if (!active()) return;
