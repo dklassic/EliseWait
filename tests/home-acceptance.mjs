@@ -38,7 +38,7 @@ async function home(day, area, lang, district) {
 function serviceLinks(area, language) {
     const links = [...get("home-services").querySelectorAll("a")];
     const byView = new Map(links.map(a => [route(a).view, a]));
-    for (const view of ["guide", "trucks", "bins", "bulky"]) {
+    for (const view of ["guide", "trucks", "bulky"]) {
         const link = byView.get(view);
         require(link?.textContent.trim(), "missing named " + view + " service");
         const {params} = route(link);
@@ -174,10 +174,19 @@ async function audit() {
     await home(date, "new-taipei", "en");
 
     // Each service should open in the selected city/language and offer a way home.
-    for (const view of ["guide", "trucks", "bins"]) {
+    for (const view of ["guide", "trucks"]) {
         serviceLinks("new-taipei", "en").get(view).click();
         await waitFor(() => active() && route(active()).view === view && get("home-page").hidden, view + " navigation");
         require(route(get("area")).params.get("area") === "new-taipei" && document.documentElement.lang === "en", "service selection changed context");
+        if (view === "trucks") {
+            const switcher = get("place-types");
+            require([...switcher.children].map(link => link.textContent).join("|") === "Stops|Trash bins|Clothing bins", "incorrect search type order");
+            for (const type of ["bins", "clothing-bins", "trucks"]) {
+                switcher.querySelector(`a[href^="#${type}?"]`).click();
+                await waitFor(() => route(switcher.querySelector("[aria-current]")).view === type, "switch to " + type);
+                require(route(active()).view === "trucks" && !get("places").hidden, "search type left the places page");
+            }
+        }
         document.querySelector(".brand").click();
         await waitFor(() => !get("home-page").hidden && active() && route(active()).view === "home" &&
             get("home-date")?.dateTime === date, "brand home navigation");

@@ -69,9 +69,12 @@ const views = {
   home: ["首頁", "Home", "home", "首頁", "Home"],
   guide: ["分類查詢", "Disposal guide", "guide", "分類", "Guide"],
   schedule: ["收運日程", "Agenda", "calendar", "日程", "Agenda"],
-  trucks: ["垃圾車", "Truck tracker", "truck", "垃圾車", "Trucks"],
-  bins: ["公共垃圾桶", "Public bins", "bin", "垃圾桶", "Bins"],
-  "clothing-bins": ["舊衣回收箱", "Clothing bins", "clothing", "舊衣", "Clothing"],
+  trucks: ["站點與回收箱查詢", "Stops & bins", "pin", "地點", "Places"],
+};
+const placeTypes = {
+  trucks: ["收運站點", "Stops"],
+  bins: ["公共垃圾桶", "Trash bins"],
+  "clothing-bins": ["舊衣回收箱", "Clothing bins"],
 };
 function updateLocationLink() {
   const {params} = readRoute();
@@ -92,10 +95,18 @@ function renderHeader() {
   ));
   updateLocationLink();
   $("brand").href = route("home", {district: state.district});
+  const placeSearch = Object.hasOwn(placeTypes, state.view);
+  const currentService = placeSearch ? "trucks" : state.view;
+  if (placeSearch) {
+    $("place-types").setAttribute("aria-label", t("搜尋類型", "Search type"));
+    $("place-types").innerHTML = Object.entries(placeTypes).map(([view, label]) =>
+      `<a href="${esc(route(view, {district: state.district}))}" ${view === state.view ? 'aria-current="true"' : ""}>${t(...label)}</a>`
+    ).join("");
+  }
   $("navigation").innerHTML = Object.entries(views)
     .map(
       ([v, [z, e, i, shortZh, shortEn]]) =>
-        `<a class="${v === state.view ? "active" : ""}" ${v === state.view ? 'aria-current="page"' : ""} href="${esc(route(v, {district: state.district}))}" aria-label="${t(z, e)}">${icon(i)}<span class="nav-full">${t(z, e)}</span><span class="nav-short">${t(shortZh, shortEn)}</span></a>`,
+        `<a class="${v === currentService ? "active" : ""}" ${v === currentService ? 'aria-current="page"' : ""} href="${esc(route(v, {district: state.district}))}" aria-label="${t(z, e)}">${icon(i)}<span class="nav-full">${t(z, e)}</span><span class="nav-short">${t(shortZh, shortEn)}</span></a>`,
     )
     .join("");
 }
@@ -226,7 +237,7 @@ function applyRoute(event) {
     "en"
       ? "en"
       : zh;
-  state.view = ["sources", "bulky", "reminders", "saved-stops", "install"].includes(path) || Object.hasOwn(views, path) ? path : "home";
+  state.view = ["sources", "bulky", "reminders", "saved-stops", "install"].includes(path) || (Object.hasOwn(views, path) || Object.hasOwn(placeTypes, path)) ? path : "home";
   if (["home", "reminders", "saved-stops", "install"].includes(state.view) && !state.area) state.area = savedArea() || "taipei";
   for (const key of routeFields) state[key] = params.get(key) || "";
   const redirect = guide.item_redirects?.[state.item];
@@ -270,7 +281,8 @@ function applyRoute(event) {
   $("reminders-page").hidden = picking || state.view !== "reminders";
   $("bulky-page").hidden = picking || state.view !== "bulky";
   $("guide").hidden = picking || state.view !== "guide";
-  $("places").hidden = picking || !["bins", "clothing-bins", "trucks"].includes(state.view);
+  $("places").hidden = picking || !Object.hasOwn(placeTypes, state.view);
+  $("place-types").hidden = $("places").hidden;
   $("install-page").hidden = picking || state.view !== "install";
   $("credits").hidden = picking || state.view !== "sources";
   $("area").hidden = picking;
@@ -284,7 +296,7 @@ function applyRoute(event) {
     : state.view === "saved-stops" ? t("已收藏站點", "Saved stops")
     : state.view === "reminders" ? t("收運提醒", "Pickup reminders")
     : state.view === "trucks" && state.stop ? t("收運班次", "Pickup preview")
-    : t(...views[state.view]);
+    : t(...(placeTypes[state.view] || views[state.view]));
   document.title = [pageName, state.area && areaName(city()), t("愛麗絲，小等一下！", "Elise, Wait!")].filter(Boolean).join(" · ");
   $("language").textContent = t("English", "繁中");
   $("skip").textContent = t("跳至內容", "Skip to content");

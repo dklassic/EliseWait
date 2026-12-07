@@ -192,7 +192,7 @@ async function audit() {
             const bar = nav.getBoundingClientRect();
             check(bar.bottom === win.innerHeight && doc.querySelector("footer").getBoundingClientRect().bottom <= bar.top + 1,
                 "bottom navigation covers the footer at " + width);
-            check(nav.children.length === 6 && [...nav.children].every(link => {
+            check(nav.children.length === 4 && [...nav.children].every(link => {
                 const target = link.getBoundingClientRect();
                 const label = link.querySelector(".nav-short").getBoundingClientRect();
                 return target.top === nav.firstElementChild.getBoundingClientRect().top && target.height >= 44 &&

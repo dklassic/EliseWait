@@ -73,6 +73,7 @@ pub fn mount() {
                     <section id="sort-steps" class="block" aria-labelledby="sort-question"></section>
                     <section id="browse" class="block"></section>
                 </div>
+                <nav id="place-types" hidden></nav>
                 <div id="places" hidden></div>
                 <article id="install-page" hidden></article>
                 <div id="credits" hidden></div>

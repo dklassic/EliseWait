@@ -1058,9 +1058,35 @@ section[hidden] {
 .home-links {
   margin-top: 32px;
 }
+#place-types:not([hidden]) {
+  display: inline-flex;
+  max-width: 100%;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--white);
+}
+#place-types a {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding: 6px clamp(8px, 2vw, 18px);
+  border-radius: 9px;
+  color: var(--green);
+  text-align: center;
+  font-weight: 650;
+  text-decoration: none;
+}
+#place-types a:hover {
+  text-decoration: underline;
+}
+#place-types [aria-current] {
+  background: var(--green);
+  color: white;
+}
 #home-services {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 14px;
   margin-top: 16px;
 }
