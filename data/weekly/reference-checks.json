@@ -1,18 +1,18 @@
 {
   "chiayi-city-address-register": {
-    "checked": "2026-12-04"
+    "checked": "2026-12-08"
   },
   "cns-character-readings": {
-    "checked": "2026-12-04"
+    "checked": "2026-12-08"
   },
   "hsinchu-city-address-register": {
-    "checked": "2026-12-04"
+    "checked": "2026-12-08"
   },
   "kinmen-address-register": {
-    "checked": "2026-12-04"
+    "checked": "2026-12-08"
   },
   "miaoli-address-register": {
-    "checked": "2026-12-04",
+    "checked": "2026-12-08",
     "updated": "2026-12-04"
   },
   "pingtung-address-register": {
@@ -20,13 +20,14 @@
     "updated": "2026-12-04"
   },
   "regional-readings/Sixian.ods": {
-    "checked": "2026-12-04"
+    "checked": "2026-12-08"
   },
   "regional-readings/Taiwanese.ods": {
-    "checked": "2026-12-04"
+    "checked": "2026-12-08",
+    "updated": "2026-12-08"
   },
   "taichung-address-register": {
-    "checked": "2026-12-04"
+    "checked": "2026-12-08"
   },
   "township-geometry": {
     "checked": "2026-12-04"
