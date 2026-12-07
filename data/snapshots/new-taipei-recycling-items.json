@@ -1,10 +1,10 @@
 {
   "parser_version": 1,
   "publisher": "新北市政府環境保護局",
-  "retrieved_at": "2026-12-04T11:21:58Z",
+  "retrieved_at": "2026-12-07T23:13:52Z",
   "scope": "新北市家戶產生廢棄物",
   "source": "https://recycle.ntpc.gov.tw/Article/Index/category16",
-  "source_sha256": "d11b2209e207260e7a45e5c62571b48c1dfb48573f157e1330e08b764c006e0c",
+  "source_sha256": "f35d031f4cd6be695f8093187791267d1dd9b4cd11739b86fee830b49f5aabf7",
   "records": [
     {"classification":"廢塑膠瓶罐容器","disposal_guidance":"廢塑膠瓶罐容器類，請簡易清潔後，交給清潔隊循線回收車。","links":[],"name":"(化妝油、面霜乳液、乳霜、凝膠、 剃鬍水、剃鬍膏、止汗制臭劑、粉底液、粉底霜)塑膠瓶罐","photos":["https://recycle.ntpc.gov.tw/Upload/1d26b2a3-f382-41f1-9fa6-075bb0bba76d.png"],"recycling_status":"可回收","reminder":"乳液、洗髮精、牙膏、粉底液等化粧品內容物，屬一般垃圾，請以吸水性報紙、布等材質吸收後，使用專用垃圾袋盛裝後交付循線垃圾車。"},
     {"classification":"一般垃圾","disposal_guidance":"為不可回收物品，請裝專用垃圾袋交給循線垃圾車。","links":[],"name":"(戶外、防水、防潮、折疊、萬用)野餐墊、海灘墊、露營野餐墊","photos":["https://recycle.ntpc.gov.tw/Upload/e3d33974-8ac3-431c-af1c-b466eb59b4d9.png"],"recycling_status":"不可回收"},
@@ -57,6 +57,7 @@
     {"classification":"其他廢金屬","disposal_guidance":"廢金屬類，請妥善分類，交給清潔隊循線回收車。","links":[],"name":"不鏽鋼衣架","photos":["https://recycle.ntpc.gov.tw/Upload/202508082108982a09d51.png"],"recycling_status":"可回收"},
     {"classification":"逆向回收物","disposal_guidance":"為逆向回收物，非公告應回收物，請交由生產或販賣業者逆向回收，或是二手再利用。","links":[{"label":"(各區清潔隊聯絡電話(另開新視窗)","url":"https://crd-rubbish.epd.ntpc.gov.tw/dispPageBox/Ntpcepd/NtpCp.aspx?ddsPageID=CONTACT"}],"name":"中提琴、大提琴、吉他","photos":["https://recycle.ntpc.gov.tw/Upload/1e8730d0-3515-4f8d-8bd5-1bc951123bfb.jpg"],"recycling_status":"不可回收","reminder":"1.若單一物件大小超過25公升，免用專用垃圾袋，直接丟垃圾車，倘為體積較大，以巨大垃圾方式先洽清潔隊預約。\n2.預約收運電話可洽(各區清潔隊聯絡電話(另開新視窗)"},
     {"classification":"廚餘","disposal_guidance":"廚餘，請瀝乾水分後交付循線垃圾車廚餘桶。","links":[],"name":"中藥渣","photos":["https://recycle.ntpc.gov.tw/Upload/07faedd7-070b-490b-b7c8-bb76733d7379.jpg"],"recycling_status":"可回收"},
+    {"classification":"廢其他塑膠類","disposal_guidance":"廢其他塑膠類，請妥善分類，交給清潔隊循線回收車。","links":[],"name":"中藥罐","photos":["https://recycle.ntpc.gov.tw/Upload/2026120708301070f0911.jpg"],"recycling_status":"可回收","reminder":"若為醫療院所(含診所)產生之事業廢棄物及醫療廢棄物，請自行委託合格清除處理廠商處理。"},
     {"classification":"廢資訊物品","disposal_guidance":"廢資訊物品類，請妥善分類後，交給清潔隊循線回收車。","links":[],"name":"主機板","photos":["https://recycle.ntpc.gov.tw/Upload/90b7fc08-52f3-4005-86ed-b9993f0ab1f3.jpg"],"recycling_status":"可回收"},
     {"classification":"廢塑膠瓶罐容器","disposal_guidance":"廢塑膠瓶罐容器類，請簡易清潔與壓扁後，交給清潔隊循線回收車。","links":[],"name":"乳液瓶","photos":["https://recycle.ntpc.gov.tw/Upload/4164a5ff-5dc0-454a-ab90-2814f392b051.jpg"],"recycling_status":"可回收","reminder":"乳液、洗髮精、牙膏、粉底液等化粧品內容物，屬一般垃圾，請以吸水性報紙、布等材質吸收後，使用專用垃圾袋盛裝後交付循線垃圾車。"},
     {"classification":"廢電子電器","disposal_guidance":"廢電子電器類，請妥善分類後，交給清潔隊循線回收車。","links":[],"name":"乾果機","photos":["https://recycle.ntpc.gov.tw/Upload/f65f68bc-c7f3-44cd-aeeb-ea8be6845547.jpg"],"recycling_status":"可回收"},
