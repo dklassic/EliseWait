@@ -16,7 +16,7 @@ async function audit() {
   location.hash = "trucks?area=new-taipei&stop=234038-10&date=2026-12-04&stream=general&lang=en";
   await wait(()=>one("[data-fleet-route]")?.textContent.includes("234038"));
   one("[data-fleet-route]").click();
-  await wait(()=>one(".tracker-heading h1")?.textContent==="Truck route 234038" && one("#live-list")?.textContent.includes("TEST-ONE"));
+  await wait(()=>one(".tracker-heading h2")?.textContent==="Truck route 234038" && one("#live-list")?.textContent.includes("TEST-ONE"));
   if (one("#live-list").textContent.includes("TEST-TWO") || !one("#live-list").textContent.includes("民樂街")) throw Error("Wrong line in report list");
   await wait(()=>one("#stop-list-details [data-track-pickup]"));
   const visitLinks = [...document.querySelectorAll("#stop-list-details [data-track-pickup]")];
@@ -30,7 +30,7 @@ async function audit() {
   const route = [...document.querySelectorAll("#live-list [data-vehicle-route]")].find(a=>a.textContent==="234038");
   if (!route) throw Error("Citywide reporting vehicle does not link to its line");
   route.click();
-  await wait(()=>one(".tracker-heading h1")?.textContent==="Truck route 234038" && one("#live-list")?.textContent.includes("TEST-ONE"));
+  await wait(()=>one(".tracker-heading h2")?.textContent==="Truck route 234038" && one("#live-list")?.textContent.includes("TEST-ONE"));
   location.hash = "trucks?area=new-taipei&stop=234038-10&date=2026-12-05&stream=general&lang=en";
   await wait(()=>one(".pickup-preview h1")?.textContent.includes("民樂街"));
   if (one("[data-fleet-route]")) throw Error("Future pickup displayed current vehicle link");

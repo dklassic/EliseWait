@@ -6,6 +6,7 @@ import {
   local,
   areaName,
   esc,
+  readRoute,
   route,
   url,
   readLocal,
@@ -77,13 +78,13 @@ function panelShell(p) {
   const { area, isBins } = p;
   const placePanel = `<section class="panel" id="place-panel"><p role="status">${t("載入資料中…", "Loading places…")}</p></section>`;
   if (p.isClothing)
-    return `<div class="page-title"><span class="eyebrow">${icon("pin")}${esc(areaName(area))}</span><h1>${t("舊衣回收箱", "Clothing recycling bins")}</h1>${area.id === "taipei" ? `<p class="sub">${t("請投入已洗淨、乾燥且仍可穿著的外衣褲。", "Drop off clean, dry outer clothing that can still be worn.")}</p>` : ""}</div>${placePanel}`;
+    return (area.id === "taipei" ? `<p class="place-guidance">${t("請投入已洗淨、乾燥且仍可穿著的外衣褲。", "Drop off clean, dry outer clothing that can still be worn.")}</p>` : "") + placePanel;
   if (isBins)
-    return `<div class="page-title"><span class="eyebrow">${icon("pin")}${esc(areaName(area))}</span><h1>${t("公共垃圾桶", "Public bins")}</h1><p class="sub">${t("行人垃圾桶限收隨身垃圾。家戶垃圾請交垃圾車或限時收受點。", "Street litter only. Take household waste to a truck or timed drop-off.")}</p></div>${placePanel}`;
+    return `<p class="place-guidance">${t("行人垃圾桶限收隨身垃圾。家戶垃圾請交垃圾車或限時收受點。", "Street litter only. Take household waste to a truck or timed drop-off.")}</p>${placePanel}`;
   const hasStopPoints = area.schedule && p.guide.nearby_bounds?.[area.schedule_source]?.length !== 0;
   const hasMap = hasStopPoints || area.live;
   const title = p.line ? t(`路線 ${p.line} 垃圾車`, `Truck route ${p.line}`) : hasMap ? t("垃圾車地圖", "Truck map") : t("垃圾車查詢", "Truck tracker");
-  return `<div class="tracker-heading"><div><span class="eyebrow">${icon("pin")}${esc(areaName(area))}</span><h1>${title}</h1>${p.line ? `<a data-all-truck-routes href="${esc(route("trucks", {area:area.id, district:"", date:p.date, stream:p.stream}))}">${t("查看全市路線", "See all city routes")}</a>` : ""}</div>
+  return `<div class="tracker-heading"><div><h2>${title}</h2>${p.line ? `<a data-all-truck-routes href="${esc(route("trucks", {area:area.id, district:"", date:p.date, stream:p.stream}))}">${t("查看全市路線", "See all city routes")}</a>` : ""}</div>
       ${hasMap ? `<button id="map-locate">${icon("locate")} ${t("我的位置", "My location")}</button>` : ""}</div>
       <section class="tracker-frame" aria-label="${title}">
         <div id="live-box" class="tracker-status"></div>
@@ -268,12 +269,16 @@ async function showPlaces(guide, area) {
   }
   await loadMode(p, id);
 }
-function syncClothingFilters(p) {
-  if (!p.isClothing) return;
-  state.query = p.q;
+function syncPlaceFilters(p) {
   state.district = p.district;
-  history.replaceState(null, "", route("clothing-bins", {district: p.district, query: p.q}));
-  $("places").dispatchEvent(new Event("clothing-filters-changed"));
+  state.village = p.village;
+  const params = Object.fromEntries(readRoute().params);
+  if (p.isClothing) {
+    state.query = p.q;
+    params.query = p.q;
+  }
+  history.replaceState(null, "", route(state.view, {...params, district: p.district, village: p.village}));
+  $("places").dispatchEvent(new Event("place-filters-changed"));
 }
 async function loadMode(p, id = generation) {
   const source =
@@ -345,13 +350,13 @@ async function loadMode(p, id = generation) {
       }
       p.village = "";
       p.page = 0;
-      syncClothingFilters(p);
+      syncPlaceFilters(p);
       updateList();
     };
     $("place-query").oninput = (e) => {
       p.q = e.target.value;
       p.page = 0;
-      syncClothingFilters(p);
+      if (p.isClothing) syncPlaceFilters(p);
       updateList();
     };
     if ($("all-stop-dates")) $("all-stop-dates").onclick = () => {

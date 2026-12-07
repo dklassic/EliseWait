@@ -180,12 +180,24 @@ async function audit() {
         require(route(get("area")).params.get("area") === "new-taipei" && document.documentElement.lang === "en", "service selection changed context");
         if (view === "trucks") {
             const switcher = get("place-types");
-            require([...switcher.children].map(link => link.textContent).join("|") === "Stops|Trash bins|Clothing bins", "incorrect search type order");
+            const choices = [...switcher.querySelectorAll("a")];
+            require(choices.map(link => route(link).view).join("|") === "trucks|bins|clothing-bins", "incorrect place type order");
+            require(choices.every(link => link.querySelector("strong")?.textContent && link.querySelector("small")?.textContent),
+                "a place type is missing its name or purpose");
+            require(switcher.querySelector("[aria-current]").hash === location.hash, "reselecting truck stops would lose the date");
             for (const type of ["bins", "clothing-bins", "trucks"]) {
-                switcher.querySelector(`a[href^="#${type}?"]`).click();
-                await waitFor(() => route(switcher.querySelector("[aria-current]")).view === type, "switch to " + type);
-                require(route(active()).view === "trucks" && !get("places").hidden, "search type left the places page");
+                const link = switcher.querySelector(`a[href^="#${type}?"]`);
+                link.focus();
+                link.click();
+                await waitFor(() => switcher.querySelector('[aria-current="page"]')?.hash === link.hash &&
+                    location.hash === link.hash, "switch to " + type);
+                require(active()?.hash === location.hash && !get("places").hidden, "Places navigation lost the selected type");
+                require(document.activeElement === switcher.querySelector("[aria-current]"), "focus left the place type choices");
             }
+            history.back();
+            await waitFor(() => route(switcher.querySelector("[aria-current]")).view === "clothing-bins", "previous place type");
+            history.forward();
+            await waitFor(() => route(switcher.querySelector("[aria-current]")).view === "trucks", "next place type");
         }
         document.querySelector(".brand").click();
         await waitFor(() => !get("home-page").hidden && active() && route(active()).view === "home" &&

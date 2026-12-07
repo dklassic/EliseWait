@@ -65,7 +65,22 @@ async function audit() {
     await popupAction("[data-route]");
     await waitFor(() => get("route-info").querySelector("ol li") && get("route-info").textContent.includes(target.addr),
         "ordered stop sequence from the map");
-    return {width: viewport.innerWidth, mappedStops: availableStops, selectedStop: target.id};
+    const testedWidth = viewport.innerWidth;
+    frame.style.width = "320px";
+    for (const lang of ["en", "zh-Hant-TW"]) {
+        if (doc().documentElement.lang !== lang) get("language").click();
+        await waitFor(() => viewport.innerWidth === 320 && doc().documentElement.lang === lang, "narrow finder in " + lang);
+        const choices = [...get("place-types").querySelectorAll("a")];
+        const first = choices[0].getBoundingClientRect();
+        const captionTop = choices[0].querySelector("small").getBoundingClientRect().top;
+        require(choices.length === 3 && choices.every(choice => {
+            const rect = choice.getBoundingClientRect();
+            return rect.top === first.top && rect.left >= 0 && rect.right <= viewport.innerWidth &&
+                rect.width >= 44 && rect.height >= 44 && choice.scrollWidth <= choice.clientWidth + 1 &&
+                Math.abs(choice.querySelector("small").getBoundingClientRect().top - captionTop) <= 1;
+        }), "Place names and purposes must fit together at 320px in " + lang);
+    }
+    return {width: testedWidth, mappedStops: availableStops, selectedStop: target.id};
 }
 
 try {

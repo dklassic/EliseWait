@@ -80,7 +80,7 @@ async function audit() {
     for (const area of guide.areas) {
         location.hash = "clothing-bins?area=" + area.id + "&lang=en&district=";
         const source = area.clothing_bins_source;
-        await waitFor(() => find("#places .eyebrow")?.textContent === area.name_en, "selected area " + area.id);
+        await waitFor(() => find("#area-place")?.textContent === area.name_en, "selected area " + area.id);
         if (!source) {
             const target = area.clothing_bins_url || guide.clothing_bins.source_url;
             await waitFor(() => !find("#listing") && [...document.querySelectorAll("#place-panel a")].some(a => a.href === target), "official guidance for " + area.id);

@@ -69,12 +69,12 @@ const views = {
   home: ["首頁", "Home", "home", "首頁", "Home"],
   guide: ["分類查詢", "Disposal guide", "guide", "分類", "Guide"],
   schedule: ["收運日程", "Agenda", "calendar", "日程", "Agenda"],
-  trucks: ["站點與回收箱查詢", "Stops & bins", "pin", "地點", "Places"],
+  trucks: ["地點", "Places", "pin", "地點", "Places"],
 };
 const placeTypes = {
-  trucks: ["收運站點", "Stops"],
-  bins: ["公共垃圾桶", "Trash bins"],
-  "clothing-bins": ["舊衣回收箱", "Clothing bins"],
+  trucks: {icon: "truck", name: ["垃圾車站點", "Pickup stops"], use: ["家戶垃圾與回收", "Trash & recycling"]},
+  bins: {icon: "bin", name: ["公共垃圾桶", "Public bins"], use: ["隨身垃圾", "Street litter"]},
+  "clothing-bins": {icon: "clothing", name: ["舊衣回收箱", "Clothing bins"], use: ["可再穿的衣物", "Wearable clothes"]},
 };
 function updateLocationLink() {
   const {params} = readRoute();
@@ -97,16 +97,27 @@ function renderHeader() {
   $("brand").href = route("home", {district: state.district});
   const placeSearch = Object.hasOwn(placeTypes, state.view);
   const currentService = placeSearch ? "trucks" : state.view;
+  const pickupPreview = state.view === "trucks" && state.stop;
+  const currentPlaceHref = pickupPreview
+    ? route("trucks", {district: state.district, date: state.date, stream: state.stream, days: state.days})
+    : location.hash;
   if (placeSearch) {
-    $("place-types").setAttribute("aria-label", t("搜尋類型", "Search type"));
-    $("place-types").innerHTML = Object.entries(placeTypes).map(([view, label]) =>
-      `<a href="${esc(route(view, {district: state.district}))}" ${view === state.view ? 'aria-current="true"' : ""}>${t(...label)}</a>`
-    ).join("");
+    $("place-title").textContent = t("地點查詢", "Find a place");
+    $("place-title").hidden = !!pickupPreview;
+    $("place-types").setAttribute("aria-label", t("地點類型", "Place type"));
+    $("place-types").innerHTML = Object.entries(placeTypes).map(([view, type]) => {
+      const current = view === state.view;
+      const href = current ? currentPlaceHref : route(view, {district: state.district});
+      return `<a href="${esc(href)}"${current ? ` aria-current="${pickupPreview ? "location" : "page"}"` : ""}>
+        <span class="place-symbol">${icon(type.icon)}</span>
+        <span class="place-label"><strong>${t(...type.name)}</strong> <small>${t(...type.use)}</small></span>
+      </a>`;
+    }).join("");
   }
   $("navigation").innerHTML = Object.entries(views)
     .map(
       ([v, [z, e, i, shortZh, shortEn]]) =>
-        `<a class="${v === currentService ? "active" : ""}" ${v === currentService ? 'aria-current="page"' : ""} href="${esc(route(v, {district: state.district}))}" aria-label="${t(z, e)}">${icon(i)}<span class="nav-full">${t(z, e)}</span><span class="nav-short">${t(shortZh, shortEn)}</span></a>`,
+        `<a class="${v === currentService ? "active" : ""}" ${v === currentService ? 'aria-current="page"' : ""} href="${esc(placeSearch && v === "trucks" ? currentPlaceHref : route(v, {district: state.district}))}" aria-label="${t(z, e)}">${icon(i)}<span class="nav-full">${t(z, e)}</span><span class="nav-short">${t(shortZh, shortEn)}</span></a>`,
     )
     .join("");
 }
@@ -223,6 +234,7 @@ let disposeView;
 function applyRoute(event) {
   if (event?.type === "hashchange" && event.newURL !== location.href) return;
   const {path, params} = readRoute();
+  const switchingPlaceType = $("place-types").contains(document.activeElement);
   const editingPin = params.get("location") === "pin";
   if (!editingPin) pinContext = undefined;
   const previousArea = state.area,
@@ -282,7 +294,7 @@ function applyRoute(event) {
   $("bulky-page").hidden = picking || state.view !== "bulky";
   $("guide").hidden = picking || state.view !== "guide";
   $("places").hidden = picking || !Object.hasOwn(placeTypes, state.view);
-  $("place-types").hidden = $("places").hidden;
+  $("place-finder").hidden = $("places").hidden;
   $("install-page").hidden = picking || state.view !== "install";
   $("credits").hidden = picking || state.view !== "sources";
   $("area").hidden = picking;
@@ -296,7 +308,7 @@ function applyRoute(event) {
     : state.view === "saved-stops" ? t("已收藏站點", "Saved stops")
     : state.view === "reminders" ? t("收運提醒", "Pickup reminders")
     : state.view === "trucks" && state.stop ? t("收運班次", "Pickup preview")
-    : t(...(placeTypes[state.view] || views[state.view]));
+    : t(...(placeTypes[state.view]?.name || views[state.view]));
   document.title = [pageName, state.area && areaName(city()), t("愛麗絲，小等一下！", "Elise, Wait!")].filter(Boolean).join(" · ");
   $("language").textContent = t("English", "繁中");
   $("skip").textContent = t("跳至內容", "Skip to content");
@@ -327,6 +339,8 @@ function applyRoute(event) {
       const target = state.item ? $("answer").querySelector("h2") :
         $("guide").querySelector(`[data-item="${CSS.escape(previousItem)}"]`);
       (target || $("query")).focus();
+    } else if (switchingPlaceType && !$("place-finder").hidden) {
+      $("place-types").querySelector("[aria-current]").focus({preventScroll: true});
     } else if (state.view !== previousView || (state.view === "trucks" && previousStop !== state.stop))
       $("content").focus({preventScroll: true});
   }
@@ -1119,7 +1133,7 @@ async function boot() {
   };
   $("schedule-page").addEventListener("change", renderHeader);
   $("bulky-page").addEventListener("change", renderHeader);
-  $("places").addEventListener("clothing-filters-changed", renderHeader);
+  $("places").addEventListener("place-filters-changed", renderHeader);
   $("skip").onclick = (event) => {
     event.preventDefault();
     $("content").focus();

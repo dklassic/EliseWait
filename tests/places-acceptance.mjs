@@ -67,6 +67,19 @@ async function audit() {
         "saved stop disappeared after navigating away");
     report.savedStop = savedId;
 
+    change(get("district"), "中正區");
+    const stopParams = new URLSearchParams(location.hash.split("?")[1]);
+    require(stopParams.get("district") === "中正區" && stopParams.get("date") === "2026-02-21",
+        "changing the stop district lost the timetable link");
+    get("place-types").querySelector('a[href^="#bins?"]').click();
+    await waitFor(() => get("bin-kind"), "selected district's public bins");
+    require(get("district").value === "中正區", "public bins lost the selected stop district");
+    change(get("district"), "");
+    get("place-types").querySelector('a[href^="#clothing-bins?"]').click();
+    await waitFor(() => get("listing")?.querySelector("[data-bin-id]"), "all districts' clothing bins");
+    require(get("district").value === "" && new URLSearchParams(location.hash.split("?")[1]).get("district") === "",
+        "clothing bins lost the explicit all-districts selection");
+
     location.hash = "trucks?area=new-taipei&lang=en&date=2026-02-21";
     await waitFor(() => get("area-place").textContent === "New Taipei City" && get("listing")?.querySelector("article"), "New Taipei schedule");
     require(![...get("live-box").querySelectorAll("[data-gps]")].length && get("live-box").querySelector("a[href^='https:']"),
