@@ -5,7 +5,7 @@
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
   "vars": { "CHIAYI_APP_ORIGIN": "https://elise-wait.chosenconcept.workers.dev", "NEW_TAIPEI_APP_ORIGIN": "https://elise-wait.chosenconcept.workers.dev" },
-  "assets": { "directory": "./dist", "binding": "ASSETS", "run_worker_first": ["/api/reminders", "/api/reminders/*", "/api/trucks/new-taipei/*", "/api/trucks/chiayi-city"] },
+  "assets": { "directory": "./dist", "binding": "ASSETS", "run_worker_first": ["/api/reminders", "/api/reminders/*", "/api/trucks/new-taipei/*", "/api/trucks/chiayi-city", "/editions/*"] },
   "durable_objects": { "bindings": [{ "name": "REMINDERS", "class_name": "PickupReminder" }, { "name": "NEW_TAIPEI_FLEET", "class_name": "NewTaipeiFleet" }, { "name": "CHIAYI_FLEET", "class_name": "ChiayiFleet" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["PickupReminder"] }, { "tag": "v2", "new_sqlite_classes": ["NewTaipeiFleet"] }, { "tag": "v3", "new_sqlite_classes": ["ChiayiFleet"] }]
 }

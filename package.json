@@ -2,7 +2,7 @@
   "name": "elise-wait",
   "private": true,
   "scripts": {
-    "build:cloudflare": "./scripts/build-web.sh && node cloudflare/build-index.mjs",
+    "build:cloudflare": "./scripts/build-web.sh && node cloudflare/build-index.mjs && node scripts/mobile-editions.mjs dist",
     "check:deploy": "wrangler deploy --dry-run",
     "deploy": "wrangler deploy",
     "test:cloudflare": "wrangler deploy --dry-run --outdir target/cloudflare-test && node --test cloudflare/*.test.mjs"

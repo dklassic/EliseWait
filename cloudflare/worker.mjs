@@ -1,4 +1,5 @@
 import {DurableObject} from "cloudflare:workers";
+import {editionResponse} from "./editions.mjs";
 import {expireFleetSnapshot} from "./fleet-cache.mjs";
 import {CHIAYI_PATH, chiayiResponse, readChiayiFleet} from "./chiayi.mjs";
 import {NTPC_BASE, ntpcResponse, readNtpcRoute} from "./new-taipei.mjs";
@@ -29,6 +30,7 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     const path = url.pathname;
+    if (path.startsWith("/editions/")) return editionResponse(request, env);
     if (path === CHIAYI_PATH) return chiayiResponse(request, env);
     if (path.startsWith(NTPC_BASE)) return ntpcResponse(request, env);
     if (![base, base + "/cancel", base + "/key"].includes(path))
