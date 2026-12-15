@@ -88,15 +88,18 @@ jobs:
               -skip-testing:EliseWaitUITests/RegionalJourneyTests CODE_SIGNING_ALLOWED=NO "$action"
             node scripts/stage-ios-regional-fixture.mjs "$device" \
               target/ios-ci/Build/Products/Debug-iphonesimulator/EliseWait.app target/reviewed/editions
+            # Run all 12 regional fixture tests. The public Ministry journey requires
+            # ELISE_PUBLIC_MINISTRY=1 and a live service. Retirement runs below.
             TEST_RUNNER_ELISE_REGIONAL_FIXTURE=1 TEST_RUNNER_ELISE_REGIONAL_LANGUAGE="$language" TEST_RUNNER_ELISE_RETIRE_PHASE=save \
               xcodebuild -project apps/ios/EliseWait.xcodeproj -scheme EliseWait \
               -destination "platform=iOS Simulator,id=$device" -derivedDataPath target/ios-ci \
               -resultBundlePath "target/ios-regional-$family.xcresult" -parallel-testing-enabled NO \
               -only-testing:EliseWaitUITests/RegionalJourneyTests \
               -skip-testing:EliseWaitUITests/RegionalJourneyTests/testRetiredStopRemainsIdentifiableAndRemovable \
+              -skip-testing:EliseWaitUITests/RegionalJourneyTests/testPublicMinistryDirectoryOpensReviewedHsinchuStop \
               CODE_SIGNING_ALLOWED=NO test-without-building
             xcrun xcresulttool get test-results summary --path "target/ios-regional-$family.xcresult" --format json \
-              | jq -e '.passedTests > 0 and .skippedTests == 0'
+              | jq -e '.passedTests >= 12 and .skippedTests == 0'
             xcrun simctl ui "$device" content_size accessibility-extra-extra-extra-large
             TEST_RUNNER_ELISE_AUDIT_FULL_WIDTH=1 TEST_RUNNER_ELISE_AUDIT_LANGUAGE="$language" \
               TEST_RUNNER_ELISE_REGIONAL_FIXTURE=1 TEST_RUNNER_ELISE_REGIONAL_LANGUAGE="$language" \
@@ -148,7 +151,8 @@ jobs:
           path: target/reviewed
       - name: Set up Android 36 and NDK
         run: |
-          sdkmanager 'platforms;android-36' 'build-tools;36.0.0' 'ndk;28.2.13676358'
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'platforms;android-36' 'build-tools;36.0.0' 'ndk;28.2.13676358'
+          printf 'ANDROID_NDK_HOME=%s/ndk/28.2.13676358\n' "$ANDROID_HOME" >> "$GITHUB_ENV"
           java -version
           apps/android/gradlew -p apps/android --version
           sudo chmod a+rw /dev/kvm
