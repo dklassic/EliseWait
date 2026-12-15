@@ -106,5 +106,7 @@ jobs:
           site=$(jq -ers '[.[] | select(.type == "deploy") | .targets[] | select(test("^https://[a-z0-9.-]+[.]workers[.]dev$"))] | last' "$WRANGLER_OUTPUT_FILE_PATH")
           curl -fsS --retry 5 --retry-all-errors "$site/" -o "$RUNNER_TEMP/live-index.html"
           cmp dist/index.html "$RUNNER_TEMP/live-index.html"
+          edition=$(jq -er '.editions[0].id' dist/editions/current.json)
+          node scripts/verify-mobile-publication.mjs "$site" "$edition"
           curl -fsS --retry 5 --retry-all-errors "$site/api/reminders/key" | jq -e --arg key "$(jq -r .publicKey <<< "$VAPID")" '.key == $key'
           echo "Deployed and checked [$site]($site)." >> "$GITHUB_STEP_SUMMARY"

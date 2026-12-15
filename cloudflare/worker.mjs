@@ -1,3 +1,7 @@
+import {createInstallationClass, nativeReminderResponse, root as nativeRoot} from "./native-reminders.mjs";
+import {associationResponse} from "./associated-domains.mjs";
+import {webDestination} from "./destinations.mjs";
+import {editionResponse} from "./editions.mjs";
 import {DurableObject} from "cloudflare:workers";
 import {expireFleetSnapshot} from "./fleet-cache.mjs";
 import {CHIAYI_PATH, chiayiResponse, readChiayiFleet} from "./chiayi.mjs";
@@ -29,6 +33,14 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     const path = url.pathname;
+    if (["/.well-known/apple-app-site-association", "/.well-known/assetlinks.json"].includes(path))
+      return associationResponse(path, env);
+    if (path.startsWith(nativeRoot + "/")) return nativeReminderResponse(request, env, readBody);
+    if (path.startsWith("/open/")) {
+      const destination = webDestination(request);
+      return destination ? Response.redirect(destination, 302) : new Response(null, {status: 404});
+    }
+    if (path.startsWith("/editions/")) return editionResponse(request, env);
     if (path === CHIAYI_PATH) return chiayiResponse(request, env);
     if (path.startsWith(NTPC_BASE)) return ntpcResponse(request, env);
     if (![base, base + "/cancel", base + "/key"].includes(path))
@@ -140,3 +152,5 @@ export class ChiayiFleet extends DurableObject {
     return this.ctx.blockConcurrencyWhile(() => readChiayiFleet(this.cache, this.ctx.storage, fetch, Date.now));
   }
 }
+
+export const NativeInstallation = createInstallationClass(DurableObject, {scheduledSpot, now});

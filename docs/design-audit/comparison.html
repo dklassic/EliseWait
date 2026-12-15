@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Elise, Wait! · Three design comparisons</title>
+<style>
+* { box-sizing:border-box }
+:root { color-scheme:light; --ink:#193d30; --green:#155d44; --line:#d6dcd0; --muted:#55675c; --paper:#faf9f4; --white:#fffefa }
+body { margin:0; color:var(--ink); background:#eef1ec; font:16px/1.45 system-ui, "PingFang TC", sans-serif }
+main { margin:0 auto; padding:32px 20px 44px; max-width:888px }
+h1,h2,h3,p,figure { margin:0 }
+h1 { font-size:clamp(1.6rem,4vw,2.1rem); letter-spacing:-.04em; line-height:1.14 }
+header p, figcaption, footer { color:var(--muted); font-size:.88rem }
+header p { margin-bottom:7px }
+nav { display:flex; gap:4px; margin:20px 0 16px; border-bottom:1px solid #b6c4b7; flex-wrap:wrap }
+nav a { padding:11px 14px; border-bottom:3px solid transparent; color:var(--muted); text-decoration:none; font-weight:600; font-size:.94rem }
+nav a[aria-current] { color:var(--green); border-color:currentColor }
+nav a:hover { background:#ffffff80 }
+a:focus-visible { outline:3px solid #a74b2c; outline-offset:2px }
+#note { max-width:78ch; min-height:3em; margin-bottom:16px }
+.compare { display:grid; grid-template-columns:repeat(2,minmax(0,390px)); gap:32px; justify-content:space-between }
+figcaption { margin-bottom:9px; font-weight:650 }
+img, .screen { display:block; width:100%; border-radius:13px; outline:1px solid #c7d1c5 }
+img { height:auto }
+.screen { background:var(--paper); display:flex; flex-direction:column; min-height:100%; min-height:calc(100% - 1.9rem); font-family:"Avenir Next",system-ui,"PingFang TC",sans-serif; overflow:hidden }
+.appbar, .line, .inline, .row, .chips, .action, .tag, .navitem { display:flex; align-items:center; gap:8px }
+.appbar, .line { justify-content:space-between }
+.appbar { padding:12px 16px; background:var(--white); border-bottom:1px solid var(--line); font-weight:750; font-size:.95rem }
+.mark { font:1.6rem/1.25 Arial,sans-serif; width:34px; color:#f4f6d3; background:var(--green); text-align:center; border-radius:10px }
+.name { line-height:1.2 }
+.name small { display:block; font-size:.72rem }
+.lang { padding:7px 10px; font-size:.85rem; border:1px solid var(--line); border-radius:8px }
+.content { padding:20px 18px; flex:1 }
+.line { flex-wrap:wrap }
+.inline { color:var(--green); font-weight:650 }
+.date, .secondary { font-size:.92rem; color:var(--muted) }
+h2 { font-size:1.48rem; line-height:1.22; letter-spacing:-.025em; margin:6px 0 12px }
+h3 { font-size:1.05rem; margin:10px 0 4px }
+p + p { margin-top:.5rem }
+.chips { flex-wrap:wrap; gap:5px; margin:12px 0 }
+.tag { gap:4px; font-weight:600; font-size:.85rem; padding:3px 6px; border-radius:4px; line-height:1.4 }
+.general { background:#e5e9ed; color:#3d5c62 }
+.food { background:#f6e4c4; color:#824719 }
+.recycling { background:#e1ecd6; color:#306241 }
+svg { width:1.1em; height:1.1em; fill:none; stroke:currentColor; stroke-width:1.85; stroke-linecap:round; stroke-linejoin:round; flex:none }
+.block { border-top:1px solid var(--line); margin:18px 0 0; padding:9px 0 0 }
+.action { margin:14px 0; padding:12px; justify-content:center; text-align:center; color:white; background:var(--green); border-radius:10px; font-weight:650 }
+.row { min-height:50px; padding:9px 0; color:var(--green); font-weight:600; border-bottom:1px solid var(--line) }
+.row svg:last-child { margin-left:auto }
+.big { font-size:2.18rem; font-weight:750; font-variant-numeric:tabular-nums; line-height:1.25; letter-spacing:-.035em }
+.address { font-weight:650; font-size:1.06rem; margin:14px 0 4px }
+.half { display:grid; grid-template-columns:1fr 1fr; gap:8px }
+.half .inline { min-height:44px; justify-content:center; border:1px solid var(--line); background:var(--white); border-radius:9px }
+.search { border:1px solid #90a99a; border-radius:10px; padding:11px; margin:0 0 20px; background:var(--white); color:var(--muted) }
+.tabbar { border-top:1px solid var(--line); background:var(--white); display:grid; grid-template-columns:repeat(4,1fr); gap:4px }
+.navitem { flex-direction:column; justify-content:center; font-weight:650; font-size:.78rem; color:var(--muted); min-height:56px; gap:2px; border-top:3px solid transparent }
+.navitem svg { width:18px; height:18px }
+.active { border-color:var(--green); color:var(--green) }
+footer { margin-top:24px }
+[hidden] { display:none }
+@media (max-width:740px) {
+  .compare { grid-template-columns:minmax(0,390px); justify-content:center }
+  .proposal { grid-row:1 }
+  main { padding:24px 14px }
+  nav a { font-size:.85rem; padding:12px 7px }
+  .screen { min-height:0 }
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <p>Elise, Wait! &nbsp; / &nbsp; Design audit &nbsp; / &nbsp; 15 December 2026</p>
+  <h1>Put the next step within reach</h1>
+  <p><a href="implemented.html">View the implemented screens across platforms</a></p>
+</header>
+<nav aria-label="Compare scenarios">
+  <a href="#city">First visit</a>
+  <a href="#home">Home set</a>
+  <a href="#item">Item lookup</a>
+</nav>
+<p id="note" aria-live="polite"></p>
+<div class="compare">
+  <figure>
+    <figcaption>Original web app · 390 × 844</figcaption>
+    <img id="before" width="390" height="844" src="home-en390.png" alt="Taipei City Home showing a timed drop-off as the next pickup.">
+  </figure>
+  <figure class="proposal">
+    <figcaption>Proposed layout · static example</figcaption>
+    <div class="screen">
+      <div class="appbar"><div class="inline"><span class="mark">♻</span><span class="name"><span lang="zh-Hant">愛麗絲，小等一下！</span><small>Elise, Wait!</small></span></div><span class="lang" lang="zh-Hant">繁中</span></div>
+      <div class="content">
+        <div class="line"><span class="inline"><i data-icon="pin"></i><span id="area">Taipei City</span><i data-icon="next"></i></span><span class="date">Tue, Dec 15</span></div>
+        <section data-state="city">
+          <h2>Today in Taipei</h2>
+          <div class="chips" data-materials></div>
+          <p>Recycling includes bottles, cans and clean polystyrene packaging.</p>
+          <div class="row">All recycling details <i data-icon="next"></i></div>
+          <div style="padding-top:12px">
+            <h3>Find your next pickup</h3>
+            <p class="secondary">Set a home point for nearby times and walking distances. You can also browse by district.</p>
+            <div class="action"><i data-icon="pin"></i> Set home location</div>
+            <div class="row">Browse stops by district <i data-icon="next"></i></div>
+          </div>
+          <div class="row"><i data-icon="clock"></i> Timed drop-offs <i data-icon="next"></i></div>
+          <div class="row"><i data-icon="star"></i> Saved stops <i data-icon="next"></i></div>
+          <div class="row"><i data-icon="bell"></i> Pickup reminders <i data-icon="next"></i></div>
+          <div class="row"><i data-icon="bulky"></i> Bulky waste pickup <i data-icon="next"></i></div>
+          <div class="row">Sources <i data-icon="next"></i></div>
+        </section>
+        <section data-state="home" hidden>
+          <h3>Next pickup near home</h3>
+          <div class="big">21:15–21:19</div>
+          <p class="secondary">Scheduled in 5 h 10 min</p>
+          <p class="address" lang="zh-Hant">臺北市信義區松勤街47號<br>（松勤路信義國小正對面）</p>
+          <p class="secondary">244 m from home · ~4 min walk</p>
+          <div class="chips" data-materials></div>
+          <div class="action"><i data-icon="bell"></i> Set a reminder</div>
+          <div class="half"><span class="inline"><i data-icon="pin"></i> Directions</span><span class="inline"><i data-icon="star"></i> Save stop</span></div>
+          <div class="row"><i data-icon="truck"></i> Track this pickup <i data-icon="next"></i></div>
+          <div class="row">Today’s pickups within 800 m <i data-icon="next"></i></div>
+          <div class="row">Today’s recycling details <i data-icon="next"></i></div>
+          <div class="row">Saved stops and reminders <i data-icon="next"></i></div>
+          <div class="row">Change home location <i data-icon="next"></i></div>
+          <div class="row">Timetable and sources <i data-icon="next"></i></div>
+        </section>
+        <section data-state="item" hidden>
+          <div class="inline search" style="margin-top:16px"><i data-icon="search"></i> newspaper</div>
+          <div class="line"><h2>Newspaper <small lang="zh-Hant">報紙</small></h2><span class="tag recycling"><i data-icon="recycling"></i>Recycling</span></div>
+          <p>Keep the paper clean and dry. Remove tape, staples and plastic covers. Flatten and bundle it or pack it in a box.</p>
+          <div class="block">
+            <h3>Next scheduled collection</h3>
+            <p class="secondary">Paper collection runs on Mondays and Fridays.</p>
+            <div class="action">See pickups for Fri, Dec 18 <i data-icon="arrow"></i></div>
+          </div>
+          <div class="row">Check a different day <i data-icon="next"></i></div>
+          <div class="row">Other drop-off options <i data-icon="next"></i></div>
+          <div class="row">City instructions and sources <i data-icon="next"></i></div>
+          <div class="row">Reference photos <i data-icon="next"></i></div>
+          <div class="row">Compare municipalities <i data-icon="next"></i></div>
+        </section>
+      </div>
+      <div class="tabbar">
+        <span class="navitem"><i data-icon="home"></i>Home</span>
+        <span class="navitem"><i data-icon="guide"></i>Guide</span>
+        <span class="navitem"><i data-icon="calendar"></i>Agenda</span>
+        <span class="navitem"><i data-icon="pin"></i>Places</span>
+      </div>
+    </div>
+  </figure>
+</div>
+<footer>Examples use the local Taipei timetable at 16:05 Taiwan time. The screen labels illustrate proposed actions. The three links above switch comparisons. No location is read or reminder scheduled.</footer>
+</main>
+<script>
+const scenarios = {
+  city: ["home-en390.png","Taipei Home features a citywide timed drop-off. Set home location is below the visible area.",
+    "Before a home is set, show the city’s collection rules and a choice of location methods. Keep timed drop-offs separate from curbside pickup."],
+  home: ["saved-home.png","Xinyi Home shows a 21:15 pickup 244 m away and links to all stops.",
+    "With a home point, lead with time, address and walking distance. Keep the preview’s search radius when opening the list. Move saved items and the full timetable below the stop."],
+  item: ["paper-item-en.png","Newspaper is collected on Friday. The controls to find pickups are below the first screen.",
+    "Put essential preparation instructions first. Make the next valid date the main action and leave the detailed evidence within reach."]
+};
+function show() {
+  const id = Object.hasOwn(scenarios,location.hash.slice(1)) ? location.hash.slice(1) : "city";
+  const [src,alt,note] = scenarios[id];
+  const image = document.getElementById("before");
+  image.alt = alt;
+  image.src = src;
+  document.getElementById("note").textContent = note;
+  document.getElementById("area").textContent = id === "home" ? "Taipei · Xinyi" : "Taipei City";
+  document.querySelectorAll("nav a").forEach(a => a.hash === "#"+id ? a.setAttribute("aria-current","page") : a.removeAttribute("aria-current"));
+  document.querySelectorAll("[data-state]").forEach(el => el.hidden = el.dataset.state !== id);
+  document.querySelectorAll(".navitem").forEach((el,i) => el.classList.toggle("active", i === (id === "item" ? 1 : 0)));
+}
+document.querySelectorAll("[data-materials]").forEach(group => {
+  group.innerHTML = '<span class="tag general"><i data-icon="general"></i>General waste</span><span class="tag food"><i data-icon="food"></i>Food scraps</span><span class="tag recycling"><i data-icon="recycling"></i>Recycling</span>';
+});
+// Snapshot of the app's own icons from crates/trash-web/static/common.js for offline use.
+const icons = {
+  "pin": "<svg aria-hidden=\"true\" class=\"ico\" viewBox=\"0 0 24 24\"><path d=\"M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z\"/><circle cx=\"12\" cy=\"10\" r=\"2.4\"/></svg>",
+  "next": "<svg aria-hidden=\"true\" class=\"ico\" viewBox=\"0 0 24 24\"><path d=\"m9 5 7 7-7 7\"/></svg>",
+  "clock": "<svg aria-hidden=\"true\" class=\"ico\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 6v6l4 2\"/></svg>",
+  "star": "<svg aria-hidden=\"true\" class=\"ico\" viewBox=\"0 0 24 24\"><path d=\"m12 2 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z\"/></svg>",
+  "bell": "<svg aria-hidden=\"true\" class=\"ico\" viewBox=\"0 0 24 24\"><path d=\"M18 9a6 6 0 0 0-12 0c0 5-2 6-3 8h18c-1-2-3-3-3-8ZM10 20a2.2 2.2 0 0 0 4 0\"/></svg>",
+  "bulky": "<svg aria-hidden=\"true\" class=\"ico\" viewBox=\"0 0 24 24\"><path d=\"M5 12V7a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v5M5 16h14M4 20v-3c-1-1-2-2-2-4 0-3 4-3 4 0v1h12v-1c0-3 4-3 4 0 0 2-1 3-2 4v3\"/></svg>",
+  "truck": "<svg aria-hidden=\"true\" class=\"ico\" viewBox=\"0 0 24 24\"><path d=\"M2 5h12v12H2zM14 9h4l4 4v4h-8\"/><circle cx=\"6\" cy=\"18\" r=\"2\"/><circle cx=\"18\" cy=\"18\" r=\"2\"/></svg>",
+  "search": "<svg aria-hidden=\"true\" class=\"ico\" viewBox=\"0 0 24 24\"><circle cx=\"10.5\" cy=\"10.5\" r=\"6.5\"/><path d=\"m16 16 5 5\"/></svg>",
+  "recycling": "<svg aria-hidden=\"true\" class=\"ico\" viewBox=\"0 0 24 24\"><path d=\"m7 8 3-5a2 2 0 0 1 4 0l3 5m0-5v5h-5m7 3 3 5a2 2 0 0 1-2 3h-6m3 3-3-3 3-3M9 19H4a2 2 0 0 1-2-3l3-5m-4 1 4-1 2 4\"/></svg>",
+  "arrow": "<svg aria-hidden=\"true\" class=\"ico\" viewBox=\"0 0 24 24\"><path d=\"M4 12h15m-6-6 6 6-6 6\"/></svg>",
+  "home": "<svg aria-hidden=\"true\" class=\"ico\" viewBox=\"0 0 24 24\"><path d=\"m3 10 9-7 9 7v10h-6v-7H9v7H3z\"/></svg>",
+  "guide": "<svg aria-hidden=\"true\" class=\"ico\" viewBox=\"0 0 24 24\"><path d=\"M3 4h6a4 4 0 0 1 3 2 4 4 0 0 1 3-2h6v15h-6a4 4 0 0 0-3 2 4 4 0 0 0-3-2H3ZM12 6v15\"/></svg>",
+  "calendar": "<svg aria-hidden=\"true\" class=\"ico\" viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M7 3v4m10-4v4M3 10h18\"/></svg>",
+  "general": "<svg aria-hidden=\"true\" class=\"ico\" viewBox=\"0 0 24 24\"><path d=\"m9 4 3 1 3-1-2 5 6 8c1 2 0 4-3 4H8c-3 0-4-2-3-4l6-8zM9 10h6\"/></svg>",
+  "food": "<svg aria-hidden=\"true\" class=\"ico\" viewBox=\"0 0 24 24\"><path d=\"M19 3C7 3 2 8 4 15c2 7 12 6 14-1 1-3 1-7 1-11ZM4 21l10-12\"/></svg>"
+};
+document.querySelectorAll("[data-icon]").forEach(el => el.outerHTML = icons[el.dataset.icon]);
+window.addEventListener("hashchange", show);
+show();
+</script>
+</body>
+</html>

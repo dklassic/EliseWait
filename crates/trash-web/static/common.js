@@ -123,6 +123,8 @@ export function offsetDate(date, days) {
 }
 export const weekday = (date) =>
   new Date(date + "T12:00:00+08:00").getUTCDay() || 7;
+export const shortWeekday = day =>
+  t("週" + weekdayLabel(day), ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"][day - 1]);
 export const weekdayLabel = (day) =>
   t(
     ["一", "二", "三", "四", "五", "六", "日"][day - 1],

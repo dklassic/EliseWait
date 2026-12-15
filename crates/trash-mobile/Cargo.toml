@@ -1,0 +1,28 @@
+[package]
+name = "trash-mobile"
+version.workspace = true
+edition.workspace = true
+
+[lib]
+crate-type = ["lib", "cdylib", "staticlib"]
+
+[features]
+bindgen = ["uniffi/cli"]
+
+[[bin]]
+name = "mobile-bindgen"
+path = "src/bin/bindgen.rs"
+required-features = ["bindgen"]
+
+[dependencies]
+fs2 = "0.4"
+serde_json = "1"
+thiserror = "2"
+trash-core = { path = "../trash-core" }
+uniffi = "=0.29.5"
+serde = { version = "1", features = ["derive"] }
+sha2 = "0.10"
+roxmltree = "0.20"
+regex = "1"
+percent-encoding = "2"
+tempfile = "3"

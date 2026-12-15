@@ -1,3 +1,4 @@
+mod native_reminders;
 #[cfg(feature = "postgis")]
 mod postgis;
 mod query;
@@ -127,6 +128,16 @@ fn snapshot_path(dist: &Path) -> PathBuf {
     }
 }
 
+async fn open_public_link(
+    axum::extract::OriginalUri(uri): axum::extract::OriginalUri,
+) -> Result<axum::response::Redirect, StatusCode> {
+    use trash_core::destination::{Destination, HOST};
+    Destination::from_url(&format!("https://{HOST}{uri}"))
+        .and_then(|dest| dest.web_fragment())
+        .map(|location| axum::response::Redirect::temporary(&location))
+        .ok_or(StatusCode::NOT_FOUND)
+}
+
 #[tokio::main]
 async fn main() -> Result<()> {
     let dist = PathBuf::from(env::var_os("TRASH_DIST").unwrap_or_else(|| "dist".into()));
@@ -172,7 +183,9 @@ async fn main() -> Result<()> {
         .route("/api/calendars", get(calendar))
         .route("/api/sources", get(sources))
         .with_state(Arc::new(store))
-        .merge(reminders::routes(&dist)?);
+        .route("/open/{area}/{kind}/{id}", get(open_public_link))
+        .merge(reminders::routes(&dist)?)
+        .merge(native_reminders::routes(&dist)?);
     if dist.join("index.html").is_file() {
         app = app.fallback_service(ServeDir::new(dist));
     }

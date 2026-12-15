@@ -1,6 +1,14 @@
 //! Shared, offline disposal-item lookup and local rules.
+pub mod boundaries;
+pub mod calendar;
+pub mod destination;
+pub mod fleet;
+pub mod guidance;
+pub mod item_days;
 mod regional;
 pub mod rules;
+pub mod stop_live;
+pub mod visits;
 mod zhuyin;
 
 use serde::{Deserialize, Deserializer, Serialize};

@@ -72,12 +72,13 @@ async function audit() {
         await waitFor(() => viewport.innerWidth === 320 && doc().documentElement.lang === lang, "narrow finder in " + lang);
         const choices = [...get("place-types").querySelectorAll("a")];
         const first = choices[0].getBoundingClientRect();
-        const captionTop = choices[0].querySelector("small").getBoundingClientRect().top;
-        require(choices.length === 3 && choices.every(choice => {
+        require(choices.length === 4 && choices[1].id === "switch-mode" && choices.every((choice, index) => {
             const rect = choice.getBoundingClientRect();
-            return rect.top === first.top && rect.left >= 0 && rect.right <= viewport.innerWidth &&
+            const adjacent = choices[index - index % 2].getBoundingClientRect();
+            const caption = choice.querySelector("small").getBoundingClientRect();
+            return rect.top === adjacent.top && (index < 2 || rect.top >= first.bottom) && rect.left >= 0 && rect.right <= viewport.innerWidth &&
                 rect.width >= 44 && rect.height >= 44 && choice.scrollWidth <= choice.clientWidth + 1 &&
-                Math.abs(choice.querySelector("small").getBoundingClientRect().top - captionTop) <= 1;
+                caption.height > 0 && caption.bottom <= rect.bottom && caption.left >= rect.left && caption.right <= rect.right;
         }), "Place names and purposes must fit together at 320px in " + lang);
     }
     return {width: testedWidth, mappedStops: availableStops, selectedStop: target.id};

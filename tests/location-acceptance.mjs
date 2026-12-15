@@ -91,7 +91,7 @@ async function audit() {
     check(!visible(inside("location-form")) && locationLink(inside).get("area") === "taoyuan", "return visit lost its municipality");
     frame.contentWindow.location.hash = "#home?area=taoyuan&district=&lang=en";
     await until(() => inside("area-place")?.textContent === "Taoyuan City", "explicit all-districts link");
-    frame.contentDocument.querySelector(".home-calendar-link").click();
+    frame.contentDocument.querySelector('#navigation a[href^="#schedule"]').click();
     await until(() => visible(inside("schedule-page")), "citywide agenda");
     check(inside("schedule-district").value === "", "navigation restored a district excluded by the shared link");
     inside("credit-link").click();

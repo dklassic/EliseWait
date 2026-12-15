@@ -1,0 +1,179 @@
+{
+  "date": "2026-12-04",
+  "vectors": [
+    {
+      "area": "taipei",
+      "query": "筍殼",
+      "hits": [
+        {
+          "id": "bamboo-shoot-husk",
+          "suggestion": false
+        },
+        {
+          "id": "municipal-232801ef7cdf013cfa18",
+          "suggestion": false
+        }
+      ],
+      "handoffs": [
+        {
+          "stream": "food",
+          "action": "pickup",
+          "condition": null,
+          "source": "https://www.dep.gov.taipei/News_Content.aspx?n=D2AB82D610F8791F&s=7639C0E0E67DAFFE"
+        }
+      ]
+    },
+    {
+      "area": "new-taipei",
+      "query": "筍殼",
+      "hits": [
+        {
+          "id": "bamboo-shoot-husk",
+          "suggestion": false
+        },
+        {
+          "id": "municipal-232801ef7cdf013cfa18",
+          "suggestion": false
+        }
+      ],
+      "handoffs": [
+        {
+          "stream": "general",
+          "action": "pickup",
+          "condition": null,
+          "source": "https://recycle.ntpc.gov.tw/Article/Index/category15"
+        }
+      ]
+    },
+    {
+      "area": "taipei",
+      "query": "寶特貧",
+      "hits": [
+        {
+          "id": "pet-bottle",
+          "suggestion": true
+        }
+      ],
+      "handoffs": [
+        {
+          "stream": "recycling",
+          "action": "pickup",
+          "condition": "source-39ba324d46ee2049",
+          "source": "https://www.gov.taipei/News_Content.aspx?n=EEC70A4186D4C828&s=6054691617332AA6"
+        }
+      ]
+    },
+    {
+      "area": "taipei",
+      "query": "ㄅㄠˇ ㄊㄜˋ ㄆㄧㄣˊ",
+      "hits": [
+        {
+          "id": "pet-bottle",
+          "suggestion": true
+        }
+      ],
+      "handoffs": [
+        {
+          "stream": "recycling",
+          "action": "pickup",
+          "condition": "source-39ba324d46ee2049",
+          "source": "https://www.gov.taipei/News_Content.aspx?n=EEC70A4186D4C828&s=6054691617332AA6"
+        }
+      ]
+    },
+    {
+      "area": "taipei",
+      "query": "pua̍t-á",
+      "hits": [
+        {
+          "id": "guava",
+          "suggestion": false
+        }
+      ],
+      "handoffs": [
+        {
+          "stream": "food",
+          "action": "pickup",
+          "condition": null,
+          "source": "https://www.dep.gov.taipei/News_Content.aspx?n=D2AB82D610F8791F&s=7639C0E0E67DAFFE"
+        }
+      ]
+    },
+    {
+      "area": "taipei",
+      "query": "朳仔",
+      "hits": [
+        {
+          "id": "guava",
+          "suggestion": false
+        }
+      ],
+      "handoffs": [
+        {
+          "stream": "food",
+          "action": "pickup",
+          "condition": null,
+          "source": "https://www.dep.gov.taipei/News_Content.aspx?n=D2AB82D610F8791F&s=7639C0E0E67DAFFE"
+        }
+      ]
+    },
+    {
+      "area": "taipei",
+      "query": "T恤",
+      "hits": [
+        {
+          "id": "t-shirt",
+          "suggestion": false
+        }
+      ],
+      "handoffs": [
+        {
+          "stream": "recycling",
+          "action": "pickup",
+          "condition": "wearable",
+          "source": "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
+        },
+        {
+          "stream": "general",
+          "action": "pickup",
+          "condition": "damaged",
+          "source": "https://data.taipei/dataset/detail?id=74643872-ee76-4727-bd02-d73b536eaad7"
+        }
+      ]
+    },
+    {
+      "area": "taipei",
+      "query": "sofa",
+      "hits": [
+        {
+          "id": "sofa",
+          "suggestion": false
+        },
+        {
+          "id": "municipal-321500ff3cb0444fc718",
+          "suggestion": false
+        },
+        {
+          "id": "ntpc-power-reclining-sofa",
+          "suggestion": false
+        },
+        {
+          "id": "aluminum-can",
+          "suggestion": true
+        },
+        {
+          "id": "stuffed-toy",
+          "suggestion": true
+        }
+      ],
+      "handoffs": [
+        {
+          "stream": "bulky",
+          "action": "booking",
+          "condition": null,
+          "source": "https://www.gov.taipei/News_Content.aspx?n=EEC70A4186D4C828&s=402ACF2A9AD6B8EB&sms=87415A8B9CE81B16"
+        }
+      ]
+    }
+  ]
+}

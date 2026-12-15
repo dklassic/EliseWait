@@ -23,6 +23,7 @@ async function toggleStops(area, ids, wasSaved) {
     await until(() => get("area-place")?.textContent === city && visible(get("stop-list-details")) && button(ids[0]), "tracker stop " + ids[0]);
     if (!get("stop-list-details").open) get("stop-list-details").querySelector("summary").click();
     for (const id of ids) {
+        button(id).closest("details.visit-options").open = true;
         check(visible(button(id)) && button(id).getAttribute("aria-pressed") === String(wasSaved), "Unexpected save state for " + id);
         button(id).click();
         await until(() => button(id)?.getAttribute("aria-pressed") === String(!wasSaved), "toggling " + id);
@@ -55,8 +56,11 @@ async function audit() {
     for (const index of [0, 2]) {
         const button = first[index].querySelector("[data-save]");
         const saved = index === 0;
+        if (!saved) button.closest("details.visit-options").querySelector("summary").click();
         for (const expected of [!saved, saved]) {
             button.click();
+            if (!index) check(get("home-nearby-heading").textContent.includes("Saved stop") === expected,
+                "the heading must reflect the current saved state");
             const stored = JSON.parse(localStorage.getItem("tw-guide-stops"));
             check(Boolean(stored[button.dataset.area + "|" + button.dataset.save]) === expected &&
                 button.getAttribute("aria-pressed") === String(expected), "Preview toggle should persist and reflect the change");
@@ -77,6 +81,9 @@ async function audit() {
 
     get("nearby-full").click();
     await until(() => visible(get("nearby-distance")) && get("home-nearby-results").dataset.nearbyStatus === "ready", "the full timetable");
+    check(get("home-nearby-results").querySelector("h3")?.textContent.includes("Saved stops outside") &&
+        get("home-nearby-results").querySelector('[data-stop-id="market"][data-time="20:00"]'),
+        "the preview favorite must remain visible outside the initial radius");
     for (const [id, value] of [["nearby-distance", "Infinity"], ["nearby-sort", "distance"]]) {
         get(id).value = value;
         get(id).dispatchEvent(new Event("change", {bubbles: true}));
@@ -87,6 +94,11 @@ async function audit() {
     const market = time => timetable.querySelector(`li[data-stop-id="market"][data-time="${time}"] button[data-save="market"]`);
     const newTaipei = () => market("20:00");
     const taipei = () => market("22:00");
+    for (const button of [newTaipei(), taipei()]) {
+        const details = button.closest("details.visit-options");
+        check(!details.open && visible(details.querySelector("summary")), "timetable rows should start compact");
+        details.querySelector("summary").click();
+    }
     check(visible(newTaipei()) && newTaipei().getAttribute("aria-pressed") === "true" &&
         visible(taipei()) && taipei().getAttribute("aria-pressed") === "false", "The timetable should reflect each municipality’s saved state");
     check(!timetable.querySelector('[data-stop-id="outside"]'), "Unlimited distance should still exclude an unsaved neighboring stop beyond 400 m");

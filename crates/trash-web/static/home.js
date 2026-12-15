@@ -1,6 +1,7 @@
-import { wasteText, wasteLabel } from "./waste-types.js";
+import { materialOrder, wasteText, wasteLabel } from "./waste-types.js";
 import {
   $,
+  areaName,
   readRoute,
   esc,
   icon,
@@ -33,13 +34,13 @@ export function districtSelector(names, id) {
 }
 function agenda(plan, area) {
   if (plan.status === "scheduled") {
-    const materials = ["garbage", "food", "recycling"].filter(stream => plan.streams.includes(stream));
+    const materials = materialOrder.filter(stream => plan.streams.includes(stream));
     const groups = plan.groups.map(group => `<li><strong>${wasteLabel("recycling", local(group.name))}</strong>
       <p>${wasteText(local(group.examples))}</p></li>`);
-    return `<h2>${t("收運項目", "Scheduled materials")}</h2>
+    return `<h2>${t("今日收運", "Today’s collection")}</h2>
       ${plan.routeBased || plan.scope ? `<p class="home-scope">${wasteText(local(plan.scope) || t("部分站點收運，請查站點班表。", "Pickup at some stops. Check your stop’s timetable."))}</p>` : ""}
       <ul class="collection-materials">${materials.map(stream => `<li data-stream="${stream}">${wasteLabel(stream)}</li>`).join("")}</ul>
-      ${groups.length ? `<ul class="material-examples">${groups.join("")}</ul>` : ""}`;
+      ${groups.length ? `<details ${matchMedia("(min-width: 48rem)").matches ? "open" : ""}><summary>${t("今日回收範例", "Recycling examples")}</summary><ul class="material-examples">${groups.join("")}</ul></details>` : ""}`;
   }
   const place = t(area.name_zh + state.district,
     [districtsForArea(area.id)[state.district] || state.district, area.name_en].filter(Boolean).join(", "));
@@ -84,7 +85,7 @@ export function collectionEvents(plan) {
   if (!plan.events?.length) return "";
   return `<ul class="collection-events">${plan.events.map(event => `<li>${event.district && !state.district ? esc(state.lang === "en" ? event.district_en : event.district) + " · " : ""}${wasteText(local(event.note))} <a href="${url(event.source_url)}">${t("公告", "Notice")} ↗</a></li>`).join("")}</ul>`;
 }
-function dailySummary(plan, area) {
+function dailySummary(plan, area, setup) {
   const source = plan.source || area.tracker_url;
   const sourceLabel =
     plan.status === "unknown"
@@ -99,6 +100,7 @@ function dailySummary(plan, area) {
   return `<section id="home-today" class="home-agenda" data-status="${plan.status}">
        ${agenda(plan, area)}${collectionEvents(plan)}
        ${urgentSource ? sourceLink : ""}
+       ${setup}
        <details><summary>${t("資料來源", "Sources")}</summary>
        <div class="home-sources"><div>${urgentSource ? "" : sourceLink}${sourceDates(source)}</div>
        ${[...extraSources].map(href => `<div><a href="${url(href)}">${wasteText(sourceTitle(href))} ↗</a>${sourceDates(href)}</div>`).join("")}
@@ -111,32 +113,37 @@ export function renderHome(guide, area, date) {
   const point = savedHomePoint(area.id);
   const showPickups = point || area.schedule_source || area.facilities_source || readSavedStops().size > 0;
   const full = Boolean(point && readRoute().params.get("pickups") === "all");
-  const dayText = new Intl.DateTimeFormat(state.lang, {timeZone: "Asia/Taipei", dateStyle: "full"})
+  const dayText = new Intl.DateTimeFormat(state.lang, {timeZone: "Asia/Taipei", weekday: "short", day: "numeric", month: "short"})
     .format(new Date(date + "T12:00:00+08:00"));
+  const district = state.lang === "en" ? districtsForArea(area.id)[state.district] || state.district : state.district;
+  const scope = [areaName(area), district].filter(Boolean).join(" · ");
   const context = {district: state.district};
   const pointLink = `<a id="home-point-open" class="${point ? "home-point-link" : "button primary"}" href="${esc(route("home", {...context, location: "pin", pickups: full ? "all" : ""}))}">
     ${icon("pin")}${point ? t("變更住家位置", "Change home location") : t("設定住家位置", "Set home location")}</a>`;
-  const nearby = `<div class="home-nearby">
-    ${full ? pointLink : `<h2 id="home-nearby-heading" tabindex="-1">${showPickups ? t("下一個收運站點", "Next pickup stop") : t("住家附近的收運站點", "Pickups near home")}</h2>`}
-    <div id="home-nearby-results" aria-live="polite">${showPickups ? "" :
-      `<p class="home-point-prompt">${t("標記住家位置，即可查看下一班的時間、站點及步行距離。", "Set your home location to see the next stop, pickup time and walking distance.")}</p>`}</div>
-    ${full ? "" : pointLink}</div>`;
+  const setup = point ? "" : `<div class="home-setup">
+    <h2>${t("找到下一班", "Find your next pickup")}</h2>
+    <p>${t("設定住家位置，查看附近班次與步行時間。", "See pickups and walking times near home.")}</p>
+    ${pointLink}
+    <a href="${esc(route("trucks", {...context, date}))}">${t("依行政區找站點", "Browse stops by district")} ${icon("arrow")}</a>
+  </div>`;
+  const nearby = showPickups ? `<div class="home-nearby">
+    ${full ? "" : `<h2 id="home-nearby-heading" tabindex="-1" aria-live="polite">${t("下一個收運站點", "Next pickup stop")}</h2>`}
+    <div id="home-nearby-results"></div></div>` : "";
   const plan = full ? null : dayPlan(guide.calendars[area.id], guide.daily_routes?.[area.id], state.district, date);
-  const summary = full ? "" : dailySummary(plan, area);
-  const navigation = full
-    ? `<a id="nearby-back" href="${esc(route("home", context))}">${t("返回今日收運", "Back to today’s collection")}</a>`
-    : `<a class="home-calendar-link" href="${esc(route("schedule", context))}">${t("兩個月收運日程", "Two-month agenda")} ${icon("arrow")}</a>`;
+  const summary = full ? "" : dailySummary(plan, area, setup);
   $("home-page").innerHTML = `<section class="home-board" aria-labelledby="home-title">
-     <div class="home-mast">
-       <div><time id="home-date" datetime="${date}">${icon("calendar")} ${esc(dayText)}</time>
-       <h1 id="home-title">${full ? t("今日全部收運站點", "All pickup stops today") : t("今日收運", "Today’s collection")}</h1></div>
-       <div class="home-mast-actions">
-         <a id="home-reminders-link" href="${esc(route("reminders", context))}">${icon("bell")}${t("收運提醒", "Pickup reminders")}</a>
-         <a id="home-saved-stops-link" href="${esc(route("saved-stops", context))}">${icon("star")}${t("已收藏站點", "Saved stops")}</a>
-         ${navigation}
-       </div>
+     <header class="home-mast">
+       <h1 id="home-title" tabindex="-1">${full ? t("今日全部收運站點", "All pickup stops today") : esc(scope)}</h1>
+       <time id="home-date" datetime="${date}">${icon("calendar")} ${esc(dayText)}</time>
+     </header>
+     <p id="home-offline" role="status" ${navigator.onLine ? "hidden" : ""}>${t("離線中，僅顯示已下載的班表。", "Offline. Only downloaded timetables are available.")} <a href="${url(area.tracker_url)}">${t("官方班表", "Official timetable")} ↗</a></p>
+     ${full ? `<a id="nearby-back" href="${esc(route("home", context))}">${t("返回今日收運", "Back to today’s collection")}</a>${nearby}` :
+       `<div class="home-overview" data-status="${plan.status}">${point && plan.status === "scheduled" ? nearby + summary : summary + nearby}</div>`}
+     <div class="home-mast-actions">
+       ${point ? pointLink : ""}
+       <a id="home-reminders-link" href="${esc(route("reminders", context))}">${icon("bell")}${t("收運提醒", "Pickup reminders")}</a>
+       <a id="home-saved-stops-link" href="${esc(route("saved-stops", context))}">${icon("star")}${t("已收藏站點", "Saved stops")}</a>
      </div>
-     ${full ? nearby : `<div class="home-overview">${showPickups && plan.status === "scheduled" ? nearby + summary : summary + nearby}</div>`}
      </section>
      <nav class="home-links" aria-label="${t("清運服務", "Local services")}">
        <div id="home-services">${serviceCards(date)}</div></nav>`;

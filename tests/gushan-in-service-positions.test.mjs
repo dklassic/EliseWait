@@ -15,13 +15,10 @@ const assigned = stops.map(r => ({area:r.district, village:r.village, area_name:
 // Published GPS positions, timestamps and location labels from the Friday service. The city
 // assigned this plate to each of the nine garbage stops in its 16:03 download.
 const street = "高雄市鼓山區 九如四路";
-const samples = [
-  [7,22.65797,120.27913,"光榮里 九如四路1400號前"],
-  [8,22.65845,120.27907,street],
-  [9,22.66081,120.28063,street],
-  [10,22.66236,120.28174,street],
-  [11,22.66375,120.28286,"前峰里 九如四路口1339巷口(九如四路1337號)"],
-].map(([minute,lat,lon,address]) => ({id:plate,route:"4081435892",when:time(minute),lat,lon,address}));
+const positions = JSON.parse(readFileSync(new URL("./fixtures/gushan-positions.json", import.meta.url)));
+const fixes = rows => rows.map(([minute,lat,lon,address]) =>
+  ({id:plate,route:"4081435892",when:time(minute),lat,lon,address}));
+const samples = fixes(positions.departure);
 function replay(fixes, rows = assigned, selection = selected, now = fixes.at(-1).when + 17000, models) {
   const city = {status:"ok", received:now, started:now - 500,
     rows:indexGushanEstimates({success:true,errorCode:0,data:rows},selection.allowedRoutes)};
@@ -86,9 +83,7 @@ test("a later delivery correcting the same GPS timestamp clears street evidence"
 });
 
 // The 16:13 city file still uniquely assigned the same plate to all nine garbage visits.
-const atThree = {...samples[0],when:time(15),lat:22.66599,lon:120.28604,address:"前峰里 翠華路497巷11號前"};
-const onCuihua = {...samples[0],when:time(16),lat:22.66526,lon:120.28613,address:"高雄市鼓山區 翠華路"};
-const atFour = {...samples[0],when:time(17),lat:22.6649,lon:120.28522,address:"前峰里 銘傳路24巷口(維多利亞大樓)銘傳路28號"};
+const [atThree, onCuihua, atFour] = fixes(positions.bridge);
 
 test("two independently named adjacent stops establish observed order across one corroborated street reading", () => {
   const trail = [atThree,onCuihua,atFour];

@@ -7,8 +7,11 @@ scratch=$(mktemp -d "target/guide-web.XXXXXXXX")
 trap 'rm -rf "$scratch"' EXIT
 stage="$scratch/site"
 mkdir -p "$stage/pkg" "$stage/data"
-cargo run --quiet --locked -p trash-data -- validate
 cp -R crates/trash-web/static/. "$stage/"
 wasm-bindgen --target web --no-typescript --out-dir "$stage/pkg" target/wasm32-unknown-unknown/release/trash_web.wasm
-cp -R data/items "$stage/data/"
-python3 scripts/bundle.py "$stage"
+./scripts/build-release-data.sh "$stage"
+if [[ "${1:-}" == "--cloudflare" ]]; then
+  node cloudflare/build-index.mjs "$stage"
+  node scripts/mobile-editions.mjs "$stage"
+fi
+python3 scripts/publish-web.py "$stage"

@@ -51,9 +51,12 @@ async function until(predicate, label) {
 async function openEditor() {
     await until(() => visible(get("home-point-open")), "the household-location control");
     get("home-point-open").click();
-    await until(() => visible(get("home-point-input")), "the home-point editor");
+    await until(() => visible(get("home-point-address")) && visible(get("home-point-form")), "the home-point editor");
+    check(visible(get("home-point-gps")) && !get("home-point-manual").open && !get("home-point-input").checkVisibility(),
+        "GPS and search should be visible before disclosing manual coordinates");
 }
 function input(value) {
+    if (!get("home-point-manual").open) get("home-point-manual").querySelector("summary").click();
     const el = get("home-point-input");
     el.focus();
     el.value = value;
@@ -84,7 +87,11 @@ function select(id, value) {
 }
 async function checkFullList() {
     const distance = get("nearby-distance"), sort = get("nearby-sort"), showPast = get("nearby-show-past");
-    check(distance instanceof HTMLSelectElement && distance.value === "100", "expected 100 m by default");
+    check(distance instanceof HTMLSelectElement && distance.value === "200", "expected the radius to cover the entire preview");
+    const firstPage = readVisits(200);
+    check(["latest", "inside-default", "z-nearer-at-nine", "a-farther-at-nine"].every(id => firstPage.includes(id)),
+        "opening the timetable lost a preview stop");
+    select("nearby-distance", 100);
     check([...distance.options].map(option => option.text).join(",") === "50,100,200,400,800,Unlimited", "unexpected distance options");
     check(sort?.value === "time" && showPast?.checked && sort.labels.length && showPast.labels.length,
         "expected labeled controls with all pickups shown in timetable order");
@@ -140,10 +147,16 @@ async function audit() {
     await openEditor();
     check(get("home-point-input").labels?.length && !stored(), "coordinate input needs a label and explicit saving");
     check(gpsRequests === 0, "merely opening the editor requested a device fix");
+    await until(() => visible(get("home-point-unavailable")) && !visible(get("home-point-map")), "offline map fallback");
+    get("home-point-save").click();
+    check(get("home-point-manual").open && document.activeElement === get("home-point-input") &&
+        get("home-point-input").getAttribute("aria-invalid") === "true", "missing coordinates need a focused correction");
+    get("home-point-manual").querySelector("summary").click();
     get("home-point-gps").click();
     await until(() => gpsRequests === 1 && /denied/i.test(get("home-point-status").textContent), "GPS denial with manual input available");
     searchAddress("測試街 lat");
     await until(() => get("home-point-results")?.querySelector("button"), "a local stop matching a partial address while offline");
+    check(get("home-point-save").disabled, "an unselected search must not save a point");
     get("home-point-results").querySelector("button").click();
     check(get("home-point-input").value.includes("25.033964") && !stored(), "address search did not prefill a point for confirmation");
     await save();
@@ -184,6 +197,8 @@ async function audit() {
         "confirmed household point was not saved with its locality");
     assertPrivate();
     const frame = document.createElement("iframe");
+    frame.width = "320";
+    frame.height = "568";
     frame.src = "/index.html#home?area=taoyuan&lang=en";
     document.body.append(frame);
     const inside = id => frame.contentDocument?.getElementById(id);
@@ -193,15 +208,43 @@ async function audit() {
     await until(() => inside("area-place")?.textContent === "Xinyi District" && visible(inside("home-point-open")), "returning to the saved municipality");
     inside("home-point-open").click();
     await until(() => inside("home-point-input")?.value.includes("121.564472"), "stored home on a fresh browser load");
+    const locality = () => ["area", "home-district-taipei", "home-district-taoyuan", "home-point"]
+        .map(key => localStorage.getItem("tw-guide-" + key)).join("|");
+    const beforeDraft = locality();
+    inside("home-point-manual").querySelector("summary").click();
+    check(frame.contentDocument.documentElement.scrollWidth <= 320 && visible(inside("home-point-input")),
+        "the editor should fit at 320px including manual coordinates");
+    const draft = inside("home-point-input");
+    draft.value = "24.9937, 121.3010";
+    for (const name of ["input", "change"]) draft.dispatchEvent(new frame.contentWindow.Event(name, {bubbles: true}));
+    check(locality() === beforeDraft, "moving a pin changed the saved municipality");
+    inside("home-point-cancel").click();
+    await until(() => visible(inside("home-point-open")), "cancel from a narrow viewport");
+    check(locality() === beforeDraft && frame.contentDocument.activeElement === inside("home-point-open"),
+        "cancel should preserve the home and municipality and return focus");
     frame.remove();
 
     await openEditor();
+    searchAddress("圖書館");
+    await until(() => get("home-point-results").querySelector("button"), "a different municipality");
+    check(get("home-point-save").disabled && !get("home-point-input").value,
+        "searching again should not offer to save the previous pin");
     input("91, 181");
     get("home-point-save").click();
     check(visible(get("home-point-form")) && stored().lat === home.lat, "invalid coordinates replaced the home");
+    input("0, 0");
+    get("home-point-save").click();
+    await until(() => get("home-point-status").textContent.includes("Couldn’t confirm a Taiwan city or county here."),
+        "unresolved home point");
+    check(stored().lat === home.lat && stored().lon === home.lon, "unresolved coordinates replaced the home");
     input("25.033964, 121.564472");
     const map = get("home-point-map");
-    await until(() => map.querySelector(".leaflet-map-pane"), "Leaflet in the editor");
+    await until(() => visible(get("home-point-retry")), "map recovery control");
+    // The test CSP blocks remote tiles. Retry with a local tile to exercise real dragging.
+    const tileURL = L.TileLayer.prototype.getTileUrl;
+    L.TileLayer.prototype.getTileUrl = () => "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==";
+    get("home-point-retry").click();
+    await until(() => visible(map) && map.querySelector(".leaflet-tile-loaded"), "the map after retry");
     const original = get("home-point-input").value;
     const bounds = map.getBoundingClientRect();
     const x = Math.round(bounds.left + bounds.width * 0.3), y = Math.round(bounds.top + bounds.height * 0.45);
@@ -216,6 +259,7 @@ async function audit() {
     await new Promise(requestAnimationFrame);
     pointer(map, "mouseup", 65, 0);
     await until(() => get("home-point-input").value !== original, "dragging the map to update the point");
+    L.TileLayer.prototype.getTileUrl = tileURL;
     check(stored().lon === home.lon, "dragging the map wrote an unconfirmed home location");
     get("home-point-cancel").click();
     await until(() => !visible(get("home-point-form")) && result("ready"), "cancel without changing the house");
@@ -228,6 +272,7 @@ async function audit() {
         check(/[\u3400-\u9fff]/.test(get(id).labels[0]?.textContent), "Chinese full timetable control is missing its label");
     }
     const saveStop = get("home-nearby-results").querySelector('li[data-stop-id] button[data-save]');
+    saveStop.closest("details.visit-options").querySelector("summary").click();
     check(visible(saveStop) && saveStop.textContent.includes("儲存"), "The full timetable needs a visible Chinese save action");
     get("nearby-back").click();
     await until(() => get("nearby-next"), "return from the Chinese full timetable");

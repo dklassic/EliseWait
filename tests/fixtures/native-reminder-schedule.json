@@ -1,0 +1,53 @@
+{
+  "now": 1800000000,
+  "installation": "00000000-0000-4000-8000-000000000021",
+  "job_id": "00000000-0000-4000-8000-000000000001",
+  "job": {
+    "request_id": "00000000-0000-4000-8000-000000000011",
+    "pickup": 1800000600,
+    "kind": "stop",
+    "stop": "fixture-stop",
+    "area": "taipei",
+    "minutes": 5,
+    "weekly": true,
+    "language": "en"
+  },
+  "guide": {
+    "areas": [{"id": "taipei", "schedule_source": "fixture", "facilities_source": "fixture-facilities"}],
+    "calendars": {"taipei": {
+      "exception": [{"dates": ["2027-01-22"]}],
+      "facility_hours": {
+        "effective_from": "2026-01-01",
+        "source_url": "https://example.invalid/hours",
+        "rule": [{
+          "operators": ["Fixturedepot"],
+          "note": "Reviewed fixture hours",
+          "streams": ["garbage"],
+          "period": [{"days": [5], "windows": ["16:10–18:00"]}]
+        }]
+      }
+    }}
+  },
+  "snapshot": {
+    "records": [{
+      "id": "fixture-stop",
+      "addr": "Stop address",
+      "time": "16:10",
+      "days": {"garbage": [5]}
+    }]
+  },
+  "facility_snapshot": {
+    "records": [{
+      "id": "fixture-facility",
+      "addr": "Drop-off address",
+      "kind": "timed_facility",
+      "operator": "Fixture depot",
+      "note": "Reviewed fixture hours"
+    }]
+  },
+  "expected": [
+    {"pickup": 1800000600, "next_pickup": 1800605400, "sends": 1},
+    {"pickup": 1800605400, "next_pickup": 1801210200, "sends": 1},
+    {"pickup": 1801210200, "next_pickup": 1801815000, "sends": 2}
+  ]
+}
