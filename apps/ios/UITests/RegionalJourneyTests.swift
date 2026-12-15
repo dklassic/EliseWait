@@ -70,9 +70,9 @@ final class RegionalJourneyTests: XCTestCase {
         let query = app.textFields["place-query"]
         XCTAssertTrue(query.waitForExistence(timeout: 15))
         query.tap()
-        query.typeText("Fixture Lane 81")
+        query.typeText("Fixture Lane 81\n")
         let stop = app.buttons["place-result-journey-address"]
-        XCTAssertTrue(stop.waitForExistence(timeout: 10))
+        revealPickup(stop, in: app)
         stop.tap()
 
         let save = app.buttons[text("Save stop", "收藏站點")]
@@ -138,15 +138,16 @@ final class RegionalJourneyTests: XCTestCase {
         let query = app.textFields["place-query"]
         XCTAssertTrue(query.waitForExistence(timeout: 10))
         query.tap()
-        query.typeText("Fixture Lane 95")
+        query.typeText("Fixture Lane 95\n")
         let stop = app.buttons["place-result-journey-house-reference"]
-        XCTAssertTrue(stop.waitForExistence(timeout: 10))
+        revealPickup(stop, in: app)
         stop.tap()
         let note = app.staticTexts[text("The pin marks the reference house at Fixture Lane 95. The pickup is across the street from it.",
                                        "圖釘標示參考門牌「Fixture Lane 95」，收運點在該門牌正對面。")]
-        XCTAssertTrue(note.waitForExistence(timeout: 5))
+        revealPickup(note, in: app)
         for label in [text("Walking directions to the printed location", "依班表地點查詢步行路線"), text("Address source", "門牌資料")] {
-            XCTAssertTrue(app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", label)).firstMatch.exists)
+            let link = app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", label)).firstMatch
+            revealPickup(link, in: app)
         }
     }
 
@@ -425,6 +426,12 @@ final class RegionalJourneyTests: XCTestCase {
         app.launchArguments += ["-language", language, "-municipality", "taipei", "-district", ""]
         app.launch()
         app.selectTab(.places)
+
+        // The reference house also has a pin and can be the first upcoming stop.
+        let query = app.textFields["place-query"]
+        XCTAssertTrue(query.waitForExistence(timeout: 10))
+        query.tap()
+        query.typeText("Taipei home fixture\n")
 
         let toggle = app.buttons["places-map-toggle"]
         revealPickup(toggle, in: app)

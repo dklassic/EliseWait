@@ -17,7 +17,11 @@ final class SortingJourneyTests: XCTestCase {
         XCTAssertTrue(checked.waitForExistence(timeout: 15))
         app.revealInLeadingList(checked)
         XCTAssertTrue(checked.isHittable)
-        XCTAssertTrue(app.links.firstMatch.exists)
+        // SwiftUI exposes a Link inside a disclosure group as a button on some iOS versions.
+        let source = NSPredicate(format: "identifier BEGINSWITH %@ AND label ENDSWITH %@", "day-sources-", "↗")
+        let citation = app.links.matching(source).firstMatch
+        let citationButton = app.buttons.matching(source).firstMatch
+        XCTAssertTrue(citation.exists || citationButton.exists)
         let attachment = XCTAttachment(screenshot: app.screenshot())
         attachment.name = "Home collection details and source dates"
         attachment.lifetime = .keepAlways
