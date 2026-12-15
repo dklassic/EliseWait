@@ -10,6 +10,9 @@ final class SortingJourneyTests: XCTestCase {
         app.launchArguments += ["-language", "en", "-municipality", "yilan", "-district", ""]
         app.launch()
         let sources = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "day-sources-")).firstMatch
+        // Home inserts the day summary above the pickup list after the edition opens.
+        // Scrolling while it is loading can move the new disclosure offscreen.
+        XCTAssertTrue(sources.waitForExistence(timeout: 20))
         app.revealInLeadingList(sources, maximumSwipes: 8)
         XCTAssertTrue(sources.isHittable)
         sources.tap()

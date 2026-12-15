@@ -45,6 +45,10 @@ jobs:
   ios:
     needs: contracts
     runs-on: macos-26
+    strategy:
+      fail-fast: false
+      matrix:
+        family: [iPhone, iPad]
     timeout-minutes: 55
     steps:
       - uses: actions/checkout@v4
@@ -68,70 +72,67 @@ jobs:
       - name: Test the SwiftUI application on iOS
         run: |
           devices=$(xcrun simctl list devices available -j)
-          for family in iPhone iPad; do
-            device=$(jq -er --arg family "$family" '[.devices[][] | select(.isAvailable and (.name|startswith($family)))][0].udid' <<< "$devices")
-            xcrun simctl boot "$device"
-            xcrun simctl bootstatus "$device" -b
-            text_size=$(xcrun simctl ui "$device" content_size)
-            action=test-without-building
-            if [[ "$family" == iPhone ]]; then
-              action=test
-              # Audit the same Guide and Places journeys at the default and largest text sizes.
-              xcrun simctl ui "$device" content_size large
-              export TEST_RUNNER_ELISE_AUDIT_TEXT_LAYOUT=1
-            fi
-            language=en
-            if [[ "$family" == iPad ]]; then language=zh-Hant-TW; fi
-            TEST_RUNNER_ELISE_HOME_MAP_LANGUAGE="$language" xcodebuild -project apps/ios/EliseWait.xcodeproj -scheme EliseWait \
-              -destination "platform=iOS Simulator,id=$device" -derivedDataPath target/ios-ci \
-              -resultBundlePath "target/ios-smoke-$family.xcresult" -parallel-testing-enabled NO \
-              -skip-testing:EliseWaitUITests/RegionalJourneyTests CODE_SIGNING_ALLOWED=NO "$action"
-            # Home may have downloaded a live edition during the smoke tests.
-            # Start the fixture with a clean app container and keep it through retirement.
-            xcrun simctl uninstall "$device" tw.elisewait.app
-            node scripts/stage-ios-regional-fixture.mjs "$device" \
-              target/ios-ci/Build/Products/Debug-iphonesimulator/EliseWait.app target/reviewed/editions
-            # Run all 12 regional fixture tests. The public Ministry journey requires
-            # ELISE_PUBLIC_MINISTRY=1 and a live service. Retirement runs below.
-            TEST_RUNNER_ELISE_REGIONAL_FIXTURE=1 TEST_RUNNER_ELISE_REGIONAL_LANGUAGE="$language" TEST_RUNNER_ELISE_RETIRE_PHASE=save \
-              xcodebuild -project apps/ios/EliseWait.xcodeproj -scheme EliseWait \
-              -destination "platform=iOS Simulator,id=$device" -derivedDataPath target/ios-ci \
-              -resultBundlePath "target/ios-regional-$family.xcresult" -parallel-testing-enabled NO \
-              -only-testing:EliseWaitUITests/RegionalJourneyTests \
-              -skip-testing:EliseWaitUITests/RegionalJourneyTests/testRetiredStopRemainsIdentifiableAndRemovable \
-              -skip-testing:EliseWaitUITests/RegionalJourneyTests/testPublicMinistryDirectoryOpensReviewedHsinchuStop \
-              CODE_SIGNING_ALLOWED=NO test-without-building
-            xcrun xcresulttool get test-results summary --path "target/ios-regional-$family.xcresult" --format json \
-              | jq -e '.passedTests >= 12 and .skippedTests == 0'
-            xcrun simctl ui "$device" content_size accessibility-extra-extra-extra-large
-            TEST_RUNNER_ELISE_AUDIT_FULL_WIDTH=1 TEST_RUNNER_ELISE_AUDIT_LANGUAGE="$language" \
-              TEST_RUNNER_ELISE_REGIONAL_FIXTURE=1 TEST_RUNNER_ELISE_REGIONAL_LANGUAGE="$language" \
-              xcodebuild -project apps/ios/EliseWait.xcodeproj -scheme EliseWait \
-              -destination "platform=iOS Simulator,id=$device" -derivedDataPath target/ios-ci \
-              -resultBundlePath "target/ios-accessibility-$family.xcresult" -parallel-testing-enabled NO \
-              -only-testing:EliseWaitUITests/SortingJourneyTests/testSortingAccessibility \
-              -only-testing:EliseWaitUITests/RegionalJourneyTests/testCachedPlacesAccessibility \
-              CODE_SIGNING_ALLOWED=NO test-without-building
-            xcrun xcresulttool get test-results summary --path "target/ios-accessibility-$family.xcresult" --format json \
-              | jq -e '.passedTests == 2 and .skippedTests == 0'
-            xcrun simctl ui "$device" content_size "$text_size"
-            unset TEST_RUNNER_ELISE_AUDIT_TEXT_LAYOUT
-            node scripts/stage-ios-regional-fixture.mjs "$device" \
-              target/ios-ci/Build/Products/Debug-iphonesimulator/EliseWait.app target/reviewed/editions --retired
-            TEST_RUNNER_ELISE_REGIONAL_LANGUAGE="$language" TEST_RUNNER_ELISE_RETIRE_PHASE=check \
-              xcodebuild -project apps/ios/EliseWait.xcodeproj -scheme EliseWait \
-              -destination "platform=iOS Simulator,id=$device" -derivedDataPath target/ios-ci \
-              -resultBundlePath "target/ios-regional-retired-$family.xcresult" -parallel-testing-enabled NO \
-              -only-testing:EliseWaitUITests/RegionalJourneyTests/testRetiredStopRemainsIdentifiableAndRemovable \
-              CODE_SIGNING_ALLOWED=NO test-without-building
-            xcrun xcresulttool get test-results summary --path "target/ios-regional-retired-$family.xcresult" --format json \
-              | jq -e '.passedTests == 1 and .skippedTests == 0'
-            xcrun simctl shutdown "$device"
-          done
+          family="${{ matrix.family }}"
+          device=$(jq -er --arg family "$family" '[.devices[][] | select(.isAvailable and (.name|startswith($family)))][0].udid' <<< "$devices")
+          xcrun simctl boot "$device"
+          xcrun simctl bootstatus "$device" -b
+          text_size=$(xcrun simctl ui "$device" content_size)
+          if [[ "$family" == iPhone ]]; then
+            # Audit the same Guide and Places journeys at the default and largest text sizes.
+            xcrun simctl ui "$device" content_size large
+            export TEST_RUNNER_ELISE_AUDIT_TEXT_LAYOUT=1
+          fi
+          language=en
+          if [[ "$family" == iPad ]]; then language=zh-Hant-TW; fi
+          TEST_RUNNER_ELISE_HOME_MAP_LANGUAGE="$language" xcodebuild -project apps/ios/EliseWait.xcodeproj -scheme EliseWait \
+            -destination "platform=iOS Simulator,id=$device" -derivedDataPath target/ios-ci \
+            -resultBundlePath "target/ios-smoke-$family.xcresult" -parallel-testing-enabled NO \
+            -skip-testing:EliseWaitUITests/RegionalJourneyTests CODE_SIGNING_ALLOWED=NO test
+          # Home may have downloaded a live edition during the smoke tests.
+          # Start the fixture with a clean app container and keep it through retirement.
+          xcrun simctl uninstall "$device" tw.elisewait.app
+          node scripts/stage-ios-regional-fixture.mjs "$device" \
+            target/ios-ci/Build/Products/Debug-iphonesimulator/EliseWait.app target/reviewed/editions
+          # Run all 12 regional fixture tests. The public Ministry journey requires
+          # ELISE_PUBLIC_MINISTRY=1 and a live service. Retirement runs below.
+          TEST_RUNNER_ELISE_REGIONAL_FIXTURE=1 TEST_RUNNER_ELISE_REGIONAL_LANGUAGE="$language" TEST_RUNNER_ELISE_RETIRE_PHASE=save \
+            xcodebuild -project apps/ios/EliseWait.xcodeproj -scheme EliseWait \
+            -destination "platform=iOS Simulator,id=$device" -derivedDataPath target/ios-ci \
+            -resultBundlePath "target/ios-regional-$family.xcresult" -parallel-testing-enabled NO \
+            -only-testing:EliseWaitUITests/RegionalJourneyTests \
+            -skip-testing:EliseWaitUITests/RegionalJourneyTests/testRetiredStopRemainsIdentifiableAndRemovable \
+            -skip-testing:EliseWaitUITests/RegionalJourneyTests/testPublicMinistryDirectoryOpensReviewedHsinchuStop \
+            CODE_SIGNING_ALLOWED=NO test-without-building
+          xcrun xcresulttool get test-results summary --path "target/ios-regional-$family.xcresult" --format json \
+            | jq -e '.passedTests >= 12 and .skippedTests == 0'
+          xcrun simctl ui "$device" content_size accessibility-extra-extra-extra-large
+          TEST_RUNNER_ELISE_AUDIT_FULL_WIDTH=1 TEST_RUNNER_ELISE_AUDIT_LANGUAGE="$language" \
+            TEST_RUNNER_ELISE_REGIONAL_FIXTURE=1 TEST_RUNNER_ELISE_REGIONAL_LANGUAGE="$language" \
+            xcodebuild -project apps/ios/EliseWait.xcodeproj -scheme EliseWait \
+            -destination "platform=iOS Simulator,id=$device" -derivedDataPath target/ios-ci \
+            -resultBundlePath "target/ios-accessibility-$family.xcresult" -parallel-testing-enabled NO \
+            -only-testing:EliseWaitUITests/SortingJourneyTests/testSortingAccessibility \
+            -only-testing:EliseWaitUITests/RegionalJourneyTests/testCachedPlacesAccessibility \
+            CODE_SIGNING_ALLOWED=NO test-without-building
+          xcrun xcresulttool get test-results summary --path "target/ios-accessibility-$family.xcresult" --format json \
+            | jq -e '.passedTests == 2 and .skippedTests == 0'
+          xcrun simctl ui "$device" content_size "$text_size"
+          unset TEST_RUNNER_ELISE_AUDIT_TEXT_LAYOUT
+          node scripts/stage-ios-regional-fixture.mjs "$device" \
+            target/ios-ci/Build/Products/Debug-iphonesimulator/EliseWait.app target/reviewed/editions --retired
+          TEST_RUNNER_ELISE_REGIONAL_LANGUAGE="$language" TEST_RUNNER_ELISE_RETIRE_PHASE=check \
+            xcodebuild -project apps/ios/EliseWait.xcodeproj -scheme EliseWait \
+            -destination "platform=iOS Simulator,id=$device" -derivedDataPath target/ios-ci \
+            -resultBundlePath "target/ios-regional-retired-$family.xcresult" -parallel-testing-enabled NO \
+            -only-testing:EliseWaitUITests/RegionalJourneyTests/testRetiredStopRemainsIdentifiableAndRemovable \
+            CODE_SIGNING_ALLOWED=NO test-without-building
+          xcrun xcresulttool get test-results summary --path "target/ios-regional-retired-$family.xcresult" --format json \
+            | jq -e '.passedTests == 1 and .skippedTests == 0'
+          xcrun simctl shutdown "$device"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: ios-simulator-results
+          name: ios-simulator-results-${{ matrix.family }}
           path: |
             target/ios-smoke-*.xcresult
             target/ios-regional-*.xcresult
