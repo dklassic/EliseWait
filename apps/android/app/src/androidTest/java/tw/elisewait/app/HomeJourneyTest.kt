@@ -54,6 +54,8 @@ class HomeJourneyTest {
             list.performScrollToNode(hasTestTag("sorting-search"))
             compose.onNodeWithTag("sorting-search").assertIsDisplayed()
             compose.onNodeWithTag("tab-home").performClick()
+            // Home restores the scroll position of the Sorting guide link.
+            compose.onNodeWithTag("service-list").performScrollToNode(hasTestTag("home-overview"))
             compose.onNodeWithTag("home-overview").assertIsDisplayed()
             compose.onNodeWithTag("tab-more").performClick()
         }
