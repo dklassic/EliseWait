@@ -74,7 +74,6 @@ import java.io.File
 import java.io.FileOutputStream
 import java.nio.file.Files
 import java.security.MessageDigest
-import java.util.regex.Pattern
 
 private fun capturePublicShare(instrumentation: Instrumentation, share: () -> Unit): PublicDestination {
     var target: Intent? = null
@@ -462,10 +461,7 @@ class EditionRecoveryTest {
                     }
                     click("Save reminder")
                     if (needsPermission) {
-                        val deny = device.wait(Until.findObject(By.res(Pattern.compile(".+:id/permission_deny.*button"))), 2_000)
-                            ?: device.findObject(By.text(Pattern.compile("(?i)(don.t allow|deny|keep blocking|不允許|拒絕)")))
-                        if (deny != null) deny.click()
-                        else if (device.currentPackageName?.endsWith("permissioncontroller") == true) device.pressBack()
+                        device.denyPermissionIfPrompted()
                         assertTrue(has("Allow notifications in system settings."))
                     } else {
                         assertTrue(has("Push is unavailable on this deployment."))
@@ -620,7 +616,8 @@ class PlacesAccessibilityTest {
                 awaitFeatured()
                 list.performScrollToNode(hasText("Track this pickup"))
                 compose.onNodeWithText("Track this pickup").performClick()
-                compose.waitUntil(10_000) {
+                // The hosted emulator can take longer to initialize the map on first use.
+                compose.waitUntil(30_000) {
                     compose.onAllNodes(hasText("Fixture Lane 81") and hasAnyAncestor(hasTestTag("place-detail-list")))
                         .fetchSemanticsNodes().isNotEmpty()
                 }
@@ -649,6 +646,7 @@ class PlacesAccessibilityTest {
         val markers = listOf("active.json", "region-taipei.json")
             .map { File(storage, it) }.associateWith { file -> file.takeIf(File::isFile)?.readBytes() }
         val sortPack = sorting(app)
+        // Today’s directory hides pickups before the current Taiwan minute.
         val region = """
             {"id":"taipei","snapshots":{"schedule":{"catalog":"https://example.invalid/timetable","publisher":"Fixture","records":[
               {"id":"test-id","addr":"Fixture Lane 81","time":"23:59","days":{"garbage":[1,2,3,4,5,6,7],"recycling":[1,5]}}

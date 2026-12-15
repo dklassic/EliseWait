@@ -70,9 +70,9 @@ final class RegionalJourneyTests: XCTestCase {
         let query = app.textFields["place-query"]
         XCTAssertTrue(query.waitForExistence(timeout: 15))
         query.tap()
-        query.typeText("Fixture Lane 81")
+        query.typeText("Fixture Lane 81\n")
         let stop = app.buttons["place-result-journey-address"]
-        XCTAssertTrue(stop.waitForExistence(timeout: 10))
+        revealPickup(stop, in: app)
         stop.tap()
 
         let save = app.buttons[text("Save stop", "收藏站點")]
@@ -80,7 +80,7 @@ final class RegionalJourneyTests: XCTestCase {
         XCTAssertTrue(save.waitForExistence(timeout: 10) || remove.exists)
         if remove.exists { remove.tap() }
         XCTAssertTrue(app.staticTexts["Fixture Lane 81"].exists)
-        XCTAssertTrue(app.staticTexts.containing(NSPredicate(format: "label BEGINSWITH %@", "19:30")).firstMatch.exists)
+        XCTAssertTrue(app.staticTexts.containing(NSPredicate(format: "label BEGINSWITH %@", "19:30")).firstMatch.waitForExistence(timeout: 10))
         let directions = app.descendants(matching: .any)
             .matching(NSPredicate(format: "label == %@", text("Walking directions", "步行路線"))).firstMatch
         XCTAssertTrue(directions.exists)
@@ -138,15 +138,16 @@ final class RegionalJourneyTests: XCTestCase {
         let query = app.textFields["place-query"]
         XCTAssertTrue(query.waitForExistence(timeout: 10))
         query.tap()
-        query.typeText("Fixture Lane 95")
+        query.typeText("Fixture Lane 95\n")
         let stop = app.buttons["place-result-journey-house-reference"]
-        XCTAssertTrue(stop.waitForExistence(timeout: 10))
+        revealPickup(stop, in: app)
         stop.tap()
         let note = app.staticTexts[text("The pin marks the reference house at Fixture Lane 95. The pickup is across the street from it.",
                                        "圖釘標示參考門牌「Fixture Lane 95」，收運點在該門牌正對面。")]
-        XCTAssertTrue(note.waitForExistence(timeout: 5))
+        revealPickup(note, in: app)
         for label in [text("Walking directions to the printed location", "依班表地點查詢步行路線"), text("Address source", "門牌資料")] {
-            XCTAssertTrue(app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", label)).firstMatch.exists)
+            let link = app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", label)).firstMatch
+            revealPickup(link, in: app)
         }
     }
 
@@ -191,39 +192,38 @@ final class RegionalJourneyTests: XCTestCase {
             choice.tap()
             for line in guidance { XCTAssertTrue(app.staticTexts[line].waitForExistence(timeout: 5)) }
             let result = app.buttons["place-result-" + id]
+            // Wide layouts scroll results independently of the filters in the leading pane.
+            let resultsX: CGFloat = 0.72
             if id == "fixture-bin" {
                 let inventory = app.buttons["bin-inventory"]
                 let venue = app.buttons["place-result-fixture-venue-bin"]
                 let both = text("Both inventories", "全部")
                 for label in [venueInventory, cityInventory, both] {
-                    for _ in 0..<4 where !inventory.isHittable { app.swipeDown() }
-                    XCTAssertTrue(inventory.isHittable)
+                    revealPickup(inventory, in: app)
                     inventory.tap()
                     app.buttons[label].tap()
                     XCTAssertEqual(inventory.value as? String, label)
                     if label == venueInventory {
-                        revealPickup(venue, in: app)
+                        revealPickup(venue, in: app, x: resultsX)
                         XCTAssertFalse(result.exists)
                     } else if label == cityInventory {
-                        revealPickup(result, in: app)
+                        revealPickup(result, in: app, x: resultsX)
                         XCTAssertFalse(venue.exists)
                     } else {
-                        revealPickup(result, in: app)
+                        revealPickup(result, in: app, x: resultsX)
                         XCTAssertFalse(venue.exists)
                         let more = app.buttons["places-load-more"]
-                        app.revealInLeadingList(more)
-                        XCTAssertTrue(more.isHittable)
+                        revealPickup(more, in: app, x: resultsX)
                         more.tap()
-                        revealPickup(venue, in: app)
+                        revealPickup(venue, in: app, x: resultsX)
                         XCTAssertFalse(more.exists)
-                        let start = app.coordinate(withNormalizedOffset: CGVector(dx: 0.25, dy: 0.34))
-                        let end = app.coordinate(withNormalizedOffset: CGVector(dx: 0.25, dy: 0.76))
+                        let start = app.coordinate(withNormalizedOffset: CGVector(dx: resultsX, dy: 0.34))
+                        let end = app.coordinate(withNormalizedOffset: CGVector(dx: resultsX, dy: 0.76))
                         for _ in 0..<8 where !result.isHittable { start.press(forDuration: 0.05, thenDragTo: end) }
                     }
                 }
             }
-            app.revealInLeadingList(result, maximumSwipes: 8)
-            XCTAssertTrue(result.isHittable)
+            revealPickup(result, in: app, x: resultsX)
             result.tap()
             XCTAssertTrue(app.staticTexts[address].waitForExistence(timeout: 10))
             for line in details { XCTAssertTrue(app.staticTexts[line].waitForExistence(timeout: 5), line) }
@@ -252,6 +252,9 @@ final class RegionalJourneyTests: XCTestCase {
                 XCTAssertTrue(app.buttons["06:00"].exists)
                 app.buttons["18:00"].tap()
                 XCTAssertEqual(opening.value as? String, "18:00")
+                // Choosing a time adds the reminder details above Save in the sheet.
+                for _ in 0..<3 where !save.exists || !save.isHittable { app.swipeUp() }
+                XCTAssertTrue(save.waitForExistence(timeout: 5))
                 XCTAssertTrue(save.isEnabled)
             }
             app.terminate()
@@ -330,8 +333,19 @@ final class RegionalJourneyTests: XCTestCase {
         app.revealInLeadingList(stop)
         stop.tap()
         XCTAssertTrue(app.datePickers.firstMatch.waitForExistence(timeout: 10))
-        XCTAssertTrue(app.staticTexts.containing(NSPredicate(format: "label BEGINSWITH %@", "19:30")).firstMatch.exists)
+        XCTAssertTrue(app.staticTexts.containing(NSPredicate(format: "label BEGINSWITH %@", "19:30")).firstMatch.waitForExistence(timeout: 10))
         capture("All-dates-detail", app)
+
+        // This stop has daily service but no confirmed material-specific schedule.
+        let reminder = app.buttons["Set pickup reminder"]
+        XCTAssertTrue(reminder.waitForExistence(timeout: 10))
+        app.buttons["Material"].tap()
+        app.buttons["General waste"].tap()
+        XCTAssertTrue(app.staticTexts["This visit is outside the confirmed schedule for the selected date and material."].waitForExistence(timeout: 10))
+        XCTAssertFalse(reminder.exists)
+        app.buttons["Material"].tap()
+        app.buttons["All materials"].tap()
+        XCTAssertTrue(reminder.waitForExistence(timeout: 10))
         if !app.buttons["Today"].isHittable { app.navigationBars.buttons.element(boundBy: 0).tap() }
         XCTAssertTrue(app.buttons["Today"].waitForExistence(timeout: 5))
     }
@@ -409,7 +423,7 @@ final class RegionalJourneyTests: XCTestCase {
         XCTAssertTrue(stop.isHittable)
         stop.tap()
         XCTAssertTrue(app.staticTexts["Fixture Lane 81"].waitForExistence(timeout: 10))
-        XCTAssertTrue(app.staticTexts.containing(NSPredicate(format: "label BEGINSWITH %@", "19:30")).firstMatch.exists)
+        XCTAssertTrue(app.staticTexts.containing(NSPredicate(format: "label BEGINSWITH %@", "19:30")).firstMatch.waitForExistence(timeout: 10))
     }
 
     func testCachedMapPinKeepsItsTimetableAfterRotation() throws {
@@ -425,6 +439,12 @@ final class RegionalJourneyTests: XCTestCase {
         app.launchArguments += ["-language", language, "-municipality", "taipei", "-district", ""]
         app.launch()
         app.selectTab(.places)
+
+        // The reference house also has a pin and can be the first upcoming stop.
+        let query = app.textFields["place-query"]
+        XCTAssertTrue(query.waitForExistence(timeout: 10))
+        query.tap()
+        query.typeText("Taipei home fixture\n")
 
         let toggle = app.buttons["places-map-toggle"]
         revealPickup(toggle, in: app)
@@ -485,7 +505,7 @@ final class RegionalJourneyTests: XCTestCase {
         revealPickup(stop, in: app)
         stop.tap()
         XCTAssertTrue(app.staticTexts["Fixture Lane 81"].waitForExistence(timeout: 10))
-        XCTAssertTrue(app.staticTexts.containing(NSPredicate(format: "label BEGINSWITH %@", "19:30")).firstMatch.exists)
+        XCTAssertTrue(app.staticTexts.containing(NSPredicate(format: "label BEGINSWITH %@", "19:30")).firstMatch.waitForExistence(timeout: 10))
         try app.auditEliseWaitControls()
     }
 
@@ -521,8 +541,9 @@ final class RegionalJourneyTests: XCTestCase {
         let traditionalChinese = language == "zh-Hant-TW"
         func text(_ en: String, _ zh: String) -> String { traditionalChinese ? zh : en }
         let app = XCUIApplication()
+        // Ignore the stop saved for the retirement journey for this launch only.
         app.launchArguments += ["-language", language, "-district", "", "-home-latitude", "25.033964",
-                                "-home-longitude", "121.564472", "-home-municipality", ""]
+                                "-home-longitude", "121.564472", "-home-municipality", "", "-saved-stops", ""]
         app.launch()
         XCTAssertTrue(app.buttons["home-locality"].waitForExistence(timeout: 10))
 
@@ -569,23 +590,29 @@ final class RegionalJourneyTests: XCTestCase {
         let field = app.textFields[language == "en" ? "Date (YYYY-MM-DD)" : "日期（年-月-日）"]
         app.revealInLeadingList(field)
         XCTAssertTrue(field.isHittable)
-        field.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
         let formatter = DateFormatter()
         formatter.locale = Locale(identifier: "en_US_POSIX")
         formatter.timeZone = TimeZone(identifier: "Asia/Taipei")
         formatter.dateFormat = "yyyy-MM-dd"
         let future = formatter.string(from: Date.now.addingTimeInterval(86_400))
-        field.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: (field.value as? String)?.count ?? 10) + future + "\n")
+        // The simulator can report a partial value while delivering the keyboard events.
+        for _ in 0..<2 {
+            field.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
+            let count = (field.value as? String)?.count ?? 10
+            field.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: count) + future + "\n")
+            let entered = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value == %@", future), object: field)
+            if XCTWaiter.wait(for: [entered], timeout: 5) == .completed { break }
+        }
         XCTAssertEqual(field.value as? String, future)
         for _ in 0..<4 where !filters.isHittable { app.swipeDown() }
         filters.tap()
         for _ in 0..<4 where !app.textFields["place-query"].isHittable { app.swipeDown() }
     }
 
-    private func revealPickup(_ element: XCUIElement, in app: XCUIApplication) {
+    private func revealPickup(_ element: XCUIElement, in app: XCUIApplication, x: CGFloat = 0.02) {
         // The list is lazy and map gestures pan its content. Drag in the inset outside the map.
-        let above = app.coordinate(withNormalizedOffset: CGVector(dx: 0.02, dy: 0.28))
-        let below = app.coordinate(withNormalizedOffset: CGVector(dx: 0.02, dy: 0.76))
+        let above = app.coordinate(withNormalizedOffset: CGVector(dx: x, dy: 0.28))
+        let below = app.coordinate(withNormalizedOffset: CGVector(dx: x, dy: 0.76))
         for (start, end) in [(below, above), (above, below)] {
             for _ in 0..<10 {
                 if element.exists && element.isHittable { return }

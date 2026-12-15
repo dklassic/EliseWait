@@ -23,9 +23,7 @@ import androidx.core.view.allViews
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import androidx.test.uiautomator.By
 import androidx.test.uiautomator.UiDevice
-import androidx.test.uiautomator.Until
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertTrue
@@ -38,7 +36,6 @@ import org.maplibre.android.maps.MapView
 import java.time.Instant
 import java.time.ZoneId
 import java.util.TimeZone
-import java.util.regex.Pattern
 
 @RunWith(AndroidJUnit4::class)
 class HomeJourneyTest {
@@ -54,6 +51,8 @@ class HomeJourneyTest {
             list.performScrollToNode(hasTestTag("sorting-search"))
             compose.onNodeWithTag("sorting-search").assertIsDisplayed()
             compose.onNodeWithTag("tab-home").performClick()
+            // Home restores the scroll position of the Sorting guide link.
+            compose.onNodeWithTag("service-list").performScrollToNode(hasTestTag("home-overview"))
             compose.onNodeWithTag("home-overview").assertIsDisplayed()
             compose.onNodeWithTag("tab-more").performClick()
         }
@@ -112,8 +111,7 @@ class HomeJourneyTest {
             ActivityScenario.launch(MainActivity::class.java).use {
                 clickHomeControl("home-location-toggle")
                 clickHome("Use current location")
-                val deny = By.res(Pattern.compile(".+:id/permission_deny.*button"))
-                device.wait(Until.findObject(deny), 4000)?.click()
+                device.denyPermissionIfPrompted()
                 val denied = "Location permission is off. Enter coordinates or choose a municipality."
                 awaitHome(denied)
 

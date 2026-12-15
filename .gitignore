@@ -13,3 +13,13 @@ __pycache__/
 /apps/android/.gradle/
 /apps/android/local.properties
 /apps/android/*/build/
+
+# Local mobile signing material
+*.p12
+*.p8
+*.mobileprovision
+*.jks
+*.keystore
+.env
+.env.local
+.env.*.local

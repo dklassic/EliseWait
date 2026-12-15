@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")/.."
+source scripts/require-local-native.sh
 serial=${1:?supply an Android emulator serial}
 adb_path="${ANDROID_HOME:?set ANDROID_HOME to the Android SDK}/platform-tools/adb"
 device() { "$adb_path" -s "$serial" "$@"; }

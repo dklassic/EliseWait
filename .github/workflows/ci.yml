@@ -47,6 +47,12 @@ jobs:
       - run: npm ci
       - name: Build the Cloudflare release
         run: npm run build:cloudflare
+      - name: Check shared edition and sorting contracts on Linux
+        if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
+        run: |
+          ELISE_RELEASE_DIR="$PWD/dist" scripts/build-mobile-sorting.sh target/native-contract-sorting
+          ELISE_SORTING_DIR="$PWD/target/native-contract-sorting" ELISE_EDITION_DIR="$PWD/dist/editions" \
+            cargo test --locked -p trash-mobile --tests -- --ignored
       - name: Verify shared item history and municipal exceptions
         run: python3 scripts/weekly_update.py validate
       - name: Check reviewed item variants against all municipal sources

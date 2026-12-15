@@ -1,10 +1,12 @@
 # EliseWait native build and release
 
+**Build, test, sign and submit iOS and Android apps on the release operator’s computer.** GitHub Actions validates the web app, shared Rust and data contracts, and publishes the website and edition data. Keep mobile signing keys and store credentials on the local machine. The platform scripts reject CI runs.
+
 The Apple and Android applications use the same reviewed inputs as the web app. Their bundled sorting data works offline. An installed data edition adds downloadable regional directories, while map tiles and fleet observations use their own network services.
 
 ## Local setup
 
-Use Rust 1.95.0, Node 24, Python 3.12, UniFFI 0.29.5, the locked wasm-bindgen CLI for the website, full Xcode with an Apple Silicon iOS simulator runtime, XcodeGen, JDK 17, Android SDK platform 36, build tools 36.0.0, and NDK 28.2.13676358. The Android wrapper pins Gradle 8.11.1 and the application pins Android Gradle Plugin 8.9.2.
+Use Rust 1.95.0, Node 24, Python 3.12, UniFFI 0.29.5, the locked wasm-bindgen CLI for the website, full Xcode with an Apple Silicon iOS simulator runtime, XcodeGen, jq, JDK 17, Android SDK platform 36, build tools 36.0.0, and NDK 28.2.13676358. The Android wrapper pins Gradle 8.11.1 and the application pins Android Gradle Plugin 8.9.2.
 
 ```sh
 cargo install --locked wasm-bindgen-cli --version "$(python3 scripts/wasm-bindgen-version.py)"
@@ -17,6 +19,14 @@ npm run test:cloudflare
 To reuse the same compiled release across both native builds, set `ELISE_RELEASE_DIR` to the absolute path of the generated site. Without it, the build uses `scripts/build-release-data.sh` to run the data stage with no browser compilation. Both builds read the matching search index, guide payload and municipal overlays. Generated output stays under `target`, `apps/ios/Generated`, and Gradle build folders.
 
 ### iPhone and iPad
+
+Run the [local iOS suite](../scripts/test-ios-local.sh) on Apple Silicon after building the edition. It generates the Xcode project, checks the Swift bindings and creates a disposable simulator for each family. It runs the bundled-data tests, 12 offline regional tests, two maximum-text tests and a retired-stop check. Results stay in a new `target/ios-tests.XXXXXXXX/` directory. Pass `iPhone` or `iPad` to test just one family.
+
+```sh
+scripts/test-ios-local.sh
+```
+
+For an interactive debug build on a simulator you manage, use these commands.
 
 ```sh
 ELISE_RELEASE_DIR="$PWD/dist" scripts/build-ios.sh
@@ -61,9 +71,18 @@ adb install -r apps/android/app/build/outputs/apk/debug/app-debug.apk
 adb shell am start -n tw.elisewait.app/.MainActivity
 ```
 
-The application ships arm64-v8a and x86_64 libraries. For cross-host development, export `ANDROID_HOME` and select a compatible JDK in `JAVA_HOME`. An arm64 emulator runs on Apple Silicon, and the Linux CI uses x86_64. The minimum OS is Android 8.0. The compile and target SDK are 36, which meets the Google Play requirement for new apps and updates as of August 31, 2026. Review the requirement for the actual submission date. [Google Play target API requirements](https://support.google.com/googleplay/android-developer/answer/11926878)
+The application ships arm64-v8a and x86_64 libraries. For cross-host development, export `ANDROID_HOME` and select a compatible JDK in `JAVA_HOME`. Use an arm64 emulator on Apple Silicon or an x86_64 emulator on an Intel or AMD Linux host. The minimum OS is Android 8.0. The compile and target SDK are 36, which meets the Google Play requirement for new apps and updates as of August 31, 2026. Review the requirement for the actual submission date. [Google Play target API requirements](https://support.google.com/googleplay/android-developer/answer/11926878)
 
-For the 16 KiB runtime check, boot a fresh emulator using the API 36 `google_apis_ps16k` system image for the host architecture, put SDK platform-tools on `PATH`, and run `ELISE_RELEASE_DIR="$PWD/dist" bash scripts/test-android-16k-emulator.sh`. The script checks the reported page size and runs the full instrumentation suite followed by the large-font tablet tests. When reviewing the release bundle, check that `bundletool dump config --bundle=apps/android/app/build/outputs/bundle/release/app-release.aab` reports `PAGE_ALIGNMENT_16K` and that each native library has ELF load segments aligned to 16 KiB or greater. [Android page size compatibility checks](https://developer.android.com/guide/practices/page-sizes)
+For the 16 KiB check, boot a dedicated Pixel 5 emulator with the API 36 `google_apis_ps16k` image for the host architecture. Connect only that emulator and start with no EliseWait installation. The [local Android suite](../scripts/test-android-16k-emulator.sh) targets its serial, checks the page size, runs the instrumentation and large-font suites and restores the display settings.
+
+```sh
+export PATH="$ANDROID_HOME/platform-tools:$PATH"
+ELISE_RELEASE_DIR="$PWD/dist" bash scripts/test-android-16k-emulator.sh
+```
+
+The standard report is in `target/android-test-results/standard/`. The large-text report is in `apps/android/app/build/reports/androidTests/connected/`.
+
+When reviewing the release bundle, check that `bundletool dump config --bundle=apps/android/app/build/outputs/bundle/release/app-release.aab` reports `PAGE_ALIGNMENT_16K` and that each native library has ELF load segments aligned to 16 KiB or greater. [Android page size compatibility checks](https://developer.android.com/guide/practices/page-sizes)
 
 ## Edition publication and rollback
 
@@ -125,15 +144,27 @@ MapKit supplies the iOS basemap. Android uses MapLibre Native 11.13.5. The defau
 
 ## Store packaging
 
-Run **Package signed native releases** manually and select one platform with an increasing build number. The default exports a signed artifact for inspection. Set `submit_internal` after the compatible backend and edition service are live. The platform jobs serialize release runs and keep signing credentials in their release environments.
+Choose the next unused build number for the platform. Export the settings below from a local password manager or private shell session. Keep the original key files outside the checkout. Use `ELISE_RELEASE_DIR="$PWD/dist"` to package the reviewed edition. With that variable unset, each build regenerates its bundled data.
 
-| Environment | Signing and runtime | Additional configuration for internal upload |
+| Platform | Local signing and runtime settings | Additional credentials for internal submission |
 | --- | --- | --- |
-| `ios-release` | `APPLE_TEAM_ID`, `APPLE_PROFILE_NAME`, `IOS_DISTRIBUTION_P12_B64`, `IOS_DISTRIBUTION_P12_PASSWORD` and `IOS_PROFILE_B64`. The App Store provisioning profile covers the bundle, production push and associated domains. `ELISE_API_ORIGIN` can override the default HTTPS API origin. | `APPLE_CONNECT_KEY_ID`, `APPLE_CONNECT_ISSUER_ID` and `APPLE_CONNECT_KEY_BASE64`. Base64-encode the App Store Connect team API key's `.p8` file. |
-| `android-release` | `ELISE_ANDROID_KEYSTORE_BASE64`, `ELISE_ANDROID_KEYSTORE_PASSWORD`, `ELISE_ANDROID_KEY_ALIAS`, `ELISE_ANDROID_KEY_PASSWORD`, the production Firebase client settings and the licensed map style configuration. `ELISE_API_ORIGIN` can override the default HTTPS API origin. | `ELISE_PLAY_SERVICE_ACCOUNT_BASE64`. Base64-encode the Android Publisher service account JSON, with access to release the app on Play test tracks. |
+| iOS | `APPLE_TEAM_ID`, `APPLE_PROFILE_NAME`, `IOS_DISTRIBUTION_P12_B64`, `IOS_DISTRIBUTION_P12_PASSWORD`, `IOS_PROFILE_B64`. The App Store profile must cover the bundle, production push and associated domains. | `APPLE_CONNECT_KEY_ID`, `APPLE_CONNECT_ISSUER_ID`, `APPLE_CONNECT_KEY_BASE64` containing the base64-encoded App Store Connect team API key (.p8). |
+| Android | `ELISE_ANDROID_KEYSTORE_BASE64`, `ELISE_ANDROID_KEYSTORE_PASSWORD`, `ELISE_ANDROID_KEY_ALIAS`, `ELISE_ANDROID_KEY_PASSWORD`. Set `ELISE_FIREBASE_APP_ID`, `ELISE_FIREBASE_PROJECT_ID`, `ELISE_FIREBASE_SENDER_ID`, `ELISE_FIREBASE_API_KEY` and the reviewed `ELISE_MAP_STYLE_URL` for production. | `ELISE_PLAY_SERVICE_ACCOUNT_BASE64` containing the base64-encoded Android Publisher service account JSON with Play testing track access. |
+
+Both platforms accept an HTTPS `ELISE_API_ORIGIN` override. Run one package command at a time. These examples build and sign locally for inspection. Replace `42` with the chosen build number.
+
+```sh
+export ELISE_RELEASE_DIR="$PWD/dist"
+scripts/package-ios-release.sh 42
+scripts/package-android-release.sh 42
+```
+
+The iOS command regenerates the bindings and Xcode project, uses a temporary keychain, and verifies the entitlements, bundle ID and build number. The Android command verifies the signed bundle against the selected key alias. Find the IPA and archive under `target/ios-release/42/` and the AAB and certificate fingerprint under `target/android-release/42/`. Run `shasum -a 256 -c sha256.txt` inside either output directory to verify the package. Keep the artifacts and hashes with the release record. Repeating a build number can replace that local output.
+
+For internal testing, first verify the compatible backend and edition service. Add `--submit-internal` to the selected package command only when ready to build and upload. For example, `scripts/package-ios-release.sh 43 --submit-internal` sends the new build to internal TestFlight. The same flag on `scripts/package-android-release.sh` sends the new bundle to Play’s internal track. The legacy `ELISE_SUBMIT_INTERNAL` variable cannot trigger an upload.
 
 - **TestFlight.** Create the app in App Store Connect and configure an internal group. The optional upload uses Xcode's TestFlight Internal Only export with automatic build numbering disabled. Wait for processing, address any compliance prompts and confirm the build is assigned to the internal group. Group settings control automatic distribution. Keep the IPA and SHA-256 report with the beta evidence. [Apple distribution options](https://developer.apple.com/documentation/xcode/distributing-your-app-for-beta-testing-and-releases) · [Apple internal group setup](https://developer.apple.com/help/app-store-connect/test-a-beta-version/add-internal-testers)
-- **Play internal testing.** Create and seed the app in Play Console, then configure the internal tester list. The optional upload verifies Google's returned version code and SHA-256 for the signed bundle, sets a completed release on `internal` and commits the edit. The job stops if a review is already underway. If a commit response is lost, inspect the expected build number in Play Console before retrying. The artifact report includes the upload certificate fingerprint. Use the separate **Play App Signing** distribution fingerprint for App Links. [Play first-upload requirements](https://developers.google.com/android-publisher/edits) · [Play internal tracks](https://developers.google.com/android-publisher/tracks) · [Play commit review behavior](https://developers.google.com/android-publisher/api-ref/rest/v3/edits/commit)
+- **Play internal testing.** Create and seed the app in Play Console, then configure the internal tester list. The optional upload verifies Google's returned version code and SHA-256 for the signed bundle, sets a completed release on `internal` and commits the edit. The script stops if a review is already underway. If a commit response is lost, inspect the expected build number in Play Console before retrying. The artifact report includes the upload certificate fingerprint. Use the separate **Play App Signing** distribution fingerprint for App Links. [Play first-upload requirements](https://developers.google.com/android-publisher/edits) · [Play internal tracks](https://developers.google.com/android-publisher/tracks) · [Play commit review behavior](https://developers.google.com/android-publisher/api-ref/rest/v3/edits/commit)
 
 Record the signed build number, artifact hash and actual visibility to a tester. Finish physical-device acceptance before preparing either public store release. Confirm ownership and distribution rights for the original project code, community data, imported data and bundled media. The repository currently documents the original project license as undecided. [Project coverage and terms](../README-full.md)
 
@@ -157,9 +188,9 @@ Use screenshots from the signed beta on an iPhone, iPad, Android phone, and Andr
 - Observe a real signed APNs and FCM delivery when the UI is backgrounded and closed. Verify tap, cancellation, token refresh and suspension. Record provider acceptance separately.
 - Record the packaged size, regional pack bytes, cold offline launch, warm search, memory during indexing, and dense-area map timings on named hardware. Keep QA budgets separate from emulator and host measurements.
 
-The iPhone CI job checks Guide and cached Places at standard and maximum text sizes. It enables Apple’s Dynamic Type and text-clipping diagnostics alongside element descriptions, hit regions and traits. The largest-size runs on iPhone and iPad also verify full-width navigation. To reproduce the iPhone checks, set `TEST_RUNNER_ELISE_AUDIT_TEXT_LAYOUT=1` and use the [accessibility test instructions](native-app-verification.md#ios-accessibility-and-large-text). Use a signed device for VoiceOver traversal, announcements and gesture acceptance. [Apple accessibility audits](https://developer.apple.com/documentation/accessibility/performing-accessibility-audits-for-your-app)
+The local iPhone suite checks Guide and cached Places at standard and maximum text sizes. It enables Apple’s Dynamic Type and text-clipping diagnostics alongside element descriptions, hit regions and traits. The largest-size runs on iPhone and iPad also verify full-width navigation. To reproduce the iPhone checks, set `TEST_RUNNER_ELISE_AUDIT_TEXT_LAYOUT=1` and use the [accessibility test instructions](native-app-verification.md#ios-accessibility-and-large-text). Use a signed device for VoiceOver traversal, announcements and gesture acceptance. [Apple accessibility audits](https://developer.apple.com/documentation/accessibility/performing-accessibility-audits-for-your-app)
 
-The Android CI job reruns sorting and cached Places at 200% font size on a wide emulator. The tests exercise the Search keyboard action, reachable results, single-pane Places navigation and the cached timetable in both supported locales. [Android font scaling](https://developer.android.com/about/versions/14/features#non-linear-font-scaling)
+The local Android suite reruns sorting and cached Places at 200% font size on a wide emulator. The tests exercise the Search keyboard action, reachable results, single-pane Places navigation and the cached timetable in both supported locales. [Android font scaling](https://developer.android.com/about/versions/14/features#non-linear-font-scaling)
 
 The iOS `EliseWaitPerformance` scheme measures the optimized app. Run the bundled launch and warm search cases on a dedicated simulator with no active edition. The staging command then installs the verified release sorting, Taipei and Taichung packs for cached launch, regional index and map bounds measurements. Keep the simulator model, runtime, release edition and display settings fixed when comparing runs.
 

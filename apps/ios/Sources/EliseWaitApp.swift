@@ -694,6 +694,107 @@ private struct EliseWaitRoot: View {
     }
     }
 
+    @ViewBuilder private func detailHandoffs(_ detail: ItemGuidance, support: ItemSupport?) -> some View {
+        let options = detail.handoffs.compactMap(\.condition)
+        if detail.pickup.kind == "location", let edition {
+            Section(wording("選擇所在地", "Choose your locality")) {
+                Picker(wording("行政區", "District"), selection: districtSelection) {
+                    Text(wording("全部", "All")).tag("")
+                    ForEach(edition.districts(area: area), id: \.id) { Text(local($0.name)).tag($0.id) }
+                }
+                if detail.pickup.subdivision == "village" {
+                    Picker(wording("村里", "Village"), selection: selection(for: .sorting).village) {
+                        Text(wording("選擇村里", "Choose a village")).tag("")
+                        ForEach(Array(Set(detail.handoffs.compactMap(\.village))).sorted(), id: \.self) { Text($0).tag($0) }
+                    }
+                }
+            }
+        } else if detail.selectedCondition == nil && !options.isEmpty {
+            Section(wording("選擇物品狀況", "Choose the item’s condition")) {
+                ForEach(detail.handoffs.indices, id: \.self) { index in
+                    let branch = detail.handoffs[index]
+                    if let id = branch.condition, let name = branch.conditionName {
+                        Button { condition = id } label: {
+                            VStack(alignment: .leading) { WasteText(local(name)); ConditionSummary(edition: edition, context: sortingContext, item: detail.item.id, condition: id, language: language) }
+                        }
+                    }
+                }
+            }
+            if let edition { sortingHelp(edition, id: detail.item.id) }
+        } else if detail.pickup.kind == "ambiguous" {
+            Text(wording("此情況有多筆不同的指引，請向主管單位確認。", "Several rules apply. Check the official guidance."))
+            ForEach(Array(Set(detail.handoffs.flatMap(\.evidenceUrls))).sorted(), id: \.self) { external($0, wording("官方依據", "Official guidance")) }
+        } else {
+            ForEach(detail.handoffs.indices, id: \.self) { index in
+                let branch = detail.handoffs[index]
+                handoffSection(branch, detail: detail, support: support)
+            }
+            if let edition, detail.handoffs.isEmpty || detail.handoffs.contains(where: { $0.stream == "check" || $0.basis == "local-confirmation" }) {
+                sortingHelp(edition, id: detail.item.id)
+                if detail.handoffs.isEmpty || detail.handoffs.contains(where: { $0.basis == "local-confirmation" }) { guideChoices(edition.guideChoices(area: area)) }
+            }
+            if detail.handoffs.isEmpty {
+                Text(wording("此地尚無專屬指引。", "Local item guidance unavailable."))
+            }
+            if condition != nil {
+                Button(wording("變更物品狀況", "Change condition")) { condition = nil }
+            }
+        }
+    }
+
+    @ViewBuilder private func detailPickupStep(_ step: PickupStep, detail: ItemGuidance) -> some View {
+        let action = handoffAction(step.kind, language: language)
+        let caption = [action, weekdays(step.days), step.nextDate ?? ""].joined(separator: " ")
+        Text(caption).font(.caption)
+        if let service = step.service {
+            Button {
+                openPickup(service, date: step.nextDate, days: detail.handoffs.first?.allowedDays ?? Data(), itemID: detail.item.id)
+            } label: {
+                if let date = step.nextDate {
+                    Text(wording("查看收運班次 · ", "See pickups for ") + SortingStore.shortDay(date, language: language))
+                } else {
+                    Text(wording("查看當地班表", "Local schedule"))
+                }
+            }
+        }
+        if let value = step.actionUrl, let url = URL(string: value), url.scheme == "https" {
+            Link(destination: url) { WasteText(local(step.label)) }
+        } else {
+            WasteText(local(step.label))
+        }
+    }
+
+    @ViewBuilder private func detailPickup(_ detail: ItemGuidance) -> some View {
+        let pickup = detail.pickup
+        if !pickup.days.isEmpty || pickup.nextDate != nil || pickup.notice != nil
+            || !["location", "condition", "ambiguous"].contains(pickup.kind) {
+            Section(wording("收運方式", "Pickup")) {
+                if let date = pickup.nextDate {
+                    Label(wording("下個已確認的收運日", "Next confirmed pickup") + " · " + date,
+                          systemImage: "calendar")
+                        .font(.body.weight(.semibold))
+                }
+                if !pickup.days.isEmpty && !detail.handoffs.contains(where: { $0.service != nil }) { Text(weekdays(pickup.days)) }
+                if detail.handoffs.isEmpty, let notice = pickup.notice { WasteText(local(notice)) }
+                if let edition, pickup.notice != nil || pickup.routeBased {
+                    CatalogDayContext(edition: edition, context: sortingContext, plan: pickup, language: language)
+                }
+                Text(pickupDescription(pickup, language: language)).font(.subheadline)
+                external(pickup.sourceUrl, wording("收運日資料來源", "Pickup schedule source"))
+                if pickup.kind == "booking" && detail.handoffs.first?.stream == "bulky"
+                    && detail.handoffs.first?.action != "booking" {
+                    Button(wording("查看大型廢棄物預約方式", "See bulky waste pickup options")) {
+                        views[.more] = guideLocation
+                        servicePage = PresentedService(page: .bulky, bulkyItem: detail.item.id)
+                    }
+                }
+                ForEach(pickup.steps.indices, id: \.self) { index in
+                    detailPickupStep(pickup.steps[index], detail: detail)
+                }
+            }
+        }
+    }
+
     private func details(_ detail: ItemGuidance, paired: Bool) -> some View {
         let itemTitle = local(detail.item.name)
         let hasMaterial = WasteRun.parse(itemTitle).contains { $0.kind != nil }
@@ -707,96 +808,8 @@ private struct EliseWaitRoot: View {
             if let linkedItemDate { Text(wording("指引日期", "Guidance date") + " · " + linkedItemDate) }
             WasteText(language == "en" ? detail.item.name.zh : detail.item.name.en).font(.subheadline).foregroundStyle(.secondary)
             let support = edition?.itemSupport(area: area, district: district, item: detail.item.id)
-            let options = detail.handoffs.compactMap(\.condition)
-            if detail.pickup.kind == "location", let edition {
-                Section(wording("選擇所在地", "Choose your locality")) {
-                    Picker(wording("行政區", "District"), selection: districtSelection) {
-                        Text(wording("全部", "All")).tag("")
-                        ForEach(edition.districts(area: area), id: \.id) { Text(local($0.name)).tag($0.id) }
-                    }
-                    if detail.pickup.subdivision == "village" {
-                        Picker(wording("村里", "Village"), selection: selection(for: .sorting).village) {
-                            Text(wording("選擇村里", "Choose a village")).tag("")
-                            ForEach(Array(Set(detail.handoffs.compactMap(\.village))).sorted(), id: \.self) { Text($0).tag($0) }
-                        }
-                    }
-                }
-            } else if detail.selectedCondition == nil && !options.isEmpty {
-                Section(wording("選擇物品狀況", "Choose the item’s condition")) {
-                    ForEach(detail.handoffs.indices, id: \.self) { index in
-                        let branch = detail.handoffs[index]
-                        if let id = branch.condition, let name = branch.conditionName {
-                            Button { condition = id } label: {
-                                VStack(alignment: .leading) { WasteText(local(name)); ConditionSummary(edition: edition, context: sortingContext, item: detail.item.id, condition: id, language: language) }
-                            }
-                        }
-                    }
-                }
-                if let edition { sortingHelp(edition, id: detail.item.id) }
-            } else if detail.pickup.kind == "ambiguous" {
-                Text(wording("此情況有多筆不同的指引，請向主管單位確認。", "Several rules apply. Check the official guidance."))
-                ForEach(Array(Set(detail.handoffs.flatMap(\.evidenceUrls))).sorted(), id: \.self) { external($0, wording("官方依據", "Official guidance")) }
-            } else {
-                ForEach(detail.handoffs.indices, id: \.self) { index in
-                    let branch = detail.handoffs[index]
-                    handoffSection(branch, detail: detail, support: support)
-                }
-                if let edition, detail.handoffs.isEmpty || detail.handoffs.contains(where: { $0.stream == "check" || $0.basis == "local-confirmation" }) {
-                    sortingHelp(edition, id: detail.item.id)
-                    if detail.handoffs.isEmpty || detail.handoffs.contains(where: { $0.basis == "local-confirmation" }) { guideChoices(edition.guideChoices(area: area)) }
-                }
-                if detail.handoffs.isEmpty {
-                    Text(wording("此地尚無專屬指引。", "Local item guidance unavailable."))
-                }
-                if condition != nil {
-                    Button(wording("變更物品狀況", "Change condition")) { condition = nil }
-                }
-            }
-            let pickup = detail.pickup
-            if !pickup.days.isEmpty || pickup.nextDate != nil || pickup.notice != nil
-                || !["location", "condition", "ambiguous"].contains(pickup.kind) {
-                Section(wording("收運方式", "Pickup")) {
-                    if let date = pickup.nextDate {
-                        Label(wording("下個已確認的收運日", "Next confirmed pickup") + " · " + date,
-                              systemImage: "calendar")
-                            .font(.body.weight(.semibold))
-                    }
-                    if !pickup.days.isEmpty && !detail.handoffs.contains(where: { $0.service != nil }) { Text(weekdays(pickup.days)) }
-                    if detail.handoffs.isEmpty, let notice = pickup.notice { WasteText(local(notice)) }
-                    if let edition, pickup.notice != nil || pickup.routeBased {
-                        CatalogDayContext(edition: edition, context: sortingContext, plan: pickup, language: language)
-                    }
-                    Text(pickupDescription(pickup, language: language)).font(.subheadline)
-                    external(pickup.sourceUrl, wording("收運日資料來源", "Pickup schedule source"))
-                    if pickup.kind == "booking" && detail.handoffs.first?.stream == "bulky"
-                        && detail.handoffs.first?.action != "booking" {
-                        Button(wording("查看大型廢棄物預約方式", "See bulky waste pickup options")) {
-                            views[.more] = guideLocation
-                            servicePage = PresentedService(page: .bulky, bulkyItem: detail.item.id)
-                        }
-                    }
-                    ForEach(pickup.steps.indices, id: \.self) { index in
-                        let step = pickup.steps[index]
-                        Text(handoffAction(step.kind, language: language) + " " + weekdays(step.days) + " " + (step.nextDate ?? "")).font(.caption)
-                        if let service = step.service {
-                            Button {
-                                openPickup(service, date: step.nextDate, days: detail.handoffs.first?.allowedDays ?? Data(), itemID: detail.item.id)
-                            } label: {
-                                if let date = step.nextDate {
-                                    Text(wording("查看收運班次 · ", "See pickups for ") + SortingStore.shortDay(date, language: language))
-                                } else {
-                                    Text(wording("查看當地班表", "Local schedule"))
-                                }
-                            }
-                        }
-                        if let value = step.actionUrl, let url = URL(string: value), url.scheme == "https" {
-                            Link(destination: url) { WasteText(local(step.label)) }
-                        } else {
-                            WasteText(local(step.label))
-                        }
-                    }
-                }
-            }
+            detailHandoffs(detail, support: support)
+            detailPickup(detail)
             if let edition {
                 ItemComparison(edition: edition, context: sortingContext, detail: detail, condition: condition, language: language, onSelect: { city in
                     let date = sortingContext.date, selected = condition

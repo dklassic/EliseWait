@@ -10,6 +10,9 @@ final class SortingJourneyTests: XCTestCase {
         app.launchArguments += ["-language", "en", "-municipality", "yilan", "-district", ""]
         app.launch()
         let sources = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "day-sources-")).firstMatch
+        // Home inserts the day summary above the pickup list after the edition opens.
+        // Scrolling while it is loading can move the new disclosure offscreen.
+        XCTAssertTrue(sources.waitForExistence(timeout: 20))
         app.revealInLeadingList(sources, maximumSwipes: 8)
         XCTAssertTrue(sources.isHittable)
         sources.tap()
@@ -17,7 +20,11 @@ final class SortingJourneyTests: XCTestCase {
         XCTAssertTrue(checked.waitForExistence(timeout: 15))
         app.revealInLeadingList(checked)
         XCTAssertTrue(checked.isHittable)
-        XCTAssertTrue(app.links.firstMatch.exists)
+        // SwiftUI exposes a Link inside a disclosure group as a button on some iOS versions.
+        let source = NSPredicate(format: "identifier BEGINSWITH %@ AND label ENDSWITH %@", "day-sources-", "↗")
+        let citation = app.links.matching(source).firstMatch
+        let citationButton = app.buttons.matching(source).firstMatch
+        XCTAssertTrue(citation.exists || citationButton.exists)
         let attachment = XCTAttachment(screenshot: app.screenshot())
         attachment.name = "Home collection details and source dates"
         attachment.lifetime = .keepAlways
