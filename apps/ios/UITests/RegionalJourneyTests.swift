@@ -335,6 +335,17 @@ final class RegionalJourneyTests: XCTestCase {
         XCTAssertTrue(app.datePickers.firstMatch.waitForExistence(timeout: 10))
         XCTAssertTrue(app.staticTexts.containing(NSPredicate(format: "label BEGINSWITH %@", "19:30")).firstMatch.waitForExistence(timeout: 10))
         capture("All-dates-detail", app)
+
+        // This stop has daily service but no confirmed material-specific schedule.
+        let reminder = app.buttons["Set pickup reminder"]
+        XCTAssertTrue(reminder.waitForExistence(timeout: 10))
+        app.buttons["Material"].tap()
+        app.buttons["General waste"].tap()
+        XCTAssertTrue(app.staticTexts["This visit is outside the confirmed schedule for the selected date and material."].waitForExistence(timeout: 10))
+        XCTAssertFalse(reminder.exists)
+        app.buttons["Material"].tap()
+        app.buttons["All materials"].tap()
+        XCTAssertTrue(reminder.waitForExistence(timeout: 10))
         if !app.buttons["Today"].isHittable { app.navigationBars.buttons.element(boundBy: 0).tap() }
         XCTAssertTrue(app.buttons["Today"].waitForExistence(timeout: 5))
     }

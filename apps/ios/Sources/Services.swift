@@ -89,8 +89,11 @@ struct ServiceScreen: View {
     @State private var truckFocus: TruckFix?
     @State private var pickDirectoryOrigin = false
     @State private var reviewedPickups: [PlaceEntry] = []
-    @State private var currentVisitKey: [String] = []
-    @State private var currentVisit: VisitDetail?
+    private struct LoadedVisit {
+        let key: [String]
+        let detail: VisitDetail?
+    }
+    @State private var loadedVisit: LoadedVisit?
     @State private var directoryTotal = 0
     @State private var nextDirectoryDate: String?
     @State private var directoryPage: PlacePage?
@@ -216,7 +219,10 @@ struct ServiceScreen: View {
     }
     private var visitRequestKey: [String] {
         guard page == .places, showsTimetable, let selectedID else { return [] }
-        return [selectedID, area, date, stream, activeFilter?.days ?? "", region?.editionId() ?? ""]
+        return visitKey(for: selectedID)
+    }
+    private func visitKey(for id: String) -> [String] {
+        [id, area, date, stream, activeFilter?.days ?? "", region?.editionId() ?? ""]
     }
     private var currentDirectoryPage: PlacePage? { loadedDirectoryKey == directoryFilters ? directoryPage : nil }
     private var directory: [PlaceEntry] { currentDirectoryPage?.rows ?? [] }
@@ -402,8 +408,7 @@ struct ServiceScreen: View {
                 region.visitDetail(id: id, date: day, stream: material, days: days)
             }.value
             guard !Task.isCancelled, key == visitRequestKey else { return }
-            currentVisit = result
-            currentVisitKey = key
+            loadedVisit = LoadedVisit(key: key, detail: result)
         }
         .task(id: previewKey) {
             await load()
@@ -874,7 +879,6 @@ struct ServiceScreen: View {
                     .navigationDestination(for: String.self) { id in
                         detail(id)
                             .contentMargins(.top, 8, for: .scrollContent)
-                            .navigationBarTitleDisplayMode(.inline)
                     }
             }
         } compact: {
@@ -1340,11 +1344,28 @@ struct ServiceScreen: View {
         }
     }
 
-    @ViewBuilder private func detail(_ id: String) -> some View {
+    // NavigationStack can build the destination before writing its path back.
+    // Observe the result here and match it to the displayed stop and filters.
+    private struct PlaceDetail<Content: View>: View {
+        @Binding var loadedVisit: LoadedVisit?
+        let key: [String]
+        @ViewBuilder let content: (VisitDetail?) -> Content
+
+        var body: some View {
+            content(loadedVisit?.key == key ? loadedVisit?.detail : nil)
+        }
+    }
+
+    private func detail(_ id: String) -> some View {
+        PlaceDetail(loadedVisit: $loadedVisit, key: visitKey(for: id)) { visit in
+            detailContent(id, currentVisit: showsTimetable ? visit : nil)
+        }
+        .navigationBarTitleDisplayMode(.inline)
+    }
+
+    @ViewBuilder private func detailContent(_ id: String, currentVisit: VisitDetail?) -> some View {
         let localRegion = region?.area() == area ? region : nil
         if let place = localRegion?.place(kind: placesKind, id: id) {
-            let currentVisit = selectedID == id && showsTimetable && currentVisitKey == visitRequestKey
-                ? self.currentVisit : nil
             List {
                 if downloading { ProgressView(t("更新班表中", "Updating timetable")) }
                 if let error { Text(error) }
