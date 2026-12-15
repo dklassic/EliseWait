@@ -2333,6 +2333,8 @@ struct ServiceScreen: View {
                 }
             }
             .font(.subheadline)
+            // Separate the disclosure from the next action in the two-column Home view.
+            .frame(minHeight: 44)
             .accessibilityIdentifier("day-sources-" + day.date)
         }
         if let stopLookup, showStopLookup {

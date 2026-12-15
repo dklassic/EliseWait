@@ -163,6 +163,7 @@ jobs:
       - uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 36
+          profile: pixel_5
           arch: x86_64
           target: google_apis_ps16k
           disable-animations: true

@@ -432,7 +432,12 @@ final class HomeJourneyTests: XCTestCase {
         XCTAssertEqual(toggle.value as? String, "1")
         let map = app.descendants(matching: .any)["home-location-map"].firstMatch
         reveal(map, in: app)
-        map.coordinate(withNormalizedOffset: CGVector(dx: 0.64, dy: 0.46)).tap()
+        // The map can extend behind the pinned Save button in a short sheet.
+        let save = app.buttons["home-save"]
+        let frame = map.frame
+        let visibleHeight = min(frame.height, save.frame.minY - frame.minY)
+        XCTAssertGreaterThan(visibleHeight, 0)
+        map.coordinate(withNormalizedOffset: CGVector(dx: 0.64, dy: 0.46 * visibleHeight / frame.height)).tap()
 
         showCoordinates(in: app)
         let longitude = app.textFields[text("Longitude", "經度")]
@@ -440,7 +445,6 @@ final class HomeJourneyTests: XCTestCase {
         let draft = longitude.value as? String
         XCTAssertNotEqual(draft, "121.564472")
         XCTAssertEqual(Double(draft ?? "") ?? 0, 121.564472, accuracy: 0.025)
-        let save = app.buttons["home-save"]
         reveal(save, in: app)
         save.tap()
         let remove = app.buttons[text("Remove home point", "移除住家位置")]

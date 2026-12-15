@@ -197,8 +197,7 @@ final class RegionalJourneyTests: XCTestCase {
                 let venue = app.buttons["place-result-fixture-venue-bin"]
                 let both = text("Both inventories", "全部")
                 for label in [venueInventory, cityInventory, both] {
-                    for _ in 0..<4 where !inventory.isHittable { app.swipeDown() }
-                    XCTAssertTrue(inventory.isHittable)
+                    revealPickup(inventory, in: app)
                     inventory.tap()
                     app.buttons[label].tap()
                     XCTAssertEqual(inventory.value as? String, label)
@@ -528,8 +527,9 @@ final class RegionalJourneyTests: XCTestCase {
         let traditionalChinese = language == "zh-Hant-TW"
         func text(_ en: String, _ zh: String) -> String { traditionalChinese ? zh : en }
         let app = XCUIApplication()
+        // Ignore the stop saved for the retirement journey for this launch only.
         app.launchArguments += ["-language", language, "-district", "", "-home-latitude", "25.033964",
-                                "-home-longitude", "121.564472", "-home-municipality", ""]
+                                "-home-longitude", "121.564472", "-home-municipality", "", "-saved-stops", ""]
         app.launch()
         XCTAssertTrue(app.buttons["home-locality"].waitForExistence(timeout: 10))
 
