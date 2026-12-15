@@ -159,7 +159,7 @@ scripts/package-ios-release.sh 42
 scripts/package-android-release.sh 42
 ```
 
-The iOS command regenerates the bindings and Xcode project, uses a temporary keychain, and verifies the entitlements, bundle ID and build number. The Android command verifies the signed bundle against the selected key alias. Find the IPA and archive under `target/ios-release/42/` and the AAB and certificate fingerprint under `target/android-release/42/`. Each directory contains `sha256.txt`. Keep the artifacts and hashes with the release record. Repeating a build number can replace that local output.
+The iOS command regenerates the bindings and Xcode project, uses a temporary keychain, and verifies the entitlements, bundle ID and build number. The Android command verifies the signed bundle against the selected key alias. Find the IPA and archive under `target/ios-release/42/` and the AAB and certificate fingerprint under `target/android-release/42/`. Run `shasum -a 256 -c sha256.txt` inside either output directory to verify the package. Keep the artifacts and hashes with the release record. Repeating a build number can replace that local output.
 
 For internal testing, first verify the compatible backend and edition service. Add `--submit-internal` to the selected package command only when ready to build and upload. For example, `scripts/package-ios-release.sh 43 --submit-internal` sends the new build to internal TestFlight. The same flag on `scripts/package-android-release.sh` sends the new bundle to Play’s internal track. The legacy `ELISE_SUBMIT_INTERNAL` variable cannot trigger an upload.
 

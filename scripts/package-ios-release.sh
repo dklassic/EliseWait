@@ -109,7 +109,7 @@ with zipfile.ZipFile(sys.argv[1]) as ipa:
 if bundle.get("CFBundleIdentifier") != "tw.elisewait.app" or bundle.get("CFBundleVersion") != sys.argv[2]:
     sys.exit("The IPA bundle ID or build number differs from the requested release.")
 PYCODE
-shasum -a 256 "${packages[0]}" | tee "$output/sha256.txt"
+(cd "$output" && shasum -a 256 "${packages[0]##*/}" | tee sha256.txt)
 
 if [[ "$submit" == true ]]; then
     auth_key="$scratch/AuthKey_${APPLE_CONNECT_KEY_ID}.p8"

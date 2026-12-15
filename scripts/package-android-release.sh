@@ -48,8 +48,10 @@ bundle="$output/app-release.aab"
 printf '%s\n' "$actual" | tee "$output/signing-certificate-sha256.txt"
 python3 - "$bundle" <<'PY' | tee "$output/sha256.txt"
 import hashlib, sys
-with open(sys.argv[1], "rb") as bundle:
-    print(hashlib.file_digest(bundle, "sha256").hexdigest(), sys.argv[1])
+from pathlib import Path
+path = Path(sys.argv[1])
+with path.open("rb") as bundle:
+    print(hashlib.file_digest(bundle, "sha256").hexdigest(), path.name, sep="  ")
 PY
 
 if [[ "$submit" == true ]]; then
