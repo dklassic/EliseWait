@@ -33,7 +33,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -41,6 +40,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
@@ -136,6 +136,11 @@ internal fun Services(
     val today = clock.toLocalDate().toString()
     val minute = clock.hour * 60 + clock.minute
     val destination = destinationRequest?.target
+    val layout = LocalReadingLayout.current
+    val wideAgenda = page == ServicePage.AGENDA && layout.paired
+    var agendaDate by rememberSaveable(area, district, today) { mutableStateOf(destination?.date ?: today) }
+    var agendaJump by rememberSaveable { mutableStateOf<String?>(null) }
+    var previousWideAgenda by rememberSaveable { mutableStateOf(wideAgenda) }
     val linkedStream = destination?.stream.let { if (it == "general") "garbage" else it.orEmpty() }
     var appliedDelivery by rememberSaveable { mutableStateOf<String?>(null) }
     // Null follows today. Empty means All dates in the list only.
@@ -554,6 +559,10 @@ internal fun Services(
         val delivery = destinationRequest?.delivery?.toString()
         if (destination != null && delivery != appliedDelivery) {
             appliedDelivery = delivery
+            if (destination.kind == DestinationKind.AGENDA) {
+                agendaDate = destination.date ?: today
+                agendaJump = agendaDate
+            }
             query = ""
             savedOnly = false
             directoryOrigin = null
@@ -577,7 +586,7 @@ internal fun Services(
             dayFilter = destination.date
             detailDay = null
             stream = linkedStream
-            if (selected == null && page == ServicePage.PLACES) serviceList.scrollToItem(0)
+            if (selected == null && page == ServicePage.PLACES) serviceList.requestScrollToItem(0)
         }
     }
     LaunchedEffect(edition, release, area, district, page, today) {
@@ -760,7 +769,7 @@ internal fun Services(
     val trackerUrl = cities.firstOrNull { it.id == area }?.trackerUrl
     fun dateTarget(day: String, kind: DestinationKind, id: String) =
         PublicDestination(area, kind, id, day, null, language, district.ifBlank { null })
-    fun LazyListScope.day(row: AgendaDay) {
+    fun LazyListScope.day(row: AgendaDay, detail: Boolean = false) {
         item(key = "day-" + row.date) {
             PaperPanel {
                 val civilDay = LocalDate.parse(row.date)
@@ -782,7 +791,7 @@ internal fun Services(
                     }
                 }
                 if (row.streams.isNotEmpty()) MaterialChips(row.streams, ::status)
-                var evidence by rememberSaveable(row.date) { mutableStateOf(row.status in listOf("special", "suspended", "unknown")) }
+                var evidence by rememberSaveable(row.date) { mutableStateOf(detail || row.status in listOf("special", "suspended", "unknown")) }
                 if (!evidence && row.recyclingGroups.isNotEmpty()) {
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
                         row.recyclingGroups.forEach { group ->
@@ -845,15 +854,25 @@ internal fun Services(
         val key = "day-" + value
         val index = calendarKeys.indexOf(key)
         if (index < 0) return
-        // The agenda is loaded after the first layout. Scroll using the key
-        // from the measured list once the new calendar is actually on screen.
-        snapshotFlow { serviceList.layoutInfo.totalItemsCount }.first { it >= calendarKeys.size }
-        serviceList.scrollToItem(index)
+        // Agenda rows arrive after the first layout. Allow the measurement that
+        // published them (including any fold in progress) to finish before jumping.
+        snapshotFlow { serviceList.layoutInfo.totalItemsCount }.first { it == calendarKeys.size }
         withFrameNanos { }
-        serviceList.layoutInfo.visibleItemsInfo.firstOrNull { it.key == key }?.let { serviceList.scrollToItem(it.index) }
+        serviceList.scrollToItem(index)
     }
-    LaunchedEffect(calendarKeys, destinationRequest?.delivery) {
-        if (page == ServicePage.AGENDA && destination?.kind == DestinationKind.AGENDA) destination.date?.let { focusAgendaDay(it) }
+    val activeDay = agenda?.firstOrNull { it.date == agendaDate } ?: agenda?.firstOrNull()
+    val agendaDetails = key(activeDay?.date) { rememberLazyListState() }
+    val toolsList = rememberLazyListState()
+    val summaryList = rememberLazyListState()
+    val requestedDay = agendaJump
+    LaunchedEffect(calendarKeys, requestedDay, wideAgenda) {
+        // Use the calendar snapshot that built these keys. A freshly loaded
+        // agenda can already be nonempty before its rows have been composed.
+        if (page != ServicePage.AGENDA || months.isEmpty()) return@LaunchedEffect
+        val jump = requestedDay ?: agendaDate.takeIf { previousWideAgenda && !wideAgenda }
+        if (jump != null) focusAgendaDay(jump)
+        previousWideAgenda = wideAgenda
+        if (agendaJump == requestedDay) agendaJump = null
     }
     @Composable
     fun directoryFallback() {
@@ -1061,23 +1080,128 @@ internal fun Services(
         language, date.ifBlank { today }, stream, { chooseDay(it) }, { changeStream(it) }, ::open, context::sharePublicLink,
         { kind = "schedule"; selectPlace(it) }, { showMinistry = false })
 
-    BoxWithConstraints(Modifier.fillMaxSize().padding(horizontal = 16.dp)) {
-        val wide = page == ServicePage.PLACES && fitsTwoReadingPanes(maxWidth, LocalDensity.current.fontScale)
-        val wideHome = page == ServicePage.HOME && !homeSetup && fitsTwoReadingPanes(maxWidth, LocalDensity.current.fontScale)
-        val selectedId = selected
+    fun LazyListScope.placeFilters() {
+        item(key = "place-filters") {
+            if (showsTimetable) {
+                val streams = listOf("" to t("全部", "All"), "garbage" to status("garbage"),
+                    "recycling" to status("recycling"), "food" to status("food"))
+                Choice(t("收運種類", "Collection stream"), streams.find { it.first == stream }?.second ?: stream, streams) {
+                    changeStream(it)
+                }
+                Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).toggleable(savedOnly, role = Role.Checkbox,
+                    onValueChange = { selected = null; savedOnly = it }).testTag("places-saved-only"),
+                    verticalAlignment = Alignment.CenterVertically) {
+                    Checkbox(checked = savedOnly, onCheckedChange = null)
+                    Text(t("只看已儲存站點", "Saved stops only"))
+                }
+            }
+            if (kind == "bins") {
+                val both = t("全部", "Both inventories")
+                val inventories = listOf("" to both) + BinInventory.entries.map { it.name to inventoryLabel(it) }
+                Choice(t("管理單位", "Inventory"), binInventory?.let(::inventoryLabel) ?: both, inventories) { value ->
+                    binInventory = BinInventory.entries.firstOrNull { it.name == value }
+                    selected = null
+                    visible = emptyList()
+                }
+            }
+            TextButton(onClick = { locationUse = "directory"; permission.launch(arrayOf(Manifest.permission.ACCESS_COARSE_LOCATION, Manifest.permission.ACCESS_FINE_LOCATION)) }) {
+                Text(t("依目前位置排序","Sort by my location"))
+            }
+            TextButton(onClick = { pickDirectoryOrigin = !pickDirectoryOrigin; if (pickDirectoryOrigin) map = true }) {
+                Text(if (pickDirectoryOrigin) t("取消選點","Cancel choosing a point") else t("在地圖選擇起點","Choose a starting point on the map"))
+            }
+            if (directoryOrigin != null) TextButton(onClick = { directoryOrigin = null }) { Text(t("清除距離排序","Clear distance sorting")) }
+            homeProblem?.takeIf { locationUse == "directory" }?.let { Text(it) }
+        }
+    }
+    fun LazyListScope.directoryMap(large: Boolean = false) {
+        item(key = "directory-map") {
+            DisposableEffect(Unit) {
+                mapComposed = true
+                onDispose { mapComposed = false }
+            }
+            if (showsTimetable) {
+                val state = if (listDay != today)
+                    t("即時位置適用於今天的收運。","Live positions are available for today's service.")
+                else if (route.isNotEmpty() && area == "new-taipei" && stream !in listOf("","general","garbage"))
+                    t("此路線的車輛回報僅適用一般垃圾。","Vehicle reports on this line apply to general waste.")
+                else when (fleet.status) {
+                    "observed" -> t("已觀測到車輛", "Vehicles observed")
+                    "unverified" -> t("目前無已確認的車輛位置", "No confirmed vehicle positions")
+                    "quota" -> t("即時服務暫緩", "Live service rate limited")
+                    "unavailable" -> t("無法取得即時位置", "Live positions unavailable")
+                    "offline" -> t("離線・仍可查看公布班表", "Offline · published timetable available")
+                    else -> t("即時位置請見官方查詢", "Open the official tracker for live positions")
+                }
+                Text(state)
+                fleet.report?.takeIf { scopedFleetAllowed }?.let { report ->
+                    if (report.ambiguous > 0u) Text(t("部分回報無法確認車輛身分。", "Some reports could not be assigned to a unique vehicle."))
+                    val selectLine: ((String) -> Unit)? = if (area == "new-taipei") { value ->
+                        onDistrict("")
+                        truckQuery = ""
+                        query = ""
+                        chooseDay(null)
+                        changeStream("garbage")
+                        route = value
+                        truckFocus = null
+                    } else null
+                    FleetDirectory(selectedFleet(report.fresh), selectedFleet(report.stale), truckQuery, language, route, selectLine, { truckQuery = it }, { truckFocus = it.plate })
+                    selectedFleet(report.fresh).firstOrNull { it.plate == truckFocus }?.let { current ->
+                        VehicleSummary(current, language) { truckFocus = null }
+                    }
+                }
+            }
+            // Seed the camera from the directory before filtering pins to its viewport.
+            PickupMap(if (bounds == null) places else visible, Modifier.fillMaxWidth().height(if (large) 380.dp else 320.dp).testTag("places-map"),
+                onBounds = { bounds = it }, onSelect = ::selectPlace, path = path.takeIf { showsTimetable },
+                onPin = if (pickDirectoryOrigin) { p -> directoryOrigin = p; pickDirectoryOrigin = false } else null, pin = directoryOrigin,
+                fixes = if (showsTimetable && scopedFleetAllowed) selectedFleet(fleet.report?.fresh.orEmpty()) else emptyList(),
+                onVehicle = { truckFocus = it }, focusedPlate = truckFocus, language = language,
+                initialCenter = directoryOrigin ?: places.firstNotNullOfOrNull { it.point } ?: visible.firstNotNullOfOrNull { it.point })
+            path?.takeIf { showsTimetable }?.let { line ->
+                TextButton(onClick = { open(line.sourceUrl) }) {
+                    Text(line.attribution ?: t("站序示意", "Scheduled stop sequence"))
+                }
+            }
+        }
+    }
+    fun LazyListScope.placeServices() {
+        if (municipalRegion != null) regionalEditionStatus()
+        item {
+            var showServices by rememberSaveable(area,district) { mutableStateOf(false) }
+            TextButton(onClick={showServices=!showServices}) {Text(t("地方清運服務","Local pickup services"))}
+            if(showServices) for (action in edition.pickupServices(area,district)) {
+                TextButton(onClick={open(action.url)}) {WasteText(local(action.title))}
+                action.note?.let {WasteText(local(it))}
+            }
+        }
+        item { TextButton(onClick = { ministryStop = null; showMinistry = true }) {
+            Text(t("環境部路線班表", "Ministry timetables"))
+        } }
+    }
+    val selectedId = selected
+    val wide = page == ServicePage.PLACES && layout.paired && (selectedId != null || municipalRegion != null)
+    val wideHome = page == ServicePage.HOME && !homeSetup && layout.paired
+    val paired = wideHome || wideAgenda || wide
+    val primaryWidth = when {
+        wideHome -> layout.primary(0.53f)
+        paired -> layout.primary(0.46f)
+        else -> layout.single - 32.dp
+    }
+    Box(Modifier.width(if (paired) layout.pairWidth else layout.single).fillMaxHeight().padding(horizontal = 16.dp)) {
         val compactDetail = selectedId?.takeIf { !wide && page == ServicePage.PLACES }
         BackHandler(enabled = selected != null || (page == ServicePage.HOME && homeSetup)) {
             if (selected != null) selected = null else closeEditor()
         }
-        Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        Row(Modifier.fillMaxSize()) {
             LazyColumn(
-                Modifier.weight(1f).fillMaxHeight().testTag(if (compactDetail == null) "service-list" else "place-detail-list"),
+                Modifier.width(primaryWidth).fillMaxHeight().testTag(if (compactDetail == null) "service-list" else "place-detail-list"),
                 state = if (compactDetail != null) selectedPlaceList else serviceList,
                 contentPadding = PaddingValues(vertical = 14.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 item(key = "service-title") {
-                    if (showBack || selected != null) {
+                    if (showBack || compactDetail != null) {
                         TextButton(onClick = { if (selected != null) selected = null else close() }) { Text(t("返回", "Back")) }
                     }
                     if (page != ServicePage.HOME && compactDetail == null) WasteText(page.title(language),
@@ -1095,7 +1219,10 @@ internal fun Services(
                                 Text(listOfNotNull(agenda?.firstOrNull()?.date, agenda?.lastOrNull()?.date).joinToString(" – ") + " · " + t("臺灣時間", "Taiwan time"))
                                 FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                                     months.forEach { (month, days) ->
-                                        AssistChip(onClick = { scope.launch { focusAgendaDay(days.first().date) } },
+                                        AssistChip(onClick = {
+                                            agendaDate = days.first().date
+                                            agendaJump = agendaDate
+                                        },
                                             label = { Text(agendaMonth(month, language)) })
                                     }
                                 }
@@ -1108,7 +1235,13 @@ internal fun Services(
                                             style = MaterialTheme.typography.titleLarge)
                                     }
                                 }
-                                days.forEach { day(it) }
+                                days.forEach { row ->
+                                    if (wideAgenda) item(key = "day-" + row.date) {
+                                        CollectionDayRow(row, language, ::status, activeDay?.date == row.date) {
+                                            agendaDate = row.date
+                                        }
+                                    } else day(row)
+                                }
                             }
                         }
                         ServicePage.HOME -> if (homeSetup) {
@@ -1482,13 +1615,14 @@ internal fun Services(
                                                 Spacer(Modifier.width(6.dp))
                                                 Text(if (map) t("隱藏地圖", "Hide map") else t("顯示地圖", "Show map"))
                                             }
-                                            OutlinedButton(onClick = { filtersExpanded = !filtersExpanded },
-                                                modifier = Modifier.testTag("places-filters"), shape = MaterialTheme.shapes.small) {
-                                                Text((if (filtersExpanded) t("收合篩選", "Hide filters") else t("篩選", "Filters")) +
+                                            if (!wide || selectedId != null) OutlinedButton(onClick = {
+                                                if (wide) selected = null else filtersExpanded = !filtersExpanded
+                                            }, modifier = Modifier.testTag("places-filters"), shape = MaterialTheme.shapes.small) {
+                                                Text((if (!wide && filtersExpanded) t("收合篩選", "Hide filters") else t("篩選", "Filters")) +
                                                     if (active.isEmpty()) "" else " (${active.size})")
                                             }
                                         }
-                                        if (!filtersExpanded && active.isNotEmpty()) Text(active.joinToString(" · "), style = MaterialTheme.typography.bodySmall)
+                                        if ((wide || !filtersExpanded) && active.isNotEmpty()) Text(active.joinToString(" · "), style = MaterialTheme.typography.bodySmall)
                                         if (route.isNotEmpty()) {
                                             val share = publicLink(PublicDestination(area, DestinationKind.ROUTE, route,
                                                 listDay.ifEmpty { null }, stream.ifEmpty { null }, language, district.ifEmpty { null }))
@@ -1497,87 +1631,8 @@ internal fun Services(
                                             }
                                         }
                                     }
-                                    if (filtersExpanded) item(key = "place-filters") {
-                                        if (showsTimetable) {
-                                            val streams = listOf("" to t("全部", "All"), "garbage" to status("garbage"),
-                                                "recycling" to status("recycling"), "food" to status("food"))
-                                            Choice(t("收運種類", "Collection stream"), streams.find { it.first == stream }?.second ?: stream, streams) {
-                                                changeStream(it)
-                                            }
-                                            Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).toggleable(savedOnly, role = Role.Checkbox,
-                                                onValueChange = { selected = null; savedOnly = it }).testTag("places-saved-only"),
-                                                verticalAlignment = Alignment.CenterVertically) {
-                                                Checkbox(checked = savedOnly, onCheckedChange = null)
-                                                Text(t("只看已儲存站點", "Saved stops only"))
-                                            }
-                                        }
-                                        if (kind == "bins") {
-                                            val both = t("全部", "Both inventories")
-                                            val inventories = listOf("" to both) + BinInventory.entries.map { it.name to inventoryLabel(it) }
-                                            Choice(t("管理單位", "Inventory"), binInventory?.let(::inventoryLabel) ?: both, inventories) { value ->
-                                                binInventory = BinInventory.entries.firstOrNull { it.name == value }
-                                                selected = null
-                                                visible = emptyList()
-                                            }
-                                        }
-                                        TextButton(onClick = { locationUse = "directory"; permission.launch(arrayOf(Manifest.permission.ACCESS_COARSE_LOCATION, Manifest.permission.ACCESS_FINE_LOCATION)) }) {
-                                            Text(t("依目前位置排序","Sort by my location"))
-                                        }
-                                        TextButton(onClick = { pickDirectoryOrigin = !pickDirectoryOrigin; if (pickDirectoryOrigin) map = true }) {
-                                            Text(if (pickDirectoryOrigin) t("取消選點","Cancel choosing a point") else t("在地圖選擇起點","Choose a starting point on the map"))
-                                        }
-                                        if (directoryOrigin != null) TextButton(onClick = { directoryOrigin = null }) { Text(t("清除距離排序","Clear distance sorting")) }
-                                        homeProblem?.takeIf { locationUse == "directory" }?.let { Text(it) }
-                                    }
-                                    if (map) item {
-                                        DisposableEffect(Unit) {
-                                            mapComposed = true
-                                            onDispose { mapComposed = false }
-                                        }
-                                        if (showsTimetable) {
-                                            val state = if (listDay != today)
-                                                t("即時位置適用於今天的收運。","Live positions are available for today's service.")
-                                            else if (route.isNotEmpty() && area == "new-taipei" && stream !in listOf("","general","garbage"))
-                                                t("此路線的車輛回報僅適用一般垃圾。","Vehicle reports on this line apply to general waste.")
-                                            else when (fleet.status) {
-                                                "observed" -> t("已觀測到車輛", "Vehicles observed")
-                                                "unverified" -> t("目前無已確認的車輛位置", "No confirmed vehicle positions")
-                                                "quota" -> t("即時服務暫緩", "Live service rate limited")
-                                                "unavailable" -> t("無法取得即時位置", "Live positions unavailable")
-                                                "offline" -> t("離線・仍可查看公布班表", "Offline · published timetable available")
-                                                else -> t("即時位置請見官方查詢", "Open the official tracker for live positions")
-                                            }
-                                            Text(state)
-                                            fleet.report?.takeIf { scopedFleetAllowed }?.let { report ->
-                                                if (report.ambiguous > 0u) Text(t("部分回報無法確認車輛身分。", "Some reports could not be assigned to a unique vehicle."))
-                                                val selectLine: ((String) -> Unit)? = if (area == "new-taipei") { value ->
-                                                    onDistrict("")
-                                                    truckQuery = ""
-                                                    query = ""
-                                                    chooseDay(null)
-                                                    changeStream("garbage")
-                                                    route = value
-                                                    truckFocus = null
-                                                } else null
-                                                FleetDirectory(selectedFleet(report.fresh), selectedFleet(report.stale), truckQuery, language, route, selectLine, { truckQuery = it }, { truckFocus = it.plate })
-                                                selectedFleet(report.fresh).firstOrNull { it.plate == truckFocus }?.let { current ->
-                                                    VehicleSummary(current, language) { truckFocus = null }
-                                                }
-                                            }
-                                        }
-                                        // Seed the camera from the directory before filtering pins to its viewport.
-                                        PickupMap(if (bounds == null) places else visible, Modifier.fillMaxWidth().height(320.dp).testTag("places-map"),
-                                            onBounds = { bounds = it }, onSelect = ::selectPlace, path = path.takeIf { showsTimetable },
-                                            onPin = if (pickDirectoryOrigin) { p -> directoryOrigin = p; pickDirectoryOrigin = false } else null, pin = directoryOrigin,
-                                            fixes = if (showsTimetable && scopedFleetAllowed) selectedFleet(fleet.report?.fresh.orEmpty()) else emptyList(),
-                                            onVehicle = { truckFocus = it }, focusedPlate = truckFocus, language = language,
-                                            initialCenter = directoryOrigin ?: places.firstNotNullOfOrNull { it.point } ?: visible.firstNotNullOfOrNull { it.point })
-                                        path?.takeIf { showsTimetable }?.let { line ->
-                                            TextButton(onClick = { open(line.sourceUrl) }) {
-                                                Text(line.attribution ?: t("站序示意", "Scheduled stop sequence"))
-                                            }
-                                        }
-                                    }
+                                    if (!wide && filtersExpanded) placeFilters()
+                                    if (map && (!wide || selectedId != null)) directoryMap()
                                     if (directoryFailed) item {
                                         Text(t("地點資料無法讀取，請更新班表。", "Couldn’t read the directory. Update the timetable."))
                                         TextButton(onClick = { update() }, enabled = !downloading) { Text(t("更新", "Update")) }
@@ -1593,8 +1648,10 @@ internal fun Services(
                                                 municipalRegion.visitDetail(row.id, listDay, stream, directoryContext.days)?.materials.orEmpty()
                                             }
                                         }
+                                        val active = selectedId == row.id
                                         ListItem(
-                                            colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surface),
+                                            colors = ListItemDefaults.colors(containerColor = if (active) MaterialTheme.colorScheme.primaryContainer
+                                                else MaterialTheme.colorScheme.surface),
                                             headlineContent = { PlaceLabel(row, row.inventory?.let(::inventoryLabel)) },
                                             supportingContent = {
                                                 Column {
@@ -1603,6 +1660,7 @@ internal fun Services(
                                                 }
                                             },
                                             modifier = Modifier.testTag("place-result-" + row.id)
+                                                .semantics { this.selected = active }
                                                 .clickable(role = Role.Button) { selectPlace(row.id) },
                                         )
                                     }
@@ -1621,18 +1679,7 @@ internal fun Services(
                                     item { directoryFallback() }
                                 }
                             }
-                            if (municipalRegion != null) regionalEditionStatus()
-                            item {
-                                var showServices by rememberSaveable(area,district) { mutableStateOf(false) }
-                                TextButton(onClick={showServices=!showServices}) {Text(t("地方清運服務","Local pickup services"))}
-                                if(showServices) for (action in edition.pickupServices(area,district)) {
-                                    TextButton(onClick={open(action.url)}) {WasteText(local(action.title))}
-                                    action.note?.let {WasteText(local(it))}
-                                }
-                            }
-                            item { TextButton(onClick = { ministryStop = null; showMinistry = true }) {
-                                Text(t("環境部路線班表", "Ministry timetables"))
-                            } }
+                            if (!wide) placeServices()
                         }
                         ServicePage.BULKY -> {
                             val guide = bulky
@@ -1712,14 +1759,51 @@ internal fun Services(
                     }
                 }
             }
-            if (wideHome && agenda?.firstOrNull()?.let { it.status == "scheduled" && it.events.isEmpty() } == true) {
-                LazyColumn(Modifier.weight(1f).fillMaxHeight().testTag("home-materials-pane"),
-                    contentPadding = PaddingValues(vertical = 20.dp)) {
-                    item { PaperPanel { homeDailySummary() } }
+            if (paired) PaneGap(layout)
+            val pane = Modifier.weight(1f).fillMaxHeight()
+            val padding = PaddingValues(vertical = 16.dp)
+            if (wideHome) LazyColumn(pane.testTag("home-materials-pane"), state = summaryList,
+                contentPadding = padding, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                val days = agenda.orEmpty()
+                if (days.firstOrNull()?.let { it.status == "scheduled" && it.events.isEmpty() } == true) {
+                    item(key = "summary") { PaperPanel { homeDailySummary() } }
+                }
+                if (days.size > 1) {
+                    item {
+                        Text(t("接下來的收運日程", "Upcoming days"), Modifier.padding(top = 8.dp).semantics { heading() },
+                            style = MaterialTheme.typography.titleLarge)
+                    }
+                    items(days.drop(1).take(5), key = { it.date }) { row ->
+                        CollectionDayRow(row, language, ::status, false) {
+                            onDestination(dateTarget(row.date, DestinationKind.AGENDA, "day"))
+                        }
+                    }
                 }
             }
-            if (wide) LazyColumn(Modifier.weight(1f).fillMaxHeight().testTag("place-detail-list"), state = selectedPlaceList) {
-                if (selectedId == null) item { Text(t("選擇地點", "Choose a place")) } else detail(selectedId)
+            if (wideAgenda) LazyColumn(pane.testTag("agenda-detail-list"), state = agendaDetails,
+                contentPadding = padding, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                activeDay?.let { day(it, detail = true) }
+            }
+            if (wide && selectedId == null) LazyColumn(pane.testTag("place-tools-list"), state = toolsList,
+                contentPadding = padding, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                if (map && municipalRegion?.hasPlaceDirectory(kind) == true) directoryMap(large = true)
+                if (municipalRegion?.hasPlaceDirectory(kind) == true) {
+                    item {
+                        Text(t("篩選", "Filters"), Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineSmall)
+                    }
+                    placeFilters()
+                    item { HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant) }
+                }
+                placeServices()
+            }
+            if (wide && selectedId != null) LazyColumn(pane.testTag("place-detail-list"), state = selectedPlaceList,
+                contentPadding = padding, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                item(key = "service-title") {
+                    TextButton(onClick = { selected = null }, modifier = Modifier.testTag("place-close-detail")) {
+                        Text(t("關閉地點詳情", "Close details"))
+                    }
+                }
+                detail(selectedId)
             }
         }
     }
@@ -1728,9 +1812,12 @@ internal fun Services(
         text = { WasteText(trackerMessage) },
         confirmButton = { TextButton(onClick = { trackerAlert = false }) { Text(t("完成", "Done")) } })
     reminder?.let { presentation ->
-        ReminderPanel(presentation, language, region, release,
-            onReviewPickup = { reminder = null; onDestination(it); update(it.area) },
-            close = { reminder = null })
+        // The panes can change before the sheet reopens. Keep its draft's saved keys independent.
+        key("pickup-reminder") {
+            ReminderPanel(presentation, language, region, release,
+                onReviewPickup = { reminder = null; onDestination(it); update(it.area) },
+                close = { reminder = null })
+        }
     }
 
 }

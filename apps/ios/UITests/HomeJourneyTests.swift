@@ -42,6 +42,53 @@ final class HomeJourneyTests: XCTestCase {
         XCTAssertTrue(locality.isHittable)
     }
 
+    func testAgendaAndGuideRetainSelectionsAfterRotation() throws {
+        let device = XCUIDevice.shared
+        let original = device.orientation
+        addTeardownBlock { XCUIDevice.shared.orientation = original == .unknown ? .portrait : original }
+        device.orientation = .landscapeLeft
+        let app = XCUIApplication()
+        app.launchArguments += ["-language", "en", "-municipality", "taipei", "-district", ""]
+        app.launch()
+        app.selectTab(.agenda)
+        let date = DateFormatter()
+        date.locale = Locale(identifier: "en_US_POSIX")
+        date.timeZone = TimeZone(identifier: "Asia/Taipei")
+        date.dateFormat = "yyyy-MM-dd"
+        let tomorrow = date.string(from: Date.now.addingTimeInterval(86_400))
+        let day = app.buttons["agenda-date-" + tomorrow]
+        try XCTSkipUnless(app.frame.width >= 800, "Requires a wide landscape window.")
+        app.revealInLeadingList(day)
+        XCTAssertTrue(day.isHittable)
+        day.tap()
+        let stops = app.buttons["agenda-find-stops-" + tomorrow]
+        XCTAssertTrue(stops.waitForExistence(timeout: 8))
+        XCTAssertTrue(day.isSelected)
+        XCTAssertGreaterThan(stops.frame.minX, day.frame.maxX)
+        device.orientation = .portrait
+        XCTAssertTrue(stops.waitForExistence(timeout: 8))
+
+        device.orientation = .landscapeLeft
+        app.selectTab(.sorting)
+        let search = app.textFields["sorting-query"]
+        let example = app.buttons["Bamboo shoot husk"]
+        XCTAssertTrue(example.waitForExistence(timeout: 10))
+        XCTAssertGreaterThan(example.frame.minX, search.frame.maxX)
+        example.tap()
+        let result = app.buttons["sorting-result-bamboo-shoot-husk"]
+        XCTAssertTrue(result.waitForExistence(timeout: 10))
+        result.tap()
+        XCTAssertTrue(app.buttons["share-item-guidance"].waitForExistence(timeout: 10))
+        XCTAssertTrue(result.isSelected)
+        device.orientation = .portrait
+        XCTAssertTrue(app.buttons["share-item-guidance"].waitForExistence(timeout: 10))
+        device.orientation = .landscapeLeft
+        XCTAssertTrue(result.waitForExistence(timeout: 8))
+        XCTAssertEqual(search.value as? String, "Bamboo shoot husk")
+        XCTAssertTrue(result.isSelected)
+        XCTAssertTrue(app.buttons["share-item-guidance"].exists)
+    }
+
     func testColdLaunchOpensHomeAndReturnsFromEveryPrimaryTab() {
         let app = XCUIApplication()
         app.launchArguments += ["-language", "en", "-municipality", "taipei", "-district", "",

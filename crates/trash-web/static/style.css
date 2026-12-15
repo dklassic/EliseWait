@@ -15,7 +15,7 @@
     sans-serif;
   color: var(--ink);
   background: var(--paper);
-  font-size: 16px;
+  font-size: 100%;
 }
 * {
   box-sizing: border-box;
@@ -62,7 +62,7 @@ a {
   text-underline-offset: 3px;
 }
 .wrap {
-  width: min(1240px, calc(100% - 9vw));
+  width: min(1440px, calc(100% - 9vw));
   margin: auto;
 }
 header {
@@ -194,6 +194,7 @@ header {
   padding: 10px;
 }
 main.wrap {
+  container: workspace / inline-size;
   padding: 24px 0 48px;
   flex: 1 0 auto;
   margin-block: 0;
@@ -667,7 +668,7 @@ section[hidden] {
   }
 }
 
-/* The tracker keeps the map above its optional text inventories. */
+/* Map, timetable and vehicle reports */
 .tracker-heading,
 .tracker-status,
 .tracker-key,
@@ -879,7 +880,7 @@ section[hidden] {
 #map-feedback:not(:empty) {
   margin: 10px 0;
 }
-.tracker-frame ~ #place-panel {
+.place-map-pane + #place-panel {
   margin-top: 12px;
 }
 @media (max-width: 760px) {
@@ -943,7 +944,7 @@ section[hidden] {
 #home-offline { padding: .75rem 1rem; background: #fff0cf; }
 .home-overview { display: grid; grid-template-columns: minmax(0, 1fr); }
 .home-overview > :nth-child(2) { border-top: 1px solid var(--line); }
-@media (min-width: 48rem) {
+@container workspace (min-width: 42rem) {
   .home-overview:has(.home-nearby) { grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); }
   .home-overview > :nth-child(2) { border-inline-start: 1px solid var(--line); border-top: 0; }
 }
@@ -1089,10 +1090,13 @@ section[hidden] {
 .visit-area { color: var(--muted); font-size: .9rem; }
 .visit-options .stop-materials { display: flex; flex-wrap: wrap; gap: .25rem .6rem; font-size: .88rem; }
 #places:has(#place-controls) #place-panel { padding: 0; border: 0; background: transparent; }
-@media (min-width: 52rem) {
+@container workspace (min-width: 42rem) {
   #place-tools { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: end; }
   .place-search { flex: 1 1 24rem; min-width: min(100%, 20rem); }
   .place-options:has([open]), #service-note:not(:empty), #date-error:not(:empty) { flex-basis: 100%; }
+}
+#listing { container-type: inline-size; }
+@container (min-width: 34rem) {
   .visit-options summary { grid-template-columns: minmax(8rem, auto) minmax(0, 1fr) auto; align-items: center; gap: .25rem .8rem; }
   .visit-options .stop-materials { grid-column: 2 / -1; }
 }
@@ -1382,7 +1386,12 @@ section[hidden] {
   font-size: .875rem;
   line-height: 1.5;
 }
-.source-dates > span { white-space: nowrap; }
+.source-dates > span { overflow-wrap: anywhere; }
+@container workspace (width < 42rem) {
+  .guide-browser .cards { grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); }
+  .guide-browser .item-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); }
+  .hero h1 { font-size: clamp(1.5rem, 6vw, 2.4rem); }
+}
 #source-directory { margin: 24px 0; }
 #source-directory > p { margin: 10px 0; }
 .source-records {
@@ -1519,7 +1528,7 @@ section[hidden] {
 .home-setup .button { width: min(100%, 22rem); justify-content: center; }
 .home-setup { border-block: 1px solid var(--line); padding-block: 1rem .5rem; }
 .detail .actions { margin-block: .6rem 1rem; }
-.detail .actions > a.primary { justify-content: center; }
+.detail .actions > a.primary { justify-content: center; max-width: 100%; white-space: normal; }
 @media (max-width: 35rem) {
   .detail .actions > a.primary { width: 100%; }
   .detail .catalog-instructions { font-size: .97rem; line-height: 1.45; }
@@ -1531,7 +1540,7 @@ section[hidden] {
 .home-agenda summary { width: fit-content; cursor: pointer; color: var(--green); }
 @media (max-width: 760px) {
   .detail { padding: 16px; }
-  #guide:has(#answer article) .block { margin-top: 18px; }
+  #guide:has(#answer article) .guide-browser .block { margin-top: 18px; }
 }
 
 /* Shared by category labels, municipal instructions, timetables and filters. */
@@ -1558,3 +1567,158 @@ section[hidden] {
 
 .home-service[data-waste-type] strong { color: var(--waste-ink); }
 .home-service[data-waste-type] .symbol { color: var(--waste-ink); background: var(--waste-surface); }
+
+.guide-reading { overflow-wrap: anywhere; }
+.guide-reading .row { flex-wrap: wrap; }
+
+/* Wide windows keep the current task beside the items it applies to. */
+#pilot-routes:empty { display: none; }
+#place-map { container-type: size; }
+#place-map .leaflet-popup-content {
+  max-width: calc(100cqi - 4rem);
+  max-height: calc(100cqb - 4rem);
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+#listing .section-line { flex-wrap: wrap; gap: .4rem; }
+#listing .place-row { overflow-wrap: anywhere; }
+#listing .actions > * { min-height: 44px; }
+#listing .visit-area:empty { display: none; }
+.wrap {
+  --pane-gap: clamp(1rem, 2vw, 2rem);
+  --map-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  --reading-columns: minmax(0, .84fr) minmax(0, 1.16fr);
+}
+@container workspace (min-width: 42rem) {
+  #guide:not([hidden]), .place-workspace:has(#place-map:not([hidden])):has(#listing) {
+    display: grid;
+    align-items: start;
+    gap: var(--pane-gap);
+    grid-template-columns: var(--reading-columns);
+    min-width: 0;
+  }
+  .guide-browser {
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: .75rem;
+    max-height: calc(100dvh - 1.5rem);
+  }
+  .guide-browser > .block {
+    overflow: auto;
+    padding: .4rem;
+    margin: .65rem 0 0;
+  }
+  .guide-browser .hero { padding: 1rem; }
+  .guide-browser .hero h1 { font-size: 1.6rem; }
+  .guide-browser .hero form { margin-top: .8rem; }
+  .guide-browser .section-line { flex-wrap: wrap; gap: .4rem; margin-bottom: .6rem; }
+  .guide-browser h2 { font-size: 1.3rem; }
+  .guide-browser .cards, .guide-browser .item-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: .5rem;
+  }
+  .guide-browser :is(.tile, .item) { padding: .7rem .8rem; font-size: 1rem; }
+  .guide-browser .tile strong { font-size: 1rem; }
+  .guide-browser .item[aria-current] {
+    background: #e4ecd9;
+    border-color: var(--green);
+    box-shadow: inset 3px 0 var(--green);
+  }
+  #guide .guide-reading > #answer:empty + #sort-steps { margin-top: 0; }
+  .place-workspace:has(#place-map:not([hidden])):has(#listing) {
+    grid-template-columns: var(--map-columns);
+  }
+  .place-map-pane:has(#place-map:not([hidden])) {
+    position: sticky;
+    top: .75rem;
+    max-height: calc(100dvh - 1.5rem);
+    overflow: auto;
+  }
+  .place-map-pane .map { height: clamp(18rem, 53dvh, 42rem); }
+  .place-map-pane .map:not(.truck-map) { margin-top: 0; }
+  .place-map-pane:has(#place-map) + #place-panel { margin-top: 0; }
+  #places:has(#stop-list-details[open]) #show-list, #show-bin-list,
+  .place-workspace #listing [data-map] { display: none; }
+  #place-tools:has(#locate) { margin-bottom: .75rem; }
+  #place-tools .place-options:has([open]) { max-width: 100%; }
+  .guide-browser .item small { overflow-wrap: anywhere; }
+  #guide .guide-reading > #answer { margin-top: 0; }
+  .place-workspace #listing .place-row:has(.visit-options[open]) {
+    background: #f1f5e9;
+    box-shadow: 0 0 0 .4rem #f1f5e9;
+  }
+}
+
+.home-upcoming { display: none; }
+@container workspace (min-width: 42rem) {
+  .home-upcoming { display: block; margin-top: 1rem; }
+  .home-upcoming h3 { font-size: 1rem; margin-bottom: .35rem; }
+  .home-upcoming a {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: .5rem;
+    padding-block: .5rem;
+    min-height: 44px;
+    border-top: 1px solid var(--line);
+    font-size: .9rem;
+    text-decoration: none;
+  }
+  .home-upcoming time { font-weight: 650; text-decoration: underline; }
+  .home-upcoming span { display: flex; flex-wrap: wrap; gap: .25rem; }
+}
+
+/* A vertical hinge can sit off-center. Use the reported edges of the two
+   segments, allowing a gutter beside each edge and for nested panel padding. */
+@media (horizontal-viewport-segments: 2) and (min-width: 44rem) {
+  .wrap {
+    width: calc(100% - 2rem);
+    --segment: calc(env(viewport-segment-right 0 0) - 2rem);
+    --pane-gap: calc(env(viewport-segment-left 1 0) - env(viewport-segment-right 0 0) + 2rem);
+    --map-columns: minmax(0, var(--segment)) minmax(0, 1fr);
+    --reading-columns: var(--map-columns);
+  }
+  .bar { flex-wrap: wrap; padding-top: .5rem; gap: .4rem; }
+  .bar nav { order: 3; width: 100%; justify-content: space-around; gap: 0; }
+  .bar nav a { min-height: 44px; }
+  .bar nav a:nth-child(2) { margin-right: var(--pane-gap); }
+  #place-types, #place-types:has(#switch-mode), #home-services, footer .wrap,
+  #schedule-page :is(.agenda-days, .schedule-heading, .agenda-controls), .place-search:has(#date, #locate) {
+    display: grid;
+    grid-template-columns: var(--map-columns);
+    column-gap: var(--pane-gap);
+  }
+  #schedule-page .agenda-month-jumps { flex-wrap: wrap; }
+  #schedule-page .agenda-month h2 { position: static; }
+  .place-workspace ~ .source-line { max-width: calc(var(--segment) - 1.5rem); }
+  #place-tools { display: block; }
+  #place-tools .place-search > button { justify-self: end; }
+  #place-tools .place-options { justify-content: space-between; }
+  .place-guidance, .pickup-preview header, #service-note, #place-filters .filters {
+    max-width: var(--segment);
+    overflow-wrap: anywhere;
+  }
+  #place-panel:has(.place-workspace), .home-point-picker:has(#home-point-map:not([hidden])),
+  .home-board .home-nearby:has(.nearby-options) {
+    padding-inline: 1rem;
+    --map-columns: minmax(0, calc(var(--segment) - 1rem - 1px)) minmax(0, 1fr);
+    --reading-columns: var(--map-columns);
+  }
+  .home-overview:has(.home-nearby) {
+    grid-template-columns: var(--map-columns);
+    gap: var(--pane-gap);
+  }
+  .home-mast-actions { display: grid; grid-template-columns: minmax(0, calc(var(--segment) - 2rem)) minmax(0, 1fr); column-gap: var(--pane-gap); }
+  #home-page #home-nearby-results:has(.nearby-options) {
+    display: grid;
+    align-items: start;
+    grid-template-columns: var(--map-columns);
+    column-gap: var(--pane-gap);
+  }
+  #home-page .nearby-options, #home-page .nearby-filters { display: grid; gap: .75rem; }
+  #home-page .nearby-options { position: sticky; top: .5rem; }
+  #home-page .nearby-filters { position: static; }
+  #home-page .nearby-filters select { min-width: 0; width: 100%; }
+  #home-page [data-visits] > .nearby-visits { display: block; }
+}

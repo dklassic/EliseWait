@@ -38,6 +38,7 @@ let generation = 0,
   geo = null;
 function stopPlaces() {
   generation++;
+  active?.mapLayout?.disconnect();
   active = null;
   gps.pause();
   clearInterval(clockTimer);
@@ -85,6 +86,7 @@ function panelShell(p) {
   const title = p.routeId ? t(`路線 ${p.routeId} 垃圾車`, `Truck route ${p.routeId}`) : hasMap ? t("垃圾車地圖", "Truck map") : t("垃圾車查詢", "Truck tracker");
   return `<div id="place-controls"></div><div class="tracker-heading"><div><h2 id="map-title">${esc(title)}</h2>${p.routeId ? `<a data-all-truck-routes href="${esc(route("trucks", {area:area.id, district:"", date:p.date, stream:p.stream}))}">${t("查看全市路線", "See all city routes")}</a>` : ""}</div>
       <div class="actions"><button id="show-list" hidden></button>${hasMap ? `<button id="map-locate">${icon("locate")} ${t("我的位置", "My location")}</button>` : ""}</div></div>
+      <div class="place-workspace"><div class="place-map-pane">
       <section class="tracker-frame" aria-label="${title}">
         <div id="live-box" class="tracker-status"></div>
         ${
@@ -97,7 +99,7 @@ function panelShell(p) {
             : ""
         }
       </section><section id="route-info"></section><p class="meta" id="map-feedback" role="status"></p>
-      ${placePanel}<div id="vehicle-reports"></div><div id="pickup-services">${pickupServices(p.guide, area, p.district)}</div>`;
+      </div>${placePanel}</div><div id="vehicle-reports"></div><div id="pickup-services">${pickupServices(p.guide, area, p.district)}</div>`;
 }
 function observationTime(row) {
   return new Intl.DateTimeFormat(state.lang, {
@@ -382,9 +384,10 @@ async function loadMode(p, id = generation) {
         ${p.isBins ? "" : `<h2 class="visually-hidden">${t(...names[p.mode])}</h2>`}
         ${snap.coverage ? `<p class="coverage">${esc(local(snap.coverage))}</p>` : ""}
         ${someDistrictsMissing ? `<p class="meta" data-missing-district>${t("部分班次未列行政區；選擇「全部行政區」可查詢所有地址。", "Some visits have no confirmed district. Choose All districts to search every address.")}</p>` : ""}
-        ${showBinMap ? `<p class="meta" id="geo-status" role="status"></p><div id="place-map" class="map" aria-label="${p.isClothing ? t("舊衣回收箱地圖", "Clothing recycling bin map") : t("垃圾桶地圖", "Bin map")}"></div><p class="meta">${p.isClothing ? t("使用定位或點選地圖，依直線距離排序。", "Use your location or select a map point to sort by straight-line distance.") : t("點地圖可依距離排序。開放時間待確認。", "Tap the map to sort by distance. Opening hours unverified.")}</p>` : ""}
+        ${showBinMap ? `<div class="place-workspace"><div class="place-map-pane"><p class="meta" id="geo-status" role="status"></p><div id="place-map" class="map" aria-label="${p.isClothing ? t("舊衣回收箱地圖", "Clothing recycling bin map") : t("垃圾桶地圖", "Bin map")}"></div><p class="meta">${p.isClothing ? t("使用定位或點選地圖，依直線距離排序。", "Use your location or select a map point to sort by straight-line distance.") : t("點地圖可依距離排序。開放時間待確認。", "Tap the map to sort by distance. Opening hours unverified.")}</p></div>` : ""}
         <div id="pilot-routes"></div>
         ${p.isBins ? '<div id="listing"></div>' : `<details class="tracker-details" id="stop-list-details"><summary><span>${p.mode === "stops" ? t("站點班表", "Stop timetable") : t("收受點清單", "Drop-off list")}</span><small id="stop-count"></small></summary><div class="details-body" id="listing"></div></details>`}
+        ${showBinMap ? "</div>" : ""}
         <p id="reminder-state" class="meta" role="status"></p>
         <p class="source-line">${esc(snap.publisher)} · <a href="${url(snap.catalog)}">${esc(snap.title)}</a> · <a href="${url(snap.license_url)}">${esc(snap.license)}</a>${sourceDates(snap.catalog)}</p>
         ${otherSources.length ? `<details><summary>${t("其他查核來源", "Supporting sources")}</summary><ul>${otherSources.map(a => `<li>${a}</li>`).join("")}</ul></details>` : ""}`;
@@ -412,7 +415,12 @@ async function loadMode(p, id = generation) {
       $("district").disabled = true;
       $("district").firstElementChild.textContent = t("全市班表（未列行政區）", "Citywide timetable (districts unlisted)");
     }
-    if (!p.isBins) $("stop-list-details").open = p.draft?.list ?? Boolean(p.routeId || !map || !snap.records.some(coordinates));
+    if (!p.isBins) {
+      const list = $("stop-list-details");
+      const initial = Boolean(p.routeId || !map || !snap.records.some(coordinates));
+      const paired = getComputedStyle(list.closest(".place-workspace")).display === "grid";
+      list.open = p.draft?.list ?? (initial || paired);
+    }
     $("district").onchange = (e) => {
       p.district = e.target.value;
       if (!p.isBins) {
@@ -469,6 +477,24 @@ async function loadMode(p, id = generation) {
         updateList();
       };
     if (showBinMap) initMap(p);
+    if (map) {
+      // The map can resize when the timetable loads, text grows or a hinge moves.
+      const pane = $("place-map");
+      const workspace = pane.closest(".place-workspace");
+      const paired = () => getComputedStyle(workspace).display === "grid";
+      let wasPaired = paired();
+      map.invalidateSize({animate: false});
+      p.mapLayout?.disconnect();
+      p.mapLayout = new ResizeObserver(() => {
+        if (active !== p) return;
+        const split = paired();
+        // Unfold to reveal results. Folding must not close an active stop.
+        if (split && !wasPaired && !p.isBins) $("stop-list-details").open = true;
+        wasPaired = split;
+        map.invalidateSize({animate: false});
+      });
+      p.mapLayout.observe(pane);
+    }
     const draft = p.draft;
     updateList(!draft?.center);
     if (draft) {
@@ -672,6 +698,11 @@ function drawMarkers(rows) {
       .bindTooltip(t("距離起點", "Distance origin"))
       .addTo(layer);
 }
+function locateRow(row) {
+  if (!map || !row.id || !coordinates(row)) return "";
+  return `<button data-map-place="${esc(row.id)}">${icon("pin")} ${t("在地圖上顯示", "Show on map")}</button>`;
+}
+
 function visitRow(p, r, dist, saved, expanded) {
   const time = [r.time, r.end_time].filter(Boolean).join("–");
   const location = [r.district, r.village, dist !== null && (dist >= 1000 ? (dist / 1000).toFixed(1) + " km" : dist + " m")].filter(Boolean);
@@ -689,7 +720,7 @@ function visitRow(p, r, dist, saved, expanded) {
       <p>${wasteText(r.route)} ${esc(r.run || "")}</p>
       ${r.house_reference ? `<p>${esc(houseReferenceNote(r))}</p>` : ""}
       ${r.note ? `<p>${wasteText(r.note)}</p>` : ""}
-      <div class="actions">${stopActions(p, r, saved)}${walkLink(r, p.area.name_zh)}</div>
+      <div class="actions">${stopActions(p, r, saved)}${locateRow(r)}${walkLink(r, p.area.name_zh)}</div>
       <small data-alert-feedback role="status"></small>${stopEvidence(r)}
     </details></article>`;
 }
@@ -699,7 +730,7 @@ function rememberVisitFocus() {
   const row = focused.closest(".visit-options");
   if (!row) return;
   const index = [...$("listing").querySelectorAll(".visit-options")].indexOf(row);
-  const selector = ["summary", "[data-save]", "[data-route]", "[data-remind]", "[data-track-pickup]", 'a[href*="maps/dir"]'].find(s => focused.matches(s));
+  const selector = ["summary", "[data-save]", "[data-route]", "[data-map-place]", "[data-remind]", "[data-track-pickup]", 'a[href*="maps/dir"]'].find(s => focused.matches(s));
   return () => {
     const rows = [...$("listing").querySelectorAll(".visit-options")];
     const same = rows.find(el => el.dataset.visitId === row.dataset.visitId);
@@ -860,7 +891,7 @@ function updateList(fit = true) {
             : `${t(...names[r.kind])} · ${esc(r.operator)}`;
         return (
           `<article class="place-row"><div><strong>${wasteText(r.addr)}</strong><p>${esc(r.district)} ${r.village ? esc(r.village) : ""}${dist !== null ? " · " + (dist >= 1000 ? (dist / 1000).toFixed(1) + " km" : dist + " m") : ""}</p><p>${note}${timetableQualifier(r) ? " · " + esc(timetableQualifier(r)) : ""}</p>${r.house_reference ? `<p>${esc(houseReferenceNote(r))}</p>` : ""}${r.note && r.kind !== "timed_facility" ? `<p>${wasteText(r.note)}</p>` : ""}</div><div class="actions">` +
-          (p.mode === "facilities" ? facilityLink(p, r) : "") + walkLink(r, p.area.name_zh) +
+          (p.mode === "facilities" ? facilityLink(p, r) : "") + locateRow(r) + walkLink(r, p.area.name_zh) +
           "</div></article>"
         );
       })
@@ -906,9 +937,27 @@ function clickPlace(e, p) {
   if (d.page) {
     p.page += Number(d.page);
     updateList(p.isBins);
-    $(p.isBins ? "place-map" : "stop-list-details")?.scrollIntoView({
-      block: "nearest",
-    });
+    const target = $(p.isBins ? "listing" : "stop-list-details");
+    target.scrollIntoView({block: "start"});
+    const focus = target.querySelector("summary") || target.querySelector("h3");
+    if (focus) {
+      if (focus.tagName === "H3") focus.tabIndex = -1;
+      focus.focus({preventScroll: true});
+    }
+  }
+  if (d.mapPlace && map) {
+    if (p.isBins) {
+      const bin = layer.getLayers().find(marker => String(marker.options.binId) === d.mapPlace);
+      if (bin) {
+        map.setView(bin.getLatLng(), Math.max(map.getZoom(), 16), {animate: false});
+        bin.openPopup();
+      }
+    } else {
+      p.userMoved = true;
+      p.stops?.locate(d.mapPlace);
+    }
+    $("place-map").focus({preventScroll: true});
+    $("place-map").scrollIntoView({block: "nearest"});
   }
   if (d.mapBin) {
     p.clothingMarkers?.open(d.mapBin);

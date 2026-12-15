@@ -60,18 +60,22 @@ pub fn mount() {
                 <div id="bulky-page" hidden></div>
                 <div id="schedule-page" hidden></div>
                 <div id="guide" hidden>
-                    <section class="hero">
-                        <h1 id="guide-title"></h1>
-                        <form id="search-form" role="search">
-                            <span data-icon="search"></span>
-                            <input id="query" autocomplete="off" maxlength="120" type="search" disabled=true/>
-                            <button class="submit" id="submit" type="submit"></button>
-                        </form>
-                    </section>
-                    <section id="matches" class="block" aria-live="polite"></section>
-                    <section id="answer" class="block"></section>
-                    <section id="sort-steps" class="block" aria-labelledby="sort-question"></section>
-                    <section id="browse" class="block"></section>
+                    <div class="guide-browser">
+                        <section class="hero">
+                            <h1 id="guide-title"></h1>
+                            <form id="search-form" role="search">
+                                <span data-icon="search"></span>
+                                <input id="query" autocomplete="off" maxlength="120" type="search" disabled=true/>
+                                <button class="submit" id="submit" type="submit"></button>
+                            </form>
+                        </section>
+                        <section id="matches" class="block" aria-live="polite"></section>
+                        <section id="browse" class="block"></section>
+                    </div>
+                    <div class="guide-reading">
+                        <section id="answer" class="block"></section>
+                        <section id="sort-steps" class="block" aria-labelledby="sort-question"></section>
+                    </div>
                 </div>
                 <div id="place-finder" hidden>
                     <h1 id="place-title"></h1>

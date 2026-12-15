@@ -77,7 +77,6 @@ private struct EliseWaitRoot: View {
     @State private var guidance: ItemGuidance?
     @State private var resolvedGuidanceKey: [String] = []
     @State private var failed = false
-    @State private var columnVisibility: NavigationSplitViewVisibility = .all
     @Environment(\.dynamicTypeSize) private var textSize
     @FocusState private var searchFocused: Bool
 
@@ -149,7 +148,7 @@ private struct EliseWaitRoot: View {
                 views[.sorting] = nil
                 linkedItemDate = nil
             }
-            searchFocused = false
+            if selected != nil { searchFocused = false }
         }
     }
 
@@ -247,25 +246,51 @@ private struct EliseWaitRoot: View {
         .disabled(edition == nil)
     }
 
-    @ViewBuilder private var sortingNavigation: some View {
-        if textSize >= .accessibility3 {
-            let path = Binding(get: { item.map { [$0] } ?? [] }, set: { selectItem($0.last) })
+    private var sortingNavigation: some View {
+        let path = Binding(get: { item.map { [$0] } ?? [] }, set: { selectItem($0.last) })
+        return ReadingPanes {
+            NavigationStack { sortingList(paired: true).navigationBarTitleDisplayMode(.inline) }
+        } detail: {
             NavigationStack(path: path) {
-                sortingList(selection: nil)
-                    .navigationDestination(for: String.self) { _ in selectedItem }
+                guideExplorer
+                    .navigationDestination(for: String.self) { _ in selectedItem(paired: true) }
             }
-        } else {
-            NavigationSplitView(columnVisibility: $columnVisibility) {
-                sortingList(selection: Binding(get: { item }, set: selectItem))
-            } detail: {
-                selectedItem
+        } compact: {
+            NavigationStack(path: path) {
+                sortingList(paired: false)
+                    .navigationDestination(for: String.self) { _ in selectedItem(paired: false) }
             }
-            .navigationSplitViewStyle(.balanced)
         }
     }
 
-    private func sortingList(selection: Binding<String?>?) -> some View {
-        List(selection: selection) {
+    private var guideExplorer: some View {
+        List {
+            if let edition {
+                Section(wording("試試搜尋", "Try a search")) { searchExamples }
+                Section(wording("依特徵判斷", "Sort by item type")) {
+                    guideChoices(edition.guideChoices(area: area))
+                }
+                if let city = edition.municipalities().first(where: { $0.id == area }) {
+                    external(city.guidanceUrl, wording("縣市官方分類查詢", "Municipal sorting directory"))
+                }
+            }
+        }
+        .navigationTitle(wording("瀏覽分類", "Browse the guide"))
+        .navigationBarTitleDisplayMode(.inline)
+        .listSectionSpacing(.compact)
+        .contentMargins(.top, 8, for: .scrollContent)
+        .scrollContentBackground(.hidden)
+        .background(EliseAppearance.paper)
+    }
+
+    @ViewBuilder private var searchExamples: some View {
+        exampleSearch(wording("寶特瓶", "PET bottle"), icon: "waterbottle")
+        exampleSearch(wording("筍殼", "Bamboo shoot husk"), icon: "leaf")
+        exampleSearch(wording("沙發", "Sofa"), icon: "sofa")
+    }
+
+    private func sortingList(paired: Bool) -> some View {
+        List {
             if failed {
                 ContentUnavailableView(wording("無法開啟分類資料", "Sorting guide unavailable"),
                                        systemImage: "exclamationmark.triangle",
@@ -278,7 +303,9 @@ private struct EliseWaitRoot: View {
                             .font(.title3.weight(.semibold))
                             .foregroundStyle(.tint)
                             .accessibilityHidden(true)
-                        TextField(wording("搜尋物品", "Search items"), text: $query)
+                        let searchTitle = wording("搜尋物品", "Search items")
+                        TextField(textSize.isAccessibilitySize ? wording("搜尋", "Search") : searchTitle, text: $query)
+                            .accessibilityLabel(searchTitle)
                             .focused($searchFocused)
                             .submitLabel(.search)
                             .onSubmit { searchFocused = false }
@@ -306,7 +333,7 @@ private struct EliseWaitRoot: View {
                 }
 
                 if query.isEmpty {
-                    Section(wording("瀏覽分類", "Browse the guide")) {
+                    Section(paired ? wording("依收運類別", "By collection type") : wording("瀏覽分類", "Browse the guide")) {
                         MaterialRowLayout(spacing: 8, rowSpacing: 6) {
                             let options = [WasteOption("all", wording("全部物品", "All items") + " (\(catalog?.total ?? 0))")]
                                 + (catalog?.counts ?? []).map { count in
@@ -319,7 +346,7 @@ private struct EliseWaitRoot: View {
                             }
                         }
                         .listRowBackground(EliseAppearance.surface)
-                        if let city = edition.municipalities().first(where: { $0.id == area }) {
+                        if !paired, let city = edition.municipalities().first(where: { $0.id == area }) {
                             external(city.guidanceUrl, wording("縣市官方分類查詢", "Municipal sorting directory"))
                         }
                         WastePicker(title: wording("類別", "Category"), options: [
@@ -327,36 +354,28 @@ private struct EliseWaitRoot: View {
                         ] + (catalog?.tags ?? []).map { WasteOption($0.id, local($0.label)) }, selection: $tag)
                         ForEach(catalog?.choices ?? [], id: \.self) { id in
                             if let choice = edition.guideChoices(area: area).first(where: { $0.id == id }) {
-                                Button { guideStep = id; guideExpanded = true } label: { WasteText(local(choice.label)) }
+                                Button {
+                                    guideStep = id
+                                    guideExpanded = true
+                                    if paired { selectItem(nil) }
+                                } label: { WasteText(local(choice.label)) }
                             }
                         }
                     }
                 }
                 if catalog?.clothing == true { clothingButton }
                 if let lookup = catalog?.lookupUrl { external(lookup, wording("竹縣回收凍好查（LINE）", "Hsinchu County item lookup on LINE")) }
-                Section {
-                    guideToggle
-                    if guideExpanded || catalog?.needsGuide == true { guideChoices(edition.guideChoices(area: area)) }
+                if !paired {
+                    Section {
+                        guideToggle
+                        if guideExpanded || catalog?.needsGuide == true { guideChoices(edition.guideChoices(area: area)) }
+                    }
                 }
                 if !hits.isEmpty {
                     Section(query.isEmpty ? wording("分類物品", "Items in this category")
                                           : wording("搜尋結果", "Search results")) {
                         ForEach(hits, id: \.item.id) { hit in
-                            NavigationLink(value: hit.item.id) {
-                                VStack(alignment: .leading, spacing: 4) {
-                                    WasteText(local(hit.item.name)).font(.body.weight(.medium))
-                                    if hit.chooseCondition { Text(wording("選擇材質或狀況", "Choose condition or material")) }
-                                    else if let status = hit.officialStatus {
-                                        Text(publishedStatus(status, language: language) + (hit.officialCategory.map { " · " + local($0) } ?? "")).font(.caption)
-                                    } else if !hit.streams.isEmpty { MaterialChips(streams: hit.streams, label: disposal).font(.caption) }
-                                    if hit.suggestion {
-                                        Text(wording("相似品名", "Suggestion"))
-                                            .font(.subheadline).foregroundStyle(.secondary)
-                                    }
-                                }
-                                .frame(minHeight: 40, alignment: .leading)
-                            }
-                            .accessibilityIdentifier("sorting-result-" + hit.item.id)
+                            sortingResult(hit, paired: paired)
                         }
                         if !query.isEmpty && !moreMatches && (catalog?.rows.count ?? 0) > hits.count {
                             Button(wording("更多結果", "More matches")) { moreMatches = true }
@@ -365,11 +384,9 @@ private struct EliseWaitRoot: View {
                 } else if !query.isEmpty {
                     ContentUnavailableView(wording("查無此物品", "No matching item"), systemImage: "magnifyingglass",
                         description: Text(wording("試試較短的品名或其他拼法。", "Try a shorter name or another spelling.")))
-                } else if tag.isEmpty && !guideExpanded {
+                } else if !paired && tag.isEmpty && !guideExpanded {
                     Section(wording("試試搜尋", "Try a search")) {
-                        exampleSearch(wording("寶特瓶", "PET bottle"), icon: "waterbottle")
-                        exampleSearch(wording("筍殼", "Bamboo shoot husk"), icon: "leaf")
-                        exampleSearch(wording("沙發", "Sofa"), icon: "sofa")
+                        searchExamples
                     }
                 }
             } else {
@@ -380,7 +397,37 @@ private struct EliseWaitRoot: View {
         .scrollContentBackground(.hidden)
         .background(EliseAppearance.paper)
         .scrollDismissesKeyboard(.interactively)
+        .contentMargins(.top, paired ? 8 : nil, for: .scrollContent)
         .navigationTitle(wording("垃圾分類指南", "Sorting guide"))
+        .onChange(of: [query, tag, streamCategory]) { _, _ in
+            if paired, item != nil { selectItem(nil) }
+        }
+    }
+
+    @ViewBuilder private func sortingResult(_ hit: CatalogRow, paired: Bool) -> some View {
+        let label = VStack(alignment: .leading, spacing: 4) {
+            WasteText(local(hit.item.name)).font(.body.weight(.medium))
+            if hit.chooseCondition { Text(wording("選擇材質或狀況", "Choose condition or material")) }
+            else if let status = hit.officialStatus {
+                Text(publishedStatus(status, language: language) + (hit.officialCategory.map { " · " + local($0) } ?? "")).font(.caption)
+            } else if !hit.streams.isEmpty { MaterialChips(streams: hit.streams, label: disposal).font(.caption) }
+            if hit.suggestion {
+                Text(wording("相似品名", "Suggestion"))
+                    .font(.subheadline).foregroundStyle(.secondary)
+            }
+        }
+        .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+        .contentShape(Rectangle())
+        if paired {
+            Button { selectItem(hit.item.id) } label: { label }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("sorting-result-" + hit.item.id)
+                .accessibilityAddTraits(item == hit.item.id ? .isSelected : [])
+                .listRowBackground(item == hit.item.id ? EliseAppearance.tintedSurface : EliseAppearance.surface)
+        } else {
+            NavigationLink(value: hit.item.id) { label }
+                .accessibilityIdentifier("sorting-result-" + hit.item.id)
+        }
     }
 
     private func exampleSearch(_ term: String, icon: String) -> some View {
@@ -435,14 +482,14 @@ private struct EliseWaitRoot: View {
         .accessibilityIdentifier(inDetail ? "sorting-detail-municipality" : "sorting-municipality")
     }
 
-    @ViewBuilder private var selectedItem: some View {
+    @ViewBuilder private func selectedItem(paired: Bool) -> some View {
         if item == nil {
             ContentUnavailableView(wording("選擇物品", "Choose an item"), systemImage: "magnifyingglass",
                 description: Text(wording("搜尋物品，查看所在地的分類與收運方式。",
                                           "Search for an item to see how it is collected in your municipality.")))
         } else if resolvedGuidanceKey == guidanceKey {
             if let guidance {
-                details(guidance)
+                details(guidance, paired: paired)
             } else {
                 ContentUnavailableView {
                     Label(wording("查無此物品", "No matching item"), systemImage: "magnifyingglass")
@@ -748,7 +795,7 @@ private struct EliseWaitRoot: View {
         }
     }
 
-    private func details(_ detail: ItemGuidance) -> some View {
+    private func details(_ detail: ItemGuidance, paired: Bool) -> some View {
         let itemTitle = local(detail.item.name)
         let hasMaterial = WasteRun.parse(itemTitle).contains { $0.kind != nil }
         return List {
@@ -757,7 +804,7 @@ private struct EliseWaitRoot: View {
             } else if textSize.isAccessibilitySize {
                 ItemDetailHeading(title: itemTitle)
             }
-            if let edition { municipalityPicker(edition, inDetail: true) }
+            if !paired, let edition { municipalityPicker(edition, inDetail: true) }
             if let linkedItemDate { Text(wording("指引日期", "Guidance date") + " · " + linkedItemDate) }
             WasteText(language == "en" ? detail.item.name.zh : detail.item.name.en).font(.subheadline).foregroundStyle(.secondary)
             let support = edition?.itemSupport(area: area, district: district, item: detail.item.id)
@@ -781,6 +828,7 @@ private struct EliseWaitRoot: View {
             }
         }
         .listStyle(.insetGrouped)
+        .contentMargins(.top, paired ? 8 : nil, for: .scrollContent)
         .navigationTitle(textSize.isAccessibilitySize || hasMaterial ? "" : itemTitle)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {

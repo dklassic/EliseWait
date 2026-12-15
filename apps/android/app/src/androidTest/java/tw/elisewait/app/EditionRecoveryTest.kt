@@ -101,7 +101,7 @@ private fun capturePublicShare(instrumentation: Instrumentation, share: () -> Un
     }
 }
 
-private fun sorting(app: Context): ByteArray {
+internal fun sorting(app: Context): ByteArray {
     val assets = app.assets
     fun data(path: String) = assets.open("sorting/$path").bufferedReader().use { JSONObject(it.readText()) }
     val overlays = JSONArray(assets.list("sorting/catalogs").orEmpty().sorted().map { data("catalogs/$it") })
@@ -148,7 +148,7 @@ private fun fixtureEdition(revision: String, sorting: ByteArray, region: ByteArr
     return FixtureEdition(id, manifest.put("id", id).toString().encodeToByteArray(), assets)
 }
 
-private fun fixtureRelease(storage: File, revision: String, sorting: ByteArray, region: ByteArray, major: Int = 1): Release {
+internal fun fixtureRelease(storage: File, revision: String, sorting: ByteArray, region: ByteArray, major: Int = 1): Release {
     val edition = fixtureEdition(revision, sorting, region, major)
     return Release.inspect(storage.path, edition.id, edition.manifest)
 }

@@ -481,7 +481,7 @@ function listItem(item, pickup, condition) {
   const result = pickup(item, condition);
   const label = typeChoices(item, result.records, pickup).length
     ? icon("guide") + " " + chooseTypeLabel() : itemDisposalLabel(result);
-  return `<button class="item" data-item="${esc(item.id)}"${condition ? ` data-item-condition="${esc(condition)}"` : ""}>
+  return `<button class="item" data-item="${esc(item.id)}"${state.item === item.id ? ' aria-current="true"' : ""}${condition ? ` data-item-condition="${esc(condition)}"` : ""}>
     <strong>${esc(local(item.names))}</strong> <small>${label}</small></button>`;
 }
 function helpLink() {
@@ -529,7 +529,15 @@ function searchItems(query, limit) {
   if (members) return [...members].slice(0, limit).map(id => ({id, suggestion: false}));
   return JSON.parse(dictionary.find(query, limit));
 }
-function renderGuide() {
+// CSS decides how many columns fit, including the reader's text size.
+const isGuideSplit = () => getComputedStyle($("guide")).display === "grid";
+let renderedSplit;
+function renderGuide(resizing = false) {
+  const wide = isGuideSplit();
+  renderedSplit = wide;
+  const focusedItem = document.activeElement?.dataset.item;
+  const selectedResult = () => $("guide").querySelector(".item[aria-current]");
+  const scroll = $("browse").scrollTop || $("matches").scrollTop;
   const focusStep = document.activeElement?.closest("[data-sort-step]");
   const focusTag = document.activeElement?.closest("[data-tag], #browse-tag");
   $("guide-title").textContent = t("物品分類", "Sort an item");
@@ -573,13 +581,14 @@ function renderGuide() {
   const allSuggestions = results.length > 0 && results.every(hit => hit.suggestion);
   const withoutLocalResult = results.length > 0 && results.every(hit => !pickup(itemMap.get(hit.id)).records.length);
   const automaticGuide = selected ? noLocalRule : !clothesSearch && (noMatch || allSuggestions || withoutLocalResult);
-  const showSteps = state.step || automaticGuide;
-  const stepUrl = step => route("guide", {...context(), category: state.tag ? state.category : "", step});
+  const showSteps = state.step || automaticGuide || (wide && !selected);
+  const stepUrl = step => route("guide", {...context(), category: state.tag ? state.category : "", step,
+    ...(wide && selected && !automaticGuide ? {item: "", condition: ""} : {})});
   const start = `<a class="sort-start" data-sort-step="start" href="${esc(stepUrl("start"))}">${t("依特徵判斷", "Sort by item type")}</a>`;
   const resultTitle = noMatch ? t("查無此物品", "No matching item")
     : allSuggestions && !clothesSearch ? t("你想找的是？", "Did you mean…") : t("搜尋結果", "Matches");
   let matches = "";
-  if (state.query && !state.step) {
+  if (state.query && (!state.step || wide)) {
     const typedName = state.query.normalize("NFKC").toLowerCase();
     const cards = results.map(hit => {
       const item = itemMap.get(hit.id);
@@ -593,7 +602,7 @@ function renderGuide() {
     const grid = shortcut + (cards ? `<div class="item-grid">${cards}</div>` : "");
     const more = hits.length > results.length
       ? `<button class="light-link" data-more="1">${t("更多結果", "More matches")}</button>` : "";
-    matches = selected && cards
+    matches = !wide && selected && cards
       ? `<details class="match-chooser"${showAll ? " open" : ""}><summary>${t("其他搜尋結果", "Search matches")}</summary>${grid}${more}</details>`
       : `<div class="section-line"><h2>${resultTitle}</h2><button class="light-link" data-clear="1">${t("清除", "Clear")}</button></div>${grid}${more}${showSteps ? "" : start}`;
   }
@@ -601,18 +610,31 @@ function renderGuide() {
   const official = lookup && !selected && !state.step
     ? `<p><a class="light-link" href="${url(lookup)}">${t("竹縣回收凍好查（LINE）", "Hsinchu County item lookup on LINE")} ↗</a></p>` : "";
   $("matches").innerHTML = incomplete + matches + official;
-  renderAnswer(pickup);
-  $("sort-steps").innerHTML = showSteps
+  // A change in window width must not reset an open disclosure or an edited field.
+  if (!resizing) renderAnswer(pickup);
+  if (!resizing || (!state.step && !automaticGuide)) $("sort-steps").innerHTML = showSteps
     ? sortingGuide(city(), guide.sorting_guides[state.area], stepUrl, helpLink(), guide.sorting_help,
       state.step && !noMatch && !noLocalRule ? stepUrl("") : "", renderTags)
     : "";
-  if (focusStep) ($("sort-question") || $("query")).focus();
-  if (state.query || showSteps || selected) {
-    $("browse").innerHTML = "";
-    return;
+  if (state.query || (!wide && (showSteps || selected))) {
+    $("browse").replaceChildren();
+  } else {
+    renderBrowse(pickup, showSteps ? "" : start, stepUrl);
   }
-  renderBrowse(pickup, start, stepUrl);
-  if (focusTag) ($("browse-results") || $("browse-tag"))?.focus();
+  if (wide && selected) {
+    $(state.query ? "matches" : "browse").scrollTop = scroll;
+    selectedResult()?.scrollIntoView({block: "nearest"});
+  }
+  if (resizing) {
+    if (focusedItem) {
+      const target = $("guide").querySelector(`.item[data-item="${CSS.escape(focusedItem)}"]`);
+      const matches = target?.closest(".match-chooser");
+      if (matches) matches.open = true;
+      (target || $("query")).focus();
+    } else if (focusTag) ($("browse-tag") || $("query")).focus();
+    else if (focusStep && !focusStep.isConnected) ($("sort-question") || $("query")).focus();
+  } else if (focusStep) ($("sort-question") || $("query")).focus();
+  else if (focusTag) ($("browse-results") || $("browse-tag"))?.focus();
 }
 
 function renderBrowse(pickup, start, stepUrl) {
@@ -1109,6 +1131,10 @@ async function boot() {
     }
     change(state.view, context());
   };
+  new ResizeObserver(() => {
+    if (!$("guide").hidden && !$("query").disabled && isGuideSplit() !== renderedSplit)
+      renderGuide(true);
+  }).observe(document.querySelector(".guide-browser"));
   $("query").addEventListener("compositionstart", () => {
     composing = true;
   });
@@ -1165,6 +1191,7 @@ async function boot() {
       change("guide", {
         ...context(),
         category: state.category === d.category ? "" : d.category,
+        step: "",
         item: "",
         query: "",
         condition: "",

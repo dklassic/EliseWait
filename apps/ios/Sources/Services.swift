@@ -104,7 +104,6 @@ struct ServiceScreen: View {
     @State private var placesKind = "schedule"
     @State private var binInventory: BinInventory?
     @SceneStorage("service.selectedPlace") private var selectedID: String?
-    @State private var compactDirectoryColumn: NavigationSplitViewColumn = .sidebar
     @State private var routeFilter = ""
     @State private var query = ""
     @State private var error: String?
@@ -215,6 +214,10 @@ struct ServiceScreen: View {
     private var directoryKey: [String] {
         directoryFilters + [showsTimetable && !allDates && date == SortingStore.taiwanDate() ? String(homeMinute) : ""]
     }
+    private var visitRequestKey: [String] {
+        guard page == .places, showsTimetable, let selectedID else { return [] }
+        return [selectedID, area, date, stream, activeFilter?.days ?? "", region?.editionId() ?? ""]
+    }
     private var currentDirectoryPage: PlacePage? { loadedDirectoryKey == directoryFilters ? directoryPage : nil }
     private var directory: [PlaceEntry] { currentDirectoryPage?.rows ?? [] }
     private var trackedStop: PublicDestination? {
@@ -268,7 +271,17 @@ struct ServiceScreen: View {
 
     private var serviceContent: some View {
         Group {
-            if page == .places { directoryScreen } else {
+            if page == .places {
+                directoryScreen
+            } else if page == .agenda {
+                ReadingPanes {
+                    NavigationStack { agendaDates }
+                } detail: {
+                    NavigationStack { agendaDetail }
+                } compact: {
+                    NavigationStack { serviceList }
+                }
+            } else {
                 NavigationStack {
                     serviceList
                 }
@@ -378,6 +391,20 @@ struct ServiceScreen: View {
 
     private var serviceData: some View {
         serviceLifecycle
+        // The detail's NavigationStack can be replaced while a device is folding.
+        // Keep the timetable and its request alive until the stop or filters change.
+        .task(id: visitRequestKey) {
+            guard page == .places, showsTimetable, let id = selectedID,
+                  let region, region.area() == area else { return }
+            let key = visitRequestKey
+            let day = date, material = stream, days = discoveryContext.days
+            let result = await Task.detached {
+                region.visitDetail(id: id, date: day, stream: material, days: days)
+            }.value
+            guard !Task.isCancelled, key == visitRequestKey else { return }
+            currentVisit = result
+            currentVisitKey = key
+        }
         .task(id: previewKey) {
             await load()
         }
@@ -562,7 +589,6 @@ struct ServiceScreen: View {
         guard let target = destination.target else {
             changePlaceKind("schedule")
             selectedID = nil
-            compactDirectoryColumn = .sidebar
             routeFilter = ""
             query = ""
             date = SortingStore.taiwanDate()
@@ -598,7 +624,6 @@ struct ServiceScreen: View {
         }
         if target.kind == .route || target.kind == .places {
             selectedID = nil
-            compactDirectoryColumn = .sidebar
         } else {
             selectPlace(target.id)
         }
@@ -613,36 +638,7 @@ struct ServiceScreen: View {
             downloadConfirmation
             switch page {
             case .home: homeSections { proxy.scrollTo("saved-stop-list-title", anchor: .top) }
-            case .agenda:
-                if let first = agenda.first, let last = agenda.last {
-                    Text(first.date + " – " + last.date + " · " + t("臺灣時間", "Taiwan time"))
-                    let months = Array(Set(agenda.map { String($0.date.prefix(7)) })).sorted()
-                    MaterialRowLayout(spacing: 8, rowSpacing: 5) {
-                        ForEach(months, id: \.self) { month in
-                            EliseChoice(option: WasteOption(month, agendaMonth(month)), selected: false) {
-                                agendaFocus = agenda.first { $0.date.hasPrefix(month) }?.date
-                                if let agendaFocus { proxy.scrollTo(agendaFocus, anchor: .top) }
-                            }
-                        }
-                    }
-                    .listRowBackground(EliseAppearance.surface)
-                    ForEach(months, id: \.self) { month in
-                        Section {
-                            ForEach(agenda.filter { $0.date.hasPrefix(month) }, id: \.date) { day in
-                                VStack(alignment: .leading) {
-                                    dayRow(day)
-                                    Button(t("查詢當日站點", "Check stops for this day")) {
-                                        onDestination(agendaDestination(day.date, kind: .places, id: "schedule"))
-                                    }.buttonStyle(.borderless)
-                                    if let link = ShareRouting.link(destination: agendaDestination(day.date, kind: .agenda, id: "day")), let url = URL(string: link) {
-                                        ShareLink(item: url) { Label(t("分享日期", "Share day"), systemImage: "square.and.arrow.up") }.buttonStyle(.borderless)
-                                    }
-                                }.id(day.date)
-                                    .listRowBackground(day.date == date ? EliseAppearance.tintedSurface : EliseAppearance.surface)
-                            }
-                        } header: { homeHeader(agendaMonth(month)) }
-                    }
-                }
+            case .agenda: agendaRows(paired: false, proxy: proxy)
             case .bulky: bulkySections
             case .sources: sourceSections
             case .data: editionSection
@@ -676,6 +672,122 @@ struct ServiceScreen: View {
                         .accessibilityIdentifier("home-language")
                 }
             }
+        }
+    }
+
+    private var focusedDay: AgendaDay? {
+        agenda.first { $0.date == agendaFocus } ?? agenda.first
+    }
+
+    private var agendaDates: some View {
+        ScrollViewReader { proxy in
+            List { agendaRows(paired: true, proxy: proxy) }
+                .listSectionSpacing(.compact)
+                .contentMargins(.top, 8, for: .scrollContent)
+                .scrollContentBackground(.hidden)
+                .background(EliseAppearance.paper)
+                .navigationTitle(title)
+                .navigationBarTitleDisplayMode(.inline)
+                // Keep the selected day visible on handoff and when a split view reopens.
+                // Tapping an ordinary row should leave the rest of the week in place.
+                .task(id: [destination?.target?.date ?? "", agenda.first?.date ?? ""]) {
+                    await Task.yield()
+                    if let selected = focusedDay, selected.date != agenda.first?.date {
+                        proxy.scrollTo(selected.date, anchor: .center)
+                    }
+                }
+        }
+    }
+
+    @ViewBuilder private func agendaRows(paired: Bool, proxy: ScrollViewProxy) -> some View {
+        if let first = agenda.first, let last = agenda.last {
+            let months = Array(Set(agenda.map { String($0.date.prefix(7)) })).sorted()
+            let selected = focusedDay?.date
+            Text(first.date + " – " + last.date + " · " + t("臺灣時間", "Taiwan time"))
+                .font(paired ? .subheadline : .body)
+            MaterialRowLayout(spacing: 8, rowSpacing: 5) {
+                ForEach(months, id: \.self) { month in
+                    EliseChoice(option: WasteOption(month, agendaMonth(month)),
+                                selected: paired && selected?.hasPrefix(month) == true) {
+                        agendaFocus = agenda.first { $0.date.hasPrefix(month) }?.date
+                        if let agendaFocus { proxy.scrollTo(agendaFocus, anchor: .top) }
+                    }
+                }
+            }
+            .listRowBackground(EliseAppearance.surface)
+            ForEach(months, id: \.self) { month in
+                Section {
+                    ForEach(agenda.filter { $0.date.hasPrefix(month) }, id: \.date) { day in
+                        if paired {
+                            agendaChoice(day, selected: day.date == selected)
+                                .id(day.date)
+                        } else {
+                            VStack(alignment: .leading) {
+                                dayRow(day)
+                                agendaActions(day)
+                            }
+                            .id(day.date)
+                            .listRowBackground(day.date == date ? EliseAppearance.tintedSurface : EliseAppearance.surface)
+                        }
+                    }
+                } header: { homeHeader(agendaMonth(month)) }
+            }
+        }
+    }
+
+    private func agendaChoice(_ day: AgendaDay, selected: Bool) -> some View {
+        Button { agendaFocus = day.date } label: {
+            VStack(alignment: .leading, spacing: 6) {
+                HStack {
+                    Text(verbatim: SortingStore.shortDay(day.date, language: language)).font(.headline)
+                    if day.date == date { Text(t("今天", "Today")).font(.caption.bold()).foregroundStyle(.tint) }
+                    Spacer()
+                    if selected { Image(systemName: "checkmark").foregroundStyle(.tint).accessibilityHidden(true) }
+                }
+                daySummary(day).font(.subheadline)
+            }
+            .frame(minHeight: 44, alignment: .leading)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .listRowBackground(selected ? EliseAppearance.tintedSurface : EliseAppearance.surface)
+        .accessibilityIdentifier("agenda-date-" + day.date)
+        .accessibilityAddTraits(selected ? .isSelected : [])
+    }
+
+    private var agendaDetail: some View {
+        List {
+            localityControls
+            if let error { Text(error).accessibilityAddTraits(.updatesFrequently) }
+            downloadConfirmation
+            if let day = focusedDay {
+                Section {
+                    dayRow(day, expanded: true)
+                    agendaActions(day)
+                }
+                .id(day.date)
+                .listRowBackground(EliseAppearance.surface)
+                Section(t("收運詳情", "Collection details")) { dayDetails(day) }
+            }
+        }
+        .scrollContentBackground(.hidden)
+        .background(EliseAppearance.paper)
+        .contentMargins(.top, 8, for: .scrollContent)
+        .listSectionSpacing(.compact)
+        .navigationTitle(t("當日收運", "Daily collection"))
+        .navigationBarTitleDisplayMode(.inline)
+    }
+
+    @ViewBuilder private func agendaActions(_ day: AgendaDay) -> some View {
+        Button(t("查詢當日站點", "Check stops for this day")) {
+            onDestination(agendaDestination(day.date, kind: .places, id: "schedule"))
+        }
+        .buttonStyle(.borderless)
+        .accessibilityIdentifier("agenda-find-stops-" + day.date)
+        if let link = ShareRouting.link(destination: agendaDestination(day.date, kind: .agenda, id: "day")),
+           let url = URL(string: link) {
+            ShareLink(item: url) { Label(t("分享日期", "Share day"), systemImage: "square.and.arrow.up") }
+                .buttonStyle(.borderless)
         }
     }
 
@@ -747,19 +859,28 @@ struct ServiceScreen: View {
         }
     }
 
-    @ViewBuilder private var directoryScreen: some View {
-        if textSize >= .accessibility3 {
-            let path = Binding(get: { selectedID.map { [$0] } ?? [] }, set: { selectedID = $0.last })
+    private var directoryScreen: some View {
+        let path = Binding(get: { selectedID.map { [$0] } ?? [] }, set: { selectedID = $0.last })
+        return ReadingPanes {
+            NavigationStack { directoryList(paired: true) }
+        } detail: {
             NavigationStack(path: path) {
-                directoryList(selection: nil)
-                    .navigationDestination(for: String.self) { id in detail(id) }
+                List { matchingPlaces }
+                    .contentMargins(.top, 8, for: .scrollContent)
+                    .scrollContentBackground(.hidden)
+                    .background(EliseAppearance.paper)
+                    .navigationTitle(t("查詢結果", "Results"))
+                    .navigationBarTitleDisplayMode(.inline)
+                    .navigationDestination(for: String.self) { id in
+                        detail(id)
+                            .contentMargins(.top, 8, for: .scrollContent)
+                            .navigationBarTitleDisplayMode(.inline)
+                    }
             }
-        } else {
-            NavigationSplitView(preferredCompactColumn: $compactDirectoryColumn) {
-                directoryList(selection: $selectedID)
-            } detail: {
-                if let selectedID { detail(selectedID) }
-                else { ContentUnavailableView(t("選擇地點", "Choose a place"), systemImage: "mappin") }
+        } compact: {
+            NavigationStack(path: path) {
+                directoryList(paired: false)
+                    .navigationDestination(for: String.self) { id in detail(id) }
             }
         }
     }
@@ -773,22 +894,21 @@ struct ServiceScreen: View {
         }
     }
 
-    private func directoryList(selection: Binding<String?>?) -> some View {
+    private func directoryList(paired: Bool) -> some View {
         ScrollViewReader { proxy in
-        List(selection: selection) {
+        List {
             if region?.area() == area {
                 placeTypes
                 if region?.hasPlaceDirectory(kind: placesKind) == true {
-                    placeSearch
+                    placeSearch(paired: paired)
                 }
             }
             localityControls
             if let error { Text(error) }
             downloadConfirmation
-            if let cachedRegion = region, cachedRegion.area() == area {
-                if cachedRegion.hasPlaceDirectory(kind: placesKind) {
-                    directoryControls
-                } else { placeDirectoryFallback }
+            if let cachedRegion = region, cachedRegion.area() == area,
+               cachedRegion.hasPlaceDirectory(kind: placesKind) {
+                directoryControls
             }
             Button { ministryStop = nil; showsMinistry = true } label: {
                 pickupLabel(t("環境部路線班表", "Ministry timetables"), "list.bullet.rectangle")
@@ -803,7 +923,6 @@ struct ServiceScreen: View {
                     language: language, date: selectedDay, material: materialSelection) { id in
                     changePlaceKind("schedule")
                     selectedID = id
-                    compactDirectoryColumn = .detail
                 }
             }
             disclosureToggle(t("地方清運服務", "Local pickup services"), "building.2", $showsLocalServices,
@@ -811,35 +930,10 @@ struct ServiceScreen: View {
             if showsLocalServices {
                 pickupLinks(edition.pickupServices(area: area, district: district))
             }
-            if let cachedRegion = region, cachedRegion.area() == area {
-                let hasDirectory = cachedRegion.hasPlaceDirectory(kind: placesKind)
-                // Keep the count and timestamp together as the result rows grow with Dynamic Type.
-                if hasDirectory, currentDirectoryPage != nil {
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text(t("符合地點", "Matching places") + " · " + String(directoryTotal))
-                            .font(.footnote)
-                        regionalEditionStatus
-                    }
-                    .fixedSize(horizontal: false, vertical: true)
-                } else {
-                    regionalEditionStatus
-                }
-                if hasDirectory { directoryResults }
-            } else {
-                Section(t("附近收運地點", "Nearby pickup places")) {
-                    if let city = edition.municipalities().first(where: { $0.id == area }),
-                       let tracker = URL(string: city.trackerUrl), tracker.scheme == "https" {
-                        Link(destination: tracker) {
-                            Label(t("查看官方清運查詢", "Open the official pickup guide"), systemImage: "arrow.up.right.square")
-                        }
-                    }
-                    Text(t("下載所選縣市的班表，即可離線搜尋地址、查看路線與收藏站點。",
-                           "Download the local timetable to find addresses, browse routes and save stops offline."))
-                        .font(.subheadline).foregroundStyle(.secondary)
-                    downloadEditionButton
-                }
-            }
+            if !paired { matchingPlaces }
         }
+        .contentMargins(.top, paired ? 8 : nil, for: .scrollContent)
+        .listSectionSpacing(paired ? .compact : .default)
         .onChange(of: map) { _, shown in
             if shown { Task { @MainActor in await Task.yield(); proxy.scrollTo("place-map-control", anchor: .top) } }
         }
@@ -850,6 +944,37 @@ struct ServiceScreen: View {
         .navigationTitle(title)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { if showsCloseButton { ToolbarItem(placement: .cancellationAction) { close } } }
+    }
+
+    @ViewBuilder private var matchingPlaces: some View {
+        if let cachedRegion = region, cachedRegion.area() == area {
+            let hasDirectory = cachedRegion.hasPlaceDirectory(kind: placesKind)
+            // Keep the count and timestamp together as the result rows grow with Dynamic Type.
+            if hasDirectory, currentDirectoryPage != nil {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(t("符合地點", "Matching places") + " · " + String(directoryTotal))
+                        .font(.footnote)
+                    regionalEditionStatus
+                }
+                .fixedSize(horizontal: false, vertical: true)
+            } else {
+                regionalEditionStatus
+            }
+            if hasDirectory { directoryResults } else { placeDirectoryFallback }
+        } else {
+            Section(t("附近收運地點", "Nearby pickup places")) {
+                if let city = edition.municipalities().first(where: { $0.id == area }),
+                   let tracker = URL(string: city.trackerUrl), tracker.scheme == "https" {
+                    Link(destination: tracker) {
+                        Label(t("查看官方清運查詢", "Open the official pickup guide"), systemImage: "arrow.up.right.square")
+                    }
+                }
+                Text(t("下載所選縣市的班表，即可離線搜尋地址、查看路線與收藏站點。",
+                       "Download the local timetable to find addresses, browse routes and save stops offline."))
+                    .font(.subheadline).foregroundStyle(.secondary)
+                downloadEditionButton
+            }
+        }
     }
 
     @ViewBuilder private var placeDirectoryFallback: some View {
@@ -913,11 +1038,12 @@ struct ServiceScreen: View {
         visible = []
     }
 
-    private var placeSearch: some View {
+    private func placeSearch(paired: Bool) -> some View {
         let title = t("搜尋地址或路線", "Search address or route")
+        let prompt = paired ? t("地址或路線", "Address or route") : title
         return HStack {
             Image(systemName: "magnifyingglass").foregroundStyle(.secondary).accessibilityHidden(true)
-            TextField(textSize.isAccessibilitySize ? t("搜尋", "Search") : title, text: Binding(get: { query }, set: {
+            TextField(textSize.isAccessibilitySize ? t("搜尋", "Search") : prompt, text: Binding(get: { query }, set: {
                 if query != $0 { selectedID = nil }
                 query = $0
             }))
@@ -925,7 +1051,7 @@ struct ServiceScreen: View {
                 .accessibilityLabel(title)
                 .accessibilityIdentifier("place-query")
             if !query.isEmpty {
-                Button { query = "" } label: {
+                Button { selectedID = nil; query = "" } label: {
                     Image(systemName: "xmark.circle.fill").frame(minWidth: 44, minHeight: 44)
                 }.buttonStyle(.borderless).accessibilityLabel(t("清除搜尋", "Clear search"))
             }
@@ -1153,7 +1279,6 @@ struct ServiceScreen: View {
         placesKind = kind
         resetDirectory()
         selectedID = nil
-        compactDirectoryColumn = .sidebar
         routeFilter = ""
         binInventory = nil
         visible = []
@@ -1163,7 +1288,6 @@ struct ServiceScreen: View {
         guard inventory != binInventory else { return }
         binInventory = inventory
         selectedID = nil
-        compactDirectoryColumn = .sidebar
         visible = []
     }
 
@@ -1191,7 +1315,6 @@ struct ServiceScreen: View {
 
     private func selectPlace(_ id: String) {
         selectedID = id
-        compactDirectoryColumn = .detail
     }
 
     private func pickupTrackingMap(_ place: PlaceEntry) -> some View {
@@ -1220,12 +1343,18 @@ struct ServiceScreen: View {
     @ViewBuilder private func detail(_ id: String) -> some View {
         let localRegion = region?.area() == area ? region : nil
         if let place = localRegion?.place(kind: placesKind, id: id) {
-            let requestKey = [id, area, date, stream, activeFilter?.days ?? "", localRegion?.editionId() ?? ""]
-            let currentVisit = currentVisitKey == requestKey ? self.currentVisit : nil
+            let currentVisit = selectedID == id && showsTimetable && currentVisitKey == visitRequestKey
+                ? self.currentVisit : nil
             List {
                 if downloading { ProgressView(t("更新班表中", "Updating timetable")) }
                 if let error { Text(error) }
                 placeLabel(place, heading: true, showTime: placesKind != "schedule" || currentVisit?.scheduled == true)
+                if currentVisit?.scheduled == true || placesKind == "facilities" {
+                    Button(t("設定收運提醒", "Set pickup reminder")) {
+                        reminderPresentation = ReminderPresentation(place: place,
+                            date: date.isEmpty ? SortingStore.taiwanDate() : date)
+                    }
+                }
                 if placesKind == "schedule", let currentVisit {
                     itemRestriction
                     VisitTimetable(visit: currentVisit, selected: id, language: language, date: selectedDay, material: materialSelection, select: selectPlace)
@@ -1301,12 +1430,6 @@ struct ServiceScreen: View {
                         Link(destination: mapURL) { WasteText(local(directions.label)) }
                     }
                 }
-                if currentVisit?.scheduled == true || placesKind == "facilities" {
-                    Button(t("設定收運提醒", "Set pickup reminder")) {
-                        reminderPresentation = ReminderPresentation(place: place,
-                            date: date.isEmpty ? SortingStore.taiwanDate() : date)
-                    }
-                }
                 if placesKind == "schedule" {
                     let key = [area, date, id].joined(separator: "|")
                     if foregroundAlerts.rows.contains(where: { $0.id == key }) {
@@ -1333,7 +1456,6 @@ struct ServiceScreen: View {
                             routeFilter = route
                             query = ""
                             selectedID = nil
-                            compactDirectoryColumn = .sidebar
                         }
                     }
                 }
@@ -1352,13 +1474,7 @@ struct ServiceScreen: View {
                     sourceLink(tracker, t("官方即時查詢", "Official live lookup"))
                 }
             }
-            .task(id: requestKey) {
-                self.currentVisit = nil
-                guard placesKind == "schedule", let localRegion else { return }
-                let day = date, material = stream, days = discoveryContext.days
-                let result = await Task.detached { localRegion.visitDetail(id: id, date: day, stream: material, days: days) }.value
-                if !Task.isCancelled { self.currentVisit = result; currentVisitKey = requestKey }
-            }.navigationTitle(textSize.isAccessibilitySize ? "" : place.route ?? place.address)
+            .navigationTitle(textSize.isAccessibilitySize ? "" : place.route ?? place.address)
         } else {
             VStack {
                 if showsTimetable { WasteText(savedNames["\(area):\(id)"] ?? id).font(.headline) }
@@ -1396,7 +1512,7 @@ struct ServiceScreen: View {
 
     @ViewBuilder private func homeSections(onSaved: @escaping () -> Void) -> some View {
         let today = loadedAgendaKey == [area, district, date] ? agenda.first : nil
-        let wide = homeWidth >= 740 && textSize <= .xLarge
+        let wide = ReadingColumns(width: homeWidth, type: textSize).leadingWidth != nil
         Section {
             locationAndDate
                 .listRowInsets(EdgeInsets())
@@ -1419,12 +1535,20 @@ struct ServiceScreen: View {
             HStack(alignment: .top, spacing: 22) {
                 VStack(alignment: .leading, spacing: 10) {
                     if !hasPersonalPickup { findHome }
-                    homePickupContents
+                    homePickupContents(paired: true)
                 }.frame(maxWidth: .infinity, alignment: .leading)
                 Divider()
                 VStack(alignment: .leading, spacing: 10) {
                     if let today, today.status == "scheduled" { homeDayContents(today) }
-                    homeUtilities(onSaved: onSaved)
+                    if preview.count > 1 {
+                        Divider()
+                        otherPickups(preview, paired: true)
+                    }
+                    Divider()
+                    let columns = [GridItem(.adaptive(minimum: 195), spacing: 12, alignment: .leading)]
+                    LazyVGrid(columns: columns, alignment: .leading, spacing: 4) {
+                        homeUtilities(onSaved: onSaved)
+                    }
                 }.frame(maxWidth: .infinity, alignment: .leading)
             }
             .buttonStyle(WideHomeButtonStyle())
@@ -1434,7 +1558,7 @@ struct ServiceScreen: View {
                 if let today, today.status == "scheduled" { Section { homeDayContents(today) } }
                 Section { findHome }.listRowBackground(EliseAppearance.surface)
             }
-            Section { homePickupContents }
+            Section { homePickupContents(paired: false) }
                 .listRowBackground(EliseAppearance.surface)
             if hasPersonalPickup, let today, today.status == "scheduled" {
                 Section { homeDayContents(today) }
@@ -1552,7 +1676,46 @@ struct ServiceScreen: View {
         } header: { homeHeader(t("收藏站點", "Saved stops")).id("saved-stop-list-title") }
     }
 
-    @ViewBuilder private var homePickupContents: some View {
+    @ViewBuilder private func otherPickups(_ visits: [VisitEntry], paired: Bool) -> some View {
+        let showRadius = activeHomePoint != nil && !visits.dropFirst().contains(where: \.saved)
+        let title = showRadius
+            ? t("其他站點 · \(previewRadius) 公尺內", "Other stops within \(previewRadius) m")
+            : t("其他站點", "Other stops")
+        disclosureToggle(title, "mappin.and.ellipse", $showsOtherPickups, "home-other-stops")
+        if showsOtherPickups {
+            ForEach(1..<visits.count, id: \.self) { index in pickupRow(visits[index]) }
+        } else if paired {
+            ForEach(visits.dropFirst().prefix(2), id: \.self) { visit in
+                let place = visit.place
+                Button {
+                    go(place.area, place.id, place.kind, serviceDate: visit.serviceDate,
+                       stream: visit.streams.count == 1 ? visit.streams.first : nil)
+                } label: {
+                    HStack {
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text(visitTime(visit)).font(.headline.monospacedDigit())
+                            if place.kind != "schedule" {
+                                pickupLabel(t("限時收受點", "Timed drop-off"), "building.2")
+                            }
+                            WasteText(place.address.isEmpty ? place.operator ?? place.route ?? place.id : place.address)
+                            if let walk = walkingSummary(visit) { Text(walk).foregroundStyle(.secondary) }
+                            if !visit.streams.isEmpty { MaterialChips(streams: visit.streams, label: status).font(.caption) }
+                        }
+                        .font(.subheadline)
+                        .fixedSize(horizontal: false, vertical: true)
+                        Spacer()
+                        Image(systemName: "chevron.forward").foregroundStyle(.secondary).accessibilityHidden(true)
+                    }
+                    .frame(minHeight: 44)
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("home-alternative-" + place.id)
+            }
+        }
+    }
+
+    @ViewBuilder private func homePickupContents(paired: Bool) -> some View {
             let visits = preview
             if !visits.isEmpty || laterPickup != nil {
                 homeHeader(visits.first?.saved == true ? t("收藏站點的下一班", "Next pickup at a saved stop")
@@ -1562,16 +1725,7 @@ struct ServiceScreen: View {
             if let first = visits.first {
                 pickupRow(first, featured: true)
                     .listRowBackground(EliseAppearance.tintedSurface)
-                if visits.count > 1 {
-                    let showRadius = activeHomePoint != nil && !visits.dropFirst().contains(where: \.saved)
-                    let title = showRadius
-                        ? t("其他站點 · \(previewRadius) 公尺內", "Other stops within \(previewRadius) m")
-                        : t("其他站點", "Other stops")
-                    disclosureToggle(title, "mappin.and.ellipse", $showsOtherPickups, "home-other-stops")
-                    if showsOtherPickups {
-                        ForEach(1..<visits.count, id: \.self) { index in pickupRow(visits[index]) }
-                    }
-                }
+                if !paired, visits.count > 1 { otherPickups(visits, paired: false) }
             }
             if let laterPickup, laterPickup.key == laterPickupKey {
                 pickupRow(laterPickup.visit, featured: true, laterDay: laterPickup.day)
@@ -2222,7 +2376,7 @@ struct ServiceScreen: View {
         .fixedSize(horizontal: false, vertical: true)
     }
 
-    private func dayRow(_ row: AgendaDay) -> some View {
+    private func dayRow(_ row: AgendaDay, expanded: Bool = false) -> some View {
         let day = try? Date(row.date, strategy: .iso8601.year().month().day())
         let weekday = Date.FormatStyle(locale: Locale(identifier: language), timeZone: .gmt).weekday(.wide)
         return VStack(alignment: .leading, spacing: 7) {
@@ -2238,10 +2392,12 @@ struct ServiceScreen: View {
                 }
             }
             daySummary(row).font(.headline)
-            if row.status != "scheduled" {
-                dayDetails(row)
-            } else {
-                DisclosureGroup(t("收運詳情", "Collection details")) { dayDetails(row) }
+            if !expanded {
+                if row.status != "scheduled" {
+                    dayDetails(row)
+                } else {
+                    DisclosureGroup(t("收運詳情", "Collection details")) { dayDetails(row) }
+                }
             }
         }
         .padding(.vertical, 5)

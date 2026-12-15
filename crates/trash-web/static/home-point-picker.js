@@ -30,8 +30,10 @@ export function showHomePointPicker(container, {
       <label for="home-point-input">${t("緯度，經度", "Latitude, longitude")}</label>
       <input id="home-point-input" type="text" aria-describedby="home-point-status" placeholder="25.03396, 121.56447" autocomplete="off" spellcheck="false" required>
     </details>
+    <div class="home-point-canvas">
     <p class="home-point-hint" id="home-point-map-hint">${t("點選住家位置，或拖曳地圖或圖釘微調。", "Tap your home or drag the map or pin to adjust.")}</p>
     <div id="home-point-map" aria-label="${t("住家位置地圖", "Home location map")}"></div>
+    </div>
     <div id="home-point-unavailable" hidden>
       <p role="status">${t("無法顯示地圖。仍可使用目前位置、搜尋已下載的站點或輸入座標。", "Map unavailable. Use your location, search downloaded stops or enter coordinates.")}</p>
       <button id="home-point-retry" type="button">${t("重試載入地圖", "Retry map")}</button>

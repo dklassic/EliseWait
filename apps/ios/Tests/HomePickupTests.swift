@@ -1,7 +1,22 @@
+import SwiftUI
 import XCTest
 @testable import EliseWait
 
 final class HomePickupTests: XCTestCase {
+    func testReadingColumnsFollowWindowWidthAndTypeSize() {
+        // A folded phone or a compact iPad window should keep the push navigation.
+        XCTAssertNil(ReadingColumns(width: 466, type: .large).leadingWidth)
+        XCTAssertNil(ReadingColumns(width: 649, type: .large).leadingWidth)
+        XCTAssertEqual(ReadingColumns(width: 669, type: .large).leadingWidth, 300)
+        XCTAssertEqual(ReadingColumns(width: 834, type: .large).leadingWidth, 350)
+        XCTAssertEqual(ReadingColumns(width: 1210, type: .large).leadingWidth, 460)
+        XCTAssertNil(ReadingColumns(width: 669, type: .xLarge).leadingWidth)
+        XCTAssertNil(ReadingColumns(width: 834, type: .xxLarge).leadingWidth)
+        XCTAssertNotNil(ReadingColumns(width: 1210, type: .xxxLarge).leadingWidth)
+        XCTAssertNil(ReadingColumns(width: 1210, type: .accessibility1).leadingWidth)
+        XCTAssertNil(ReadingColumns(width: 1366, type: .accessibility5).leadingWidth)
+    }
+
     private func visit(_ id: String, at start: UInt16, until end: UInt16? = nil,
                        distance: Double?) -> VisitEntry {
         let place = PlaceEntry(id: id, area: "taipei", kind: "schedule", address: id,
