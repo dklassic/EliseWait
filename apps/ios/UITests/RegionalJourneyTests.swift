@@ -80,7 +80,7 @@ final class RegionalJourneyTests: XCTestCase {
         XCTAssertTrue(save.waitForExistence(timeout: 10) || remove.exists)
         if remove.exists { remove.tap() }
         XCTAssertTrue(app.staticTexts["Fixture Lane 81"].exists)
-        XCTAssertTrue(app.staticTexts.containing(NSPredicate(format: "label BEGINSWITH %@", "19:30")).firstMatch.exists)
+        XCTAssertTrue(app.staticTexts.containing(NSPredicate(format: "label BEGINSWITH %@", "19:30")).firstMatch.waitForExistence(timeout: 10))
         let directions = app.descendants(matching: .any)
             .matching(NSPredicate(format: "label == %@", text("Walking directions", "步行路線"))).firstMatch
         XCTAssertTrue(directions.exists)
@@ -192,6 +192,8 @@ final class RegionalJourneyTests: XCTestCase {
             choice.tap()
             for line in guidance { XCTAssertTrue(app.staticTexts[line].waitForExistence(timeout: 5)) }
             let result = app.buttons["place-result-" + id]
+            // Wide layouts scroll results independently of the filters in the leading pane.
+            let resultsX: CGFloat = 0.72
             if id == "fixture-bin" {
                 let inventory = app.buttons["bin-inventory"]
                 let venue = app.buttons["place-result-fixture-venue-bin"]
@@ -202,28 +204,26 @@ final class RegionalJourneyTests: XCTestCase {
                     app.buttons[label].tap()
                     XCTAssertEqual(inventory.value as? String, label)
                     if label == venueInventory {
-                        revealPickup(venue, in: app)
+                        revealPickup(venue, in: app, x: resultsX)
                         XCTAssertFalse(result.exists)
                     } else if label == cityInventory {
-                        revealPickup(result, in: app)
+                        revealPickup(result, in: app, x: resultsX)
                         XCTAssertFalse(venue.exists)
                     } else {
-                        revealPickup(result, in: app)
+                        revealPickup(result, in: app, x: resultsX)
                         XCTAssertFalse(venue.exists)
                         let more = app.buttons["places-load-more"]
-                        app.revealInLeadingList(more)
-                        XCTAssertTrue(more.isHittable)
+                        revealPickup(more, in: app, x: resultsX)
                         more.tap()
-                        revealPickup(venue, in: app)
+                        revealPickup(venue, in: app, x: resultsX)
                         XCTAssertFalse(more.exists)
-                        let start = app.coordinate(withNormalizedOffset: CGVector(dx: 0.25, dy: 0.34))
-                        let end = app.coordinate(withNormalizedOffset: CGVector(dx: 0.25, dy: 0.76))
+                        let start = app.coordinate(withNormalizedOffset: CGVector(dx: resultsX, dy: 0.34))
+                        let end = app.coordinate(withNormalizedOffset: CGVector(dx: resultsX, dy: 0.76))
                         for _ in 0..<8 where !result.isHittable { start.press(forDuration: 0.05, thenDragTo: end) }
                     }
                 }
             }
-            app.revealInLeadingList(result, maximumSwipes: 8)
-            XCTAssertTrue(result.isHittable)
+            revealPickup(result, in: app, x: resultsX)
             result.tap()
             XCTAssertTrue(app.staticTexts[address].waitForExistence(timeout: 10))
             for line in details { XCTAssertTrue(app.staticTexts[line].waitForExistence(timeout: 5), line) }
@@ -333,7 +333,7 @@ final class RegionalJourneyTests: XCTestCase {
         app.revealInLeadingList(stop)
         stop.tap()
         XCTAssertTrue(app.datePickers.firstMatch.waitForExistence(timeout: 10))
-        XCTAssertTrue(app.staticTexts.containing(NSPredicate(format: "label BEGINSWITH %@", "19:30")).firstMatch.exists)
+        XCTAssertTrue(app.staticTexts.containing(NSPredicate(format: "label BEGINSWITH %@", "19:30")).firstMatch.waitForExistence(timeout: 10))
         capture("All-dates-detail", app)
         if !app.buttons["Today"].isHittable { app.navigationBars.buttons.element(boundBy: 0).tap() }
         XCTAssertTrue(app.buttons["Today"].waitForExistence(timeout: 5))
@@ -412,7 +412,7 @@ final class RegionalJourneyTests: XCTestCase {
         XCTAssertTrue(stop.isHittable)
         stop.tap()
         XCTAssertTrue(app.staticTexts["Fixture Lane 81"].waitForExistence(timeout: 10))
-        XCTAssertTrue(app.staticTexts.containing(NSPredicate(format: "label BEGINSWITH %@", "19:30")).firstMatch.exists)
+        XCTAssertTrue(app.staticTexts.containing(NSPredicate(format: "label BEGINSWITH %@", "19:30")).firstMatch.waitForExistence(timeout: 10))
     }
 
     func testCachedMapPinKeepsItsTimetableAfterRotation() throws {
@@ -494,7 +494,7 @@ final class RegionalJourneyTests: XCTestCase {
         revealPickup(stop, in: app)
         stop.tap()
         XCTAssertTrue(app.staticTexts["Fixture Lane 81"].waitForExistence(timeout: 10))
-        XCTAssertTrue(app.staticTexts.containing(NSPredicate(format: "label BEGINSWITH %@", "19:30")).firstMatch.exists)
+        XCTAssertTrue(app.staticTexts.containing(NSPredicate(format: "label BEGINSWITH %@", "19:30")).firstMatch.waitForExistence(timeout: 10))
         try app.auditEliseWaitControls()
     }
 
@@ -598,10 +598,10 @@ final class RegionalJourneyTests: XCTestCase {
         for _ in 0..<4 where !app.textFields["place-query"].isHittable { app.swipeDown() }
     }
 
-    private func revealPickup(_ element: XCUIElement, in app: XCUIApplication) {
+    private func revealPickup(_ element: XCUIElement, in app: XCUIApplication, x: CGFloat = 0.02) {
         // The list is lazy and map gestures pan its content. Drag in the inset outside the map.
-        let above = app.coordinate(withNormalizedOffset: CGVector(dx: 0.02, dy: 0.28))
-        let below = app.coordinate(withNormalizedOffset: CGVector(dx: 0.02, dy: 0.76))
+        let above = app.coordinate(withNormalizedOffset: CGVector(dx: x, dy: 0.28))
+        let below = app.coordinate(withNormalizedOffset: CGVector(dx: x, dy: 0.76))
         for (start, end) in [(below, above), (above, below)] {
             for _ in 0..<10 {
                 if element.exists && element.isHittable { return }
