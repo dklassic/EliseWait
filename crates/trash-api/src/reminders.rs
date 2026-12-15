@@ -51,7 +51,7 @@ struct WeeklyStop {
     stop: String,
 }
 
-fn now() -> i64 {
+pub(crate) fn now() -> i64 {
     SystemTime::now()
         .duration_since(UNIX_EPOCH)
         .unwrap_or_default()
@@ -148,32 +148,42 @@ async fn cancel(State(sender): State<Arc<Sender>>, Json(r): Json<Cancel>) -> Api
     Ok(Json(json!({"cancelled":true})))
 }
 
+pub(crate) async fn scheduled_spot(
+    dist: &Path,
+    area: &str,
+    kind: &str,
+    stop: &str,
+    pickup: i64,
+) -> Result<Option<String>> {
+    let output = tokio::time::timeout(
+        Duration::from_secs(10),
+        tokio::process::Command::new("node")
+            .current_dir(dist)
+            .args([
+                "--input-type=module",
+                "-e",
+                include_str!("check-pickup.mjs"),
+                "--",
+                area,
+                kind,
+                stop,
+                &pickup.to_string(),
+            ])
+            .kill_on_drop(true)
+            .output(),
+    )
+    .await??;
+    anyhow::ensure!(
+        output.status.success(),
+        "Unable to read the deployed pickup timetable"
+    );
+    Ok(serde_json::from_slice(&output.stdout)?)
+}
+
 impl Sender {
     async fn scheduled_spot(&self, rule: &WeeklyStop, pickup: i64) -> Result<Option<String>> {
         let _permit = self.checks.acquire().await?;
-        let output = tokio::time::timeout(
-            Duration::from_secs(10),
-            tokio::process::Command::new("node")
-                .current_dir(&self.dist)
-                .args([
-                    "--input-type=module",
-                    "-e",
-                    include_str!("check-pickup.mjs"),
-                    "--",
-                    &rule.area,
-                    &rule.kind,
-                    &rule.stop,
-                    &pickup.to_string(),
-                ])
-                .kill_on_drop(true)
-                .output(),
-        )
-        .await??;
-        anyhow::ensure!(
-            output.status.success(),
-            "Unable to read the deployed pickup timetable"
-        );
-        Ok(serde_json::from_slice(&output.stdout)?)
+        scheduled_spot(&self.dist, &rule.area, &rule.kind, &rule.stop, pickup).await
     }
 
     async fn send(&self, r: &Reminder) -> Result<(), WebPushError> {
@@ -260,7 +270,7 @@ impl Sender {
 
 // Taiwan uses UTC+8 year-round. Preserve the selected local weekday and clock
 // time, advancing past any missed notification windows after a restart.
-fn next_week(pickup: i64, minutes: i64, now: i64) -> i64 {
+pub(crate) fn next_week(pickup: i64, minutes: i64, now: i64) -> i64 {
     const WEEK: i64 = 7 * 86400;
     let due = pickup - minutes * 60;
     pickup + ((now - due).max(0) / WEEK + 1) * WEEK

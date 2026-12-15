@@ -11,7 +11,16 @@ export function districtNames(calendar, routes) {
   return { ...districtsForArea(calendar?.area), ...Object.fromEntries(entries) };
 }
 
+// The browser supplies its validated edition's WASM reader. The reminder
+// Worker and the self-hosted timetable helper continue using the JS entry point.
+let sharedAgenda;
+export function useSharedAgenda(resolve) {
+  sharedAgenda = resolve;
+}
+
 export function dayPlan(calendar, routes, district, date) {
+  const shared = sharedAgenda?.(calendar, routes, district, date);
+  if (shared) return shared;
   let plan = resolvePlan(calendar, routes, district, weekday(date), date);
   const local = districtCalendar(calendar, district);
   const included = district ? (local ? [local] : []) : calendar?.district || [];

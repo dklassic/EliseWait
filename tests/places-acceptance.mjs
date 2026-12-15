@@ -17,7 +17,9 @@ function change(element, value) {
 async function audit() {
     const report = {};
     await waitFor(() => get("answer")?.querySelector('a[href^="#trucks"]'), "PET bottle handoff");
-    get("answer").querySelector('a[href^="#trucks"]').click();
+    const primary = get("answer").querySelector('a[href^="#trucks"]');
+    require(primary.classList.contains("primary") && primary.hash.includes("date=2026-02-21"), "primary action ignored holiday");
+    get("answer").querySelector("[data-change-date]").click();
     await waitFor(() => get("date")?.value === "2026-02-17", "Taipei holiday schedule");
     require(get("stream").querySelector("input:checked").value === "recycling", "handoff lost the material");
     require(get("service-note").textContent.includes("Lunar New Year suspension"), "missing official holiday exception");
@@ -34,6 +36,7 @@ async function audit() {
     const savedAddress = first.querySelector("strong").textContent;
     const savedPickup = first.querySelector("[data-track-pickup]").hash;
     const pickupAddress = new URLSearchParams(savedPickup.split("?")[1]).get("addr");
+    first.querySelector("summary").click();
     first.querySelector("[data-save]").click();
     get("saved").click();
     require(total() === 1 && displayed()[0].querySelector("strong").textContent === savedAddress, "saved filter did not show just the saved stop");
@@ -47,6 +50,28 @@ async function audit() {
 
     const guide = await (await fetch("/data/guide.json")).json();
     const taipei = guide.areas.find(a => a.id === "taipei");
+    const dropOffs = await (await fetch("/data/snapshots/" + taipei.facilities_source + ".json")).json();
+    const facility = dropOffs.records[0];
+    location.hash = "trucks?" + new URLSearchParams({area: "taipei", lang: "en", facility: facility.id, date: "2026-02-21"});
+    await waitFor(() => get("places").querySelector(".pickup-preview h1")?.textContent === facility.addr, "shared timed drop-off");
+    const preview = get("places").querySelector(".pickup-preview");
+    require(preview.textContent.includes(facility.phone), "the shared drop-off lost its publisher contact");
+    require(preview.querySelector("a[href^='https://www.google.com/maps/dir/']"), "the shared drop-off lost its directions");
+    location.hash = "trucks?area=taipei&lang=en&facility=unlisted-dropoff";
+    await waitFor(() => preview !== get("places").firstElementChild &&
+        get("places").firstElementChild.textContent.includes("This drop-off is missing from the current directory."),
+        "unknown timed drop-off");
+    const schedule = await (await fetch("/data/snapshots/" + taipei.schedule_source + ".json")).json();
+    const sharedRoute = schedule.records.find(row => row.id === savedId)?.route_id;
+    require(sharedRoute, "the fixture stop has no stable route ID");
+    location.hash = "trucks?" + new URLSearchParams({
+        area: "taipei", lang: "en", line: sharedRoute, date: "2026-02-21", stream: "recycling",
+    });
+    await waitFor(() => get("stop-list-details")?.open && displayed().length > 0, "shared Taipei route");
+    const routeAddresses = new Set(schedule.records.filter(row => row.route_id === sharedRoute).map(row => row.addr));
+    require(displayed().every(row => routeAddresses.has(row.querySelector("strong").textContent)), "the shared route shows other routes");
+    require(get("places").querySelector("[data-all-truck-routes]"), "the shared route has no way back to the city");
+    report.sharedDirectoryLinks = true;
     const recorded = await (await fetch("/data/snapshots/" + taipei.bins_source + ".json")).json();
     location.hash = "bins?area=taipei&lang=en";
     await waitFor(() => get("bin-kind"), "both Taipei bin inventories");

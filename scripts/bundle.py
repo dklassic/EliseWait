@@ -1,7 +1,6 @@
-"""Assemble static metadata and a versioned offline manifest. Requires Python 3.11+."""
+"""Stage validated release data for web, mobile and weekly review. Requires Python 3.11+."""
 from collections import Counter, defaultdict
 from datetime import date
-import fcntl
 import hashlib
 import json
 import os
@@ -673,29 +672,3 @@ if "--check-data" in sys.argv[2:]:
             "hakka": sum(bool(item.get("hakka")) for item in shared),
         })
     sys.exit(0)
-# Cache the dictionary and shell together. Geographic snapshots are cached on first use.
-files = [p for p in sorted(stage.rglob("*")) if p.is_file() and
-         "snapshots" not in p.parts and "media" not in p.relative_to(stage).parts and p.name not in ("sw.js", "location-boundaries.json")]
-digest = hashlib.sha256()
-for path in files + sorted((stage / "data/snapshots").glob("*.json")) + [stage / "location-boundaries.json", stage / "sw.js"]:
-    digest.update(path.relative_to(stage).as_posix().encode())
-    digest.update(path.read_bytes())
-worker = stage / "sw.js"
-worker.write_text(worker.read_text().replace('"BUILD_VERSION"', json.dumps(digest.hexdigest()[:16]))
-                  .replace('["BUILD_FILES"]', json.dumps([p.relative_to(stage).as_posix() for p in files])))
-
-
-# Replace the generated output only after all assets and the worker are complete.
-# Concurrent local builds may compile in parallel and serialize this final rename.
-with Path("target/guide-publish.lock").open("w") as lock:
-    fcntl.flock(lock, fcntl.LOCK_EX)
-    destination = Path("dist")
-    previous = stage.parent / "previous"
-    if destination.exists():
-        destination.rename(previous)
-    try:
-        stage.rename(destination)
-    except OSError:
-        if previous.exists():
-            previous.rename(destination)
-        raise

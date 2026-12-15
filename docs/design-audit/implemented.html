@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Elise, Wait! · Cross-platform review</title>
+<style>
+:root { --ink:#193d30; --muted:#52655a; --green:#155d44; --line:#d5dcd0; color:var(--ink); background:#faf9f4; font:1rem/1.5 system-ui, sans-serif }
+* { box-sizing:border-box }
+body { margin:0 auto; padding:clamp(1rem,3vh,2rem) clamp(1rem,4vw,3rem); max-width:80rem }
+h1 { font-size:clamp(1.5rem,3vw,2rem); margin:.25rem 0 .8rem; line-height:1.2; letter-spacing:-.02em }
+header, footer { color:var(--muted); font-size:.925rem }
+nav, footer { display:flex; flex-wrap:wrap; gap:.45rem 1rem; align-items:center }
+nav { gap:.3rem; padding-bottom:.75rem; border-bottom:1px solid var(--line) }
+a { color:var(--green); text-underline-offset:3px }
+nav a, footer a { display:inline-flex; align-items:center; min-height:44px }
+nav a { padding:.5rem .85rem; font-size:.95rem; text-decoration:none; border-radius:.55rem; font-weight:600 }
+nav a:is(:hover,:focus-visible) { background:#e4ecde }
+nav a[aria-current] { color:white; background:var(--green) }
+a:focus-visible { outline:3px solid #a74b2c; outline-offset:3px }
+p { margin:.8rem 0 }
+#examples { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; align-items:start; justify-items:center }
+figure { margin:0; width:100%; text-align:center }
+figcaption { margin:0 auto .55rem; font-weight:650 }
+figure a { display:inline-block; max-width:100% }
+img { display:block; width:auto; max-width:100%; height:auto; max-height:clamp(28rem,65vh,54rem); border:1px solid var(--line); border-radius:.8rem }
+#examples.wide { grid-template-columns:1fr 1fr }
+.wide figure:first-child { grid-row:span 2 }
+footer { margin-top:1rem; border-top:1px solid var(--line); padding-top:.5rem }
+@media(max-width:47rem) {
+  #examples, #examples.wide { grid-template-columns:1fr }
+  nav a { padding-inline:.65rem }
+  img { max-height:76vh }
+}
+</style>
+</head>
+<body>
+<header>Elise, Wait! · Local builds · 15 December 2026</header>
+<main>
+  <h1>Compare the same task across platforms</h1>
+  <nav aria-label="Choose a task">
+    <a href="#home">Home set</a>
+    <a href="#first">First visit</a>
+    <a href="#item">Newspaper</a>
+    <a href="#places">Eligible stops</a>
+    <a href="#wide">Large screens</a>
+  </nav>
+  <p id="description" aria-live="polite"></p>
+  <div id="examples"></div>
+  <p id="context"></p>
+</main>
+<footer>
+  <span>Open any screenshot at full size.</span>
+  <a href="comparison.html">Original design study</a>
+  <a href="implemented/alert.png">In-page alert</a>
+  <a href="implemented/tracking.png">Tracking</a>
+  <a href="implemented/phone-expanded.png">Expanded list</a>
+  <a href="implemented/pad-reminder-confirmed.png">Saved reminder</a>
+</footer>
+<script>
+const pages = {
+  home: [
+    "Xinyi District · The 21:15–21:19 pickup is 244 m away. Set a reminder, get directions or track the visit.",
+    "The same test pin gives an 800 m search on all three platforms. The screenshots were taken at different times, so the countdown varies."
+  ],
+  first: [
+    "Taipei City · Check today’s materials, set a home location or find a stop by district.",
+    "Android was offline with a downloaded timetable. Each screen distinguishes municipal information from a pickup near home."
+  ],
+  item: [
+    "Newspaper · Read the preparation steps and open Friday, December 18, the next eligible recycling day.",
+    "The lookup was made on Tuesday, December 15. The alternative date action keeps the original date available for checking exceptions."
+  ],
+  places: [
+    "Eligible stops · Check the date and remove the Monday and Friday restriction without restarting the search.",
+    "The web app opens with a map and a direct list action. The native apps start with a list and a map control. External map tiles were blocked for the browser test."
+  ],
+  wide: [
+    "Large screens · See the next pickup and today’s materials side by side.",
+    "The iPad uses its native tab bar. Web and Android retain their normal navigation at these widths."
+  ]
+};
+const links = [...document.querySelectorAll("nav a")];
+function show() {
+  const key = location.hash.slice(1);
+  const page = Object.hasOwn(pages, key) ? key : "home";
+  const wide = page === "wide";
+  for (const link of links) {
+    if (link.hash === "#" + page) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  }
+  document.getElementById("description").textContent = pages[page][0];
+  document.getElementById("context").textContent = pages[page][1];
+  const screens = document.getElementById("examples");
+  screens.classList.toggle("wide", wide);
+  const platforms = wide ? [["apple","iPad"],["web","Desktop web"],["android","Android · wide"]] :
+    [["web","Mobile web"],["apple","iPhone"],["android","Android"]];
+  screens.replaceChildren(...platforms.map(([file, name]) => {
+    const figure = document.createElement("figure");
+    const label = document.createElement("figcaption");
+    label.textContent = name;
+    const link = document.createElement("a");
+    const image = new Image();
+    image.src = link.href = "implemented/" + file + "-" + page + ".png";
+    image.alt = name + " · " + pages[page][0];
+    link.append(image);
+    figure.append(label, link);
+    return figure;
+  }));
+}
+window.addEventListener("hashchange", show);
+show();
+</script>
+</body>
+</html>

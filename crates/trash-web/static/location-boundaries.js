@@ -83,13 +83,19 @@ export function resolvePosition(boundaries, latitude, longitude, accuracyMeters 
   return {area, district: certainRegion(boundaries.districts[area], point) || ""};
 }
 
-let boundaryRequest;
+let boundaryRequest, sharedIndex, sharedFactory;
+export function useSharedBoundaries(factory) {
+  sharedFactory = factory;
+}
 function loadBoundaries() {
   if (!boundaryRequest) {
     boundaryRequest = fetch(new URL("./location-boundaries.json", import.meta.url))
       .then(response => {
         if (!response.ok) throw new Error("Township boundaries unavailable");
-        return response.json();
+        return response.json().then(boundaries => {
+          if (sharedFactory) sharedIndex = sharedFactory(JSON.stringify(boundaries));
+          return boundaries;
+        });
       })
       .catch(error => { boundaryRequest = undefined; throw error; });
   }
@@ -97,7 +103,9 @@ function loadBoundaries() {
 }
 
 export async function lookupPosition(latitude, longitude, accuracyMeters = 0) {
-  return resolvePosition(await loadBoundaries(), latitude, longitude, accuracyMeters);
+  const boundaries = await loadBoundaries();
+  return sharedIndex ? JSON.parse(sharedIndex.lookup(latitude, longitude, accuracyMeters, false))
+    : resolvePosition(boundaries, latitude, longitude, accuracyMeters);
 }
 
 // A manually confirmed pin can be on a residential street inside the GPS uncertainty margin.
@@ -106,7 +114,9 @@ export function resolveHomePosition(boundaries, latitude, longitude) {
 }
 
 export async function lookupHomePosition(latitude, longitude) {
-  return resolveHomePosition(await loadBoundaries(), latitude, longitude);
+  const boundaries = await loadBoundaries();
+  return sharedIndex ? JSON.parse(sharedIndex.lookup(latitude, longitude, 0, true))
+    : resolveHomePosition(boundaries, latitude, longitude);
 }
 
 // Start on the largest local landmass so disjoint offshore polygons do not zoom the whole map out.

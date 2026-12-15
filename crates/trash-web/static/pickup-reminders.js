@@ -3,12 +3,9 @@ import { esc, icon, readLocal, saveLocal, state, streamName, t, today, weekday, 
 import { wasteLabel } from "./waste-types.js";
 
 const choices = [5, 10, 15, 30];
-const expanded = new Set();
-const selectedVisits = new Map();
-const drafts = new Map();
-const repeatDrafts = new Map();
 const pending = new Set();
-const feedback = new Map();
+const boundPanels = new WeakMap();
+const weekSeconds = 7 * 86400;
 let keyRequest;
 let serviceUnavailable = false;
 
@@ -42,6 +39,16 @@ export function visitReminder(v, date) {
     route: [v.row.route, v.row.run].filter(Boolean).join(" · "), spot: v.row.addr || v.row.operator || v.row.route || v.row.id};
 }
 
+// Only confirmed settings and requests in flight are shared. Home redraws keep
+// their own editor, while tracking a pickup starts from that specific visit.
+export function reminderPanel(v, date, week, editors) {
+  const panel = visitReminder(v, date);
+  panel.week = week;
+  panel.editor = editors?.get(panel.id) ?? {drafts: new Map(), feedback: new Map()};
+  editors?.set(panel.id, panel.editor);
+  return panel;
+}
+
 function savedFor(visit, all = pickupReminders()) {
   return all[visit.weeklyId] ?? all[visit.id];
 }
@@ -50,13 +57,34 @@ function availableMinutes(visit) {
   return Math.ceil((visit.pickup - Date.now() / 1000) / 60) - 1;
 }
 
+export function reminderOpensAt(visit) {
+  return visit.pickup - weekSeconds;
+}
+
+function reminderTime(seconds) {
+  const due = new Date(seconds * 1000);
+  const formatted = new Intl.DateTimeFormat(state.lang === "en" ? "en-GB" : state.lang, {
+    timeZone: "Asia/Taipei", weekday: "short", month: "short", day: "numeric", hour: "2-digit", minute: "2-digit", hourCycle: "h23",
+  }).format(due);
+  return `<time datetime="${due.toISOString()}">${esc(formatted)}</time> <span>${t("（台灣時間）", "(Taiwan time)")}</span>`;
+}
+
+export function reminderWindowNote(visit) {
+  return t("收運前七天內可設定推播通知。開放時間", "Device reminders open seven days before pickup") +
+    " · " + reminderTime(reminderOpensAt(visit));
+}
+
 function selection(panel) {
   const days = panel.week();
   const visits = days.flatMap(day => day.visits);
-  const preferred = selectedVisits.get(panel.id) || panel.id;
+  const preferred = panel.editor.selected || panel.id;
   const visit = visits.find(v => v.id === preferred && availableMinutes(v) >= 0)
-    || visits.find(v => availableMinutes(v) >= 0);
+    || (!panel.tracked && !panel.editor.selected ? visits.find(v => availableMinutes(v) >= 0) : undefined);
   return {days, visit};
+}
+
+function summaryVisit(panel) {
+  return panel.editor.selected ? selection(panel).visit || panel : panel;
 }
 
 function dayPicker(days, visit, group) {
@@ -107,39 +135,41 @@ function leadSettings(visit, value, weekly, saved) {
   const minutes = Number(value);
   const valid = value !== "" && Number.isInteger(minutes) && minutes >= 0 && minutes <= max;
   const changed = minutes !== saved?.minutes || weekly !== !!saved?.weekly;
+  const open = reminderOpensAt(visit) * 1000 <= Date.now();
   let preview;
-  if (valid) {
-    const due = new Date((visit.pickup - minutes * 60) * 1000);
-    const formatted = new Intl.DateTimeFormat(state.lang === "en" ? "en-GB" : state.lang, {
-      timeZone: "Asia/Taipei", weekday: "short", month: "short", day: "numeric", hour: "2-digit", minute: "2-digit", hourCycle: "h23",
-    }).format(due);
+  if (!open) {
+    preview = reminderWindowNote(visit);
+  } else if (valid) {
     preview = (weekly ? t("下次提醒", "Next reminder") : t("提醒時間", "Reminder time")) +
-      ` · <time datetime="${due.toISOString()}">${esc(formatted)}</time> <span>${t("（台灣時間）", "(Taiwan time)")}</span>`;
+      " · " + reminderTime(visit.pickup - minutes * 60);
   } else {
     preview = t(`請輸入 0 至 ${max} 的整數分鐘數。`, `Enter a whole number from 0 to ${max} minutes.`);
   }
-  return {max, valid, minutes, canSave: valid && changed, preview};
+  return {max, valid, minutes, canSave: valid && changed && open, preview};
 }
 
 export function reminderControl(panel) {
-  const open = expanded.has(panel.id);
+  const {open = false, drafts, feedback} = panel.editor;
+  const {days, visit} = open ? selection(panel) : {visit: summaryVisit(panel)};
+  const saved = visit && savedFor(visit);
+  const busy = pending.has(panel.id) || pending.has(visit?.id);
+  const disabled = busy ? "disabled" : "";
+  const confirmed = saved?.minutes != null;
+  const status = confirmed ? (saved.weekly ? t("已設定每週提醒", "Weekly reminder set") : t("已設定單次提醒", "One-time reminder set")) : "";
+  const cancel = confirmed ? `<button type="button" data-cancel value="${esc(visit.id)}" ${disabled}>${t("取消提醒", "Cancel reminder")}</button>` : "";
   let settings = "";
   if (open) {
-    const {days, visit} = selection(panel);
-    const saved = visit && savedFor(visit);
-    const weekly = visit && (repeatDrafts.get(visit.id) ?? !!saved?.weekly);
-    const busy = pending.has(panel.id);
-    const disabled = busy ? "disabled" : "";
+    const draft = visit && drafts.get(visit.id);
+    const weekly = draft?.weekly ?? !!saved?.weekly;
     const group = esc(panel.id);
     settings = `<div class="reminder-editor"><fieldset class="reminder-schedule" ${disabled}><legend>${t("收運日", "Pickup day")}</legend>
       ${dayPicker(days, visit, group)}</fieldset>`;
     if (visit) {
-      const value = drafts.get(visit.id) ?? saved?.minutes ?? Math.min(5, availableMinutes(visit));
+      const value = draft?.minutes ?? saved?.minutes ?? Math.min(5, availableMinutes(visit));
       const lead = leadSettings(visit, value, weekly, saved);
       const leadLabel = t("收運前幾分鐘提醒", "Minutes before pickup");
       const repeatLabel = t("每週" + weekdayLabel(visit.day), "Every " +
         new Intl.DateTimeFormat("en", {timeZone: "Asia/Taipei", weekday: "long"}).format(visit.pickup * 1000));
-      const status = saved?.minutes != null ? (saved.weekly ? t("已設定每週提醒", "Weekly reminder set") : t("已設定單次提醒", "One-time reminder set")) : "";
       settings += `<fieldset class="reminder-visits" ${disabled}><legend>${t("收運時段", "Pickup time")}</legend>
         <div class="reminder-calls">${pickupTimes(days.find(day => day.date === visit.date), visit, panel)}</div></fieldset>
         <fieldset class="reminder-frequency" ${disabled}><legend>${t("提醒頻率", "Frequency")}</legend><div class="reminder-modes">
@@ -153,14 +183,24 @@ export function reminderControl(panel) {
           <div class="reminder-presets">${choices.map(m => `<button type="button" data-preset="${m}" aria-label="${m} ${t("分鐘", "minutes")}" aria-pressed="${lead.valid && lead.minutes === m}" ${m > lead.max ? "disabled" : ""}>${m}</button>`).join("")}</div>
         </fieldset><div class="reminder-actions"><p data-preview aria-live="polite">${lead.preview}</p>
           <button type="button" class="primary" data-enable ${busy || !lead.canSave ? "disabled" : ""}>${icon("bell")} ${saved?.minutes != null ? t("更新提醒", "Update reminder") : t("設定提醒通知", "Set reminder")}</button>
-          ${saved?.minutes != null ? `<button type="button" data-cancel ${disabled}>${t("取消提醒", "Cancel reminder")}</button>` : ""}
+          ${cancel}
           <small role="status">${esc(feedback.get(visit.id) || status)}</small></div>`;
     } else {
-      settings += `<p>${t("未來七天內沒有可設定提醒的已確認班次。", "No confirmed pickups remain in these seven days.")}</p>`;
+      settings += `<p>${t("無法為此班次設定提醒。請選擇其他可用的班次。", "This pickup is unavailable for reminders. Choose another available pickup.")}</p>`;
     }
     settings += "</div>";
   }
-  return `<div class="pickup-reminder" data-reminder-id="${esc(panel.id)}"><button type="button" data-settings aria-expanded="${open}">${icon("bell")} ${t("收運通知設定", "Pickup notification settings")}</button>${settings}</div>`;
+  const action = confirmed ? t("編輯提醒", "Edit reminder") : t("設定提醒", "Set reminder");
+  let summary = "";
+  if (!open && confirmed) {
+    let alert = visit.pickup - saved.minutes * 60;
+    if (saved.weekly && alert <= Date.now() / 1000) alert += weekSeconds;
+    summary = `<p class="reminder-confirmed" role="status">${status} · ${esc(visit.spot)}<br>${reminderTime(alert)}</p>`;
+  }
+  const note = !open && feedback.get(visit.id);
+  return `<div class="pickup-reminder" data-reminder-id="${esc(panel.id)}">${summary}
+    <button type="button" data-settings aria-expanded="${open}" ${disabled}>${icon("bell")} ${action}</button>
+    ${open ? settings : cancel}${note ? `<p role="status">${esc(note)}</p>` : ""}</div>`;
 }
 
 // The nearby list redraws at each minute boundary. Reconnect focus to the same
@@ -226,11 +266,14 @@ export async function reminderSubscription() {
 
 export function bindReminders(output, visits) {
   if (supportsPush()) void pushKey();
-  const panelFor = el => visits.get(el.closest("[data-reminder-id]")?.dataset.reminderId);
+  for (const control of output.querySelectorAll("[data-reminder-id]"))
+    boundPanels.set(control, visits.get(control.dataset.reminderId));
+  const panelFor = el => boundPanels.get(el.closest("[data-reminder-id]"));
   function redraw(control, panel, focus) {
     const template = document.createElement("template");
     template.innerHTML = reminderControl(panel);
     const replacement = template.content.firstElementChild;
+    boundPanels.set(replacement, panel);
     control.replaceWith(replacement);
     if (focus) replacement.querySelector(focus)?.focus();
   }
@@ -244,8 +287,7 @@ export function bindReminders(output, visits) {
     }
     const weekly = control.querySelector("[data-weekly]").checked;
     const lead = leadSettings(visit, input.value, weekly, savedFor(visit));
-    drafts.set(visit.id, input.value);
-    repeatDrafts.set(visit.id, weekly);
+    panel.editor.drafts.set(visit.id, {minutes: input.value, weekly});
     input.max = lead.max;
     control.querySelector("[data-enable]").disabled = !lead.canSave;
     control.querySelector('[data-step="-1"]').disabled = !lead.valid || lead.minutes <= 0;
@@ -272,10 +314,10 @@ export function bindReminders(output, visits) {
       const day = panel.week().find(day => day.date === event.target.value);
       const next = day?.visits.find(visit => visit.id === panel.id && availableMinutes(visit) >= 0)
         || day?.visits.find(visit => availableMinutes(visit) >= 0);
-      if (next) selectedVisits.set(panel.id, next.id);
+      if (next) panel.editor.selected = next.id;
       redraw(control, panel, "[data-day]:checked");
     } else if (event.target.matches("[data-call]")) {
-      selectedVisits.set(panel.id, event.target.value);
+      panel.editor.selected = event.target.value;
       redraw(control, panel, "[data-call]:checked");
     }
   };
@@ -285,9 +327,10 @@ export function bindReminders(output, visits) {
     const control = button.closest("[data-reminder-id]");
     const panel = panelFor(button);
     if (!panel || pending.has(panel.id)) return;
+    const {editor} = panel;
+    const {feedback} = editor;
     if (button.hasAttribute("data-settings")) {
-      if (expanded.has(panel.id)) expanded.delete(panel.id);
-      else expanded.add(panel.id);
+      editor.open = !editor.open;
       redraw(control, panel, "[data-settings]");
       return;
     }
@@ -302,27 +345,31 @@ export function bindReminders(output, visits) {
       updateLead(input);
       return;
     }
-    const {visit} = selection(panel);
-    if (!visit || control.querySelector("[data-call]:checked")?.value !== visit.id) {
-      redraw(control, panel, "[data-call]:checked");
+    const cancelling = button.hasAttribute("data-cancel");
+    const visit = input ? selection(panel).visit : summaryVisit(panel);
+    const target = cancelling ? button.value : control.querySelector("[data-call]:checked")?.value;
+    if (!visit || target !== visit.id) {
+      redraw(control, panel, "[data-settings]");
       return;
     }
     const id = visit.id;
-    const minutes = input.valueAsNumber;
-    const weekly = control.querySelector("[data-weekly]").checked;
-    const storageId = weekly ? visit.weeklyId : id;
-    if (button.hasAttribute("data-enable")) {
+    if (pending.has(id)) return;
+    if (!cancelling) {
       updateLead(input);
       if (button.disabled || !input.reportValidity()) return;
     }
     pending.add(panel.id);
+    pending.add(id);
     control.querySelectorAll("button, input").forEach(el => { el.disabled = true; });
     try {
       const entry = savedFor(visit);
-      if (button.hasAttribute("data-cancel")) {
+      if (cancelling) {
         if (entry) await cancelPushReminder(entry.token);
         feedback.set(id, t("已取消提醒。", "Reminder cancelled."));
       } else {
+        const minutes = input.valueAsNumber;
+        const weekly = control.querySelector("[data-weekly]").checked;
+        const storageId = weekly ? visit.weeklyId : id;
         const sub = await reminderSubscription();
         const token = entry?.token || crypto.randomUUID().replaceAll("-", "");
         const all = pickupReminders();
@@ -338,17 +385,28 @@ export function bindReminders(output, visits) {
         delete updated[id];
         updated[storageId] = {...detail, minutes};
         saveLocal("pickup-push", updated);
+        const saved = pickupReminders()[storageId];
+        if (saved?.token !== token || saved.minutes !== minutes)
+          throw Error(t("無法更新此瀏覽器儲存的提醒。", "Could not update this browser’s saved reminders."));
         feedback.delete(id);
       }
-      drafts.delete(id);
-      repeatDrafts.delete(id);
+      editor.open = false;
+      editor.drafts.delete(id);
     } catch (err) {
       feedback.set(id, err.message || t("無法設定提醒。", "Could not set the reminder."));
     } finally {
       pending.delete(panel.id);
+      pending.delete(id);
       document.getElementById("reminders-page")?.dispatchEvent(new Event("refresh"));
-      const current = [...output.querySelectorAll("[data-reminder-id]")].find(el => el.dataset.reminderId === panel.id);
-      if (current) redraw(current, panel, "[data-call]:checked");
+      // Another row or a newly opened detail may show this visit while the
+      // permission prompt is still open. Keep all of its controls in sync.
+      for (const current of document.querySelectorAll("[data-reminder-id]")) {
+        const bound = boundPanels.get(current);
+        if (!bound || (bound.id !== panel.id && bound.id !== id && bound.editor.selected !== id)) continue;
+        const focus = bound.editor === editor && output.contains(current) &&
+          (document.activeElement === document.body || current.contains(document.activeElement));
+        redraw(current, bound, focus ? (bound.editor.open ? "[data-call]:checked" : "[data-settings]") : "");
+      }
     }
   };
 }

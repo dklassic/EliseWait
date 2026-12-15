@@ -1,5 +1,5 @@
 [workspace]
-members = ["crates/trash-core", "crates/trash-data", "crates/trash-web", "crates/trash-api"]
+members = ["crates/trash-core", "crates/trash-data", "crates/trash-web", "crates/trash-api", "crates/trash-mobile"]
 resolver = "2"
 
 [workspace.package]

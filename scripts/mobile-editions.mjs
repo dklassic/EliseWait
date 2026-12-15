@@ -2,6 +2,7 @@ import {createHash} from "node:crypto";
 import {mkdir, readFile, writeFile, rename} from "node:fs/promises";
 import {join, resolve} from "node:path";
 import {pathToFileURL} from "node:url";
+import {regionalMetadata, stopPickups} from "./mobile-pickup-services.mjs";
 import {sortingData} from "./mobile-sorting.mjs";
 
 export const digest = bytes => createHash("sha256").update(bytes).digest("hex");
@@ -45,12 +46,15 @@ export async function buildEditions(release, destination = join(release, "editio
   await pack("sorting", await sortingData(release, guide), []);
   await pack("boundaries", await read(join(release, "location-boundaries.json")), ["sorting"]);
   await pack("reference", {
-    tags: guide.tags, source_records: guide.source_records, cleaning_teams: guide.cleaning_teams,
+    tags: guide.tags, source_records: guide.source_records, area_names: Object.fromEntries(guide.areas.map(a => [a.id, [a.name_en, a.name_zh]])), cleaning_teams: guide.cleaning_teams,
     bulky_areas: guide.bulky_areas, bulky_item_types: guide.bulky_item_types,
   }, ["sorting"]);
   for (const area of guide.areas) {
     const id = area.id;
     if (!slug.test(id)) throw Error("Invalid municipality ID");
+    if (area.ministry_route_entries) {
+      await pack(`ministry-${id}`, await read(join(snapshotDirectory, `ministry-routes-${id}.json`)), []);
+    }
     const snapshots = {};
     const keys = ["schedule", "facilities", "bins", "clothing_bins"];
     for (const kind of keys) {
@@ -66,21 +70,8 @@ export async function buildEditions(release, destination = join(release, "editio
       }
     }
     const bounds = [area.schedule_source, area.facilities_source].flatMap(source => guide.nearby_bounds[source] ?? []);
-    await pack(`region-${id}`, {
-      id,
-      calendar: guide.calendars[id],
-      daily_routes: guide.daily_routes[id],
-      bulky: guide.bulky_areas.includes(id) ? await read(join(release, "data/bulky", id + ".json")) : null,
-      fleet: guide.live[area.live_source] ?? null,
-      live_review: {
-        route_relay: area.route_relay, assigned_trips: area.assigned_trips, chiayi_trip: area.chiayi_trip,
-        chiayi_street_trip: area.chiayi_street_trip, city_estimate_scopes: area.city_estimate_scopes,
-        estimates: guide.live[area.arrivals_source],
-        arrival_routes: area.arrival_routes, arrival_streams: area.arrival_streams,
-        arrival_models: id === "kaohsiung" ? await read(join(release, "arrival-models.json")) : undefined,
-      },
-      snapshots,
-    }, ["sorting"], bounds);
+    const region = await regionalMetadata(release, guide, area);
+    await pack(`region-${id}`, {...region, pickup_actions: stopPickups(area, snapshots.schedule?.records || []), snapshots}, ["sorting"], bounds);
   }
   const schema = {major: 1, minor: 0};
   const body = {schema, source_revision: guide.revision, reader_capabilities: ["sorting-v1", "regions-v1"], packs};

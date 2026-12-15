@@ -5,9 +5,7 @@
   container: nearby-visits / inline-size;
 }
 .nearby-visits li {
-  display: grid;
-  grid-template-columns: minmax(6.1rem, max-content) minmax(0, 1fr);
-  gap: .8rem;
+  display: block;
   border-top: 1px solid var(--line, #d6dfd6);
   padding: .7rem 0;
 }
@@ -25,21 +23,45 @@
 .nearby-stop [data-save][aria-pressed="true"] .ico { fill: currentColor; }
 .home-overview .home-nearby { background: #f2f6eb; }
 .home-nearby summary { cursor: pointer; color: var(--green); }
-.home-point-prompt {
-  max-width: 38ch;
-  color: var(--muted);
-  line-height: 1.55;
-  margin: .65rem 0 1rem;
+.nearby-when > small { flex-basis: 100%; font-weight: 650; }
+.nearby-stop .stop-materials { display: flex; flex-wrap: wrap; gap: .25rem .5rem; margin-top: .55rem; font-size: .93rem; }
+#nearby-next [data-priority="reminder"] [data-settings],
+#nearby-next [data-priority="travel"] .actions > a:first-child {
+  color: white;
+  border-color: var(--green);
+  background: var(--green);
 }
+#nearby-next .pickup-reminder { max-width: none; }
+#nearby-next [data-settings] { width: 100%; }
+.nearby-visits .visit-options summary { display: flex; align-items: start; flex-direction: column; gap: .2rem; }
+.nearby-visits .visit-options summary > span:nth-child(2) { font-weight: 650; }
+.nearby-visits .visit-options .nearby-when { display: inline-flex; flex-wrap: wrap; gap: .25rem .65rem; align-items: baseline; }
+.nearby-visits .visit-options .nearby-when small { flex-basis: auto; }
+.nearby-visits .visit-options .stop-materials { margin: .15rem 0; }
+.nearby-visits li:has([data-save][aria-pressed="true"]) .visit-options .nearby-when::after { content: "★"; color: var(--green); }
+.nearby-visits .visit-options .nearby-stop { padding-block: .5rem; }
+.nearby-visits .visit-options .actions { margin-top: .4rem; }
+@container nearby-visits (min-width: 40rem) {
+  .nearby-visits .visit-options summary { display: grid; grid-template-columns: 10rem minmax(0, 1fr) auto; }
+  .nearby-visits .visit-options .nearby-when { grid-row: 1 / 3; display: grid; }
+  .nearby-visits .visit-options .stop-materials { grid-column: 2 / -1; }
+}
+#nearby-next .actions > * { flex: auto; }
+#nearby-next .actions { gap: .45rem; }
+#nearby-next .actions > * { min-height: 44px; justify-content: center; padding-inline: .65rem; }
+#nearby-next [data-priority="reminder"] [data-track-pickup],
+#nearby-next [data-priority="travel"] .actions > a:first-child { flex-basis: 100%; }
+#nearby-next [data-priority="reminder"] [data-track-pickup] { color: var(--green); background: transparent; border-color: transparent; text-decoration: underline; }
+#nearby-next .actions > [data-save], #nearby-next .actions > [data-directions] { font-size: .95rem; }
+#home-nearby-results h3 { font-size: 1rem; margin-top: 1rem; }
 .home-point-link, #nearby-full {
   display: inline-flex;
   align-items: center;
   gap: .35rem;
-  margin-top: .8rem;
+  min-height: 44px;
   font-size: .9rem;
   font-weight: 650;
 }
-.home-nearby > .home-point-link:first-child { margin: 0 0 1rem; }
 #home-nearby-results > p, [data-visits] > p {
   margin-top: .65rem;
   color: var(--muted);
@@ -59,7 +81,7 @@
   margin-bottom: .55rem;
 }
 #nearby-next .nearby-when strong {
-  font: 700 clamp(1.8rem, 3.6vw, 3rem)/1.1 var(--display);
+  font: 700 clamp(1.8rem, 3.6vw, 2.5rem)/1.1 var(--display);
   font-variant-numeric: tabular-nums;
   letter-spacing: -.035em;
 }
@@ -113,7 +135,10 @@
   accent-color: var(--green);
 }
 @media (max-width: 420px) {
-  .nearby-visits li { grid-template-columns: minmax(0, 1fr); gap: .25rem; }
+  .nearby-filters { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; }
+  .nearby-filters label { min-width: 0; }
+  .nearby-filters .nearby-past { grid-column: 1 / -1; }
+  .nearby-filters select { min-width: 0; width: 100%; }
 }
 .pickup-reminder {
   margin-top: .65rem;
@@ -277,9 +302,6 @@
 :is(#reminders-page, #saved-stops-page) section + section { margin-top: 1.25rem; }
 .reminder-list-action small { display: block; }
 .reminder-list-action [aria-disabled="true"] { opacity: .65; cursor: wait; }
-@container nearby-visits (max-width: 28rem) {
-  .nearby-visits li:has(.reminder-editor) { grid-template-columns: minmax(0, 1fr); gap: .25rem; }
-}
 @media (forced-colors: active) {
   .reminder-day input:checked + span, .reminder-modes input:checked + span,
   .reminder-presets [aria-pressed="true"] { border: 2px solid Highlight; }

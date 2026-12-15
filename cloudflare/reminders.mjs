@@ -1,5 +1,5 @@
 import {buildPushPayload} from "@block65/webcrypto-web-push";
-import {nearbyVisits} from "../crates/trash-web/static/home-nearby.js";
+import {scheduledVisitAddress} from "../crates/trash-web/static/home-nearby.js";
 import {bucket} from "./bucket.mjs";
 
 const week = 7 * 86400;
@@ -38,11 +38,7 @@ export async function scheduledSpot(assets, rule, pickup) {
   };
   const [guide, rows] = await Promise.all([load("calendar.json"), load(rule.kind + "-" + bucket(rule.stop) + ".json")]);
   const row = rows?.find(r => r.id === rule.stop);
-  if (!guide || !row || pickup % 60 !== 0) return null;
-  const wall = new Date((pickup + 8 * 3600) * 1000).toISOString();
-  const feed = {area: {id: rule.area}, kind: rule.kind, snapshot: {records: [row]}};
-  const {visits} = nearbyVisits(guide, [feed], wall.slice(0, 10), row, 0);
-  return visits.some(v => v.time === wall.slice(11, 16)) ? row.addr || row.operator || row.route || row.id : null;
+  return guide && row ? scheduledVisitAddress(guide, rule.area, rule.kind, row, pickup) : null;
 }
 
 export async function sendPush(r, vapid) {

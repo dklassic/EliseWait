@@ -1,0 +1,222 @@
+import Foundation
+import CryptoKit
+import Darwin
+
+let directory = URL(fileURLWithPath: CommandLine.arguments[1])
+let edition = try SortingStore.open(at: directory)
+let hit = edition.search(query: "筍殼", limit: 5).first!
+precondition(hit.item.id == "bamboo-shoot-husk")
+precondition(hit.item.name.en == "Bamboo shoot husk")
+for (area, stream) in [("taipei", "food"), ("new-taipei", "general")] {
+    let guidance = try edition.guidance(item: hit.item.id, context: Context(
+        area: area, date: "2026-12-04", district: nil, village: nil
+    ), condition: nil)
+    precondition(guidance.handoffs.first?.stream == stream)
+    precondition(!guidance.handoffs.first!.evidenceUrls.isEmpty)
+}
+precondition(edition.search(query: "寶特貧", limit: 5).first?.suggestion == true)
+print("Swift offline binding smoke passed")
+
+if let path = ProcessInfo.processInfo.environment["ELISE_EDITION_DIR"] {
+    try await checkEditionUpdate(URL(fileURLWithPath: path))
+}
+
+func checkEditionUpdate(_ staged: URL) async throws {
+    let pointer = try editionReferences(data: Data(contentsOf: staged.appendingPathComponent("current.json")))
+    let published = try JSONSerialization.jsonObject(with: Data(contentsOf: staged.appendingPathComponent(pointer[0].url))) as! [String: Any]
+    let sortingDescriptor = (published["packs"] as! [String: Any])["sorting"] as! [String: Any]
+    let sorting = try Data(contentsOf: staged.appendingPathComponent(sortingDescriptor["url"] as! String))
+
+    let boundaries = Data("{\"fixture\":\"boundaries\"}".utf8)
+    let reference = Data("{\"fixture\":\"municipal-reference\"}".utf8)
+    func editionFixture(_ revision: String, _ time: String, major: Int = 1,
+                        dependent: Bool = false) throws -> (EditionReference, [String: Data], String) {
+        let region = Data("""
+        {"id":"taipei","snapshots":{"schedule":{"publisher":"Fixture","catalog":"https://example.invalid",
+        "records":[{"id":"fixture-stop","addr":"測試站點","time":"\(time)","service_days":[5]}]}}}
+        """.utf8)
+        func descriptor(_ bytes: Data, dependencies: [String]) -> [String: Any] {
+            let hash = digest(bytes)
+            return ["url": "packs/\(hash).json", "sha256": hash, "bytes": bytes.count, "dependencies": dependencies]
+        }
+        let regionDescriptor = descriptor(region, dependencies: dependent ? ["reference", "sorting"] : ["sorting"])
+        let sortingDescriptor = descriptor(sorting, dependencies: [])
+        var packs = ["sorting": sortingDescriptor, "region-taipei": regionDescriptor]
+        var assets = [sortingDescriptor["url"] as! String: sorting, regionDescriptor["url"] as! String: region]
+        if dependent {
+            for (name, bytes, dependency) in [("boundaries", boundaries, "sorting"), ("reference", reference, "boundaries")] {
+                let entry = descriptor(bytes, dependencies: [dependency])
+                packs[name] = entry
+                assets[entry["url"] as! String] = bytes
+            }
+        }
+        let body: [String: Any] = [
+            "source_revision": revision, "schema": ["major": major, "minor": 0],
+            "reader_capabilities": ["sorting-v1", "regions-v1"],
+            "packs": packs,
+        ]
+        let bytes = try JSONSerialization.data(withJSONObject: body, options: [.sortedKeys])
+        let id = digest(bytes)
+        let url = "\(id)/manifest.json"
+        assets[url] = bytes.dropLast() + Data(",\"id\":\"\(id)\"}".utf8)
+        return (EditionReference(id: id, url: url), assets, regionDescriptor["url"] as! String)
+    }
+
+    let (previous, previousAssets, _) = try editionFixture("before", "19:30")
+    let (next, nextAssets, nextRegion) = try editionFixture("after", "20:00")
+    let (future, futureAssets, futureRegion) = try editionFixture("future", "20:30", major: 2)
+    func encodedPointer(_ candidates: EditionReference...) throws -> Data {
+        try JSONSerialization.data(withJSONObject: [
+            "schema": ["major": 1, "minor": 0],
+            "editions": candidates.map { reference -> [String: Any] in
+                var fields: [String: Any] = ["id": reference.id, "url": reference.url]
+                if reference.id == previous.id { fields["retained"] = true }
+                return fields
+            },
+        ])
+    }
+    var fixtures = previousAssets.merging(nextAssets) { _, new in new }
+        .merging(futureAssets) { _, new in new }
+    fixtures["current.json"] = try encodedPointer(future, next, previous)
+    let files = FixtureAssets(fixtures)
+    let manager = FileManager.default
+    let limitedVolume = ProcessInfo.processInfo.environment["ELISE_STORAGE_TEST_VOLUME"].map { URL(fileURLWithPath: $0) }
+    let store = (limitedVolume ?? manager.temporaryDirectory).appendingPathComponent(UUID().uuidString)
+    try manager.createDirectory(at: store, withIntermediateDirectories: false)
+    defer { try? manager.removeItem(at: store) }
+    let client = EditionClient(directory: store, download: { key, limit in try await files.read(key, limit: limit) })
+    let altered = String(decoding: nextAssets[next.url]!, as: UTF8.self).replacingOccurrences(of: "after", with: "fake!")
+    await files.replace(next.url, bytes: Data(altered.utf8))
+    let (old, _) = try await client.update(area: "taipei")
+    precondition(old.id() == previous.id)
+    await files.replace(next.url, bytes: nextAssets[next.url]!)
+    await files.replace(nextRegion, bytes: Data())
+    let (fallback, _) = try await client.update(area: "taipei")
+    precondition(fallback.id() == previous.id)
+    await files.replace(nextRegion, bytes: nextAssets[nextRegion]!)
+    if limitedVolume != nil {
+        let activePath = store.appendingPathComponent("active.json")
+        let activeBefore = try Data(contentsOf: activePath)
+        let packs = store.appendingPathComponent("packs")
+        let originalPacks = Set(try manager.contentsOfDirectory(atPath: packs.path))
+
+        func verifyFullUpdate(phase: String, expectedPacks: Set<String>) async throws {
+            let reserve = try exhaustTestVolume(in: store)
+            defer { try? manager.removeItem(at: reserve) }
+            await files.resetRequests()
+            do {
+                _ = try await client.update(area: "taipei")
+                preconditionFailure("The \(phase) update must fail when the volume is full")
+            } catch EditionError.StorageUnavailable {
+                let requested = await files.requested(previous.url)
+                precondition(!requested, "Storage failure must stop the update before trying an older candidate")
+            }
+            let reopened = try EditionClient(directory: store).active()
+            let persisted = try Data(contentsOf: activePath)
+            let time = try reopened.region(area: "taipei").place(kind: "schedule", id: "fixture-stop")?.time
+            let installed = Set(try manager.contentsOfDirectory(atPath: packs.path))
+            precondition(persisted == activeBefore && reopened.id() == previous.id && time == "19:30")
+            precondition(installed == expectedPacks, "Staging files from failed updates must be cleaned up")
+            print("Storage recovery: \(phase), ENOSPC → StorageUnavailable, retained \(reopened.id()) and 19:30")
+        }
+
+        try await verifyFullUpdate(phase: "pack write", expectedPacks: originalPacks)
+        let candidate = try Release.inspect(store: store.path, expected: next.id, data: nextAssets[next.url]!)
+        try await client.prepare(candidate, id: "region-taipei")
+        let stagedPacks = Set(try manager.contentsOfDirectory(atPath: packs.path))
+        precondition(stagedPacks.count == originalPacks.count + 1)
+        try await verifyFullUpdate(phase: "edition activation", expectedPacks: stagedPacks)
+    }
+    let (current, _) = try await client.update(area: "taipei")
+    precondition(current.id() == next.id)
+    let earlierTime = try old.region(area: "taipei").place(kind: "schedule", id: "fixture-stop")?.time
+    let currentTime = try client.active().region(area: "taipei").place(kind: "schedule", id: "fixture-stop")?.time
+    precondition(earlierTime == "19:30" && currentTime == "20:00")
+    let requestedFutureManifest = await files.requested(future.url)
+    let requestedFuturePack = await files.requested(futureRegion)
+    precondition(requestedFutureManifest && !requestedFuturePack)
+    if limitedVolume != nil { print("Storage recovery: retry adopted \(current.id()) and 20:00") }
+    await files.replace("current.json", bytes: try encodedPointer(previous, future, next))
+    let (rolledBack, _) = try await client.update(area: "taipei")
+    let rolledBackTime = try rolledBack.region(area: "taipei").place(kind: "schedule", id: "fixture-stop")?.time
+    precondition(rolledBack.id() == previous.id && rolledBackTime == "19:30")
+    let (dependent, dependentAssets, dependentRegion) = try editionFixture("dependent", "20:15", dependent: true)
+    for (key, value) in dependentAssets { await files.replace(key, bytes: value) }
+    let leafDigest = digest(boundaries)
+    let leafPath = "packs/\(leafDigest).json"
+    let middlePath = "packs/\(digest(reference)).json"
+    let damaged = Data(repeating: 32, count: boundaries.count)
+    await files.replace("current.json", bytes: try encodedPointer(dependent, previous))
+    await files.replace(leafPath, bytes: damaged)
+    await files.resetRequests()
+    let (retained, _) = try await client.update(area: "taipei")
+    precondition(retained.id() == previous.id)
+    let prematureReference = await files.requested(middlePath)
+    let prematureRegion = await files.requested(dependentRegion)
+    precondition(!prematureReference && !prematureRegion)
+
+    await files.replace(leafPath, bytes: boundaries)
+    let (adopted, _) = try await client.update(area: "taipei")
+    let adoptedTime = try adopted.region(area: "taipei").place(kind: "schedule", id: "fixture-stop")?.time
+    precondition(adopted.id() == dependent.id && adoptedTime == "20:15")
+    try damaged.write(to: store.appendingPathComponent("packs/\(leafDigest)"))
+    await files.resetRequests()
+    let (repaired, _) = try await client.update(area: "taipei")
+    let downloadedLeaf = await files.requested(leafPath)
+    let downloadedRegion = await files.requested(dependentRegion)
+    precondition(repaired.id() == dependent.id && downloadedLeaf && !downloadedRegion)
+    print("Swift dependency recovery: damaged leaf retained 19:30, then adopted 20:15 and repaired a cached dependency")
+    print("Swift edition compatibility: skipped schema 2, adopted 20:00, rolled back to 19:30")
+    print("Swift edition download and fallback smoke passed")
+}
+
+actor FixtureAssets {
+    private var files: [String: Data]
+    private var requests = Set<String>()
+
+    init(_ files: [String: Data]) { self.files = files }
+
+    func replace(_ key: String, bytes: Data) { files[key] = bytes }
+    func resetRequests() { requests.removeAll() }
+    func requested(_ key: String) -> Bool { requests.contains(key) }
+
+    func read(_ key: String, limit: Int) throws -> Data {
+        requests.insert(key)
+        guard let data = files[key] else { throw EditionError.MissingData }
+        guard data.count <= limit else { throw EditionError.DamagedPack }
+        return data
+    }
+}
+
+func exhaustTestVolume(in store: URL) throws -> URL {
+    let manager = FileManager.default
+    let disk = try manager.attributesOfFileSystem(forPath: store.path)
+    let capacity = (disk[.systemSize] as? NSNumber)?.uint64Value ?? 0
+    precondition(capacity > 0 && capacity <= 64 * 1024 * 1024, "Storage test requires a dedicated volume of at most 64 MiB")
+    let reserve = store.appendingPathComponent("space-reserve")
+    try Data().write(to: reserve)
+    let file = try FileHandle(forWritingTo: reserve)
+    defer { try? file.close() }
+    for size in [1024 * 1024, 4096] {
+        let page = Data(repeating: 0x5a, count: size)
+        for attempt in 0...Int(capacity) / size {
+            precondition(attempt < Int(capacity) / size, "The volume did not return ENOSPC")
+            do {
+                try file.write(contentsOf: page)
+            } catch {
+                let failure = error as NSError
+                let underlying = failure.userInfo[NSUnderlyingErrorKey] as? NSError
+                let outOfSpace = failure.domain == NSPOSIXErrorDomain && failure.code == Int(ENOSPC)
+                    || failure.domain == NSCocoaErrorDomain && failure.code == NSFileWriteOutOfSpaceError
+                    || underlying?.domain == NSPOSIXErrorDomain && underlying?.code == Int(ENOSPC)
+                guard outOfSpace else { throw error }
+                break
+            }
+        }
+    }
+    return reserve
+}
+
+func digest(_ data: Data) -> String {
+    SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined()
+}

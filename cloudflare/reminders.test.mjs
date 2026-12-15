@@ -60,11 +60,12 @@ test("rebuilding reminder assets drops the two retired Beigan visits even when t
   assert.equal(JSON.parse(await readFile(snapshot)).records.length, 3);
 });
 
-test("Worker persists an alarm through restart, cancels another and sends readable Web Push", {timeout: 45000}, async () => {
+test("Worker disables estimates and APNs independently and still sends readable Web Push", {timeout: 45000}, async () => {
   const receiver = createECDH("prime256v1");
   const publicKey = receiver.generateKeys();
   const auth = randomBytes(16);
   const vapid = execFileSync(process.execPath, ["cloudflare/generate-vapid.mjs", "mailto:test@example.org"], {encoding: "utf8"});
+  const fcm = JSON.stringify({project_id: "elise-test", client_email: "sender@example.org", private_key: "test config"});
   const received = [];
   const dir = await mkdtemp(join(tmpdir(), "elise-worker-"));
   const options = {
@@ -93,7 +94,8 @@ test("Worker persists an alarm through restart, cancels another and sends readab
       {type: "ESModule", path: "bundle.mjs", contents: await readFile("target/cloudflare-test/worker.js", "utf8")}
     ], compatibilityDate: "2026-11-29",
     durableObjects: {REMINDERS: {className: "PickupReminder", useSQLite: true}},
-    resourcePersistencePath: dir, bindings: {VAPID: vapid},
+    resourcePersistencePath: dir, bindings: {VAPID: vapid, NATIVE_FCM: fcm, NATIVE_FLEET_AREAS: "kaohsiung,kaohsiung-estimates", NATIVE_APNS: JSON.stringify({environment: "sandbox",
+      team_id: "ABCDEFGHIJ", key_id: "0123456789", topic: "tw.elisewait.app", private_key: "test config"})},
     serviceBindings: {ASSETS: request => {
       const path = new URL(request.url).pathname;
       if (path === "/reminder-data/lienchiang/calendar.json") return Response.json({calendars:{lienchiang:{}}});
@@ -108,9 +110,14 @@ test("Worker persists an alarm through restart, cancels another and sends readab
   let mf = new Miniflare(convertV4MiniflareOptions(options));
   const base = "https://elise.test/api/reminders";
   const post = (suffix, data) => mf.dispatchFetch(base + suffix, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(data)});
+  const capabilities = async () => (await mf.dispatchFetch("https://elise.test/api/native/v1/capabilities")).json();
   try {
+    assert.deepEqual(await capabilities(), {version: 1, web_push: true, fleet: ["kaohsiung", "kaohsiung-estimates"], apns: true, fcm: true});
+    const dropOff = await mf.dispatchFetch("https://elise.test/open/taipei/facility/fixture-dropoff?lang=en", {redirect: "manual"});
+    assert.equal(dropOff.status, 302);
+    assert.equal(dropOff.headers.get("location"), "https://elise.test/#trucks?area=taipei&facility=fixture-dropoff&lang=en");
     assert.equal((await (await mf.dispatchFetch(base + "/key")).json()).key, JSON.parse(vapid).publicKey);
-    const r = {token: randomBytes(16).toString("hex"), pickup: Math.floor(Date.now()/1000) + 66,
+    const r = {token: randomBytes(16).toString("hex"), pickup: Math.floor(Date.now()/1000) + 70,
       minutes: 1, english: true, spot: "測試站", weekly: null, subscription: {
         endpoint: "https://fcm.googleapis.com/fcm/send/local-test",
         keys: {p256dh: publicKey.toString("base64url"), auth: auth.toString("base64url")}
@@ -133,8 +140,15 @@ test("Worker persists an alarm through restart, cancels another and sends readab
     assert.equal((await post("", other)).status, 200);
     assert.equal((await post("/cancel", other)).status, 200);
     await mf.dispose();
-    mf = new Miniflare(convertV4MiniflareOptions(options));
+    const fleet = "kaohsiung";
+    mf = new Miniflare(convertV4MiniflareOptions({...options, bindings: {...options.bindings, NATIVE_FLEET_AREAS: fleet}}));
+    assert.deepEqual(await capabilities(), {version: 1, web_push: true, fleet: [fleet], apns: true, fcm: true});
+    const retained = await (await mf.dispatchFetch("https://elise.test/inspect?id=" + r.token)).json();
+    assert.equal(retained.alarm, (r.pickup - 60) * 1000);
+    await mf.dispose();
+    mf = new Miniflare(convertV4MiniflareOptions({...options, bindings: {VAPID: vapid, NATIVE_FCM: fcm, NATIVE_FLEET_AREAS: fleet}}));
     await mf.ready;
+    assert.deepEqual(await capabilities(), {version: 1, web_push: true, fleet: [fleet], apns: false, fcm: true});
     const stored = await (await mf.dispatchFetch("https://elise.test/inspect?id=" + r.token)).json();
     assert.equal(stored.job.pickup, r.pickup);
     assert.equal(stored.alarm, (r.pickup - 60) * 1000);

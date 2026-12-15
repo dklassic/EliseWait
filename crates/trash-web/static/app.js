@@ -1,5 +1,6 @@
+import { startTrackerAlerts } from "./tracker-alerts.js";
 import { wasteText, wasteLabel } from "./waste-types.js";
-import init, { Dictionary, resolve_rules } from "./pkg/trash_web.js";
+import init, { CalendarIndex, Dictionary, LocationIndex, item_verdict, resolve_rules } from "./pkg/trash_web.js";
 import {
   $,
   zh,
@@ -22,8 +23,8 @@ import {
 import { showHomePointPicker } from "./home-point-picker.js";
 import { findHomeLocations, savedHomePoint, storeHomePoint } from "./home-location.js";
 import { showLocationPicker } from "./location-picker.js";
-import { districtsForArea, locationBounds, lookupHomePosition, lookupPosition } from "./location-boundaries.js";
-import { districtNames } from "./collection-days.js";
+import { districtsForArea, locationBounds, lookupHomePosition, lookupPosition, useSharedBoundaries } from "./location-boundaries.js";
+import { districtNames, useSharedAgenda } from "./collection-days.js";
 import { renderHome } from "./home.js";
 import { renderSavedStops } from "./saved-stops.js";
 import { renderReminderList } from "./reminder-list.js";
@@ -34,7 +35,7 @@ import { clothingBinLink, isClothingBinQuery, sortingGuide, tagLinks, wearableCl
 import { renderSchedule } from "./schedule.js";
 import { showBulky } from "./bulky.js";
 import { itemDisposalLabel, itemPickupPlan, itemPickupSummary, pickupService } from "./item-days.js";
-import { showPlaces, stopPlaces } from "./places.js";
+import { placeSession, showFacilityPreview, showPlaces, stopPlaces } from "./places.js";
 import { showStopPreview } from "./stop-preview.js";
 
 let guide,
@@ -49,7 +50,7 @@ const change = (view, values = {}) => {
   location.hash = route(view, values);
 };
 const routeFields = [
-  "query", "item", "step", "category", "tag", "condition", "date", "stream", "days", "district", "village", "stop", "line", "seq", "at", "addr",
+  "query", "item", "step", "mode", "category", "tag", "condition", "date", "stream", "days", "district", "village", "stop", "facility", "line", "seq", "at", "addr",
 ];
 function context() {
   if (state.view === "home") return { district: state.district, pickups: readRoute().params.get("pickups") };
@@ -71,6 +72,7 @@ const views = {
   schedule: ["收運日程", "Agenda", "calendar", "日程", "Agenda"],
   trucks: ["地點", "Places", "pin", "地點", "Places"],
 };
+const dropOffType = {icon: "clock", name: ["限時收受點", "Timed drop-offs"], use: ["定點交付", "Fixed sites"]};
 const placeTypes = {
   trucks: {icon: "truck", name: ["垃圾車站點", "Pickup stops"], use: ["家戶垃圾與回收", "Trash & recycling"]},
   bins: {icon: "bin", name: ["公共垃圾桶", "Public bins"], use: ["隨身垃圾", "Street litter"]},
@@ -94,21 +96,32 @@ function renderHeader() {
     `Change location, ${[district, municipality].filter(Boolean).join(", ")}`,
   ));
   updateLocationLink();
-  $("brand").href = route("home", {district: state.district});
   const placeSearch = Object.hasOwn(placeTypes, state.view);
   const currentService = placeSearch ? "trucks" : state.view;
-  const pickupPreview = state.view === "trucks" && state.stop;
+  const pickupPreview = state.view === "trucks" && (state.stop || state.facility);
+  // A shared pickup can be in a different municipality. Home and Guide
+  // return to the resident's saved context, even during that preview.
+  const defaults = placeSearch && savedArea();
+  const destination = view => defaults && ["home", "guide"].includes(view)
+    ? route(view, {area: defaults, lang: readLocal("lang", state.lang)})
+    : route(view, {district: state.district});
+  $("brand").href = destination("home");
+  const dropOffs = state.view === "trucks" && city().facilities_source && (state.facility || (!state.stop && state.mode === "facilities"));
   const currentPlaceHref = pickupPreview
-    ? route("trucks", {district: state.district, date: state.date, stream: state.stream, days: state.days})
+    ? previousPlacesUrl() || route("trucks", {district: state.district, date: state.date, stream: state.stream, days: state.days, mode: dropOffs ? "facilities" : ""})
     : location.hash;
   if (placeSearch) {
     $("place-title").textContent = t("地點查詢", "Find a place");
-    $("place-title").hidden = !!pickupPreview;
+    $("place-finder").hidden = !!pickupPreview;
     $("place-types").setAttribute("aria-label", t("地點類型", "Place type"));
-    $("place-types").innerHTML = Object.entries(placeTypes).map(([view, type]) => {
-      const current = view === state.view;
-      const href = current ? currentPlaceHref : route(view, {district: state.district});
-      return `<a href="${esc(href)}"${current ? ` aria-current="${pickupPreview ? "location" : "page"}"` : ""}>
+    const types = Object.entries(placeTypes);
+    if (city().facilities_source) types.splice(1, 0, ["trucks", dropOffType]);
+    $("place-types").innerHTML = types.map(([view, type]) => {
+      const facilities = type === dropOffType;
+      const current = view === state.view && facilities === Boolean(dropOffs);
+      const href = current ? currentPlaceHref : route(view, {district: state.district,
+        ...(view === "trucks" ? {date: state.date, mode: facilities ? "facilities" : ""} : {})});
+      return `<a ${facilities ? 'id="switch-mode"' : ""} href="${esc(href)}"${current ? ` aria-current="${pickupPreview ? "location" : "page"}"` : ""}>
         <span class="place-symbol">${icon(type.icon)}</span>
         <span class="place-label"><strong>${t(...type.name)}</strong> <small>${t(...type.use)}</small></span>
       </a>`;
@@ -117,7 +130,7 @@ function renderHeader() {
   $("navigation").innerHTML = Object.entries(views)
     .map(
       ([v, [z, e, i, shortZh, shortEn]]) =>
-        `<a class="${v === currentService ? "active" : ""}" ${v === currentService ? 'aria-current="page"' : ""} href="${esc(placeSearch && v === "trucks" ? currentPlaceHref : route(v, {district: state.district}))}" aria-label="${t(z, e)}">${icon(i)}<span class="nav-full">${t(z, e)}</span><span class="nav-short">${t(shortZh, shortEn)}</span></a>`,
+        `<a class="${v === currentService ? "active" : ""}" ${v === currentService ? 'aria-current="page"' : ""} href="${esc(placeSearch && v === "trucks" ? currentPlaceHref : destination(v))}" aria-label="${t(z, e)}">${icon(i)}<span class="nav-full">${t(z, e)}</span><span class="nav-short">${t(shortZh, shortEn)}</span></a>`,
     )
     .join("");
 }
@@ -230,16 +243,27 @@ function showPicker(params) {
   $("location-title").focus();
 }
 
-let disposeView;
-function applyRoute(event) {
+let disposeView, pickupOrigin;
+function previousPlacesUrl() {
+  if (!pickupOrigin || pickupOrigin.stop !== state.stop || pickupOrigin.area !== state.area) return;
+  return route("trucks", {...pickupOrigin.params, lang: state.lang});
+}
+function applyRoute(event, placeDraft) {
   if (event?.type === "hashchange" && event.newURL !== location.href) return;
   const {path, params} = readRoute();
+  const returning = pickupOrigin && path === "trucks" && !params.get("stop") &&
+    (location.hash === pickupOrigin.hash || location.hash === previousPlacesUrl());
+  if (returning) placeDraft = pickupOrigin.draft;
+  if (pickupOrigin && (params.get("stop") !== pickupOrigin.stop || params.get("area") !== pickupOrigin.area)) pickupOrigin = undefined;
   const switchingPlaceType = $("place-types").contains(document.activeElement);
   const editingPin = params.get("location") === "pin";
   if (!editingPin) pinContext = undefined;
+  const changingOverview = state.view === "home" && path === "home" &&
+    Boolean($("nearby-back")) !== (params.get("pickups") === "all");
   const previousArea = state.area,
     previousView = state.view,
     previousStop = state.stop,
+    previousFacility = state.facility,
     previousItem = state.item;
   const area = params.has("area") ? params.get("area") : savedArea();
   state.area = areaExists(area) ? area : "";
@@ -275,7 +299,6 @@ function applyRoute(event) {
   }
   if (previousArea !== state.area) showAll = false;
   if (!state.district) state.village = "";
-  saveLocal("lang", state.lang);
   if (disposePicker) {
     disposePicker();
     disposePicker = undefined;
@@ -307,6 +330,8 @@ function applyRoute(event) {
     : state.view === "bulky" ? t("大型廢棄物", "Bulky waste pickup")
     : state.view === "saved-stops" ? t("已收藏站點", "Saved stops")
     : state.view === "reminders" ? t("收運提醒", "Pickup reminders")
+    : state.view === "trucks" && state.facility ? t("限時收受點", "Timed drop-off")
+    : state.view === "trucks" && state.mode === "facilities" && city()?.facilities_source ? t(...dropOffType.name)
     : state.view === "trucks" && state.stop ? t("收運班次", "Pickup preview")
     : t(...(placeTypes[state.view]?.name || views[state.view]));
   document.title = [pageName, state.area && areaName(city()), t("愛麗絲，小等一下！", "Elise, Wait!")].filter(Boolean).join(" · ");
@@ -314,6 +339,7 @@ function applyRoute(event) {
   $("skip").textContent = t("跳至內容", "Skip to content");
   if (picking) {
     $("brand").href = route("home", {district: state.district});
+    window.scrollTo(0, 0);
     showPicker(params);
     return;
   }
@@ -330,18 +356,21 @@ function applyRoute(event) {
   else if (state.view === "bulky") showBulky(guide, city());
   else if (state.view === "install") renderInstallGuide(pageName);
   else if (state.view === "sources") renderCredits();
-  else if (state.view === "trucks" && state.stop) disposeView = showStopPreview($("places"), guide, city(), {...state});
-  else showPlaces(guide, city());
+  else if (state.view === "trucks" && state.facility) disposeView = showFacilityPreview($("places"), city(), {...state});
+  else if (state.view === "trucks" && state.stop) disposeView = showStopPreview($("places"), guide, city(), {...state, backUrl: previousPlacesUrl()});
+  else showPlaces(guide, city(), local(sharedMap.get(state.item)?.names), placeDraft);
   renderHeader();
-  if (previousView !== state.view || (state.view === "trucks" && state.stop)) window.scrollTo(0, 0);
+  if (changingOverview || previousView !== state.view || (state.view === "trucks" && (state.stop || state.facility))) window.scrollTo(0, 0);
   if (event?.type === "hashchange") {
-    if (state.view === "guide" && state.item !== previousItem && previousView === "guide") {
+    if (changingOverview) $("home-title").focus({preventScroll: true});
+    else if (state.view === "guide" && state.item !== previousItem && previousView === "guide") {
       const target = state.item ? $("answer").querySelector("h2") :
         $("guide").querySelector(`[data-item="${CSS.escape(previousItem)}"]`);
       (target || $("query")).focus();
     } else if (switchingPlaceType && !$("place-finder").hidden) {
       $("place-types").querySelector("[aria-current]").focus({preventScroll: true});
-    } else if (state.view !== previousView || (state.view === "trucks" && previousStop !== state.stop))
+    } else if (state.view !== previousView ||
+        (state.view === "trucks" && (previousStop !== state.stop || previousFacility !== state.facility)))
       $("content").focus({preventScroll: true});
   }
 }
@@ -381,17 +410,6 @@ function catalogSource(row) {
   return row.catalog_evidence || (row.catalog ? row : undefined);
 }
 
-function exactCatalogPickup(item, candidates) {
-  if (!candidates.some(row => row.condition?.startsWith("source-")) ||
-      !candidates.every(row => !row.condition || catalogSource(row) && row.condition.startsWith("source-")))
-    return;
-  const [first] = candidates;
-  const schedule = pickupSchedule(first);
-  if (!schedule || !candidates.every(row => row.stream === first.stream && pickupSchedule(row) === schedule)) return;
-  const exact = candidates.filter(row => catalogSource(row)?.source_name === item.names[zh]);
-  if (exact.length === 1) return exact[0];
-}
-
 function guidePickupLookup(file) {
   const byItem = new Map();
   for (const row of file?.rule || []) {
@@ -404,12 +422,8 @@ function guidePickupLookup(file) {
     if (cache.has(key)) return cache.get(key);
     const rows = byItem.get(item.id) || [];
     const input = rows.length && JSON.stringify({ ...file, rule: rows });
-    const resolve = date => {
-      const candidates = input ? JSON.parse(resolve_rules(input, state.area,
-        item.id, date, state.district, state.village, condition)) : [];
-      const preferred = !condition && exactCatalogPickup(item, candidates);
-      return { candidates, records: preferred ? [preferred] : candidates, condition: preferred?.condition || condition };
-    };
+    const resolve = date => input ? JSON.parse(item_verdict(input, state.area, item.id,
+      date, state.district, state.village, condition, item.names[zh])) : {candidates: [], records: [], condition};
     const resolved = resolve(state.date);
     const { candidates, records } = resolved;
     const schedule = records.length === 1 && pickupSchedule(records[0]);
@@ -669,9 +683,12 @@ function pickupLinks(item, service, days, plan) {
     ? `<a class="button" href="${esc(route("schedule", { district: state.district, date: plan.next || state.date }))}">${icon("calendar")}${t("查看當地班表", "Local schedule")}</a>` : "";
   const trucks = date => esc(route("trucks", { stream: service, days: days?.join(","), date, item: item.id,
     condition: state.condition, district: state.district, village: state.village }));
-  const selected = `<a class="button primary" href="${trucks(state.date)}">${icon("truck")}${t("查收運班次", "Find eligible pickups")}</a>`;
-  return plan.next && plan.next !== state.date
-    ? selected + `<a class="button" href="${trucks(plan.next)}">${t("查看", "See stops for")} ${esc(plan.next)}${t(" 的班次", "")}</a>` : selected;
+  const date = plan.next || state.date;
+  const day = new Intl.DateTimeFormat(state.lang, {weekday: "short", month: "short", day: "numeric", timeZone: "Asia/Taipei"})
+    .format(new Date(date + "T12:00:00+08:00"));
+  const label = plan.next ? t(`查看 ${day} 班次`, `See pickups for ${day}`) : t("查詢站點班表", "Check stop timetable");
+  return `<a class="button primary" href="${trucks(date)}">${icon("truck")}${esc(label)}</a>` +
+    (date !== state.date ? `<a class="button" data-change-date href="${trucks(state.date)}">${t("查其他日期", "Check a different day")}</a>` : "");
 }
 
 function handoffSteps(item, steps, days) {
@@ -855,18 +872,18 @@ function renderAnswer(pickup) {
       reason += t(` · 「${wasteText(local(item.names))}」符合「${entry}」。`, ` · ${wasteText(local(item.names))} falls under “${entry}”.`);
     }
     verdict = `<p><span class="badge">${ruleVerdict(r.catalog_relation === "agreement" && (source.official_status || source.official_category) ? source : r)}</span></p><p class="disposal-instruction">${wasteText(local(r.instructions))}</p>`;
-    content = `<p class="verdict-basis">${reason}</p>`;
+    let evidence = `<p class="verdict-basis">${reason}</p>`;
     const prior = r.item_evidence;
     if (prior && ![local(r.instructions), local(source.instructions)].includes(local(prior.instructions)))
-      content += `<p class="catalog-instructions"><strong>${t("地方品項說明", "Local item instructions")}</strong> · ${wasteText(local(prior.instructions))}</p>`;
+      verdict += `<p class="catalog-instructions"><strong>${t("地方品項說明", "Local item instructions")}</strong> · ${wasteText(local(prior.instructions))}</p>`;
     if (r.catalog_evidence && local(source.instructions) !== local(r.instructions))
-      content += `<p class="catalog-instructions"><strong>${t("市府交付說明", "Municipal handling instructions")}</strong> · ${wasteText(local(source.instructions))}</p>`;
+      verdict += `<p class="catalog-instructions"><strong>${t("市府交付說明", "Municipal handling instructions")}</strong> · ${wasteText(local(source.instructions))}</p>`;
     if (state.lang === "en" && source.source_language_note)
-      content += `<p class="source-instructions" lang="zh-Hant-TW">${wasteText(source.instructions[zh])}</p>`;
+      evidence += `<p class="source-instructions" lang="zh-Hant-TW">${wasteText(source.instructions[zh])}</p>`;
     if (source.source_name && source.source_name !== item.names[zh]) {
       const label = source.scope_source_kind === "guide" ? t("地方分類指引", "Municipal sorting guide")
         : source.scope_source_kind === "authored" ? t("地方規則品項", "Local rule for") : t("市府品名", "City entry");
-      content += `<p>${label} · <span lang="zh-Hant-TW">${esc(source.source_name)}</span></p>`;
+      evidence += `<p>${label} · <span lang="zh-Hant-TW">${esc(source.source_name)}</span></p>`;
     }
     if (plan.steps) content += handoffSteps(item, plan.steps, r.days);
     const localGuide = helpLink();
@@ -883,15 +900,15 @@ function renderAnswer(pickup) {
     }
     const sourceLinks = [...new Map(evidenceLinks.map(link => [link.url, link])).values()]
       .filter(link => link.url !== consultUrl && link.url !== r.source_url);
-    if (sourceLinks.length) content += `<ul class="source-links">${sourceLinks.map(link =>
+    if (sourceLinks.length) evidence += `<ul class="source-links">${sourceLinks.map(link =>
       `<li><a href="${url(link.url)}">${esc(link.label)} ↗</a></li>`).join("")}</ul>`;
     const matched = matchedItemTags(item, r, choice);
     const shared = choice && !r.listed && !matched.length ? (choice.tags || []).filter(tag => item.tags?.includes(tag)) : [];
-    content += renderTags("matched", matched) + renderTags("shared", shared);
-    content += choice ? renderTags("guide", choice.tags?.filter(tag => !matched.includes(tag) && !shared.includes(tag))) : renderTags("rule", r.tags);
+    evidence += renderTags("matched", matched) + renderTags("shared", shared);
+    evidence += choice ? renderTags("guide", choice.tags?.filter(tag => !matched.includes(tag) && !shared.includes(tag))) : renderTags("rule", r.tags);
     if ((national || r.action_kind === "consult") && localGuide !== r.source_url && !sourceLinks.some(link => link.url === localGuide))
-      content += `<p><a href="${url(localGuide)}">${esc(areaName(city()))} · ${t("當地分類指引", "Local sorting guide")}</a></p>`;
-    if (r.stream === "check" && !r.official_status && !r.official_category) content += recyclingHelpline();
+      evidence += `<p><a href="${url(localGuide)}">${esc(areaName(city()))} · ${t("當地分類指引", "Local sorting guide")}</a></p>`;
+    if (r.stream === "check" && !r.official_status && !r.official_category) evidence += recyclingHelpline();
     if (plan.notice) content += `<p class="notice">${wasteText(local(plan.notice.note))} <a href="${url(plan.notice.source)}">${t("官方調整公告", "Official schedule notice")} ↗</a>${sourceDates(plan.notice.source)}</p>`;
     if (plan.serviceScope) content += `<p>${wasteText(local(plan.serviceScope))}</p>`;
     content += `<div class="actions">`;
@@ -905,7 +922,7 @@ function renderAnswer(pickup) {
       content += `<a class="button primary" href="${bulkyUrl}">${wasteText(t("查看大型廢棄物預約方式", "See bulky waste pickup options"))}</a>`;
     else if (!["consult", "components"].includes(r.action_kind))
       content += `<a class="button" href="${url(r.action_url)}">${r.action_kind === "booking" ? t("預約清運 ↗", "Book collection ↗") : r.action_kind === "dropoff" ? t("官方交付指引 ↗", "Official handover guidance ↗") : t("官方清運服務 ↗", "City collection service ↗")}</a>`;
-    content += `</div>
+    content += `</div>${evidence}
         <details class="item-sources"><summary>${t("資料來源", "Sources")}</summary><p class="source-line"><a href="${url(r.source_url)}">${national ? t("全國指引或回收方案來源", "Nationwide guidance or take-back program") : t("官方分類依據", "Municipal guidance")}</a>${sourceDates(r.source_url)}
         ${plan.source && plan.source !== r.source_url ? `<a href="${url(plan.source)}">${t("收運日資料來源", "Pickup schedule source")}</a>${sourceDates(plan.source)}` : ""}</p></details>`;
     content += referencePhotos(item, source, city());
@@ -1041,6 +1058,20 @@ async function boot() {
     json("./data/search.json"),
   ]);
   guide = data;
+  const connectionChanged = () => {
+    if ($("home-offline")) $("home-offline").hidden = navigator.onLine;
+  };
+  window.addEventListener("online", connectionChanged);
+  window.addEventListener("offline", connectionChanged);
+  useSharedBoundaries(bytes => new LocationIndex(bytes));
+  const schedules = new CalendarIndex(JSON.stringify(data.calendars), JSON.stringify(data.daily_routes ?? {}));
+  const areasByCalendar = new WeakMap(Object.entries(data.calendars).map(([area, cal]) => [cal, area]));
+  useSharedAgenda((cal, routes, district, date) => {
+    const area = areasByCalendar.get(cal);
+    if (area && (!routes || data.daily_routes?.[area] === routes)) {
+      return JSON.parse(schedules.day(area, Boolean(routes), district || "", date));
+    }
+  });
   setSourceRecords(data.source_records);
   items = index.items;
   sharedMap = new Map([...items, ...guide.source_groups].map(item => [item.id, item]));
@@ -1058,6 +1089,7 @@ async function boot() {
     .forEach((e) => (e.innerHTML = icon(e.dataset.icon)));
   $("language").onclick = () => {
     state.lang = t("en", zh);
+    saveLocal("lang", state.lang);
     if (disposePicker) {
       pickerDraft = $("home-point-input") ? {coordinateText: $("home-point-input").value, addressQuery: $("home-point-address").value}
         : { area: $("location-area").value, district: $("location-district").value };
@@ -1066,6 +1098,13 @@ async function boot() {
       history.replaceState(null, "", "#" + state.view + "?" + params);
       applyRoute();
       $("language").focus();
+      return;
+    }
+    const placeDraft = placeSession();
+    if (placeDraft) {
+      history.replaceState(null, "", route(state.view, context()));
+      applyRoute(undefined, placeDraft);
+      $("language").focus({preventScroll: true});
       return;
     }
     change(state.view, context());
@@ -1134,6 +1173,14 @@ async function boot() {
   $("schedule-page").addEventListener("change", renderHeader);
   $("bulky-page").addEventListener("change", renderHeader);
   $("places").addEventListener("place-filters-changed", renderHeader);
+  $("places").addEventListener("click", event => {
+    const link = event.target.closest("[data-track-pickup]");
+    if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const draft = placeSession();
+    if (!draft) return;
+    pickupOrigin = {draft, hash: location.hash, area: state.area,
+      stop: readRoute(link).params.get("stop"), params: Object.fromEntries(readRoute().params)};
+  }, true);
   $("skip").onclick = (event) => {
     event.preventDefault();
     $("content").focus();
@@ -1154,6 +1201,7 @@ async function boot() {
   window.addEventListener("pageshow", checkServiceDate);
   window.addEventListener("hashchange", applyRoute);
   applyRoute();
+  startTrackerAlerts(guide);
   if ("serviceWorker" in navigator)
     navigator.serviceWorker.register("./sw.js").catch(() => {});
 }

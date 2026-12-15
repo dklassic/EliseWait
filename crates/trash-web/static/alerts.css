@@ -1,0 +1,28 @@
+#tracker-alert {
+  position: fixed;
+  z-index: 2000;
+  inset: max(.75rem, env(safe-area-inset-top)) .75rem auto;
+  margin-inline: auto;
+  max-width: 34rem;
+  max-height: 45dvh;
+  overflow: auto;
+  background: var(--white);
+  border: 2px solid var(--green);
+  border-radius: .75rem;
+  padding: .65rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .65rem;
+  box-shadow: 0 3px 12px #17372c20;
+}
+#tracker-alert p { margin: .25rem; overflow-wrap: anywhere; font-weight: 600; }
+#tracker-alert button { flex: none; }
+[data-tracker-entry][aria-pressed="true"] { border-color: var(--green); color: var(--green); }
+[data-tracker-entry] span { overflow-wrap: anywhere; white-space: normal; }
+.pickup-preview .stop-alerts { margin-block: .75rem; }
+.stop-alerts .pickup-reminder { margin: 0 0 .5rem; }
+.stop-alerts .meta:empty { display: none; }
+.pickup-reminder .reminder-confirmed { color: var(--green); margin: 0 0 .5rem; overflow-wrap: anywhere; }
+.reminder-confirmed time { font-weight: 700; }
+.pickup-reminder > [data-cancel] { min-height: 2.75rem; margin-block: .25rem; }
