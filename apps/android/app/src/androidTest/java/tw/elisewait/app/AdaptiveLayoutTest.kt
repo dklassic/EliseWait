@@ -184,6 +184,7 @@ class AdaptiveLayoutTest {
                 awaitTag(result)
                 compose.onNodeWithTag(result).performClick()
                 awaitTag("place-close-detail")
+                awaitTag(result)
                 compose.onNodeWithTag(result).assertIsSelected()
                 device.executeShellCommand("wm size 900x1700")
                 awaitTag("navigation-rail", present = false)
@@ -192,6 +193,7 @@ class AdaptiveLayoutTest {
                 compose.waitUntil(12_000) { compose.onNodeWithText("Fixture Lane 81").isDisplayed() }
                 device.executeShellCommand("wm size 1600x2100")
                 awaitTag("place-close-detail")
+                awaitTag(result)
                 compose.onNodeWithTag(result).assertIsSelected()
                 compose.onNodeWithTag("places-search").assertTextContains("Fixture")
                 device.executeShellCommand("wm size 2400x1600")
