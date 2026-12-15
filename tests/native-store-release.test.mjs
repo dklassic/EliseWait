@@ -120,3 +120,31 @@ test("Apple upload options are internal-only and preserve the signed build numbe
   assert.equal(upload.manageAppVersionAndBuildNumber, false);
   assert.throws(() => options("upload"), /only internal TestFlight/);
 });
+
+test("hosted runners stop before reading signing or store credentials", () => {
+  for (const marker of [{GITHUB_ACTIONS: "true"}, {CI: "true"}]) {
+    const options = {env: {PATH: process.env.PATH, ...marker}, stdio: "pipe"};
+    for (const platform of ["ios", "android"]) {
+      assert.throws(() => execFileSync("bash",
+        [`scripts/package-${platform}-release.sh`, "42", "--submit-internal"], options), /locally only/);
+    }
+    assert.throws(() => execFileSync(process.execPath,
+      ["scripts/publish-play-internal.mjs", "fixture.aab", "42"], options), /locally only/);
+    assert.throws(() => execFileSync(process.execPath, ["--input-type=module", "-e",
+      'import {publishPlayInternal} from "./scripts/publish-play-internal.mjs"; await publishPlayInternal({});'],
+    options), /locally only/);
+  }
+});
+
+test("local packaging requires explicit internal submission and a positive build number", () => {
+  // Exercise argument handling without invoking either SDK or a signing tool.
+  const parse = (...args) => execFileSync("bash", ["-euc",
+    'source scripts/native-release-options.sh; echo "$ELISE_BUILD_NUMBER $submit"', "package", ...args], {
+    env: {PATH: process.env.PATH, ELISE_SUBMIT_INTERNAL: "true"}, stdio: "pipe", encoding: "utf8",
+  }).trim();
+  assert.equal(parse("42"), "42 false");
+  assert.equal(parse("42", "--submit-internal"), "42 true");
+  for (const args of [[], ["0"], ["-1"], ["1.1"], ["42", "--upload"], ["42", "--submit-internal", "extra"]]) {
+    assert.throws(() => parse(...args), /usage:/);
+  }
+});

@@ -1,15 +1,21 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")/.."
-: "${ELISE_BUILD_NUMBER:?}" "${ELISE_ANDROID_KEYSTORE_BASE64:?}" "${ELISE_ANDROID_KEYSTORE_PASSWORD:?}" \
+source scripts/native-release-options.sh
+: "${ELISE_ANDROID_KEYSTORE_BASE64:?}" "${ELISE_ANDROID_KEYSTORE_PASSWORD:?}" \
     "${ELISE_ANDROID_KEY_ALIAS:?}" "${ELISE_ANDROID_KEY_PASSWORD:?}"
 if [[ ! "$ELISE_BUILD_NUMBER" =~ ^[1-9][0-9]{0,9}$ ]] || (( ELISE_BUILD_NUMBER > 2100000000 )); then
     echo "Use a positive Android build number up to 2,100,000,000." >&2
     exit 2
 fi
+if [[ "$submit" == true ]]; then
+    : "${ELISE_PLAY_SERVICE_ACCOUNT_BASE64:?}"
+fi
 if [[ -z "${ELISE_API_ORIGIN:-}" ]]; then unset ELISE_API_ORIGIN; fi
+# Only the optional Play client needs access to the service account.
+export -n ELISE_PLAY_SERVICE_ACCOUNT_BASE64
 umask 077
-ELISE_ANDROID_KEYSTORE=$(mktemp "${RUNNER_TEMP:-/tmp}/elise-signing.XXXXXXXX")
+ELISE_ANDROID_KEYSTORE=$(mktemp "${TMPDIR:-/tmp}/elise-signing.XXXXXXXX")
 export ELISE_ANDROID_KEYSTORE
 trap 'rm -f "$ELISE_ANDROID_KEYSTORE"' EXIT
 python3 - <<'PY'
@@ -18,6 +24,7 @@ from pathlib import Path
 encoded = "".join(os.environ["ELISE_ANDROID_KEYSTORE_BASE64"].split())
 Path(os.environ["ELISE_ANDROID_KEYSTORE"]).write_bytes(base64.b64decode(encoded, validate=True))
 PY
+unset ELISE_ANDROID_KEYSTORE_BASE64
 
 java_tools=${JAVA_HOME:+$JAVA_HOME/bin/}
 certificate() {
@@ -34,10 +41,18 @@ if [[ "$actual" != "$expected" ]]; then
     echo "The bundle certificate differs from the configured signing alias." >&2
     exit 1
 fi
-mkdir -p target/android-release
-printf '%s\n' "$actual" | tee target/android-release/signing-certificate-sha256.txt
-python3 - "$bundle" <<'PY' | tee target/android-release/sha256.txt
+output="$PWD/target/android-release/$ELISE_BUILD_NUMBER"
+mkdir -p "$output"
+cp "$bundle" "$output/app-release.aab"
+bundle="$output/app-release.aab"
+printf '%s\n' "$actual" | tee "$output/signing-certificate-sha256.txt"
+python3 - "$bundle" <<'PY' | tee "$output/sha256.txt"
 import hashlib, sys
 with open(sys.argv[1], "rb") as bundle:
     print(hashlib.file_digest(bundle, "sha256").hexdigest(), sys.argv[1])
 PY
+
+if [[ "$submit" == true ]]; then
+    ELISE_PLAY_SERVICE_ACCOUNT_BASE64="$ELISE_PLAY_SERVICE_ACCOUNT_BASE64" \
+        node scripts/publish-play-internal.mjs "$bundle" "$ELISE_BUILD_NUMBER"
+fi

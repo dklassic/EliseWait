@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")/.."
+source scripts/require-local-native.sh
 generated=apps/ios/Generated
 mkdir -p "$generated/Bindings" target
 cargo build --locked --release -p trash-mobile --lib

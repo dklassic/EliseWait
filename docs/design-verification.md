@@ -31,7 +31,7 @@ To reproduce the comparison, use Taipei City, Xinyi District and coordinates `25
 
 ### iPhone text layout
 
-All eight accessibility tests passed on iPhone 17 Pro simulators running iOS 27.2, with zero skips. We tested Guide and Places in English and Traditional Chinese at both standard and maximum system text sizes. Each run checked descriptions, hit regions, traits, Dynamic Type and text clipping on the list and detail screens. The [iPhone CI workflow](../.github/workflows/native-ci.yml) now enables these checks at both sizes.
+All eight accessibility tests passed on iPhone 17 Pro simulators running iOS 27.2, with zero skips. We tested Guide and Places in English and Traditional Chinese at both standard and maximum system text sizes. Each run checked descriptions, hit regions, traits, Dynamic Type and text clipping on the list and detail screens. The [local iPhone suite](../scripts/test-ios-local.sh) now enables these checks at both sizes.
 
 Xcode flagged the timetable timestamp when growing stop rows pushed it past the bottom edge during a text-size change. The result count and timestamp now share a wrapping row above the first stop. Compare [standard text](design-audit/implemented/apple-standard-results.png) and [maximum text](design-audit/implemented/apple-large-controls.png). The [search prompt](design-audit/implemented/apple-large-search.png) shortens to “Search” at accessibility sizes while keeping its full spoken label.
 

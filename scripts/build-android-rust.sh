@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")/.."
+source scripts/require-local-native.sh
 output=${1:?output path required}
 sdk=${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}
 ndk=${ANDROID_NDK_HOME:-${sdk:?set ANDROID_HOME to the Android SDK}/ndk/28.2.13676358}

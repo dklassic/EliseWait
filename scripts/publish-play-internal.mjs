@@ -51,9 +51,16 @@ async function accessToken(credential, fetcher, now) {
   return data.access_token;
 }
 
+function requireLocalRelease() {
+  if (process.env.GITHUB_ACTIONS === "true" || ![undefined, "", "false", "0"].includes(process.env.CI)) {
+    throw Error("EliseWait app builds and releases run locally only. See docs/native-release.md.");
+  }
+}
+
 export async function publishPlayInternal({
   bundle, buildNumber, credential, fetcher = fetch, now = Math.floor(Date.now() / 1000),
 }) {
+  if (fetcher === fetch) requireLocalRelease();
   if (!Number.isSafeInteger(buildNumber) || buildNumber < 1 || buildNumber > 2_100_000_000) {
     throw Error("Use a positive Play build number up to 2,100,000,000.");
   }
@@ -116,6 +123,7 @@ export async function publishPlayInternal({
 
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
   try {
+    requireLocalRelease();
     const [path, number] = process.argv.slice(2);
     if (!path || !/^[1-9]\d*$/.test(number)) throw Error("Usage: publish-play-internal.mjs SIGNED_AAB BUILD_NUMBER");
     let credential;
