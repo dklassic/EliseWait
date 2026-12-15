@@ -474,6 +474,14 @@ final class HomeJourneyTests: XCTestCase {
     private func openHomeSettings(_ id: String, in app: XCUIApplication) {
         let button = app.buttons[id]
         reveal(button, in: app, towardTop: id == "home-locality")
+        // A partly visible row can be hittable while its center is under the floating tab bar.
+        let tabs = app.tabBars.firstMatch
+        if id == "home-edit-location", tabs.exists, tabs.frame.midY > app.frame.midY,
+           tabs.frame.intersects(button.frame) {
+            app.swipeUp(velocity: .slow)
+            XCTAssertTrue(button.isHittable)
+            XCTAssertFalse(tabs.frame.intersects(button.frame))
+        }
         button.tap()
     }
 

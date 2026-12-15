@@ -252,6 +252,9 @@ final class RegionalJourneyTests: XCTestCase {
                 XCTAssertTrue(app.buttons["06:00"].exists)
                 app.buttons["18:00"].tap()
                 XCTAssertEqual(opening.value as? String, "18:00")
+                // Choosing a time adds the reminder details above Save in the sheet.
+                for _ in 0..<3 where !save.exists || !save.isHittable { app.swipeUp() }
+                XCTAssertTrue(save.waitForExistence(timeout: 5))
                 XCTAssertTrue(save.isEnabled)
             }
             app.terminate()
@@ -576,13 +579,19 @@ final class RegionalJourneyTests: XCTestCase {
         let field = app.textFields[language == "en" ? "Date (YYYY-MM-DD)" : "日期（年-月-日）"]
         app.revealInLeadingList(field)
         XCTAssertTrue(field.isHittable)
-        field.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
         let formatter = DateFormatter()
         formatter.locale = Locale(identifier: "en_US_POSIX")
         formatter.timeZone = TimeZone(identifier: "Asia/Taipei")
         formatter.dateFormat = "yyyy-MM-dd"
         let future = formatter.string(from: Date.now.addingTimeInterval(86_400))
-        field.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: (field.value as? String)?.count ?? 10) + future + "\n")
+        // The simulator can report a partial value while delivering the keyboard events.
+        for _ in 0..<2 {
+            field.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
+            let count = (field.value as? String)?.count ?? 10
+            field.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: count) + future + "\n")
+            let entered = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value == %@", future), object: field)
+            if XCTWaiter.wait(for: [entered], timeout: 5) == .completed { break }
+        }
         XCTAssertEqual(field.value as? String, future)
         for _ in 0..<4 where !filters.isHittable { app.swipeDown() }
         filters.tap()
