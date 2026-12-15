@@ -25,5 +25,6 @@ test("local collection, bin inventories and the offline dictionary work in the r
         "#guide?area=taipei&lang=en&item=pet-bottle&date=2026-02-17", intercept);
     assert.ok(offline && report.offlineSearch);
     assert.ok(report.savedStop && report.cityBins > 0 && report.venueBins > 0);
+    assert.ok(report.sharedDirectoryLinks);
     t.diagnostic(JSON.stringify(report));
 });

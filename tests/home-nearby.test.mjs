@@ -5,7 +5,7 @@ import test from "node:test";
 
 import { state, zh } from "../crates/trash-web/static/common.js";
 import { eligible, relativeWindow } from "../crates/trash-web/static/stop-schedules.js";
-import { nearbySources, nearbyVisits, selectUpcoming } from "../crates/trash-web/static/home-nearby.js";
+import { nearbySources, nearbyVisits, scheduledVisitAddress, selectUpcoming } from "../crates/trash-web/static/home-nearby.js";
 
 const city = {id: "local", schedule_source: "stops"};
 const home = {lat: 25.04, lon: 121.52};
@@ -241,6 +241,15 @@ test("Taipei's reviewed facilities retain split windows, weekday changes and mat
   const sunday = "2026-12-06";
   assert.deepEqual(visit(site("天母"), sunday).visits.map(v => [v.time, v.end]),
     [["07:00", "10:00"], ["14:00", "17:00"], ["20:00", "22:00"]]);
+  const {lat, lon, ...addressOnly} = site("天母");
+  const addressFeed = [feed([addressOnly], "facility")];
+  assert.deepEqual(nearbyVisits(guide, addressFeed, sunday, null, 50, {homeAreaId: city.id}).visits.map(v => v.time),
+    ["07:00", "14:00", "20:00"]);
+  assert.deepEqual(nearbyVisits(guide, addressFeed, sunday, {lat, lon, area: city.id}).visits, []);
+  const opening = Date.parse(sunday + "T07:00:00+08:00") / 1000;
+  assert.equal(scheduledVisitAddress(guide, city.id, "facility", addressOnly, opening), addressOnly.addr);
+  assert.equal(scheduledVisitAddress(guide, city.id, "facility", addressOnly, opening + 60), null);
+  assert.equal(scheduledVisitAddress(guide, city.id, "facility", addressOnly, opening + 0.5), null);
   assert.equal(visit(site("景美"), sunday).visits[0].end, "15:00");
   assert.equal(visit(site("景美"), date).visits[0].end, "22:00");
   assert.deepEqual(visit(site("景美"), date).visits[0].streams, ["garbage", "recycling"]);

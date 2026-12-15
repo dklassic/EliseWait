@@ -1,5 +1,7 @@
 import { esc, icon, streamName, t } from "./common.js";
 
+export const materialOrder = ["garbage", "recycling", "food"];
+
 // Keep the municipality's wording, including when a sentence names several streams.
 const terms = {
   general: /不可回收(?:物品|物)?|一般垃圾|普通垃圾|\b(?:general|ordinary|residual|non-recyclable) (?:waste|garbage|trash|refuse)\b/gi,

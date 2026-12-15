@@ -75,7 +75,7 @@ export function renderReminderList(container, areas) {
     const when = entry.weekly
       ? t("每週" + weekdayLabel(entry.day), "Every " + weekday.format(entry.pickup)) + " " + entry.time
       : dateTime.format(entry.pickup);
-    const channel = entry.push ? t("推播通知", "Push notification") : t("垃圾車頁面開啟時提醒", "In the open truck tracker");
+    const channel = entry.push ? t("推播通知", "Push notification") : t("頁內提醒（需保持此分頁在前景）", "In-page alert · keep this tab visible");
     const lead = entry.minutes === 0 ? t("收運時提醒", "At pickup time") : t(`提前 ${entry.minutes} 分鐘`, `${entry.minutes} min before`);
     const cancelLabel = t("取消提醒", "Cancel reminder");
     const store = entry.push ? "pickup-push" : "reminders";
@@ -140,6 +140,7 @@ export function renderReminderList(container, areas) {
         target = await updatePush(id, entry, minutes, weekly);
       } else {
         saveLocal(store, {...all, [id]: {...entry, minutes}});
+        document.dispatchEvent(new Event("tracker-alerts-changed"));
       }
       const saved = readLocal(store, {})[target];
       if (saved?.minutes !== minutes || (entry.token && saved.token !== entry.token))
@@ -173,6 +174,7 @@ export function renderReminderList(container, areas) {
       } else {
         delete all[id];
         saveLocal(store, all);
+        document.dispatchEvent(new Event("tracker-alerts-changed"));
         if (Object.hasOwn(readLocal(store, {}), id)) throw Error("Tracker reminder is still saved");
       }
       if (editor?.id === id && editor.store === store) editor = null;

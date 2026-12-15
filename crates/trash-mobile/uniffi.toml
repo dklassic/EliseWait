@@ -1,0 +1,7 @@
+[bindings.kotlin]
+package_name = "tw.elisewait.core"
+cdylib_name = "trash_mobile"
+
+[bindings.swift]
+module_name = "TrashMobile"
+ffi_module_name = "TrashMobileFFI"

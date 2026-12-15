@@ -1,5 +1,8 @@
 import {createPickupMap, markPickupJunction} from "./truck-map.js";
-import { areaName, esc, exception, icon, local, route, t, today, url, weekday, weekdayLabel } from "./common.js";
+import { areaName, esc, exception, icon, local, offsetDate, route, t, today, url, weekday, shortWeekday } from "./common.js";
+import { siteReminderWeek } from "./home-nearby.js";
+import { bindReminders, reminderControl, reminderOpensAt, reminderPanel, reminderWindowNote } from "./pickup-reminders.js";
+import { trackerReminderControl } from "./tracker-alerts.js";
 import { cleanbusRouteStatus, hsinchuStopStatus, tainanStopStatus, keelungRouteStatus, countyRoutePicker, pickupTrackerLinks, taoyuanStopPicker } from "./pickup-services.js";
 import { districtCalendar } from "./collection-days.js";
 import { bindPickupShare, eligible, houseReferenceNote, loadPlaceSnapshot, mappedStopSegments, pickupUrl, relativeWindow, timetableMinute, timetableQualifier, walkingDirections } from "./stop-schedules.js";
@@ -134,12 +137,38 @@ export function stopMatches(row, selection) {
       row.reviewed_source === "taoyuan-office" && Array.isArray(row.previous_visits) && row.previous_visits.some(matchesTimeAndSequence));
 }
 
+function stopAlerts(output, guide, area, snapshot, row, date, stream, days) {
+  const tracker = trackerReminderControl(area.id, row, date, stream, days);
+  if (!tracker) return;
+  const overnight = row.time.startsWith("24:");
+  const civilDate = overnight ? offsetDate(date, 1) : date;
+  const visit = {area, row, kind: "stop", time: overnight ? "00" + row.time.slice(2) : row.time};
+  const start = civilDate > offsetDate(today(), 6) ? offsetDate(civilDate, -6) : today();
+  let week;
+  const panel = reminderPanel(visit, civilDate, () => week ??= siteReminderWeek(guide, [{area, kind: "stop", snapshot}], start, visit));
+  panel.tracked = true;
+  output.innerHTML = tracker + '<p id="reminder-state" class="meta" role="status"></p>';
+  const opensAt = reminderOpensAt(panel) * 1000;
+  let open = false;
+  function update() {
+    if (open) return Infinity;
+    if (opensAt > Date.now()) return opensAt - Date.now();
+    output.querySelector("[data-push-window]")?.remove();
+    output.insertAdjacentHTML("afterbegin", reminderControl(panel));
+    bindReminders(output, new Map([[panel.id, panel]]));
+    open = true;
+    return Infinity;
+  }
+  if (update() < Infinity) output.insertAdjacentHTML("afterbegin", `<p class="meta" data-push-window>${reminderWindowNote(panel)}</p>`);
+  return update;
+}
+
 export function showStopPreview(container, guide, area, selection) {
   if (selection.stop.startsWith("ministry-")) return showMinistryStop(container, guide, area, selection);
   let disposed = false, stopMap, stopLive, midnight, windowEndTimer, updateClock, selectedRow, cancelJunction;
   const {date, days} = selection;
   const locationName = esc(areaName(area));
-  const back = `<a href="${esc(route("trucks", {area: area.id, district: selection.district, date, stream: selection.stream, days}))}">${t("返回垃圾車地圖", "Back to truck map")}</a>`;
+  const back = `<a href="${esc(selection.backUrl || route("trucks", {area: area.id, district: selection.district, date, stream: selection.stream, days}))}">${t("返回垃圾車地圖", "Back to truck map")}</a>`;
   const official = district => {
     const operator = area.operator_services?.find(o => o.districts.includes(district));
     return `<a href="${url(operator?.url || area.tracker_url)}">${operator ? esc(t(operator.zh, operator.en)) : t("官方清運查詢", "Official collection lookup")} ↗</a>`;
@@ -281,9 +310,10 @@ export function showStopPreview(container, guide, area, selection) {
     const list = shownStops.map(r => `<li data-visit-id="${esc(r.id)}" value="${esc(r.sequence)}"${r.id === row.id ? ' aria-current="step"' : ""}><a href="${esc(pickupUrl(area.id, r, date, stream, days))}"><time>${esc(windowOf(r.time, r.end_time))}</time> ${esc(r.addr)}</a></li>`).join("");
     const sequenceLabel = segment ? t(`第 ${row.sequence} 個路段`, `Segment ${row.sequence}`) : t(`第 ${row.sequence} 站`, `Stop ${row.sequence}`);
     panel.innerHTML = `<div class="pickup-nav">${back}<button data-copy-pickup>${t("複製班次連結", "Copy pickup link")}</button></div><div data-share-feedback role="status"></div><header><span class="eyebrow">${[locationName, esc(row.district), row.time_basis === "earliest" && esc(row.village)].filter(Boolean).join(" · ")}</span><h1>${esc(row.addr)}</h1><p>${esc(routeLabel)}${ordered ? " · " + esc(sequenceLabel) : ""}</p></header>
-      <div class="pickup-filters"><label>${t("收運日期（臺灣時間）", "Service date (Taiwan time)")}<input data-preview-date type="date" value="${esc(date)}"></label><span>${weekdayLabel(serviceDay)}</span></div>
+      <div class="pickup-filters"><label>${t("收運日期（臺灣時間）", "Service date (Taiwan time)")}<input data-preview-date type="date" value="${esc(date)}"></label><span>${shortWeekday(serviceDay)}</span></div>
       ${options || stream ? `<div class="pickup-materials" aria-label="${t("收運類型", "Collection type")}">${options}${stream && !choices.includes(stream) ? wasteLabel(stream) : ""}</div>` : ""}
       ${timetable}${segment ? `<p class="meta">${t("班表僅列行經這段路線的時間，各地點的抵達時間待確認。", "The published time applies to the whole segment. Arrival times at individual landmarks are unconfirmed.")}</p>` : ""}<p data-preview-elapsed class="meta" hidden></p><div data-preview-live role="status"></div>
+      <div class="stop-alerts"></div>
       ${operatorStatus}${fleetLink}
       ${date === currentDate && !notice && !(["kinmen", "lienchiang", "yunlin"].includes(area.id) && operatorStatus) ? pickupTrackerLinks(guide, area, row.district, undefined,
         scheduled ? cleanbusRouteStatus(area, row, stream, date, currentDate) : "") : ""}
@@ -300,6 +330,8 @@ export function showStopPreview(container, guide, area, selection) {
       if (e.target.validity.valid && e.target.value) location.hash = pickupUrl(area.id, row, e.target.value, stream, days);
     };
     bindPickupShare(panel, pickupUrl(area.id, row, date, stream, days));
+    const updateAlerts = scheduled && !notice ?
+      stopAlerts(panel.querySelector(".stop-alerts"), guide, area, snapshot, row, date, stream, itemDays) : null;
     const live = panel.querySelector("[data-preview-live]");
     stopMap = mapRoute(panel.querySelector(".pickup-map"), shownStops, row, ordered, !!(chiayi || street || junction), linkTimetable);
     if (junction) cancelJunction = bindJunctionLookup(panel, area, row, junction, (point, label) => stopMap.junction?.(point, label));
@@ -336,7 +368,8 @@ export function showStopPreview(container, guide, area, selection) {
             t("已過班表時間，實際抵達情況待確認。", "The scheduled time has passed. Actual arrival is unconfirmed.");
         }
       }
-      if (ticking) windowEndTimer = setTimeout(updateClock, 60000 - now % 60000 + 20);
+      const delay = Math.min(ticking ? 60000 - now % 60000 + 20 : Infinity, updateAlerts?.() ?? Infinity);
+      if (delay <= 86400000) windowEndTimer = setTimeout(updateClock, delay);
     };
     const offline = t("目前離線，顯示已載入的班表。", "Offline. Showing the downloaded timetable.");
     const noPosition = t("這個班次目前沒有已確認的即時位置。", "No verified live position for this pickup.");

@@ -15,24 +15,30 @@ export function showHomePointPicker(container, {
   container.innerHTML = `<section class="home-point-picker" aria-labelledby="home-point-title">
     <h2 id="home-point-title" tabindex="-1">${t("住家位置", "Home location")}</h2>
     <form id="home-point-search-form" role="search">
-      <div class="home-point-controls"><label for="home-point-address">${t("地址、地標或收運站點", "Address, landmark, or collection stop")}
-        <input type="search" id="home-point-address" enterkeyhint="search" autocomplete="off" required></label>
+      <label for="home-point-address">${t("地址、地標或收運站點", "Address, landmark, or collection stop")}</label>
+      <div class="home-point-controls">
+        <input type="search" id="home-point-address" enterkeyhint="search" autocomplete="off" aria-controls="home-point-results" required>
         <button type="submit" id="home-point-search">${icon("search")} ${t("搜尋", "Search")}</button></div>
       <p class="home-point-hint">${t("搜尋時會將關鍵字傳送至 Photon。", "Search sends your text to Photon.")} <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></p>
       <ul id="home-point-results"></ul>
     </form>
     <p id="home-point-status" role="status" aria-atomic="true" tabindex="-1"></p>
     <form id="home-point-form" aria-labelledby="home-point-title" novalidate>
-    <div class="home-point-controls">
-      <label for="home-point-input">${t("座標（緯度，經度）", "Coordinates (latitude, longitude)")}
-        <input id="home-point-input" type="text" placeholder="25.03396, 121.56447" autocomplete="off" spellcheck="false" required></label>
-      <button id="home-point-gps" type="button">${icon("locate")} ${t("使用目前位置", "Use my location")}</button>
-    </div>
-    <p class="home-point-hint">${t("點選住家位置，或拖曳地圖或圖釘微調。", "Tap your home or drag the map or pin to adjust.")}</p>
+    <button id="home-point-gps" type="button">${icon("locate")} ${t("使用目前位置", "Use my location")}</button>
+    <details id="home-point-manual">
+      <summary>${t("手動輸入座標", "Enter coordinates manually")}</summary>
+      <label for="home-point-input">${t("緯度，經度", "Latitude, longitude")}</label>
+      <input id="home-point-input" type="text" aria-describedby="home-point-status" placeholder="25.03396, 121.56447" autocomplete="off" spellcheck="false" required>
+    </details>
+    <p class="home-point-hint" id="home-point-map-hint">${t("點選住家位置，或拖曳地圖或圖釘微調。", "Tap your home or drag the map or pin to adjust.")}</p>
     <div id="home-point-map" aria-label="${t("住家位置地圖", "Home location map")}"></div>
+    <div id="home-point-unavailable" hidden>
+      <p role="status">${t("無法顯示地圖。仍可使用目前位置、搜尋已下載的站點或輸入座標。", "Map unavailable. Use your location, search downloaded stops or enter coordinates.")}</p>
+      <button id="home-point-retry" type="button">${t("重試載入地圖", "Retry map")}</button>
+    </div>
     <p class="home-point-storage">${t("住家座標儲存在此裝置。", "Home coordinates are saved on this device.")}</p>
     <div class="home-point-actions">
-      <button type="submit" id="home-point-save" class="primary">${t("儲存住家位置", "Save home location")}</button>
+      <button type="submit" id="home-point-save" class="primary">${t("儲存住家", "Save home")}</button>
       ${onCancel ? `<button type="button" id="home-point-cancel">${t("取消", "Cancel")}</button>` : ""}
       ${onRemove ? `<button type="button" id="home-point-remove">${t("移除住家位置", "Remove home location")}</button>` : ""}
     </div></form></section>`;
@@ -40,10 +46,10 @@ export function showHomePointPicker(container, {
   const find = id => container.querySelector("#home-point-" + id);
   const form = find("form"), input = find("input"), gps = find("gps"), save = find("save");
   const status = find("status"), search = find("search"), address = find("address"), results = find("results");
-  address.value = initialQuery;
+  const manual = find("manual"), mapPanel = find("map"), unavailable = find("unavailable");
   const listeners = new AbortController();
   const options = {signal: listeners.signal};
-  let version = 0, map, marker, radius, searchRequest;
+  let version = 0, map, marker, radius, searchRequest, tiles;
   function edit() {
     version++;
     searchRequest?.abort();
@@ -74,8 +80,15 @@ export function showHomePointPicker(container, {
       selectPoint({lat, lon: lng}, map.getZoom());
     });
   }
+  function clearPin() {
+    if (!marker) return;
+    marker.remove();
+    radius.remove();
+    marker = radius = undefined;
+  }
   function selectPoint(point, zoom, coordinateText) {
     edit();
+    address.value = "";
     input.value = coordinateText ?? point.lat.toFixed(7) + ", " + point.lon.toFixed(7);
     pin(point);
     if (map && zoom !== undefined) map.setView([point.lat, point.lon], zoom, {animate: false});
@@ -83,11 +96,33 @@ export function showHomePointPicker(container, {
     if (metres > 50) status.textContent = t(`定位誤差約 ${metres} 公尺，請確認圖釘位置。`, `Accuracy about ${metres} m. Check the pin.`);
   }
   const draftPoint = typeof initialText === "string" ? readPoint(initialText) : initialPoint;
+  function showMap(visible) {
+    mapPanel.hidden = find("map-hint").hidden = !visible;
+    unavailable.hidden = visible;
+    find("retry").hidden = !globalThis.L || !navigator.onLine;
+  }
+  function retryMap() {
+    if (!map || !navigator.onLine) return;
+    showMap(true);
+    map.invalidateSize({pan: false});
+    const point = readPoint(input.value);
+    if (point) map.setView([point.lat, point.lon], 17, {animate: false});
+    if (map.hasLayer(tiles)) tiles.redraw();
+    else tiles.addTo(map);
+  }
   if (globalThis.L) {
-    map = L.map(find("map"), {scrollWheelZoom: false, inertia: false, maxZoom: 19, zoomControl: false}).setView([23.7, 120.96], 7);
+    map = L.map(mapPanel, {scrollWheelZoom: false, inertia: false, maxZoom: 19, zoomControl: false}).setView([23.7, 120.96], 7);
     L.control.zoom({zoomInTitle: t("放大", "Zoom in"), zoomOutTitle: t("縮小", "Zoom out")}).addTo(map);
-    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom: 19,
-      attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>'}).addTo(map);
+    tiles = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom: 19,
+      attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>'});
+    tiles.on("load", () => {
+      if (!mapPanel.querySelector(".leaflet-tile-loaded")) showMap(false);
+    });
+    if (navigator.onLine) tiles.addTo(map);
+    else showMap(false);
+    window.addEventListener("offline", () => showMap(false), options);
+    window.addEventListener("online", retryMap, options);
+    find("retry").addEventListener("click", retryMap, options);
     map.on("click", ({latlng}) => selectPoint({lat: latlng.lat, lon: latlng.lng}, Math.max(map.getZoom(), 16)));
     map.on("dragstart", edit);
     map.on("drag", () => {
@@ -99,11 +134,13 @@ export function showHomePointPicker(container, {
       selectPoint({lat, lon: lng});
     });
   } else {
-    find("map").hidden = true;
-    form.querySelector(".home-point-hint").hidden = true;
+    showMap(false);
   }
   if (draftPoint) selectPoint(draftPoint, 17, draftPoint.lat + ", " + draftPoint.lon);
   if (typeof initialText === "string") input.value = initialText;
+  address.value = initialQuery;
+  save.disabled = !!initialQuery.trim() && !draftPoint;
+  if (initialText && !draftPoint) manual.open = true;
   let areaBounds;
   const initialVersion = version;
   initialBounds.then(bounds => {
@@ -114,11 +151,8 @@ export function showHomePointPicker(container, {
 
   input.addEventListener("input", () => {
     edit();
-    if (marker && !readPoint(input.value)) {
-      marker.remove();
-      radius.remove();
-      marker = radius = undefined;
-    }
+    address.value = "";
+    if (!readPoint(input.value)) clearPin();
   }, options);
   input.addEventListener("change", () => {
     const point = readPoint(input.value);
@@ -128,6 +162,7 @@ export function showHomePointPicker(container, {
     edit();
     const started = version;
     gps.disabled = true;
+    save.disabled = true;
     status.textContent = t("定位中…", "Finding your location…");
     try {
       if (!navigator.geolocation) throw Error("No geolocation");
@@ -135,17 +170,26 @@ export function showHomePointPicker(container, {
         {enableHighAccuracy: true, timeout: 15000, maximumAge: 0}));
       if (version !== started) return;
       selectPoint({lat: coords.latitude, lon: coords.longitude, accuracy: coords.accuracy}, 17);
+      if (mapPanel.hidden) manual.open = true;
+      if (!status.textContent) status.textContent = t("已定位，請確認後儲存。", "Location found. Check it before saving.");
     } catch (error) {
       if (started !== version) return;
       gps.disabled = false;
+      save.disabled = !!address.value.trim() && !readPoint(input.value);
       status.textContent = error?.code === 1
-        ? t("未取得定位權限。請點選地圖或輸入座標。", "Location access was denied. Use the map or enter coordinates.")
-        : t("無法取得位置。請點選地圖或輸入座標。", "Location unavailable. Use the map or enter coordinates.");
+        ? t("未取得定位權限。請搜尋地址或輸入座標。", "Location access was denied. Search an address or enter coordinates.")
+        : t("無法取得位置。請搜尋地址或輸入座標。", "Location unavailable. Search an address or enter coordinates.");
     }
   }, options);
 
   let matches = [];
-  address.addEventListener("input", edit, options);
+  address.addEventListener("input", () => {
+    edit();
+    // A new query is not a confirmed point. Never save the old pin under it.
+    save.disabled = !!address.value.trim();
+    input.value = "";
+    clearPin();
+  }, options);
   find("search-form").addEventListener("submit", async event => {
     event.preventDefault();
     edit();
@@ -154,6 +198,7 @@ export function showHomePointPicker(container, {
     const started = version;
     searchRequest = new AbortController();
     search.disabled = true;
+    save.disabled = true;
     status.textContent = t("搜尋中…", "Searching…");
     try {
       const found = await searchAddress(query, areaBounds, searchRequest.signal);
@@ -167,6 +212,8 @@ export function showHomePointPicker(container, {
         status.textContent = matches.length ? t("請選擇符合的位置。", "Choose a matching location.")
           : t("查無相符地點。請試試街道名稱或附近地標。", "No locations found. Try a street name or nearby landmark.");
       }
+      if (document.activeElement === address || document.activeElement === document.body)
+        (results.querySelector("button") || address).focus();
     } catch {
       if (version === started)
         status.textContent = t("暫時無法連線搜尋。請重試，或手動輸入座標。", "Online search is unavailable. Try again or enter coordinates.");
@@ -187,14 +234,19 @@ export function showHomePointPicker(container, {
     status.focus();
   }, options);
 
+  function invalidPoint(message) {
+    manual.open = true;
+    input.setAttribute("aria-invalid", "true");
+    status.textContent = message;
+    input.focus();
+  }
   form.addEventListener("submit", async event => {
     event.preventDefault();
+    if (save.disabled) return;
     edit();
     const point = readPoint(input.value);
     if (!point) {
-      input.setAttribute("aria-invalid", "true");
-      status.textContent = t("請輸入緯度和經度，例如 25.03396, 121.56447。", "Enter latitude and longitude, for example 25.03396, 121.56447.");
-      input.focus();
+      invalidPoint(t("請輸入緯度和經度，例如 25.03396, 121.56447。", "Enter latitude and longitude, for example 25.03396, 121.56447."));
       return;
     }
     const started = version;
@@ -204,7 +256,7 @@ export function showHomePointPicker(container, {
       const place = await locate(point.lat, point.lon);
       if (started !== version) return;
       if (!place?.area) {
-        status.textContent = t("無法確認此點位於哪個縣市。請調整位置。", "Couldn’t confirm a Taiwan city or county here. Adjust the pin or coordinates.");
+        invalidPoint(t("無法確認此點位於哪個縣市。請調整位置。", "Couldn’t confirm a Taiwan city or county here. Adjust the pin or coordinates."));
         return;
       }
       await onSave({...point, area: place.area, district: place.district || ""});

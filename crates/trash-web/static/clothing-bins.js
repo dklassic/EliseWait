@@ -52,5 +52,8 @@ export function clothingBinMarkers(map, directions) {
     const bounds = group.getBounds();
     if (bounds.isValid()) map.fitBounds(bounds, {padding: [24, 24], maxZoom: 16, animate: false});
   }
-  return {update, open, fit};
+  function selected() {
+    for (const [id, marker] of markers) if (marker.isPopupOpen()) return id;
+  }
+  return {update, open, fit, selected, restore: id => markers.get(id)?.openPopup()};
 }

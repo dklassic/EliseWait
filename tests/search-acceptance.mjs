@@ -91,7 +91,7 @@ async function checkPickupDays() {
             const detail = await inspect("taipei", id, name, "2026-02-17", lang);
             require(detail.textContent.includes(day) && detail.querySelector("time")?.dateTime === next, "wrong weekday/date for " + id);
             require(get("answer").querySelector(".notice a")?.hostname === "www.dep.gov.taipei", "missing official exception source");
-            const handoff = [...get("answer").querySelectorAll('a[href^="#trucks"]')].at(-1);
+            const handoff = get("answer").querySelector('a.primary[href^="#trucks"]');
             require(new URLSearchParams(handoff.hash.split("?")[1]).get("date") === next, "next date not linked to timetable");
         }
         const toner = await inspect("taipei", "toner-cartridge", "碳粉匣", "2026-12-03", lang);

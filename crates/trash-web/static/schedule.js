@@ -1,6 +1,6 @@
-import { wasteText, wasteLabel } from "./waste-types.js";
+import { materialOrder, wasteText, wasteLabel } from "./waste-types.js";
 import {
-  $, areaName, esc, icon, local, offsetDate, readRoute, route, saveLocal, state, t, today, url,
+  $, areaName, esc, icon, local, offsetDate, readRoute, route, state, t, today, url,
 } from "./common.js";
 import { calendarMonths, calendarRange, dayPlan, districtCalendar, districtNames, selectedDate } from "./collection-days.js";
 import { collectionEvents, districtSelector } from "./home.js";
@@ -55,7 +55,7 @@ function dayRow(date, plan, {area, calendar, baseSource, selected, start, distri
   const currentDate = date === start ? ' aria-current="date"' : "";
   const dayScope = local(plan.scope);
   const localNote = local(plan.note) || (dayScope !== local(calendar?.scope) ? dayScope : "");
-  const streams = ["garbage", "food", "recycling"].filter(key => plan.streams.includes(key));
+  const streams = materialOrder.filter(key => plan.streams.includes(key));
   const materials = streams.map(key => {
     const stream = key === "garbage" ? "general" : key;
     return `<li data-stream="${key}">${wasteLabel(stream)}</li>`;
@@ -148,7 +148,6 @@ export function renderSchedule(guide, area, focusDistrict = false) {
   };
   const picker = $("schedule-district");
   if (picker) picker.onchange = () => {
-    saveLocal("home-district-" + state.area, picker.value);
     state.district = picker.value;
     history.pushState(null, "", agendaRoute(picker.value, selected));
     renderSchedule(guide, area, true);

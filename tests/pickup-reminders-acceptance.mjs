@@ -110,8 +110,13 @@ async function audit() {
     check(field("[data-lead]").value === "15", "minus did not subtract one minute");
     field("[data-enable]").click();
     await until(() => controls().querySelector("[data-cancel]"), "a scheduled spot reminder");
+    check(!field(".reminder-editor") && field(".reminder-confirmed").textContent.includes("測試街") &&
+        Date.parse(field(".reminder-confirmed time").dateTime) === Date.parse("2026-12-09T23:52:00+08:00") &&
+        document.activeElement === field("[data-settings]"), "save should confirm the stop and alert time and focus Edit");
     check(changes[0].minutes === 15 && changes[0].spot === "測試街" &&
         changes[0].pickup === Date.parse("2026-12-10T00:07:00+08:00") / 1000, "wrong reminder visit or advance");
+    field("[data-settings]").click();
+    check(field("[data-enable]").disabled && field("[data-lead]").value === "15", "an identical reminder could be submitted again");
     for (const value of ["-1", "1.5", "999999", ""]) {
         setLead(value);
         check(controls().querySelector("[data-enable]").disabled, "invalid minutes accepted");
@@ -133,6 +138,7 @@ async function audit() {
     await until(() => changes.length === 2 && !controls().querySelector("[data-cancel]").disabled, "updated lead time");
     check(changes[1].token === changes[0].token && changes[1].minutes === 17, "custom update duplicated the reminder");
     check(changes[0].weekly === null && changes[1].weekly?.stop === "morning" && changes[1].weekly.area === "taipei", "wrong weekly rule");
+    field("[data-settings]").click();
     controls().querySelectorAll("[data-call]")[1].click();
     setLead("0");
     field("[data-enable]").click();
@@ -140,6 +146,20 @@ async function audit() {
     check(changes[2].weekly === null && changes[2].minutes === 0 && changes[2].token !== changes[0].token,
         "a second one-time visit should have its own reminder");
     check(changes.every(change => change.english === english), "wrong notification language");
+
+    // Home's Tuesday card just saved Thursday evening at the same address.
+    // Tracking the card must open Tuesday's visit, without exposing Thursday's Cancel.
+    const home = location.hash;
+    const tracked = controls().dataset.reminderId;
+    get("nearby-next").querySelector("[data-track-pickup]").click();
+    const detail = selector => document.querySelector(".pickup-preview .stop-alerts " + selector);
+    await until(() => detail("[data-settings]"), "tracking the original Tuesday visit");
+    check(!detail("[data-cancel]") && !detail(".reminder-confirmed"), "tracked pickup exposed a different visit’s saved reminder");
+    detail("[data-settings]").click();
+    check(detail("[data-call]:checked")?.value === tracked && detail("[data-day]:checked")?.value === "2026-12-08" &&
+        detail("[data-once]").checked && !detail("[data-cancel]"), "tracked pickup inherited Thursday’s edit target");
+    location.hash = home;
+    await until(() => !get("home-page").hidden && get("nearby-next")?.querySelector("[data-settings]"), "return home after tracking");
 
     // Existing tracker alerts can predate stored spot names and belong to another city.
     const tracker = {area:"kaohsiung", stop:"legacy-stop", date:"2026-12-10", time:"18:45", days:"", stream:""};

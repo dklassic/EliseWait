@@ -17,8 +17,8 @@ async function until(condition, label) {
 const row = date => get("agenda-" + date);
 const streams = day => [...day.querySelectorAll("[data-stream]")].map(entry => entry.dataset.stream);
 async function audit() {
-    await until(() => document.querySelector(".home-calendar-link"), "home agenda link");
-    document.querySelector(".home-calendar-link").click();
+    await until(() => document.querySelector('#navigation a[href^="#schedule"]'), "home agenda link");
+    document.querySelector('#navigation a[href^="#schedule"]').click();
     const page = get("schedule-page");
     await until(() => !page.hidden && page.querySelector(".agenda-day"), "dedicated agenda");
     check(page.dataset.start === "2026-01-31" && page.dataset.end === "2026-03-31", "rolling Taiwan window");
@@ -32,7 +32,7 @@ async function audit() {
     check(document.querySelector('#navigation [aria-current="page"]').hash.startsWith("#schedule?"), "active agenda service");
 
     const monday = row("2026-02-02"), tuesday = row("2026-02-03"), sunday = row("2026-02-01");
-    check(streams(monday).join(",") === "garbage,food,recycling", "weekday streams must be visible together");
+    check(streams(monday).join(",") === "garbage,recycling,food", "weekday streams must be visible together");
     const group = monday.querySelector(".agenda-groups");
     check(group.getClientRects().length && !group.closest("details") && /flat recyclables/i.test(group.textContent),
         "read recycling groups without opening a row");

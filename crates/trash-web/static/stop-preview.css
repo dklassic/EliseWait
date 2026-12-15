@@ -1,7 +1,7 @@
 .pickup-preview {max-width: 62rem; margin: 0 auto;}
 .pickup-nav {display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .5rem;}
 .pickup-preview header {padding: 1.15rem 0 .85rem; background: transparent;}
-.pickup-preview header h1 {margin: .4rem 0; font-size: clamp(1.8rem, 4vw, 3rem); overflow-wrap: anywhere;}
+.pickup-preview header h1 {margin: .4rem 0; font-size: clamp(1.4rem, 3vw, 2rem); overflow-wrap: anywhere;}
 .pickup-preview section {margin-top: 1.5rem;}
 .pickup-preview .source-line {margin-top: 1.25rem;}
 .pickup-filters, .pickup-materials {display: flex; align-items: center; flex-wrap: wrap; gap: .6rem; margin: .7rem 0;}
@@ -15,6 +15,9 @@
 .pickup-order li {padding: .4rem;}
 .pickup-order [aria-current] {background: #fff1e3; font-weight: bold;}
 .pickup-order time {font-variant-numeric: tabular-nums;}
+.pickup-preview .stop-alerts [data-settings] { color: var(--white); background: var(--green); border-color: var(--green); }
+.pickup-preview .stop-alerts [data-remind], .pickup-nav > * { min-height: 44px; }
+.pickup-nav a { display: inline-flex; align-items: center; }
 .pickup-preview .pickup-map {height: clamp(14rem, 35vh, 23rem);}
 .pickup-order [data-observed-stop] {display: inline-block; margin-inline-start: .5rem; padding: .12rem .4rem; color: #173f52; background: #dceef3; font-size: .85rem; font-weight: 600;}
 

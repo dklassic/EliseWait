@@ -7,3 +7,9 @@ __pycache__/
 /node_modules/
 /.wrangler/
 /.dev.vars*
+
+/apps/ios/Generated/
+/apps/ios/EliseWait.xcodeproj/
+/apps/android/.gradle/
+/apps/android/local.properties
+/apps/android/*/build/

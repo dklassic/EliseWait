@@ -104,7 +104,10 @@ function trackedLayer(map, kind, popup) {
     if (bounds.isValid())
       map.fitBounds(bounds, { padding: [30, 30], maxZoom, animate: false });
   }
-  return { update, open, fit };
+  function selected() {
+    for (const [id, marker] of markers) if (marker.isPopupOpen()) return id;
+  }
+  return { update, open, fit, selected };
 }
 
 export { trackedLayer };

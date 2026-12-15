@@ -46,6 +46,12 @@ impl FromStr for LocalDate {
     }
 }
 
+impl LocalDate {
+    pub fn naive(self) -> NaiveDate {
+        self.0
+    }
+}
+
 impl fmt::Display for LocalDate {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         self.0.fmt(f)
@@ -69,7 +75,7 @@ pub struct RuleFile {
     pub rule: Vec<Rule>,
 }
 
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Default, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Rule {
     pub item: String,
