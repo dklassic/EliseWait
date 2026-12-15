@@ -92,6 +92,19 @@ async function checkUnlistedItem() {
     input("寶特貧");
     require(ids().includes("pet-bottle") && panel.querySelector(".sort-choices a"), "fuzzy suggestion lost the alternative guide");
     input("PET bottle");
+    if (getComputedStyle(get("guide")).display === "grid") {
+        const choices = () => panel.querySelector(".sort-choices a");
+        require(ids()[0] === "pet-bottle" && choices(), "exact match should sit beside alternate guide");
+        const choice = choices().dataset.sortStep;
+        choices().click();
+        await waitFor(() => params().get("step") === choice && panel.querySelector(".sort-back"), "alternate decision");
+        require(ids()[0] === "pet-bottle", "wide decision lost search results");
+        history.back();
+        await waitFor(() => !params().has("step") && choices() && ids()[0] === "pet-bottle", "return to results");
+        input("");
+        require(choices() && !panel.querySelector(".sort-back") && get("browse-tag"), "empty lookup did not reset both panes");
+        return true;
+    }
     require(!panel.textContent && get("matches").querySelector('[data-sort-step="start"]'), "exact lookup or alternate guide missing");
     get("matches").querySelector('[data-sort-step="start"]').click();
     await waitFor(() => panel.querySelector(".sort-choices a"), "none of the matches fit");
@@ -102,8 +115,8 @@ async function checkUnlistedItem() {
 }
 
 try {
-    await checkUnlistedItem();
-    await fetch("/__result", {method: "POST", body: JSON.stringify({passed: true})});
+    const split = Boolean(await checkUnlistedItem());
+    await fetch("/__result", {method: "POST", body: JSON.stringify({passed: true, split})});
 } catch (error) {
     await fetch("/__result", {method: "POST", body: JSON.stringify({error: error.stack || error.message})});
 }

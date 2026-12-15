@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elise, Wait! · Large screen review</title>
+<style>
+:root { color-scheme: light; background:#faf9f4; color:#193d30; font:1rem/1.5 system-ui,sans-serif }
+* { box-sizing:border-box }
+body { max-width:112rem; padding:clamp(1rem,3vw,3rem); margin:auto }
+header, nav, .caption { display:flex; gap:.5rem 1.5rem; flex-wrap:wrap; align-items:center; justify-content:space-between }
+header { color:#55675c; font-size:.9rem }
+h1 { font-size:clamp(1.55rem,3vw,2.4rem); margin:.25em 0 .5em; line-height:1.15; letter-spacing:-.03em }
+nav { justify-content:flex-start; border-block:1px solid #d6dcd0; padding:.7rem 0 }
+label { display:flex; align-items:center; flex-wrap:wrap; gap:.4rem .75rem; font-weight:650 }
+select { border:1px solid #9ab3a0; color:#155d44; background:#fffefa; border-radius:.5rem; padding:.6rem; font:inherit; max-width:100%; min-height:44px }
+input { width:1.25rem; height:1.25rem; accent-color:#155d44 }
+a { color:#155d44; text-underline-offset:3px }
+a:focus-visible, input:focus-visible, select:focus-visible { outline:3px solid #c36d20; outline-offset:3px }
+p { max-width:80ch; margin: .45rem 0 1rem }
+h2 { margin:1rem 0 .25rem; font-size:1.35rem }
+main { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.25rem }
+figure { margin:0; min-width:0 }
+figcaption { display:flex; justify-content:space-between; color:#52655a; margin-bottom:.55rem }
+figcaption strong { color:#193d30 }
+figure a, img { display:block }
+img { margin:auto; width:100%; max-height:77vh; object-fit:contain; object-position:top center }
+main.stack { grid-template-columns:1fr }
+main.stack img { max-height:none; width:auto; max-width:100% }
+footer { border-top:1px solid #d6dcd0; margin-top:1.25rem; padding-top:.65rem; color:#55675c; font-size:.9rem }
+@media(max-width:48rem) { main { grid-template-columns:1fr } }
+</style>
+</head>
+<body>
+<header><strong>Elise, Wait! · Design review</strong><time datetime="2026-12-15">15 December 2026</time></header>
+<h1>Using the extra space</h1>
+<nav aria-label="Compare screens">
+<label>Screen <select id="screen"></select></label>
+<label><input type="checkbox" id="stack"> Stack images at full width</label>
+</nav>
+<section aria-live="polite">
+<h2 id="task"></h2>
+<p id="change"></p>
+</section>
+<main>
+<figure><figcaption><strong>Before</strong> <span></span></figcaption><a><img alt=""></a></figure>
+<figure><figcaption><strong>After</strong> <span></span></figcaption><a><img alt=""></a></figure>
+</main>
+<footer>Select either image to inspect it at full resolution. The screens use Taipei data from local builds, simulators and an emulator. Map tiles and live reports were unavailable in some captures. Times vary by capture.</footer>
+<script>
+const cases = [
+  ["places","Web · Places","1440 × 900","Find a stop without leaving the map","The timetable opens beside the map. Expand a visit to show its marker or track the pickup."],
+  ["guide","Web · Guide","1440 × 900","Look up an unfamiliar item","Search and category filters share the first screen with the municipality’s sorting questions."],
+  ["days","Web · Agenda","1366 × 768","Compare several days at a glance","Six dates fit in full, up from two. Dates read across each row. District and month controls stay in reach as the list scrolls."],
+  ["nearby","Web · Nearby pickups","1366 × 768","Compare pickup times and walking distances","Distance and sorting controls stay beside the results. The pickup from Home remains at the top."],
+  ["item","Web · Unfolded Guide","720 × 768","Compare two matches","The selected item stays highlighted alongside the instructions. A narrower window returns to the compact search results."],
+  ["ipad-guide","iPad · Guide","11-inch simulator","Start sorting right away","Try a common search or follow a municipal question while keeping category controls in view."],
+  ["ipad-agenda","iPad · Agenda","11-inch simulator","Check what to set out","Select a day to see the materials, recycling examples and stop link beside the date list."],
+  ["inner-places","iPhone Duo · Places","Open simulator","Refine a stop search","The district, place type and date stay available beside the matching locations."],
+  ["tablet-home","Android tablet · Home","1280 × 800 dp","Plan around the next collection","The next pickup stays visible beside today’s materials and upcoming days. The side rail keeps navigation close."],
+  ["tablet-places","Android tablet · Places","1280 × 800 dp","Choose a location","Use the second pane to filter the list, then inspect a stop while keeping the results visible."],
+  ["unfolded-guide","Android unfolded · Guide","765 dp wide","Use both halves of the unfolded window","Item type questions appear beside search. Bottom tabs stay available at this width."]
+];
+const screenSelect = document.querySelector("#screen");
+for (const [id, name] of cases) screenSelect.add(new Option(name, id));
+function show() {
+  const [id, name, size, title, caption] = cases.find(row => row[0] === location.hash.slice(1)) || cases[0];
+  screenSelect.value = id;
+  document.querySelector("#task").textContent = title;
+  document.querySelector("#change").textContent = caption;
+  document.querySelectorAll("figure").forEach((figure, i) => {
+    const version = i ? "after" : "before";
+    const image = figure.querySelector("img");
+    image.alt = name + " " + version + " the layout change";
+    image.src = figure.querySelector("a").href = "large/" + id + "-" + version + ".png";
+    figure.querySelector("span").textContent = size;
+  });
+}
+screenSelect.onchange = () => { location.hash = screenSelect.value; };
+document.querySelector("#stack").onchange = event => document.querySelector("main").classList.toggle("stack", event.target.checked);
+window.addEventListener("hashchange", show);
+show();
+</script>
+</body>
+</html>

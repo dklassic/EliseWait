@@ -2,7 +2,7 @@
 
 15 December 2026 · Local web and PWA build, Apple simulators and Android emulator
 
-[Compare the implemented screens](design-audit/implemented.html) · [Read the original audit](functional-design-audit.md)
+[Large screen review](large-screen-design.md) · [Compare the implemented screens](design-audit/implemented.html) · [Read the original audit](functional-design-audit.md)
 
 The same Xinyi test pin produced **21:15–21:19, 244 m from home, about a four-minute walk** on the web, iPhone, iPad and Android. Each showed an **800 m** link to the expanded list. The clock and connection state differed between captures.
 

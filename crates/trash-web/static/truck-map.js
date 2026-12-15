@@ -99,6 +99,19 @@ function trackedLayer(map, kind, popup) {
     const marker = markers.get(id);
     if (marker) group.zoomToShowLayer(marker, () => marker.openPopup());
   }
+  // Several visits can share coordinates. Finish zooming before expanding
+  // an overlapping cluster, since the zoom-end event collapses it again.
+  function locate(id) {
+    const marker = markers.get(id);
+    if (!marker) return;
+    map.setView(marker.getLatLng(), Math.max(16, map.getZoom()), {animate: false});
+    if (!map.hasLayer(marker)) {
+      map.setView(marker.getLatLng(), map.getMaxZoom(), {animate: false});
+      const cluster = group.getVisibleParent(marker);
+      if (cluster && cluster !== marker) cluster.spiderfy();
+    }
+    marker.openPopup();
+  }
   function fit(maxZoom = 15) {
     const bounds = group.getBounds();
     if (bounds.isValid())
@@ -107,7 +120,7 @@ function trackedLayer(map, kind, popup) {
   function selected() {
     for (const [id, marker] of markers) if (marker.isPopupOpen()) return id;
   }
-  return { update, open, fit, selected };
+  return { update, open, locate, fit, selected };
 }
 
 export { trackedLayer };

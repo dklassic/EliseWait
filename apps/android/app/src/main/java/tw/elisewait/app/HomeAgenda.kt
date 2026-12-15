@@ -8,6 +8,7 @@ import androidx.compose.material.icons.filled.LocationOn
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.Role
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
@@ -198,5 +199,29 @@ internal fun HomeVisit(visit: VisitEntry, minute: Int, today: String, language: 
             if (context.isNotEmpty()) WasteText(context, style = MaterialTheme.typography.bodySmall)
         } else Text(t("查看詳情", "Show details"), color = colors.primary, style = MaterialTheme.typography.labelMedium)
         if (!featured) HorizontalDivider(color = colors.outlineVariant)
+    }
+}
+
+/** A single accessible target for selecting a civil day or opening it from Home. */
+@Composable
+internal fun CollectionDayRow(day: AgendaDay, language: String, status: (String) -> String,
+                              active: Boolean, onClick: () -> Unit) {
+    val colors = MaterialTheme.colorScheme
+    Surface(color = if (active) colors.primaryContainer else colors.surface, shape = MaterialTheme.shapes.small) {
+        Column(Modifier.fillMaxWidth().testTag("collection-day-" + day.date)
+            .semantics { selected = active }.clickable(role = Role.Button, onClick = onClick)
+            .heightIn(min = 52.dp).padding(horizontal = 14.dp, vertical = 10.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text(shortDay(day.date, language), style = MaterialTheme.typography.titleMedium)
+                    if (day.status != "scheduled" || day.streams.isEmpty() || day.events.isNotEmpty()) {
+                        Text(status(day.status), style = MaterialTheme.typography.bodyMedium)
+                    }
+                }
+                Icon(Icons.AutoMirrored.Filled.ArrowForward, null, Modifier.size(18.dp), tint = colors.primary)
+            }
+            if (day.streams.isNotEmpty()) MaterialChips(day.streams, status, style = MaterialTheme.typography.labelMedium)
+        }
     }
 }

@@ -317,7 +317,7 @@ async function auditTagBrowsing(until) {
   get("#language").click();
   await until(() => get("#answer " + link("item"))?.textContent === label.en, "English item tags");
   get("#answer " + link("matched")).click();
-  await until(() => get("#browse-tag")?.selectedOptions[0].text === label.en, "English tag link");
+  await until(() => !get("#answer h2") && get("#browse-tag")?.selectedOptions[0].text === label.en, "English tag link");
   const shared = new URL(location.href);
   assert.equal(param("date"), "2026-12-03");
   assert.equal(param("area"), "keelung");
@@ -339,12 +339,14 @@ async function auditTagBrowsing(until) {
   assert.ok(get('#answer [data-tags="guide"] a'));
   assert.ok(get('#answer [data-tags="matched"]'), "Hualien's listed guava confirms the tag-driven produce rule");
   location.hash = shared.hash;
-  await until(() => get('#browse [data-item="guava"]') && get("#browse-tag")?.value === tag, "reopened filtered link");
+  // In the split layout both municipalities can already show this fruit and tag.
+  await until(() => get('#browse [data-category="general"][aria-pressed="true"]') &&
+    get('#browse [data-item="guava"]') && get("#browse-tag")?.value === tag, "reopened filtered link");
   get("#browse .tag-related summary").click();
   get(`#browse .tag-related [data-sort-step="${choice.id}"]`).click();
   await until(() => get("#sort-question")?.textContent === choice.label.en, "related local guide entry");
   get("#sort-steps " + link("selector")).click();
-  await until(() => get("#browse-tag")?.value === tag && param("category") === "general", "returned to filtered items");
+  await until(() => !param("step") && get("#browse-tag")?.value === tag && param("category") === "general", "returned to filtered items");
   const select = get("#browse-tag");
   select.value = "";
   select.dispatchEvent(new Event("change", { bubbles: true }));

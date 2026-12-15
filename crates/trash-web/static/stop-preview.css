@@ -24,3 +24,19 @@
 [data-published-materials] {border-collapse: collapse; width: 100%; text-align: start;}
 [data-published-materials] th, [data-published-materials] td {padding: .45rem; border-bottom: 1px solid #ccd5cd; text-align: start; vertical-align: top; overflow-wrap: anywhere;}
 [data-ministry-cards] ol {max-height: 18rem; overflow-y: auto;}
+
+@container workspace (min-width: 42rem) {
+  .pickup-preview:has(.pickup-map:not([hidden]), .pickup-order) { max-width: none; }
+  .pickup-layout:has(.pickup-map:not([hidden]), .pickup-order) {
+    display: grid;
+    grid-template-columns: var(--reading-columns);
+    align-items: start;
+    gap: var(--pane-gap);
+    overflow-wrap: anywhere;
+    margin-top: 1rem;
+  }
+  .pickup-layout > section { margin-top: 0; }
+  .pickup-layout .pickup-map { height: clamp(17rem, 42dvh, 35rem); }
+  .pickup-layout .pickup-order { padding-inline-start: 2.75rem; }
+  .pickup-layout .pickup-order a { display: inline-block; padding-block: .4rem; }
+}

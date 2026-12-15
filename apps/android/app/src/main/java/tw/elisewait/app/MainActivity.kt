@@ -20,6 +20,7 @@ import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.text.KeyboardActions
@@ -31,19 +32,17 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.text.input.ImeAction
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
 import kotlinx.coroutines.Dispatchers
@@ -133,7 +132,7 @@ internal fun openBundledEdition(context: Context): Edition {
     )
 }
 
-private enum class MainTab(val tag: String, val zh: String, val en: String, val icon: ImageVector) {
+internal enum class MainTab(val tag: String, val zh: String, val en: String, val icon: ImageVector) {
     HOME("home", "首頁", "Home", Icons.Filled.Home),
     SORTING("sorting", "分類", "Guide", Icons.Filled.Search),
     AGENDA("agenda", "日程", "Agenda", Icons.Filled.DateRange),
@@ -321,12 +320,14 @@ private fun AppScreen(link: DestinationRequest?, reportStartup: Boolean, consume
         if (page != null) page = null else openTab(MainTab.HOME)
     }
     BackHandler(enabled = page != null || tab != MainTab.HOME) { goBack() }
-    Column(Modifier.fillMaxSize().safeDrawingPadding().imePadding().semantics { testTagsAsResourceId = true }) {
-        EliseBrand(language, onHome = { openTab(MainTab.HOME) }, onLanguage = {
+    val detailList = key(item) { rememberLazyListState() }
+    val browseList = key(guideStep) { rememberLazyListState() }
+    Box(Modifier.fillMaxSize().semantics { testTagsAsResourceId = true }) {
+        EliseWindow(language, tab, ::openTab, switchLanguage = {
             language = if (language == "en") "zh-Hant-TW" else "en"
             preferences.edit().putString("language", language).apply()
-        })
-        Box(Modifier.weight(1f).fillMaxWidth().clipToBounds()) {
+        }) {
+            val layout = LocalReadingLayout.current
             if (currentPage != null) {
                 if (currentEdition == null) {
                     if (failed) Text(wording("離線分類資料遺失或版本不相容。", "Offline sorting data is missing or incompatible."),
@@ -352,7 +353,7 @@ private fun AppScreen(link: DestinationRequest?, reportStartup: Boolean, consume
                         close = ::goBack)
                 }
             } else if (tab == MainTab.MORE) {
-                LazyColumn(contentPadding = PaddingValues(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                LazyColumn(Modifier.width(layout.single), contentPadding = PaddingValues(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     item { Text(wording("更多", "More"), Modifier.semantics { heading() },
                         style = MaterialTheme.typography.headlineMedium) }
                     item {
@@ -367,15 +368,49 @@ private fun AppScreen(link: DestinationRequest?, reportStartup: Boolean, consume
                             shape = RoundedCornerShape(16.dp)) { WasteText(service.title(language), Modifier.padding(6.dp)) }
                     }
                 }
-            } else BoxWithConstraints(Modifier.fillMaxSize()) {
-                val wide = fitsTwoReadingPanes(maxWidth, LocalDensity.current.fontScale)
-                BackHandler(!wide && item != null) { selectItem(null) }
-                Row(Modifier.fillMaxSize()) {
+            } else {
+                val wide = layout.paired
+                fun LazyListScope.itemTypes(currentEdition: Edition) {
+                    val choices = currentEdition.guideChoices(area)
+                    choices.firstOrNull { it.id == guideStep }?.let { choice -> item {
+                        TextButton(onClick = { guideStep = choice.parent }) { Text(wording("上一層", "Previous category")) }
+                        WasteText(local(choice.label), style = MaterialTheme.typography.titleMedium)
+                        choice.stream?.let { WasteText(streamLabel(it, language), stream = it) }
+                        if (choice.action == "trucks") {
+                            TextButton(onClick = {
+                                if (currentEdition.itemSupport(area, district, "").hasSchedule) openPickup(choice.service, null, locality = choice.actionDistrict)
+                                else municipalities.firstOrNull { it.id == area }?.trackerUrl?.let(::openSource)
+                            }) { Text(wording("查收運站點", "Find a collection stop")) }
+                        }
+                        if (choice.action == "bulky") TextButton(onClick = {
+                            choice.actionDistrict?.let(::chooseDistrict); bulkyItem = null; page = ServicePage.BULKY
+                        }) { WasteText(wording("預約大型廢棄物", "Arrange bulky pickup")) }
+                        if (choice.wearable) TextButton(onClick = ::openClothing) { Text(wording("查找附近的舊衣回收箱", "Find nearby clothing bins")) }
+                        choice.tags.distinct().forEach { id ->
+                            currentEdition.tags().firstOrNull { it.id == id }?.let { entry ->
+                                TextButton(onClick = { tag = id; query = ""; guideExpanded = false; guideStep = null }) { WasteText(local(entry.label)) }
+                            }
+                        }
+                        choice.guidance?.let { WasteText(local(it)) }
+                        TextButton(onClick = { openSource(choice.sourceUrl) }) { Text(wording("官方分類依據", "Municipal guidance")) }
+                    } }
+                    items(choices.filter { it.parent == guideStep }, key = { "guide-" + it.id }) { choice ->
+                        HomeLink(local(choice.label), Modifier.testTag("guide-category-" + choice.id)) {
+                            guideExpanded = true
+                            guideStep = choice.id
+                        }
+                    }
+                    item { SortingHelp(currentEdition, area, district, language, ::openSource, ::chooseDistrict) }
+                }
+                BackHandler(item != null || (wide && guideStep != null)) {
+                    if (item != null) selectItem(null) else guideStep = null
+                }
+                Row(Modifier.width(if (wide) layout.pairWidth else layout.single).fillMaxHeight().padding(horizontal = 16.dp)) {
                     if (wide || item == null) {
                         LazyColumn(
-                            Modifier.weight(1f).fillMaxHeight().testTag("sorting-list"),
+                            Modifier.width(layout.primary(0.45f)).fillMaxHeight().testTag("sorting-list"),
                             state = searchList,
-                            contentPadding = PaddingValues(16.dp),
+                            contentPadding = PaddingValues(vertical = 16.dp),
                         ) {
                             item {
                                 Text(wording("垃圾分類指南", "Sorting guide"), Modifier.semantics { heading() },
@@ -394,7 +429,7 @@ private fun AppScreen(link: DestinationRequest?, reportStartup: Boolean, consume
                                 else -> {
                                     item {
                                         OutlinedTextField(
-                                            query, { query = it }, Modifier.fillMaxWidth().testTag("sorting-search"), singleLine = true,
+                                            query, { selectItem(null); query = it }, Modifier.fillMaxWidth().testTag("sorting-search"), singleLine = true,
                                             shape = MaterialTheme.shapes.small,
                                             colors = OutlinedTextFieldDefaults.colors(
                                                 focusedContainerColor = MaterialTheme.colorScheme.surface,
@@ -403,7 +438,7 @@ private fun AppScreen(link: DestinationRequest?, reportStartup: Boolean, consume
                                             label = { Text(wording("搜尋物品", "Search items")) },
                                             leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null) },
                                             trailingIcon = if (query.isEmpty()) null else ({
-                                                IconButton(onClick = { query = "" }) {
+                                                IconButton(onClick = { selectItem(null); query = "" }) {
                                                     Icon(Icons.Filled.Clear, contentDescription = wording("清除搜尋", "Clear search"))
                                                 }
                                             }),
@@ -416,18 +451,18 @@ private fun AppScreen(link: DestinationRequest?, reportStartup: Boolean, consume
                                                 .padding(top = 14.dp), style = MaterialTheme.typography.titleLarge)
                                             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                                 FilterChip(selected = streamCategory == "all",
-                                                    onClick = { streamCategory = if (streamCategory == "all") "" else "all" },
+                                                    onClick = { selectItem(null); streamCategory = if (streamCategory == "all") "" else "all" },
                                                     label = { Text(wording("全部物品", "All items") + " (" + (catalog?.total ?: 0u) + ")") })
                                                 counts.forEach { count ->
                                                     FilterChip(selected = streamCategory == count.stream,
-                                                        onClick = { streamCategory = if (streamCategory == count.stream) "" else count.stream },
+                                                        onClick = { selectItem(null); streamCategory = if (streamCategory == count.stream) "" else count.stream },
                                                         label = { WasteText(streamLabel(count.stream, language) + " (" + count.count + ")", stream = count.stream) })
                                                 }
                                             }
                                             val tags = catalog?.tags.orEmpty()
                                             Choice(wording("依標籤篩選", "Filter by tag"),
                                                 tags.find { it.id == tag }?.let { local(it.label) } ?: wording("全部", "All"),
-                                                listOf("" to wording("全部", "All")) + tags.map { it.id to local(it.label) }) { tag = it }
+                                                listOf("" to wording("全部", "All")) + tags.map { it.id to local(it.label) }) { selectItem(null); tag = it }
                                         }
                                     }
                                     if (catalog?.clothing == true) item {
@@ -446,9 +481,12 @@ private fun AppScreen(link: DestinationRequest?, reportStartup: Boolean, consume
                                         }
                                     }
                                     items(hits, key = { it.item.id }) { hit ->
+                                        val active = item == hit.item.id
                                         ListItem(modifier = Modifier.fillMaxWidth().testTag("sorting-result-" + hit.item.id)
+                                            .semantics { selected = active }
                                             .clickable(role = Role.Button) { selectItem(hit.item.id); condition = hit.condition },
-                                            colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surface),
+                                            colors = ListItemDefaults.colors(containerColor = if (active) MaterialTheme.colorScheme.primaryContainer
+                                                else MaterialTheme.colorScheme.surface),
                                             headlineContent = { WasteText(local(hit.item.name), style = MaterialTheme.typography.titleMedium) },
                                             supportingContent = {
                                                 Column {
@@ -469,13 +507,13 @@ private fun AppScreen(link: DestinationRequest?, reportStartup: Boolean, consume
                                             FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                                                 for (example in listOf(wording("寶特瓶", "PET bottle"), wording("筍殼", "Bamboo shoot husk"),
                                                     wording("沙發", "Sofa"))) {
-                                                    SuggestionChip(onClick = { query = example }, label = { Text(example) })
+                                                    SuggestionChip(onClick = { selectItem(null); query = example }, label = { Text(example) })
                                                 }
                                             }
                                         }
                                     }
                                     if (hits.isEmpty() && query.isNotBlank()) item { Text(wording("查無此物品", "No matching item")) }
-                                    item {
+                                    if (!wide) item {
                                         TextButton(
                                             onClick = { guideExpanded = !guideExpanded },
                                             modifier = Modifier.semantics {
@@ -483,52 +521,34 @@ private fun AppScreen(link: DestinationRequest?, reportStartup: Boolean, consume
                                             },
                                         ) { Text(wording("依特徵判斷", "Sort by item type")) }
                                     }
-                                    if (guideExpanded || catalog?.needsGuide == true) {
-                                        val choices = currentEdition.guideChoices(area)
-                                        choices.firstOrNull { it.id == guideStep }?.let { choice -> item {
-                                            TextButton(onClick = { guideStep = choice.parent }) { Text(wording("上一層", "Previous category")) }
-                                            WasteText(local(choice.label), style = MaterialTheme.typography.titleMedium)
-                                            choice.stream?.let { WasteText(streamLabel(it, language), stream = it) }
-                                            if (choice.action == "trucks") {
-                                                TextButton(onClick = {
-                                                    if (currentEdition.itemSupport(area, district, "").hasSchedule) openPickup(choice.service, null, locality = choice.actionDistrict)
-                                                    else municipalities.firstOrNull { it.id == area }?.trackerUrl?.let(::openSource)
-                                                }) { Text(wording("查收運站點", "Find a collection stop")) }
-                                            }
-                                            if (choice.action == "bulky") TextButton(onClick = {
-                                                choice.actionDistrict?.let(::chooseDistrict); bulkyItem = null; page = ServicePage.BULKY
-                                            }) { WasteText(wording("預約大型廢棄物", "Arrange bulky pickup")) }
-                                            if (choice.wearable) TextButton(onClick = ::openClothing) { Text(wording("查找附近的舊衣回收箱", "Find nearby clothing bins")) }
-                                            choice.tags.distinct().forEach { id ->
-                                                currentEdition.tags().firstOrNull { it.id == id }?.let { entry ->
-                                                    TextButton(onClick = { tag = id; query = ""; guideExpanded = false; guideStep = null }) { WasteText(local(entry.label)) }
-                                                }
-                                            }
-                                            choice.guidance?.let { WasteText(local(it)) }
-                                            TextButton(onClick = { openSource(choice.sourceUrl) }) { Text(wording("官方分類依據", "Municipal guidance")) }
-                                        } }
-                                        item {
-                                            SortingHelp(currentEdition, area, district, language, ::openSource, ::chooseDistrict)
-                                        }
-                                        items(choices.filter { it.parent == guideStep }, key = { "guide-" + it.id }) { choice ->
-                                            TextButton(onClick = { guideStep = choice.id }) { WasteText(local(choice.label)) }
-                                        }
-                                    }
+                                    if (!wide && (guideExpanded || catalog?.needsGuide == true)) itemTypes(currentEdition)
                                 }
                             }
                         }
                     }
+                    if (wide) PaneGap(layout)
                     if (wide || item != null) {
-                        LazyColumn(Modifier.weight(1f).fillMaxHeight().padding(16.dp).testTag("sorting-detail-list"),
-                            verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                            if (!wide) item {
-                                TextButton(onClick = { selectItem(null) }) { Text(wording("返回搜尋", "Back to search")) }
-                                Choice(wording("縣市", "Municipality"), municipalities.find { it.id == area }?.let { local(it.name) } ?: area,
+                        LazyColumn(Modifier.weight(1f).fillMaxHeight().testTag("sorting-detail-list"),
+                            state = if (item == null) browseList else detailList,
+                            contentPadding = PaddingValues(vertical = 16.dp),
+                            verticalArrangement = Arrangement.spacedBy(if (item == null) 4.dp else 10.dp)) {
+                            if (item != null) item(key = "guide-back") {
+                                TextButton(onClick = { selectItem(null) }, modifier = Modifier.testTag("guide-close-item")) {
+                                    Text(if (wide) wording("返回物品分類", "Back to item types") else wording("返回搜尋", "Back to search"))
+                                }
+                                if (!wide) Choice(wording("縣市", "Municipality"), municipalities.find { it.id == area }?.let { local(it.name) } ?: area,
                                     municipalities.map { it.id to local(it.name) }, onPick = ::chooseArea)
                             }
                             val detail = guidance
                             when {
-                                item == null -> item { Text(wording("選擇物品", "Choose an item")) }
+                                item == null -> {
+                                    item {
+                                        Text(wording("依特徵判斷", "Sort by item type"),
+                                            Modifier.semantics { heading() }.testTag("guide-type-title"),
+                                            style = MaterialTheme.typography.headlineSmall)
+                                    }
+                                    if (currentEdition != null) itemTypes(currentEdition)
+                                }
                                 itemUnavailable -> item {
                                     Text(wording("查無此物品", "No matching item"))
                                     municipalities.firstOrNull { it.id == area }?.let { city ->
@@ -688,13 +708,6 @@ private fun AppScreen(link: DestinationRequest?, reportStartup: Boolean, consume
                 }
             }
         }
-        EliseNavigation {
-            MainTab.entries.forEach { entry ->
-                EliseTab(wording(entry.zh, entry.en), entry.icon, tab == entry, Modifier.testTag("tab-" + entry.tag)) {
-                    openTab(entry)
-                }
-            }
-        }
     }
 }
 
@@ -712,9 +725,6 @@ internal fun Choice(label: String, current: String, choices: List<Pair<String, S
         }
     }
 }
-
-internal fun fitsTwoReadingPanes(width: Dp, fontScale: Float): Boolean =
-    width >= 700.dp * maxOf(1f, fontScale)
 
 internal fun streamLabel(stream: String, language: String): String {
     val label = when (stream) {

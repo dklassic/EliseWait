@@ -1,21 +1,27 @@
-#schedule-page { max-width: 1000px; margin-inline: auto; }
+#schedule-page {
+  container: agenda / inline-size;
+  overflow-wrap: anywhere;
+  --month-size: clamp(1.15rem, 2vw, 1.5rem);
+  --control-size: max(44px, 2.75rem);
+}
 .schedule-heading { margin-bottom: 16px; }
 .schedule-location, .schedule-range { margin: 0; color: var(--muted); }
 .schedule-location { font-size: .9rem; }
 .schedule-heading h1 { font: 700 clamp(1.5rem, 2.8vw, 2rem)/1.08 var(--display); letter-spacing: -.025em; margin: .18em 0; }
 .agenda-scope { margin: 12px 0; max-width: 76ch; line-height: 1.55; }
-.schedule-heading .home-district { color: var(--ink); }
-.schedule-heading .home-district select { border: 1px solid var(--line); }
-.agenda-month-jumps { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; gap: 6px; padding: 9px 0; background: var(--paper); border-block: 1px solid var(--line); }
-.agenda-month-jumps a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 4px 13px; border-radius: 20px; background: #eaf0e4; text-decoration: none; color: var(--green); font-weight: 700; }
+.agenda-controls { display: contents; }
+.agenda-controls .home-district { margin-block: 8px 16px; color: var(--ink); font-size: .9rem; overflow-wrap: normal; }
+.agenda-controls .home-district select { min-width: 0; min-height: var(--control-size); border: 1px solid var(--line); }
+.agenda-month-jumps { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 0; background: var(--paper); border-block: 1px solid var(--line); }
+.agenda-month-jumps a { display: inline-flex; align-items: center; justify-content: center; min-height: var(--control-size); padding: 4px .7rem; border-radius: 20px; background: #eaf0e4; text-decoration: none; color: var(--green); font-weight: 700; }
 .agenda-month-jumps a:hover { background: #daead6; text-decoration: underline; }
-.agenda-month { margin-top: 24px; }
-.agenda-month h2 { position: sticky; top: 64px; z-index: 1; margin: 0; padding: 12px 18px; font: 750 clamp(1.15rem, 2vw, 1.5rem)/1.25 var(--display); background: #edf2e6; border: 1px solid var(--line); border-radius: 12px 12px 0 0; }
+.agenda-month { margin-top: 16px; }
+.agenda-month h2 { margin: 0; padding: 10px 14px; font: 750 var(--month-size)/1.25 var(--display); background: #edf2e6; border: 1px solid var(--line); border-radius: 12px 12px 0 0; }
 .agenda-days, .agenda-streams, .agenda-groups, .agenda-sources, .agenda-examples { margin: 0; padding: 0; list-style: none; }
 .agenda-days { border: 1px solid var(--line); border-top: 0; border-radius: 0 0 12px 12px; background: var(--white); }
-.agenda-day { display: grid; grid-template-columns: clamp(84px, 11vw, 124px) minmax(0, 1fr); gap: 20px; padding: 15px 18px; border-left: 4px solid transparent; scroll-margin-top: 118px; }
+.agenda-day { display: grid; grid-template-columns: 4.6rem minmax(0, 1fr); gap: 9px; padding: 12px 8px; border-left: 4px solid transparent; }
 .agenda-day + .agenda-day { border-top: 1px solid var(--line); }
-.agenda-day[data-selected="true"] { border-left-color: var(--green); }
+.agenda-day[data-selected="true"] { border-left-color: var(--green); background: #f4f8ee; }
 .agenda-day h3 { margin: 0; line-height: 1.1; }
 .agenda-date { display: inline-block; color: var(--ink); text-decoration: none; border-radius: 3px; }
 .agenda-date:hover .agenda-day-number { text-decoration: underline; }
@@ -31,24 +37,89 @@
 .agenda-streams li { display: inline-flex; align-items: center; gap: 5px; font-size: .95rem; font-weight: 650; }
 .agenda-streams .symbol { width: 25px; height: 25px; font-size: 15px; }
 .agenda-groups { display: flex; flex-wrap: wrap; gap: 1px 7px; margin-top: 5px; font-size: .9rem; }
-.agenda-groups li + li::before { content: "· "; color: var(--muted); }
 .agenda-note { margin: 6px 0 0; max-width: 70ch; color: var(--muted); font-size: .93rem; }
 .agenda-actions { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 20px; margin-top: 5px; font-size: .82rem; }
 .agenda-evidence { min-width: 0; }
 .agenda-evidence[open] { flex-basis: 100%; }
-.agenda-evidence summary { cursor: pointer; color: var(--green); }
+.agenda-evidence summary { cursor: pointer; color: var(--green); padding-block: .65rem; }
+.agenda-stops { display: inline-flex; align-items: center; gap: .3em; min-height: 44px; }
 .agenda-examples, .agenda-sources { margin-top: 8px; overflow-wrap: anywhere; }
 .agenda-examples li, .agenda-sources li { margin-block: 5px; }
 .agenda-sources li { max-width: 70ch; }
 .agenda-evidence summary:focus-visible { outline: 3px solid #cf782c; outline-offset: 3px; }
-@media (max-width: 600px) {
-  .agenda-month { margin-top: 16px; }
-  .agenda-month h2 { top: 64px; }
+@container agenda (width < 38rem) {
   .agenda-month-jumps { gap: 4px; }
-  .agenda-month-jumps a { min-height: 44px; font-size: .85rem; padding-inline: 10px; }
-  .agenda-day { grid-template-columns: 67px minmax(0, 1fr); gap: 9px; padding: 12px 8px; }
+  .agenda-month-jumps a { font-size: .85rem; padding-inline: min(2cqi, 10px); }
   .agenda-weekday { font-size: .72rem; }
   .agenda-streams { gap: 4px 9px; }
   .agenda-streams li { font-size: .87rem; }
-  .agenda-actions a, .agenda-evidence summary { display: inline-flex; align-items: center; min-height: 44px; }
+}
+@container agenda (width < 18rem) {
+  .agenda-day { grid-template-columns: minmax(0, 1fr); }
+  .agenda-day h3, .agenda-date time { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem; }
+}
+@container agenda (min-width: 18rem) {
+  .agenda-controls .home-district { flex-wrap: nowrap; }
+}
+@container agenda (min-width: 38rem) {
+  .schedule-heading { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; align-items: start; }
+  .agenda-scope { margin: 0; }
+  .agenda-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    padding-block: 8px;
+    background: var(--paper);
+    border-block: 1px solid var(--line);
+  }
+  .agenda-controls .home-district { margin: 0; min-width: 0; }
+  .agenda-month-jumps { flex: none; padding: 0; border: 0; font-size: .92rem; }
+  /* Fill rows in date order so that reading, tab and visual order agree. */
+  .agenda-days {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    background: var(--paper);
+    overflow: clip;
+  }
+  .agenda-day {
+    grid-template-columns: max-content minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto;
+    align-items: center;
+    gap: 0 .5rem;
+    padding: .5rem .9rem .35rem;
+    border: 0;
+    background: var(--white);
+    box-shadow: inset -1px 0 var(--line), inset 0 -1px var(--line);
+  }
+  .agenda-day + .agenda-day { border-top: 0; }
+  .agenda-day[data-selected="true"] { box-shadow: inset 4px 0 var(--green), inset -1px 0 var(--line), inset 0 -1px var(--line); }
+  .agenda-day h3, .agenda-date time { display: flex; align-items: center; gap: .5rem; }
+  .agenda-date time { min-height: 44px; }
+  .agenda-day-number { font-size: 1.85rem; }
+  .agenda-weekday, .agenda-today { margin: 0; }
+  .agenda-day-body { display: contents; }
+  .agenda-status { text-align: end; font-size: .94rem; }
+  .agenda-day-body > :not(.agenda-status) { grid-column: 1 / -1; }
+  .agenda-info { align-self: start; }
+  .agenda-streams { gap: 5px .5rem; }
+  .agenda-streams li { font-size: .9rem; }
+  .agenda-actions { margin: 0; gap: .25rem 1rem; font-size: .9rem; }
+}
+@container agenda (min-width: 56rem) {
+  .agenda-days { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@container agenda (min-width: 84rem) {
+  .agenda-days { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+/* Keep controls and the active month above the days only when they fit on one line. */
+@media (min-height: 32rem) {
+  @container agenda (min-width: 18rem) {
+    .agenda-controls, .agenda-month-jumps { position: sticky; top: 0; z-index: 2; }
+    .agenda-month { --controls-height: calc(var(--control-size) + 18px); }
+    .agenda-month h2 { position: sticky; top: var(--controls-height); z-index: 1; }
+    .agenda-day, .agenda-day :is(a, summary) {
+      scroll-margin-top: calc(var(--controls-height) + 1.25 * var(--month-size) + 28px);
+    }
+  }
 }

@@ -310,6 +310,7 @@ export function showStopPreview(container, guide, area, selection) {
     const list = shownStops.map(r => `<li data-visit-id="${esc(r.id)}" value="${esc(r.sequence)}"${r.id === row.id ? ' aria-current="step"' : ""}><a href="${esc(pickupUrl(area.id, r, date, stream, days))}"><time>${esc(windowOf(r.time, r.end_time))}</time> ${esc(r.addr)}</a></li>`).join("");
     const sequenceLabel = segment ? t(`第 ${row.sequence} 個路段`, `Segment ${row.sequence}`) : t(`第 ${row.sequence} 站`, `Stop ${row.sequence}`);
     panel.innerHTML = `<div class="pickup-nav">${back}<button data-copy-pickup>${t("複製班次連結", "Copy pickup link")}</button></div><div data-share-feedback role="status"></div><header><span class="eyebrow">${[locationName, esc(row.district), row.time_basis === "earliest" && esc(row.village)].filter(Boolean).join(" · ")}</span><h1>${esc(row.addr)}</h1><p>${esc(routeLabel)}${ordered ? " · " + esc(sequenceLabel) : ""}</p></header>
+      <div class="pickup-layout"><div class="pickup-info">
       <div class="pickup-filters"><label>${t("收運日期（臺灣時間）", "Service date (Taiwan time)")}<input data-preview-date type="date" value="${esc(date)}"></label><span>${shortWeekday(serviceDay)}</span></div>
       ${options || stream ? `<div class="pickup-materials" aria-label="${t("收運類型", "Collection type")}">${options}${stream && !choices.includes(stream) ? wasteLabel(stream) : ""}</div>` : ""}
       ${timetable}${segment ? `<p class="meta">${t("班表僅列行經這段路線的時間，各地點的抵達時間待確認。", "The published time applies to the whole segment. Arrival times at individual landmarks are unconfirmed.")}</p>` : ""}<p data-preview-elapsed class="meta" hidden></p><div data-preview-live role="status"></div>
@@ -317,7 +318,7 @@ export function showStopPreview(container, guide, area, selection) {
       ${operatorStatus}${fleetLink}
       ${date === currentDate && !notice && !(["kinmen", "lienchiang", "yunlin"].includes(area.id) && operatorStatus) ? pickupTrackerLinks(guide, area, row.district, undefined,
         scheduled ? cleanbusRouteStatus(area, row, stream, date, currentDate) : "") : ""}
-      <section>${ordered ? `<h2>${routeHeading}</h2>` : ""}
+      </div><section>${ordered ? `<h2>${routeHeading}</h2>` : ""}
       <div class="map pickup-map" aria-label="${t("路線站點與選取站點", "Route stops and selected stop")}"></div>
       <p class="meta" data-map-legend>${shownStops.some(hasPoint) ? mapLegend :
         segment ? t("此班表未提供路段座標。", "The timetable does not supply segment coordinates.") :
@@ -325,7 +326,7 @@ export function showStopPreview(container, guide, area, selection) {
       ${junction ? junctionControl() : ""}
       <details data-recent-positions hidden><summary>${t("最近回報的車輛位置", "Recently reported truck positions")}</summary><ol></ol></details>
       ${row.house_reference ? `<a href="${url(walkingDirections(row, area.name_zh))}">${t("依班表地點查詢步行路線", "Walking directions to the printed location")} ↗</a>` : ""}
-      ${ordered ? `<ol class="pickup-order">${list}</ol>` : ""}</section><p class="source-line">${[...links, official(row.district)].join(" · ")}</p>`;
+      ${ordered ? `<ol class="pickup-order">${list}</ol>` : ""}</section></div><p class="source-line">${[...links, official(row.district)].join(" · ")}</p>`;
     panel.querySelector("[data-preview-date]").onchange = e => {
       if (e.target.validity.valid && e.target.value) location.hash = pickupUrl(area.id, row, e.target.value, stream, days);
     };

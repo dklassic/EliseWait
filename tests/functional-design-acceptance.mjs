@@ -69,7 +69,7 @@ async function audit() {
   check(count && !decodeURIComponent(location.hash).includes("中山"), "empty or shared transient search");
   const ids = () => [...document.querySelectorAll("#listing [data-save]")].map(b => b.dataset.save).join(",");
   const expected = ids();
-  q("#show-list").click();
+  if (!q("#stop-list-details").open) q("#show-list").click();
   q("#listing summary").click();
   const track = () => q("#listing details[open] [data-track-pickup]");
   const stop = track().hash;

@@ -41,6 +41,48 @@ enum EliseAppearance {
     }
 }
 
+/// Use the space assigned to this tab, including when the window changes
+/// size without changing its horizontal size class.
+struct ReadingColumns {
+    let width: CGFloat
+    let type: DynamicTypeSize
+
+    var leadingWidth: CGFloat? {
+        guard !type.isAccessibilitySize else { return nil }
+        let minimum: CGFloat = switch type {
+        case .xLarge: 720
+        case .xxLarge: 840
+        case .xxxLarge: 960
+        default: 650
+        }
+        guard width >= minimum else { return nil }
+        return min(460, max(300, (width * 0.42).rounded()))
+    }
+}
+
+/// Selection and filters live in the enclosing screen so changing between
+/// one and two columns can't reset a search, date or navigation path.
+struct ReadingPanes<Leading: View, Detail: View, Compact: View>: View {
+    @Environment(\.dynamicTypeSize) private var type
+    @ViewBuilder let leading: () -> Leading
+    @ViewBuilder let detail: () -> Detail
+    @ViewBuilder let compact: () -> Compact
+
+    var body: some View {
+        GeometryReader { proxy in
+            if let width = ReadingColumns(width: proxy.size.width, type: type).leadingWidth {
+                HStack(spacing: 0) {
+                    leading().frame(width: width)
+                    Divider()
+                    detail().frame(maxWidth: .infinity)
+                }
+            } else {
+                compact()
+            }
+        }
+    }
+}
+
 struct EliseChoice: View {
     let option: WasteOption
     let selected: Bool

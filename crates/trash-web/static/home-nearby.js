@@ -316,7 +316,8 @@ export async function renderHomeNearby(container, guide, homeArea, date, point, 
     </div>` : "";
   const openVisits = () => new Set([...container.querySelectorAll(".visit-options[open]")].map(el => el.dataset.visitId));
   let previousExpanded = openVisits();
-  container.innerHTML = controls + (full ? walking : "") + '<div data-visits></div>' +
+  const options = full ? `<div class="nearby-options">${controls}${walking}</div>` : "";
+  container.innerHTML = options + '<div data-visits></div>' +
     (full ? "" : `<a id="nearby-full" href="${esc(allStops)}"><span>${point ? "" : t("查看垃圾車地圖", "View truck map")}</span> ${icon("arrow")}</a>`) +
     (coverage ? '<p data-nearby-coverage>' + coverage + ' ' + official + '</p>' : "") +
     (failed ? '<p>' + t("部分班表載入失敗。", "Some timetables could not be loaded.") + ' <button data-retry>' + t("重試", "Retry") + '</button></p>' : "") +
@@ -394,7 +395,13 @@ export async function renderHomeNearby(container, guide, homeArea, date, point, 
         }
       }
       shown = [...remaining, ...beyond, ...featured];
-      output.querySelector("[data-more]")?.addEventListener("click", () => { search.limit += 50; draw(); });
+      output.querySelector("[data-more]")?.addEventListener("click", () => {
+        const previous = new Set(reminders.keys());
+        search.limit += 50;
+        draw();
+        const firstNew = [...output.querySelectorAll("[data-visit-id]")].find(el => !previous.has(el.dataset.visitId));
+        firstNew?.querySelector("summary")?.focus();
+      });
     } else {
       const {next, others, radius} = selectUpcoming(result.visits, now);
       currentVisit = next;
@@ -465,7 +472,13 @@ export async function renderHomeNearby(container, guide, homeArea, date, point, 
     }
     result = nearbyVisits(guide, feeds, date, point, searchRadius, scope);
   });
-  container.querySelector(".nearby-filters")?.addEventListener("change", () => { search.filtered = true; search.limit = 50; draw(); });
+  container.querySelector(".nearby-filters")?.addEventListener("change", () => {
+    const scrolled = container.getBoundingClientRect().top < 0;
+    search.filtered = true;
+    search.limit = 50;
+    draw();
+    if (scrolled) container.scrollIntoView({block: "start"});
+  });
   walkButton?.addEventListener("click", () => {
     const unavailable = () => {
       if (!active()) return;

@@ -47,3 +47,28 @@
   .home-point-actions button { padding-inline: .75rem; }
   #home-point-remove { margin-inline-start: 0; }
 }
+
+@container workspace (min-width: 42rem) {
+  .home-point-picker:has(#home-point-map:not([hidden])) {
+    display: grid;
+    grid-template-columns: var(--reading-columns);
+    column-gap: var(--pane-gap);
+    align-content: start;
+    max-width: none;
+  }
+  .home-point-picker:has(#home-point-map:not([hidden])) #home-point-form { display: contents; }
+  .home-point-picker :is(h2, #home-point-search-form, #home-point-status, #home-point-form > *) {
+    grid-column: 1;
+    min-width: 0;
+  }
+  #home-point-form :is(#home-point-gps, #home-point-manual) { justify-self: start; }
+  #home-point-form .home-point-canvas:has(#home-point-map:not([hidden])) {
+    grid-column: 2;
+    grid-row: 1 / span 7;
+    position: sticky;
+    top: 1rem;
+    align-self: start;
+  }
+  #home-point-map-hint { margin-top: 0; }
+  #home-point-map { height: clamp(20rem, 52dvh, 38rem); }
+}

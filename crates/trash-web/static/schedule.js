@@ -3,21 +3,11 @@ import {
   $, areaName, esc, icon, local, offsetDate, readRoute, route, state, t, today, url,
 } from "./common.js";
 import { calendarMonths, calendarRange, dayPlan, districtCalendar, districtNames, selectedDate } from "./collection-days.js";
-import { collectionEvents, districtSelector } from "./home.js";
+import { collectionEvents, dayStatus, districtSelector } from "./home.js";
 import { sourceDates, sourceTitle } from "./provenance.js";
 
 const civil = date => new Date(date + "T12:00:00+08:00");
 const agendaRoute = (district, date) => route("schedule", {district, date});
-
-function statusText(plan) {
-  switch (plan.status) {
-    case "scheduled": return plan.routeBased ? t("部分站點收運", "Pickup at some stops") : t("例行收運", "Scheduled pickup");
-    case "off": return plan.routeBased ? t("沒有排定收運的站點", "No stops scheduled") : t("無例行收運", "No regular pickup");
-    case "special": return t("班次調整", "Service change");
-    case "suspended": return t("暫停收運", "Collection suspended");
-    default: return t("班表待確認", "Schedule unverified");
-  }
-}
 
 function scopeText(calendar, routes) {
   if (routes?.known_streams && calendar?.scope) return local(calendar.scope);
@@ -64,8 +54,9 @@ function dayRow(date, plan, {area, calendar, baseSource, selected, start, distri
   const daySource = plan.source && (plan.note || plan.source !== baseSource)
     ? `<details class="agenda-evidence"><summary>${t("當日來源", "Day’s source")}</summary>
       <ul class="agenda-sources">${reference(plan.source, plan.note ? t("收運公告", "Service notice") : t("站點班表", "Stop timetable"))}</ul></details>` : "";
+  const checkStops = t("查當日站點", "Check stops");
   const tracker = area.schedule
-    ? `<a class="agenda-stops" href="${esc(route("trucks", {district, date}))}">${t("查當日站點", "Check stops")} ${icon("arrow")}</a>`
+    ? `<a class="agenda-stops" href="${esc(route("trucks", {district, date}))}" aria-label="${checkStops} · ${esc(name)}">${checkStops} ${icon("arrow")}</a>`
     : "";
   return `<li id="agenda-${date}" class="agenda-day" data-date="${date}" data-status="${plan.status}"${selectedRow}>
     <h3><a class="agenda-date" href="${esc(agendaRoute(district, date))}" data-agenda-date="${date}" aria-label="${esc(name)}">
@@ -73,11 +64,13 @@ function dayRow(date, plan, {area, calendar, baseSource, selected, start, distri
       <span class="agenda-weekday">${esc(weekday.format(day))}</span></time></a>
       ${date === start ? `<span class="agenda-today">${t("今天", "Today")}</span>` : ""}</h3>
     <div class="agenda-day-body">
-      <p class="agenda-status">${esc(statusText(plan))}</p>
-      ${materials ? `<ul class="agenda-streams" aria-label="${t("收運項目", "Collection materials")}">${materials}</ul>` : ""}
-      ${groups ? `<ul class="agenda-groups" aria-label="${t("回收分類", "Recycling groups")}">${groups}</ul>` : ""}
-      ${collectionEvents(plan)}
-      ${localNote ? `<p class="agenda-note">${wasteText(localNote)}</p>` : ""}
+      <p class="agenda-status">${esc(dayStatus(plan))}</p>
+      <div class="agenda-info">
+        ${materials ? `<ul class="agenda-streams" aria-label="${t("收運項目", "Collection materials")}">${materials}</ul>` : ""}
+        ${groups ? `<ul class="agenda-groups" aria-label="${t("回收分類", "Recycling groups")}">${groups}</ul>` : ""}
+        ${collectionEvents(plan)}
+        ${localNote ? `<p class="agenda-note">${wasteText(localNote)}</p>` : ""}
+      </div>
       ${tracker || daySource ? `<div class="agenda-actions">${tracker}${daySource}</div>` : ""}
     </div></li>`;
 }
@@ -116,15 +109,22 @@ export function renderSchedule(guide, area, focusDistrict = false) {
   page.dataset.end = range.end;
   page.dataset.date = selected;
   page.innerHTML = `<div class="schedule-heading">
-    <p class="schedule-location"><a href="${esc(route("home", {district}))}">${t("首頁", "Home")}</a> / ${esc(areaName(area))}</p>
-    <h1>${t("收運日程", "Collection agenda")}</h1>
-    <p class="schedule-range">${esc(rangeFormat.formatRange(civil(range.start), civil(offsetDate(range.end, -1))))} · ${t("臺灣時間", "Taiwan time")}</p>
-    <p class="agenda-scope">${wasteText(scopeText(activeCalendar, routes))}
-      ${!baseSource ? `<a href="${url(area.tracker_url)}">${t("官方班表", "Official timetable")} ↗</a>${sourceDates(area.tracker_url)}`
-        : (activeCalendar?.route_dependent || activeCalendar?.district?.length) && !area.schedule ? `<a href="${url(area.tracker_url)}">${t("查官方站點", "Find official stops")} ↗</a>` : ""}</p>
-    ${baseSource ? timetableSources(baseSource, activeCalendar?.recycling_group || [], activeCalendar, district) : ""}
-    ${districtSelector(names, "schedule-district")}</div>
-    <nav class="agenda-month-jumps" aria-label="${t("跳至月份", "Jump to month")}">${monthsNav}</nav>
+    <div>
+      <p class="schedule-location"><a href="${esc(route("home", {district}))}">${t("首頁", "Home")}</a> / ${esc(areaName(area))}</p>
+      <h1>${t("收運日程", "Collection agenda")}</h1>
+      <p class="schedule-range">${esc(rangeFormat.formatRange(civil(range.start), civil(offsetDate(range.end, -1))))} · ${t("臺灣時間", "Taiwan time")}</p>
+    </div>
+    <div>
+      <p class="agenda-scope">${wasteText(scopeText(activeCalendar, routes))}
+        ${!baseSource ? `<a href="${url(area.tracker_url)}">${t("官方班表", "Official timetable")} ↗</a>${sourceDates(area.tracker_url)}`
+          : (activeCalendar?.route_dependent || activeCalendar?.district?.length) && !area.schedule ? `<a href="${url(area.tracker_url)}">${t("查官方站點", "Find official stops")} ↗</a>` : ""}</p>
+      ${baseSource ? timetableSources(baseSource, activeCalendar?.recycling_group || [], activeCalendar, district) : ""}
+    </div>
+    </div>
+    <div class="agenda-controls">
+      ${districtSelector(names, "schedule-district")}
+      <nav class="agenda-month-jumps" aria-label="${t("跳至月份", "Jump to month")}">${monthsNav}</nav>
+    </div>
     <div class="agenda-months">${groups}</div>`;
 
   function focusDate(date) {

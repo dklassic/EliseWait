@@ -131,7 +131,17 @@ final class SortingJourneyTests: XCTestCase {
         if let value = field.value as? String, value != field.placeholderValue, !value.isEmpty {
             field.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: value.count))
         }
-        field.typeText("bamboo shoot husk\n")
+        // Under simulator load, a single synthesized typing event can stop
+        // partway through the query. Confirm the actual field value before
+        // submitting, continuing only from a verified prefix.
+        let term = "bamboo shoot husk"
+        field.typeText(term)
+        if let prefix = field.value as? String, !prefix.isEmpty,
+           prefix != term, term.hasPrefix(prefix) {
+            field.typeText(String(term.dropFirst(prefix.count)))
+        }
+        XCTAssertEqual(field.value as? String, term)
+        field.typeText("\n")
         let result = app.buttons["sorting-result-bamboo-shoot-husk"]
         app.revealInLeadingList(result)
         XCTAssertTrue(result.isHittable)

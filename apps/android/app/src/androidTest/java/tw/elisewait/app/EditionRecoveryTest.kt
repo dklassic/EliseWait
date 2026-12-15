@@ -102,7 +102,7 @@ private fun capturePublicShare(instrumentation: Instrumentation, share: () -> Un
     }
 }
 
-private fun sorting(app: Context): ByteArray {
+internal fun sorting(app: Context): ByteArray {
     val assets = app.assets
     fun data(path: String) = assets.open("sorting/$path").bufferedReader().use { JSONObject(it.readText()) }
     val overlays = JSONArray(assets.list("sorting/catalogs").orEmpty().sorted().map { data("catalogs/$it") })
@@ -149,7 +149,7 @@ private fun fixtureEdition(revision: String, sorting: ByteArray, region: ByteArr
     return FixtureEdition(id, manifest.put("id", id).toString().encodeToByteArray(), assets)
 }
 
-private fun fixtureRelease(storage: File, revision: String, sorting: ByteArray, region: ByteArray, major: Int = 1): Release {
+internal fun fixtureRelease(storage: File, revision: String, sorting: ByteArray, region: ByteArray, major: Int = 1): Release {
     val edition = fixtureEdition(revision, sorting, region, major)
     return Release.inspect(storage.path, edition.id, edition.manifest)
 }
@@ -651,7 +651,7 @@ class PlacesAccessibilityTest {
         val sortPack = sorting(app)
         val region = """
             {"id":"taipei","snapshots":{"schedule":{"catalog":"https://example.invalid/timetable","publisher":"Fixture","records":[
-              {"id":"test-id","addr":"Fixture Lane 81","time":"19:30","days":{"garbage":[1,2,3,4,5,6,7],"recycling":[1,5]}}
+              {"id":"test-id","addr":"Fixture Lane 81","time":"23:59","days":{"garbage":[1,2,3,4,5,6,7],"recycling":[1,5]}}
             ]}}}
         """.trimIndent().encodeToByteArray()
         try {
@@ -687,7 +687,7 @@ class PlacesAccessibilityTest {
                 compose.waitUntil(10_000) {
                     compose.onAllNodesWithText("Collection date · $today").fetchSemanticsNodes().isNotEmpty()
                 }
-                compose.onNode(hasText("19:30") and hasAnyAncestor(hasTestTag("place-detail-list"))).assertIsDisplayed()
+                compose.onNode(hasText("23:59") and hasAnyAncestor(hasTestTag("place-detail-list"))).assertIsDisplayed()
                 activity.onActivity { it.onBackPressedDispatcher.onBackPressed() }
                 list.performScrollToNode(hasTestTag("places-date"))
                 compose.onNodeWithTag("places-date").assertTextEquals("All dates")

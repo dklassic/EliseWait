@@ -30,7 +30,7 @@ async function audit() {
     next.click();
     require(get("date").value === "2026-02-21" && displayed().length > 0, "next eligible day did not reveal departures");
     report.nextEligible = get("date").value;
-    get("stop-list-details").querySelector("summary").click();
+    if (!get("stop-list-details").open) get("stop-list-details").querySelector("summary").click();
     const first = displayed()[0];
     const savedId = first.querySelector("[data-save]").dataset.save;
     const savedAddress = first.querySelector("strong").textContent;
@@ -86,7 +86,7 @@ async function audit() {
     }
     location.hash = "trucks?area=taipei&lang=en&date=2026-02-21";
     await waitFor(() => get("saved"), "returned schedule");
-    get("stop-list-details").querySelector("summary").click();
+    if (!get("stop-list-details").open) get("stop-list-details").querySelector("summary").click();
     get("saved").click();
     require(total() === 1 && displayed()[0].querySelector("[data-save]").dataset.save === savedId,
         "saved stop disappeared after navigating away");
