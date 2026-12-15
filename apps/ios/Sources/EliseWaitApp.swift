@@ -695,6 +695,28 @@ private struct EliseWaitRoot: View {
         }
     }
 
+    @ViewBuilder private func detailPickupStep(_ step: PickupStep, detail: ItemGuidance) -> some View {
+        let action = handoffAction(step.kind, language: language)
+        let caption = [action, weekdays(step.days), step.nextDate ?? ""].joined(separator: " ")
+        Text(caption).font(.caption)
+        if let service = step.service {
+            Button {
+                openPickup(service, date: step.nextDate, days: detail.handoffs.first?.allowedDays ?? Data(), itemID: detail.item.id)
+            } label: {
+                if let date = step.nextDate {
+                    Text(wording("查看收運班次 · ", "See pickups for ") + SortingStore.shortDay(date, language: language))
+                } else {
+                    Text(wording("查看當地班表", "Local schedule"))
+                }
+            }
+        }
+        if let value = step.actionUrl, let url = URL(string: value), url.scheme == "https" {
+            Link(destination: url) { WasteText(local(step.label)) }
+        } else {
+            WasteText(local(step.label))
+        }
+    }
+
     @ViewBuilder private func detailPickup(_ detail: ItemGuidance) -> some View {
         let pickup = detail.pickup
         if !pickup.days.isEmpty || pickup.nextDate != nil || pickup.notice != nil
@@ -720,24 +742,7 @@ private struct EliseWaitRoot: View {
                     }
                 }
                 ForEach(pickup.steps.indices, id: \.self) { index in
-                    let step = pickup.steps[index]
-                    Text(handoffAction(step.kind, language: language) + " " + weekdays(step.days) + " " + (step.nextDate ?? "")).font(.caption)
-                    if let service = step.service {
-                        Button {
-                            openPickup(service, date: step.nextDate, days: detail.handoffs.first?.allowedDays ?? Data(), itemID: detail.item.id)
-                        } label: {
-                            if let date = step.nextDate {
-                                Text(wording("查看收運班次 · ", "See pickups for ") + SortingStore.shortDay(date, language: language))
-                            } else {
-                                Text(wording("查看當地班表", "Local schedule"))
-                            }
-                        }
-                    }
-                    if let value = step.actionUrl, let url = URL(string: value), url.scheme == "https" {
-                        Link(destination: url) { WasteText(local(step.label)) }
-                    } else {
-                        WasteText(local(step.label))
-                    }
+                    detailPickupStep(pickup.steps[index], detail: detail)
                 }
             }
         }
