@@ -26,8 +26,14 @@ function change(selector, value, type = "change") {
 }
 async function audit() {
   await until(() => q("#nearby-next"), "initial city schedule");
-  check(q("#home-point-open").getBoundingClientRect().bottom < q("#nearby-next").getBoundingClientRect().top,
-    "Set home is buried below an unpinned stop");
+  const setup = q("#home-point-open");
+  const pickup = q("#nearby-next");
+  const setupBox = setup.getBoundingClientRect();
+  const pickupBox = pickup.getBoundingClientRect();
+  check(setupBox.height && pickupBox.height && (setup.compareDocumentPosition(pickup) & Node.DOCUMENT_POSITION_FOLLOWING),
+    "Set home must precede the example pickup in reading order");
+  const layout = setupBox.right < pickupBox.left ? "columns" : "stacked";
+  if (layout === "stacked") check(setupBox.bottom < pickupBox.top, "Set home is buried below an unpinned stop");
   check(q("#nearby-next .nearby-when small").textContent === "Timed drop-off", "facility needs a label above its hours");
   check(!localStorage.getItem("tw-guide-lang"), "opening a link overwrote the language preference");
   localStorage.setItem("tw-guide-home-point", JSON.stringify({area:"taipei",district:"信義區",lat:25.033964,lon:121.564472}));
@@ -110,7 +116,7 @@ async function audit() {
   q("#brand").click();
   await until(() => !q("#home-page").hidden && q("#area-place").textContent.includes("Banqiao"), "shared link replaced saved home");
   check(document.documentElement.lang === "en", "shared stop changed saved language");
-  return {count, radius, saved};
+  return {count, radius, saved, layout};
 }
 try {
   await fetch("/__result", {method: "POST", body: JSON.stringify(await audit())});

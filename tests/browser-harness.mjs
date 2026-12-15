@@ -5,7 +5,7 @@ import {createServer} from "node:http";
 import {tmpdir} from "node:os";
 import {extname, join, resolve, sep} from "node:path";
 
-export async function runBrowserAudit(script, hash, intercept, directory = "dist") {
+export async function runBrowserAudit(script, hash, intercept, directory = "dist", windowSize) {
     if (!/^[a-z0-9-]+\.mjs$/.test(script)) throw Error("Invalid audit script filename");
     const auditPath = "/" + script;
     const pagePath = hash ? "/__audit" : "/";
@@ -54,6 +54,7 @@ export async function runBrowserAudit(script, hash, intercept, directory = "dist
     const child = spawn(chrome, ["--headless", "--disable-gpu", "--disable-background-networking",
         "--disable-dev-shm-usage", "--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost, EXCLUDE 127.0.0.1",
         "--user-data-dir=" + profile,
+        ...(windowSize ? ["--window-size=" + windowSize] : []),
         ...(process.env.CI ? ["--no-sandbox"] : []), url], {stdio: "ignore"});
     const onExit = new Promise(done => child.once("close", done));
     child.once("error", result.reject);
