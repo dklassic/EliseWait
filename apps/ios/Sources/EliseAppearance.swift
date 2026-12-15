@@ -69,15 +69,20 @@ struct ReadingPanes<Leading: View, Detail: View, Compact: View>: View {
     @ViewBuilder let compact: () -> Compact
 
     var body: some View {
-        GeometryReader { proxy in
-            if let width = ReadingColumns(width: proxy.size.width, type: type).leadingWidth {
-                HStack(spacing: 0) {
-                    leading().frame(width: width)
-                    Divider()
-                    detail().frame(maxWidth: .infinity)
+        // Accessibility text always uses the full-width navigation stack.
+        if type.isAccessibilitySize {
+            compact()
+        } else {
+            GeometryReader { proxy in
+                if let width = ReadingColumns(width: proxy.size.width, type: type).leadingWidth {
+                    HStack(spacing: 0) {
+                        leading().frame(width: width)
+                        Divider()
+                        detail().frame(maxWidth: .infinity)
+                    }
+                } else {
+                    compact()
                 }
-            } else {
-                compact()
             }
         }
     }
