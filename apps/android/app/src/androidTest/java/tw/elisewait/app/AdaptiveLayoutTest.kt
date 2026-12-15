@@ -134,6 +134,8 @@ class AdaptiveLayoutTest {
     @Test fun guideKeepsSearchAndSelectionThroughResizing() = withTablet { device, activity ->
         compose.onNodeWithTag("tab-sorting").performClick()
         awaitTag("guide-type-title")
+        // The types pane can appear before the offline edition populates search.
+        awaitTag("sorting-search")
         val result = "sorting-result-bamboo-shoot-husk"
         compose.onNodeWithTag("sorting-search").performTextReplacement("筍殼")
         compose.onNodeWithTag("sorting-search").performImeAction()
