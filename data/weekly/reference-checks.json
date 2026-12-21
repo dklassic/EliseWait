@@ -3,13 +3,13 @@
     "checked": "2026-12-04"
   },
   "cns-character-readings": {
-    "checked": "2026-12-04"
+    "checked": "2026-12-22"
   },
   "hsinchu-city-address-register": {
     "checked": "2026-12-04"
   },
   "kinmen-address-register": {
-    "checked": "2026-12-04"
+    "checked": "2026-12-22"
   },
   "miaoli-address-register": {
     "checked": "2026-12-04",
@@ -20,10 +20,11 @@
     "updated": "2026-12-04"
   },
   "regional-readings/Sixian.ods": {
-    "checked": "2026-12-04"
+    "checked": "2026-12-22"
   },
   "regional-readings/Taiwanese.ods": {
-    "checked": "2026-12-04"
+    "checked": "2026-12-22",
+    "updated": "2026-12-22"
   },
   "taichung-address-register": {
     "checked": "2026-12-04"

@@ -10,11 +10,11 @@
   "resources": {
     "stops": {
       "count": 4012,
-      "sha256": "f002ac05d77c0c1af2e01a2c27b5a32a740e00df0360b5af8cae5924ebfc8420",
+      "sha256": "6c37878bcab0a3a08600a98705a1f7502e26373e06f3c9d16331a094d1373f2f",
       "url": "https://data.taipei/api/frontstage/tpeod/dataset/resource.download?rid=a6e90031-7ec4-4089-afb5-361a4efe7202"
     }
   },
-  "retrieved_at": "2026-12-03T03:52:23Z",
+  "retrieved_at": "2026-12-21T19:03:20Z",
   "schema_version": 1,
   "source_id": "taipei-stop-schedule",
   "title": "臺北市垃圾車點位路線資訊",
@@ -368,6 +368,7 @@
     {"addr":"臺北市士林區延平北路5段86號","district":"士林區","end_time":"17:29","id":"166b59cf61da36cf71bb","lat":25.08103,"lon":121.51063,"route":"社子-2","route_id":"5ce7bdebf97ff592dff4","run":"第1車","sequence":8,"time":"17:19","village":"福順里"},
     {"addr":"臺北市萬華區峨嵋街115號","district":"萬華區","end_time":"21:46","id":"16786ce03ba9a6cce054","lat":25.04444,"lon":121.50368,"route":"武昌-1","route_id":"91f91f316e7062761896","run":"第3車","sequence":6,"time":"21:41","village":"萬壽里"},
     {"addr":"臺北市信義區松德路46號前","district":"信義區","end_time":"21:00","id":"167e4539df5911defbea","lat":25.03882,"lon":121.57656,"route":"三張犁-3","route_id":"593a0eaa65227140be45","run":"第2車","sequence":2,"time":"20:47","village":"安康里"},
+    {"addr":"臺北市士林區重慶北路4段255號","district":"士林區","end_time":"16:24","id":"168165191bd93c8820a8","lat":25.086253,"lon":121.510682,"route":"社子-2","route_id":"5ce7bdebf97ff592dff4","run":"第1車","sequence":1,"time":"16:10","village":"葫東里"},
     {"addr":"臺北市士林區天母北路27號","district":"士林區","end_time":"19:53","id":"16a5de3b7fa542bcc62a","lat":25.11985,"lon":121.52643,"route":"天母-3","route_id":"6ea76282dd20c9ec73f6","run":"第2車","sequence":3,"time":"19:36","village":"天玉里"},
     {"addr":"臺北市中山區中山北路2段71號","district":"中山區","end_time":"18:50","id":"16b55eaa66d7c82f173b","lat":25.05737,"lon":121.522984,"route":"中山-3","route_id":"34f815c4638273832c31","run":"第1車","sequence":16,"time":"18:42","village":"中山里"},
     {"addr":"臺北市文山區辛亥路5段19號前","district":"文山區","end_time":"19:28","id":"16b937c6781d6907af7c","lat":25.0001149,"lon":121.5542547,"route":"興隆-1","route_id":"855d850fb0082fb52b44","run":"第1車","sequence":7,"time":"19:23","village":"興得里"},
@@ -1900,7 +1901,6 @@
     {"addr":"臺北市內湖區安美街181號前200公尺","district":"內湖區","end_time":"19:10","id":"76b04f68fc9111bb18a9","lat":25.06015,"lon":121.60283,"route":"東湖-3","route_id":"15208b87b3d32834a862","run":"第1車","sequence":6,"time":"18:40","village":"蘆洲里"},
     {"addr":"臺北市大同區長安西路貴德街口","district":"大同區","end_time":"19:46","id":"76cbe7cf94b626558f76","lat":25.05222,"lon":121.50792,"route":"延平-2","route_id":"1f750b9146e24cc6d21c","run":"第2車","sequence":12,"time":"19:44","village":"玉泉里"},
     {"addr":"臺北市北投區臺北市大業路松林飯店","district":"北投區","end_time":"16:35","id":"76d177c0b9099ae12164","lat":25.13743,"lon":121.50274,"route":"光明-2","route_id":"6b255ae811416be85792","run":"第1車","sequence":3,"time":"16:33","village":"中庸里"},
-    {"addr":"臺北市士林區中正路601號","district":"士林區","end_time":"16:24","id":"76e1fbbec45c4839441e","lat":25.08653,"lon":121.51033,"route":"社子-2","route_id":"5ce7bdebf97ff592dff4","run":"第1車","sequence":1,"time":"16:10","village":"葫東里"},
     {"addr":"臺北市萬華區貴陽街2段166號前","district":"萬華區","end_time":"18:50","id":"76f81236fe16f11bddcf","lat":25.04019,"lon":121.50126,"route":"漢中-1","route_id":"8c24ca012f987f4b8510","run":"第2車","sequence":4,"time":"18:46","village":"富民里"},
     {"addr":"臺北市松山區八德路4段196號","district":"松山區","end_time":"18:23","id":"7726985138175690291c","lat":25.0488,"lon":121.56389,"route":"松山-2","route_id":"f35168d9deb4c30ab80d","run":"第1車","sequence":3,"time":"18:12","village":"復盛里"},
     {"addr":"臺北市士林區延平北路7段125號","district":"士林區","end_time":"21:42","id":"7736afa9e11cc2e3914c","lat":25.09733,"lon":121.49427,"route":"社子-6","route_id":"4d9883843559d8d2f263","run":"第2車","sequence":15,"time":"21:39","village":"福安里"},
