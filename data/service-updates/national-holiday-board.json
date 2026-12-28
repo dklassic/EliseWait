@@ -69,8 +69,8 @@
       "sha256": "efb92afe7383ca3b56f69bfd5a1b2cd87445f1826756d1545fc79ea2732e021c"
     },
     "苗栗縣": {
-      "published": false,
-      "sha256": "fbfca38699660c4c0a10ef20623880761e9c7600e7e133eb18796964aa9a5fff"
+      "published": true,
+      "sha256": "427ea5874d2ea807864ec5caeec2a37cccbaa8274f3e7d14f5a9e3e6be04201d"
     },
     "連江縣": {
       "published": false,
