@@ -71,10 +71,12 @@ def check_area(area, rows, previous, *, time_budget=420):
         if entry["status"] == "ok" and not entry.get("deferred") and (len(replacements[entry["sha256"]]) >= 3
                 or old.get("status") == "review_image" and old.get("sha256") == entry["sha256"]):
             entry.update(status="review_image", detail="Several different originals changed to this image.")
-    counts = Counter(entry["status"] for entry in health.values())
-    deferred = sum(bool(entry.get("deferred")) for entry in health.values())
-    detail = ", ".join(f"{n} {s}" for s, n in sorted(counts.items()))
+    # Deferred rows retain their last known status, not a result from this pass.
+    counts = Counter(entry["status"] for entry in health.values() if not entry.get("deferred"))
+    deferred = len(health) - sum(counts.values())
+    parts = [f"{n} {s}" for s, n in sorted(counts.items())]
     if deferred:
-        detail += f", {deferred} deferred until the next pass"
+        parts.append(f"{deferred} deferred until the next pass")
+    detail = ", ".join(parts)
     return health, {"status": "checked" if not deferred and counts["ok"] == len(urls) else "failed",
                     "count": len(urls), "detail": detail}

@@ -46,6 +46,7 @@ class WeeklyCatalog(unittest.TestCase):
         self.assertEqual(health[old], {"status": "ok", "deferred": True})
         self.assertEqual(health[new], {"status": "unverified", "deferred": True})
         self.assertEqual(result["status"], "failed")
+        self.assertEqual(result["detail"], "2 deferred until the next pass")
 
     def test_municipal_photo_urls_match_publisher_filename_encodings(self):
         self.assertEqual(photo_key("https://example.org/p/燈 1.jpg"), photo_key("https://example.org/p/%E7%87%88%201.jpg"))
