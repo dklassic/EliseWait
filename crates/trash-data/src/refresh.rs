@@ -582,12 +582,53 @@ fn live_health(adapter: &str, bytes: &[u8], stamp: &str, interval: u64) -> Resul
     )
 }
 
+// A successful download can still invalidate reviewed service or a resident's saved stop.
+// Only hold the affected weekly source. A targeted refresh remains available for reconciliation.
+fn schedule_review(
+    adapter: &str,
+    old: &BTreeMap<&str, &Value>,
+    new: &BTreeMap<&str, &Value>,
+) -> Option<String> {
+    match adapter {
+        "hsinchu_city_schedule" => {
+            let unmatched = new
+                .values()
+                .filter(|row| !row["timetable_source_url"].is_string())
+                .count();
+            if unmatched > 0 || (!old.is_empty() && old.keys().ne(new.keys())) {
+                return Some(format!(
+                    "Hsinchu visit IDs or windows changed ({unmatched} without a timetable match). Reconcile the reviewed EPB export before replacing the snapshot."
+                ));
+            }
+        }
+        "new_taipei_schedule" => {
+            // Publisher IDs are route + rank. An insertion can reassign every later rank.
+            let reused = new
+                .iter()
+                .filter(|(id, row)| {
+                    old.get(*id).is_some_and(|prev| {
+                        prev["addr"] != row["addr"] || prev["district"] != row["district"]
+                    })
+                })
+                .count();
+            if reused > 0 {
+                return Some(format!(
+                    "{reused} New Taipei stop IDs now have a different address or district. Review saved stops and recurring reminders before replacing the snapshot."
+                ));
+            }
+        }
+        _ => {}
+    }
+    None
+}
+
 fn import(
     reg: &Registry,
     s: &Source,
     dir: &Path,
     fetch: &impl Fn(&str, &Value) -> Result<Download>,
     stamp: &str,
+    weekly: bool,
 ) -> Result<Value> {
     if !reg.eligible(s) {
         return Ok(
@@ -794,6 +835,14 @@ fn import(
             .iter()
             .any(|(k, url)| previous["resources"][k]["url"].as_str() != Some(url));
     let update = previous.is_null() || added + removed + changed > 0 || reattributed;
+    if weekly && update {
+        if let Some(action) = schedule_review(&s.adapter, &old, &new) {
+            return Ok(json!({
+                "status": "review_required", "action": action, "added": added,
+                "removed": removed, "changed": changed, "count": new.len(), "resources": metas
+            }));
+        }
+    }
     if update {
         meta["retrieved_at"] = stamp.into();
         // Snapshot publication year; quarterly/weekly publisher release dates are not inferred from retrieval.
@@ -928,7 +977,7 @@ fn refresh_sources(
         .iter()
         .filter(|s| only.is_none_or(|id| s.id == id))
     {
-        let result = match import(reg, s, dir, fetch, stamp) {
+        let result = match import(reg, s, dir, fetch, stamp, only.is_none()) {
             Ok(v) => v,
             Err(e) => {
                 failures += 1;
@@ -1094,6 +1143,7 @@ mod tests {
             temp.path(),
             &|_, _| panic!("manual snapshot triggered a network read"),
             stamp,
+            true,
         )
         .unwrap();
         assert_eq!(result["status"], "skipped");
@@ -1145,6 +1195,7 @@ mod tests {
                     })
                 },
                 "2026-12-03T18:00:00Z",
+                true,
             )
         };
         let result = load(csv).unwrap();
@@ -1169,6 +1220,72 @@ mod tests {
         assert_eq!(load(csv).unwrap()["status"], "unchanged");
         assert!(load(&csv.replace("1060,", "540,")).is_err());
         assert_eq!(original, fs::read(path).unwrap());
+    }
+
+    #[test]
+    fn weekly_hsinchu_checks_the_edition_even_when_row_counts_match() {
+        let visit = json!({"id":"old","timetable_source_url":"https://example.org"});
+        let original = [visit.clone()];
+        let old = index_records(&original).unwrap();
+        let review = |row: Value| {
+            schedule_review(
+                "hsinchu_city_schedule",
+                &old,
+                &index_records(&[row]).unwrap(),
+            )
+        };
+        assert_eq!(review(visit), None);
+        assert!(review(json!({"id":"old"})).is_some());
+        assert!(review(json!({"id":"new","timetable_source_url":"https://example.org"})).is_some());
+    }
+
+    #[test]
+    fn weekly_rank_reuse_preserves_snapshot_and_last_successful_check() {
+        let mut reg = registry();
+        reg.source.retain(|s| s.adapter == "new_taipei_schedule");
+        let source = &reg.source[0];
+        let dir = tempfile::tempdir().unwrap();
+        let report = dir.path().join("report.json");
+        let path = dir.path().join(format!("{}.json", source.id));
+        let checks = dir.path().join("checks.json");
+        let mut header =
+            "city,lineid,linename,rank,name,village,longitude,latitude,time,memo".to_owned();
+        for prefix in ["garbage", "recycling", "foodscraps"] {
+            for day in [
+                "monday",
+                "tuesday",
+                "wednesday",
+                "thursday",
+                "friday",
+                "saturday",
+                "sunday",
+            ] {
+                header.push_str(&format!(",{prefix}{day}"));
+            }
+        }
+        let run = |addr: &str, time: &str, stamp: &str| {
+            let csv = format!(
+                "{header}\n三重區,241009,路線9,1,{addr},慈生里,121.488124,25.080909,{time},{}\n",
+                ",Y".repeat(21)
+            );
+            refresh_sources(
+                &reg,
+                dir.path(),
+                &report,
+                &|_, _| Ok(sample(&csv)),
+                stamp,
+                None,
+            )
+        };
+        run("溪尾街196巷1號", "16:16", "2026-12-01T00:00:00Z").unwrap();
+        run("溪尾街196巷1號", "16:30", "2026-12-08T00:00:00Z").unwrap();
+        let previous = fs::read(&path).unwrap();
+        let checked = fs::read(&checks).unwrap();
+        assert!(run("三和路4段193號", "16:15", "2026-12-15T00:00:00Z").is_err());
+        let result: Value = serde_json::from_slice(&fs::read(report).unwrap()).unwrap();
+        assert_eq!(result["sources"][&source.id]["status"], "review_required");
+        assert_eq!(previous, fs::read(path).unwrap());
+        assert_eq!(checked, fs::read(checks).unwrap());
     }
 
     #[test]
@@ -1312,6 +1429,7 @@ mod tests {
                     bail!("unreachable")
                 },
                 "",
+                true,
             )
             .unwrap();
             assert_eq!(report["status"], "skipped");
@@ -1360,6 +1478,7 @@ mod tests {
                 dir.path(),
                 &|_, _| Ok(sample(&format!("{header}{row}"))),
                 "2026-12-03T04:35:00Z",
+                true,
             )
             .unwrap();
             assert_eq!(v["status"], status);

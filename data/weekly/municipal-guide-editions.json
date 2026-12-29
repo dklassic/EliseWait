@@ -1,0 +1,15 @@
+{
+  "hsinchu-city-0": {
+    "attachments": [],
+    "sha256": "608980813b90d31e657f96a2a43bdb51131562ebdaecb24dcc318f81cf447eb3"
+  },
+  "hsinchu-city-2": {
+    "attachments": [
+      {
+        "sha256": "998702b5d0e628fa3f0425e7941f3e613e8814ee2214ee2cc5aa2531501ddc94",
+        "url": "https://www.hccepb.gov.tw/service/file/FileDownload/20261218105321-1.pdf"
+      }
+    ],
+    "sha256": "aae0faff9546b942eac23196ffd487d83b0da891aee779bf1185c96bc5107bd3"
+  }
+}
