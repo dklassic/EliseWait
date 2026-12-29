@@ -149,6 +149,15 @@ function auditExceptions() {
   const bicycleRules = municipality("kaohsiung").resolve("bicycle");
   assert.ok(bicycleRules.every(rule => rule.stream === "recycling"), "A group source must preserve bicycle recycling");
   const yilan = municipality("yilan");
+  const tapes = "municipal-ee4d0e40bb863e89fce7";
+  assert.equal(guide.item_redirects["municipal-a6d390082700d045eabf"], tapes);
+  for (const id of [tapes, ...guide.item_members[tapes]]) {
+    assert.deepEqual(yilan.resolve(id).map(row => [row.stream, row.action_kind]), [["recycling", "pickup"]]);
+  }
+  const [extinguisher] = taichung.resolve("ntpc-fire-extinguisher", undefined, undefined, "2026-12-29");
+  assert.equal(extinguisher.action_kind, "consult");
+  assert.ok(extinguisher.instructions.en.includes("original seller") &&
+    extinguisher.instructions.en.includes("fire equipment dealer"), "Taichung extinguisher return options");
   for (const id of ["ntpc-radio-cassette-recorder", "municipal-b647bfedb7a19daa19a6"]) {
     const [rule] = yilan.resolve(id);
     assert.equal(rule.guide_choice, "radio-cassette-recorders");
@@ -265,6 +274,11 @@ async function auditIndividualItems(until) {
     await until(() => document.querySelector("#query").value === query && results().length, "search " + query);
     assert.deepEqual(results().slice(0, expected.length), expected);
     assert.ok(results().every(id => !guide.item_members[id]), "source group in search results");
+  }
+  for (const [lang, query] of [["zh-Hant-TW", "錄音帶與錄影帶"], ["en", "Audio and video cassettes"]]) {
+    location.hash = "#guide?" + new URLSearchParams({area: "yilan", lang, query, date: "2026-12-29"});
+    await until(() => document.querySelector("#query").value === query && results().length, "search " + query);
+    assert.deepEqual(results().slice(0, 2).sort(), [...guide.item_members["municipal-ee4d0e40bb863e89fce7"]].sort());
   }
 }
 
